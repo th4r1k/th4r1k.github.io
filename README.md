@@ -2,11 +2,15 @@
 
 Site publicado pelo GitHub Pages.
 
+A página principal (`index.html` e `inicio/`) é um arquipélago de papel em 3D, em que cada ilha leva a um app. Ela também traz o contato e o Pix (detalhes em [inicio/README.md](inicio/README.md)).
+
 - `calistenia/`: app de treino de calistenia, no ar em https://th4r1k.github.io/calistenia/
 - `fisica/`: compêndio de física, com laboratório, exercícios, calculadora com unidades e livro, no ar em https://th4r1k.github.io/fisica/ (detalhes em [fisica/README.md](fisica/README.md))
 - `japones/`: guia de japonês em português, no ar em https://th4r1k.github.io/japones/ (detalhes em [japones/README.md](japones/README.md))
 - `matematica/`: compêndio de matemática, com provas que se movem, laboratórios, exercícios, calculadora e livro, no ar em https://th4r1k.github.io/matematica/ (detalhes em [matematica/README.md](matematica/README.md))
 - `xadrez/`: app de xadrez, com jogo, treino, análise e guia, no ar em https://th4r1k.github.io/xadrez/ (detalhes em [xadrez/README.md](xadrez/README.md))
+
+Poker (https://th4r1k.github.io/poker/) e Férias (https://th4r1k.github.io/ferias/) ficam em repositórios próprios.
 
 Os apps não têm dependências nem servidor. O que cada pessoa registra fica no navegador dela (localStorage e IndexedDB) e não passa por este repositório.
 

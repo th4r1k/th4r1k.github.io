@@ -1,0 +1,41 @@
+// Tudo que é texto e botão por cima do mar
+import * as T from 'three';
+import { APPS, EMAIL, ILHAS } from './dados.js';
+const $ = s => document.querySelector(s), raiz = document.documentElement, ROTA = ILHAS.map(i => i.id), app = id => APPS.find(a => a.id === id);
+async function copia(texto, b, feito) { let ok = false; try { await navigator.clipboard.writeText(texto); ok = true } catch { const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(t); t.select(); t.setSelectionRange(0, 999); try { ok = document.execCommand('copy') } catch { } t.remove() } const a = b.dataset.txt ||= b.textContent; b.textContent = ok ? feito : 'Não deu para copiar'; $('#aviso').textContent = b.textContent; clearTimeout(b._t); b._t = setTimeout(() => b.textContent = a, 2600) }
+export class Tela {
+  constructor() {
+    if (window.__tela) return window.__tela; window.__tela = this; this.aberta = false; this.atual = null; this.cb = null; this.carta = $('#cartao'); this.rot = {};
+    document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) { e.preventDefault(); copia(b.dataset.copia === 'pix' ? $('#lista').dataset.pix : EMAIL, b, 'Copiado') } const l = e.target.closest('[data-lista]'); if (l) { e.preventDefault(); this.lista(true, l.dataset.lista) } if (e.target.closest('[data-fecha]')) { e.preventDefault(); this.lista(false) } });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && this.aberta) this.lista(false) });
+    const h = location.hash.slice(1); if (/^(lista|contato|pix)$/.test(h)) this.lista(true, h === 'lista' ? 'topo' : h);
+  }
+  sem3d() { raiz.classList.remove('js', 'pronto', 'dentro'); raiz.classList.add('sem3d'); $('#lista').inert = false; $('#mar').remove?.() }
+  pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = 'Navegar' }
+  liga(cb) {
+    this.cb = cb; $('#navegar').addEventListener('click', () => cb.comeca()); $('#marca').addEventListener('click', () => cb.vai('farol')); $('#ant').addEventListener('click', () => this.passo(-1)); $('#prox').addEventListener('click', () => this.passo(1));
+    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : 'Contato e Pix'; b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
+  }
+  passo(d) { const de = this.alvo || this.atual || (d > 0 ? null : 'farol'); let i; if (!de) { const p = this.cb.perto(); i = p === 'farol' ? 1 : ROTA.indexOf(p) } else i = (ROTA.indexOf(de) + d + ROTA.length) % ROTA.length; this.cb.vai(ROTA[i]) }
+  comeca() { raiz.classList.add('dentro'); $('#abertura').inert = true; this.fina('') }
+  fina(txt) { const c = this.carta; c.className = 'fina'; c.style.cssText = ''; $('#miolo').innerHTML = `<p class="dica">${txt}</p>`; this.alt = 0 }
+  dica() { this.fina(matchMedia('(pointer: coarse)').matches ? 'Toque no mar ou em uma ilha' : 'Clique no mar ou em uma ilha. As setas do teclado também servem') }
+  rumo(id) { this.alvo = id; this.atual = null; const a = app(id); this.fina(a ? `Indo para ${a.curto}` : 'Indo para o farol') }
+  ilha(id) {
+    if (!id) { if (this.atual) { this.atual = null; this.alvo = null; this.dica() } return } this.alvo = null; this.atual = id; const a = app(id), c = this.carta, m = $('#miolo'); 
+    if (a) { c.className = 'cheia'; c.style.cssText = `--c:${a.cor};--t:${a.tinta};--f:${a.faixa}`; c.dataset.id = id; m.innerHTML = `<h2 class="f-${a.fonte}">${a.nome}</h2><p>${a.txt}</p><div class="bts"><a class="bt" href="${a.url}">Abrir</a></div>` }
+    else { c.className = 'cheia farol'; c.style.cssText = '--c:#ffffff;--t:#14213f;--f:#d8402f'; c.dataset.id = id; m.innerHTML = `<h2>Contato e Pix</h2><p>Tudo aqui é gratuito, para divulgar e compartilhar conhecimento. Pedidos, sugestões e correções: <b>${EMAIL}</b></p><p>Gostou e quer ajudar a continuar? Doe pelo Pix. A chave é o mesmo e-mail.</p><div class="bts"><a class="bt" href="${$('#lista').dataset.mail}">Escrever e-mail</a><button class="bt" type="button" data-copia="chave">Copiar chave Pix</button><button class="bt leve" type="button" data-lista="pix">QR code</button></div>` }
+    const p = ROTA.indexOf(id), nm = i => { const q = ROTA[(i + ROTA.length) % ROTA.length]; return app(q)?.curto || 'Contato e Pix' }; $('#ant').setAttribute('aria-label', 'Ir para ' + nm(p - 1)); $('#prox').setAttribute('aria-label', 'Ir para ' + nm(p + 1)); this.alt = 0;
+  }
+  ocupa() { if (!this.atual) return 0; if (!this.alt) this.alt = this.carta.offsetHeight / innerHeight; return Math.min(.55, this.alt) }
+  lista(abre, onde) {
+    const l = $('#lista'); if (abre === this.aberta) return; this.aberta = abre; raiz.classList.toggle('lista', abre); l.inert = !abre; for (const q of ['#pe', '#topo', '#rotulos']) $(q).inert = abre; if (!raiz.classList.contains('dentro')) $('#abertura').inert = abre;
+    if (abre) { this.foco = document.activeElement; l.scrollTop = 0; const a = onde && onde !== 'topo' ? l.querySelector('#' + onde) : null; (a || l.querySelector('h2')).focus({ preventScroll: true }); if (a) a.scrollIntoView({ block: 'start' }) } else this.foco?.focus?.({ preventScroll: true });
+  }
+  rotulos(l, cam, modo, W, H, ilha, b) {
+    const v = this._v ||= new T.Vector3(), topo = W < 760 ? 118 : 96; for (const i of l) { const r = this.rot[i.id]; if (!r) continue; let a = 0; if (i.pronta && i.rot && modo !== 'abertura' && i !== ilha) { v.copy(i.rot).project(cam); const d = cam.position.distanceTo(i.rot); if (v.z < 1 && Math.abs(v.x) < 1.02 && v.y < .98 && v.y > -.6) { a = Math.min(1, Math.max(0, (d - 12) / 14)) * (d > 330 ? Math.max(0, 1 - (d - 330) / 60) : 1); if (modo === 'ilha') a *= W < H || Math.abs(r.x - W * .63) < W * .15 ? 0 : .92; if (r.tapa) a = 0; r.x = (v.x * .5 + .5) * W; r.y = (.5 - v.y * .5) * H; r.s = Math.min(1, .74 + 26 / d) } }
+      r.v += ((a > .1 ? a : 0) - r.v) * .16; const vis = r.v > .03; if (vis !== r.vis) { r.vis = vis; r.el.style.visibility = vis ? 'visible' : 'hidden' } if (vis) { r.w ||= r.el.offsetWidth; const m = r.w * r.s / 2 + 8, x = Math.min(W - m, Math.max(m, r.x)), y = Math.max(topo, r.y); r.cx = x; r.cy = y; r.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${r.s.toFixed(3)})`; r.el.style.opacity = r.v.toFixed(2); r.d = cam.position.distanceTo(i.rot); r.el.style.zIndex = 1000 - Math.round(r.d) } }
+    // etiquetas que se atropelam: a mais perto fica
+    const o = l.map(i => this.rot[i.id]).filter(r => r && r.vis && r.d).sort((a, b) => a.d - b.d); o.forEach((r, k) => { r.tapa = o.slice(0, k).some(q => !q.tapa && Math.abs(q.cx - r.cx) < (q.w * q.s + r.w * r.s) / 2 + 6 && Math.abs(q.cy - r.cy) < 34) })
+  }
+}

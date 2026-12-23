@@ -1,0 +1,24 @@
+// Pós-imagem: brilho das luzes, tom, leve vinheta e grão fino
+import * as T from 'three';
+const V = `precision highp float; in vec3 position; out vec2 vU; void main(){ vU = position.xy * .5 + .5; gl_Position = vec4(position.xy, 0., 1.); }`;
+const mat = (f, u) => new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: V, fragmentShader: `precision highp float; in vec2 vU; out vec4 c; ` + f, uniforms: u, depthTest: false, depthWrite: false });
+export class Efeitos {
+  constructor(r, msaa, half) {
+    this.r = r; this.cena = new T.Scene(); this.cam = new T.Camera(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3)); this.q = new T.Mesh(g); this.q.frustumCulled = false; this.cena.add(this.q);
+    const op = { type: half ? T.HalfFloatType : T.UnsignedByteType, minFilter: T.LinearFilter, magFilter: T.LinearFilter, depthBuffer: false, generateMipmaps: false }; this.hdr = new T.WebGLRenderTarget(4, 4, { ...op, depthBuffer: true, samples: msaa }); this.N = 6; this.b = Array.from({ length: this.N }, () => new T.WebGLRenderTarget(4, 4, op)); this.s = Array.from({ length: this.N - 1 }, () => new T.WebGLRenderTarget(4, 4, op));
+    this.m0 = mat(`uniform sampler2D t; uniform vec2 e; uniform float lim; vec3 p(vec2 o){ vec3 k = texture(t, vU + o * e).rgb; if (!(k.r + k.g + k.b < 400.)) k = vec3(0.); return clamp(k - lim, 0., 11.); } void main(){ vec3 k = p(vec2(0.)) * .25; k += (p(vec2(-1., -1.)) + p(vec2(1., -1.)) + p(vec2(-1., 1.)) + p(vec2(1., 1.))) * .125; k += (p(vec2(-2., 0.)) + p(vec2(2., 0.)) + p(vec2(0., -2.)) + p(vec2(0., 2.))) * .0625; c = vec4(min(k, vec3(7.)), 1.); }`, { t: { value: null }, e: { value: new T.Vector2() }, lim: { value: .98 } });
+    this.m1 = mat(`uniform sampler2D t; uniform vec2 e; void main(){ vec3 k = texture(t, vU).rgb * .25; k += (texture(t, vU + vec2(-1.,-1.)*e).rgb + texture(t, vU + vec2(1.,-1.)*e).rgb + texture(t, vU + vec2(-1.,1.)*e).rgb + texture(t, vU + vec2(1.,1.)*e).rgb) * .125; k += (texture(t, vU + vec2(-2.,0.)*e).rgb + texture(t, vU + vec2(2.,0.)*e).rgb + texture(t, vU + vec2(0.,-2.)*e).rgb + texture(t, vU + vec2(0.,2.)*e).rgb) * .0625; c = vec4(k, 1.); }`, { t: { value: null }, e: { value: new T.Vector2() } });
+    this.m2 = mat(`uniform sampler2D t, b; uniform vec2 e; uniform float p; void main(){ vec3 k = texture(t, vU).rgb * 4.; k += (texture(t, vU + vec2(-1.,0.)*e).rgb + texture(t, vU + vec2(1.,0.)*e).rgb + texture(t, vU + vec2(0.,-1.)*e).rgb + texture(t, vU + vec2(0.,1.)*e).rgb) * 2.; k += texture(t, vU + vec2(-1.,-1.)*e).rgb + texture(t, vU + vec2(1.,-1.)*e).rgb + texture(t, vU + vec2(-1.,1.)*e).rgb + texture(t, vU + vec2(1.,1.)*e).rgb; c = vec4(texture(b, vU).rgb * p + k / 16., 1.); }`, { t: { value: null }, b: { value: null }, e: { value: new T.Vector2() }, p: { value: 1 } });
+    this.mf = mat(`uniform sampler2D t, b; uniform float expo, uT, asp, escuro; float h(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+vec3 tom(vec3 x){ return mix(x, .72 + .28 * (1. - exp(-(x - .72) / .42)), step(.72, x)); } vec3 sr(vec3 x){ return mix(x * 12.92, 1.055 * pow(max(x, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, x)); }
+void main(){ vec3 k = texture(t, vU).rgb; if (!(k.r + k.g + k.b < 400.)) k = vec3(0.); k += texture(b, vU).rgb * .155; vec2 q = (vU - vec2(.5, .52)) * vec2(min(asp, 1.25), 1.); k *= mix(1., .74, smoothstep(.32, .86, length(q))); k *= expo; float l = dot(k, vec3(.2126, .7152, .0722)); k = max(mix(vec3(l), k, 1.06), 0.); k = sr(tom(k)); float g = h(gl_FragCoord.xy + fract(uT) * 61.) - .5; k += g * (.012 + .5 / 255.); c = vec4(k * escuro, 1.); }`, { t: { value: null }, b: { value: null }, expo: { value: 1 }, uT: { value: 0 }, asp: { value: 1 }, escuro: { value: 1 } });
+  }
+  tam(w, h) { this.hdr.setSize(w, h); let a = w, b = h; for (let i = 0; i < this.N; i++) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); this.b[i].setSize(a, b); if (i < this.N - 1) this.s[i].setSize(a, b) } this.mf.uniforms.asp.value = w / h }
+  passa(m, alvo) { this.q.material = m; this.r.setRenderTarget(alvo); this.r.render(this.cena, this.cam) }
+  final(alvo = null) {
+    const e = (u, t) => u.e.value.set(1 / t.width, 1 / t.height); this.m0.uniforms.t.value = this.hdr.texture; e(this.m0.uniforms, this.hdr); this.passa(this.m0, this.b[0]);
+    for (let i = 1; i < this.N; i++) { this.m1.uniforms.t.value = this.b[i - 1].texture; e(this.m1.uniforms, this.b[i - 1]); this.passa(this.m1, this.b[i]) }
+    let up = this.b[this.N - 1]; for (let i = this.N - 2; i >= 0; i--) { const u = this.m2.uniforms; u.t.value = up.texture; u.b.value = this.b[i].texture; e(u, up); u.p.value = [1.5, 1.2, 1., .95, .9][i]; this.passa(this.m2, this.s[i]); up = this.s[i] }
+    const u = this.mf.uniforms; u.t.value = this.hdr.texture; u.b.value = up.texture; this.passa(this.mf, alvo);
+  }
+}
