@@ -16,7 +16,7 @@ CSS = (BIB / 'estante.css').read_text(encoding='utf8') + '''
 @font-face{font-family:Atkinson;src:url(/inicio/fontes/atkinson.woff2) format("woff2");font-weight:200 800}
 *{box-sizing:border-box;margin:0}body{width:1200px;height:630px;overflow:hidden}
 .capa{position:relative;width:1200px;height:630px;background:linear-gradient(90deg,#0003,#ffffff24 12px,#0000 30px,#0003 34px,#0000 40px),var(--c);color:var(--t);padding:58px 60px 0 100px}
-.capa b{display:block;font-weight:400;font-size:var(--s,112px);line-height:1.03;max-width:var(--l,960px);letter-spacing:-.005em}
+.capa b{display:block;font-weight:400;font-size:var(--s,112px);line-height:1.03;max-width:var(--l,960px);letter-spacing:-.005em;text-wrap:balance}
 .capa p{position:absolute;left:100px;bottom:122px;width:610px;font:500 34px/1.32 Atkinson;text-wrap:balance}
 .capa i{position:absolute;left:100px;bottom:52px;font:400 34px/1 l-bib;color:var(--t);border-top:3px solid var(--f);padding-top:17px;width:610px}
 .capa .des{position:absolute;right:64px;bottom:52px;width:350px;height:350px;color:var(--t)}'''

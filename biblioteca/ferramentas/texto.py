@@ -47,9 +47,9 @@ def ancoras(p):
 def titulo(h):
     """texto de um título, sem número de capítulo solto na frente nem enfeites"""
     h = BeautifulSoup(str(h), 'lxml')
-    for x in h.select('svg,script,style,.so-leitor,[aria-hidden=true]'): x.extract()
+    for x in h.select('svg,script,style,.so-leitor,[aria-hidden=true],.sev,.tag,.badge,.v'): x.extract()
     t = re.sub(r'\s+', ' ', h.get_text(' ')).strip(); t = re.sub(r'\s+([,.;:?!»”)])', r'\1', t)
-    return re.sub(r'^(?:cap[ií]tulo\s+)?\d{1,2}(?:\.\d+)*[.)]?\s+(?=[^\W\d_])', '', t, flags=re.I) or t
+    return re.sub(r'^(?:cap[ií]tulo\s+)?\d{1,2}(?:\.\d+)?[.)]?\s+(?=[^\W\d_])', '', t, flags=re.I) or t
 
 
 def secoes(p):
@@ -68,7 +68,7 @@ def secoes(p):
         elif isinstance(n, NavigableString) and not isinstance(n, Comment):
             if n.find_parent(['h1', 'nav', 'button', 'dialog']) or (dentro is not None and dentro in n.parents): continue
             r[-1][3].append(str(n))
-    return [(i, t, k, ' '.join(x)) for i, t, k, x in r]
+    return [(i, t, k, ' '.join(x)) for i, t, k, x in r if simples(t) not in ('sumario', 'indice', 'rota de estudo')]      # lista de capítulos não é capítulo
 
 
 def indexa(livros, paginas):

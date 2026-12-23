@@ -14,7 +14,7 @@ const svg = `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR code
 const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Pedido, sugestão ou correção')}`, desl = [[0, 14], [10, 4], [2, 20], [14, 0], [6, 16], [4, 12], [12, 8], [0, 18]];
 const livros = APPS.filter(a => a.id !== 'biblioteca').map((a, i) => `<li><a href="${a.url}" style="--c:${a.cor};--t:${a.tinta};--f:${a.faixa};--e:${desl[i][0]}px;--d:${desl[i][1]}px"><b class="f-${a.fonte}">${a.nome}</b><span>${a.txt}</span></a></li>`).join('\n      ');
 // a biblioteca monta a própria lista (biblioteca/ferramentas/monta.py); aqui ela só é embutida
-const bib = fs.readFileSync(S + 'biblioteca/lista.html', 'utf8').trim();
+const bib = fs.readFileSync(S + 'biblioteca/lista.html', 'utf8').trim(), tem = bib.split('data-l=').length - 1, diz = parseInt(APPS.find(a => a.id === 'biblioteca').txt); if (tem !== diz) throw Error(`a biblioteca tem ${tem} livros, mas dados.js diz ${diz}`);
 const css = (await build({ stdin: { contents: fs.readFileSync(S + 'biblioteca/estante.css', 'utf8') + fs.readFileSync('estilo.css', 'utf8'), loader: 'css' }, minify: true, write: false, target: 'safari16' })).outputFiles[0].text.trim();
 let h = fs.readFileSync('pagina.html', 'utf8').replace('/*CSS*/', () => css).replaceAll('/*PIX*/', cod).replaceAll('/*MAIL*/', mail).replaceAll('/*EMAIL*/', EMAIL).replace('<!--BIBLIOTECA-->', () => bib).replace('<!--LIVROS-->', () => '\n      ' + livros + '\n    ').replace('<!--QR-->', () => svg); 
 // ---------------------------------------------------------------- onde ficam os cais, para o barco já saber antes de a ilha carregar

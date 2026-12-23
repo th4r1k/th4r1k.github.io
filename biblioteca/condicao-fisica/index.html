@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Condição Física</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="A menor dose de treino que funciona, para quem passa o dia sentado."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/condicao-fisica/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/condicao-fisica/"><meta property="og:title" content="Fôlego, força e mobilidade"><meta property="og:description" content="A menor dose de treino que funciona, para quem passa o dia sentado."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/condicao-fisica.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-new6;src:url(../fontes/titulos/l-new6.woff2);font-display:swap}@font-face{font-family:l-schg8;src:url(../fontes/titulos/l-schg8.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(../fontes/titulos/l-lit7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#0b7a72"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#saude">Saúde</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Condição Física</h1>
+  <p class="lead">Como construir fôlego, força, mobilidade e energia a partir do zero, com a menor dose que funciona, progressão segura e um plano que cabe em uma vida de trabalho sentado.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como o corpo se adapta</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#partida"><span>03</span>Ponto de partida e segurança</a></li>
+    <li><a href="#movimento"><span>04</span>Movimento diário</a></li>
+    <li><a href="#base"><span>05</span>Fôlego: a base aeróbica</a></li>
+    <li><a href="#intenso"><span>06</span>Fôlego: o trabalho intenso</a></li>
+    <li><a href="#forca"><span>07</span>Força: fundamentos</a></li>
+    <li><a href="#programas"><span>08</span>Força: programas prontos</a></li>
+    <li><a href="#tecnica"><span>09</span>Técnica dos movimentos básicos</a></li>
+    <li><a href="#mobilidade"><span>10</span>Mobilidade e equilíbrio</a></li>
+    <li><a href="#recuperacao"><span>11</span>Recuperação</a></li>
+    <li><a href="#comida"><span>12</span>Comer para treinar</a></li>
+    <li><a href="#dor"><span>13</span>Dor, lesão e sinais de alerta</a></li>
+    <li><a href="#rotina"><span>14</span>Fazer caber na rotina</a></li>
+    <li><a href="#sentado"><span>15</span>Quem trabalha sentado</a></li>
+    <li><a href="#exercicios"><span>16</span>Testes e desafios</a></li>
+    <li><a href="#ferramentas"><span>17</span>Três ferramentas interativas</a></li>
+    <li><a href="#plano"><span>18</span>Plano de 6 semanas</a></li>
+    <li><a href="#niveis"><span>19</span>Níveis</a></li>
+    <li><a href="#situacoes"><span>20</span>Situações reais</a></li>
+    <li><a href="#erros"><span>21</span>Erros e mitos</a></li>
+    <li><a href="#kit"><span>22</span>Protocolo de bolso</a></li>
+    <li><a href="#fontes"><span>23</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Condição física não é estética nem sofrimento. É a capacidade do corpo de fazer trabalho: subir, carregar, sustentar, reagir e se recuperar. Ela se constrói com estímulos pequenos e repetidos por muito tempo, e a maior parte do ganho está na passagem de "nada" para "um pouco".</p>
+<ul>
+  <li><strong>O maior salto é sair do zero.</strong> Em uma síntese de 57 estudos com contagem de passos por aparelho, quem dava cerca de 7.000 passos por dia tinha risco de morte 47% menor do que quem dava 2.000. Passar de 2.000 para 4.000 já aparecia associado a uma queda relevante. Acima de 7.000 o ganho continuava, mas pequeno para a maioria dos desfechos.</li>
+  <li><strong>Fôlego é um dos melhores retratos da sua saúde.</strong> Em 122.007 pessoas que fizeram teste de esteira, a mortalidade caiu a cada degrau de condicionamento, sem teto visível. A diferença entre o grupo de pior condicionamento e o de elite foi maior do que a associada a fumar ou ter diabetes.</li>
+  <li><strong>Força pede pouco tempo.</strong> Uma meta-análise de estudos de coorte encontrou risco de morte 10 a 17% menor em quem fazia atividades de fortalecimento, com o maior benefício perto de 30 a 60 minutos por semana.</li>
+  <li><strong>Um minuto conta.</strong> Em 25 mil pessoas que não faziam exercício formal, três a quatro rajadas diárias de esforço vigoroso de até um ou dois minutos (subir escada depressa, correr para o ônibus) vieram associadas a mortalidade bem menor.</li>
+</ul>
+<div class="nota"><strong>Como ler esses números.</strong> Quase todos vêm de estudos observacionais: pessoas mais saudáveis se movem mais, e não só o contrário. Os tamanhos de efeito estão provavelmente inflados. O sentido, porém, é consistente em dezenas de coortes e apoiado por ensaios de treino que medem pressão, glicose, força e fôlego. Use os números como direção, não como promessa.</div>
+<div class="nota"><strong>O que este manual entrega:</strong> um método para sair do zero com segurança, critérios para progredir, programas prontos para casa e academia, e três calculadoras. Não substitui avaliação médica, fisioterapia ou acompanhamento de um profissional de educação física. Se você tem doença cardíaca, pressão descontrolada, diabetes, está grávida ou sente algum dos sinais da seção 13, procure avaliação antes de começar.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-corpo-se-adapta"><span class="n">01</span>Como o corpo se adapta</h2>
+<p>O corpo não melhora durante o treino. Ele melhora depois, ao se reconstruir um pouco acima do nível anterior para suportar o mesmo esforço com menos custo. Todo o método deriva desse ciclo.</p>
+<h3 id="s-o-ciclo-estimulo-recuperacao-adaptacao">O ciclo estímulo, recuperação, adaptação</h3>
+<ol>
+  <li><strong>Estímulo.</strong> Um esforço acima do habitual gera fadiga e sinaliza que a capacidade atual não basta.</li>
+  <li><strong>Recuperação.</strong> Com sono, comida e tempo, o corpo repara e repõe.</li>
+  <li><strong>Adaptação.</strong> A capacidade volta um pouco acima do ponto de partida.</li>
+  <li><strong>Novo estímulo.</strong> Se o próximo esforço for igual, a adaptação estaciona. Se for um pouco maior, o ciclo continua.</li>
+</ol>
+<p>Estímulo fraco demais não sinaliza nada. Estímulo forte demais, ou sem recuperação, acumula fadiga mais depressa do que adaptação. O trabalho é ficar na faixa do meio por anos.</p>
+<h3 id="s-o-que-muda-em-cada-sistema">O que muda em cada sistema</h3>
+<div class="rolar"><table>
+<tr><th>Sistema</th><th>O que o treino muda</th><th>Em quanto tempo se percebe</th></tr>
+<tr><td>Nervoso</td><td>Coordenação e recrutamento das fibras; você fica mais forte antes de ganhar músculo</td><td>2 a 4 semanas</td></tr>
+<tr><td>Coração e sangue</td><td>O coração bombeia mais por batida; a frequência de repouso cai</td><td>3 a 6 semanas</td></tr>
+<tr><td>Músculo (energia)</td><td>Mais mitocôndrias e capilares; cansa menos no mesmo ritmo</td><td>4 a 8 semanas</td></tr>
+<tr><td>Músculo (tamanho)</td><td>Fibras mais espessas</td><td>6 a 12 semanas para ser visível</td></tr>
+<tr><td>Tendão e osso</td><td>Mais rigidez e densidade</td><td>Meses; é o sistema mais lento</td></tr>
+</table></div>
+<div class="nota"><strong>A consequência mais importante.</strong> Músculo e fôlego melhoram em semanas; tendão e articulação levam meses. Quem progride no ritmo em que se sente capaz costuma se lesionar entre a quarta e a décima semana, quando o motor já ficou mais forte do que o chassi. Daí a regra de aumentos pequenos. Os prazos da tabela são referências gerais e variam muito entre pessoas.</div>
+<h3 id="s-quatro-leis-do-treino">Quatro leis do treino</h3>
+<ul>
+  <li><strong>Sobrecarga.</strong> Só há adaptação quando o esforço supera o habitual.</li>
+  <li><strong>Especificidade.</strong> O corpo se adapta ao que foi pedido. Correr melhora a corrida; agachar melhora o agachamento. A transferência existe, mas é parcial.</li>
+  <li><strong>Reversibilidade.</strong> O que não é usado se perde. O fôlego cai em poucas semanas de parada; a força demora mais, e o que foi ganho volta mais depressa na retomada.</li>
+  <li><strong>Individualidade.</strong> A mesma dose produz respostas diferentes. Compare-se com você de três meses atrás.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Constância vence intensidade.</strong> Três treinos médios por semana durante um ano superam qualquer mês heroico. Planeje a dose que você faria em uma semana ruim.</li>
+  <li><strong>Comece abaixo do que aguenta.</strong> As duas primeiras semanas servem para aprender o movimento e criar o horário. Terminar querendo mais é o sinal certo.</li>
+  <li><strong>Progrida uma variável por vez.</strong> Mais tempo, ou mais carga, ou mais frequência. Nunca as três na mesma semana.</li>
+  <li><strong>Treine as quatro capacidades.</strong> Fôlego, força, mobilidade e equilíbrio. A que você evita é em geral a que mais limita.</li>
+  <li><strong>A maior parte fácil, uma pequena parte difícil.</strong> No fôlego, muito volume leve e pouco volume forte. Na força, poucas séries bem feitas perto do limite.</li>
+  <li><strong>Recuperação faz parte do treino.</strong> Sono curto e comida insuficiente transformam estímulo em desgaste.</li>
+  <li><strong>Meça pouco e sempre.</strong> Três ou quatro números acompanhados por meses dizem mais do que a sensação do dia.</li>
+</ol>
+</section>
+
+<section id="partida">
+<h2 id="s-03-ponto-de-partida-e-seguranca"><span class="n">03</span>Ponto de partida e segurança</h2>
+<h3 id="s-antes-de-comecar-triagem-de-dois-minutos">Antes de começar: triagem de dois minutos</h3>
+<p>Procure avaliação médica antes de iniciar esforço vigoroso se qualquer item abaixo for verdadeiro:</p>
+<ul>
+  <li>Dor, aperto ou pressão no peito ao esforço ou em repouso.</li>
+  <li>Falta de ar desproporcional, desmaio ou tontura ao se esforçar.</li>
+  <li>Palpitações frequentes ou coração irregular.</li>
+  <li>Doença cardíaca, renal ou metabólica conhecida; pressão alta sem controle.</li>
+  <li>Parente de primeiro grau com morte súbita ou doença cardíaca precoce.</li>
+  <li>Gravidez, pós-operatório recente ou dor articular que piora com movimento.</li>
+</ul>
+<p>Sem nenhum desses itens, caminhar e fazer exercícios leves com o peso do corpo é seguro para quase todo adulto. O risco de ficar parado é maior do que o de começar devagar.</p>
+<h3 id="s-linha-de-base-seis-medidas">Linha de base: seis medidas</h3>
+<p>Meça uma vez agora e repita a cada seis semanas. Anote data e valor.</p>
+<div class="rolar"><table>
+<tr><th>Medida</th><th>Como fazer</th><th>O que mostra</th></tr>
+<tr><td>Frequência cardíaca de repouso</td><td>Ao acordar, deitado, conte os batimentos por 60 segundos. Média de três manhãs</td><td>Condicionamento geral e recuperação</td></tr>
+<tr><td>Passos por dia</td><td>Média de sete dias no celular ou relógio, sem mudar a rotina</td><td>Movimento de base</td></tr>
+<tr><td>Caminhada de 1,6 km</td><td>Em terreno plano, o mais rápido que conseguir andando. Anote tempo e batimento ao final</td><td>Fôlego</td></tr>
+<tr><td>Sentar e levantar em 30 s</td><td>Cadeira firme, braços cruzados no peito. Conte as subidas completas</td><td>Força de pernas</td></tr>
+<tr><td>Flexões</td><td>Máximo com boa forma, sem pausa. Se necessário, com as mãos em um banco</td><td>Força de empurrar</td></tr>
+<tr><td>Equilíbrio em um pé</td><td>Descalço, olhos abertos, mãos na cintura. Tempo até apoiar o outro pé, máximo 60 s</td><td>Equilíbrio</td></tr>
+</table></div>
+<div class="nota"><strong>Por que não começar pelo peso na balança.</strong> O peso muda devagar, oscila com água e sal e não distingue gordura de músculo. Nas primeiras semanas, os números que respondem são os da tabela. Se o peso importa para você, meça também a cintura na altura do umbigo, uma vez por semana, sempre no mesmo horário.</div>
+</section>
+
+<section id="movimento">
+<h2 id="s-04-movimento-diario"><span class="n">04</span>Movimento diário</h2>
+<p>Treinar uma hora e passar as outras quinze sentado deixa muito benefício na mesa. O movimento espalhado ao longo do dia é a primeira camada, e a mais barata.</p>
+<h3 id="s-passos">Passos</h3>
+<ul>
+  <li><strong>Descubra a sua média</strong> antes de definir meta. Muita gente de escritório está entre 2.000 e 4.000.</li>
+  <li><strong>Suba 1.000 por dia a cada semana</strong> até chegar a 7.000. Mil passos são cerca de dez minutos de caminhada.</li>
+  <li><strong>Depois de 7.000, mais é opcional.</strong> A meta de 10.000 nasceu de uma campanha publicitária, não de um estudo. Não faz mal; apenas não é o limite mínimo.</li>
+  <li><strong>Âncoras que funcionam:</strong> dez minutos depois de cada refeição, ligações andando, descer um ponto antes, estacionar longe, escada até o terceiro andar.</li>
+</ul>
+<h3 id="s-tempo-sentado">Tempo sentado</h3>
+<p>Uma análise com mais de um milhão de pessoas indicou que sentar mais de oito horas por dia vem associado a maior mortalidade, e que 60 a 75 minutos diários de atividade moderada eliminavam essa associação. Quase ninguém faz tanto, então as duas frentes importam: mover-se mais e interromper o tempo sentado.</p>
+<ul>
+  <li>Levante a cada 30 a 60 minutos por dois ou três minutos. Use a ida ao banheiro, a água, o café.</li>
+  <li>Em pé parado não substitui andar. A mesa regulável ajuda a variar a postura; o benefício vem do movimento.</li>
+  <li>Tempo de tela no sofá à noite conta dobrado: soma-se ao do trabalho e vem acompanhado de beliscar.</li>
+</ul>
+<h3 id="s-rajadas-de-um-minuto">Rajadas de um minuto</h3>
+<p>Quando a vida oferecer um esforço curto, faça com vontade: suba a escada depressa, carregue as compras em uma viagem só, ande forte até o carro. Três ou quatro vezes por dia, até ficar ofegante por um minuto. Isso não substitui treino, mas é o melhor retorno por minuto para quem hoje não faz nada.</p>
+</section>
+
+<section id="base">
+<h2 id="s-05-folego-a-base-aerobica"><span class="n">05</span>Fôlego: a base aeróbica</h2>
+<p>A recomendação da Organização Mundial da Saúde para adultos é de 150 a 300 minutos semanais de atividade aeróbica moderada, ou 75 a 150 de vigorosa, ou uma combinação. Um minuto vigoroso vale por dois moderados.</p>
+<h3 id="s-como-saber-a-intensidade-sem-aparelho">Como saber a intensidade sem aparelho</h3>
+<div class="rolar"><table>
+<tr><th>Intensidade</th><th>Teste da fala</th><th>Esforço percebido (0 a 10)</th><th>Exemplos</th></tr>
+<tr><td>Leve</td><td>Dá para cantar</td><td>1 a 3</td><td>Caminhar passeando</td></tr>
+<tr><td>Moderada</td><td>Dá para conversar em frases completas, mas não cantar</td><td>4 a 5</td><td>Caminhada rápida, pedalar no plano, nadar tranquilo</td></tr>
+<tr><td>Vigorosa</td><td>Só frases curtas</td><td>6 a 8</td><td>Corrida, subida, pedal forte</td></tr>
+<tr><td>Máxima</td><td>Não dá para falar</td><td>9 a 10</td><td>Tiros curtos</td></tr>
+</table></div>
+<h3 id="s-a-base-ritmo-de-conversa">A base: ritmo de conversa</h3>
+<p>A maior parte do seu volume aeróbico deve ficar na intensidade moderada baixa, em que você respira pelo nariz ou conversa sem pausar. É o ritmo que constrói a máquina (coração, capilares, mitocôndrias) com pouco desgaste, e por isso pode ser repetido muitas vezes.</p>
+<ul>
+  <li><strong>Erro comum:</strong> fazer todo treino em ritmo "meio forte". Cansa como treino difícil e rende como treino fácil.</li>
+  <li><strong>Modalidade:</strong> a que você fará por anos. Caminhada rápida, corrida leve, bicicleta, natação, remo, dança. Para quem está acima do peso ou com dor no joelho, bicicleta, elíptico e água poupam as articulações.</li>
+  <li><strong>Progressão:</strong> aumente o tempo total da semana em cerca de 10% por vez e fique duas semanas em cada degrau.</li>
+</ul>
+<h3 id="s-do-zero-a-corrida-continua">Do zero à corrida contínua</h3>
+<p>Para quem quer correr: três sessões por semana, com dia de intervalo. Avance de estágio só quando o atual estiver confortável.</p>
+<div class="rolar"><table>
+<tr><th>Estágio</th><th>Sessão (repetir o bloco)</th><th>Total</th></tr>
+<tr><td>1</td><td>1 min trote + 2 min caminhada, 8 vezes</td><td>24 min</td></tr>
+<tr><td>2</td><td>2 min trote + 2 min caminhada, 6 vezes</td><td>24 min</td></tr>
+<tr><td>3</td><td>3 min trote + 1 min caminhada, 6 vezes</td><td>24 min</td></tr>
+<tr><td>4</td><td>5 min trote + 1 min caminhada, 4 vezes</td><td>24 min</td></tr>
+<tr><td>5</td><td>10 min trote + 1 min caminhada, 2 vezes</td><td>22 min</td></tr>
+<tr><td>6</td><td>20 a 25 min de trote contínuo</td><td>25 min</td></tr>
+</table></div>
+<p>O trote deve ser lento a ponto de parecer ridículo. Se não consegue falar, está rápido demais.</p>
+</section>
+
+<section id="intenso">
+<h2 id="s-06-folego-o-trabalho-intenso"><span class="n">06</span>Fôlego: o trabalho intenso</h2>
+<p>Esforço forte em blocos curtos eleva o teto do seu fôlego mais depressa do que o ritmo leve sozinho. Em pessoas que já têm base, intervalos intensos costumam render um pouco mais de capacidade aeróbica por minuto treinado. O preço é mais desgaste, por isso a dose é pequena.</p>
+<h3 id="s-regras">Regras</h3>
+<ul>
+  <li>Só depois de quatro a seis semanas de base regular.</li>
+  <li>Uma sessão por semana; duas, no máximo, para quem já treina há meses.</li>
+  <li>Sempre com dez minutos de aquecimento progressivo e cinco de volta à calma.</li>
+  <li>De preferência em modalidade de baixo impacto no início: bicicleta, subida andando, remo, elíptico.</li>
+</ul>
+<h3 id="s-tres-formatos-do-mais-suave-ao-mais-duro">Três formatos, do mais suave ao mais duro</h3>
+<div class="rolar"><table>
+<tr><th>Formato</th><th>Estrutura</th><th>Esforço no bloco</th><th>Para quem</th></tr>
+<tr><td>Subidas</td><td>6 a 8 vezes: 1 min subindo forte, descer caminhando</td><td>7 de 10</td><td>Primeiro contato com intensidade</td></tr>
+<tr><td>Blocos longos</td><td>4 vezes: 4 min forte, 3 min leve</td><td>8 de 10, frases curtas</td><td>Quem já sustenta 30 min contínuos</td></tr>
+<tr><td>Tiros curtos</td><td>8 a 10 vezes: 30 s muito forte, 90 s leve</td><td>9 de 10</td><td>Quem já treina há meses e não tem restrição</td></tr>
+</table></div>
+<div class="nota"><strong>Distribuição semanal.</strong> Uma referência prática usada por treinadores de resistência é cerca de quatro quintos do tempo em ritmo fácil e um quinto em ritmo forte. Para quem treina três vezes por semana, isso significa dois treinos leves e um com blocos intensos.</div>
+</section>
+
+<section id="forca">
+<h2 id="s-07-forca-fundamentos"><span class="n">07</span>Força: fundamentos</h2>
+<p>A OMS recomenda atividades de fortalecimento para todos os grandes grupos musculares em dois ou mais dias por semana. Força protege articulações, mantém a autonomia na velhice, melhora o controle da glicose e torna tudo o mais fácil. A partir da meia-idade se perde massa muscular a cada década sem treino, e o treino de força é o que freia essa perda.</p>
+<h3 id="s-seis-padroes-de-movimento">Seis padrões de movimento</h3>
+<p>Um programa completo cobre os seis. Um exercício de cada já forma um treino.</p>
+<div class="rolar"><table>
+<tr><th>Padrão</th><th>Em casa</th><th>Na academia</th></tr>
+<tr><td>Agachar</td><td>Agachamento na cadeira, agachamento livre, afundo</td><td>Agachamento com barra ou halter, leg press</td></tr>
+<tr><td>Dobrar o quadril</td><td>Ponte de glúteos, levantamento com mochila</td><td>Levantamento terra, terra romeno, mesa flexora</td></tr>
+<tr><td>Empurrar na horizontal</td><td>Flexão inclinada, flexão no chão</td><td>Supino, supino com halteres</td></tr>
+<tr><td>Empurrar para cima</td><td>Flexão com quadril alto, desenvolvimento com garrafões</td><td>Desenvolvimento com halteres ou barra</td></tr>
+<tr><td>Puxar</td><td>Remada com mochila, remada invertida sob a mesa, elástico</td><td>Remada, puxada alta, barra fixa</td></tr>
+<tr><td>Estabilizar e carregar</td><td>Prancha, prancha lateral, andar com sacolas pesadas</td><td>Caminhada do fazendeiro, prancha com carga</td></tr>
+</table></div>
+<h3 id="s-as-variaveis-que-importam">As variáveis que importam</h3>
+<ul>
+  <li><strong>Esforço.</strong> A série precisa terminar perto do limite: quando você sente que faria só mais uma a três repetições com boa forma. Séries que acabam com muita folga quase não sinalizam nada. Ir até a falha total em todas as séries não é necessário e aumenta o desgaste.</li>
+  <li><strong>Repetições.</strong> Cargas leves e pesadas constroem músculo de forma parecida quando a série chega perto do limite. Para força máxima, cargas mais pesadas rendem mais. Faixa prática: 6 a 15 repetições; 8 a 12 para a maioria dos exercícios.</li>
+  <li><strong>Volume.</strong> Séries difíceis por grupo muscular por semana. Uma meta-análise de 15 estudos mostrou relação graduada: mais séries, mais ganho de massa, com retornos decrescentes. Análises mais recentes sugerem que cerca de quatro séries semanais por grupo já produzem ganho mensurável. Comece por aí; a faixa de cinco a dez cobre a maior parte do benefício.</li>
+  <li><strong>Frequência.</strong> Cada grupo duas vezes por semana distribui melhor o volume. Dois treinos de corpo inteiro resolvem.</li>
+  <li><strong>Descanso entre séries.</strong> Um a dois minutos em exercícios pequenos; dois a três em agachamento, terra e supino. Descanso curto demais reduz a carga e o estímulo.</li>
+  <li><strong>Amplitude e ritmo.</strong> Movimento completo e controlado, cerca de dois segundos para descer. Não use embalo.</li>
+</ul>
+<h3 id="s-progressao-dupla">Progressão dupla</h3>
+<p>É a regra mais simples para saber quando aumentar a carga.</p>
+<ol>
+  <li>Escolha uma faixa de repetições, por exemplo 8 a 12.</li>
+  <li>Comece com uma carga que permita 8 em todas as séries, com uma ou duas de folga.</li>
+  <li>A cada treino, tente somar uma repetição em alguma série.</li>
+  <li>Quando todas as séries chegarem a 12, suba a carga no menor incremento disponível e volte para 8.</li>
+</ol>
+<p>Com o peso do corpo, a "carga" sobe ao trocar por uma variação mais difícil: flexão inclinada, depois no chão, depois com os pés elevados.</p>
+</section>
+
+<section id="programas">
+<h2 id="s-08-forca-programas-prontos"><span class="n">08</span>Força: programas prontos</h2>
+<h3 id="s-programa-a-em-casa-sem-equipamento-2-a-3-vezes">Programa A: em casa, sem equipamento (2 a 3 vezes por semana, 25 min)</h3>
+<div class="rolar"><table>
+<tr><th>Exercício</th><th>Séries × repetições</th><th>Progressão</th></tr>
+<tr><td>Agachamento na cadeira</td><td>3 × 8 a 15</td><td>Sem cadeira; depois com mochila; depois afundo</td></tr>
+<tr><td>Flexão inclinada (mãos na bancada)</td><td>3 × 6 a 12</td><td>Mãos mais baixas; chão; pés elevados</td></tr>
+<tr><td>Ponte de glúteos</td><td>3 × 10 a 15</td><td>Uma perna; com mochila no quadril</td></tr>
+<tr><td>Remada com mochila</td><td>3 × 8 a 12 por lado</td><td>Mais livros na mochila; remada invertida sob a mesa</td></tr>
+<tr><td>Prancha</td><td>3 × 20 a 45 s</td><td>Prancha lateral; prancha com um pé elevado</td></tr>
+</table></div>
+<h3 id="s-programa-b-academia-corpo-inteiro-2-a-3-vezes">Programa B: academia, corpo inteiro (2 a 3 vezes por semana, 45 min)</h3>
+<div class="rolar"><table>
+<tr><th>Exercício</th><th>Séries × repetições</th><th>Observação</th></tr>
+<tr><td>Agachamento ou leg press</td><td>3 × 6 a 10</td><td>Primeiro do treino, descansado</td></tr>
+<tr><td>Supino com halteres</td><td>3 × 8 a 12</td><td>Halteres pedem menos da articulação do ombro</td></tr>
+<tr><td>Remada sentada ou curvada</td><td>3 × 8 a 12</td><td>Segure um segundo no fim da puxada</td></tr>
+<tr><td>Terra romeno</td><td>2 a 3 × 8 a 12</td><td>Coluna neutra, quadril para trás</td></tr>
+<tr><td>Desenvolvimento com halteres</td><td>2 × 8 a 12</td><td>Sentado, se a lombar reclamar</td></tr>
+<tr><td>Puxada alta</td><td>2 × 8 a 12</td><td>Troque por barra fixa quando possível</td></tr>
+<tr><td>Prancha ou caminhada com carga</td><td>2 × 30 a 45 s</td><td>Fecha o treino</td></tr>
+</table></div>
+<h3 id="s-programa-c-quatro-dias-superior-e-inferior">Programa C: quatro dias, superior e inferior</h3>
+<p>Para quem completou três meses do programa B sem falhar semanas. Segunda e quinta: membros inferiores (agachamento, terra romeno, afundo, panturrilha, prancha). Terça e sexta: superiores (supino, remada, desenvolvimento, puxada, um exercício de bíceps e um de tríceps). Três séries de cada, mesma regra de progressão.</p>
+<h3 id="s-programa-minimo-dez-minutos">Programa mínimo: dez minutos</h3>
+<p>Para a semana em que nada cabe. Um circuito, três voltas, descanso de um minuto entre voltas: 10 agachamentos, 8 flexões na variação que você domina, 10 remadas com mochila por lado, 30 segundos de prancha. Manter o hábito vivo vale mais do que o estímulo do dia.</p>
+<h3 id="s-aquecimento">Aquecimento</h3>
+<p>Cinco minutos de movimento leve que aqueça o corpo, depois uma ou duas séries do primeiro exercício com metade da carga. Alongamento parado longo antes do treino de força não ajuda e pode reduzir um pouco o rendimento; deixe para depois.</p>
+</section>
+
+<section id="tecnica">
+<h2 id="s-09-tecnica-dos-movimentos-basicos"><span class="n">09</span>Técnica dos movimentos básicos</h2>
+<p>Técnica boa é a que carrega o músculo certo sem dor na articulação. Filme-se de lado uma vez por mês: o vídeo mostra o que a sensação esconde.</p>
+<h3 id="s-agachamento">Agachamento</h3>
+<ul>
+  <li>Pés na largura dos ombros, pontas levemente para fora.</li>
+  <li>Inicie levando o quadril para trás e para baixo, como ao sentar.</li>
+  <li>Joelhos acompanham a direção dos pés e não caem para dentro.</li>
+  <li>Calcanhar no chão o tempo todo; peito aberto; desça até onde a coluna se mantém firme.</li>
+</ul>
+<h3 id="s-dobrar-o-quadril-terra-e-variacoes">Dobrar o quadril (terra e variações)</h3>
+<ul>
+  <li>Joelhos pouco flexionados; o movimento é do quadril indo para trás.</li>
+  <li>Coluna neutra do começo ao fim: nem arredondada, nem arqueada demais.</li>
+  <li>Carga perto do corpo, raspando a perna.</li>
+  <li>Suba empurrando o chão e contraindo os glúteos, sem jogar o tronco para trás no final.</li>
+</ul>
+<h3 id="s-flexao">Flexão</h3>
+<ul>
+  <li>Mãos um pouco mais abertas que os ombros; corpo em linha da cabeça ao calcanhar.</li>
+  <li>Cotovelos a cerca de 45 graus do tronco, não abertos em cruz.</li>
+  <li>Peito quase toca o apoio; suba sem deixar o quadril cair.</li>
+  <li>Se o quadril cede, a variação está difícil demais: eleve as mãos.</li>
+</ul>
+<h3 id="s-remada">Remada</h3>
+<ul>
+  <li>Tronco firme; puxe o cotovelo para trás, em direção ao quadril.</li>
+  <li>Aproxime as escápulas no final e segure um instante.</li>
+  <li>Não use o tronco como embalo.</li>
+</ul>
+<h3 id="s-prancha">Prancha</h3>
+<ul>
+  <li>Cotovelos sob os ombros; corpo em linha; glúteos e abdômen contraídos.</li>
+  <li>Quando o quadril começa a descer, a série acabou. Vinte segundos bem feitos valem mais que um minuto torto.</li>
+</ul>
+<h3 id="s-respiracao-e-firmeza-do-tronco">Respiração e firmeza do tronco</h3>
+<p>Em exercícios leves, solte o ar na fase de esforço. Em cargas altas, inspire antes de descer, firme o abdômen como se fosse receber um empurrão e solte o ar ao passar do ponto mais difícil. Quem tem pressão alta deve evitar prender o ar por tempo prolongado.</p>
+</section>
+
+<section id="mobilidade">
+<h2 id="s-10-mobilidade-e-equilibrio"><span class="n">10</span>Mobilidade e equilíbrio</h2>
+<p>Mobilidade é conseguir usar a amplitude da articulação com controle. A melhor forma de mantê-la é treinar força em amplitude completa. Alongamento ajuda quando uma restrição específica impede um movimento.</p>
+<h3 id="s-rotina-de-oito-minutos-diaria-ou-depois-do-tre">Rotina de oito minutos (diária ou depois do treino)</h3>
+<div class="rolar"><table>
+<tr><th>Movimento</th><th>Dose</th><th>Alvo</th></tr>
+<tr><td>Gato e vaca, de quatro apoios</td><td>10 ciclos lentos</td><td>Coluna inteira</td></tr>
+<tr><td>Rotação torácica deitado de lado</td><td>8 por lado</td><td>Parte alta das costas, rígida em quem digita</td></tr>
+<tr><td>Alongamento do flexor do quadril, ajoelhado</td><td>45 s por lado</td><td>Frente do quadril, encurtada por sentar</td></tr>
+<tr><td>Agachamento profundo segurando em um apoio</td><td>60 s, em pausas</td><td>Tornozelo, joelho, quadril</td></tr>
+<tr><td>Posterior da coxa, deitado com a perna estendida</td><td>45 s por lado</td><td>Parte de trás da coxa</td></tr>
+<tr><td>Pendurar-se na barra ou alongar peitoral na porta</td><td>30 a 45 s</td><td>Ombros e peito</td></tr>
+</table></div>
+<h3 id="s-equilibrio">Equilíbrio</h3>
+<p>Equilíbrio se perde sem aviso e é o que mais previne quedas na velhice. Para idosos, a OMS recomenda atividades de equilíbrio e força funcional em três ou mais dias por semana. Para os demais, um minuto por dia já mantém.</p>
+<ul>
+  <li>Escovar os dentes em um pé só, trocando na metade.</li>
+  <li>Progressão: olhos fechados; sobre uma almofada; movendo a cabeça.</li>
+  <li>Andar em linha reta, calcanhar encostando na ponta do outro pé, dez passos para frente e dez de costas.</li>
+</ul>
+<div class="nota"><strong>O que o alongamento não faz.</strong> As revisões disponíveis não mostram que alongar antes ou depois do exercício reduza de forma relevante a dor muscular dos dias seguintes. Ele aumenta a amplitude e pode ser agradável, o que já justifica fazer.</div>
+</section>
+
+<section id="recuperacao">
+<h2 id="s-11-recuperacao"><span class="n">11</span>Recuperação</h2>
+<ul>
+  <li><strong>Sono.</strong> É a principal ferramenta. Noites curtas pioram o rendimento, aumentam a percepção de esforço e aparecem associadas a mais lesões. Em semana de sono ruim, mantenha a frequência e corte o volume pela metade.</li>
+  <li><strong>Intervalo entre treinos.</strong> Cerca de 48 horas antes de repetir o mesmo grupo muscular com esforço alto. Caminhada e treino leve podem ser diários.</li>
+  <li><strong>Dor muscular tardia.</strong> Aparece de 24 a 72 horas depois de um estímulo novo, some em poucos dias e diminui muito a partir da terceira semana. Não é medida de qualidade do treino. Movimento leve alivia mais do que repouso total.</li>
+  <li><strong>Semana de alívio.</strong> A cada seis a oito semanas, ou quando os números caírem por dois treinos seguidos, faça uma semana com metade das séries e a mesma carga. É uma referência prática; ajuste ao seu corpo.</li>
+  <li><strong>Estresse da vida conta.</strong> Prazo apertado, pouco sono e treino duro usam o mesmo orçamento de recuperação.</li>
+</ul>
+<h3 id="s-sinais-de-que-a-dose-passou-do-ponto">Sinais de que a dose passou do ponto</h3>
+<ul>
+  <li>Frequência de repouso cinco ou mais batimentos acima da sua média por vários dias.</li>
+  <li>Desempenho caindo por mais de uma semana.</li>
+  <li>Sono pior, irritação, falta de vontade de treinar que não é comum em você.</li>
+  <li>Dores articulares que não cedem em dois ou três dias.</li>
+</ul>
+<p>Resposta: uma semana de volume reduzido, sono priorizado e comida suficiente. Se persistir, procure avaliação.</p>
+</section>
+
+<section id="comida">
+<h2 id="s-12-comer-para-treinar"><span class="n">12</span>Comer para treinar</h2>
+<p>Este manual não é de nutrição. O que segue é o mínimo que sustenta o treino.</p>
+<h3 id="s-proteina">Proteína</h3>
+<p>Uma meta-análise de 49 ensaios com 1.863 participantes mostrou que suplementar proteína aumenta os ganhos de força e massa do treino de força, com efeito pequeno, e que acima de cerca de 1,6 g por quilo de peso por dia não houve ganho adicional de massa magra. A fonte e o horário não fizeram diferença relevante.</p>
+<ul>
+  <li><strong>Referência prática:</strong> entre 1,2 e 1,6 g por quilo por dia para quem treina força. Para 70 kg, de 84 a 112 g.</li>
+  <li><strong>Como chegar:</strong> uma porção de proteína do tamanho da palma da mão em cada refeição (carne, frango, peixe, ovos, laticínios, feijão com arroz, tofu).</li>
+  <li><strong>Suplemento</strong> é conveniência, não necessidade. Serve quando a comida não alcança a meta.</li>
+  <li>Quem tem doença renal deve definir a quantidade com o médico.</li>
+</ul>
+<h3 id="s-energia-e-peso">Energia e peso</h3>
+<ul>
+  <li>Exercício sozinho emagrece pouco; ele muda principalmente a composição do corpo, a saúde metabólica e a manutenção do peso perdido. A perda de gordura depende sobretudo da alimentação.</li>
+  <li>Déficit grande com treino duro derruba o rendimento e a massa muscular. Se o objetivo é perder gordura, reduza a comida com moderação e mantenha a força e a proteína.</li>
+  <li>Não existe queima localizada: abdominais fortalecem o abdômen, mas a gordura sai do corpo todo.</li>
+</ul>
+<h3 id="s-antes-durante-e-depois">Antes, durante e depois</h3>
+<ul>
+  <li><strong>Antes:</strong> uma refeição normal de duas a três horas antes, ou um lanche leve com carboidrato até uma hora antes, se treinar em jejum lhe faz mal.</li>
+  <li><strong>Durante:</strong> água conforme a sede em sessões de até uma hora. Em treinos longos no calor, reponha líquido e sal.</li>
+  <li><strong>Depois:</strong> a próxima refeição habitual, com proteína. A "janela" de minutos após o treino tem importância pequena diante do total do dia.</li>
+</ul>
+<h3 id="s-suplementos-com-evidencia-razoavel">Suplementos com evidência razoável</h3>
+<div class="rolar"><table>
+<tr><th>Suplemento</th><th>Para quê</th><th>Dose usual</th><th>Ressalva</th></tr>
+<tr><td>Creatina monoidratada</td><td>Esforços curtos e repetidos; ganho de força e massa com treino</td><td>3 a 5 g por dia, em qualquer horário</td><td>Pode elevar o peso por retenção de água no músculo. Doença renal: só com orientação</td></tr>
+<tr><td>Cafeína</td><td>Rendimento e percepção de esforço</td><td>Um café forte 30 a 60 min antes</td><td>Atrapalha o sono se tomada à tarde; piora ansiedade em quem é sensível</td></tr>
+<tr><td>Proteína em pó</td><td>Atingir a meta diária</td><td>Conforme a falta</td><td>Só completa a comida</td></tr>
+</table></div>
+<p>O restante das prateleiras (queimadores de gordura, aminoácidos isolados, pré-treinos com muitos ingredientes) tem evidência fraca ou nenhuma para quem come razoavelmente.</p>
+</section>
+
+<section id="dor">
+<h2 id="s-13-dor-lesao-e-sinais-de-alerta"><span class="n">13</span>Dor, lesão e sinais de alerta</h2>
+<h3 id="s-pare-e-procure-atendimento-imediato">Pare e procure atendimento imediato</h3>
+<ul>
+  <li>Dor, aperto ou pressão no peito, que pode irradiar para braço, mandíbula ou costas.</li>
+  <li>Falta de ar intensa e fora do padrão do esforço.</li>
+  <li>Tontura forte, quase desmaio ou desmaio.</li>
+  <li>Batimento muito irregular ou disparado sem motivo.</li>
+  <li>Fraqueza súbita de um lado do corpo, fala enrolada, perda de visão.</li>
+  <li>Dor muscular extrema com urina escura depois de esforço muito acima do habitual.</li>
+</ul>
+<h3 id="s-dor-boa-e-dor-ruim">Dor boa e dor ruim</h3>
+<div class="rolar"><table>
+<tr><th></th><th>Esperada</th><th>Sinal de problema</th></tr>
+<tr><td>Onde</td><td>No meio do músculo, dos dois lados</td><td>Na articulação, no tendão, em um ponto só, de um lado</td></tr>
+<tr><td>Como</td><td>Queimação durante a série; peso e rigidez depois</td><td>Pontada, fisgada, choque, formigamento</td></tr>
+<tr><td>Quando</td><td>Some em dois ou três dias</td><td>Piora a cada treino, aparece à noite ou em repouso</td></tr>
+<tr><td>Efeito</td><td>Melhora ao aquecer</td><td>Faz você mudar o jeito de se mover</td></tr>
+</table></div>
+<h3 id="s-regra-do-semaforo-durante-o-exercicio">Regra do semáforo durante o exercício</h3>
+<ul>
+  <li><strong>Verde, dor de 0 a 3 em 10:</strong> siga.</li>
+  <li><strong>Amarelo, 4 a 5:</strong> reduza carga ou amplitude, ou troque a variação. Se voltar ao normal em 24 horas, a dose foi aceitável.</li>
+  <li><strong>Vermelho, 6 ou mais, ou dor aguda:</strong> pare esse exercício no dia.</li>
+</ul>
+<p>É uma referência prática usada em reabilitação; um fisioterapeuta ajusta ao seu caso.</p>
+<h3 id="s-quando-algo-incomoda">Quando algo incomoda</h3>
+<ol>
+  <li>Não pare tudo. Treine o que não dói e mantenha a caminhada.</li>
+  <li>Volte um degrau na parte afetada: menos carga, menos amplitude, variação mais fácil.</li>
+  <li>Se não melhorar em duas semanas, ou se limitar o dia a dia, procure avaliação.</li>
+</ol>
+<h3 id="s-como-as-lesoes-por-excesso-acontecem">Como as lesões por excesso acontecem</h3>
+<p>Quase sempre por um salto de carga: dobrar a distância, voltar de férias no ritmo anterior, somar um esporte novo sem tirar nada. A prevenção que funciona é progressão lenta, sono e força. Tênis, palmilhas e alongamento têm papel menor do que se imagina.</p>
+</section>
+
+<section id="rotina">
+<h2 id="s-14-fazer-caber-na-rotina"><span class="n">14</span>Fazer caber na rotina</h2>
+<ul>
+  <li><strong>Horário fixo, decidido antes.</strong> "Terça, quinta e sábado às 7h" funciona. "Quando der" não funciona.</li>
+  <li><strong>Reduza o atrito.</strong> Roupa separada na véspera, academia no caminho, treino em casa para os dias de chuva.</li>
+  <li><strong>Regra de nunca faltar duas vezes.</strong> Perder um treino é normal; o segundo seguido é o começo da parada.</li>
+  <li><strong>Versão mínima sempre disponível.</strong> No dia ruim, faça os dez minutos do programa mínimo. O objetivo é não quebrar a sequência.</li>
+  <li><strong>Registre.</strong> Um caderno ou planilha com data, exercício, carga e repetições. Sem registro não há progressão, só repetição.</li>
+  <li><strong>Companhia e compromisso.</strong> Treinar com alguém, ter aula marcada ou pagar um profissional aumenta muito a presença.</li>
+  <li><strong>Escolha algo de que você goste um pouco.</strong> O melhor treino no papel perde para o segundo melhor que você realmente faz.</li>
+</ul>
+<h3 id="s-semana-modelo-por-tempo-disponivel">Semana modelo por tempo disponível</h3>
+<div class="rolar"><table>
+<tr><th>Tempo por semana</th><th>Distribuição</th></tr>
+<tr><td>1 hora</td><td>2 × 20 min de força em casa + 20 min de caminhada forte; passos diários</td></tr>
+<tr><td>2 horas</td><td>2 × 35 min de força + 2 × 25 min de aeróbico leve</td></tr>
+<tr><td>3 horas</td><td>2 × 45 min de força + 2 × 30 min leve + 1 × 25 min com blocos intensos</td></tr>
+<tr><td>5 horas</td><td>3 × 50 min de força + 2 × 45 min leve + 1 × 35 min intenso + mobilidade diária</td></tr>
+</table></div>
+<p>Força e aeróbico no mesmo dia: faça primeiro o que é prioridade, ou separe por algumas horas. Para saúde geral, a ordem pesa pouco.</p>
+</section>
+
+<section id="sentado">
+<h2 id="s-15-quem-trabalha-sentado"><span class="n">15</span>Quem trabalha sentado</h2>
+<p>Oito a dez horas diante de uma tela produzem um padrão conhecido: quadril encurtado na frente, glúteos pouco usados, parte alta das costas rígida, pescoço projetado e poucos passos.</p>
+<h3 id="s-protocolo-do-dia-de-trabalho">Protocolo do dia de trabalho</h3>
+<ul>
+  <li><strong>A cada 45 a 60 minutos:</strong> dois minutos em pé. Ande, suba um lance de escada ou faça dez agachamentos.</li>
+  <li><strong>Depois do almoço:</strong> dez a quinze minutos de caminhada. Reduz a sonolência da tarde e a elevação da glicose após a refeição.</li>
+  <li><strong>Reuniões por voz:</strong> andando, sempre que não precisar da tela.</li>
+  <li><strong>Fim do expediente:</strong> a rotina de mobilidade de oito minutos, como marca de encerramento.</li>
+</ul>
+<h3 id="s-ajuste-do-posto">Ajuste do posto</h3>
+<ul>
+  <li>Topo da tela na altura dos olhos; distância de um braço.</li>
+  <li>Cotovelos a cerca de 90 graus, punhos neutros, ombros soltos.</li>
+  <li>Pés apoiados; quadril um pouco acima dos joelhos.</li>
+  <li>Não existe postura perfeita. A melhor postura é a próxima: varie com frequência.</li>
+</ul>
+<h3 id="s-tres-compensacoes-para-incluir-no-treino">Três compensações para incluir no treino</h3>
+<ol>
+  <li><strong>Mais puxar do que empurrar.</strong> Uma série a mais de remada para cada série de supino ou flexão.</li>
+  <li><strong>Glúteos e posterior de coxa.</strong> Ponte, terra romeno e afundo.</li>
+  <li><strong>Extensão e rotação da parte alta das costas.</strong> Rotação torácica e pendurar-se na barra.</li>
+</ol>
+<div class="nota"><strong>Dor lombar comum.</strong> A maioria dos episódios melhora em semanas, e manter-se ativo ajuda mais do que repouso na cama. Procure avaliação se a dor desce pela perna com formigamento ou fraqueza, vem com febre, perda de peso sem explicação, alteração para urinar ou evacuar, ou surge depois de queda.</div>
+</section>
+
+<section id="exercicios">
+<h2 id="s-16-testes-e-desafios"><span class="n">16</span>Testes e desafios</h2>
+<p>Faça na ordem. As metas são referências práticas deste guia para um adulto saudável; idade, sexo e histórico mudam os números.</p>
+<div class="ex"><span class="rot">Desafio 1 · Semana de medição</span>
+<p>Sem mudar nada, registre por sete dias os passos e a frequência de repouso ao acordar.</p>
+<p class="meta">Meta: conhecer as duas médias de partida.</p></div>
+<div class="ex"><span class="rot">Desafio 2 · Mil passos a mais</span>
+<p>Some 1.000 passos à sua média a cada semana.</p>
+<p class="meta">Meta: média semanal de 7.000 passos.</p></div>
+<div class="ex"><span class="rot">Desafio 3 · Hora quebrada</span>
+<p>Durante o trabalho, levante por dois minutos a cada hora. Use um alarme na primeira semana.</p>
+<p class="meta">Meta: cinco dias seguidos sem nenhum bloco sentado acima de 60 minutos.</p></div>
+<div class="ex"><span class="rot">Desafio 4 · Trinta minutos de conversa</span>
+<p>Caminhe rápido ou pedale por 30 minutos em ritmo no qual consegue falar frases completas.</p>
+<p class="meta">Meta: três vezes na semana, sem precisar parar.</p></div>
+<div class="ex"><span class="rot">Desafio 5 · Primeiro mês de força</span>
+<p>Faça o programa A ou B duas vezes por semana durante quatro semanas, anotando tudo.</p>
+<p class="meta">Meta: oito treinos em quatro semanas, com pelo menos uma repetição ou carga a mais em cada exercício.</p></div>
+<div class="ex"><span class="rot">Desafio 6 · Sentar e levantar</span>
+<p>Teste de 30 segundos na cadeira, braços cruzados.</p>
+<p class="meta">Meta: 15 ou mais subidas. Avançado: 20.</p></div>
+<div class="ex"><span class="rot">Desafio 7 · Flexões</span>
+<p>Máximo de flexões no chão com corpo em linha e peito quase tocando o solo.</p>
+<p class="meta">Meta: 10 seguidas. Avançado: 25. Se ainda não faz uma, a meta é 10 com as mãos em um banco.</p></div>
+<div class="ex"><span class="rot">Desafio 8 · Prancha e equilíbrio</span>
+<p>Prancha frontal com forma perfeita e equilíbrio em um pé com olhos abertos.</p>
+<p class="meta">Meta: 60 segundos de prancha e 45 segundos em cada pé.</p></div>
+<div class="ex"><span class="rot">Desafio 9 · Pendurar</span>
+<p>Pendure-se em uma barra com as duas mãos, ombros ativos.</p>
+<p class="meta">Meta: 30 segundos. Avançado: 60 segundos ou uma barra fixa completa.</p></div>
+<div class="ex"><span class="rot">Desafio 10 · Vinte e cinco contínuos</span>
+<p>Complete a progressão da seção 05 até trotar 25 minutos sem caminhar.</p>
+<p class="meta">Meta: 25 minutos em ritmo de conversa. Avançado: 5 km contínuos.</p></div>
+<div class="ex"><span class="rot">Desafio 11 · Primeiro treino intenso</span>
+<p>Depois de seis semanas de base, faça o formato de subidas da seção 06.</p>
+<p class="meta">Meta: seis blocos com o último tão rápido quanto o primeiro.</p></div>
+<div class="ex"><span class="rot">Desafio 12 · Doze semanas sem buraco</span>
+<p>Mantenha a semana completa (passos, dois treinos de força, 150 minutos de aeróbico) por doze semanas.</p>
+<p class="meta">Meta: nenhuma semana com menos de dois treinos. Reteste as seis medidas da seção 03 no fim.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-17-tres-ferramentas-interativas"><span class="n">17</span>Três ferramentas interativas</h2>
+<h3 id="s-zonas-de-frequencia-cardiaca">Zonas de frequência cardíaca</h3>
+<p>Estima a frequência máxima pela idade (208 menos 0,7 vezes a idade) e calcula cinco zonas. Com a frequência de repouso, usa a reserva cardíaca, que personaliza melhor. A estimativa pela idade pode errar dez batimentos ou mais; o teste da fala continua sendo o juiz.</p>
+<div class="treino">
+  <div class="linha"><label for="z-idade">Idade (anos)<input id="z-idade" type="number" inputmode="numeric" min="10" max="100" placeholder="35"></label></div>
+  <div class="linha"><label for="z-rep">Frequência de repouso (opcional)<input id="z-rep" type="number" inputmode="numeric" min="30" max="120" placeholder="65"></label></div>
+  <div class="linha"><label for="z-max">Frequência máxima medida (opcional)<input id="z-max" type="number" inputmode="numeric" min="100" max="230" placeholder="deixe vazio para estimar"></label></div>
+  <div class="linha"><button id="z-calc" type="button">Calcular zonas</button></div>
+  <div id="z-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-minha-semana-diante-das-recomendacoes">Minha semana diante das recomendações</h3>
+<p>Compara a sua semana com as faixas da OMS para adultos e com a referência de passos. Um minuto vigoroso conta como dois moderados.</p>
+<div class="treino">
+  <div class="linha"><label for="s-mod">Minutos de atividade moderada na semana<input id="s-mod" type="number" inputmode="numeric" min="0" placeholder="90"></label></div>
+  <div class="linha"><label for="s-vig">Minutos de atividade vigorosa na semana<input id="s-vig" type="number" inputmode="numeric" min="0" placeholder="20"></label></div>
+  <div class="linha"><label for="s-for">Dias com treino de força<input id="s-for" type="number" inputmode="numeric" min="0" max="7" placeholder="2"></label></div>
+  <div class="linha"><label for="s-pas">Média de passos por dia (opcional)<input id="s-pas" type="number" inputmode="numeric" min="0" placeholder="5000"></label></div>
+  <div class="linha"><label for="s-peso">Peso em kg (opcional, para a faixa de proteína)<input id="s-peso" type="number" inputmode="decimal" min="30" max="250" placeholder="70"></label></div>
+  <div class="linha"><button id="s-calc" type="button">Avaliar semana</button></div>
+  <div id="s-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-proxima-carga-progressao-dupla">Próxima carga (progressão dupla)</h3>
+<p>Informe o que fez no último treino de um exercício e receba a indicação para o próximo.</p>
+<div class="treino">
+  <div class="linha"><label for="p-carga">Carga usada em kg (0 para peso do corpo)<input id="p-carga" type="number" inputmode="decimal" min="0" step="0.5" placeholder="20"></label></div>
+  <div class="linha"><label for="p-min">Mínimo da faixa de repetições<input id="p-min" type="number" inputmode="numeric" min="1" max="50" placeholder="8"></label></div>
+  <div class="linha"><label for="p-max">Máximo da faixa de repetições<input id="p-max" type="number" inputmode="numeric" min="1" max="50" placeholder="12"></label></div>
+  <div class="linha"><label for="p-reps">Repetições feitas em cada série, separadas por vírgula<input id="p-reps" type="text" inputmode="text" placeholder="12, 11, 9"></label></div>
+  <div class="linha"><button id="p-calc" type="button">Indicar próximo treino</button></div>
+  <div id="p-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-18-plano-de-6-semanas"><span class="n">18</span>Plano de 6 semanas</h2>
+<p>Para quem parte do zero ou volta depois de muito tempo parado. Quem já treina pode entrar na semana 3.</p>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>Movimento diário</th><th>Fôlego</th><th>Força</th><th>Entrega</th></tr>
+<tr><td>1</td><td>Medir passos e repouso; pausas a cada hora</td><td>3 × 15 min de caminhada rápida</td><td>Aprender os cinco movimentos do programa A, 1 série cada, 2 dias</td><td>Linha de base registrada</td></tr>
+<tr><td>2</td><td>Média + 1.000 passos</td><td>3 × 20 min</td><td>Programa A ou B, 2 séries, 2 dias</td><td>Horários fixos definidos</td></tr>
+<tr><td>3</td><td>Média + 2.000</td><td>3 × 25 min</td><td>3 séries, 2 dias; iniciar progressão dupla</td><td>Caderno de treino em uso</td></tr>
+<tr><td>4</td><td>Média + 3.000 ou 7.000</td><td>2 × 30 min + 1 × 20 min</td><td>3 séries, 2 a 3 dias</td><td>Uma repetição ou carga a mais em cada exercício</td></tr>
+<tr><td>5</td><td>Manter; rajadas de escada</td><td>2 × 30 min + 1 × 40 min</td><td>3 séries, 2 a 3 dias; rotina de mobilidade diária</td><td>150 minutos aeróbicos na semana</td></tr>
+<tr><td>6</td><td>Manter</td><td>2 × 30 min leve + 1 sessão de subidas</td><td>3 séries, 2 a 3 dias</td><td>Reteste das seis medidas</td></tr>
+</table></div>
+<p><strong>Depois da semana 6:</strong> mantenha a estrutura por mais seis semanas antes de aumentar algo. Os próximos degraus, um por vez: terceiro dia de força, sessão longa de 60 minutos, segundo treino intenso.</p>
+</section>
+
+<section id="niveis">
+<h2 id="s-19-niveis"><span class="n">19</span>Níveis</h2>
+<p>Referências práticas deste guia para um adulto saudável, sem distinção fina de idade e sexo. Servem para orientar o próximo passo, não para classificar ninguém.</p>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Movimento</th><th>Fôlego</th><th>Força</th><th>Constância</th></tr>
+<tr><td>0 · Parado</td><td>Menos de 4.000 passos</td><td>Ofega em dois lances de escada</td><td>Não faz flexão no chão</td><td>Nenhuma rotina</td></tr>
+<tr><td>1 · Ativo</td><td>5.000 a 7.000</td><td>30 min de caminhada rápida sem parar</td><td>5 flexões; 12 subidas no teste da cadeira</td><td>4 semanas seguidas</td></tr>
+<tr><td>2 · Em forma</td><td>7.000 ou mais</td><td>150 min por semana; trota 25 min</td><td>10 a 15 flexões; prancha de 60 s; dois treinos semanais</td><td>3 meses</td></tr>
+<tr><td>3 · Forte</td><td>8.000 a 10.000</td><td>5 km contínuos; um treino intenso semanal</td><td>25 flexões; 3 a 5 barras; agacha com carga próxima ao próprio peso</td><td>1 ano</td></tr>
+<tr><td>4 · Fora da curva</td><td>Vida naturalmente ativa</td><td>10 km confortáveis; fôlego muito acima da média da idade</td><td>10 barras; agacha com 1,25 a 1,5 vez o peso corporal; terra com 1,5 a 2 vezes</td><td>Anos, sem lesão recorrente</td></tr>
+</table></div>
+<div class="nota"><strong>Onde está o retorno.</strong> A passagem do nível 0 para o 2 concentra a maior parte do ganho de saúde e leva de três a seis meses. Do 2 ao 4 o ganho é de desempenho, reserva para a velhice e prazer, com custo crescente de tempo.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-20-situacoes-reais"><span class="n">20</span>Situações reais</h2>
+<h3 id="s-nenhum-tempo">Nenhum tempo</h3>
+<p>Programa mínimo de dez minutos, três vezes por semana, mais dez minutos de caminhada após o almoço e escadas com vontade. Isso soma cerca de uma hora semanal e já tira você do grupo de maior risco.</p>
+<h3 id="s-voltando-depois-de-meses-parado">Voltando depois de meses parado</h3>
+<p>Recomece com metade do volume e cerca de dois terços da carga anteriores. O corpo recupera depressa, mas tendões e articulações precisam de três a quatro semanas para acompanhar.</p>
+<h3 id="s-acima-do-peso">Acima do peso</h3>
+<p>Priorize modalidades sem impacto (bicicleta, água, elíptico, caminhada no plano) e treino de força, que é bem tolerado e preserva músculo durante a perda de gordura. A caminhada após as refeições é especialmente útil.</p>
+<h3 id="s-depois-dos-40">Depois dos 40</h3>
+<p>Aquecimento mais longo, progressão mais lenta e mais atenção ao sono. A força passa a ser prioridade, porque é o que mais se perde. Nada no método muda; mudam os prazos.</p>
+<h3 id="s-depois-dos-60">Depois dos 60</h3>
+<p>Força e equilíbrio três vezes por semana, exercícios que simulam o dia a dia (levantar da cadeira, subir degrau, carregar). Cargas desafiadoras continuam indicadas, com supervisão no início. Converse com o médico sobre remédios que afetam batimento e pressão.</p>
+<h3 id="s-viagem-ou-semana-caotica">Viagem ou semana caótica</h3>
+<p>Mantenha a frequência e corte o volume: uma série por exercício no quarto do hotel e caminhadas para se deslocar. Uma semana assim não custa nada; três semanas paradas custam.</p>
+<h3 id="s-resfriado">Resfriado</h3>
+<p>Referência prática: sintomas só do pescoço para cima (nariz, garganta leve) permitem treino leve. Febre, dor no corpo, tosse no peito ou mal-estar pedem repouso, com retorno gradual depois.</p>
+<h3 id="s-dor-no-joelho-ao-agachar">Dor no joelho ao agachar</h3>
+<p>Reduza a amplitude até a faixa sem dor, use a cadeira como limite, fortaleça glúteos e quadríceps com ponte e extensão leve, e volte a descer aos poucos. Se houver inchaço, travamento ou falseio, procure avaliação.</p>
+<h3 id="s-estagnacao">Estagnação</h3>
+<p>Cheque nesta ordem: sono, comida e proteína, registro (você está mesmo tentando progredir?), esforço das séries, e só então o programa. Trocar um exercício por variação parecida e fazer uma semana de alívio costuma destravar.</p>
+<h3 id="s-nao-gosto-de-academia">Não gosto de academia</h3>
+<p>Qualquer coisa que canse os músculos perto do limite serve: calistenia no parque, elásticos, escalada, lutas, natação com palmar, trabalho pesado no quintal. O critério é o esforço.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-21-erros-e-mitos"><span class="n">21</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Erro ou mito</th><th>O que acontece de fato</th><th>O que fazer</th></tr>
+<tr><td>Começar com tudo</td><td>Dor forte, lesão ou desistência na terceira semana</td><td>Começar abaixo do que aguenta e subir aos poucos</td></tr>
+<tr><td>"Sem dor, sem ganho"</td><td>Dor muscular não mede resultado; dor articular é aviso</td><td>Medir progresso por carga, repetições e tempo</td></tr>
+<tr><td>Só aeróbico ou só força</td><td>Cada um cobre o que o outro não cobre</td><td>Os dois, toda semana</td></tr>
+<tr><td>Todo treino em ritmo médio-forte</td><td>Fadiga alta e pouca melhora</td><td>Maior parte leve, pequena parte realmente forte</td></tr>
+<tr><td>Séries longe do limite</td><td>Estímulo insuficiente</td><td>Terminar com uma a três repetições de folga</td></tr>
+<tr><td>Mudar de programa toda semana</td><td>Sem tempo para progredir em nada</td><td>Mesmo programa por 8 a 12 semanas</td></tr>
+<tr><td>Abdominal para perder barriga</td><td>Não há queima localizada</td><td>Alimentação, movimento total e força geral</td></tr>
+<tr><td>"Musculação deixa travado ou grande demais"</td><td>Amplitude completa mantém a mobilidade; ganhar muito volume exige anos de esforço dirigido</td><td>Treinar sem receio</td></tr>
+<tr><td>"Preciso de 10.000 passos"</td><td>O grosso do benefício aparece até cerca de 7.000</td><td>Subir da sua média, mil por vez</td></tr>
+<tr><td>Compensar a semana no sábado</td><td>Concentrar ajuda, mas um salto único de carga machuca</td><td>Se só houver fim de semana, duas sessões moderadas</td></tr>
+<tr><td>Alongar para evitar dor do dia seguinte</td><td>Efeito mínimo sobre a dor tardia</td><td>Progressão gradual e movimento leve</td></tr>
+<tr><td>Treinar para "queimar" o que comeu</td><td>O gasto é pequeno diante da comida e gera relação ruim com o treino</td><td>Treinar para capacidade; ajustar o peso pela alimentação</td></tr>
+<tr><td>Esperar motivação</td><td>Ela aparece depois de começar</td><td>Horário fixo e versão mínima</td></tr>
+<tr><td>Ignorar o sono</td><td>Menos rendimento, mais lesão</td><td>Em semana de pouco sono, cortar volume</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-22-protocolo-de-bolso"><span class="n">22</span>Protocolo de bolso</h2>
+<h3 id="s-a-semana-minima-eficaz">A semana mínima eficaz</h3>
+<ol>
+  <li>7.000 passos por dia, ou mil acima da sua média.</li>
+  <li>150 minutos de aeróbico em ritmo de conversa, divididos como couber.</li>
+  <li>Dois treinos de força com os seis padrões, séries perto do limite.</li>
+  <li>Levantar a cada hora de trabalho.</li>
+  <li>Sete horas ou mais de sono.</li>
+</ol>
+<h3 id="s-antes-de-cada-treino-30-segundos">Antes de cada treino (30 segundos)</h3>
+<ol>
+  <li>Dormi e comi o suficiente? Se não, metade do volume.</li>
+  <li>O que fiz da última vez e qual é a repetição ou carga a mais de hoje?</li>
+  <li>Alguma dor acima de 3 em 10? Ajustar o exercício.</li>
+</ol>
+<h3 id="s-durante">Durante</h3>
+<ul>
+  <li>Aeróbico leve: consigo falar frases completas?</li>
+  <li>Força: sobraram uma a três repetições com boa forma?</li>
+  <li>Dor aguda, tontura ou aperto no peito: parar.</li>
+</ul>
+<h3 id="s-depois">Depois</h3>
+<ul>
+  <li>Anotar carga, repetições, tempo.</li>
+  <li>Próxima refeição com proteína.</li>
+  <li>Marcar o próximo treino.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">Uma frase para lembrar</h3>
+<p>Pouco, bem feito, toda semana, um pouco mais do que no mês passado.</p>
+</section>
+
+<section id="fontes">
+<h2 id="s-23-fontes-e-recursos"><span class="n">23</span>Fontes e recursos</h2>
+<h3 id="s-estudos-e-diretrizes-citados">Estudos e diretrizes citados</h3>
+<ul>
+  <li>Bull e colegas (2020). <em>World Health Organization 2020 guidelines on physical activity and sedentary behaviour.</em> British Journal of Sports Medicine.</li>
+  <li>Mandsager e colegas (2018). <em>Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing.</em> JAMA Network Open. Estudo retrospectivo com pacientes encaminhados para teste de esteira.</li>
+  <li>Ding e colegas (2025). <em>Daily steps and health outcomes in adults: a systematic review and dose-response meta-analysis.</em> The Lancet Public Health.</li>
+  <li>Momma e colegas (2022). <em>Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases.</em> British Journal of Sports Medicine. Baseada em autorrelato; os próprios autores classificam a certeza como baixa.</li>
+  <li>Stamatakis e colegas (2022). <em>Association of wearable device-measured vigorous intermittent lifestyle physical activity with mortality.</em> Nature Medicine.</li>
+  <li>Ekelund e colegas (2016). <em>Does physical activity attenuate, or even eliminate, the detrimental association of sitting time with mortality?</em> The Lancet.</li>
+  <li>Morton e colegas (2018). <em>Protein supplementation and resistance training-induced gains in muscle mass and strength.</em> British Journal of Sports Medicine.</li>
+  <li>Schoenfeld, Ogborn e Krieger (2017). <em>Dose-response relationship between weekly resistance training volume and increases in muscle mass.</em> Journal of Sports Sciences.</li>
+  <li>Pelland e colegas (2025). <em>The resistance-training dose response.</em> Sports Medicine.</li>
+  <li>Noetel e colegas (2024). <em>Effect of exercise for depression: systematic review and network meta-analysis.</em> BMJ. Caminhada, corrida, ioga e força reduziram sintomas de depressão de forma moderada; a confiança na evidência foi classificada como baixa ou muito baixa, e exercício não substitui tratamento.</li>
+  <li>Tanaka, Monahan e Seals (2001). Fórmula de frequência cardíaca máxima usada na calculadora. Journal of the American College of Cardiology.</li>
+</ul>
+<h3 id="s-para-aprofundar">Para aprofundar</h3>
+<ul>
+  <li><em>Guia de Atividade Física para a População Brasileira</em>, Ministério da Saúde (2021). Gratuito, com recomendações por faixa etária.</li>
+  <li>Diretrizes da OMS de 2020 sobre atividade física e comportamento sedentário, disponíveis em português.</li>
+  <li>Um profissional de educação física para aprender a técnica dos movimentos nas primeiras semanas, e um fisioterapeuta diante de dor que persiste.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Manual de estudo. Os níveis, as metas dos desafios, o plano de seis semanas, os prazos de adaptação, as zonas de frequência cardíaca, a regra do semáforo e as demais regras práticas são referências do autor deste guia ou convenções de treino, e não resultados diretos de estudos. A maior parte dos dados sobre mortalidade é observacional. Não substitui avaliação médica, fisioterapia ou orientação de um profissional de educação física.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(",",".");if(s===""){return null;}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function fmt(n,casas){return n.toFixed(casas===undefined?0:casas).replace(".",",");}
+  function tabela(cab,linhas){
+    var d=cria("div",null,"rolar"), t=cria("table"), tr=cria("tr");
+    cab.forEach(function(c){tr.appendChild(cria("th",c));}); t.appendChild(tr);
+    linhas.forEach(function(l){var r=cria("tr"); l.forEach(function(c){r.appendChild(cria("td",c));}); t.appendChild(r);});
+    d.appendChild(t); return d;
+  }
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+
+  /* Zonas */
+  function zonas(idade,rep,maxMedida){
+    var max = maxMedida!==null ? maxMedida : Math.round(208-0.7*idade);
+    var faixas=[[0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1]];
+    var res=faixas.map(function(f){
+      if(rep!==null){return [Math.round(rep+f[0]*(max-rep)), Math.round(rep+f[1]*(max-rep))];}
+      return [Math.round(f[0]*max), Math.round(f[1]*max)];
+    });
+    return {max:max, zonas:res};
+  }
+  var zs=el("z-saida");
+  el("z-calc").addEventListener("click",function(){
+    var idade=num("z-idade"), rep=num("z-rep"), mx=num("z-max");
+    limpa(zs);
+    if(mx===null&&(idade===null||idade<10||idade>100)){zs.appendChild(cria("p","Informe a idade (10 a 100) ou a frequência máxima medida."));return;}
+    if(mx!==null&&(mx<100||mx>230)){zs.appendChild(cria("p","A frequência máxima deve ficar entre 100 e 230."));return;}
+    var maxPrev = mx!==null ? mx : Math.round(208-0.7*idade);
+    if(rep!==null&&(rep<30||rep>=maxPrev)){zs.appendChild(cria("p","A frequência de repouso deve ser de pelo menos 30 e menor que a máxima."));return;}
+    var r=zonas(idade,rep,mx);
+    var nomes=[["Zona 1","Muito leve","Aquecimento, recuperação"],["Zona 2","Leve, ritmo de conversa","Base aeróbica: a maior parte do volume"],["Zona 3","Moderada, frases mais curtas","Ritmo sustentado"],["Zona 4","Forte","Blocos de 3 a 8 minutos"],["Zona 5","Muito forte","Tiros curtos"]];
+    zs.appendChild(cria("p","Frequência máxima "+(mx!==null?"informada":"estimada")+": "+r.max+" bpm. Método: "+(rep!==null?"reserva cardíaca (com repouso de "+rep+" bpm).":"percentual da máxima.")));
+    zs.appendChild(tabela(["Zona","Batimentos","Sensação","Uso"], nomes.map(function(n,i){return [n[0], r.zonas[i][0]+" a "+r.zonas[i][1], n[1], n[2]];})));
+    zs.appendChild(cria("p","A estimativa pela idade pode errar dez batimentos ou mais. Se a zona 2 calculada não permite conversar, reduza o ritmo: a fala decide.","aviso"));
+    if(rep===null){zs.appendChild(cria("p","Dica: informe a frequência de repouso para zonas mais ajustadas a você.","aviso"));}
+  });
+
+  /* Semana */
+  function avalia(mod,vig,forca,passos,peso){
+    var eq=mod+2*vig, o=[];
+    var aer;
+    if(eq<=0){aer="Aeróbico: nenhum minuto registrado. Qualquer quantidade já ajuda; comece por três caminhadas de 15 minutos.";}
+    else if(eq<150){aer="Aeróbico: "+fmt(eq)+" minutos equivalentes de atividade moderada. Abaixo da faixa de 150 a 300. Faltam "+fmt(150-eq)+" minutos moderados, ou "+fmt(Math.ceil((150-eq)/2))+" vigorosos.";}
+    else if(eq<=300){aer="Aeróbico: "+fmt(eq)+" minutos equivalentes. Dentro da faixa recomendada de 150 a 300.";}
+    else{aer="Aeróbico: "+fmt(eq)+" minutos equivalentes. Acima de 300, faixa em que a OMS aponta benefício adicional. Cuide da recuperação.";}
+    o.push(aer);
+    if(forca>=2){o.push("Força: "+fmt(forca)+" dias. Atende à recomendação de dois ou mais dias por semana.");}
+    else if(forca===1){o.push("Força: 1 dia. Falta um dia para atingir a recomendação. Um treino de 20 minutos em casa resolve.");}
+    else{o.push("Força: nenhum dia. É a parte mais esquecida e a que pede menos tempo: dois treinos de 20 a 30 minutos.");}
+    if(passos!==null){
+      if(passos<4000){o.push("Passos: "+fmt(passos)+". Faixa baixa. Suba mil por semana; cada degrau conta.");}
+      else if(passos<7000){o.push("Passos: "+fmt(passos)+". Faixa intermediária. Faltam "+fmt(7000-passos)+" para a referência de 7.000.");}
+      else{o.push("Passos: "+fmt(passos)+". Na referência de 7.000 ou acima.");}
+    }
+    if(peso!==null){o.push("Proteína para quem treina força: de "+fmt(peso*1.2)+" a "+fmt(peso*1.6)+" g por dia (1,2 a 1,6 g por quilo).");}
+    var prox;
+    if(forca<2&&eq<150){prox="Próximo passo sugerido: fixar dois horários de força e três caminhadas. Não tente fechar tudo de uma vez.";}
+    else if(forca<2){prox="Próximo passo sugerido: incluir o treino de força que falta.";}
+    else if(eq<150){prox="Próximo passo sugerido: somar minutos de aeróbico leve, cerca de 10% por semana.";}
+    else if(passos!==null&&passos<7000){prox="Próximo passo sugerido: elevar o movimento diário fora do treino.";}
+    else{prox="Próximo passo sugerido: manter por doze semanas e, depois, incluir uma sessão de blocos intensos ou um terceiro dia de força.";}
+    return {eq:eq, itens:o, prox:prox};
+  }
+  var ss=el("s-saida");
+  el("s-calc").addEventListener("click",function(){
+    var mod=num("s-mod"), vig=num("s-vig"), f=num("s-for"), p=num("s-pas"), w=num("s-peso");
+    limpa(ss);
+    if(mod===null&&vig===null&&f===null){ss.appendChild(cria("p","Preencha pelo menos os minutos ou os dias de força."));return;}
+    mod=mod===null?0:mod; vig=vig===null?0:vig; f=f===null?0:f;
+    if(mod<0||vig<0||f<0||f>7||(p!==null&&p<0)||(w!==null&&(w<30||w>250))){ss.appendChild(cria("p","Confira os valores: minutos e passos não podem ser negativos, dias de força vão de 0 a 7 e o peso de 30 a 250 kg."));return;}
+    var r=avalia(mod,vig,Math.round(f),p,w);
+    ss.appendChild(lista(r.itens));
+    ss.appendChild(cria("p",r.prox));
+    ss.appendChild(cria("p","Faixas da OMS para adultos. Condições de saúde, gravidez e idade avançada têm recomendações próprias.","aviso"));
+  });
+
+  /* Progressão */
+  function progride(carga,min,max,reps){
+    var todasMax=reps.every(function(r){return r>=max;});
+    var algumaAbaixo=reps.some(function(r){return r<min;});
+    var o=[];
+    if(todasMax){
+      if(carga>0){
+        var a=carga*1.025, b=carga*1.05;
+        o.push("Todas as séries chegaram ao topo da faixa. Suba a carga no menor incremento disponível, algo entre "+fmt(a,1)+" e "+fmt(b,1)+" kg, e volte a mirar "+min+" repetições por série.");
+        o.push("Se o menor incremento do equipamento for maior que isso, fique mais um treino na carga atual e some uma repetição além do topo antes de subir.");
+      }else{
+        o.push("Todas as séries chegaram ao topo da faixa. Passe para uma variação mais difícil do exercício (apoio mais baixo, uma perna, pés elevados, mochila com peso) e volte a mirar "+min+" repetições.");
+      }
+    }else if(algumaAbaixo){
+      var prim=reps[0];
+      if(prim<min){
+        if(carga>0){o.push("Já a primeira série ficou abaixo do mínimo: a carga está alta para esta faixa. Reduza para cerca de "+fmt(carga*0.9,1)+" a "+fmt(carga*0.95,1)+" kg e reconstrua.");}
+        else{o.push("Já a primeira série ficou abaixo do mínimo: a variação está difícil demais. Volte um degrau (apoio mais alto, amplitude menor) e reconstrua.");}
+      }else{
+        o.push("A primeira série ficou na faixa e as últimas caíram abaixo do mínimo. Mantenha a carga, descanse um pouco mais entre as séries (dois a três minutos) e tente levar todas ao mínimo de "+min+".");
+      }
+    }else{
+      var alvo=-1;
+      for(var i=0;i<reps.length;i++){if(reps[i]<max){alvo=i;break;}}
+      o.push("Você está dentro da faixa. Mantenha a carga e tente somar uma repetição na série "+(alvo+1)+" (de "+reps[alvo]+" para "+(reps[alvo]+1)+").");
+      o.push("Quando todas as séries chegarem a "+max+", suba a carga.");
+    }
+    return o;
+  }
+  var ps=el("p-saida");
+  el("p-calc").addEventListener("click",function(){
+    var c=num("p-carga"), mn=num("p-min"), mx=num("p-max");
+    var reps=(el("p-reps").value.match(/\d+/g)||[]).map(function(x){return parseInt(x,10);});
+    limpa(ps);
+    if(mn===null||mx===null||reps.length===0){ps.appendChild(cria("p","Informe a faixa de repetições e as repetições feitas em cada série."));return;}
+    mn=Math.round(mn); mx=Math.round(mx);
+    if(mn<1||mx<=mn){ps.appendChild(cria("p","O máximo da faixa precisa ser maior que o mínimo."));return;}
+    if(reps.length>10){ps.appendChild(cria("p","Informe até dez séries."));return;}
+    c=(c===null||c<0)?0:c;
+    var o=progride(c,mn,mx,reps);
+    ps.appendChild(cria("p","Séries registradas: "+reps.join(", ")+" · faixa de "+mn+" a "+mx+" · "+(c>0?fmt(c,1)+" kg":"peso do corpo")+"."));
+    ps.appendChild(lista(o));
+    ps.appendChild(cria("p","A indicação supõe séries terminadas com uma a três repetições de folga e boa forma. Dor articular muda a regra: reduza.","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={zonas:zonas,avalia:avalia,progride:progride};}
+})();
+
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/plantas-medicinais/" style="--c:#143826;--t:#ffffff;--f:#d4921a"><b style="font-family:l-new6">Plantas medicinais</b><span>As plantas do formulário da Anvisa: para que servem, dose e quem não deve usar.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C88 24 90 66 50 96C10 66 12 24 50 4z"/><path class="e" d="M50 20V96" style="fill:none;stroke:var(--c);stroke-width:3"/><circle class="e" cx="50" cy="52" r="19"/><path class="b" d="M45 40h10v7h7v10h-7v7h-10v-7h-7v-10h7z"/></svg></a><a class="l" href="/biblioteca/rinite/" style="--c:#ffd9d3;--t:#22151a;--f:#d8463c"><b style="font-family:l-schg8">Rinite: respirar melhor</b><span>Gatilhos, lavagem nasal, remédios e o jeito certo de usar o spray.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M6 38H56A13 13 0 1 0 43 25" stroke-width="7"/><path class="c" d="M6 56H76A14 14 0 1 1 62 70" stroke-width="7"/><path class="c" d="M6 74H38" stroke-width="7"/><circle class="b" cx="74" cy="14" r="6"/><circle class="b" cx="88" cy="34" r="4.5"/><circle class="b" cx="20" cy="20" r="5"/><circle class="b" cx="42" cy="88" r="6"/><circle class="b" cx="84" cy="90" r="4"/><circle class="b" cx="18" cy="91" r="3.5"/></svg></a><a class="l" href="/biblioteca/hashimoto/" style="--c:#b3a6ea;--t:#17122b;--f:#4a3b8f"><b style="font-family:l-lit7">Hashimoto e a tireoide</b><span>Exames, tratamento, alimentação, gravidez e o que mudou nas diretrizes.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 60C40 34 36 12 23 14C6 18 8 66 24 84C36 94 44 78 50 72C56 78 64 94 76 84C92 66 94 18 77 14C64 12 60 34 55 60z"/><circle class="b" cx="24" cy="36" r="5"/><circle class="b" cx="28" cy="58" r="6.5"/><circle class="b" cx="76" cy="44" r="6.5"/><circle class="b" cx="72" cy="66" r="4.5"/><circle class="b" cx="22" cy="72" r="3.5"/><circle class="b" cx="80" cy="28" r="3.5"/></svg></a><p><a href="/biblioteca/#saude">Corpo e saúde</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

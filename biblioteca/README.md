@@ -1,6 +1,6 @@
 # Biblioteca
 
-48 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
+55 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
 
 As mesmas estantes aparecem em três lugares: na página da biblioteca, dentro da lista da página principal (`/#livros`) e na ilha (`/#biblioteca`), em que os livros da terceira prateleira são os de verdade.
 
@@ -29,7 +29,7 @@ cd ../../inicio/fonte/web && npm install && node monta.mjs           # a lista d
 
 5. Com `python3 -m http.server 8000` rodando na raiz do repositório, `python3 biblioteca/ferramentas/capas.py nome-do-livro` faz a imagem de compartilhar.
 
-O número de livros também está escrito em `inicio/fonte/web/src/dados.js`. A prateleira da ilha só muda se a ilha for assada de novo (`inicio/README.md`).
+O número de livros também está escrito em `inicio/fonte/web/src/dados.js`; se não bater, `monta.mjs` avisa e para. A prateleira da ilha só muda se a ilha for assada de novo (`inicio/README.md`).
 
 Se a página usar fontes do Google Fonts ou do Fontsource no jsDelivr, `monta.py` troca por cópias servidas aqui. Falta uma fonte? Ele diz qual pacote instalar.
 
