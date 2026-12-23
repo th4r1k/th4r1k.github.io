@@ -10,7 +10,7 @@ export const APPS = [
   { id: 'xadrez', url: '/xadrez/', nome: 'Xadrez', curto: 'Xadrez', txt: 'Jogue contra adversários de vários níveis, treine tática e analise suas partidas.', cor: '#1c44ad', tinta: '#ffffff', faixa: '#ffffff', fonte: 'xa', lado: -1 },
   { id: 'poker', url: '/poker/', nome: 'Poker para campeões', curto: 'Poker', txt: 'Treine contra cinco adversários e veja a nota de cada decisão. Sem dinheiro.', cor: '#5c1029', tinta: '#ffffff', faixa: '#e9a7b8', fonte: 'po', lado: 1 },
   // na lista ela tem um bloco próprio, que abre e mostra as estantes (biblioteca/lista.html)
-  { id: 'biblioteca', url: '/biblioteca/', nome: 'Biblioteca', curto: 'Biblioteca', txt: '55 livros para ler e consultar, da arte à computação, com busca por assunto.', cor: '#1f5c46', tinta: '#fff6e0', faixa: '#e3b04b', fonte: 'bi', lado: 0 },
+  { id: 'biblioteca', url: '/biblioteca/', nome: 'Biblioteca', curto: 'Biblioteca', txt: '54 livros para ler e consultar, da arte à computação, com busca por assunto.', cor: '#1f5c46', tinta: '#fff6e0', faixa: '#e3b04b', fonte: 'bi', lado: 0 },
 ];
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus
 // meia e alto: meia largura e altura que a câmera precisa enquadrar

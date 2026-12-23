@@ -1,6 +1,6 @@
 # Biblioteca
 
-55 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
+54 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
 
 As mesmas estantes aparecem em três lugares: na página da biblioteca, dentro da lista da página principal (`/#livros`) e na ilha (`/#biblioteca`), em que os livros da terceira prateleira são os de verdade.
 
