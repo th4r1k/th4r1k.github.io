@@ -14,7 +14,7 @@ export class Tela {
   pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = 'Navegar' }
   liga(cb) {
     this.cb = cb; $('#navegar').addEventListener('click', () => cb.comeca()); $('#marca').addEventListener('click', () => cb.vai('farol')); $('#ant').addEventListener('click', () => this.passo(-1)); $('#prox').addEventListener('click', () => this.passo(1));
-    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : 'Contato e Pix'; b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
+    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : 'Contato'; b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
   }
   passo(d) { const de = this.alvo || this.atual || (d > 0 ? null : 'farol'); let i; if (!de) { const p = this.cb.perto(); i = p === 'farol' ? 1 : ROTA.indexOf(p) } else i = (ROTA.indexOf(de) + d + ROTA.length) % ROTA.length; this.cb.vai(ROTA[i]) }
   comeca() { raiz.classList.add('dentro'); $('#abertura').inert = true; this.fina('') }
@@ -24,8 +24,8 @@ export class Tela {
   ilha(id) {
     if (!id) { if (this.atual) { this.atual = null; this.alvo = null; this.dica() } return } this.alvo = null; this.atual = id; const a = app(id), c = this.carta, m = $('#miolo'); 
     if (a) { c.className = 'cheia'; c.style.cssText = `--c:${a.cor};--t:${a.tinta};--f:${a.faixa}`; c.dataset.id = id; m.innerHTML = `<h2 class="f-${a.fonte}">${a.nome}</h2><p>${a.txt}</p><div class="bts"><a class="bt" href="${a.url}">Abrir</a></div>` }
-    else { c.className = 'cheia farol'; c.style.cssText = '--c:#ffffff;--t:#14213f;--f:#d8402f'; c.dataset.id = id; m.innerHTML = `<h2>Contato e Pix</h2><p>Tudo aqui é gratuito, para divulgar e compartilhar conhecimento. Pedidos, sugestões e correções: <b>${EMAIL}</b></p><p>Gostou e quer ajudar a continuar? Doe pelo Pix. A chave é o mesmo e-mail.</p><div class="bts"><a class="bt" href="${$('#lista').dataset.mail}">Escrever e-mail</a><button class="bt" type="button" data-copia="chave">Copiar chave Pix</button><button class="bt leve" type="button" data-lista="pix">QR code</button></div>` }
-    const p = ROTA.indexOf(id), nm = i => { const q = ROTA[(i + ROTA.length) % ROTA.length]; return app(q)?.curto || 'Contato e Pix' }; $('#ant').setAttribute('aria-label', 'Ir para ' + nm(p - 1)); $('#prox').setAttribute('aria-label', 'Ir para ' + nm(p + 1)); this.alt = 0;
+    else { c.className = 'cheia farol'; c.style.cssText = '--c:#ffffff;--t:#14213f;--f:#d8402f'; c.dataset.id = id; m.innerHTML = `<h2>Contato</h2><p>Tudo aqui é gratuito, para divulgar e compartilhar conhecimento. Pedidos, sugestões e correções: <b>${EMAIL}</b></p><p>Gostou e quer ajudar a continuar? Doe pelo Pix. A chave é o mesmo e-mail.</p><div class="bts"><a class="bt" href="${$('#lista').dataset.mail}">Escrever e-mail</a><button class="bt" type="button" data-copia="chave">Copiar chave Pix</button><button class="bt leve" type="button" data-lista="pix">QR code</button></div>` }
+    const p = ROTA.indexOf(id), nm = i => { const q = ROTA[(i + ROTA.length) % ROTA.length]; return app(q)?.curto || 'Contato' }; $('#ant').setAttribute('aria-label', 'Ir para ' + nm(p - 1)); $('#prox').setAttribute('aria-label', 'Ir para ' + nm(p + 1)); this.alt = 0;
   }
   ocupa() { if (!this.atual) return 0; if (!this.alt) this.alt = this.carta.offsetHeight / innerHeight; return Math.min(.55, this.alt) }
   lista(abre, onde) {
