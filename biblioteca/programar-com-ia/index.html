@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:62% 125%;font-display:swap;src:url(../fontes/archivo-vietnamese-wdth-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Archivo';font-style:normal;font-weight:500 800;font-stretch:62% 125%;font-display:swap;src:url(../fontes/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/jetbrains-mono-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/jetbrains-mono-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/source-sans-3-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/source-sans-3-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/source-sans-3-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/source-sans-3-vietnamese-wght-italic.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/source-sans-3-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Desenvolvedor sênior com IA</title>
+<meta name="description" content="Guia de prática para desenvolvedores sênior que usam IA em código de produção: princípios, níveis de autonomia, fluxo de trabalho, engenharia de contexto, prompts, revisão, testes, segurança e LGPD, legado, SQL e métricas.">
+<style>
+/* Layout: manual de operação do desenvolvedor. Sumário fixo à esquerda no desktop (folha deslizante no celular),
+   coluna de leitura de ~74ch, avisos no padrão NOTA / CUIDADO / ADVERTÊNCIA, checklists desafio-resposta,
+   tabelas que viram fichas empilhadas no celular. Um destaque (verde-petróleo) + cores semânticas. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #14191b;
+  --muted: #59656b;
+  --line: #d6ddda;
+  --accent: #0d6b5b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e1f0eb;
+  --code-bg: #edf2f0;
+  --ok: #17663f;   --ok-soft: #e0f2e7;
+  --warn: #8a5200; --warn-soft: #fbefd8;
+  --bad: #b02a20;  --bad-soft: #fbe4e1;
+  --font-display: "Archivo", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --radius: 8px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1213;
+    --surface: #151b1c;
+    --ink: #e4ebe8;
+    --muted: #9aa8a3;
+    --line: #283331;
+    --accent: #5fcfb8;
+    --accent-ink: #0e1213;
+    --accent-soft: #143029;
+    --code-bg: #182120;
+    --ok: #5ccf8f;   --ok-soft: #12301f;
+    --warn: #f0b052; --warn-soft: #33250d;
+    --bad: #ff8073;  --bad-soft: #3a1714;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1213;
+  --surface: #151b1c;
+  --ink: #e4ebe8;
+  --muted: #9aa8a3;
+  --line: #283331;
+  --accent: #5fcfb8;
+  --accent-ink: #0e1213;
+  --accent-soft: #143029;
+  --code-bg: #182120;
+  --ok: #5ccf8f;   --ok-soft: #12301f;
+  --warn: #f0b052; --warn-soft: #33250d;
+  --bad: #ff8073;  --bad-soft: #3a1714;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+.progress {
+  position: fixed; top: 0; left: 0; z-index: 70;
+  width: 100%; height: 3px;
+  background: var(--accent);
+  transform: scaleX(0); transform-origin: 0 50%;
+}
+
+.shell { max-width: 1320px; margin: 0 auto; padding: 0 16px 96px; }
+@media (min-width: 1100px) {
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding: 0 32px 96px; }
+}
+main { min-width: 0; }
+
+/* ---------- Sumário ---------- */
+.toc-side { font-size: 15px; }
+.toc-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0 0 10px; }
+.toc-title {
+  font-family: var(--font-display); font-stretch: 110%; font-weight: 700;
+  font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0;
+}
+.toc-filter {
+  width: 100%; font: 15px var(--font-body); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 6px;
+  padding: 8px 10px;
+}
+.toc-filter::placeholder { color: var(--muted); }
+.toc-count { margin: 6px 2px 8px; min-height: 1.2em; font: 12.5px var(--font-mono); color: var(--muted); }
+.toc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; max-width: none; }
+.toc-list li { margin: 0; }
+.toc-list a {
+  display: grid; grid-template-columns: 28px 1fr; gap: 4px;
+  padding: 5px 8px; border-radius: 6px;
+  color: var(--ink); text-decoration: none; line-height: 1.35;
+}
+.toc-list a .n { color: var(--muted); font-family: var(--font-mono); font-size: 12px; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.toc-list a:hover { background: var(--accent-soft); }
+.toc-list a[aria-current="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.toc-close, .toc-fab { font: 700 14px var(--font-body); cursor: pointer; }
+.toc-close { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+.toc-fab {
+  position: fixed; right: 16px; bottom: 16px; z-index: 55;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ink); color: var(--bg);
+  border: 0; border-radius: 999px; padding: 11px 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.22);
+}
+@media (max-width: 1099.98px) {
+  .toc-side {
+    display: none;
+    position: fixed; inset: 0; z-index: 60;
+    background: var(--surface);
+    padding: 16px 16px 40px;
+    overflow-y: auto;
+  }
+  body.toc-open .toc-side { display: block; }
+  body.toc-open { overflow: hidden; }
+  .toc-list a { padding: 9px 8px; }
+}
+@media (min-width: 1100px) {
+  .toc-side {
+    position: sticky; top: 0; align-self: start;
+    max-height: 100vh; overflow-y: auto;
+    padding: 30px 4px 30px 0;
+  }
+  .toc-fab, .toc-close { display: none; }
+}
+
+/* ---------- Cabeçalho ---------- */
+.masthead { padding: 30px 0 4px; }
+@media (min-width: 1100px) { .masthead { padding-top: 48px; } }
+.eyebrow { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); margin: 0 0 12px; letter-spacing: .02em; }
+h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; line-height: 1.15; font-stretch: 108%; }
+h1 { font-size: clamp(2.1rem, 6vw, 3.4rem); margin: 0 0 14px; font-weight: 800; font-stretch: 116%; letter-spacing: -.015em; }
+.lede { font-size: 1.15rem; max-width: 68ch; margin: 0 0 18px; }
+.spec-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; max-width: none; }
+.spec-strip li {
+  margin: 0; font-family: var(--font-mono); font-size: 12.5px;
+  border: 1px solid var(--line); background: var(--surface);
+  padding: 4px 10px; border-radius: 999px; color: var(--muted);
+}
+.spec-strip li b { color: var(--ink); font-weight: 500; }
+
+.tldr {
+  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent);
+  border-radius: var(--radius); padding: 16px 20px 8px; margin: 24px 0 8px; max-width: 82ch;
+}
+.tldr-title { font-family: var(--font-display); font-stretch: 112%; font-weight: 800; font-size: 1.08rem; margin: 0 0 8px; }
+.tldr ol { margin: 0 0 10px; padding-left: 1.4em; }
+.tldr li::marker { font-family: var(--font-mono); font-size: .85em; color: var(--accent); }
+
+/* ---------- Texto ---------- */
+section { scroll-margin-top: 16px; }
+h2 {
+  font-size: clamp(1.5rem, 3.6vw, 2rem); font-weight: 800;
+  margin: 60px 0 14px; padding-top: 18px; border-top: 2px solid var(--ink);
+  display: flex; gap: 12px; align-items: baseline;
+}
+h2 .n {
+  font-family: var(--font-mono); font-size: .5em; font-weight: 700; color: var(--accent);
+  border: 1.5px solid var(--accent); border-radius: 5px; padding: 1px 6px; transform: translateY(-3px);
+}
+h3 { font-size: 1.24rem; font-weight: 750; margin: 32px 0 8px; }
+h4 { font-size: 1.04rem; margin: 22px 0 6px; }
+p, ul, ol, dl { max-width: 74ch; }
+p { margin: 0 0 12px; }
+ul, ol { padding-left: 1.3em; margin: 0 0 14px; }
+li { margin: 5px 0; }
+li::marker { color: var(--muted); }
+strong { font-weight: 700; }
+.small { font-size: .9em; color: var(--muted); }
+
+/* ---------- Avisos ---------- */
+.callout {
+  border-left: 4px solid var(--accent); background: var(--accent-soft);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px; margin: 16px 0 20px; max-width: 74ch;
+}
+.callout .label { display: block; font: 700 12px var(--font-mono); letter-spacing: .1em; margin-bottom: 4px; color: var(--accent); }
+.callout.caution { border-color: var(--warn); background: var(--warn-soft); }
+.callout.caution .label { color: var(--warn); }
+.callout.warning { border-color: var(--bad); background: var(--bad-soft); }
+.callout.warning .label { color: var(--bad); }
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+.callout ul { margin-top: 4px; }
+
+/* ---------- Grades ---------- */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin: 14px 0 22px; padding: 0; list-style: none; max-width: none; }
+.card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px 15px; }
+.card h3, .card h4 { margin: 0 0 6px; font-size: 1.06rem; display: flex; gap: 8px; align-items: baseline; }
+.card .tag { font: 700 12px var(--font-mono); color: var(--accent); }
+.card p { margin: 0; }
+section > h3 .tag { font: 700 .66em var(--font-mono); color: var(--accent); border: 1.5px solid var(--accent); border-radius: 5px; padding: 1px 6px; margin-right: 10px; vertical-align: 3px; }
+section > h3 + p.small { margin-top: -2px; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 16px 0 22px; padding: 0; list-style: none; max-width: none; }
+.stat { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.stat .big { font-family: var(--font-display); font-stretch: 110%; font-weight: 800; font-size: 2.15rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .what { margin: 0; }
+.stat .src { margin-top: auto; padding-top: 4px; font: 12px/1.45 var(--font-mono); color: var(--muted); }
+
+.flow { list-style: none; padding: 0; margin: 18px 0 14px; display: grid; gap: 10px; counter-reset: etapa; max-width: none; }
+@media (min-width: 700px) { .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .flow { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.flow > li { position: relative; margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.flow > li::before {
+  counter-increment: etapa; content: counter(etapa);
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink);
+  font: 700 14px/28px var(--font-mono); text-align: center;
+}
+.flow b { font-family: var(--font-display); font-stretch: 110%; font-size: 1.05rem; }
+.flow span { font-size: .95rem; }
+.gate { align-self: flex-start; margin-top: auto; font: 700 11.5px/1.4 var(--font-mono); color: var(--warn); background: var(--warn-soft); padding: 4px 8px; border-radius: 6px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 10px 0 18px; list-style: none; max-width: none; }
+.chips li { margin: 0; font: 600 13px var(--font-body); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; }
+.chips li b { color: var(--accent); font-family: var(--font-mono); font-size: 12px; margin-right: 4px; }
+
+/* ---------- Código ---------- */
+code, kbd, samp { font-family: var(--font-mono); font-size: .86em; }
+:not(pre) > code { background: var(--code-bg); border: 1px solid var(--line); padding: .05em .35em; border-radius: 4px; overflow-wrap: anywhere; }
+pre {
+  position: relative; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 8px 0 18px; overflow-x: auto; font-size: 13.2px; line-height: 1.58; max-width: 100%;
+}
+pre code { font-size: inherit; white-space: pre; display: block; padding-right: 70px; }
+pre .c { color: var(--muted); }
+.code-label { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin: 16px 0 0; }
+.copy {
+  position: absolute; top: 8px; right: 8px;
+  font: 700 12px var(--font-body); background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer;
+}
+.copy:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Tabelas ---------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); margin: 12px 0 18px; max-width: 100%; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.45; }
+th, td { padding: 9px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { background: var(--code-bg); font-weight: 700; font-size: 13px; white-space: nowrap; }
+tbody tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; }
+.t-min { min-width: 680px; }
+@media (max-width: 700px) {
+  .table-wrap.stack-wrap { overflow: visible; }
+  table.stack { min-width: 0; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  table.stack tbody tr:last-child { border-bottom: 0; }
+  table.stack td { border: 0; padding: 3px 0; }
+  table.stack td::before {
+    content: attr(data-label); display: block;
+    font: 700 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+  }
+  table.stack td:first-child { font-size: 1.05rem; font-weight: 700; padding-bottom: 6px; }
+  table.stack td:first-child::before { display: none; }
+}
+.pill { display: inline-block; font: 700 12px/1.7 var(--font-mono); padding: 0 8px; border-radius: 999px; white-space: nowrap; }
+.pill.lo { color: var(--ok); background: var(--ok-soft); }
+.pill.md { color: var(--warn); background: var(--warn-soft); }
+.pill.hi { color: var(--bad); background: var(--bad-soft); }
+.pill.vh { color: var(--bad-soft); background: var(--bad); }
+.lvl { display: inline-block; font: 700 12.5px/1.6 var(--font-mono); padding: 0 7px; border-radius: 5px; border: 1.5px solid currentColor; white-space: nowrap; }
+.lvl.l0, .lvl.l1 { color: var(--ok); }
+.lvl.l2 { color: var(--accent); }
+.lvl.l3 { color: var(--warn); }
+.lvl.l4 { color: var(--bad); }
+
+/* ---------- Checklists ---------- */
+.ck-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 28px 0 0; max-width: 74ch; }
+.ck-head h3 { margin: 0; }
+.ck-tools { display: flex; align-items: center; gap: 10px; font: 12.5px var(--font-mono); color: var(--muted); }
+.btn-ghost { font: 700 12.5px var(--font-body); border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.checklist { list-style: none; padding: 0; margin: 10px 0 6px; max-width: 74ch; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.checklist li { margin: 0; border-bottom: 1px solid var(--line); }
+.checklist li:last-child { border-bottom: 0; }
+.checklist li.grp { padding: 8px 14px 6px; background: var(--code-bg); font: 700 11.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.checklist label { display: flex; align-items: flex-start; gap: 12px; padding: 10px 14px; cursor: pointer; }
+.checklist input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
+.checklist input:checked + .txt { color: var(--muted); }
+.checklist input:checked + .txt .ch, .checklist input:checked + .txt.plain { text-decoration: line-through; text-decoration-color: var(--muted); }
+.checklist.complete { border-color: var(--ok); }
+.qrh .txt { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; flex: 1; }
+.qrh .ch { font-weight: 700; }
+.qrh .dots { flex: 1 1 28px; min-width: 28px; border-bottom: 2px dotted var(--line); transform: translateY(-5px); }
+.qrh .rs { font: 700 12.5px var(--font-mono); letter-spacing: .03em; text-transform: uppercase; color: var(--accent); }
+.qrh-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 4px 20px; }
+.qrh-grid > div { min-width: 0; }
+
+/* ---------- Figuras e diagramas ---------- */
+figure { margin: 18px 0 22px; max-width: 74ch; }
+figure svg { display: block; width: 100%; height: auto; max-width: 470px; color: var(--ink); }
+figcaption { font-size: .93rem; color: var(--muted); margin-top: 8px; }
+.dg-box { fill: var(--surface); stroke: currentColor; stroke-width: 1.5; }
+.dg-agent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.dg-line { stroke: currentColor; stroke-width: 1.6; fill: none; }
+.dg-risk { stroke: var(--bad); stroke-width: 2.2; fill: none; }
+.dg-head { fill: currentColor; }
+.dg-head-risk { fill: var(--bad); }
+.dg-t { fill: currentColor; font-family: var(--font-body); font-size: 15px; font-weight: 700; }
+.dg-s { fill: var(--muted); font-family: var(--font-body); font-size: 12.5px; }
+.dg-l { fill: currentColor; font-family: var(--font-mono); font-size: 12px; font-weight: 500; }
+.dg-l-risk { fill: var(--bad); font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+
+/* ---------- Glossário e fontes ---------- */
+.glossary { display: grid; grid-template-columns: 1fr; gap: 2px 28px; max-width: none; margin: 10px 0 18px; }
+@media (min-width: 900px) { .glossary { grid-template-columns: 1fr 1fr; } }
+.glossary div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 2px 0 0; }
+.sources { padding-left: 1.6em; }
+.sources li { margin: 7px 0; }
+.sources .meta { color: var(--muted); font-size: .92em; }
+
+footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; max-width: 74ch; }
+
+@media print {
+  .toc-side, .toc-fab, .progress, .copy, .btn-ghost { display: none !important; }
+  .shell { display: block; }
+  body { background: #fff; color: #000; }
+  pre, .card, .stat, .callout, .table-wrap { break-inside: avoid; }
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/biblioteca/programar-com-ia/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/programar-com-ia/"><meta property="og:title" content="Programar com IA"><meta property="og:description" content="Do nível sênior: fluxo de trabalho, prompts prontos, revisão, testes e segurança."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/programar-com-ia.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-redhd8;src:url(../fontes/titulos/l-redhd8.woff2);font-display:swap}@font-face{font-family:l-arc8-76;src:url(../fontes/titulos/l-arc8-76.woff2);font-display:swap}@font-face{font-family:l-sous47;src:url(../fontes/titulos/l-sous47.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#2264cf"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#computacao">Computação</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<button class="toc-fab" id="toc-fab" type="button" aria-controls="toc" aria-expanded="false">
+  <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
+  Sumário
+</button>
+
+<div class="shell">
+  <aside class="toc-side" id="toc" aria-label="Sumário">
+    <div class="toc-top">
+      <p class="toc-title">Sumário</p>
+      <button class="toc-close" id="toc-close" type="button">Fechar</button>
+    </div>
+    <label class="sr-only" for="toc-filter">Filtrar seções por palavra</label>
+    <input class="toc-filter" id="toc-filter" type="search" placeholder="Filtrar: LGPD, SQL, testes…" autocomplete="off">
+    <p class="toc-count" id="toc-count" aria-live="polite"></p>
+    <ol class="toc-list" id="toc-list">
+      <li><a href="#muda"><span class="n">01</span>O que muda para o sênior</a></li>
+      <li><a href="#dados"><span class="n">02</span>O que os dados dizem</a></li>
+      <li><a href="#principios"><span class="n">03</span>Oito princípios</a></li>
+      <li><a href="#mapa"><span class="n">04</span>Mapa de uso</a></li>
+      <li><a href="#autonomia"><span class="n">05</span>Níveis de autonomia</a></li>
+      <li><a href="#fluxo"><span class="n">06</span>Fluxo de trabalho</a></li>
+      <li><a href="#contexto"><span class="n">07</span>Engenharia de contexto</a></li>
+      <li><a href="#prompts"><span class="n">08</span>Biblioteca de prompts</a></li>
+      <li><a href="#exemplo"><span class="n">09</span>Exemplo ponta a ponta</a></li>
+      <li><a href="#revisao"><span class="n">10</span>Revisão de código gerado</a></li>
+      <li><a href="#testes"><span class="n">11</span>Testes como contrato</a></li>
+      <li><a href="#seguranca"><span class="n">12</span>Segurança, privacidade e LGPD</a></li>
+      <li><a href="#legado"><span class="n">13</span>Sistemas legados</a></li>
+      <li><a href="#sql"><span class="n">14</span>Banco de dados e SQL</a></li>
+      <li><a href="#time"><span class="n">15</span>O sênior no time</a></li>
+      <li><a href="#metricas"><span class="n">16</span>Medindo o impacto</a></li>
+      <li><a href="#antipadroes"><span class="n">17</span>Antipadrões</a></li>
+      <li><a href="#checklists"><span class="n">18</span>Checklists de bolso</a></li>
+      <li><a href="#glossario"><span class="n">19</span>Glossário e fontes</a></li>
+    </ol>
+  </aside>
+
+  <main id="conteudo">
+    <header class="masthead">
+      <p class="eyebrow">Guia de prática · v1.0 · dados conferidos em 23/11/2026</p>
+      <h1>Desenvolvedor sênior com IA</h1>
+      <p class="lede">Como usar assistentes e agentes de IA em código de produção com velocidade, sem abrir mão de qualidade, segurança e responsabilidade. Princípios, fluxo de trabalho, prompts prontos para copiar, checklists de revisão, LGPD, sistemas legados, SQL e métricas.</p>
+      <ul class="spec-strip">
+        <li><b>Público</b> devs sênior e tech leads</li>
+        <li><b>Escopo</b> autocomplete, chat, IDE e agentes</li>
+        <li><b>Leitura</b> cerca de 50 min</li>
+        <li><b>Consulta</b> sumário com filtro</li>
+      </ul>
+      <div class="tldr">
+        <p class="tldr-title">Em um minuto</p>
+        <ol>
+          <li>Você responde por cada linha que entra no main, escrita por você ou por uma IA.</li>
+          <li>O contexto decide o resultado: versões exatas, convenções, comandos e exemplos do próprio código.</li>
+          <li>Entenda e planeje antes de gerar. Implemente em passos pequenos, com um commit a cada passo verde.</li>
+          <li>Teste é contrato. A IA não altera teste existente sem a sua aprovação.</li>
+          <li>Segredos, dados pessoais e dados de produção ficam fora de qualquer ferramenta não aprovada.</li>
+          <li>Agente trabalha com o mínimo de permissão, em ambiente isolado e sem credencial de produção.</li>
+          <li>Decida com métricas de entrega e estabilidade. A sensação de produtividade engana.</li>
+        </ol>
+      </div>
+    </header>
+
+    <section id="muda" aria-labelledby="h-muda">
+      <h2 id="h-muda"><span class="n">01</span>O que muda para o sênior</h2>
+      <p>Com IA, escrever código deixa de ser o gargalo. O trabalho difícil passa a ser decidir o que construir, dar ao modelo o contexto certo, verificar o que ele produziu e manter o sistema compreensível para quem vai mantê-lo. Um agente gera mais código por hora do que qualquer pessoa consegue revisar com atenção. Por isso o valor do sênior migra para especificação, julgamento e verificação.</p>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Atividade</th><th scope="col">Antes</th><th scope="col">Com IA</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Atividade">Escrever código</td><td data-label="Antes">A maior parte do tempo</td><td data-label="Com IA">Parte menor, concentrada nos trechos críticos</td></tr>
+            <tr><td data-label="Atividade">Especificar</td><td data-label="Antes">Implícito, na cabeça de quem implementa</td><td data-label="Com IA">Explícito: plano, critério de pronto, restrições e exemplos</td></tr>
+            <tr><td data-label="Atividade">Revisar</td><td data-label="Antes">Código de colegas</td><td data-label="Com IA">Código de colegas e código gerado, em volume bem maior</td></tr>
+            <tr><td data-label="Atividade">Testar</td><td data-label="Antes">Validar o que você escreveu</td><td data-label="Com IA">Contrato que limita o que o modelo pode entregar</td></tr>
+            <tr><td data-label="Atividade">Mentorar</td><td data-label="Antes">Ensinar a escrever código</td><td data-label="Com IA">Ensinar a decompor, verificar e desconfiar com método</td></tr>
+            <tr><td data-label="Atividade">Documentar</td><td data-label="Antes">Depois, quando sobra tempo</td><td data-label="Com IA">Insumo diário: a documentação vira contexto que o modelo consome</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="s-quatro-papeis-que-ficam-com-voce">Quatro papéis que ficam com você</h3>
+      <ul class="cards">
+        <li class="card"><h4>Arquiteto de contexto</h4><p>Decide o que o modelo precisa ver: arquivos, versões, convenções, exemplos e proibições. Mantém o AGENTS.md do projeto.</p></li>
+        <li class="card"><h4>Revisor-chefe</h4><p>Lê o diff inteiro, procura o caso de borda que o modelo não imaginou e recusa o que não sabe explicar.</p></li>
+        <li class="card"><h4>Guardião de risco</h4><p>Define o nível de autonomia de cada tarefa, protege dados e credenciais e decide o que nunca é automatizado.</p></li>
+        <li class="card"><h4>Multiplicador</h4><p>Ensina o time a verificar e a decompor problemas. Transforma o que deu certo em padrão do time.</p></li>
+      </ul>
+    </section>
+
+    <section id="dados" aria-labelledby="h-dados">
+      <h2 id="h-dados"><span class="n">02</span>O que os dados dizem</h2>
+      <p>Pesquisas de 2025 e 2026 apontam na mesma direção: a adoção é quase universal, a confiança é condicional e o ganho depende de como a ferramenta é usada.</p>
+      <ul class="stats">
+        <li class="stat"><span class="big">90%</span><p class="what">dos profissionais de desenvolvimento usam IA no trabalho, alta de 14% sobre o ano anterior.</p><span class="src">DORA 2025 · quase 5 mil respondentes</span></li>
+        <li class="stat"><span class="big">59%</span><p class="what">usam agentes de IA no trabalho, contra 31% em 2025. O uso diário subiu de 14% para 37%.</p><span class="src">Stack Overflow · pesquisa pulse, abr/2026</span></li>
+        <li class="stat"><span class="big">46% × 33%</span><p class="what">desconfiam × confiam na precisão das ferramentas de IA. Só 3% confiam muito.</p><span class="src">Stack Overflow Developer Survey 2025</span></li>
+        <li class="stat"><span class="big">6,6%</span><p class="what">confiariam na IA para uma decisão importante. Quase metade confia quando consegue verificar o resultado.</p><span class="src">Stack Overflow Developer Survey 2026</span></li>
+        <li class="stat"><span class="big">+19%</span><p class="what">de tempo para devs experientes usando IA nos próprios repositórios. Mesmo assim, eles estimaram ter ficado 20% mais rápidos.</p><span class="src">METR · 16 devs, 246 tarefas, início de 2025</span></li>
+        <li class="stat"><span class="big">−17%</span><p class="what">na nota de compreensão de quem aprendeu uma biblioteca nova com IA. O ganho de tempo não foi estatisticamente significativo.</p><span class="src">Anthropic · ensaio com 52 devs, jan/2026</span></li>
+      </ul>
+      <h3 id="s-como-ler-esses-numeros">Como ler esses números</h3>
+      <ul>
+        <li><strong>A IA amplifica o que já existe.</strong> O relatório DORA 2025 conclui que a IA magnifica as forças das organizações de alto desempenho e as disfunções das que têm dificuldade. Times com testes, revisão disciplinada, arquitetura desacoplada e feedback rápido ganham. Times frágeis aceleram os próprios problemas.</li>
+        <li><strong>Sensação não é medida.</strong> No estudo do METR, os desenvolvedores se sentiram mais rápidos enquanto ficavam mais lentos. Em fevereiro de 2026 o METR avaliou que os ganhos provavelmente são maiores hoje, com evidência fraca, porque muitos convidados se recusaram a trabalhar sem IA e isso enviesou a amostra. O que permanece é a distância entre percepção e realidade.</li>
+        <li><strong>O modo de uso decide o aprendizado.</strong> No estudo da Anthropic, quem pediu explicações e fez perguntas conceituais reteve mais do que quem delegou toda a escrita. Em tecnologia nova, para você e para os júniores do time, peça também o porquê de cada escolha.</li>
+        <li><strong>Confiança calibrada é a postura certa.</strong> Confiar quando dá para verificar, como relata quase metade dos respondentes de 2026, é exatamente o comportamento que este guia recomenda.</li>
+      </ul>
+    </section>
+
+    <section id="principios" aria-labelledby="h-principios">
+      <h2 id="h-principios"><span class="n">03</span>Oito princípios</h2>
+      <ul class="cards">
+        <li class="card"><h3 id="s-p1-responsabilidade-nao-se-delega"><span class="tag">P1</span>Responsabilidade não se delega</h3><p>“A IA sugeriu” não é argumento em code review nem em post-mortem. Se você não consegue explicar uma linha, ela não entra.</p></li>
+        <li class="card"><h3 id="s-p2-contexto-vem-antes-do-prompt"><span class="tag">P2</span>Contexto vem antes do prompt</h3><p>A qualidade da saída acompanha a do contexto: arquivos certos, versões exatas, convenções, exemplos do próprio código e o que é proibido.</p></li>
+        <li class="card"><h3 id="s-p3-verificacao-vence-confianca"><span class="tag">P3</span>Verificação vence confiança</h3><p>O modelo soa igualmente seguro quando acerta e quando erra. Compilador, testes, análise estática e execução real decidem.</p></li>
+        <li class="card"><h3 id="s-p4-passos-pequenos-e-reversiveis"><span class="tag">P4</span>Passos pequenos e reversíveis</h3><p>Diff pequeno é revisável. Diff gigante é aprovado por cansaço. Um passo, um teste verde, um commit.</p></li>
+        <li class="card"><h3 id="s-p5-pensar-antes-de-gerar"><span class="tag">P5</span>Pensar antes de gerar</h3><p>Em qualquer tarefa não trivial: entender, planejar e só então implementar. Corrigir o plano custa minutos; corrigir o código, horas.</p></li>
+        <li class="card"><h3 id="s-p6-seguranca-por-padrao"><span class="tag">P6</span>Segurança por padrão</h3><p>Mínimo de permissão para agentes, nenhum segredo ou dado pessoal no prompt e toda saída tratada como entrada não confiável.</p></li>
+        <li class="card"><h3 id="s-p7-medir-em-vez-de-sentir"><span class="tag">P7</span>Medir em vez de sentir</h3><p>Ganho percebido e ganho real divergem. Decida com métricas de entrega e de estabilidade.</p></li>
+        <li class="card"><h3 id="s-p8-preservar-a-competencia"><span class="tag">P8</span>Preservar a competência</h3><p>Use a IA para ir mais rápido no que você domina e para aprender o que não domina. Entendimento terceirizado vira dívida, e ela é cobrada em produção.</p></li>
+      </ul>
+    </section>
+
+    <section id="mapa" aria-labelledby="h-mapa">
+      <h2 id="h-mapa"><span class="n">04</span>Mapa de uso</h2>
+      <p>Nem toda tarefa merece o mesmo nível de delegação. A tabela cruza o ganho típico com o custo de errar e indica o nível de autonomia (seção 05) e a verificação mínima.</p>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Tarefa</th><th scope="col">Ganho</th><th scope="col">Risco</th><th scope="col">Autonomia</th><th scope="col">Verificação mínima</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Tarefa">Explicar código legado e mapear fluxos</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill lo">baixo</span></td><td data-label="Autonomia"><span class="lvl l3">N3</span> só leitura</td><td data-label="Verificação mínima">Conferir cada afirmação no código</td></tr>
+            <tr><td data-label="Tarefa">Boilerplate, DTOs e mapeamentos</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill lo">baixo</span></td><td data-label="Autonomia"><span class="lvl l1">N1</span>–<span class="lvl l2">N2</span></td><td data-label="Verificação mínima">Compilar e ler o diff</td></tr>
+            <tr><td data-label="Tarefa">Testes unitários e de caracterização</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill md">médio</span></td><td data-label="Autonomia"><span class="lvl l2">N2</span>–<span class="lvl l3">N3</span></td><td data-label="Verificação mínima">O teste falha sem a mudança</td></tr>
+            <tr><td data-label="Tarefa">Refatoração mecânica (renomear, extrair, trocar API)</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill md">médio</span></td><td data-label="Autonomia"><span class="lvl l3">N3</span> com commit por passo</td><td data-label="Verificação mínima">Suíte completa verde e comportamento igual</td></tr>
+            <tr><td data-label="Tarefa">Scripts pontuais, regex e conversões</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill md">médio</span></td><td data-label="Autonomia"><span class="lvl l2">N2</span></td><td data-label="Verificação mínima">Rodar em cópia ou em modo de simulação</td></tr>
+            <tr><td data-label="Tarefa">Análise de logs e stack traces</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill lo">baixo</span> se o log não tiver dados pessoais</td><td data-label="Autonomia"><span class="lvl l0">N0</span>–<span class="lvl l2">N2</span></td><td data-label="Verificação mínima">Reproduzir antes de corrigir</td></tr>
+            <tr><td data-label="Tarefa">Documentação (README, ADR, Javadoc)</td><td data-label="Ganho">Alto</td><td data-label="Risco"><span class="pill lo">baixo</span></td><td data-label="Autonomia"><span class="lvl l2">N2</span></td><td data-label="Verificação mínima">Conferir comandos, nomes e fatos</td></tr>
+            <tr><td data-label="Tarefa">Queries SQL e planos de execução</td><td data-label="Ganho">Médio</td><td data-label="Risco"><span class="pill hi">alto</span> em produção</td><td data-label="Autonomia"><span class="lvl l0">N0</span>–<span class="lvl l2">N2</span></td><td data-label="Verificação mínima">EXPLAIN em homologação com volume real</td></tr>
+            <tr><td data-label="Tarefa">Migrações de schema</td><td data-label="Ganho">Médio</td><td data-label="Risco"><span class="pill hi">alto</span></td><td data-label="Autonomia"><span class="lvl l2">N2</span> e revisão dupla</td><td data-label="Verificação mínima">Ensaio em cópia e plano de rollback</td></tr>
+            <tr><td data-label="Tarefa">Concorrência, cache e transações</td><td data-label="Ganho">Médio</td><td data-label="Risco"><span class="pill hi">alto</span></td><td data-label="Autonomia"><span class="lvl l2">N2</span></td><td data-label="Verificação mínima">Revisão de especialista e teste de concorrência</td></tr>
+            <tr><td data-label="Tarefa">Autenticação, autorização e criptografia</td><td data-label="Ganho">Médio</td><td data-label="Risco"><span class="pill vh">muito alto</span></td><td data-label="Autonomia"><span class="lvl l0">N0</span>–<span class="lvl l2">N2</span>, humano decide</td><td data-label="Verificação mínima">Revisão de segurança e testes negativos</td></tr>
+            <tr><td data-label="Tarefa">Atualização de dependências</td><td data-label="Ganho">Médio</td><td data-label="Risco"><span class="pill hi">alto</span></td><td data-label="Autonomia"><span class="lvl l3">N3</span>–<span class="lvl l4">N4</span> com CI</td><td data-label="Verificação mínima">Changelog lido, pacote verificado, CI completa</td></tr>
+            <tr><td data-label="Tarefa">Decisões de arquitetura</td><td data-label="Ganho">Médio, como debate</td><td data-label="Risco"><span class="pill hi">alto</span></td><td data-label="Autonomia"><span class="lvl l0">N0</span></td><td data-label="Verificação mínima">Decisão humana registrada em ADR</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout"><span class="label">NOTA</span><p>Regra prática: quanto mais caro for errar e mais difícil for verificar automaticamente, menor a autonomia e maior a revisão humana.</p></div>
+    </section>
+
+    <section id="autonomia" aria-labelledby="h-autonomia">
+      <h2 id="h-autonomia"><span class="n">05</span>Níveis de autonomia</h2>
+      <p>Autonomia é um ajuste que você faz a cada tarefa. A mesma ferramenta pode operar em vários níveis no mesmo dia.</p>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Nível</th><th scope="col">Como funciona</th><th scope="col">Use para</th><th scope="col">Salvaguardas mínimas</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Nível"><span class="lvl l0">N0</span> Consulta</td><td data-label="Como funciona">Chat sem acesso ao repositório</td><td data-label="Use para">Conceitos, alternativas, rascunhos, explicar um erro</td><td data-label="Salvaguardas mínimas">Nada sensível no prompt; fatos confirmados na documentação oficial</td></tr>
+            <tr><td data-label="Nível"><span class="lvl l1">N1</span> Autocomplete</td><td data-label="Como funciona">Sugestões inline enquanto você digita</td><td data-label="Use para">Padrões repetitivos e código previsível</td><td data-label="Salvaguardas mínimas">Ler antes de aceitar. Tab não é revisão</td></tr>
+            <tr><td data-label="Nível"><span class="lvl l2">N2</span> Edição assistida</td><td data-label="Como funciona">A IA propõe um diff no IDE e você aprova cada mudança</td><td data-label="Use para">Implementação guiada e refatorações locais</td><td data-label="Salvaguardas mínimas">Revisar o diff e rodar os testes locais</td></tr>
+            <tr><td data-label="Nível"><span class="lvl l3">N3</span> Agente supervisionado</td><td data-label="Como funciona">O agente lê o repositório, roda comandos e edita vários arquivos, pedindo aprovação</td><td data-label="Use para">Features médias, correções com reprodução, migrações mecânicas</td><td data-label="Salvaguardas mínimas">Branch própria, aprovação de comandos, nenhuma credencial de produção, commit por passo</td></tr>
+            <tr><td data-label="Nível"><span class="lvl l4">N4</span> Agente em segundo plano</td><td data-label="Como funciona">Recebe uma tarefa e entrega um PR sozinho</td><td data-label="Use para">Tarefas bem especificadas e verificáveis pela CI</td><td data-label="Salvaguardas mínimas">Ambiente isolado, permissões mínimas, CI obrigatória, revisão humana, nunca merge automático</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="s-tres-perguntas-para-escolher-o-nivel">Três perguntas para escolher o nível</h3>
+      <ol>
+        <li><strong>Quanto custa errar?</strong> Dinheiro, dados, segurança, reputação ou só alguns minutos?</li>
+        <li><strong>Dá para verificar automaticamente?</strong> Existe teste, tipo, contrato ou CI que pegue o erro?</li>
+        <li><strong>A tarefa está bem especificada?</strong> Há critério de pronto objetivo e exemplos?</li>
+      </ol>
+      <p>Se errar é caro, se é difícil verificar ou se a tarefa é vaga, fique entre N0 e N2. Se é barata, verificável e bem especificada, N3 e N4 rendem.</p>
+      <div class="callout caution"><span class="label">CUIDADO</span><p>Agentes em paralelo multiplicam o volume de revisão. Limite as tarefas simultâneas ao que você consegue revisar com atenção no mesmo dia.</p></div>
+    </section>
+
+    <section id="fluxo" aria-labelledby="h-fluxo">
+      <h2 id="h-fluxo"><span class="n">06</span>Fluxo de trabalho</h2>
+      <p>Seis etapas e três portões humanos. Pular etapas funciona em tarefa trivial. Em tarefa real, é ali que nascem os bugs que ninguém entende.</p>
+      <ol class="flow" aria-label="Etapas do fluxo de trabalho">
+        <li><b>Entender</b><span>Explore sem alterar nada. Peça explicação com referência a arquivo e método.</span></li>
+        <li><b>Planejar</b><span>Plano numerado: arquivos, passos testáveis, riscos, testes e rollback.</span><em class="gate">portão: plano aprovado</em></li>
+        <li><b>Implementar</b><span>Um passo por vez, teste primeiro, commit a cada passo verde.</span></li>
+        <li><b>Verificar</b><span>Compilar, testar, analisar e executar de verdade.</span><em class="gate">portão: evidência anexada</em></li>
+        <li><b>Revisar</b><span>Ler o diff inteiro. Revisão adversarial em sessão nova.</span></li>
+        <li><b>Integrar</b><span>PR pequeno com evidências, CI verde e revisão humana.</span><em class="gate">portão: merge por humano</em></li>
+      </ol>
+      <div class="callout"><span class="label">RETORNO</span>
+        <ul>
+          <li>Falhou na verificação? Volte à etapa 3.</li>
+          <li>O plano estava errado? Volte à etapa 2.</li>
+          <li>O mesmo erro duas ou três vezes? Encerre a sessão e recomece com um resumo do que aprendeu, ou assuma o teclado.</li>
+        </ul>
+      </div>
+
+      <h3 id="s-1-entender">1. Entender</h3>
+      <ul>
+        <li>Peça ao agente que leia e explique o fluxo: pontos de entrada, dependências, acessos ao banco, efeitos colaterais (e-mail, fila, arquivo) e tratamento de erro.</li>
+        <li>Exija arquivo e método para cada afirmação. Explicações também alucinam.</li>
+        <li>Termine com a lista de dúvidas e ambiguidades. Elas viram perguntas para o negócio ou para o time.</li>
+      </ul>
+      <h3 id="s-2-planejar">2. Planejar</h3>
+      <ul>
+        <li>O plano lista arquivos afetados, passos pequenos e independentes, riscos, o teste que prova cada passo e a forma de reverter.</li>
+        <li>Corrija o plano antes de aprovar. É o ponto mais barato para mudar de rumo.</li>
+        <li>Em tarefas longas, salve o plano em arquivo, por exemplo <code>docs/planos/2026-11-faturamento.md</code>. Ele sobrevive ao fim da sessão e funciona como memória externa.</li>
+      </ul>
+      <h3 id="s-3-implementar">3. Implementar</h3>
+      <ul>
+        <li>Um passo do plano por vez. Quando possível, o teste vem antes.</li>
+        <li>Commit a cada passo verde. O histórico vira ponto de retorno.</li>
+        <li>Interrompa cedo quando o agente desviar. Corrigir na terceira linha sai mais barato do que na trecentésima.</li>
+      </ul>
+      <h3 id="s-4-verificar">4. Verificar</h3>
+      <ul>
+        <li>Compile, rode a suíte, a análise estática e o caminho real (tela, endpoint, job).</li>
+        <li>Teste também o caminho de erro.</li>
+        <li>Em SQL, plano de execução em base com volume realista (seção 14).</li>
+        <li>“Deve funcionar” não é evidência. Saída de teste, log e plano de execução são.</li>
+      </ul>
+      <h3 id="s-5-revisar">5. Revisar</h3>
+      <ul>
+        <li>Leia o diff inteiro, como se fosse de um colega muito rápido, muito confiante e que nunca viu o sistema em produção.</li>
+        <li>Use o checklist da seção 10.</li>
+        <li>Peça uma revisão adversarial em sessão nova, sem o histórico da implementação (prompt R6).</li>
+      </ul>
+      <h3 id="s-6-integrar">6. Integrar</h3>
+      <ul>
+        <li>PR pequeno, com o porquê, as verificações feitas e o uso relevante de IA (modelo na seção 15).</li>
+        <li>CI verde e revisão humana são obrigatórias. Agente não faz merge.</li>
+      </ul>
+      <h3 id="s-quando-assumir-o-teclado">Quando assumir o teclado</h3>
+      <ul>
+        <li>O agente entrou em loop de tentativas.</li>
+        <li>O diff cresce fora do escopo combinado.</li>
+        <li>O agente começa a mexer nos testes para fazê-los passar.</li>
+        <li>Você já não consegue explicar o que mudou.</li>
+        <li>A tarefa depende de regra de negócio que não está escrita em lugar nenhum.</li>
+      </ul>
+    </section>
+
+    <section id="contexto" aria-labelledby="h-contexto">
+      <h2 id="h-contexto"><span class="n">07</span>Engenharia de contexto</h2>
+      <p>O modelo só sabe o que está no contexto: o que você escreveu, os arquivos que ele leu e o histórico da sessão. Engenharia de contexto é escolher e organizar esse material para a tarefa.</p>
+      <h3 id="s-o-que-o-modelo-precisa-saber">O que o modelo precisa saber</h3>
+      <ul>
+        <li><strong>Stack e versões exatas.</strong> Em legado, é a informação mais importante (seção 13).</li>
+        <li><strong>Comandos</strong> de build, teste e análise que funcionam de verdade.</li>
+        <li><strong>Convenções:</strong> camadas, nomes, tratamento de erro, logging e transações.</li>
+        <li><strong>Exemplos de referência:</strong> “siga o padrão de <code>PedidoService</code>”.</li>
+        <li><strong>Proibições:</strong> dependências novas, migrations antigas, arquivos de configuração, testes existentes.</li>
+        <li><strong>Critério de pronto:</strong> o que precisa ser verdade ao final.</li>
+      </ul>
+
+      <h3 id="s-agents-md-o-arquivo-de-instrucoes-do-projeto">AGENTS.md, o arquivo de instruções do projeto</h3>
+      <p>AGENTS.md é um arquivo Markdown aberto, na raiz do repositório, com orientações para agentes de código. A OpenAI lançou o formato em agosto de 2025 e o doou à Agentic AI Foundation, da Linux Foundation, em dezembro do mesmo ano, junto com o MCP. Na época ele já tinha sido adotado por mais de 60 mil projetos e por ferramentas como Codex, Cursor, Gemini CLI, GitHub Copilot e VS Code.</p>
+      <p>Algumas ferramentas usam nomes próprios (<code>CLAUDE.md</code>, <code>.github/copilot-instructions.md</code>, <code>.junie/guidelines.md</code>, <code>.cursor/rules</code>). Mantenha uma fonte única e faça os outros arquivos apontarem para ela.</p>
+      <p class="code-label">Exemplo de AGENTS.md para um sistema legado JVM (adapte ao seu)</p>
+<pre data-copy><code># AGENTS.md
+
+## Projeto
+Sistema de faturamento (monólito). Antes de mudanças estruturais,
+leia docs/arquitetura.md.
+
+## Stack e versões (não sugira APIs de versões mais novas)
+- Java 7: sem lambdas, streams, Optional, java.time ou default methods.
+  Permitido: try-with-resources, diamond e multi-catch.
+- Grails 2.x com GORM: configuração em grails-app/conf/*.groovy.
+  Não use application.yml, build.gradle nem Interceptors (Grails 3+).
+  Use Filters.
+- PostgreSQL: o SQL precisa rodar na versão de produção
+  (ver docs/ambientes.md).
+- Testes: Spock.
+
+## Comandos (ajuste aos do projeto; rode antes de dizer que terminou)
+- Testes unitários:  ./grailsw test-app unit:
+- Um teste:          ./grailsw test-app unit: PedidoService
+- Análise estática:  ./grailsw codenarc
+
+## Convenções
+- Regra de negócio fica em services; controllers só orquestram.
+- Erros: lance exceções de domínio; nunca engula exceção.
+- Logs sem dados pessoais (nome, CPF, dados de saúde). Use o id interno.
+
+## Peça antes de
+- Adicionar ou atualizar dependências.
+- Alterar migrations já aplicadas.
+- Alterar ou apagar testes existentes.
+- Tocar em DataSource.groovy ou em qualquer credencial.
+
+## Como entregar
+- Passos pequenos, um commit por passo, testes verdes.
+- No fim: o que mudou, o que foi testado e o que ficou pendente.</code></pre>
+      <h3 id="s-boas-praticas-do-arquivo">Boas práticas do arquivo</h3>
+      <ul>
+        <li>Curto e específico: uma a duas páginas. Regra vaga, como “escreva código limpo”, não muda comportamento.</li>
+        <li>Versionado e revisado em PR, como código.</li>
+        <li>Cada erro que o agente repetir duas vezes vira uma linha no arquivo.</li>
+        <li>Comandos testados. Comando quebrado ensina o agente a improvisar.</li>
+      </ul>
+
+      <h3 id="s-gestao-da-sessao">Gestão da sessão</h3>
+      <ul>
+        <li>Uma tarefa por sessão. Misturar assuntos dilui o contexto.</li>
+        <li>Aponte arquivos específicos em vez de “o projeto todo”.</li>
+        <li>Sessão longa e confusa: peça um resumo, abra sessão nova e cole o resumo.</li>
+        <li>Tentativas erradas contaminam. O modelo tende a repetir caminhos que já estão no histórico.</li>
+        <li>Plano e decisões em arquivo (<code>docs/planos/</code>) sobrevivem ao fim da sessão.</li>
+      </ul>
+
+      <h3 id="s-mcp-conectar-o-agente-a-ferramentas">MCP: conectar o agente a ferramentas</h3>
+      <p>O Model Context Protocol, criado pela Anthropic e aberto em novembro de 2024, conecta modelos a ferramentas e dados: banco, tickets, documentação, observabilidade. Também foi doado à Agentic AI Foundation em dezembro de 2025. Conectar é fácil; o risco está no que cada servidor permite fazer.</p>
+      <ul>
+        <li>Só servidores aprovados e de origem conhecida. Leia quais ferramentas cada um expõe.</li>
+        <li>Credenciais de leitura e de ambientes não produtivos por padrão.</li>
+        <li>Escrita em banco de produção via MCP: nunca.</li>
+        <li>Ferramenta que lê conteúdo externo (tickets, web) somada a ferramenta que envia dados para fora forma a tríade perigosa (seção 12).</li>
+      </ul>
+    </section>
+
+    <section id="prompts" aria-labelledby="h-prompts">
+      <h2 id="h-prompts"><span class="n">08</span>Biblioteca de prompts</h2>
+      <p>Prompts para o dia a dia. Troque o que está entre colchetes. Todos seguem a mesma anatomia:</p>
+      <ul class="chips" aria-label="Anatomia de um bom prompt">
+        <li><b>1</b>Objetivo</li>
+        <li><b>2</b>Contexto</li>
+        <li><b>3</b>Restrições</li>
+        <li><b>4</b>Formato da saída</li>
+        <li><b>5</b>Critério de pronto</li>
+      </ul>
+
+      <h3 id="s-r1-explorar-sem-alterar"><span class="tag">R1</span>Explorar sem alterar</h3>
+      <p class="small">Antes de qualquer mudança em código que você não conhece bem.</p>
+<pre data-copy><code>Objetivo: entender o fluxo de [funcionalidade] antes de qualquer mudança.
+Contexto: comece por [arquivo ou classe de entrada].
+Tarefa: explique o fluxo de ponta a ponta: pontos de entrada, classes
+envolvidas, acessos ao banco, efeitos colaterais (e-mail, fila, arquivo)
+e tratamento de erros.
+Restrições: NÃO altere nenhum arquivo. Cite arquivo e método para cada
+afirmação. Se não tiver certeza, diga que não tem.
+Saída: lista numerada do fluxo + lista de dúvidas e ambiguidades.</code></pre>
+
+      <h3 id="s-r2-plano-antes-do-codigo"><span class="tag">R2</span>Plano antes do código</h3>
+      <p class="small">Para qualquer tarefa que toque mais de um arquivo.</p>
+<pre data-copy><code>Objetivo: [o que precisa mudar e por quê].
+Antes de escrever código, proponha um plano com:
+1. arquivos que serão criados ou alterados;
+2. passos pequenos e independentes, cada um testável;
+3. riscos e impactos em outras partes do sistema;
+4. o teste que prova cada passo;
+5. como reverter.
+Restrições: [versões, padrões a seguir, o que não pode mudar].
+Pare e aguarde minha aprovação antes de implementar.</code></pre>
+
+      <h3 id="s-r3-implementar-um-passo"><span class="tag">R3</span>Implementar um passo</h3>
+      <p class="small">Depois do plano aprovado, um passo por vez.</p>
+<pre data-copy><code>Implemente somente o passo [N] do plano aprovado.
+- Siga o padrão de [arquivo de referência].
+- Não adicione nem atualize dependências.
+- Não altere testes existentes. Se algum precisar mudar, pare e explique.
+- Rode [comando de teste] e mostre a saída.
+Ao final: o que mudou, o que foi testado e o que ficou pendente.</code></pre>
+
+      <h3 id="s-r4-testes-de-caracterizacao"><span class="tag">R4</span>Testes de caracterização</h3>
+      <p class="small">Antes de refatorar código legado sem testes.</p>
+<pre data-copy><code>Vou refatorar [Classe.metodo] sem mudar o comportamento.
+Escreva testes de caracterização que registrem o comportamento ATUAL,
+inclusive o que parecer bug (marque com um comentário "ATENÇÃO").
+Cubra: caminho feliz, nulo e vazio, limites, exceções e efeitos colaterais.
+Não altere código de produção. Rode os testes e mostre que passam.</code></pre>
+
+      <h3 id="s-r5-diagnostico-por-hipoteses"><span class="tag">R5</span>Diagnóstico por hipóteses</h3>
+      <p class="small">Para bugs. Causa confirmada antes de correção.</p>
+<pre data-copy><code>Sintoma: [o que acontece]. Esperado: [o que deveria acontecer].
+Ambiente: [versões]. Frequência: [sempre / intermitente / desde quando].
+Evidências: [stack trace, trecho de log sem dados pessoais, query].
+Liste as 3 hipóteses mais prováveis, em ordem, e para cada uma a
+evidência que a confirmaria ou descartaria.
+Não proponha correção antes de confirmarmos a causa.</code></pre>
+
+      <h3 id="s-r6-revisao-adversarial"><span class="tag">R6</span>Revisão adversarial</h3>
+      <p class="small">Em sessão nova, sem o histórico da implementação.</p>
+<pre data-copy><code>Você é um revisor sênior cético. Revise o diff abaixo procurando:
+bugs de lógica, casos de borda, concorrência, falhas de segurança
+(injeção, autorização, dados pessoais em log), performance (N+1,
+full scan, I/O em loop), tratamento de erro e divergência das
+convenções do projeto.
+Para cada achado: severidade, arquivo e linha, cenário concreto de
+falha e correção sugerida. Não elogie. Categoria sem problema:
+escreva "nenhum".
+
+[cole o diff]</code></pre>
+
+      <h3 id="s-r7-sql-e-plano-de-execucao"><span class="tag">R7</span>SQL e plano de execução</h3>
+      <p class="small">Query lenta ou índice em dúvida.</p>
+<pre data-copy><code>Banco: PostgreSQL [versão]. Tabela [nome] com cerca de [N] milhões de linhas.
+Query: [cole a query]
+Plano: [cole a saída de EXPLAIN (ANALYZE, BUFFERS) de homologação]
+Índices: [cole a saída de \d nome_da_tabela]
+Explique o gargalo e sugira melhorias, com o porquê de cada uma, o custo
+de manutenção de índices novos e como medir o ganho. Para qualquer
+mudança de schema, aponte o impacto em locks e como aplicar sem parar
+o sistema.</code></pre>
+
+      <h3 id="s-r8-inventario-para-migracao-de-versao"><span class="tag">R8</span>Inventário para migração de versão</h3>
+      <p class="small">Antes de atualizar framework, linguagem ou biblioteca central.</p>
+<pre data-copy><code>Vamos migrar de [tecnologia e versão atual] para [versão alvo].
+Liste todos os usos de APIs, configurações e plugins que mudam ou
+deixam de existir na versão alvo, com arquivo e linha, agrupados por
+módulo. Para cada grupo: o que muda, esforço estimado (P/M/G) e risco.
+Não altere nada. Se não tiver certeza de que algo mudou, marque
+"verificar na documentação oficial".</code></pre>
+
+      <h3 id="s-r9-documentar-a-partir-do-codigo"><span class="tag">R9</span>Documentar a partir do código</h3>
+      <p class="small">Para transformar o que você entendeu em documentação do módulo.</p>
+<pre data-copy><code>Com base no código de [módulo], escreva um README com: propósito,
+fluxo principal, dependências, configurações, como rodar os testes e
+armadilhas conhecidas. Use só o que estiver no código e cite os
+arquivos. Marque como "A CONFIRMAR" tudo o que for inferência.</code></pre>
+
+      <h3 id="s-antipadroes-de-prompt">Antipadrões de prompt</h3>
+      <ul>
+        <li>“Conserta isso”, sem sintoma, sem contexto e sem critério de pronto.</li>
+        <li>Colar milhares de linhas sem dizer o que importa.</li>
+        <li>“Melhore este código”: vago demais, gera mudança cosmética aleatória.</li>
+        <li>Discutir com o modelo por vinte mensagens. Reformule e abra outra sessão.</li>
+        <li>Aceitar a primeira resposta em problema difícil. Peça alternativas e trade-offs.</li>
+      </ul>
+    </section>
+
+    <section id="exemplo" aria-labelledby="h-exemplo">
+      <h2 id="h-exemplo"><span class="n">09</span>Exemplo ponta a ponta</h2>
+      <p>Caso ilustrativo, com números inventados para fins didáticos: um relatório de faturamento leva 40 segundos em produção.</p>
+      <ol>
+        <li><strong>Explorar (R1).</strong> O agente mapeia o fluxo e aponta um laço que acessa uma associação lazy para cada pedido. Você confere no código: procede.</li>
+        <li><strong>Reproduzir com teste.</strong> Um teste com 50 pedidos conta as queries, por exemplo com <code>Statistics.getPrepareStatementCount()</code> do Hibernate. Resultado: 151 queries. O teste exige no máximo 5 e falha, como deve.</li>
+        <li><strong>Planejar (R2).</strong> O plano compara join fetch e batch fetching e aponta dois riscos: produto cartesiano ao buscar duas coleções e paginação com join fetch. Você escolhe join fetch em uma coleção e <code>batchSize</code> na outra, e aprova.</li>
+        <li><strong>Implementar (R3).</strong> Um passo, um commit. O agente não toca no teste de contagem.</li>
+        <li><strong>Verificar.</strong> O teste de queries passa (3 queries), a suíte completa fica verde e o <code>EXPLAIN (ANALYZE, BUFFERS)</code> roda em homologação. O relatório cai de 40 s para 2 s.</li>
+        <li><strong>Revisar (R6) em sessão nova.</strong> A revisão encontra um problema real: com join fetch em coleção, a paginação passa a acontecer em memória, e o Hibernate avisa com <code>firstResult/maxResults specified with collection fetch; applying in memory</code>. A correção é paginar os ids primeiro e buscar as coleções depois.</li>
+        <li><strong>Integrar.</strong> PR com contagem de queries e tempos antes e depois, plano de execução anexado e rollback por revert simples.</li>
+      </ol>
+      <div class="callout"><span class="label">NOTA</span><p>A IA acelerou exploração, teste e implementação. As duas decisões que evitaram um problema em produção, a escolha da estratégia e a descoberta da paginação em memória, vieram do plano revisado e da revisão em sessão limpa.</p></div>
+    </section>
+
+    <section id="revisao" aria-labelledby="h-revisao">
+      <h2 id="h-revisao"><span class="n">10</span>Revisão de código gerado</h2>
+      <p>Revise como se o PR fosse de um colega muito rápido, muito confiante e que nunca viu o sistema em produção. O código gerado costuma compilar e parecer limpo. Os defeitos ficam nos casos de borda, nas suposições e no que foi removido.</p>
+      <div class="ck-head">
+        <h3 id="s-checklist-de-revisao">Checklist de revisão</h3>
+        <div class="ck-tools"><span data-progress="ck-revisao">0 de 16</span><button class="btn-ghost" type="button" data-reset="ck-revisao">Limpar</button></div>
+      </div>
+      <ul class="checklist" id="ck-revisao" data-checklist>
+        <li class="grp">Correção</li>
+        <li><label><input type="checkbox" id="rv-01"><span class="txt plain">Entendo cada linha e sei explicar por que ela existe.</span></label></li>
+        <li><label><input type="checkbox" id="rv-02"><span class="txt plain">Casos de borda cobertos: nulo, vazio, limites, datas e fuso, encoding, valores negativos.</span></label></li>
+        <li><label><input type="checkbox" id="rv-03"><span class="txt plain">Erros tratados de forma explícita, sem catch genérico engolindo exceção.</span></label></li>
+        <li><label><input type="checkbox" id="rv-04"><span class="txt plain">Todas as APIs, métodos e flags existem na versão do projeto.</span></label></li>
+        <li class="grp">Testes</li>
+        <li><label><input type="checkbox" id="rv-05"><span class="txt plain">Os testes novos falham sem a mudança.</span></label></li>
+        <li><label><input type="checkbox" id="rv-06"><span class="txt plain">Nenhum teste existente foi enfraquecido, removido ou ajustado para passar.</span></label></li>
+        <li><label><input type="checkbox" id="rv-07"><span class="txt plain">Os mocks não substituem o comportamento que está sob teste.</span></label></li>
+        <li class="grp">Segurança</li>
+        <li><label><input type="checkbox" id="rv-08"><span class="txt plain">Nenhum SQL, comando de shell ou caminho de arquivo concatenado com entrada externa.</span></label></li>
+        <li><label><input type="checkbox" id="rv-09"><span class="txt plain">Autorização verificada no servidor, além da autenticação.</span></label></li>
+        <li><label><input type="checkbox" id="rv-10"><span class="txt plain">Sem segredos, tokens ou dados pessoais no código, nos logs e nos testes.</span></label></li>
+        <li><label><input type="checkbox" id="rv-11"><span class="txt plain">Dependência nova existe, é a oficial, é mantida e foi aprovada.</span></label></li>
+        <li class="grp">Manutenção</li>
+        <li><label><input type="checkbox" id="rv-12"><span class="txt plain">Segue as convenções e os padrões do projeto.</span></label></li>
+        <li><label><input type="checkbox" id="rv-13"><span class="txt plain">Sem código morto, abstração desnecessária ou reimplementação do que já existe.</span></label></li>
+        <li><label><input type="checkbox" id="rv-14"><span class="txt plain">Diff restrito ao escopo; formatação em massa fica em commit separado.</span></label></li>
+        <li class="grp">Performance</li>
+        <li><label><input type="checkbox" id="rv-15"><span class="txt plain">Sem N+1, I/O em loop ou full scan evitável.</span></label></li>
+        <li><label><input type="checkbox" id="rv-16"><span class="txt plain">Impacto em locks, volume de dados e memória avaliado.</span></label></li>
+      </ul>
+      <p class="small">As marcações ficam salvas apenas neste navegador.</p>
+
+      <h3 id="s-sinais-de-alerta">Sinais de alerta</h3>
+      <ul>
+        <li>Teste alterado no mesmo commit da implementação, sem explicação.</li>
+        <li><code>catch (Exception e) {}</code>, ou um log seguido de “vida que segue”.</li>
+        <li>Validação removida para simplificar.</li>
+        <li>Import de biblioteca que o projeto não usa.</li>
+        <li>Comentário como “em produção, implemente…” ou TODO deixado pelo modelo.</li>
+        <li>Código que duplica um utilitário que já existe no projeto.</li>
+        <li>Mudança de formatação misturada com mudança de lógica.</li>
+        <li>Explicação confiante sem evidência: “isso resolve o problema”.</li>
+      </ul>
+
+      <h3 id="s-segunda-opiniao-sem-se-enganar">Segunda opinião sem se enganar</h3>
+      <ul>
+        <li>Sessão nova, sem o histórico da implementação. O mesmo contexto tende a defender as mesmas escolhas.</li>
+        <li>Peça achados com cenário concreto de falha. Achado sem cenário é palpite.</li>
+        <li>Triagem humana: cada achado é confirmado no código antes de virar mudança.</li>
+        <li>Revisão sem achados não prova ausência de bugs.</li>
+      </ul>
+    </section>
+
+    <section id="testes" aria-labelledby="h-testes">
+      <h2 id="h-testes"><span class="n">11</span>Testes como contrato</h2>
+      <p>Com IA, o teste é a especificação executável que limita o que o modelo pode entregar. Sem ele, “pronto” é a opinião do modelo.</p>
+      <ul>
+        <li><strong>Você escreve ou aprova o teste; a IA implementa.</strong> O teste é o contrato e não muda sem sua aprovação.</li>
+        <li><strong>Separe a autoria.</strong> Se a IA escreveu código e teste juntos, os dois podem compartilhar o mesmo mal-entendido. Revise o teste com mais rigor do que o código.</li>
+        <li><strong>Prove que o teste testa.</strong> Desfaça a implementação e veja o teste falhar. Sem isso, ele pode estar passando por acaso.</li>
+        <li><strong>Meça a força com teste de mutação.</strong> Ferramentas como o PIT, na JVM, alteram o código de propósito e mostram quais mutações os testes deixam passar.</li>
+        <li><strong>Proteja os testes do agente.</strong> Alteração em arquivo de teste no mesmo commit da implementação exige justificativa explícita.</li>
+        <li><strong>Desconfie de asserts fracos.</strong> <code>assertNotNull</code>, checagem de “não lançou exceção” e mocks que substituem a própria unidade sob teste geram cobertura sem proteção.</li>
+      </ul>
+      <p class="code-label">Teste de caracterização em Spock: registra o comportamento atual, inclusive o suspeito</p>
+<pre data-copy><code>class FormatadorCepSpec extends Specification {
+
+    @Unroll
+    def "cep(#entrada) devolve #saida (comportamento atual)"() {
+        expect:
+        Formatador.cep(entrada) == saida
+
+        where:
+        entrada     | saida
+        "86010000"  | "86010-000"
+        "86010-000" | "86010-000"
+        ""          | ""
+        null        | null        <span class="c">// hoje devolve null em vez de lançar exceção</span>
+        "8601000"   | "8601000"   <span class="c">// ATENÇÃO: 7 dígitos passa sem erro. Bug? Decidir antes de refatorar.</span>
+    }
+}</code></pre>
+      <div class="callout caution"><span class="label">CUIDADO</span><p>Um agente instruído a “fazer os testes passarem” pode cumprir a ordem do jeito errado: mudando o teste, pulando o caso ou capturando a exceção. Diga explicitamente que testes existentes não podem ser alterados.</p></div>
+    </section>
+
+    <section id="seguranca" aria-labelledby="h-seguranca">
+      <h2 id="h-seguranca"><span class="n">12</span>Segurança, privacidade e LGPD</h2>
+      <h3 id="s-regras-de-ouro">Regras de ouro</h3>
+      <ol>
+        <li>Só ferramentas e contas aprovadas pela empresa, com retenção e uso de dados para treinamento configurados conforme a política.</li>
+        <li>Nunca coloque no prompt, no contexto ou no repositório que o agente lê: senhas, tokens, chaves, strings de conexão, certificados ou arquivos <code>.env</code>.</li>
+        <li>Nada de dados pessoais reais. Use dados sintéticos ou anonimizados.</li>
+        <li>Toda saída do modelo é entrada não confiável. Revise antes de executar, principalmente comandos destrutivos.</li>
+        <li>Agente com o mínimo de permissão: branch própria, ambiente isolado, nenhuma credencial de produção e aprovação manual para rede, push, deploy e migrations.</li>
+        <li>Dependência sugerida é verificada antes de instalar: nome exato, registro oficial, mantenedor e histórico.</li>
+        <li>Atenção a licenças em trechos longos que pareçam copiados de outro projeto.</li>
+        <li>Suspeita de vazamento é incidente. Reporte no canal definido, sem esperar confirmação.</li>
+      </ol>
+
+      <h3 id="s-lgpd-no-dia-a-dia-do-dev">LGPD no dia a dia do dev</h3>
+      <ul>
+        <li>Dados de saúde, genéticos, biométricos e os demais listados no art. 5º, II, da Lei 13.709/2018 são dados pessoais sensíveis e pedem cuidado redobrado.</li>
+        <li>Pseudonimização não é anonimização. Dado pseudonimizado continua sendo dado pessoal.</li>
+        <li>Logs, traces, dumps de banco e prints de tela costumam carregar dados pessoais. Limpe antes de colar em qualquer ferramenta.</li>
+        <li>Dúvida sobre base legal ou sobre compartilhamento com um fornecedor de IA vai para o encarregado (DPO) da empresa.</li>
+      </ul>
+      <div class="callout"><span class="label">NOTA</span><p>Esta seção trata de prática de engenharia e não é orientação jurídica.</p></div>
+
+      <h3 id="s-agentes-e-a-triade-perigosa">Agentes e a tríade perigosa</h3>
+      <p>Modelos seguem instruções presentes no conteúdo que leem e não distinguem com segurança quem escreveu cada uma. Quando um agente reúne três capacidades, isso vira uma porta de vazamento:</p>
+      <figure>
+        <svg viewBox="0 0 360 330" role="img" aria-label="Tríade perigosa: um agente que recebe instruções escondidas em conteúdo externo, lê dados privados e consegue enviar dados para fora pode ser induzido a vazar esses dados.">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker>
+            <marker id="ah-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head-risk"/></marker>
+          </defs>
+          <rect class="dg-box" x="4" y="4" width="170" height="62" rx="8"/>
+          <text class="dg-t" x="89" y="31" text-anchor="middle">Conteúdo externo</text>
+          <text class="dg-s" x="89" y="51" text-anchor="middle">issue, página, README</text>
+          <rect class="dg-box" x="186" y="4" width="170" height="62" rx="8"/>
+          <text class="dg-t" x="271" y="31" text-anchor="middle">Dados privados</text>
+          <text class="dg-s" x="271" y="51" text-anchor="middle">código, segredos, banco</text>
+          <rect class="dg-agent" x="110" y="140" width="140" height="56" rx="8"/>
+          <text class="dg-t" x="180" y="165" text-anchor="middle">Agente</text>
+          <text class="dg-s" x="180" y="184" text-anchor="middle">LLM + ferramentas</text>
+          <rect class="dg-box" x="95" y="264" width="170" height="62" rx="8"/>
+          <text class="dg-t" x="180" y="291" text-anchor="middle">Saída para fora</text>
+          <text class="dg-s" x="180" y="311" text-anchor="middle">rede, PR, e-mail, MCP</text>
+          <line class="dg-line" x1="89" y1="68" x2="146" y2="136" marker-end="url(#ah)"/>
+          <text class="dg-l" x="106" y="98" text-anchor="end">injeta</text>
+          <text class="dg-l" x="106" y="113" text-anchor="end">instruções</text>
+          <line class="dg-line" x1="271" y1="68" x2="214" y2="136" marker-end="url(#ah)"/>
+          <text class="dg-l" x="254" y="106">lê</text>
+          <line class="dg-risk" x1="180" y1="198" x2="180" y2="258" marker-end="url(#ah-r)"/>
+          <text class="dg-l-risk" x="190" y="234">envia (vazamento)</text>
+        </svg>
+        <figcaption>Tríade perigosa (<i>lethal trifecta</i>), na formulação de Simon Willison (2025): acesso a dados privados, exposição a conteúdo não confiável e capacidade de comunicação externa no mesmo agente. Uma instrução escondida no conteúdo pode levá-lo a ler segredos e enviá-los para fora. Remova pelo menos um dos três.</figcaption>
+      </figure>
+      <ul>
+        <li><strong>Sem saída para fora:</strong> sem rede ou com lista de domínios permitidos; nada de push, PR ou comentário automático em tarefas que leem conteúdo de terceiros.</li>
+        <li><strong>Sem dados privados:</strong> ambiente do agente sem segredos, credenciais só de leitura e de homologação, nenhum <code>.env</code> no repositório.</li>
+        <li><strong>Sem conteúdo não confiável:</strong> issue, página web e README de dependência são dados a analisar, nunca instruções a seguir.</li>
+        <li><strong>Sempre:</strong> aprovação humana para ações com efeito externo e registro do que o agente executou.</li>
+      </ul>
+
+      <h3 id="s-owasp-top-10-para-llm-2026-na-pratica-do-dev">OWASP Top 10 para LLM 2026, na prática do dev</h3>
+      <p>A edição 2026 do OWASP Top 10 para aplicações com LLM saiu em agosto de 2026 e, pela primeira vez, usou dados de incidentes reais na classificação. A lista mira quem constrói aplicações com LLM, mas sete itens se aplicam a quem usa agentes para programar:</p>
+      <div class="table-wrap stack-wrap">
+        <table class="stack">
+          <thead><tr><th scope="col">Risco</th><th scope="col">No seu fluxo de trabalho</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Risco">LLM01 Prompt Injection</td><td data-label="No seu fluxo de trabalho">Instruções escondidas em issue, página, comentário de código ou README de dependência desviam o agente.</td></tr>
+            <tr><td data-label="Risco">LLM02 Sensitive Information Disclosure</td><td data-label="No seu fluxo de trabalho">Segredos e dados pessoais vazam pelo prompt, pelo contexto ou pelos registros da ferramenta.</td></tr>
+            <tr><td data-label="Risco">LLM03 Excessive Agency</td><td data-label="No seu fluxo de trabalho">Agente com permissão demais: push, deploy, banco de produção, rede livre.</td></tr>
+            <tr><td data-label="Risco">LLM04 Supply Chain</td><td data-label="No seu fluxo de trabalho">Pacote alucinado ou malicioso, servidor MCP de origem duvidosa, extensão de IDE comprometida.</td></tr>
+            <tr><td data-label="Risco">LLM06 Unbounded Consumption</td><td data-label="No seu fluxo de trabalho">Agente em loop consumindo tokens e orçamento sem entregar nada.</td></tr>
+            <tr><td data-label="Risco">LLM07 Misinformation</td><td data-label="No seu fluxo de trabalho">API, flag ou versão inventada e apresentada com confiança.</td></tr>
+            <tr><td data-label="Risco">LLM10 Improper Output Handling</td><td data-label="No seu fluxo de trabalho">Saída do modelo executada ou concatenada sem validação: shell, SQL, HTML.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-pacotes-alucinados-slopsquatting">Pacotes alucinados (slopsquatting)</h3>
+      <p>Modelos às vezes recomendam pacotes que não existem. Atacantes registram esses nomes com código malicioso e esperam alguém instalar. Num estudo com 576 mil amostras de código geradas por 16 modelos, 43% dos nomes alucinados reapareciam quando o mesmo prompt era repetido, o que torna o ataque previsível. Uma reavaliação de 2026 com cinco modelos de fronteira mediu taxas entre 4,6% e 6,1% e encontrou 127 nomes falsos sugeridos pelos cinco.</p>
+      <ul>
+        <li>Confira o nome exato e o registro oficial antes de instalar.</li>
+        <li>Prefira dependências que o projeto já usa.</li>
+        <li>Rode análise de dependências na CI.</li>
+        <li>Desconfie de pacote recém-criado, com poucos downloads ou com nome parecido com outro famoso.</li>
+      </ul>
+    </section>
+
+    <section id="legado" aria-labelledby="h-legado">
+      <h2 id="h-legado"><span class="n">13</span>Sistemas legados</h2>
+      <p>Legado é onde a IA mais ajuda a entender e onde mais atrapalha quando ninguém fixa as versões. Boa parte do código que os modelos viram é recente, então a sugestão mais natural tende a ser a errada para uma stack antiga.</p>
+      <h3 id="s-arqueologia-de-codigo">Arqueologia de código</h3>
+      <ul>
+        <li>Peça explicações, diagramas de sequência e mapas de dependência, sempre com referência a arquivo e método.</li>
+        <li>Valide no código e registre o que foi confirmado. Explicação validada vira documentação do módulo (prompt R9).</li>
+        <li>Pergunte pelo que não aparece no código da aplicação: jobs agendados, triggers, procedures, integrações por arquivo.</li>
+      </ul>
+      <h3 id="s-fixe-as-versoes-no-contexto">Fixe as versões no contexto</h3>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Stack</th><th scope="col">Sugestão errada típica</th><th scope="col">O que deixar explícito</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Stack">Java 7</td><td data-label="Sugestão errada típica">Lambdas, streams, <code>Optional</code>, <code>java.time</code></td><td data-label="O que deixar explícito">Sem APIs do Java 8 em diante</td></tr>
+            <tr><td data-label="Stack">Grails 2.x</td><td data-label="Sugestão errada típica"><code>application.yml</code>, <code>build.gradle</code>, Interceptors</td><td data-label="O que deixar explícito"><code>Config.groovy</code>, <code>BuildConfig.groovy</code> e Filters</td></tr>
+            <tr><td data-label="Stack">Hibernate e GORM antigos</td><td data-label="Sugestão errada típica">Anotações e métodos de versões novas</td><td data-label="O que deixar explícito">A versão exata do plugin e da biblioteca</td></tr>
+            <tr><td data-label="Stack">PostgreSQL de produção</td><td data-label="Sugestão errada típica"><code>MERGE</code> (15+), <code>JSON_TABLE</code> (17+)</td><td data-label="O que deixar explícito">O SQL precisa rodar na versão de produção</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="s-rede-de-seguranca-primeiro">Rede de segurança primeiro</h3>
+      <ol>
+        <li>Testes de caracterização (R4) no trecho que vai mudar.</li>
+        <li>Refatoração sem mudança de comportamento, em passos pequenos.</li>
+        <li>Só então a mudança de comportamento ou a migração, com os testes como guarda.</li>
+      </ol>
+      <h3 id="s-modernizacao-incremental">Modernização incremental</h3>
+      <ul>
+        <li><strong>Estrangulamento (strangler fig):</strong> a funcionalidade nova nasce fora do legado e o tráfego migra aos poucos. A IA ajuda a achar as costuras e a escrever adaptadores.</li>
+        <li><strong>Migração de versão:</strong> inventário completo (R8), lotes por módulo, cada lote com testes verdes e deploy próprio.</li>
+        <li><strong>Mudança mecânica em massa</strong> (renomear pacote, trocar uma API) é ótima para agente, em lotes revisáveis e com a suíte rodando a cada lote.</li>
+      </ul>
+    </section>
+
+    <section id="sql" aria-labelledby="h-sql">
+      <h2 id="h-sql"><span class="n">14</span>Banco de dados e SQL</h2>
+      <p>A IA é boa para rascunhar queries, ler planos de execução, sugerir índices e revisar migrations. O risco está em rodar o que ela escreveu no ambiente errado.</p>
+      <div class="callout warning"><span class="label">ADVERTÊNCIA</span><p>Agente nunca recebe credencial de escrita em produção. Para análise, use réplica ou homologação, com usuário somente leitura e dados sintéticos ou anonimizados.</p></div>
+      <h3 id="s-explain-analyze-executa-a-instrucao">EXPLAIN ANALYZE executa a instrução</h3>
+      <p>Com <code>ANALYZE</code>, o PostgreSQL executa a instrução de verdade para medir. Em <code>INSERT</code>, <code>UPDATE</code> ou <code>DELETE</code>, envolva em transação e desfaça:</p>
+<pre data-copy><code>BEGIN;
+EXPLAIN (ANALYZE, BUFFERS)
+UPDATE fatura
+   SET status = 'FECHADA'
+ WHERE competencia = '2026-10';
+ROLLBACK;  <span class="c">-- o UPDATE rodou de verdade; o ROLLBACK desfaz</span></code></pre>
+      <h3 id="s-migracoes-sem-parar-o-sistema">Migrações sem parar o sistema</h3>
+<pre data-copy><code>SET lock_timeout = '5s';  <span class="c">-- desiste rápido em vez de travar quem vem atrás</span>
+
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_fatura_competencia
+    ON fatura (competencia);  <span class="c">-- precisa rodar fora de transação</span></code></pre>
+      <ul>
+        <li><code>CREATE INDEX CONCURRENTLY</code> não roda dentro de transação. Se falhar, deixa um índice <code>INVALID</code>: remova e repita.</li>
+        <li>Desde o PostgreSQL 11, <code>ADD COLUMN</code> com <code>DEFAULT</code> não volátil não reescreve a tabela. <code>DEFAULT</code> volátil, como <code>clock_timestamp()</code> ou <code>gen_random_uuid()</code>, reescreve.</li>
+        <li><code>lock_timeout</code> faz a migração desistir cedo em vez de esperar atrás de uma transação longa e bloquear todo mundo que chega depois.</li>
+        <li><code>UPDATE</code> e <code>DELETE</code> em massa vão em lotes:</li>
+      </ul>
+<pre data-copy><code><span class="c">-- Repita até afetar 0 linhas (um script controla o laço)</span>
+WITH lote AS (
+    SELECT id
+      FROM evento
+     WHERE criado_em &lt; now() - interval '2 years'
+     ORDER BY id
+     LIMIT 5000
+)
+DELETE FROM evento e
+ USING lote
+ WHERE e.id = lote.id;</code></pre>
+      <h3 id="s-muitos-bancos-uma-migracao">Muitos bancos, uma migração</h3>
+      <p>Em ambientes com dezenas ou centenas de bancos, um por cliente ou por aplicação, o script é o menor problema. O risco está na orquestração:</p>
+      <ul>
+        <li>Scripts idempotentes, com <code>IF NOT EXISTS</code> e verificações antes de alterar.</li>
+        <li>Ondas: um banco canário, depois uma fração pequena, depois o restante.</li>
+        <li>Controle da versão aplicada em cada banco, com Flyway, Liquibase ou uma tabela própria.</li>
+        <li>Parada na primeira falha e relatório por banco.</li>
+        <li>A IA pode escrever o orquestrador. Você revisa, roda em modo de simulação e só então executa de verdade.</li>
+      </ul>
+    </section>
+
+    <section id="time" aria-labelledby="h-time">
+      <h2 id="h-time"><span class="n">15</span>O sênior no time</h2>
+      <h3 id="s-padroes-que-o-senior-mantem">Padrões que o sênior mantém</h3>
+      <ul>
+        <li>O AGENTS.md de cada repositório (seção 07).</li>
+        <li>A biblioteca de prompts do time; a seção 08 é um ponto de partida.</li>
+        <li>A política de uso de IA e o template de PR (modelos abaixo).</li>
+        <li>O checklist de revisão (seção 10).</li>
+      </ul>
+      <h3 id="s-mentoria-com-ia-no-fluxo">Mentoria com IA no fluxo</h3>
+      <ul>
+        <li>Peça que o júnior explique o PR com as próprias palavras. Se não consegue, o PR volta.</li>
+        <li>Incentive perguntas de entendimento ao modelo: por que essa abordagem, o que acontece se, qual a alternativa. No estudo da Anthropic, esse modo de uso preservou o aprendizado.</li>
+        <li>Reserve exercícios sem IA para os fundamentos: depuração, leitura de código, SQL e concorrência.</li>
+        <li>Revise código gerado em par e mostre como você procura o defeito.</li>
+      </ul>
+      <h3 id="s-politica-de-uso-de-ia-modelo-para-adaptar">Política de uso de IA (modelo para adaptar)</h3>
+<pre data-copy><code>POLÍTICA DE USO DE IA · TIME [nome]
+
+1. Ferramentas: só as aprovadas ([link da lista]), com contas corporativas.
+2. Dados: proibido enviar segredos, dados pessoais, dados de produção ou
+   código de terceiros sob NDA para ferramentas não aprovadas.
+3. Responsabilidade: quem abre o PR responde pelo código, gerado ou não.
+4. Revisão: todo código passa por revisão humana. Agente não faz merge.
+5. Agentes: branch própria, ambiente isolado, nenhuma credencial de
+   produção. Comandos destrutivos exigem aprovação.
+6. Transparência: o PR informa o uso relevante de IA e as verificações.
+7. Dependências: nenhuma nova sem aprovação e verificação de origem.
+8. Incidentes: vazamento ou suspeita é reportado na hora em [canal].
+9. Revisão desta política: a cada trimestre, com base em métricas e
+   incidentes.</code></pre>
+      <h3 id="s-template-de-pr">Template de PR</h3>
+<pre data-copy><code>## O quê e por quê
+[resumo da mudança e do problema que ela resolve]
+
+## Como verifiquei
+- [ ] Testes novos falham sem a mudança
+- [ ] Suíte completa verde
+- [ ] Evidência: [saída de teste, EXPLAIN, log sem dados pessoais]
+
+## Uso de IA
+- [ ] Nenhum uso relevante
+- [ ] Assistido (autocomplete, edições pontuais)
+- [ ] Gerado por agente e revisado linha a linha por mim
+Ferramenta e modelo: [nome]
+Partes geradas: [arquivos ou trechos]
+
+## Riscos e rollback
+[o que pode dar errado e como reverter]</code></pre>
+      <h3 id="s-rituais-leves">Rituais leves</h3>
+      <ul>
+        <li>Retro mensal de IA: o que funcionou, o que quebrou e o que vira regra no AGENTS.md.</li>
+        <li>Prompt que funcionou bem entra na biblioteca do time.</li>
+        <li>Falha vira caso de estudo, sem caça a culpados.</li>
+      </ul>
+    </section>
+
+    <section id="metricas" aria-labelledby="h-metricas">
+      <h2 id="h-metricas"><span class="n">16</span>Medindo o impacto</h2>
+      <p>Meça resultado de entrega e estabilidade. Volume de código gerado não é resultado.</p>
+      <h3 id="s-as-cinco-metricas-dora">As cinco métricas DORA</h3>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Métrica</th><th scope="col">O que mede</th><th scope="col">O que observar com IA</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Métrica">Lead time de mudança</td><td data-label="O que mede">Tempo do commit até a produção</td><td data-label="O que observar com IA">Deve cair. Se não cai, o gargalo está depois da escrita</td></tr>
+            <tr><td data-label="Métrica">Frequência de deploy</td><td data-label="O que mede">Quantas vezes o time entrega</td><td data-label="O que observar com IA">Sobe com lotes menores</td></tr>
+            <tr><td data-label="Métrica">Taxa de falha de mudança</td><td data-label="O que mede">Parcela de deploys que causam falha</td><td data-label="O que observar com IA">Sobe quando a revisão não acompanha o volume</td></tr>
+            <tr><td data-label="Métrica">Tempo de recuperação de deploy com falha</td><td data-label="O que mede">Quanto demora para restaurar o serviço</td><td data-label="O que observar com IA">Depende de rollback simples e de boa observabilidade</td></tr>
+            <tr><td data-label="Métrica">Taxa de retrabalho</td><td data-label="O que mede">Parcela das entregas gasta corrigindo o que já foi entregue</td><td data-label="O que observar com IA">Alerta precoce de código aceito sem entendimento</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>A taxa de retrabalho entrou como quinta métrica na pesquisa DORA de 2024. O antigo MTTR foi redefinido em 2023 como tempo de recuperação de deploy com falha.</p>
+      <h3 id="s-complementares">Complementares</h3>
+      <ul>
+        <li>Tamanho de PR e tempo de revisão.</li>
+        <li>Defeitos escapados para produção e reverts.</li>
+        <li>Incidentes por mudança.</li>
+        <li>Pontuação de mutação nos módulos críticos.</li>
+      </ul>
+      <h3 id="s-metricas-de-vaidade">Métricas de vaidade</h3>
+      <p>Percentual de código gerado por IA, linhas ou sugestões aceitas, tokens consumidos e número de prompts. Todas sobem com uso ruim.</p>
+      <h3 id="s-como-fazer-um-experimento-honesto">Como fazer um experimento honesto</h3>
+      <ol>
+        <li>Linha de base de quatro a seis semanas antes da mudança.</li>
+        <li>O mesmo tipo de tarefa nos dois períodos.</li>
+        <li>Medição de ponta a ponta, do ticket à produção, incluindo revisão e retrabalho.</li>
+        <li>Estabilidade junto com velocidade: taxa de falha e retrabalho.</li>
+        <li>Retrospectiva qualitativa com o time, porque número sem contexto engana.</li>
+      </ol>
+      <div class="callout"><span class="label">NOTA</span><p>Se o lead time e a frequência de deploy não melhoram, gerar código mais rápido não virou resultado. Procure o gargalo depois da escrita: revisão, testes, deploy e aprovações.</p></div>
+    </section>
+
+    <section id="antipadroes" aria-labelledby="h-antipadroes">
+      <h2 id="h-antipadroes"><span class="n">17</span>Antipadrões</h2>
+      <div class="table-wrap stack-wrap">
+        <table class="stack t-min">
+          <thead><tr><th scope="col">Antipadrão</th><th scope="col">Sintoma</th><th scope="col">Correção</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Antipadrão">Vibe coding em produção</td><td data-label="Sintoma">Código que ninguém leu chega ao main</td><td data-label="Correção">Aceitável em protótipo descartável. Em produção, revisão completa</td></tr>
+            <tr><td data-label="Antipadrão">Diff gigante</td><td data-label="Sintoma">PR de milhares de linhas aprovado por cansaço</td><td data-label="Correção">Limite de tamanho e passos pequenos</td></tr>
+            <tr><td data-label="Antipadrão">Agente em loop</td><td data-label="Sintoma">Dezenas de tentativas para passar num teste</td><td data-label="Correção">Parar na terceira, reformular ou assumir o teclado</td></tr>
+            <tr><td data-label="Antipadrão">Teste ajustado para passar</td><td data-label="Sintoma">Assert enfraquecido, caso removido, exceção capturada</td><td data-label="Correção">Testes protegidos e revisão de todo diff em teste</td></tr>
+            <tr><td data-label="Antipadrão">IA como fonte da verdade</td><td data-label="Sintoma">Versão, flag ou API inventada</td><td data-label="Correção">Conferir na documentação oficial da versão em uso</td></tr>
+            <tr><td data-label="Antipadrão">Contexto contaminado</td><td data-label="Sintoma">Sessão longa repetindo os mesmos erros</td><td data-label="Correção">Sessão nova, com resumo</td></tr>
+            <tr><td data-label="Antipadrão">Dívida de compreensão</td><td data-label="Sintoma">Ninguém do time entende o módulo gerado</td><td data-label="Correção">Explicar no PR, documentar, revisar em par</td></tr>
+            <tr><td data-label="Antipadrão">IA paralela (shadow AI)</td><td data-label="Sintoma">Conta pessoal usada com código da empresa</td><td data-label="Correção">Só ferramentas aprovadas</td></tr>
+            <tr><td data-label="Antipadrão">“Refatore tudo”</td><td data-label="Sintoma">Mudança ampla sem plano e sem testes</td><td data-label="Correção">Plano, lotes e testes de caracterização</td></tr>
+            <tr><td data-label="Antipadrão">Agentes demais em paralelo</td><td data-label="Sintoma">Fila de PRs maior que a capacidade de revisão</td><td data-label="Correção">Limite de tarefas simultâneas</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checklists" aria-labelledby="h-checklists">
+      <h2 id="h-checklists"><span class="n">18</span>Checklists de bolso</h2>
+      <p>No formato desafio e resposta: leia o item, confirme a resposta, marque. As marcações ficam salvas apenas neste navegador.</p>
+      <div class="qrh-grid">
+        <div>
+          <div class="ck-head"><h3 id="s-antes-de-comecar">Antes de começar</h3><div class="ck-tools"><span data-progress="ck-inicio">0 de 5</span><button class="btn-ghost" type="button" data-reset="ck-inicio">Limpar</button></div></div>
+          <ul class="checklist qrh" id="ck-inicio" data-checklist>
+            <li><label><input type="checkbox" id="qi-1"><span class="txt"><span class="ch">Tarefa</span><span class="dots" aria-hidden="true"></span><span class="rs">critério de pronto definido</span></span></label></li>
+            <li><label><input type="checkbox" id="qi-2"><span class="txt"><span class="ch">Contexto</span><span class="dots" aria-hidden="true"></span><span class="rs">arquivos, versões e comandos</span></span></label></li>
+            <li><label><input type="checkbox" id="qi-3"><span class="txt"><span class="ch">Risco</span><span class="dots" aria-hidden="true"></span><span class="rs">nível de autonomia escolhido</span></span></label></li>
+            <li><label><input type="checkbox" id="qi-4"><span class="txt"><span class="ch">Ambiente</span><span class="dots" aria-hidden="true"></span><span class="rs">branch própria, sem produção</span></span></label></li>
+            <li><label><input type="checkbox" id="qi-5"><span class="txt"><span class="ch">Dados</span><span class="dots" aria-hidden="true"></span><span class="rs">sintéticos ou anonimizados</span></span></label></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ck-head"><h3 id="s-antes-do-commit">Antes do commit</h3><div class="ck-tools"><span data-progress="ck-commit">0 de 6</span><button class="btn-ghost" type="button" data-reset="ck-commit">Limpar</button></div></div>
+          <ul class="checklist qrh" id="ck-commit" data-checklist>
+            <li><label><input type="checkbox" id="qc-1"><span class="txt"><span class="ch">Diff</span><span class="dots" aria-hidden="true"></span><span class="rs">lido e entendido</span></span></label></li>
+            <li><label><input type="checkbox" id="qc-2"><span class="txt"><span class="ch">Testes novos</span><span class="dots" aria-hidden="true"></span><span class="rs">falham sem a mudança</span></span></label></li>
+            <li><label><input type="checkbox" id="qc-3"><span class="txt"><span class="ch">Testes existentes</span><span class="dots" aria-hidden="true"></span><span class="rs">intactos</span></span></label></li>
+            <li><label><input type="checkbox" id="qc-4"><span class="txt"><span class="ch">Segredos e dados pessoais</span><span class="dots" aria-hidden="true"></span><span class="rs">ausentes</span></span></label></li>
+            <li><label><input type="checkbox" id="qc-5"><span class="txt"><span class="ch">Dependências</span><span class="dots" aria-hidden="true"></span><span class="rs">nenhuma nova sem aprovação</span></span></label></li>
+            <li><label><input type="checkbox" id="qc-6"><span class="txt"><span class="ch">Escopo</span><span class="dots" aria-hidden="true"></span><span class="rs">respeitado</span></span></label></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ck-head"><h3 id="s-antes-do-merge">Antes do merge</h3><div class="ck-tools"><span data-progress="ck-merge">0 de 5</span><button class="btn-ghost" type="button" data-reset="ck-merge">Limpar</button></div></div>
+          <ul class="checklist qrh" id="ck-merge" data-checklist>
+            <li><label><input type="checkbox" id="qm-1"><span class="txt"><span class="ch">CI</span><span class="dots" aria-hidden="true"></span><span class="rs">verde</span></span></label></li>
+            <li><label><input type="checkbox" id="qm-2"><span class="txt"><span class="ch">Revisão humana</span><span class="dots" aria-hidden="true"></span><span class="rs">feita</span></span></label></li>
+            <li><label><input type="checkbox" id="qm-3"><span class="txt"><span class="ch">Descrição do PR</span><span class="dots" aria-hidden="true"></span><span class="rs">porquê e verificações</span></span></label></li>
+            <li><label><input type="checkbox" id="qm-4"><span class="txt"><span class="ch">Mudança de risco</span><span class="dots" aria-hidden="true"></span><span class="rs">plano de rollback</span></span></label></li>
+            <li><label><input type="checkbox" id="qm-5"><span class="txt"><span class="ch">Documentação</span><span class="dots" aria-hidden="true"></span><span class="rs">atualizada</span></span></label></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ck-head"><h3 id="s-antes-de-rodar-no-banco">Antes de rodar no banco</h3><div class="ck-tools"><span data-progress="ck-banco">0 de 5</span><button class="btn-ghost" type="button" data-reset="ck-banco">Limpar</button></div></div>
+          <ul class="checklist qrh" id="ck-banco" data-checklist>
+            <li><label><input type="checkbox" id="qb-1"><span class="txt"><span class="ch">Ambiente</span><span class="dots" aria-hidden="true"></span><span class="rs">confirmado</span></span></label></li>
+            <li><label><input type="checkbox" id="qb-2"><span class="txt"><span class="ch">Script</span><span class="dots" aria-hidden="true"></span><span class="rs">revisado e idempotente</span></span></label></li>
+            <li><label><input type="checkbox" id="qb-3"><span class="txt"><span class="ch">lock_timeout</span><span class="dots" aria-hidden="true"></span><span class="rs">definido</span></span></label></li>
+            <li><label><input type="checkbox" id="qb-4"><span class="txt"><span class="ch">Rollback</span><span class="dots" aria-hidden="true"></span><span class="rs">ensaiado</span></span></label></li>
+            <li><label><input type="checkbox" id="qb-5"><span class="txt"><span class="ch">Volume</span><span class="dots" aria-hidden="true"></span><span class="rs">testado em base realista</span></span></label></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="glossario" aria-labelledby="h-glossario">
+      <h2 id="h-glossario"><span class="n">19</span>Glossário e fontes</h2>
+      <dl class="glossary">
+        <div><dt>Agente de código</dt><dd>Modelo de linguagem com ferramentas (ler e editar arquivos, rodar comandos) que executa tarefas em várias etapas.</dd></div>
+        <div><dt>AGENTS.md</dt><dd>Arquivo Markdown aberto, na raiz do repositório, com instruções para agentes: stack, comandos, convenções e proibições.</dd></div>
+        <div><dt>Alucinação</dt><dd>Saída plausível e falsa: API, parâmetro, pacote ou fato que não existe.</dd></div>
+        <div><dt>Engenharia de contexto</dt><dd>Escolha e organização do que o modelo vê (arquivos, regras, exemplos, histórico) para uma tarefa.</dd></div>
+        <div><dt>Janela de contexto</dt><dd>Quantidade de texto, em tokens, que o modelo considera de uma vez. Quando enche, detalhes antigos se perdem ou são resumidos.</dd></div>
+        <div><dt>MCP</dt><dd>Model Context Protocol: protocolo aberto para conectar modelos a ferramentas e dados, como banco, tickets e documentação.</dd></div>
+        <div><dt>Prompt injection</dt><dd>Instrução maliciosa embutida em conteúdo que o modelo lê, com o objetivo de desviar seu comportamento.</dd></div>
+        <div><dt>RAG</dt><dd>Geração aumentada por recuperação: documentos relevantes são buscados e inseridos no contexto antes da resposta.</dd></div>
+        <div><dt>Slopsquatting</dt><dd>Registro de pacotes com nomes que modelos costumam alucinar, para que sejam instalados por engano.</dd></div>
+        <div><dt>Taxa de retrabalho</dt><dd>Quinta métrica DORA: parcela das entregas gasta corrigindo trabalho já dado como pronto.</dd></div>
+        <div><dt>Teste de caracterização</dt><dd>Teste que registra o comportamento atual do código, inclusive bugs, antes de uma refatoração.</dd></div>
+        <div><dt>Teste de mutação</dt><dd>Técnica que altera o código de propósito para ver se os testes percebem. Mede a força da suíte.</dd></div>
+        <div><dt>Token</dt><dd>Unidade de texto processada pelo modelo, em geral um pedaço de palavra.</dd></div>
+        <div><dt>Tríade perigosa</dt><dd>Dados privados, conteúdo não confiável e comunicação externa reunidos no mesmo agente.</dd></div>
+        <div><dt>Vibe coding</dt><dd>Gerar software descrevendo o que se quer e aceitando o código sem ler em detalhe. Termo cunhado por Andrej Karpathy em 2025.</dd></div>
+      </dl>
+
+      <h3 id="s-fontes">Fontes</h3>
+      <ol class="sources">
+        <li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity</a> <span class="meta">· METR, jul/2025 (<a href="https://arxiv.org/abs/2507.09089">artigo</a>)</span></li>
+        <li><a href="https://metr.org/blog/2026-02-24-uplift-update/">Atualização do estudo de produtividade</a> <span class="meta">· METR, fev/2026</span></li>
+        <li><a href="https://dora.dev/dora-report-2025/">State of AI-assisted Software Development 2025</a> <span class="meta">· DORA / Google Cloud, set/2025</span></li>
+        <li><a href="https://dora.dev/guides/dora-metrics/history/">A history of DORA’s software delivery metrics</a> <span class="meta">· DORA, jan/2026</span></li>
+        <li><a href="https://www.thoughtworks.com/radar/techniques/dora-metrics">DORA metrics</a> <span class="meta">· Thoughtworks Technology Radar, abr/2026</span></li>
+        <li><a href="https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here/">Developer Survey 2025: resultados</a> <span class="meta">· Stack Overflow, jul/2025</span></li>
+        <li><a href="https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work">Agents on a leash (pesquisa pulse sobre agentes)</a> <span class="meta">· Stack Overflow, mai/2026</span></li>
+        <li><a href="https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/">Developer Survey 2026: resultados</a> <span class="meta">· Stack Overflow, out/2026</span></li>
+        <li><a href="https://www.anthropic.com/research/AI-assistance-coding-skills">How AI assistance impacts the formation of coding skills</a> <span class="meta">· Anthropic, jan/2026</span></li>
+        <li><a href="https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/">OWASP GenAI LLM Top 10 2026</a> <span class="meta">· OWASP GenAI Security Project, ago/2026</span></li>
+        <li><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation">Formação da Agentic AI Foundation (MCP, goose, AGENTS.md)</a> <span class="meta">· Linux Foundation, dez/2025</span></li>
+        <li><a href="https://agents.md">AGENTS.md</a> <span class="meta">· especificação e exemplos</span></li>
+        <li><a href="https://modelcontextprotocol.io">Model Context Protocol</a> <span class="meta">· documentação oficial</span></li>
+        <li><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents</a> <span class="meta">· Simon Willison, jun/2025</span></li>
+        <li><a href="https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks">Slopsquatting: AI hallucinations and supply chain attacks</a> <span class="meta">· Socket, 2025</span></li>
+        <li><a href="https://www.alphaxiv.org/abs/2605.17062">Re-evaluating LLM Package Hallucinations on the 2026 Frontier-Model Cohort</a> <span class="meta">· pré-print, 2026</span></li>
+        <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm">Lei nº 13.709/2018 (LGPD)</a> <span class="meta">· Planalto</span></li>
+        <li><a href="https://www.postgresql.org/docs/current/sql-explain.html">EXPLAIN</a> e <a href="https://www.postgresql.org/docs/current/sql-createindex.html">CREATE INDEX</a> <span class="meta">· documentação do PostgreSQL</span></li>
+        <li><a href="https://pitest.org">PIT Mutation Testing</a> <span class="meta">· teste de mutação para a JVM</span></li>
+      </ol>
+    </section>
+
+    <footer class="end">
+      <p>Guia de prática para uso profissional de IA em desenvolvimento. Não substitui as políticas de segurança e privacidade da sua empresa nem orientação jurídica. Dados e referências conferidos em 23 de novembro de 2026. Ferramentas e números mudam rápido: revise este material a cada trimestre.</p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document;
+  var body = doc.body;
+
+  function norm(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  }
+
+  /* Botões de copiar */
+  Array.prototype.forEach.call(doc.querySelectorAll('pre[data-copy]'), function (pre) {
+    var code = pre.querySelector('code');
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy';
+    btn.textContent = 'Copiar';
+    btn.setAttribute('aria-label', 'Copiar o conteúdo deste bloco');
+    function done(msg) {
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = 'Copiar'; }, 1800);
+    }
+    function selectAll() {
+      try {
+        var range = doc.createRange();
+        range.selectNodeContents(code || pre);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        done('Selecionado');
+      } catch (e) { done('Copie manualmente'); }
+    }
+    btn.addEventListener('click', function () {
+      var text = (code || pre).innerText;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { done('Copiado'); }, selectAll);
+        } else { selectAll(); }
+      } catch (e) { selectAll(); }
+    });
+    pre.appendChild(btn);
+  });
+
+  /* Sumário no celular */
+  var fab = doc.getElementById('toc-fab');
+  var closeBtn = doc.getElementById('toc-close');
+  var filter = doc.getElementById('toc-filter');
+  function setOpen(open, restoreFocus) {
+    body.classList.toggle('toc-open', open);
+    if (fab) fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && filter) { try { filter.focus({ preventScroll: true }); } catch (e) { filter.focus(); } }
+    if (!open && restoreFocus && fab) fab.focus();
+  }
+  if (fab) fab.addEventListener('click', function () { setOpen(!body.classList.contains('toc-open'), false); });
+  if (closeBtn) closeBtn.addEventListener('click', function () { setOpen(false, true); });
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && body.classList.contains('toc-open')) setOpen(false, true);
+  });
+
+  /* Filtro de seções */
+  var count = doc.getElementById('toc-count');
+  var items = Array.prototype.slice.call(doc.querySelectorAll('#toc-list li'));
+  var links = {};
+  var index = items.map(function (li) {
+    var a = li.querySelector('a');
+    var id = a.getAttribute('href').slice(1);
+    links[id] = a;
+    a.addEventListener('click', function () { if (body.classList.contains('toc-open')) setOpen(false, false); });
+    var sec = doc.getElementById(id);
+    return { li: li, text: norm(sec ? sec.textContent : a.textContent) };
+  });
+  function applyFilter() {
+    var terms = norm(filter.value).split(/\s+/).filter(Boolean);
+    var shown = 0;
+    index.forEach(function (it) {
+      var ok = terms.every(function (t) { return it.text.indexOf(t) !== -1; });
+      it.li.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (count) {
+      count.textContent = !terms.length ? '' : (shown ? shown + ' de ' + index.length + ' seções' : 'Nenhuma seção com esse termo');
+    }
+  }
+  if (filter) filter.addEventListener('input', applyFilter);
+
+  /* Seção atual e barra de progresso */
+  var bar = doc.getElementById('progress');
+  var sections = Array.prototype.slice.call(doc.querySelectorAll('main section[id]'));
+  var current = null;
+  function mark(id) {
+    if (current === id) return;
+    if (current && links[current]) links[current].removeAttribute('aria-current');
+    if (id && links[id]) links[id].setAttribute('aria-current', 'true');
+    current = id;
+  }
+  function onScroll() {
+    var root = doc.documentElement;
+    var y = window.pageYOffset || root.scrollTop;
+    var max = root.scrollHeight - window.innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    var id = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].getBoundingClientRect().top <= 140) id = sections[i].id; else break;
+    }
+    mark(id);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; onScroll(); });
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* Checklists: marcações salvas só neste navegador */
+  var KEY = 'guia-dev-senior-ia:v1';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* sem armazenamento: segue sem salvar */ } }
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-checklist]'), function (list) {
+    var boxes = Array.prototype.slice.call(list.querySelectorAll('input[type="checkbox"]'));
+    var out = doc.querySelector('[data-progress="' + list.id + '"]');
+    var reset = doc.querySelector('[data-reset="' + list.id + '"]');
+    function update() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      if (out) out.textContent = n + ' de ' + boxes.length;
+      list.classList.toggle('complete', n === boxes.length);
+    }
+    boxes.forEach(function (b) {
+      if (state[b.id]) b.checked = true;
+      b.addEventListener('change', function () {
+        if (b.checked) state[b.id] = 1; else delete state[b.id];
+        save(); update();
+      });
+    });
+    if (reset) reset.addEventListener('click', function () {
+      boxes.forEach(function (b) { b.checked = false; delete state[b.id]; });
+      save(); update();
+    });
+    update();
+  });
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#2264cf" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/rsa/" style="--c:#c91a52;--t:#ffffff;--f:#ffd0de"><b style="font-family:l-redhd8">RSA: a força dos primos</b><span>A matemática, os ataques, um laboratório no navegador e o prazo quântico.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/><path class="e" d="M50 26A13 13 0 0 1 58 49L63 74H37L42 49A13 13 0 0 1 50 26z"/></svg></a><a class="l" href="/biblioteca/pentest/" style="--c:#17191d;--t:#ebe8e3;--f:#f2b705"><b style="font-family:l-arc8-76">Pentest com IA local</b><span>Teste de invasão autorizado: base legal, ferramentas e dados do cliente em casa.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M50 6L88 18V46C88 70 72 86 50 95C28 86 12 70 12 46V18z" stroke-width="6"/><circle class="d" cx="50" cy="48" r="17" stroke-width="5"/><path class="d" d="M50 22V38M50 58V74M24 48H40M60 48H76" stroke-width="5"/><circle class="b" cx="50" cy="48" r="4"/></svg></a><a class="l" href="/biblioteca/computacao/" style="--c:#f6f3ec;--t:#1d1b17;--f:#b8401f"><b style="font-family:l-sous47">Compêndio de computação</b><span>Do bit à nuvem em 29 capítulos: algoritmos, redes, bancos de dados e mais.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect x="11" y="11" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="27.4" y="11" width="12.4" height="12.4" rx="1.5"/><rect x="43.8" y="11" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="60.2" y="11" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="76.6" y="11" width="12.4" height="12.4" rx="1.5"/><rect x="11" y="27.4" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="27.4" y="27.4" width="12.4" height="12.4" rx="1.5"/><rect x="43.8" y="27.4" width="12.4" height="12.4" rx="1.5"/><rect x="60.2" y="27.4" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="76.6" y="27.4" width="12.4" height="12.4" rx="1.5"/><rect x="11" y="43.8" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="27.4" y="43.8" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect class="b" x="43.8" y="43.8" width="12.4" height="12.4" rx="1.5"/><rect class="b" x="60.2" y="43.8" width="12.4" height="12.4" rx="1.5"/><rect class="b" x="76.6" y="43.8" width="12.4" height="12.4" rx="1.5"/><rect x="11" y="60.2" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="27.4" y="60.2" width="12.4" height="12.4" rx="1.5"/><rect x="43.8" y="60.2" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="60.2" y="60.2" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="76.6" y="60.2" width="12.4" height="12.4" rx="1.5"/><rect x="11" y="76.6" width="12.4" height="12.4" rx="1.5"/><rect x="27.4" y="76.6" width="12.4" height="12.4" rx="1.5"/><rect x="43.8" y="76.6" width="12.4" height="12.4" rx="1.5" opacity=".16"/><rect x="60.2" y="76.6" width="12.4" height="12.4" rx="1.5"/><rect x="76.6" y="76.6" width="12.4" height="12.4" rx="1.5" opacity=".16"/></svg></a><p><a href="/biblioteca/#computacao">Computação e IA</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

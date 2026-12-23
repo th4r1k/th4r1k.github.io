@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Baloo+2:wght@700;800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Baloo 2';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/baloo-2-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Baloo 2';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/baloo-2-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Desfralde passo a passo</title>
+<style>
+/* VOICE everyday and tender: calm, practical guidance for tired parents
+   IDEA the sun-and-rain sticker chart on the bathroom door: day in sun yellow, night in cobalt, every tick becomes a sticker
+   PICTURE true-scale age ruler from 1 to 6 years: day lanes in yellow, night lanes in cobalt, milestones as dots
+   COLOUR white ground, sun-yellow field, cobalt night band, coral only for warning signs, warm ink
+   TYPE Baloo 2 800 for titles and ages + Atkinson Hyperlegible for reading
+   LAYOUT laptop: title and summary across the yellow field, ruler full width beneath; phone: title, summary, ruler rows stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10121a);--ink:light-dark(#1d1a15,#f3efe6);--mute:light-dark(#5f584c,#b9b2a4);--fmute:light-dark(#4a412b,#c4c0d4);--line:light-dark(#ece5d4,#2a2e3c);--grid:light-dark(#e8dfc8,#2f3452);--field:light-dark(#ffd146,#1a1f3d);--card:light-dark(#ffffff,#13162e);--soft:light-dark(#fff7dc,#171a27);--sun:#ffc531;--sunpale:light-dark(#ffeaa6,#4a3d14);--cob:light-dark(#2d47cc,#8aa0ff);--night:light-dark(#2d47cc,#18205a);--moon:#ffe08a;--coral:light-dark(#e84a26,#ff7c5e);--alert:light-dark(#ffece5,#26160f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,legend,.age,.sn,.tl-group,.methods dt{font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;font-weight:800;letter-spacing:-.02em}
+h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.2vw,52px)}
+h2{font-size:clamp(26px,3.2vw,32px);margin-bottom:14px}
+h3,h4{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--cob);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.soft{background:var(--soft)}
+.small{font-size:14px;color:var(--mute)}
+.split,.cols2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px clamp(24px,4vw,56px);align-items:start}
+.cols2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{margin-bottom:24px}
+.split>p{margin-top:6px}
+.cols2 h3{margin-bottom:6px}
+
+.hero{background:var(--field)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(20px,3vw,32px)}
+.lede{font-size:20px;line-height:1.45;margin-bottom:10px}
+.hero .small{color:var(--fmute);margin:0}
+.tl{margin:0;padding:clamp(16px,2.6vw,30px);background:var(--card);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);border-radius:22px}
+.tl-cap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 24px;margin-bottom:4px}
+.tl-row{display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1.5fr);gap:4px 20px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.tl-row.axis{border:0;padding:2px 0}
+.tl-row p{margin:0;line-height:1.35}
+.age{font-size:20px;line-height:1.1;white-space:nowrap}
+.tl-group{display:flex;align-items:center;gap:8px;font-size:17px;margin:12px 0 2px}
+.tl-group svg{flex:none}
+.tl-track{position:relative;height:26px;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20% 100%;box-shadow:inset -1px 0 var(--grid)}
+.ticks{background:none;box-shadow:none;height:22px}
+.ticks span{position:absolute;top:0;left:calc(var(--x)*1%);transform:translateX(-50%);font-size:14px;color:var(--mute);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.bar{position:absolute;top:6px;height:14px;left:calc(var(--a)*1%);width:calc((var(--b) - var(--a))*1%);background:var(--sun);border-radius:7px}
+.bar.pale{background:repeating-linear-gradient(135deg,var(--sun) 0 4px,var(--sunpale) 4px 8px)}
+.bar.thin{top:11px;height:4px}
+.n .bar{background:var(--cob)}
+.n .bar.dash{top:11px;height:4px;border-radius:0;background:repeating-linear-gradient(90deg,var(--cob) 0 7px,transparent 7px 12px)}
+.dot{position:absolute;top:3px;left:calc(var(--x)*1%);width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--card)}
+.n .dot{background:var(--cob)}
+.n .age{color:var(--cob)}
+
+.toc{padding-left:max(5vw,16px);padding-right:max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.scroll{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.scroll a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 12px;font-weight:700;text-decoration:none;border-radius:10px}
+.scroll a:hover{background:var(--soft)}
+
+.panel{padding:20px 22px;background:var(--soft);border:1px solid var(--line);border-radius:18px}
+.panel h3{margin-bottom:6px}
+.wait{margin:0;padding-left:20px}
+.wait li{margin:5px 0}
+.meter{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0 0 8px;padding:12px 16px;background:var(--bg);border:1.5px solid var(--line);border-radius:16px}
+.mdots{display:flex;flex-wrap:wrap;gap:5px}
+.mdots i{width:18px;height:18px;border-radius:50%;border:2px dashed var(--mute)}
+.mdots i.on{background:var(--sun);border:2px solid var(--ink)}
+.meter p{margin:0;flex:1 1 18em}
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{font-size:20px;padding:14px 0 2px}
+.ck{position:relative;display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer}
+.ck input{position:absolute;left:0;top:9px;width:28px;height:28px;margin:0;opacity:0}
+.st{flex:none;position:relative;width:28px;height:28px;border-radius:50%;border:2px dashed var(--mute)}
+.ck input:checked+.st{background:var(--sun);border:2px solid var(--ink);animation:pop .35s ease-out}
+.ck input:checked+.st::after{content:"";position:absolute;left:8px;top:3px;width:7px;height:13px;border:solid #1d1a15;border-width:0 3px 3px 0;transform:rotate(45deg)}
+.ck input:focus-visible+.st{outline:3px solid var(--cob);outline-offset:3px}
+@keyframes pop{0%{transform:scale(.5) rotate(-25deg)}70%{transform:scale(1.15) rotate(6deg)}100%{transform:none}}
+.btn{min-height:44px;margin-top:12px;padding:8px 18px;border:1.5px solid var(--line);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.btn:hover{background:var(--soft)}
+.agree{list-style:none;margin:0;padding:0}
+.agree li{padding:10px 0;border-top:1px solid var(--line)}
+.agree li:first-child{border-top:0}
+
+.methods{margin:8px 0 0}
+.methods dt{font-size:20px;line-height:1.15;margin-top:16px}
+.methods dd{margin:4px 0 0}
+.mini{margin:0;padding:clamp(18px,2.5vw,28px);background:var(--soft);border:1px solid var(--line);border-radius:20px}
+.mini h3{margin-bottom:6px}
+.mini figcaption{margin-top:12px}
+.mrow{display:grid;grid-template-columns:9.5em minmax(0,1fr) 8.5em;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mrow.axis{border:0;padding:4px 0 0}
+.mrow p{margin:0;line-height:1.3}
+.mrow b{white-space:nowrap}
+.mtrack{position:relative;height:24px;background:linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40% 100%}
+.mtrack.ticks span:last-child{transform:translateX(-50%)}
+.mbar{position:absolute;top:5px;height:14px;left:calc(var(--l,0)*1%);width:calc(var(--w)*1%);background:var(--sun)}
+.mbar.pale{background:repeating-linear-gradient(135deg,var(--sun) 0 4px,var(--sunpale) 4px 8px);border-radius:0 7px 7px 0}
+.mbar.tail{background:linear-gradient(90deg,var(--sun),transparent)}
+
+.ph{margin:28px 0 0;padding:12px 16px;background:var(--soft);border-radius:14px}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:grid;grid-template-columns:52px minmax(0,.85fr) minmax(0,1.6fr);gap:6px 24px;align-items:start;padding:20px 0;border-bottom:1px solid var(--line)}
+.steps li:last-child{border-bottom:0}
+.sn{display:grid;place-items:center;width:44px;height:44px;padding-top:2px;border-radius:50%;background:var(--sun);color:#1d1a15;font-size:22px;line-height:1}
+.steps h4{padding-top:9px}
+.sb p:last-child{margin-bottom:0}
+
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:14px;font-weight:700;color:var(--mute)}
+.say td:first-child{color:var(--mute)}
+.say td:last-child{font-weight:700}
+
+.night{background:var(--night);color:#fff}
+.night a:focus-visible{outline-color:#fff}
+.night h3{margin:22px 0 6px}
+.night .small{color:rgba(255,255,255,.86)}
+.nl{margin:0;padding-left:20px}
+.nl li{margin:6px 0}
+.nfig{display:grid;gap:16px}
+.nfig figure{margin:0;padding:18px 20px;border:1px solid rgba(255,255,255,.3);border-radius:18px}
+.nfig h3{margin:0 0 8px}
+.nfig>p{margin:0}
+.urow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:6px 0}
+.urow b{width:6.5em}
+.u{display:flex;gap:6px}
+.u i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.6)}
+.u i.on{background:var(--moon);border-color:var(--moon)}
+.urow span{font-weight:700;white-space:nowrap}
+.frow{display:grid;grid-template-columns:10.5em minmax(0,1fr) 3.2em;gap:4px 14px;align-items:center;padding:6px 0}
+.ftrack{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.2)}
+.ftrack i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w)*1%);border-radius:7px;background:var(--moon)}
+.frow b{text-align:right}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{padding:20px 22px;border:1px solid var(--line);border-radius:18px}
+.card h3{margin-bottom:8px}
+.card p{margin:0}
+
+.alert{background:var(--alert)}
+.acard{padding:20px 22px;background:var(--bg);border:1px solid color-mix(in srgb,var(--coral) 40%,transparent);border-radius:18px}
+.flags{list-style:none;margin:0;padding:0}
+.flags li{position:relative;padding:10px 0 10px 28px;border-top:1px solid var(--line)}
+.flags li:first-child{border-top:0}
+.flags li::before{content:"";position:absolute;left:3px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--coral)}
+.later li::before{background:transparent;border:2.5px solid var(--coral)}
+
+.srcs{columns:2 24em;column-gap:48px;margin:0 0 20px;padding-left:20px}
+.srcs li{break-inside:avoid;margin:0 0 8px}
+
+@media(min-width:900px){.toc{position:sticky;top:0}.meter{top:62px}}
+@media(max-width:899px){.checks{grid-template-columns:1fr}}
+@media(max-width:860px){.cols2{grid-template-columns:1fr}.tl-row{grid-template-columns:auto minmax(0,1fr);column-gap:12px}.tl-row .tl-track{grid-column:1/-1;margin-top:4px}.tl-row.axis>span{display:none}.age{font-size:18px}}
+@media(max-width:760px){.steps li{grid-template-columns:44px minmax(0,1fr);gap:8px 14px}.sb{grid-column:2}}
+@media(max-width:720px){.split,.hero-top{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:16px}.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:block;padding:3px 0;border:0}.stack td::before{content:attr(data-l);display:block;font-size:14px;font-weight:400;color:var(--mute)}.cards{grid-template-columns:1fr}.mdots{display:none}.meter p{font-size:14px}.mrow{grid-template-columns:minmax(0,1fr) 8.5em}.mrow p{grid-column:1/-1}.mrow.axis>span:first-child{display:none}.frow{grid-template-columns:minmax(0,1fr) 3.2em}.frow span{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.ck input:checked+.st{animation:none}}
+@media print{.toc,.btn,.meter{display:none}.hero,.soft,.alert,.night{background:none;color:#000}.band{padding:14px 0}.tl *,.u i,.ftrack i,.sn{-webkit-print-color-adjust:exact;print-color-adjust:exact}.night .u i{border-color:#777}.ftrack{background:#eee}}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="O desfralde em dez passos: os sinais da criança, os escapes e a noite."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/desfralde/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/desfralde/"><meta property="og:title" content="Adeus, fralda"><meta property="og:description" content="O desfralde em dez passos: os sinais da criança, os escapes e a noite."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/desfralde.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-sni8;src:url(../fontes/titulos/l-sni8.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-ale8;src:url(../fontes/titulos/l-ale8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#c43a70"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#familia">Família</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1>Desfralde passo a passo</h1>
+      <div>
+        <p class="lede">Comece pelos sinais da criança, não pela idade: em geral eles aparecem entre 2 e 3 anos. Com rotina e calma, o desfralde de dia leva de 6 a 12 meses. A noite vem depois.</p>
+        <p class="small">Baseado nas orientações da Sociedade Brasileira de Pediatria (SBP) e de outras sociedades de pediatria. Não substitui o acompanhamento com o pediatra.</p>
+      </div>
+    </div>
+
+    <figure class="tl" aria-labelledby="tl-t">
+      <figcaption class="tl-cap"><h3 id="tl-t">Idades típicas</h3><span class="small">Cada criança tem seu ritmo; as faixas mostram o que é comum.</span></figcaption>
+      <div class="tl-row axis" aria-hidden="true"><span></span><span></span><div class="tl-track ticks"><span style="--x:0">1 ano</span><span style="--x:20">2</span><span style="--x:40">3</span><span style="--x:60">4</span><span style="--x:80">5</span><span style="--x:100">6 anos</span></div></div>
+
+      <div class="tl-group"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.6" fill="var(--sun)"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="var(--sun)" stroke-width="2.2" stroke-linecap="round"/></svg>De dia</div>
+      <div class="tl-row"><b class="age">18 meses</b><p>Já dá para apresentar o penico e as palavras, sem cobrança.</p><div class="tl-track"><i class="bar pale" style="--a:10;--b:20"></i></div></div>
+      <div class="tl-row"><b class="age">2 a 3 anos</b><p>Janela mais comum dos sinais de prontidão.</p><div class="tl-track"><i class="bar" style="--a:20;--b:40"></i></div></div>
+      <div class="tl-row"><b class="age">27 meses</b><p>Idade média em que o desfralde diurno se completa no Brasil.</p><div class="tl-track"><i class="dot" style="--x:25.7"></i></div></div>
+      <div class="tl-row"><b class="age">4 anos</b><p>A maioria das crianças já não usa fralda durante o dia.</p><div class="tl-track"><i class="bar thin" style="--a:20;--b:60"></i><i class="dot" style="--x:60"></i></div></div>
+
+      <div class="tl-group"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13.4A8.6 8.6 0 1 1 10.6 3.5a6.8 6.8 0 0 0 9.9 9.9Z" fill="var(--cob)"/></svg>À noite</div>
+      <div class="tl-row n"><b class="age">3 a 5 anos</b><p>A maioria passa a acordar seca; algumas levam mais tempo.</p><div class="tl-track"><i class="bar" style="--a:40;--b:80"></i><i class="bar dash" style="--a:80;--b:100"></i></div></div>
+      <div class="tl-row n"><b class="age">5 anos</b><p>A partir daqui, o xixi na cama passa a se chamar enurese.</p><div class="tl-track"><i class="dot" style="--x:80"></i></div></div>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Seções do guia">
+  <div class="wrap scroll">
+    <a href="#sinais">Sinais</a><a href="#preparar">Preparação</a><a href="#metodo">Método</a><a href="#passos">Passo a passo</a><a href="#escapes">Escapes</a><a href="#noite">Noite</a><a href="#trava">Quando trava</a><a href="#pediatra">Pediatra</a><a href="#fontes">Fontes</a>
+  </div>
+</nav>
+
+<main>
+<section id="sinais" class="band">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 id="s-comece-pelos-sinais-nao-pela-idade">Comece pelos sinais, não pela idade</h2>
+        <p>Para a SBP, a idade sozinha não é um bom critério: o que conta é o conjunto de habilidades do corpo, da comunicação e da vontade. As meninas tendem a mostrar esses sinais alguns meses antes dos meninos.</p>
+        <p>Marque o que você já observa. Quanto mais sinais, mais fácil tende a ser o começo, mas não é preciso ter todos.</p>
+      </div>
+      <aside class="panel">
+        <h3 id="s-melhor-esperar-um-pouco-se">Melhor esperar um pouco se…</h3>
+        <ul class="wait">
+          <li>um irmão está para chegar ou acabou de nascer;</li>
+          <li>a família vai mudar ou acabou de mudar de casa;</li>
+          <li>a criança está começando na escola ou na creche;</li>
+          <li>há doença séria, luto ou outra crise em casa;</li>
+          <li>há prisão de ventre: trate antes de começar.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <div class="meter" aria-live="polite"><div class="mdots" id="mdots" aria-hidden="true"></div><p><b id="mcount">0 de 12 sinais.</b> <span id="mmsg">Marque os sinais que você já percebe.</span></p></div>
+
+    <div class="checks" id="ready">
+      <fieldset>
+        <legend>Corpo</legend>
+        <label class="ck"><input type="checkbox" id="r1"><span class="st" aria-hidden="true"></span><span>Fica seca por 2 horas ou mais, ou acorda seca da soneca</span></label>
+        <label class="ck"><input type="checkbox" id="r2"><span class="st" aria-hidden="true"></span><span>Faz cocô em horários mais ou menos previsíveis</span></label>
+        <label class="ck"><input type="checkbox" id="r3"><span class="st" aria-hidden="true"></span><span>Anda e senta com firmeza, sem ajuda</span></label>
+        <label class="ck"><input type="checkbox" id="r4"><span class="st" aria-hidden="true"></span><span>Abaixa e levanta a própria roupa</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Comunicação</legend>
+        <label class="ck"><input type="checkbox" id="r5"><span class="st" aria-hidden="true"></span><span>Entende e segue pedidos simples</span></label>
+        <label class="ck"><input type="checkbox" id="r6"><span class="st" aria-hidden="true"></span><span>Tem palavras para xixi e cocô</span></label>
+        <label class="ck"><input type="checkbox" id="r7"><span class="st" aria-hidden="true"></span><span>Avisa, com gesto, careta ou palavra, que vai fazer ou que fez</span></label>
+        <label class="ck"><input type="checkbox" id="r8"><span class="st" aria-hidden="true"></span><span>Pede para trocar a fralda molhada ou suja</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Vontade</legend>
+        <label class="ck"><input type="checkbox" id="r9"><span class="st" aria-hidden="true"></span><span>Se interessa pelo banheiro e imita os adultos</span></label>
+        <label class="ck"><input type="checkbox" id="r10"><span class="st" aria-hidden="true"></span><span>Quer fazer as coisas sozinha e se orgulha disso</span></label>
+        <label class="ck"><input type="checkbox" id="r11"><span class="st" aria-hidden="true"></span><span>Pede calcinha ou cueca, ou recusa a fralda</span></label>
+        <label class="ck"><input type="checkbox" id="r12"><span class="st" aria-hidden="true"></span><span>Fica sentada e concentrada por uns 5 minutos</span></label>
+      </fieldset>
+    </div>
+    <button type="button" class="btn" id="clear-ready">Limpar marcações</button>
+  </div>
+</section>
+
+<section id="preparar" class="band soft">
+  <div class="wrap">
+    <h2 id="s-prepare-a-casa-e-combine-com-todo-mundo">Prepare a casa e combine com todo mundo</h2>
+    <div class="cols2">
+      <div>
+        <h3 id="s-o-que-ter-a-mao">O que ter à mão</h3>
+        <label class="ck"><input type="checkbox" id="k1"><span class="st" aria-hidden="true"></span><span>Penico, ou redutor de assento com um banquinho firme para os pés. No começo, o penico costuma dar mais segurança.</span></label>
+        <label class="ck"><input type="checkbox" id="k2"><span class="st" aria-hidden="true"></span><span>Roupas fáceis de tirar e de lavar, com elástico na cintura. Macacão e body atrapalham.</span></label>
+        <label class="ck"><input type="checkbox" id="k3"><span class="st" aria-hidden="true"></span><span>Calcinhas ou cuecas que a criança ajudou a escolher.</span></label>
+        <label class="ck"><input type="checkbox" id="k4"><span class="st" aria-hidden="true"></span><span>Mudas de roupa, sacola e lenços na mochila.</span></label>
+        <label class="ck"><input type="checkbox" id="k5"><span class="st" aria-hidden="true"></span><span>Um ou dois livros infantis sobre ir ao banheiro.</span></label>
+        <label class="ck"><input type="checkbox" id="k6"><span class="st" aria-hidden="true"></span><span>Protetor de colchão, para quando chegar a vez da noite.</span></label>
+      </div>
+      <div>
+        <h3 id="s-o-que-combinar">O que combinar</h3>
+        <ul class="agree">
+          <li><b>Mesmas palavras.</b> Escolham como chamar o xixi e o cocô e usem sempre as mesmas. Evitem “que nojo”, “sujo” e “fedido”.</li>
+          <li><b>Mesmo jeito em todo lugar.</b> Pais, avós, babá e escola seguem a mesma rotina e reagem do mesmo modo aos escapes.</li>
+          <li><b>Um adulto por perto.</b> Nas primeiras semanas, ajuda ter alguém com tempo para acompanhar as idas ao penico.</li>
+          <li><b>Calor ajuda.</b> Se der para escolher, épocas quentes facilitam: há menos roupa para tirar e a roupa lavada seca rápido.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="metodo" class="band">
+  <div class="wrap cols2">
+    <div>
+      <h2 id="s-gradual-funciona-e-pressa-nao-encurta-o-caminh">Gradual funciona, e pressa não encurta o caminho</h2>
+      <p>Existem duas linhas principais de desfralde, e nenhuma se mostrou superior à outra. Este guia segue a gradual, que é a recomendada pela SBP.</p>
+      <dl class="methods">
+        <dt>Gradual, guiado pela criança</dt>
+        <dd>Proposto pelo pediatra T. Berry Brazelton em 1962. Avança por etapas, no ritmo da criança, sem forçar. É a base das orientações da SBP e da Academia Americana de Pediatria.</dd>
+        <dt>Intensivo</dt>
+        <dd>Concentra o treino em poucos dias em casa, com muitas idas ao penico, prática e reforço. Vem do método de Azrin e Foxx, de 1974; as versões “em 3 dias” seguem a mesma lógica. Pede uma criança já pronta e um adulto disponível o tempo todo.</dd>
+      </dl>
+    </div>
+    <figure class="mini">
+      <h3 id="s-quem-comecou-antes-dos-27-meses-nao-terminou-a">Quem começou antes dos 27 meses não terminou antes</h3>
+      <p class="small">Tempo até completar o desfralde diurno, conforme a idade em que o treino intensivo começou</p>
+      <div class="mrow axis" aria-hidden="true"><span></span><div class="mtrack ticks"><span style="--x:0">0</span><span style="--x:40">6</span><span style="--x:80">12 meses</span></div><span></span></div>
+      <div class="mrow"><p>Antes dos 27 meses</p><div class="mtrack"><i class="mbar" style="--w:80"></i><i class="mbar tail" style="--l:80;--w:14"></i></div><b>1 ano ou mais</b></div>
+      <div class="mrow"><p>Entre 27 e 36 meses</p><div class="mtrack"><i class="mbar" style="--w:33.3"></i><i class="mbar pale" style="--l:33.3;--w:33.4"></i></div><b>5 a 10 meses</b></div>
+      <figcaption class="small">Treino intensivo: pedir para usar o penico mais de 3 vezes por dia. Estudo que acompanhou 378 crianças nos EUA (Blum e colegas, Pediatrics, 2003).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="passos" class="band">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="s-dez-passos-no-ritmo-da-crianca">Dez passos, no ritmo da criança</h2>
+      <p>Avance quando o passo anterior estiver tranquilo e volte um se precisar. Nas primeiras etapas, uma ou duas semanas em cada uma costumam bastar.</p>
+    </div>
+
+    <h3 id="s-primeiro-apresentar" class="ph">Primeiro, apresentar</h3>
+    <ol class="steps">
+      <li><span class="sn" aria-hidden="true">1</span><h4>Mostre como se faz</h4><div class="sb"><p>Deixe a criança ver você, ou um irmão mais velho, usando o banheiro e lavando as mãos. Conte o que está fazendo, com palavras simples: “Estou fazendo xixi no vaso. Agora vou lavar as mãos.”</p><p><b>Dica.</b> Bonecos e bichos de pelúcia também podem “usar o penico” na brincadeira.</p></div></li>
+      <li><span class="sn" aria-hidden="true">2</span><h4>Apresente o penico como algo dela</h4><div class="sb"><p>Escolham o penico juntos e deixe-o à vista e ao alcance. No começo ela só senta, de roupa mesmo, enquanto vocês leem uma história ou você senta no vaso ao lado.</p><p><b>Dica.</b> Pés apoiados, no chão ou num banquinho, dão segurança e ajudam na hora do cocô.</p></div></li>
+      <li><span class="sn" aria-hidden="true">3</span><h4>Sente sem fralda em horários fixos</h4><div class="sb"><p>Ofereça o penico ao acordar, depois das refeições, depois da soneca, antes do banho e antes de dormir. Fique no máximo 3 a 5 minutos. Se não sair nada, tudo bem: nesta fase, o objetivo é criar o hábito.</p><p><b>Dica.</b> Depois das refeições o intestino se movimenta, por isso é a melhor hora para tentar o cocô.</p></div></li>
+      <li><span class="sn" aria-hidden="true">4</span><h4>Mostre para onde vai o cocô</h4><div class="sb"><p>Quando ela fizer cocô na fralda, levem juntos até o penico ou o vaso e despejem lá: “O cocô vai aqui.” Se ela quiser, deixe que dê a descarga e diga tchau.</p><p><b>Dica.</b> Fale do cocô com naturalidade, sem caretas: para ela, é algo que saiu do próprio corpo.</p></div></li>
+    </ol>
+
+    <h3 id="s-depois-praticar" class="ph">Depois, praticar</h3>
+    <ol class="steps" start="5">
+      <li><span class="sn" aria-hidden="true">5</span><h4>Aprenda os sinais e convide</h4><div class="sb"><p>Careta, rosto vermelho, ficar parada de repente, agachar ou se esconder num canto costumam anunciar xixi ou cocô. É a hora de convidar. “Vamos ao banheiro?” funciona melhor que “Quer fazer xixi?”, que quase sempre recebe um “não”.</p><p><b>Dica.</b> Elogie quando ela avisar, mesmo que já tenha feito na fralda: avisar é o primeiro acerto.</p></div></li>
+      <li><span class="sn" aria-hidden="true">6</span><h4>Faça períodos sem fralda em casa</h4><div class="sb"><p>Algumas horas por dia, de calcinha ou cueca, com o penico por perto. Lembre de tempos em tempos, a cada uma ou duas horas, sem insistir. Escapes nessa fase são esperados.</p><p><b>Dica.</b> A roupa de baixo de pano deixa a criança sentir que molhou, e é isso que ensina.</p></div></li>
+      <li><span class="sn" aria-hidden="true">7</span><h4>Ensine a sequência completa</h4><div class="sb"><p>Abaixar a roupa, sentar, limpar, vestir, dar descarga e lavar as mãos. Limpe sempre da frente para trás: nas meninas, isso ajuda a evitar infecção urinária. Meninos podem começar sentados, para xixi e cocô; fazer xixi em pé vem depois.</p><p><b>Dica.</b> No começo, deixe que ela tente limpar e finalize você.</p></div></li>
+    </ol>
+
+    <h3 id="s-por-fim-tchau-fralda" class="ph">Por fim, tchau, fralda</h3>
+    <ol class="steps" start="8">
+      <li><span class="sn" aria-hidden="true">8</span><h4>Troque a fralda do dia por calcinha ou cueca</h4><div class="sb"><p>Quando ela usar o penico com sucesso por uma semana ou mais, aposente a fralda durante o dia. Ficar alternando confunde: de fralda, ela entende que não precisa segurar. Na soneca e à noite, a fralda continua por enquanto.</p><p><b>Dica.</b> Cuecas e calcinhas de treino, mais grossas, seguram pequenos escapes nos passeios.</p></div></li>
+      <li><span class="sn" aria-hidden="true">9</span><h4>Comemore o esforço, não só o acerto</h4><div class="sb"><p>Elogie na hora e diga o que ela fez: “Você sentiu vontade e veio ao penico!” Um quadro de adesivos ajuda a ver o progresso. Evite doces e presentes como prêmio, e nunca castigue, compare com outras crianças ou faça piada.</p></div></li>
+      <li><span class="sn" aria-hidden="true">10</span><h4>Leve a rotina para fora de casa</h4><div class="sb"><p>Xixi antes de sair e mochila com muda de roupa, sacola e lenços. Comece com passeios curtos sem fralda e vá aumentando.</p><p><b>Dica.</b> Um redutor dobrável ou um penico portátil ajudam nos banheiros fora de casa.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="escapes" class="band soft">
+  <div class="wrap cols2">
+    <div>
+      <h2 id="s-escapes-fazem-parte-reaja-com-calma">Escapes fazem parte: reaja com calma</h2>
+      <p>Perdas são esperadas durante todo o processo. Bronca, castigo e constrangimento atrapalham o aprendizado e deixam a criança ansiosa.</p>
+      <p>Troque a roupa junto com ela, sem drama, e deixe que ajude no que conseguir. Muitos escapes por dia durante semanas, ou choro na hora do penico, pedem uma pausa: veja <a href="#trava">quando algo trava</a>.</p>
+    </div>
+    <table class="say stack">
+      <thead><tr><th>Em vez de</th><th>Experimente</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Em vez de">“Que feio! De novo?”</td><td data-l="Experimente">“Escapou. Acontece. Vamos trocar?”</td></tr>
+        <tr><td data-l="Em vez de">“Você já é grande para isso.”</td><td data-l="Experimente">“Seu corpo está aprendendo. Na próxima, a gente tenta no penico.”</td></tr>
+        <tr><td data-l="Em vez de">“Seu primo já não usa fralda.”</td><td data-l="Experimente">“Cada um tem o seu tempo.”</td></tr>
+        <tr><td data-l="Em vez de">“Se fizer na roupa, fica de castigo.”</td><td data-l="Experimente">“Quando sentir vontade, me chama que eu vou com você.”</td></tr>
+        <tr><td data-l="Em vez de">“Que nojo, que fedido!”</td><td data-l="Experimente">“Cocô é normal. O lugar dele é no penico.”</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="noite" class="band night">
+  <div class="wrap cols2">
+    <div>
+      <h2 id="s-a-noite-vem-depois-no-tempo-do-corpo">A noite vem depois, no tempo do corpo</h2>
+      <p>Acordar seca depende de amadurecer: produzir menos xixi durante o sono, a bexiga aguentar mais e o cérebro despertar quando ela enche. Por isso não dá para apressar, e a fralda à noite é normal até os 5 anos.</p>
+      <h3 id="s-quando-tirar-a-fralda-da-noite">Quando tirar a fralda da noite</h3>
+      <p>Quando o dia já estiver firme e ela acordar com a fralda seca ou quase seca por várias manhãs seguidas.</p>
+      <ul class="nl">
+        <li>Xixi logo antes de dormir.</li>
+        <li>Água à vontade de manhã e à tarde, e menos nas 1 a 2 horas antes de deitar, sem diminuir o total do dia.</li>
+        <li>Caminho até o banheiro iluminado e sem obstáculos, ou o penico perto da cama.</li>
+        <li>Protetor de colchão e um jogo de lençol extra à mão.</li>
+        <li>Tente por pelo menos uma semana. Se quase todas as noites forem molhadas, volte à fralda noturna sem drama e tente de novo em algumas semanas.</li>
+        <li>Elogie as noites secas; um calendário de sol e chuva ajuda a acompanhar. Não brigue pelas molhadas: repreender piora.</li>
+      </ul>
+    </div>
+    <div class="nfig">
+      <figure>
+        <h3 id="s-molhar-a-cama-as-vezes-ainda-e-comum">Molhar a cama às vezes ainda é comum</h3>
+        <div class="urow"><b>Aos 5 anos</b><div class="u" role="img" aria-label="2 em cada 10 crianças"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>2 em cada 10</span></div>
+        <div class="urow"><b>Aos 10 anos</b><div class="u" role="img" aria-label="1 em cada 10 crianças"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>1 em cada 10</span></div>
+      </figure>
+      <figure>
+        <h3 id="s-a-familia-conta">A família conta</h3>
+        <p class="small">Chance de a criança ter enurese, segundo a SBP</p>
+        <div class="frow"><span>Nenhum dos pais teve</span><div class="ftrack"><i style="--w:15"></i></div><b>15%</b></div>
+        <div class="frow"><span>Um dos pais teve</span><div class="ftrack"><i style="--w:44"></i></div><b>44%</b></div>
+        <div class="frow"><span>Os dois tiveram</span><div class="ftrack"><i style="--w:77"></i></div><b>77%</b></div>
+      </figure>
+      <p>Enurese não é preguiça nem culpa de ninguém, e é 2 a 3 vezes mais comum em meninos. Depois dos 5 anos, vale conversar com o pediatra; a partir dos 6, se o xixi na cama incomodar a criança, existe tratamento com alarme ou remédio.</p>
+    </div>
+  </div>
+</section>
+
+<section id="trava" class="band">
+  <div class="wrap">
+    <h2 id="s-quando-algo-trava-quase-sempre-tem-saida">Quando algo trava, quase sempre tem saída</h2>
+    <div class="cards">
+      <article class="card"><h3 id="s-chora-foge-ou-se-recusa-a-sentar">Chora, foge ou se recusa a sentar</h3><p>Não force. Faça uma pausa de 1 a 3 meses e recomece do primeiro passo. Insistir pode levar a criança a segurar o xixi e o cocô.</p></article>
+      <article class="card"><h3 id="s-faz-xixi-logo-depois-de-sair-do-penico">Faz xixi logo depois de sair do penico</h3><p>Comum no começo: ela ainda está ligando a sensação ao lugar. Não estique o tempo sentada além de 5 minutos; ofereça de novo um pouco depois.</p></article>
+      <article class="card"><h3 id="s-usa-o-penico-para-xixi-mas-pede-fralda-para-o">Usa o penico para xixi, mas pede fralda para o cocô</h3><p>Acontece com cerca de 1 em cada 5 crianças. Não transforme em briga: dê a fralda, de preferência no banheiro, e alivie a cobrança por algumas semanas. Se passar de um mês, converse com o pediatra.</p></article>
+      <article class="card"><h3 id="s-se-esconde-para-fazer-coco">Se esconde para fazer cocô</h3><p>Também é comum: num estudo, 2 em cada 3 crianças fizeram isso em algum momento, e costuma passar sozinho. Se vier com cocô duro ou dor, pense em prisão de ventre.</p></article>
+      <article class="card"><h3 id="s-tem-medo-do-vaso-ou-da-descarga">Tem medo do vaso ou da descarga</h3><p>Fique no penico por mais tempo. No vaso, redutor e banquinho dão firmeza. Algumas crianças acham que podem ser puxadas pela descarga: deixe que ela mesma aperte, ou dê a descarga depois que ela sair.</p></article>
+      <article class="card"><h3 id="s-coco-duro-dor-ou-dias-sem-evacuar">Cocô duro, dor ou dias sem evacuar</h3><p>É prisão de ventre, e ela atrapalha o desfralde: com medo da dor, a criança segura. Ofereça água, frutas, verduras e alimentos integrais, estimule brincadeiras ativas e fale com o pediatra, que pode indicar tratamento.</p></article>
+      <article class="card"><h3 id="s-voltou-a-ter-escapes">Voltou a ter escapes</h3><p>Regressões são comuns depois de mudanças: irmão novo, casa nova, escola, doença. Acolha sem bronca, volte aos horários fixos e dê tempo. Se vier com dor ou febre, ou não melhorar em algumas semanas, consulte o pediatra.</p></article>
+      <article class="card"><h3 id="s-so-vai-ao-penico-quando-alguem-lembra">Só vai ao penico quando alguém lembra</h3><p>Normal no começo. Mantenha os lembretes nos horários-chave, vá espaçando aos poucos e comemore quando ela for por conta própria.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="pediatra" class="band alert">
+  <div class="wrap">
+    <div class="split">
+      <h2 id="s-procure-o-pediatra-se-aparecer-algum-destes-si">Procure o pediatra se aparecer algum destes sinais</h2>
+      <p>A infecção urinária é mais comum justamente entre 2 e 4 anos, a idade do desfralde. Nas consultas de rotina entre 1 ano e meio e 3 anos, leve também as suas dúvidas sobre o processo.</p>
+    </div>
+    <div class="cols2">
+      <div class="acard">
+        <h3 id="s-procure-logo">Procure logo</h3>
+        <ul class="flags">
+          <li>Dor ou ardência para fazer xixi, vontade a toda hora, xixi com cheiro forte ou escapes novos depois de já controlar.</li>
+          <li>Febre sem causa aparente. Febre alta com calafrios ou dor nas costas pede atendimento imediato.</li>
+          <li>Muita sede e muito xixi de uma hora para outra, que podem ser sinal de diabetes.</li>
+          <li>Sangue no xixi ou no cocô.</li>
+          <li>Prisão de ventre com dor forte na barriga, barriga muito estufada ou vômitos.</li>
+        </ul>
+      </div>
+      <div class="acard">
+        <h3 id="s-leve-a-proxima-consulta">Leve à próxima consulta</h3>
+        <ul class="flags later">
+          <li>Nenhum sinal de prontidão aos 3 anos, ou ainda sem controle de dia aos 4.</li>
+          <li>Prisão de ventre frequente, dor para evacuar, ou calcinha e cueca sempre sujas de cocô.</li>
+          <li>Recusa em fazer cocô no penico por mais de um mês.</li>
+          <li>Voltou a molhar a roupa ou a cama depois de 6 meses ou mais seca.</li>
+          <li>Xixi na cama depois dos 5 anos.</li>
+          <li>Tentativas repetidas sem sucesso, ou muita angústia da criança ou da família.</li>
+          <li>Autismo, síndrome de Down, paralisia cerebral ou atraso no desenvolvimento: o desfralde costuma levar mais tempo e pode contar com terapia ocupacional e outros profissionais.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="fontes" class="band">
+  <div class="wrap">
+    <h2 id="s-fontes">Fontes</h2>
+    <ul class="srcs">
+      <li><a href="https://www.sbp.com.br/fileadmin/user_upload/22076c-MO_-_Treinamento_Esfincteriano.pdf">SBP e Sociedade Brasileira de Urologia: Treinamento esfincteriano, manual de orientação (2019)</a></li>
+      <li><a href="https://www.sbp.com.br/o-fim-das-fraldas/">SBP: O fim das fraldas (2017)</a></li>
+      <li><a href="https://www.sbp.com.br/pediatria-para-familias/cuidados-com-a-saude/enurese-xixi-na-cama/">SBP: Enurese (xixi na cama), Pediatria para Famílias (2023)</a></li>
+      <li><a href="https://www.sbp.com.br/perguntas-frequentes-sobre-enurese-noturna/">SBP: Perguntas frequentes sobre enurese noturna</a></li>
+      <li><a href="https://www.sbp.com.br/pediatria-para-familias/doencas/constipacao-intestinal/">SBP: Constipação intestinal, Pediatria para Famílias (2025)</a></li>
+      <li><a href="https://www.sbp.com.br/pediatria-para-familias/doencas/infeccao-urinaria-na-crianca/">SBP: Infecção urinária na criança, Pediatria para Famílias (2023)</a></li>
+      <li><a href="https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/The-Right-Age-to-Toilet-Train.aspx">Academia Americana de Pediatria (HealthyChildren.org): The right age to toilet train</a></li>
+      <li><a href="https://www.aafp.org/pubs/afp/issues/2019/1015/p468.html">American Family Physician: Toilet training, common questions and answers (2019)</a></li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/12671117/">Blum, Taubman e Nemeth: idade de início e duração do treino, Pediatrics (2003)</a></li>
+      <li><a href="https://www.nhs.uk/conditions/baby/babys-development/potty-training-and-bedwetting/how-to-potty-train/">NHS (Reino Unido): How to potty train</a></li>
+      <li><a href="https://www.nct.org.uk/node/156573">NCT (Reino Unido): Night-time potty training</a></li>
+      <li><a href="https://www.chop.edu/primary-care/toilet-training">Children's Hospital of Philadelphia: Toilet training</a></li>
+      <li><a href="https://www.msdmanuals.com/pt/profissional/pediatria/incontin%C3%AAncia-urin%C3%A1ria-em-crian%C3%A7as/incontin%C3%AAncia-urin%C3%A1ria-em-crian%C3%A7as">Manual MSD: Incontinência urinária em crianças</a></li>
+      <li><a href="https://www.msdmanuals.com/pt/profissional/pediatria/miscel%C3%A2nea-de-infec%C3%A7%C3%B5es-bacterianas-em-lactentes-e-crian%C3%A7as/infec%C3%A7%C3%A3o-do-trato-urin%C3%A1rio-itu-em-crian%C3%A7as">Manual MSD: Infecção do trato urinário em crianças</a></li>
+    </ul>
+    <p class="small">Guia informativo montado a partir dessas fontes em novembro de 2026. Não substitui a avaliação do pediatra que acompanha a criança.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const KEY = 'desfralde-guia-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const boxes = [...document.querySelectorAll('.ck input')];
+  boxes.forEach(b => { if (saved[b.id]) b.checked = true; });
+  const ready = [...document.querySelectorAll('#ready input')];
+  const dots = document.getElementById('mdots');
+  const count = document.getElementById('mcount');
+  const msg = document.getElementById('mmsg');
+  dots.innerHTML = ready.map(() => '<i></i>').join('');
+  const msgs = [
+    [0, 'Marque os sinais que você já percebe.'],
+    [1, 'Poucos sinais por enquanto. Vá apresentando o penico e as palavras, sem cobrança, e observe de novo em algumas semanas.'],
+    [5, 'Os sinais estão chegando. Bom momento para preparar a casa e combinar com quem cuida da criança.'],
+    [9, 'Muitos sinais presentes. Se a rotina da família estiver tranquila, pode ser a hora de começar.']
+  ];
+  const update = () => {
+    const n = ready.filter(b => b.checked).length;
+    [...dots.children].forEach((d, i) => d.classList.toggle('on', i < n));
+    count.textContent = n + ' de ' + ready.length + ' sinais.';
+    let m = '';
+    for (const [t, s] of msgs) { if (n >= t) m = s; }
+    msg.textContent = m;
+  };
+  const save = () => {
+    const o = {};
+    boxes.forEach(b => { if (b.checked) o[b.id] = 1; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  };
+  document.addEventListener('change', e => {
+    if (e.target.closest('.ck')) { update(); save(); }
+  });
+  document.getElementById('clear-ready').addEventListener('click', () => {
+    ready.forEach(b => { b.checked = false; });
+    update();
+    save();
+  });
+  update();
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#c43a70" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/tchau-chupeta/" style="--c:#ffb59c;--t:#2a1b24;--f:#d8402a"><b style="font-family:l-sni8">Tchau, chupeta</b><span>Como tirar aos poucos, com carinho, e ideias para o dia da despedida.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="d" cx="50" cy="77" r="16" stroke-width="7"/><path class="b" d="M39 40V18A11 11 0 0 1 61 18V40z"/><path d="M14 38C26 34 38 40 50 40S74 34 86 38C94 42 94 56 86 60C74 64 62 60 50 60S26 64 14 60C6 56 6 42 14 38z"/></svg></a><a class="l" href="/biblioteca/relacoes/" style="--c:#a92c64;--t:#ffffff;--f:#ffd3e4"><b style="font-family:l-brig7">Amizades e vínculos</b><span>Fazer amigos, manter quem importa, reparar mágoas e pôr limites.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="35" cy="50" r="25" stroke-width="10"/><path class="d" d="M45.3 34.6A25 25 0 1 1 47 67.4" stroke-width="10"/><path class="d" d="M41.5 58.6A25 25 0 0 1 42.5 39" stroke-width="10"/></svg></a><a class="l" href="/biblioteca/terapia-de-casal/" style="--c:#2b55a6;--t:#ffffff;--f:#f0c27a"><b style="font-family:l-ale8">Terapia de casal</b><span>Quando procurar, como funciona, quanto custa e práticas para o dia a dia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 10A40 40 0 0 0 44 90z"/><path class="b" d="M56 10A40 40 0 0 1 56 90z"/><path class="c" d="M44 40H56M44 60H56" stroke-width="5"/></svg></a><p><a href="/biblioteca/#familia">Família e vínculos</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

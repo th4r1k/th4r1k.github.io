@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Sono de Alto Nível</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=time],.treino input[type=number]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:110px;box-sizing:border-box}
+#p-saida{margin:0}
+#p-saida table{margin:0}
+#e-saida{font-size:15px;color:var(--tinta);margin:0;line-height:1.5}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Luz, cafeína, quarto, rotina e o método usado contra a insônia."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/sono/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/sono/"><meta property="og:title" content="Dormir bem"><meta property="og:description" content="Luz, cafeína, quarto, rotina e o método usado contra a insônia."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/sono.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(../fontes/titulos/l-fra7.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(../fontes/titulos/l-bes7.woff2);font-display:swap}@font-face{font-family:l-lit6;src:url(../fontes/titulos/l-lit6.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#8a4fc4"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#mente">Mente</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Sono de Alto Nível</h1>
+  <p class="lead">Como o sono funciona, quanto você precisa, o que fazer com luz, cafeína, quarto e rotina, como adormecer e voltar a dormir, e o método usado no tratamento da insônia.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como o sono funciona</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#quanto"><span>03</span>Quanto e quando dormir</a></li>
+    <li><a href="#medir"><span>04</span>Medir o seu sono</a></li>
+    <li><a href="#luz"><span>05</span>Luz e relógio biológico</a></li>
+    <li><a href="#substancias"><span>06</span>Cafeína, álcool e comida</a></li>
+    <li><a href="#quarto"><span>07</span>O quarto</a></li>
+    <li><a href="#desacelerar"><span>08</span>A última hora do dia</a></li>
+    <li><a href="#adormecer"><span>09</span>Técnicas para adormecer</a></li>
+    <li><a href="#madrugada"><span>10</span>Acordar de madrugada</a></li>
+    <li><a href="#insonia"><span>11</span>O método contra a insônia</a></li>
+    <li><a href="#cochilo"><span>12</span>Cochilo</a></li>
+    <li><a href="#situacoes"><span>13</span>Situações difíceis</a></li>
+    <li><a href="#planejador"><span>14</span>Planejador de sono</a></li>
+    <li><a href="#plano"><span>15</span>Plano de 6 semanas</a></li>
+    <li><a href="#niveis"><span>16</span>Níveis</a></li>
+    <li><a href="#medico"><span>17</span>Quando procurar um médico</a></li>
+    <li><a href="#erros"><span>18</span>Erros e mitos</a></li>
+    <li><a href="#rotina"><span>19</span>Um dia modelo e kit</a></li>
+    <li><a href="#fontes"><span>20</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Sono não se conquista com esforço. Quanto mais você tenta dormir, mais acordado fica. O que se treina é o entorno: horário, luz, substâncias, quarto e a forma de lidar com a cama. Feito isso, o sono acontece sozinho, porque é um impulso biológico, como a fome.</p>
+<ul>
+  <li><strong>Você não percebe o próprio prejuízo.</strong> Em um experimento de laboratório, adultos limitados a seis horas por noite durante 14 dias tiveram queda de desempenho comparável à de até duas noites inteiras sem dormir, e a sonolência que relatavam quase não aumentava. Sentir-se bem não prova que está bem.</li>
+  <li><strong>Regularidade pesa tanto quanto duração.</strong> Em um acompanhamento de quase 61 mil adultos com sensor de pulso, a regularidade dos horários previu a mortalidade melhor do que o número de horas dormidas. É um estudo de observação, então mostra associação, e não causa, mas aponta para a alavanca mais barata que existe.</li>
+  <li><strong>Insônia tem tratamento sem remédio.</strong> A terapia cognitivo-comportamental para insônia é a primeira linha recomendada por diretrizes médicas, com efeito que se mantém depois do fim do tratamento. O núcleo do método está na seção 11.</li>
+  <li><strong>Não existe truque.</strong> Suplementos, aplicativos e aparelhos têm efeito pequeno perto de horário fixo, luz certa e cafeína no horário certo.</li>
+</ul>
+<div class="nota"><strong>O que este manual entrega:</strong> um sistema completo para quem dorme mal por hábito e um método estruturado para quem tem dificuldade persistente. Ronco alto com pausas na respiração, sonolência forte durante o dia e insônia que dura meses pedem avaliação médica; a seção 17 lista os sinais.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-sono-funciona"><span class="n">01</span>Como o sono funciona</h2>
+<h3 id="s-dois-processos-que-precisam-se-encontrar">Dois processos que precisam se encontrar</h3>
+<div class="rolar"><table>
+<tr><th>Processo</th><th>O que é</th><th>O que o controla</th></tr>
+<tr><td>Pressão de sono</td><td>Cresce a cada hora acordado, com o acúmulo de adenosina no cérebro, e é descarregada dormindo</td><td>Horas acordado, cochilos, cafeína (que bloqueia o sinal sem eliminar a dívida)</td></tr>
+<tr><td>Relógio circadiano</td><td>Ciclo de cerca de 24 horas que abre e fecha a "janela" do sono e do alerta</td><td>Principalmente a luz; também horário das refeições, exercício e rotina</td></tr>
+</table></div>
+<p>Você adormece com facilidade quando a pressão está alta e o relógio abriu a janela. A maior parte dos problemas é desencontro entre os dois: pressão baixa (cochilo tarde, dormir até tarde) ou relógio atrasado (luz forte à noite, horários irregulares).</p>
+<h3 id="s-a-arquitetura-da-noite">A arquitetura da noite</h3>
+<ul>
+  <li><strong>Ciclos de cerca de 90 minutos,</strong> de quatro a seis por noite, alternando sono leve, sono profundo e sono REM.</li>
+  <li><strong>Sono profundo se concentra na primeira metade.</strong> É o mais restaurador para o corpo e importante para fixar fatos e conhecimento.</li>
+  <li><strong>REM se concentra na segunda metade.</strong> Ligado a regulação emocional, criatividade e habilidades. Cortar o fim da noite corta sobretudo REM.</li>
+  <li><strong>Despertares breves são normais.</strong> Todo adulto acorda várias vezes por noite e não lembra. Acordar e voltar a dormir em poucos minutos não é problema.</li>
+</ul>
+<h3 id="s-o-que-o-sono-faz-por-voce">O que o sono faz por você</h3>
+<ul>
+  <li><strong>Memória:</strong> consolida o que foi aprendido no dia e prepara o cérebro para aprender no seguinte.</li>
+  <li><strong>Atenção e decisão:</strong> ficar acordado por 17 a 19 horas seguidas derruba o desempenho a um nível comparável ao de álcool no sangue acima do limite para dirigir em muitos países.</li>
+  <li><strong>Emoção:</strong> com pouco sono a reatividade emocional aumenta e o freio diminui. Irritação e ansiedade sobem.</li>
+  <li><strong>Corpo:</strong> apetite, controle da glicose, imunidade, recuperação muscular e pressão arterial dependem dele.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Hora de acordar fixa.</strong> É a âncora do relógio. Todos os dias, inclusive fim de semana, com variação de até uma hora.</li>
+  <li><strong>Luz forte de manhã, pouca luz à noite.</strong> O contraste entre dia claro e noite escura é o principal sinal para o relógio.</li>
+  <li><strong>Cama só para dormir.</strong> O cérebro precisa associar cama a sono, e não a celular, trabalho ou preocupação.</li>
+  <li><strong>Só deitar com sono.</strong> Cansaço e sono são coisas diferentes. Sono é pálpebra pesada e cabeça caindo.</li>
+  <li><strong>Não brigar com a noite.</strong> Se não dormiu em cerca de 20 minutos, levante. Ficar na cama acordado ensina insônia.</li>
+  <li><strong>O dia constrói a noite.</strong> Luz, movimento, cafeína cedo e poucos cochilos acumulam a pressão de sono.</li>
+  <li><strong>Uma noite ruim não se compensa.</strong> Mantenha o horário no dia seguinte. A pressão maior resolve na noite seguinte.</li>
+</ol>
+</section>
+
+<section id="quanto">
+<h2 id="s-03-quanto-e-quando-dormir"><span class="n">03</span>Quanto e quando dormir</h2>
+<ul>
+  <li><strong>Adultos:</strong> a recomendação de consenso é de pelo menos sete horas, e a maioria funciona melhor entre sete e nove. Adolescentes precisam de oito a dez. Idosos tendem a dormir um pouco menos e mais cedo.</li>
+  <li><strong>Dormidor curto de verdade é raro.</strong> Quase todo mundo que diz render bem com cinco ou seis horas apenas se acostumou ao prejuízo.</li>
+  <li><strong>Mais nem sempre é melhor.</strong> Precisar com frequência de mais de nove ou dez horas e ainda acordar cansado é motivo para investigação.</li>
+</ul>
+<h3 id="s-cronotipo">Cronotipo</h3>
+<p>Algumas pessoas têm o relógio adiantado (matutinas) e outras atrasado (vespertinas). Há componente genético e muda com a idade: atrasa na adolescência e adianta ao envelhecer. Você pode deslocar o relógio em uma ou duas horas com luz e rotina, mas dificilmente transforma um vespertino forte em alguém das cinco da manhã. Quando possível, ajuste a agenda ao relógio.</p>
+<div class="ex"><span class="rot">Exercício 1 · Descobrir a sua necessidade</span>
+<p>Em um período de pelo menos dez dias sem despertador obrigatório (férias servem), deite quando tiver sono e acorde naturalmente, sem álcool e com cafeína só de manhã. Ignore os primeiros dias, em que você paga a dívida. A média dos últimos cinco dias é a sua necessidade.</p>
+<p class="meta">Sem férias à vista: aumente o tempo de sono em 15 minutos por semana, indo para a cama mais cedo, até acordar perto do despertador sem dificuldade e passar a tarde sem sonolência.</p></div>
+<h3 id="s-sinais-de-que-falta-sono">Sinais de que falta sono</h3>
+<ul>
+  <li>Adormecer em menos de cinco minutos toda noite.</li>
+  <li>Precisar de despertador e de vários adiamentos.</li>
+  <li>Sonolência em reuniões, leitura ou ao volante.</li>
+  <li>Dormir duas ou mais horas a mais no fim de semana.</li>
+  <li>Depender de cafeína para funcionar antes do meio-dia.</li>
+</ul>
+</section>
+
+<section id="medir">
+<h2 id="s-04-medir-o-seu-sono"><span class="n">04</span>Medir o seu sono</h2>
+<div class="ex"><span class="rot">Exercício 2 · Diário de duas semanas</span>
+<p>Toda manhã, em um minuto, anote:</p>
+<ol>
+  <li>Hora em que deitou e hora em que apagou a luz.</li>
+  <li>Tempo estimado para adormecer.</li>
+  <li>Quantas vezes acordou e quanto tempo ficou acordado no total.</li>
+  <li>Hora em que acordou de vez e hora em que saiu da cama.</li>
+  <li>Nota de 1 a 5 para como se sente. Cafeína, álcool, exercício e cochilo do dia anterior.</li>
+</ol>
+<p class="meta">Com isso você calcula a eficiência do sono: tempo dormindo dividido pelo tempo na cama. O planejador da seção 14 faz a conta.</p></div>
+<div class="rolar"><table>
+<tr><th>Medida</th><th>Faixa saudável</th><th>Sinal de atenção</th></tr>
+<tr><td>Tempo para adormecer</td><td>10 a 20 minutos</td><td>Menos de 5 (falta sono) ou mais de 30 com frequência</td></tr>
+<tr><td>Tempo acordado no meio da noite</td><td>Até 20 a 30 minutos no total</td><td>Mais de 30 em três ou mais noites por semana</td></tr>
+<tr><td>Eficiência</td><td>85% a 95%</td><td>Abaixo de 80%, ou acima de 95% com sonolência de dia</td></tr>
+<tr><td>Variação da hora de acordar</td><td>Até 1 hora</td><td>2 horas ou mais entre semana e fim de semana</td></tr>
+</table></div>
+<h3 id="s-relogios-e-aneis">Relógios e anéis</h3>
+<ul>
+  <li><strong>Bons para horário e duração total.</strong> Úteis para ver regularidade ao longo de semanas.</li>
+  <li><strong>Fracos para fases do sono.</strong> A divisão em profundo e REM é estimativa. Não tome decisões com base nela.</li>
+  <li><strong>Cuidado com a obsessão.</strong> Perseguir a pontuação perfeita gera ansiedade e piora o sono. Se o número da manhã muda o seu humor, pare de olhar por um mês.</li>
+</ul>
+</section>
+
+<section id="luz">
+<h2 id="s-05-luz-e-relogio-biologico"><span class="n">05</span>Luz e relógio biológico</h2>
+<p>A luz é o sinal mais forte para o relógio. De manhã ela adianta o relógio (sono mais cedo à noite). À noite ela atrasa e reduz a melatonina.</p>
+<div class="rolar"><table>
+<tr><th>Momento</th><th>O que fazer</th><th>Por quê</th></tr>
+<tr><td>Primeira hora acordado</td><td>De 10 a 30 minutos ao ar livre, sem óculos escuros se for confortável. Em dia nublado, mais tempo.</td><td>A luz de fora é dezenas de vezes mais intensa que a de dentro, mesmo sem sol</td></tr>
+<tr><td>Durante o dia</td><td>Trabalhar perto de janela, sair no almoço</td><td>Dias claros tornam o relógio menos sensível à luz da noite</td></tr>
+<tr><td>Duas horas antes de dormir</td><td>Apagar luzes de teto, usar abajur baixo e de tom quente</td><td>Luz forte e vinda de cima é a que mais atrasa o relógio</td></tr>
+<tr><td>Telas à noite</td><td>Brilho mínimo, modo noturno, longe do rosto. Melhor ainda, fora do quarto.</td><td>O conteúdo que prende e excita atrapalha mais que a luz azul em si</td></tr>
+<tr><td>Durante a noite</td><td>Escuro total. Para ir ao banheiro, luz fraca e baixa.</td><td>Mesmo pouca luz fragmenta o sono</td></tr>
+</table></div>
+<ul>
+  <li><strong>Para dormir mais cedo:</strong> luz forte logo ao acordar, escuro cedo à noite, e adiantar o horário em 15 a 30 minutos a cada poucos dias.</li>
+  <li><strong>Se você acorda cedo demais:</strong> evite luz forte de madrugada e busque luz no fim da tarde.</li>
+  <li><strong>Inverno ou trabalho sem janela:</strong> uma luminária de terapia de luz de 10.000 lux por 20 a 30 minutos de manhã pode substituir o sol. Pessoas com transtorno bipolar ou doença ocular devem consultar um médico antes.</li>
+</ul>
+</section>
+
+<section id="substancias">
+<h2 id="s-06-cafeina-alcool-e-comida"><span class="n">06</span>Cafeína, álcool e comida</h2>
+<h3 id="s-cafeina">Cafeína</h3>
+<p>A cafeína bloqueia o sinal de sono sem eliminar a dívida, e a meia-vida média fica em torno de cinco horas, com grande variação entre pessoas. Uma meta-análise de 24 estudos encontrou, em média, 45 minutos a menos de sono total e menos sono profundo depois de cafeína. Pelo modelo dos autores, uma xícara de café (cerca de 107 mg) deveria ser tomada pelo menos 8,8 horas antes de deitar, e uma dose de pré-treino (cerca de 217 mg) pelo menos 13,2 horas antes. Um ensaio posterior do mesmo grupo foi menos rígido com doses pequenas: 100 mg quatro horas antes não tiveram efeito significativo, enquanto 400 mg atrapalharam mesmo 12 horas antes.</p>
+<ul>
+  <li><strong>Regra prática:</strong> último café até o início da tarde. Doses altas, só de manhã.</li>
+  <li><strong>A dose manda.</strong> Some café, chá-mate, chá-preto, refrigerante de cola, energético, pré-treino e chocolate amargo.</li>
+  <li><strong>"Eu durmo bem depois do café"</strong> pode ser verdade para adormecer e falso para a profundidade do sono, que você não percebe.</li>
+  <li><strong>Teste pessoal:</strong> duas semanas com corte ao meio-dia. Compare o diário.</li>
+</ul>
+<h3 id="s-alcool">Álcool</h3>
+<ul>
+  <li><strong>Ajuda a apagar e estraga o resto.</strong> A primeira metade da noite parece mais profunda; a segunda fica fragmentada, com menos REM e despertares.</li>
+  <li><strong>Piora ronco e apneia,</strong> porque relaxa a musculatura da garganta.</li>
+  <li><strong>Se for beber:</strong> pouco, cedo, e com pelo menos três horas até a hora de deitar.</li>
+</ul>
+<h3 id="s-comida-e-liquidos">Comida e líquidos</h3>
+<ul>
+  <li><strong>Última refeição grande duas a três horas antes de deitar.</strong> Refluxo e digestão pesada fragmentam o sono.</li>
+  <li><strong>Não deite com fome.</strong> Um lanche pequeno resolve.</li>
+  <li><strong>Reduza líquidos nas duas horas finais</strong> se você acorda para urinar.</li>
+  <li><strong>Horário regular das refeições</strong> também ajuda a firmar o relógio.</li>
+</ul>
+<h3 id="s-nicotina-e-remedios">Nicotina e remédios</h3>
+<ul>
+  <li><strong>Nicotina é estimulante</strong> e a abstinência durante a noite provoca despertares.</li>
+  <li><strong>Vários remédios mexem com o sono:</strong> descongestionantes, corticoides, alguns antidepressivos e remédios para pressão. Não suspenda nada por conta própria; pergunte ao médico sobre o horário da dose.</li>
+</ul>
+<h3 id="s-melatonina-e-suplementos">Melatonina e suplementos</h3>
+<p>Melatonina funciona como sinal de horário, e não como sedativo. O efeito médio sobre o tempo para adormecer é de poucos minutos. Faz mais sentido para ajustar o relógio (jet lag, atraso de fase) em dose baixa, tomada algumas horas antes do horário desejado, com orientação médica. Magnésio, valeriana e chás têm evidência fraca; se o ritual do chá ajuda a desacelerar, ele vale pelo ritual.</p>
+</section>
+
+<section id="quarto">
+<h2 id="s-07-o-quarto"><span class="n">07</span>O quarto</h2>
+<div class="rolar"><table>
+<tr><th>Fator</th><th>Alvo</th><th>Como</th></tr>
+<tr><td>Escuro</td><td>Não enxergar a própria mão</td><td>Cortina blecaute ou máscara de dormir, tapar luzes de aparelhos</td></tr>
+<tr><td>Temperatura</td><td>Fresco; algo perto de 18 a 21 °C serve de ponto de partida</td><td>Ventilador, ar-condicionado, roupa de cama leve, pés aquecidos se necessário</td></tr>
+<tr><td>Silêncio</td><td>Sem ruídos súbitos</td><td>Protetor auricular, ou ruído contínuo (ventilador, ruído branco) para mascarar</td></tr>
+<tr><td>Cama</td><td>Confortável para você</td><td>Colchão e travesseiro que não causem dor. Não há modelo ideal universal.</td></tr>
+<tr><td>Celular</td><td>Fora do alcance do braço</td><td>Carregar em outro cômodo e usar um despertador comum</td></tr>
+<tr><td>Relógio</td><td>Fora da vista</td><td>Ver a hora de madrugada alimenta a conta ansiosa de horas restantes</td></tr>
+</table></div>
+<ul>
+  <li><strong>Quarto não é escritório.</strong> Se não houver outro lugar, ao menos guarde o material de trabalho à noite.</li>
+  <li><strong>Parceiro que ronca ou se mexe:</strong> protetor auricular, cobertas separadas e, se o ronco for alto com pausas, incentivo para que ele procure um médico.</li>
+  <li><strong>Animais na cama</strong> fragmentam o sono de muita gente. Teste duas semanas sem.</li>
+</ul>
+</section>
+
+<section id="desacelerar">
+<h2 id="s-08-a-ultima-hora-do-dia"><span class="n">08</span>A última hora do dia</h2>
+<p>O cérebro não tem interruptor. Precisa de uma rampa de descida de 30 a 60 minutos, parecida todas as noites, que funcione como deixa.</p>
+<ol>
+  <li><strong>Alarme de desligar,</strong> uma hora antes de deitar. É mais útil que o alarme de acordar.</li>
+  <li><strong>Fechar o dia no papel.</strong> Escreva as pendências e o primeiro passo de amanhã. Em um estudo de laboratório, quem escreveu a lista de tarefas do dia seguinte adormeceu mais rápido que quem escreveu sobre o que já tinha feito.</li>
+  <li><strong>Luz baixa e telas longe.</strong></li>
+  <li><strong>Banho morno.</strong> Uma meta-análise de 13 estudos associou banho ou ducha de 40 a 42,5 °C, de uma a duas horas antes de deitar, por cerca de dez minutos, a adormecer mais rápido, em torno de dez minutos em média. O corpo perde calor depois do banho, e essa queda de temperatura favorece o sono.</li>
+  <li><strong>Atividade calma e sem meta:</strong> leitura leve em papel, alongamento, música, conversa tranquila.</li>
+  <li><strong>Deitar só quando o sono vier.</strong></li>
+</ol>
+<h3 id="s-hora-da-preocupacao">Hora da preocupação</h3>
+<p>Se a cabeça dispara ao deitar, marque 15 minutos no fim da tarde para pensar de propósito nos problemas, por escrito: o que me preocupa, o que posso fazer, qual o próximo passo. À noite, quando o assunto voltar, a resposta é "isso já tem horário".</p>
+<h3 id="s-exercicio">Exercício</h3>
+<ul>
+  <li><strong>Exercício regular melhora o sono,</strong> em qualidade e em tempo para adormecer.</li>
+  <li><strong>Qualquer horário é melhor que nenhum.</strong> Treino intenso na última hora antes de deitar atrapalha algumas pessoas; observe o seu diário.</li>
+</ul>
+</section>
+
+<section id="adormecer">
+<h2 id="s-09-tecnicas-para-adormecer"><span class="n">09</span>Técnicas para adormecer</h2>
+<p>Nenhuma técnica força o sono. Elas ocupam a mente com algo neutro e baixam a ativação do corpo, e o sono vem como efeito colateral.</p>
+<div class="rolar"><table>
+<tr><th>Técnica</th><th>Como fazer</th><th>Melhor para</th></tr>
+<tr><td>Expiração longa</td><td>Inspire pelo nariz em 4 tempos e solte em 6 a 8, por alguns minutos</td><td>Corpo acelerado, coração batendo forte</td></tr>
+<tr><td>Relaxamento muscular progressivo</td><td>Contraia cada grupo muscular por 5 segundos e solte por 15, dos pés à testa</td><td>Tensão física, mandíbula e ombros travados</td></tr>
+<tr><td>Varredura corporal</td><td>Leve a atenção devagar a cada parte do corpo, sentindo o peso contra o colchão</td><td>Mente inquieta sem assunto definido</td></tr>
+<tr><td>Embaralhamento cognitivo</td><td>Escolha uma palavra, e para cada letra imagine vários objetos sem relação entre si, visualizando cada um por alguns segundos</td><td>Pensamento em laço, planejamento na cama</td></tr>
+<tr><td>Intenção paradoxal</td><td>Deite de olhos abertos e tente, com calma, ficar acordado, sem telas</td><td>Ansiedade de desempenho com o sono</td></tr>
+<tr><td>Cena mental</td><td>Imagine com detalhes sensoriais um lugar calmo que você conhece</td><td>Quem visualiza com facilidade</td></tr>
+</table></div>
+<div class="ex"><span class="rot">Exercício 3 · Treino a frio</span>
+<p>Pratique uma das técnicas durante o dia, por cinco minutos, sentado. Técnica aprendida só na hora da insônia fica associada a noite ruim.</p>
+<p class="meta">Meta: sete dias de prática diurna antes de usar na cama. Escolha uma e fique com ela por duas semanas.</p></div>
+<div class="nota"><strong>A regra dos 20 minutos:</strong> se você estima que passou cerca de 20 minutos sem dormir, ou percebe irritação, levante. Vá para outro cômodo, com luz baixa, e faça algo calmo e sem tela até o sono voltar. Depois retorne à cama. Repita quantas vezes for preciso.</div>
+</section>
+
+<section id="madrugada">
+<h2 id="s-10-acordar-de-madrugada"><span class="n">10</span>Acordar de madrugada</h2>
+<ol>
+  <li><strong>Não olhe a hora.</strong> Saber que são 3h17 só serve para fazer contas.</li>
+  <li><strong>Não acenda luz forte nem pegue o celular.</strong></li>
+  <li><strong>Fique parado e use a técnica treinada</strong> por alguns minutos.</li>
+  <li><strong>Sem sono depois de uns 20 minutos, levante</strong> e siga a regra da seção anterior.</li>
+  <li><strong>Mantenha a hora de acordar.</strong> Não estenda a manhã para compensar.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>Padrão</th><th>Causas frequentes</th><th>O que testar</th></tr>
+<tr><td>Acorda entre 2h e 4h com a mente ligada</td><td>Álcool à noite, estresse, tempo demais na cama</td><td>Cortar álcool, hora da preocupação, encurtar a janela de cama</td></tr>
+<tr><td>Acorda para urinar várias vezes</td><td>Líquido tarde, álcool, cafeína, apneia</td><td>Reduzir líquidos à noite; se persistir, médico</td></tr>
+<tr><td>Acorda com calor</td><td>Quarto quente, coberta pesada, álcool</td><td>Resfriar o quarto, roupa de cama leve</td></tr>
+<tr><td>Acorda cedo demais e não volta</td><td>Relógio adiantado, luz da manhã, humor deprimido</td><td>Blecaute, luz no fim da tarde; se vier com tristeza persistente, médico</td></tr>
+<tr><td>Acorda engasgado ou sem ar</td><td>Apneia, refluxo</td><td>Avaliação médica</td></tr>
+</table></div>
+</section>
+
+<section id="insonia">
+<h2 id="s-11-o-metodo-contra-a-insonia"><span class="n">11</span>O método contra a insônia</h2>
+<p>Insônia crônica é dificuldade para adormecer ou manter o sono em três ou mais noites por semana, por três meses ou mais, com prejuízo durante o dia. Ela começa por um motivo (estresse, doença, mudança) e se mantém por hábitos de compensação: ficar mais tempo na cama, cochilar, dormir até tarde, se esforçar para dormir. O tratamento desfaz essas compensações.</p>
+<p>Em uma meta-análise de 20 ensaios controlados com 1.162 participantes, a terapia cognitivo-comportamental para insônia reduziu em cerca de 19 minutos o tempo para adormecer, em 26 minutos o tempo acordado no meio da noite e aumentou a eficiência em quase dez pontos percentuais, com resultados que se mantiveram no acompanhamento. O ideal é fazer com um profissional ou com um programa digital estruturado. Os componentes são estes:</p>
+<h3 id="s-1-controle-de-estimulos">1. Controle de estímulos</h3>
+<ul>
+  <li>Deitar só com sono.</li>
+  <li>Cama apenas para dormir e para sexo.</li>
+  <li>Sem dormir em cerca de 20 minutos, sair do quarto e voltar quando o sono vier.</li>
+  <li>Mesma hora de levantar todos os dias, qualquer que tenha sido a noite.</li>
+  <li>Sem cochilos durante o tratamento.</li>
+</ul>
+<h3 id="s-2-restricao-do-tempo-na-cama">2. Restrição do tempo na cama</h3>
+<p>É o componente mais potente e o mais desconfortável. A ideia é comprimir o sono: passar na cama apenas o tempo que você de fato dorme, para que a pressão de sono fique alta e o sono, contínuo.</p>
+<ol>
+  <li>Pelo diário de duas semanas, calcule a média de tempo dormindo por noite.</li>
+  <li>Sua janela de cama passa a ser essa média, nunca menos de cinco horas a cinco horas e meia.</li>
+  <li>Fixe a hora de levantar. A hora de deitar é a hora de levantar menos a janela.</li>
+  <li>A cada semana, calcule a eficiência. Com 85% a 90% ou mais, aumente a janela em 15 minutos. Abaixo de 80%, reduza 15 minutos. Entre os dois, mantenha.</li>
+  <li>Continue até dormir o suficiente para passar o dia bem.</li>
+</ol>
+<div class="nota"><strong>Cuidados:</strong> nas primeiras semanas a sonolência de dia aumenta. Não dirija nem opere máquinas se estiver sonolento. Quem tem transtorno bipolar, epilepsia, apneia não tratada, trabalha em turnos ou em função de risco só deve fazer restrição de cama com acompanhamento profissional.</div>
+<h3 id="s-3-parte-cognitiva">3. Parte cognitiva</h3>
+<div class="rolar"><table>
+<tr><th>Pensamento</th><th>Resposta mais realista</th></tr>
+<tr><td>"Se eu não dormir oito horas, amanhã será um desastre"</td><td>"Já tive dias razoáveis depois de noites ruins. Vai ser mais difícil, e eu dou conta."</td></tr>
+<tr><td>"Preciso dormir agora"</td><td>"Meu trabalho é só descansar. O sono vem quando vier."</td></tr>
+<tr><td>"Perdi o controle do meu sono"</td><td>"Meu sono está desregulado e existe método para regular."</td></tr>
+<tr><td>"Vou compensar dormindo até tarde"</td><td>"Levantar no horário é o que conserta a próxima noite."</td></tr>
+</table></div>
+<h3 id="s-4-higiene-do-sono-e-relaxamento">4. Higiene do sono e relaxamento</h3>
+<p>São as seções 05 a 09. Sozinhas, raramente resolvem insônia crônica. Junto com os itens 1 e 2, completam o método.</p>
+<h3 id="s-remedios-para-dormir">Remédios para dormir</h3>
+<p>Podem ter papel por períodos curtos, com prescrição. Diferente da terapia, o efeito não persiste depois de parar, e há risco de tolerância e de insônia de rebote. Não interrompa remédio de uso contínuo por conta própria; a retirada deve ser gradual e orientada.</p>
+</section>
+
+<section id="cochilo">
+<h2 id="s-12-cochilo"><span class="n">12</span>Cochilo</h2>
+<ul>
+  <li><strong>Curto:</strong> de 10 a 20 minutos. Melhora o alerta sem deixar aquela moleza ao acordar.</li>
+  <li><strong>Cedo:</strong> antes das 15h, para não roubar pressão de sono da noite.</li>
+  <li><strong>Com alarme.</strong> Passar de 30 minutos leva ao sono profundo e ao despertar pesado.</li>
+  <li><strong>Café antes do cochilo:</strong> a cafeína leva uns 20 minutos para agir, então tomar e deitar em seguida faz os dois efeitos coincidirem. Só serve se for antes do seu horário de corte.</li>
+  <li><strong>Ciclo completo:</strong> um cochilo de cerca de 90 minutos faz sentido para recuperar uma noite muito curta ou antes de um turno noturno.</li>
+  <li><strong>Com insônia, sem cochilo.</strong> Você precisa de toda a pressão de sono para a noite.</li>
+  <li><strong>Descanso sem dormir</strong> (deitar de olhos fechados por 10 a 20 minutos com respiração lenta) também recupera parte do alerta.</li>
+</ul>
+</section>
+
+<section id="situacoes">
+<h2 id="s-13-situacoes-dificeis"><span class="n">13</span>Situações difíceis</h2>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>Estratégia</th></tr>
+<tr><td>Dia seguinte a uma noite ruim</td><td>Levantar no horário, luz forte de manhã, cafeína só cedo, cochilo curto se indispensável, deitar no horário normal ou pouco antes</td></tr>
+<tr><td>Véspera de prova ou evento</td><td>O que conta é o sono das noites anteriores. Uma noite ruim isolada afeta pouco o desempenho em tarefas motivadas. Mantenha a rotina e não vá para a cama cedo demais.</td></tr>
+<tr><td>Jet lag para o leste</td><td>Adiantar o horário em 30 a 60 minutos por dia nos dias anteriores, luz de manhã no destino, escuro à noite</td></tr>
+<tr><td>Jet lag para o oeste</td><td>Luz no fim da tarde no destino, segurar o sono até a noite local</td></tr>
+<tr><td>Trabalho em turno noturno</td><td>Luz forte no turno, óculos escuros na volta para casa, quarto totalmente escuro, horário fixo de sono inclusive nas folgas se possível, cochilo antes do turno</td></tr>
+<tr><td>Bebê pequeno</td><td>Dividir a noite em turnos com o parceiro, dormir quando o bebê dorme, aceitar que é uma fase e proteger ao menos um bloco de quatro a cinco horas</td></tr>
+<tr><td>Fim de semana com festa</td><td>Acordar no máximo uma hora depois do normal, cochilo curto à tarde, voltar ao horário no domingo</td></tr>
+<tr><td>Fase de estresse</td><td>Manter a hora de acordar, hora da preocupação, sair da cama se não dormir. Insônia de curto prazo é resposta normal e passa se você não mudar os hábitos.</td></tr>
+<tr><td>Ronco do parceiro</td><td>Protetor auricular, ruído contínuo; ronco alto com pausas merece avaliação</td></tr>
+</table></div>
+<h3 id="s-divida-de-sono-e-fim-de-semana">Dívida de sono e fim de semana</h3>
+<p>Dormir mais no fim de semana recupera parte do alerta, mas não tudo, e desloca o relógio, o que dificulta a noite de domingo. Para pagar dívida, o melhor caminho é ir para a cama mais cedo por vários dias, mantendo a hora de acordar.</p>
+</section>
+
+<section id="planejador">
+<h2 id="s-14-planejador-de-sono"><span class="n">14</span>Planejador de sono</h2>
+<p>Informe a hora em que precisa acordar e quanto pretende dormir. O planejador calcula os horários do dia a partir das regras deste manual.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="p-acordar">Hora de acordar
+      <input type="time" id="p-acordar" value="06:30">
+    </label>
+    <label for="p-horas">Sono desejado
+      <select id="p-horas">
+        <option value="7">7 horas</option><option value="7.5" selected>7 h 30</option><option value="8">8 horas</option><option value="8.5">8 h 30</option><option value="9">9 horas</option>
+      </select>
+    </label>
+    <label for="p-cafe">Sua cafeína
+      <select id="p-cafe">
+        <option value="8.8" selected>Café comum</option><option value="13.2">Pré-treino ou dose alta</option>
+      </select>
+    </label>
+    <button type="button" id="p-calc">Calcular</button>
+  </div>
+  <div class="rolar" id="p-saida" aria-live="polite"></div>
+</div>
+
+<h3 id="s-eficiencia-do-sono">Eficiência do sono</h3>
+<p>Use os números do seu diário. Vale mais a média de uma semana do que uma noite isolada.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="e-deitar">Deitou às
+      <input type="time" id="e-deitar" value="23:00">
+    </label>
+    <label for="e-levantar">Levantou às
+      <input type="time" id="e-levantar" value="06:30">
+    </label>
+    <label for="e-acordado">Minutos acordado na cama
+      <input type="number" id="e-acordado" min="0" max="600" step="5" value="60" inputmode="numeric">
+    </label>
+    <button type="button" id="e-calc">Calcular</button>
+  </div>
+  <p id="e-saida" aria-live="polite">Some o tempo para adormecer, os despertares e o tempo acordado antes de levantar.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-15-plano-de-6-semanas"><span class="n">15</span>Plano de 6 semanas</h2>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>O que entra</th><th>Meta</th></tr>
+<tr><td>1</td><td>Diário de sono. Hora de acordar fixa, todos os dias. Luz ao ar livre na primeira hora.</td><td>7 de 7 dias no horário, com variação de até 30 minutos</td></tr>
+<tr><td>2</td><td>Corte da cafeína no início da tarde. Álcool no máximo duas noites, cedo. Última refeição grande três horas antes.</td><td>Nenhuma cafeína depois do corte</td></tr>
+<tr><td>3</td><td>Quarto: escuro, fresco, silencioso, celular fora. Alarme de desligar e ritual da última hora.</td><td>Celular fora do quarto 7 de 7 noites</td></tr>
+<tr><td>4</td><td>Cama só para dormir. Regra dos 20 minutos. Técnica de adormecer treinada de dia.</td><td>Nenhuma noite com mais de 30 minutos acordado na cama</td></tr>
+<tr><td>5</td><td>Ajuste da duração: adiantar a hora de deitar em 15 minutos se há sinais de falta de sono. Se a eficiência estiver abaixo de 80%, iniciar a restrição de cama.</td><td>Eficiência entre 85% e 95%</td></tr>
+<tr><td>6</td><td>Teste de fim de semana e de noite ruim, aplicando as regras. Revisão do diário.</td><td>Diferença de até 1 hora entre semana e fim de semana</td></tr>
+</table></div>
+<div class="nota"><strong>Depois da semana 6:</strong> mantenha as três âncoras (hora de acordar, luz de manhã, corte da cafeína) e faça o diário por uma semana a cada dois ou três meses como revisão.</div>
+</section>
+
+<section id="niveis">
+<h2 id="s-16-niveis"><span class="n">16</span>Níveis</h2>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Como é</th><th>Marcador prático</th></tr>
+<tr><td>1 · Desregulado</td><td>Horários soltos, celular na cama, cafeína à tarde, dívida no fim de semana</td><td>Variação de 2 horas ou mais na hora de acordar</td></tr>
+<tr><td>2 · Ancorado</td><td>Hora de acordar fixa e luz de manhã</td><td>Variação de até 1 hora por 3 semanas</td></tr>
+<tr><td>3 · Protegido</td><td>Corte de cafeína, quarto ajustado, ritual da última hora</td><td>Adormece em 10 a 20 minutos na maioria das noites</td></tr>
+<tr><td>4 · Eficiente</td><td>Sono contínuo e suficiente; acorda perto do despertador</td><td>Eficiência de 85% a 95% e tarde sem sonolência</td></tr>
+<tr><td>5 · Resiliente</td><td>Atravessa viagem, estresse e noite ruim sem desorganizar o padrão</td><td>Volta ao normal em uma ou duas noites após um abalo</td></tr>
+</table></div>
+</section>
+
+<section id="medico">
+<h2 id="s-17-quando-procurar-um-medico"><span class="n">17</span>Quando procurar um médico</h2>
+<ul>
+  <li><strong>Ronco alto, pausas na respiração observadas por alguém, engasgos, boca seca e dor de cabeça ao acordar.</strong> Podem indicar apneia do sono, que é comum, tratável e não se resolve com higiene do sono.</li>
+  <li><strong>Sonolência forte de dia mesmo dormindo o suficiente,</strong> ou adormecer ao volante.</li>
+  <li><strong>Insônia em três ou mais noites por semana por mais de três meses.</strong></li>
+  <li><strong>Vontade irresistível de mexer as pernas à noite,</strong> que alivia com o movimento.</li>
+  <li><strong>Agir durante os sonhos,</strong> sonambulismo com risco, ou crises de sono súbito.</li>
+  <li><strong>Insônia acompanhada de tristeza persistente, ansiedade intensa ou pensamentos de se machucar.</strong> Nesse caso procure ajuda logo; se houver risco imediato, ligue para o serviço de emergência ou para o CVV, no 188.</li>
+</ul>
+</section>
+
+<section id="erros">
+<h2 id="s-18-erros-e-mitos"><span class="n">18</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Crença ou erro</th><th>O que ocorre de fato</th><th>O que fazer</th></tr>
+<tr><td>"Eu funciono bem com cinco horas"</td><td>A percepção de sonolência se adapta; o desempenho continua caindo</td><td>Testar sete a oito horas por três semanas e comparar</td></tr>
+<tr><td>"Recupero tudo no fim de semana"</td><td>Recupera parte e desloca o relógio</td><td>Deitar mais cedo durante a semana</td></tr>
+<tr><td>"Álcool me ajuda a dormir"</td><td>Antecipa o início e fragmenta o resto</td><td>Pouco e cedo, ou nada</td></tr>
+<tr><td>"Café não me afeta"</td><td>Pode não atrasar o início e ainda reduzir o sono profundo</td><td>Corte no início da tarde por duas semanas</td></tr>
+<tr><td>Ir para a cama cedo depois de noite ruim</td><td>Pouca pressão de sono, mais tempo acordado na cama</td><td>Horário normal</td></tr>
+<tr><td>Ficar na cama tentando</td><td>A cama vira deixa de vigília e frustração</td><td>Regra dos 20 minutos</td></tr>
+<tr><td>"Acordar à noite é anormal"</td><td>Despertares breves fazem parte do sono</td><td>Não olhar a hora, não acender luz</td></tr>
+<tr><td>Soneca do despertador</td><td>Sono fragmentado e de pouca utilidade</td><td>Um alarme, do outro lado do quarto</td></tr>
+<tr><td>"Luz azul é o grande vilão"</td><td>O conteúdo estimulante e o tempo roubado pesam mais</td><td>Tela fora do quarto</td></tr>
+<tr><td>"Melatonina é remédio para dormir"</td><td>É sinal de horário, com efeito pequeno para adormecer</td><td>Luz e horário primeiro</td></tr>
+<tr><td>Perseguir a pontuação do relógio</td><td>A ansiedade com o número piora o sono</td><td>Olhar tendências de semanas</td></tr>
+<tr><td>"Idoso precisa de pouco sono"</td><td>A necessidade cai pouco; o que piora é a continuidade</td><td>Mesmas regras, mais luz de dia</td></tr>
+<tr><td>"Preciso de oito horas exatas"</td><td>A necessidade varia entre pessoas</td><td>Guiar-se por como você passa o dia</td></tr>
+</table></div>
+</section>
+
+<section id="rotina">
+<h2 id="s-19-um-dia-modelo-e-kit"><span class="n">19</span>Um dia modelo e kit</h2>
+<div class="rolar"><table>
+<tr><th>Momento</th><th>Ação</th></tr>
+<tr><td>Ao acordar</td><td>Levantar no primeiro alarme, abrir a janela, água</td></tr>
+<tr><td>Primeira hora</td><td>10 a 30 minutos de luz ao ar livre, de preferência com movimento</td></tr>
+<tr><td>Manhã</td><td>Cafeína liberada. Tarefas mais exigentes.</td></tr>
+<tr><td>Início da tarde</td><td>Último café. Cochilo de até 20 minutos, se precisar.</td></tr>
+<tr><td>Fim da tarde</td><td>Exercício, 15 minutos da hora da preocupação</td></tr>
+<tr><td>Três horas antes de deitar</td><td>Última refeição grande, último álcool</td></tr>
+<tr><td>Uma hora antes</td><td>Alarme de desligar: luz baixa, lista de amanhã, banho morno, telas fora</td></tr>
+<tr><td>Na cama</td><td>Só com sono. Técnica treinada. Sem relógio à vista.</td></tr>
+</table></div>
+<h3 id="s-kit-de-emergencia">Kit de emergência</h3>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>Resposta</th></tr>
+<tr><td>Mente acelerada ao deitar</td><td>Levantar, escrever tudo em papel, voltar com o embaralhamento cognitivo</td></tr>
+<tr><td>Acordei às 3h</td><td>Não ver a hora, respiração de expiração longa, levantar após uns 20 minutos</td></tr>
+<tr><td>Noite quase em branco</td><td>Levantar no horário, luz, cafeína só de manhã, deitar no horário normal</td></tr>
+<tr><td>Medo de não dormir</td><td>"Meu trabalho é só descansar." Intenção paradoxal.</td></tr>
+<tr><td>Semana de horários bagunçados</td><td>Recolocar primeiro a hora de acordar. O resto se alinha em alguns dias.</td></tr>
+</table></div>
+<h3 id="s-frases-de-bolso">Frases de bolso</h3>
+<ul>
+  <li>"A hora de acordar manda."</li>
+  <li>"Cama é para dormir."</li>
+  <li>"Sono não se força, se permite."</li>
+  <li>"Uma noite ruim se resolve na seguinte."</li>
+</ul>
+</section>
+
+<section id="fontes">
+<h2 id="s-20-fontes-e-recursos"><span class="n">20</span>Fontes e recursos</h2>
+<h3 id="s-pesquisas-citadas">Pesquisas citadas</h3>
+<ul>
+  <li>Van Dongen, Maislin, Mullington e Dinges (2003). Restrição crônica de sono e privação total. <em>Sleep</em>, 26(2).</li>
+  <li>Windred e colegas (2024). Regularidade do sono e mortalidade no UK Biobank. <em>Sleep</em>, 47(1).</li>
+  <li>Trauer e colegas (2015). Meta-análise da terapia cognitivo-comportamental para insônia crônica. <em>Annals of Internal Medicine</em>, 163(3).</li>
+  <li>Gardiner e colegas (2023). Meta-análise sobre cafeína e sono. <em>Sleep Medicine Reviews</em>, 69. E ensaio de dose e horário do mesmo grupo (2025), <em>Sleep</em>.</li>
+  <li>Haghayegh e colegas (2019). Banho morno antes de dormir. <em>Sleep Medicine Reviews</em>, 46.</li>
+  <li>Williamson e Feyer (2000). Privação de sono comparada a álcool. <em>Occupational and Environmental Medicine</em>.</li>
+  <li>Scullin e colegas (2018). Escrever a lista de tarefas antes de dormir. <em>Journal of Experimental Psychology: General</em>.</li>
+  <li>Ferracioli-Oda, Qawasmi e Bloch (2013). Meta-análise sobre melatonina. <em>PLoS One</em>.</li>
+  <li>Watson e colegas (2015). Consenso sobre duração de sono em adultos. <em>Sleep</em>.</li>
+</ul>
+<h3 id="s-livros">Livros</h3>
+<ul>
+  <li><em>Say Good Night to Insomnia</em>, Gregg Jacobs. Programa de seis semanas baseado na terapia cognitivo-comportamental.</li>
+  <li><em>Quiet Your Mind and Get to Sleep</em>, Colleen Carney e Rachel Manber. Manual de exercícios.</li>
+  <li><em>The Sleep Solution</em>, W. Chris Winter. Direto e sem alarmismo.</li>
+  <li><em>Por Que Nós Dormimos</em>, Matthew Walker. Bom panorama da ciência; algumas afirmações são mais fortes que a evidência, então leia com senso crítico.</li>
+  <li><em>O Ritmo da Vida (Life Time)</em>, Russell Foster. Relógio biológico explicado por um pesquisador da área.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Conteúdo educativo, sem valor de orientação médica. As faixas de nível, as metas do plano e os horários do planejador são referências práticas e variam entre pessoas.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function min(hhmm){var p=String(hhmm||"").split(":");if(p.length<2){return null;}var h=+p[0],m=+p[1];if(isNaN(h)||isNaN(m)){return null;}return h*60+m;}
+  function hora(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),r=m%60;return ("0"+h).slice(-2)+":"+("0"+r).slice(-2);}
+  function dur(m){var h=Math.floor(m/60),r=Math.round(m%60);return h+" h"+(r?" "+("0"+r).slice(-2):"");}
+
+  var saida=el("p-saida");
+  function planejar(){
+    var a=min(el("p-acordar").value), horas=parseFloat(el("p-horas").value), corte=parseFloat(el("p-cafe").value);
+    saida.textContent="";
+    if(a===null){var p=document.createElement("p");p.textContent="Informe a hora de acordar.";saida.appendChild(p);return;}
+    var apagar=a-horas*60, deitar=apagar-15;
+    var linhas=[
+      ["Luz ao ar livre",hora(a)+" a "+hora(a+60),"De 10 a 30 minutos dentro da primeira hora"],
+      ["Último café",hora(deitar-corte*60),"Cerca de "+String(corte).replace(".",",")+" horas antes de deitar"],
+      ["Limite do cochilo",hora(Math.min(a+8*60,deitar-8*60)),"Até 20 minutos, com alarme"],
+      ["Última refeição grande e álcool",hora(deitar-180),"Três horas antes de deitar"],
+      ["Banho morno",hora(deitar-90),"Entre uma e duas horas antes"],
+      ["Alarme de desligar",hora(deitar-60),"Luz baixa, lista de amanhã, telas fora"],
+      ["Deitar",hora(deitar),"Somente se o sono já chegou"],
+      ["Luz apagada",hora(apagar),"Para "+dur(horas*60)+" de sono até "+hora(a)]
+    ];
+    var t=document.createElement("table"),tr=document.createElement("tr");
+    ["O quê","Horário","Observação"].forEach(function(c){var th=document.createElement("th");th.textContent=c;tr.appendChild(th);});
+    t.appendChild(tr);
+    linhas.forEach(function(l){var r=document.createElement("tr");l.forEach(function(c){var td=document.createElement("td");td.textContent=c;r.appendChild(td);});t.appendChild(r);});
+    saida.appendChild(t);
+  }
+  el("p-calc").addEventListener("click",planejar);
+  planejar();
+
+  var es=el("e-saida");
+  el("e-calc").addEventListener("click",function(){
+    var d=min(el("e-deitar").value), l=min(el("e-levantar").value), ac=parseFloat(el("e-acordado").value);
+    if(d===null||l===null||isNaN(ac)||ac<0){es.textContent="Preencha os três campos.";return;}
+    var cama=((l-d)%1440+1440)%1440; if(cama===0){cama=1440;}
+    if(ac>=cama){es.textContent="O tempo acordado precisa ser menor que o tempo na cama ("+dur(cama)+").";return;}
+    var sono=cama-ac, ef=Math.round(100*sono/cama), txt="Tempo na cama: "+dur(cama)+". Sono estimado: "+dur(sono)+". Eficiência: "+ef+"%. ";
+    if(ef>=95){txt+=sono<420?"Muito alta com pouco sono: é provável que falte tempo na cama. Deite 15 a 30 minutos mais cedo.":"Excelente. Se há sonolência de dia, teste mais 15 minutos de cama.";}
+    else if(ef>=85){txt+="Faixa saudável. Se o total está curto para você, aumente a janela em 15 minutos.";}
+    else if(ef>=80){txt+="Zona intermediária. Mantenha a janela e reforce a regra dos 20 minutos.";}
+    else{
+      var janela=Math.max(sono,330);
+      txt+="Abaixo de 80%: você passa tempo demais acordado na cama. Pela regra de restrição, a janela seria de cerca de "+dur(janela)+", deitando às "+hora(l-janela)+" e levantando às "+hora(l)+". Leia os cuidados da seção 11 antes de aplicar.";
+    }
+    es.textContent=txt;
+  });
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">Mente em forma</b><span>Quatro semanas de hábitos simples para sono, foco, memória e paciência.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><a class="l" href="/biblioteca/cerebro/" style="--c:#f6b3c5;--t:#241440;--f:#241440"><b style="font-family:l-bes7">O cérebro por dentro</b><span>Um modelo 3D para tocar, mais sentidos, memória, emoção e doenças.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 10C38 4 26 8 24 18C12 20 8 32 13 41C4 49 6 63 16 68C16 82 28 90 38 86C42 92 47 90 47 84z"/><path d="M53 10C62 4 74 8 76 18C88 20 92 32 87 41C96 49 94 63 84 68C84 82 72 90 62 86C58 92 53 90 53 84z"/><path class="e" d="M47 30C40 30 38 24 32 27M13 41C22 40 28 44 28 50M47 56C40 56 36 60 38 68M24 64C28 66 28 72 26 76M53 30C60 30 62 24 68 27M87 41C78 40 72 44 72 50M53 56C60 56 64 60 62 68M76 64C72 66 72 72 74 76" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/></svg></a><a class="l" href="/biblioteca/ansiedade/" style="--c:#d3e3da;--t:#21392f;--f:#d99a12"><b style="font-family:l-lit6">Ansiedade: entender e cuidar</b><span>O que acontece no corpo, o tratamento e uma respiração guiada para agora.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M6 54C10 14 44 20 36 52C29 80 6 70 16 44C26 18 58 26 50 58C45 78 26 74 34 54C43 34 56 50 68 50H94" stroke-width="5"/><circle class="b" cx="94" cy="50" r="5"/></svg></a><p><a href="/biblioteca/#mente">Mente e emoções</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

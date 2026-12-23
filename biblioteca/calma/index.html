@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Calma e Serenidade</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+#r-palco{height:200px;display:flex;align-items:center;justify-content:center;background:var(--fundo);border-radius:8px}
+#r-circ{width:170px;height:170px;border-radius:50%;background:var(--rota-fraca);border:3px solid var(--rota);transform:scale(.5);transition:transform 1s ease-in-out}
+@media (prefers-reduced-motion: reduce){#r-circ{transition:none !important}}
+#r-fase{font-size:22px;font-weight:700;text-align:center;margin:14px 0 4px}
+#r-status{font-size:14.5px;color:var(--suave);text-align:center;margin:0;font-variant-numeric:tabular-nums}
+select:disabled{opacity:.6}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="O que fazer quando a emoção sobe e como treinar a paciência."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/calma/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/calma/"><meta property="og:title" content="Calma e serenidade"><meta property="og:description" content="O que fazer quando a emoção sobe e como treinar a paciência."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/calma.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(../fontes/titulos/l-fra7.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(../fontes/titulos/l-bes7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#8a4fc4"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#mente">Mente</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Calma e Serenidade</h1>
+  <p class="lead">Como a emoção funciona, o que fazer na hora em que ela sobe, como treinar paciência e como impedir que um contexto ruim contamine os outros.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como a emoção funciona</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#medir"><span>03</span>Conhecer seus gatilhos</a></li>
+    <li><a href="#corpo-primeiro"><span>04</span>Corpo primeiro</a></li>
+    <li><a href="#mente"><span>05</span>Ferramentas da mente</a></li>
+    <li><a href="#hora-h"><span>06</span>Na hora H</a></li>
+    <li><a href="#paciencia"><span>07</span>Paciência</a></li>
+    <li><a href="#contextos"><span>08</span>Um contexto não contamina o outro</a></li>
+    <li><a href="#pessoas"><span>09</span>Conflitos e pessoas difíceis</a></li>
+    <li><a href="#treinos"><span>10</span>Treinos de base</a></li>
+    <li><a href="#respirar"><span>11</span>Respiração guiada</a></li>
+    <li><a href="#plano"><span>12</span>Plano de 8 semanas</a></li>
+    <li><a href="#niveis"><span>13</span>Níveis</a></li>
+    <li><a href="#vida"><span>14</span>Sono, corpo e rotina</a></li>
+    <li><a href="#erros"><span>15</span>Erros e mitos</a></li>
+    <li><a href="#rotina"><span>16</span>Rotina e kit de emergência</a></li>
+    <li><a href="#fontes"><span>17</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Calma não é ausência de emoção, nem engolir o que se sente. É a capacidade de sentir a emoção sem que ela escolha a sua próxima ação. Pessoas serenas ficam irritadas, ansiosas e frustradas como todo mundo. A diferença está em três pontos: percebem mais cedo, a onda desce mais rápido e o comportamento continua sendo decidido por elas.</p>
+<ul>
+  <li><strong>É habilidade treinável.</strong> Regulação emocional melhora com prática, como força ou fôlego. Temperamento define o ponto de partida, e não o teto.</li>
+  <li><strong>O corpo é a entrada mais rápida.</strong> Em um ensaio controlado, cinco minutos diários de respiração com expiração longa, por um mês, melhoraram o humor mais do que o mesmo tempo de meditação.</li>
+  <li><strong>O senso comum erra no principal.</strong> Uma meta-análise de 154 estudos sobre raiva concluiu que "desabafar" e descarregar não reduz a raiva e pode aumentá-la. O que funciona é baixar a ativação do corpo.</li>
+  <li><strong>Suprimir também não resolve.</strong> Segurar a expressão mantém o corpo ativado e a emoção volta depois, muitas vezes em outro lugar e com outra pessoa.</li>
+</ul>
+<div class="nota"><p><strong>O que esperar.</strong> As técnicas de corpo funcionam no primeiro dia, em um ou dois minutos. Perceber os sinais cedo leva de duas a três semanas de atenção. Mudar a reação automática, a ponto de os outros notarem, leva de dois a três meses de prática diária. Serenidade estável é trabalho de anos, e melhora a cada mês.</p></div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-a-emocao-funciona"><span class="n">01</span>Como a emoção funciona</h2>
+<h3 id="s-o-circuito">O circuito</h3>
+<p>Estruturas rápidas e antigas, como a amígdala, avaliam ameaça em frações de segundo e disparam o corpo: coração acelera, músculos tensionam, respiração encurta. O córtex pré-frontal, mais lento, avalia o contexto e freia. Com ativação alta, o freio perde força: a visão estreita, o raciocínio fica rígido e você diz o que não diria. Por isso a regra de ouro é baixar a ativação antes de pensar, falar ou decidir.</p>
+<h3 id="s-acelerador-e-freio-do-corpo">Acelerador e freio do corpo</h3>
+<ul>
+  <li><strong>Simpático:</strong> prepara para lutar ou fugir.</li>
+  <li><strong>Parassimpático:</strong> desacelera, principalmente pelo nervo vago. A expiração longa é a alavanca voluntária mais direta sobre ele.</li>
+</ul>
+<h3 id="s-a-onda">A onda</h3>
+<p>Uma emoção é uma onda: sobe, atinge o pico e desce. A descarga física inicial dura pouco. O que a mantém por horas é o pensamento que a realimenta: repassar a cena, ensaiar respostas, imaginar o pior. Isso se chama <strong>ruminação</strong> e é o principal combustível da raiva e da ansiedade prolongadas.</p>
+<h3 id="s-cinco-pontos-onde-da-para-intervir">Cinco pontos onde dá para intervir</h3>
+<div class="rolar"><table>
+<tr><th>Momento</th><th>Intervenção</th><th>Exemplo</th></tr>
+<tr><td>Antes da situação</td><td>Escolher ou evitar</td><td>Não abrir e-mail difícil antes de dormir</td></tr>
+<tr><td>Na situação</td><td>Modificar</td><td>Pedir para continuar a conversa em outro horário</td></tr>
+<tr><td>Atenção</td><td>Para onde você olha</td><td>Focar no problema, e não no tom de voz</td></tr>
+<tr><td>Interpretação</td><td>Reavaliar</td><td>"Ele está sob pressão" em vez de "ele me despreza"</td></tr>
+<tr><td>Resposta</td><td>Modular o corpo e o ato</td><td>Respirar, esperar, responder depois</td></tr>
+</table></div>
+<p>Quanto mais cedo na cadeia, menor o esforço. Tentar se controlar só no fim, com o corpo no máximo, é o jeito mais difícil.</p>
+<h3 id="s-fenomenos-que-explicam-o-seu-dia">Fenômenos que explicam o seu dia</h3>
+<ul>
+  <li><strong>Ativação residual.</strong> O corpo demora a voltar ao normal depois de um susto, uma briga ou uma corrida. Enquanto isso, qualquer estímulo novo parece mais forte, e você atribui a irritação à pessoa errada. É a base física de "descontar em quem não tem culpa".</li>
+  <li><strong>Humor colore a interpretação.</strong> De mau humor, mensagens neutras parecem hostis e problemas pequenos parecem graves.</li>
+  <li><strong>Agressão deslocada.</strong> A raiva que não pôde ir para a fonte (o chefe) procura um alvo seguro (família, atendente, trânsito).</li>
+  <li><strong>Contágio.</strong> Emoções passam entre pessoas por tom de voz, rosto e postura. Sua calma também contagia.</li>
+  <li><strong>Efeito rebote.</strong> Tentar não pensar em algo faz o pensamento voltar mais.</li>
+  <li><strong>Reservas baixas.</strong> Fome, sono ruim, dor, pressa e solidão reduzem a tolerância. Boa parte da "falta de paciência" é falta de sono ou de almoço.</li>
+  <li><strong>Janela de tolerância.</strong> Existe uma faixa de ativação em que você funciona bem. Acima dela, explosão ou pânico. Abaixo, apatia e desligamento. O treino alarga a janela.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Perceber cedo.</strong> Em 3 de 10 a emoção é fácil de manejar. Em 8, quase impossível.</li>
+  <li><strong>Corpo antes de argumento.</strong> Primeiro baixe a ativação, depois pense.</li>
+  <li><strong>Nomear.</strong> Dizer com precisão o que sente já reduz a intensidade.</li>
+  <li><strong>Sentir não é agir.</strong> A emoção é informação. A ação é escolha.</li>
+  <li><strong>Separar o que depende de você.</strong> Esforço, atenção e resposta são seus. O resto, não.</li>
+  <li><strong>Fechar um contexto antes de abrir o próximo.</strong> Transição é um ato, e não algo que acontece sozinho.</li>
+  <li><strong>Manutenção diária.</strong> Sono, movimento e prática formam a reserva que você gasta nos momentos difíceis.</li>
+</ol>
+</section>
+
+<section id="medir">
+<h2 id="s-03-conhecer-seus-gatilhos"><span class="n">03</span>Conhecer seus gatilhos</h2>
+<p>Cada pessoa tem meia dúzia de situações que respondem pela maior parte das perdas de calma. Encontrá-las torna o problema pequeno e concreto.</p>
+<div class="ex"><span class="rot">Exercício 1 · Diário de duas semanas</span>
+<p>Toda vez que perder a calma ou chegar perto, anote em uma linha:</p>
+<ol>
+  <li><strong>Situação:</strong> o que aconteceu, onde, com quem, a que horas.</li>
+  <li><strong>Emoção e nota de 0 a 10.</strong></li>
+  <li><strong>Pensamento</strong> que passou pela cabeça.</li>
+  <li><strong>Corpo:</strong> onde sentiu primeiro.</li>
+  <li><strong>O que fez</strong> e como terminou.</li>
+  <li><strong>Estado de base:</strong> sono, fome, pressa, algo anterior não resolvido.</li>
+</ol>
+<p class="meta">Ao fim de 14 dias, procure padrões: horário, pessoa, tema, estado do corpo e, principalmente, de que contexto a irritação realmente veio.</p></div>
+<h3 id="s-seus-sinais-precoces">Seus sinais precoces</h3>
+<p>O corpo avisa antes da mente. Sinais comuns: mandíbula travada, ombros subindo, calor no rosto, respiração curta, mãos fechadas, voz mais alta ou mais rápida, vontade de interromper. Descubra os seus dois ou três e trate-os como alarme: quando aparecerem, entra a técnica.</p>
+<h3 id="s-termometro">Termômetro</h3>
+<div class="rolar"><table>
+<tr><th>Nota</th><th>Como é</th><th>O que fazer</th></tr>
+<tr><td class="mono">1 a 3</td><td>Incômodo leve, pensamento claro</td><td>Nomear, uma expiração longa, seguir</td></tr>
+<tr><td class="mono">4 a 6</td><td>Tensão no corpo, pensamento acelerando</td><td>Técnica de corpo por um ou dois minutos, reavaliar</td></tr>
+<tr><td class="mono">7 a 8</td><td>Vontade forte de reagir, visão estreita</td><td>Sair da situação, corpo, adiar qualquer resposta</td></tr>
+<tr><td class="mono">9 a 10</td><td>Fora da janela</td><td>Só segurança e corpo. Nenhuma conversa, nenhuma decisão</td></tr>
+</table></div>
+</section>
+
+<section id="corpo-primeiro">
+<h2 id="s-04-corpo-primeiro"><span class="n">04</span>Corpo primeiro</h2>
+<p>Com ativação alta, argumentar consigo mesmo quase não funciona. O corpo responde em segundos e abre espaço para o resto.</p>
+<h3 id="s-expiracao-longa">Expiração longa</h3>
+<p>Inspire pelo nariz contando 4, solte contando 6 a 8. Dez ciclos. Dá para fazer em reunião, sem ninguém notar. É a técnica padrão.</p>
+<h3 id="s-suspiro-ciclico">Suspiro cíclico</h3>
+<p>Inspire pelo nariz, complete com uma segunda inspiração curta por cima e solte pela boca bem devagar, até esvaziar. De três a cinco repetições já aliviam. Como prática diária, cinco minutos. Foi a técnica com melhor resultado no ensaio citado na abertura.</p>
+<h3 id="s-respiracao-quadrada">Respiração quadrada</h3>
+<p>Inspira 4, segura 4, solta 4, segura 4. Boa para estabilizar antes de uma situação exigente.</p>
+<h3 id="s-relaxamento-muscular">Relaxamento muscular</h3>
+<p>Contraia um grupo muscular por 5 segundos e solte por 15, percebendo a diferença: mãos, braços, ombros, rosto, abdômen, pernas. Versão rápida: aperte os punhos e encolha os ombros por 5 segundos e solte tudo de uma vez, três vezes. Solte também mandíbula e língua.</p>
+<h3 id="s-agua-fria">Água fria</h3>
+<p>Água bem fria no rosto, ou uma compressa gelada nos olhos e bochechas por 20 a 30 segundos, prendendo a respiração, aciona um reflexo que desacelera o coração. Útil em 8 de 10 ou mais.</p>
+<h3 id="s-aterramento-5-4-3-2-1">Aterramento 5-4-3-2-1</h3>
+<p>Nomeie 5 coisas que vê, 4 que toca, 3 que ouve, 2 que cheira e 1 que saboreia. Tira a atenção do filme mental e a devolve ao presente. Bom para ansiedade.</p>
+<h3 id="s-movimento-calmo">Movimento calmo</h3>
+<p>Caminhada em ritmo tranquilo, alongamento, lavar o rosto, beber água devagar. Para raiva, prefira o que acalma ao que agita: exercício intenso mantém o corpo ativado e não ajuda na hora.</p>
+<h3 id="s-postura-e-voz">Postura e voz</h3>
+<p>Solte os ombros, abra as mãos, apoie os pés no chão. Fale mais baixo e mais devagar de propósito. O corpo lê o próprio comportamento como sinal de segurança, e a outra pessoa tende a acompanhar.</p>
+<div class="ex"><span class="rot">Exercício 2 · Treino a frio</span>
+<p>Pratique a expiração longa cinco vezes por dia em momentos neutros, presa a gatilhos fixos: ao sentar para trabalhar, antes de cada refeição, em todo sinal vermelho.</p>
+<p class="meta">Motivo: sob estresse você só consegue usar o que já está automático. Quem só tenta respirar na hora da raiva descobre que não lembra.</p></div>
+</section>
+
+<section id="mente">
+<h2 id="s-05-ferramentas-da-mente"><span class="n">05</span>Ferramentas da mente</h2>
+<h3 id="s-nomear-a-emocao">Nomear a emoção</h3>
+<p>Diga para si, com precisão: "estou frustrado", "estou com medo de parecer incompetente", "estou me sentindo desrespeitado". Colocar a emoção em palavras reduz a atividade da amígdala em estudos de imagem. Quanto mais fino o vocabulário, melhor: irritado, impaciente, ressentido, humilhado, sobrecarregado e decepcionado pedem respostas diferentes.</p>
+<h3 id="s-reavaliar">Reavaliar</h3>
+<p>A emoção vem da interpretação, e não do fato. Perguntas que abrem alternativas:</p>
+<ul>
+  <li>Que outras três explicações existem para o que aconteceu?</li>
+  <li>O que eu diria a um amigo nessa situação?</li>
+  <li>Qual é a evidência a favor e contra o meu pensamento?</li>
+  <li>Isso é um fato ou é a minha leitura do fato?</li>
+  <li>O que essa situação me permite treinar?</li>
+</ul>
+<p>Reavaliar não é fingir que está tudo bem. É procurar a leitura mais exata, que quase sempre é menos dramática que a primeira.</p>
+<h3 id="s-distanciar-se">Distanciar-se</h3>
+<ul>
+  <li><strong>Terceira pessoa.</strong> Fale consigo pelo nome: "Por que o Fulano está tão irritado com isso?". Estudos mostram que isso reduz a carga emocional com pouco esforço.</li>
+  <li><strong>Regra 10-10-10.</strong> Quanto isso importa daqui a 10 minutos, 10 meses e 10 anos?</li>
+  <li><strong>Visão do alto.</strong> Imagine a cena vista de cima: o prédio, a cidade, o país. O problema volta ao tamanho real.</li>
+  <li><strong>Observador.</strong> Como um desconhecido neutro descreveria o que aconteceu?</li>
+</ul>
+<h3 id="s-aceitar">Aceitar</h3>
+<p>Parte do sofrimento vem de brigar com a própria emoção: ficar com raiva por estar ansioso. Aceitar é permitir que a sensação esteja ali enquanto você continua fazendo o que importa. "Estou ansioso e vou apresentar mesmo assim."</p>
+<h3 id="s-separar-o-controle">Separar o controle</h3>
+<p>Ideia central dos estoicos. Divida a situação em duas colunas:</p>
+<div class="rolar"><table>
+<tr><th>Depende de mim</th><th>Não depende de mim</th></tr>
+<tr><td>O que faço e digo agora</td><td>O que os outros pensam, dizem e fazem</td></tr>
+<tr><td>Meu esforço e preparo</td><td>O resultado final</td></tr>
+<tr><td>Para onde dirijo a atenção</td><td>O passado</td></tr>
+<tr><td>Como interpreto</td><td>Trânsito, clima, prazos alheios, sorte</td></tr>
+</table></div>
+<p>Toda a energia vai para a primeira coluna. A segunda se aceita e se planeja, e não se disputa.</p>
+<h3 id="s-armadilhas-de-pensamento">Armadilhas de pensamento</h3>
+<ul>
+  <li><strong>Catastrofizar:</strong> "isso vai acabar com tudo".</li>
+  <li><strong>Ler mentes:</strong> "ele fez de propósito".</li>
+  <li><strong>Tudo ou nada:</strong> "sempre", "nunca", "ninguém".</li>
+  <li><strong>Personalizar:</strong> "é comigo".</li>
+  <li><strong>Deveria:</strong> "as pessoas deveriam...". A distância entre o "deveria" e o real é a medida da sua irritação.</li>
+  <li><strong>Raciocínio emocional:</strong> "sinto que é grave, logo é grave".</li>
+</ul>
+<h3 id="s-horario-da-preocupacao">Horário da preocupação</h3>
+<p>Marque 15 minutos fixos por dia, longe da hora de dormir, para se preocupar por escrito. Fora desse horário, anote o tema em uma palavra e adie. No horário, para cada item: dá para agir? Se sim, qual o próximo passo? Se não, é para aceitar. Tira a preocupação do dia inteiro e a concentra onde ela pode ser útil.</p>
+</section>
+
+<section id="hora-h">
+<h2 id="s-06-na-hora-h"><span class="n">06</span>Na hora H</h2>
+<h3 id="s-protocolo-pare-em-um-minuto">Protocolo PARE, em um minuto</h3>
+<ol>
+  <li><strong>P, pare.</strong> Não fale, não digite, não decida. Feche a boca e solte as mãos.</li>
+  <li><strong>A, ar.</strong> Três expirações longas.</li>
+  <li><strong>R, reconheça.</strong> Nomeie a emoção e dê a nota de 0 a 10. Pergunte de onde ela veio de verdade.</li>
+  <li><strong>E, escolha.</strong> Qual resposta eu aprovaria amanhã? Faça essa, ou adie.</li>
+</ol>
+<h3 id="s-regras-para-raiva">Regras para raiva</h3>
+<ul>
+  <li><strong>Acima de 7, saia.</strong> Diga uma frase combinada: "Preciso de um tempo para pensar direito. Volto em 30 minutos." Sair sem avisar parece abandono; avisar e voltar constrói confiança.</li>
+  <li><strong>Pausa mínima de 20 minutos.</strong> É o tempo que o corpo leva para baixar depois de inundado. Na pausa, não ensaie a discussão: caminhe, respire, faça algo neutro.</li>
+  <li><strong>Não descarregue.</strong> Socar almofada, gritar e reclamar em voz alta mantêm a ativação e ensaiam a agressão.</li>
+  <li><strong>Mensagens:</strong> nada enviado com nota acima de 5. Escreva em um rascunho fora do aplicativo, sem destinatário, e releia no dia seguinte. Quase sempre você apaga ou reescreve.</li>
+  <li><strong>Sem decisões grandes</strong> (demitir-se, terminar, comprar, vender) no pico.</li>
+  <li><strong>Volante:</strong> se estiver muito alterado, pare o carro por dois minutos.</li>
+</ul>
+<h3 id="s-ansiedade-aguda">Ansiedade aguda</h3>
+<ul>
+  <li>Expiração longa por dois a três minutos.</li>
+  <li>Aterramento 5-4-3-2-1.</li>
+  <li>Diga: "É ativação do corpo. É desconfortável, não perigoso. Passa em minutos."</li>
+  <li>Reduza o foco para a próxima ação de dois minutos.</li>
+</ul>
+<h3 id="s-antes-de-situacoes-dificeis">Antes de situações difíceis</h3>
+<ul>
+  <li><strong>Ensaie.</strong> Imagine o pior momento provável (a crítica, a pergunta hostil) e a sua resposta calma. O que foi ensaiado assusta menos.</li>
+  <li><strong>Defina a intenção</strong> em uma frase: "Sair daqui com o problema entendido, sem levantar a voz."</li>
+  <li><strong>Plano "se, então":</strong> "Se ele me interromper, então respiro e digo: deixa eu terminar o raciocínio."</li>
+  <li><strong>Chegue com o corpo em ordem:</strong> comido, hidratado, dois minutos de respiração antes.</li>
+</ul>
+</section>
+
+<section id="paciencia">
+<h2 id="s-07-paciencia"><span class="n">07</span>Paciência</h2>
+<p>Paciência é tolerar atraso, lentidão e imperfeição sem sofrer nem agredir. Tem três formas: com situações (fila, trânsito, sistema lento), com pessoas e com processos longos (aprender, emagrecer, construir carreira).</p>
+<h3 id="s-de-onde-vem-a-impaciencia">De onde vem a impaciência</h3>
+<ul>
+  <li><strong>Expectativa irreal.</strong> Você planejou 20 minutos e levou 40. A raiva mede a diferença entre o esperado e o real.</li>
+  <li><strong>Pressa crônica.</strong> Agenda sem folga transforma qualquer atraso em ameaça.</li>
+  <li><strong>Intolerância ao vazio.</strong> O hábito de preencher todo segundo com tela deixa qualquer espera insuportável.</li>
+  <li><strong>Sensação de injustiça.</strong> "Não deveria ser assim."</li>
+</ul>
+<h3 id="s-com-situacoes">Com situações</h3>
+<ul>
+  <li><strong>Margem.</strong> Some 50% a toda estimativa de tempo. Saia dez minutos antes.</li>
+  <li><strong>Espera vira treino.</strong> Fila e sinal vermelho são os momentos de praticar respiração. A espera deixa de ser tempo roubado.</li>
+  <li><strong>Leve algo.</strong> Um livro ou um áudio para esperas longas previsíveis.</li>
+  <li><strong>Pergunta de corte:</strong> "Posso mudar isto agora?" Se sim, aja. Se não, a irritação só cobra duas vezes.</li>
+  <li><strong>Trânsito:</strong> suponha a melhor explicação para o outro motorista (distraído, perdido, com urgência). Você raramente saberá, então escolha a versão que não estraga seu dia.</li>
+</ul>
+<h3 id="s-com-pessoas">Com pessoas</h3>
+<ul>
+  <li><strong>Erro de atribuição.</strong> Julgamos os outros pelo caráter ("é preguiçoso") e a nós pela circunstância ("eu estava cansado"). Corrija de propósito.</li>
+  <li><strong>Cada um tem um ritmo.</strong> Quem aprende devagar não está desafiando você.</li>
+  <li><strong>Explique como se fosse a primeira vez.</strong> Para a pessoa, pode ser.</li>
+  <li><strong>Conte até a pessoa terminar.</strong> Não interrompa. Espere dois segundos depois que ela parar de falar.</li>
+  <li><strong>Com crianças e idosos:</strong> reduza a meta do momento. Sair de casa em paz vale mais do que sair no horário.</li>
+</ul>
+<h3 id="s-com-processos-longos">Com processos longos</h3>
+<ul>
+  <li><strong>Meça o processo, e não o resultado.</strong> "Treinei hoje?" depende de você. "Já melhorei?" não.</li>
+  <li><strong>Compare com o seu passado,</strong> e não com os outros.</li>
+  <li><strong>Espere platôs.</strong> Progresso real é em degraus, com semanas sem mudança visível.</li>
+  <li><strong>Horizonte honesto.</strong> A maioria superestima o que faz em um mês e subestima o que faz em dois anos.</li>
+  <li><strong>Torne o caminho agradável.</strong> Ninguém sustenta por anos o que odeia por dias.</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 3 · Espera deliberada</span>
+<p>Uma vez por dia, escolha esperar sem distração: a fila mais longa, o café esfriar um minuto, o elevador sem celular. Observe a inquietação subir e descer.</p>
+<p class="meta">Progressão: de 1 minuto para 5 em um mês. É levantamento de peso para a tolerância.</p></div>
+<div class="ex"><span class="rot">Exercício 4 · Uma coisa devagar</span>
+<p>Faça uma atividade diária na metade da velocidade: comer, tomar banho, caminhar, escovar os dentes.</p>
+<p class="meta">Quebra o hábito da pressa, que é a base da impaciência.</p></div>
+</section>
+
+<section id="contextos">
+<h2 id="s-08-um-contexto-nao-contamina-o-outro"><span class="n">08</span>Um contexto não contamina o outro</h2>
+<p>O problema do trabalho estraga o jantar. A discussão em casa derruba a reunião. Um erro às 9h azeda o dia. Isso se chama <strong>transbordamento</strong>, e tem causas físicas e mentais claras. Com as causas à vista, dá para cortar cada uma.</p>
+<h3 id="s-por-que-transborda">Por que transborda</h3>
+<div class="rolar"><table>
+<tr><th>Mecanismo</th><th>O que acontece</th><th>Antídoto</th></tr>
+<tr><td>Ativação residual</td><td>O corpo segue acelerado e amplifica o próximo estímulo</td><td>Descarregar o corpo na transição</td></tr>
+<tr><td>Ruminação</td><td>A cabeça continua no contexto anterior</td><td>Estacionar o assunto por escrito, com hora marcada</td></tr>
+<tr><td>Atribuição errada</td><td>Você sente irritação e culpa quem está na frente</td><td>Rotular a origem</td></tr>
+<tr><td>Humor colorindo</td><td>Tudo parece pior do que é</td><td>Adiar julgamentos e decisões</td></tr>
+<tr><td>Falta de fronteira</td><td>Mensagens do trabalho chegam à mesa de jantar</td><td>Limites de lugar, horário e aparelho</td></tr>
+<tr><td>Papel grudado</td><td>Você continua "chefe" ou "em alerta" em casa</td><td>Ritual de troca de papel</td></tr>
+</table></div>
+
+<h3 id="s-ritual-de-transicao-em-tres-tempos">Ritual de transição em três tempos</h3>
+<p>Entre dois contextos existe um intervalo: o trajeto, o corredor, os cinco minutos entre reuniões. Use-o de propósito.</p>
+<ol>
+  <li><strong>Fechar.</strong> Escreva o que ficou pendente e o próximo passo de cada item. Pergunte: o que deu certo? O que foi difícil? Depois diga, em voz baixa se quiser: "Isso fica aqui até amanhã às 9h."</li>
+  <li><strong>Descarregar.</strong> Tire a ativação do corpo: caminhada de cinco a dez minutos, cinco minutos de respiração, banho, trocar de roupa, música calma no trajeto.</li>
+  <li><strong>Entrar.</strong> Antes de abrir a porta, defina a intenção para o próximo contexto: "Quem eu quero ser nos próximos trinta minutos? O que essas pessoas precisam de mim?"</li>
+</ol>
+<p>Leva de cinco a quinze minutos. Para quem trabalha em casa, crie um trajeto artificial: uma volta no quarteirão ao encerrar, fechar o notebook e guardá-lo fora da vista, trocar de roupa.</p>
+
+<h3 id="s-rotular-a-origem">Rotular a origem</h3>
+<p>A frase mais útil deste manual: <strong>"Esta irritação é da reunião, e não desta pessoa."</strong> Quando você identifica a fonte verdadeira, a emoção para de procurar um alvo. Faça a checagem sempre que se pegar reagindo forte a algo pequeno: "Isso merece 7 de 10, ou estou trazendo carga de outro lugar?"</p>
+
+<h3 id="s-avisar-em-vez-de-descontar">Avisar em vez de descontar</h3>
+<p>Diga a quem está perto: "Tive um dia pesado. Não é nada com você. Preciso de vinte minutos e já fico bem." A frase protege a outra pessoa, tira de você a pressão de fingir e evita a briga por um motivo inventado.</p>
+
+<h3 id="s-estacionar-um-problema">Estacionar um problema</h3>
+<p>Compartimentar de forma saudável é adiar com hora marcada. Evitar para sempre é outra coisa e cobra depois.</p>
+<ol>
+  <li>Escreva o problema em duas linhas.</li>
+  <li>Escreva o próximo passo concreto.</li>
+  <li>Marque quando vai tratar dele: dia e hora.</li>
+  <li>Quando o pensamento voltar, responda: "Já tem horário." E retorne ao que está fazendo.</li>
+</ol>
+<p>A mente solta o que confia que será tratado. E no horário marcado, trate de fato; senão ela aprende a não confiar.</p>
+
+<h3 id="s-fronteiras">Fronteiras</h3>
+<ul>
+  <li><strong>De lugar:</strong> trabalho em um ponto fixo da casa. Fora dele, não se trabalha.</li>
+  <li><strong>De horário:</strong> hora para encerrar, tratada como compromisso.</li>
+  <li><strong>De aparelho:</strong> sem e-mail e mensageiro do trabalho no celular pessoal, ou com notificações desligadas fora do expediente.</li>
+  <li><strong>De conversa:</strong> quinze minutos para contar o dia em casa, e depois o assunto muda.</li>
+  <li><strong>De papel:</strong> um gesto que marca a troca, como tirar o crachá ou trocar de roupa.</li>
+</ul>
+<p>Pesquisas com dezenas de milhares de trabalhadores mostram que quem se desliga mentalmente do trabalho no tempo livre tem menos exaustão e mais bem-estar. Desligar não é descaso; é o que permite voltar inteiro.</p>
+
+<h3 id="s-casos-comuns">Casos comuns</h3>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>O que fazer</th></tr>
+<tr><td>Trabalho para casa</td><td>Ritual de três tempos no trajeto; avisar ao chegar se o dia foi pesado</td></tr>
+<tr><td>Casa para o trabalho</td><td>Estacionar por escrito antes de sair; combinar com a pessoa um horário para retomar a conversa</td></tr>
+<tr><td>Entre reuniões seguidas</td><td>Dois minutos: três linhas de anotação, cinco expirações longas, intenção para a próxima</td></tr>
+<tr><td>Erro em uma tarefa</td><td>Rotina de "próxima jogada" (abaixo)</td></tr>
+<tr><td>Manhã ruim</td><td>Marco de recomeço: almoço, caminhada ou banho como linha divisória; o dia tem várias partes</td></tr>
+<tr><td>Conversa difícil pendente à noite</td><td>Nomear a preocupação, anotar o que vai dizer, liberar o resto do dia</td></tr>
+<tr><td>Notícia ruim no meio do expediente</td><td>Dez minutos fora, corpo, decidir se dá para continuar ou se é melhor parar; não fingir normalidade a qualquer custo</td></tr>
+</table></div>
+
+<h3 id="s-a-proxima-jogada">A próxima jogada</h3>
+<p>Atletas treinam uma rotina curta para depois do erro, porque o ponto seguinte começa em segundos. Monte a sua:</p>
+<ol>
+  <li><strong>Reconheça</strong> em uma frase: "Errei o cálculo."</li>
+  <li><strong>Extraia</strong> uma lição, se houver: "Conferir a unidade antes."</li>
+  <li><strong>Gesto de corte:</strong> uma expiração longa, endireitar a postura, limpar a mesa.</li>
+  <li><strong>Próxima ação</strong> concreta, já.</li>
+</ol>
+<p>A análise longa do erro fica para o fim do dia, com cabeça fria. No meio do jogo ela só produz o segundo erro.</p>
+
+<div class="ex"><span class="rot">Exercício 5 · Porta de entrada</span>
+<p>Por duas semanas, pare por 60 segundos antes de entrar em casa (ou antes de sair do escritório doméstico). Três expirações longas, a pergunta "o que estou trazendo comigo?" e uma intenção para a próxima hora.</p>
+<p class="meta">Peça a alguém de casa uma nota de 0 a 10 para o seu humor ao chegar, antes e depois das duas semanas.</p></div>
+<div class="ex"><span class="rot">Exercício 6 · Checagem de origem</span>
+<p>Três vezes por dia, em horários fixos, pergunte: "Qual é o meu nível agora, de 0 a 10? De onde veio?" Leva dez segundos.</p>
+<p class="meta">Em um mês, você passa a notar a carga antes de ela encontrar um alvo.</p></div>
+</section>
+
+<section id="pessoas">
+<h2 id="s-09-conflitos-e-pessoas-dificeis"><span class="n">09</span>Conflitos e pessoas difíceis</h2>
+<h3 id="s-durante-a-conversa">Durante a conversa</h3>
+<ul>
+  <li><strong>Ouça até o fim</strong> e resuma antes de responder: "Deixa eu ver se entendi: você está dizendo que...". Só isso desarma metade dos conflitos.</li>
+  <li><strong>Valide a emoção sem concordar com o conteúdo:</strong> "Entendo que isso tenha te irritado."</li>
+  <li><strong>Fale de si:</strong> "Fiquei preocupado quando o prazo passou" em vez de "você nunca cumpre nada".</li>
+  <li><strong>Um assunto por vez.</strong> Sem trazer a lista de queixas antigas.</li>
+  <li><strong>Baixe o volume.</strong> Quanto mais o outro sobe, mais devagar e mais baixo você fala.</li>
+  <li><strong>Faça perguntas.</strong> "O que seria uma boa solução para você?" tira a conversa do ataque.</li>
+  <li><strong>Peça pausa</strong> quando notar seus sinais precoces, com hora para voltar.</li>
+</ul>
+<h3 id="s-diante-de-critica">Diante de crítica</h3>
+<ol>
+  <li>Respire antes de responder.</li>
+  <li>Separe conteúdo de forma: pode haver uma informação útil dentro de um tom ruim.</li>
+  <li>Agradeça ou peça um exemplo concreto.</li>
+  <li>Se precisar, diga: "Vou pensar nisso e te respondo amanhã."</li>
+</ol>
+<h3 id="s-com-quem-provoca">Com quem provoca</h3>
+<ul>
+  <li><strong>Não é pessoal, quase nunca.</strong> A pessoa age assim com todos, a partir da história dela.</li>
+  <li><strong>Não morda a isca.</strong> Responda ao conteúdo objetivo e ignore o gancho.</li>
+  <li><strong>Limite claro e calmo:</strong> "Posso continuar a conversa se for sem gritos. Senão, retomamos depois." E cumpra.</li>
+  <li><strong>Reduza a exposição</strong> quando for possível. Serenidade não exige conviver com qualquer coisa.</li>
+</ul>
+<p>Calma não é passividade. Dá para discordar, negar um pedido, cobrar e encerrar uma relação com a voz baixa. Em geral, a firmeza calma é levada mais a sério do que o grito.</p>
+</section>
+
+<section id="treinos">
+<h2 id="s-10-treinos-de-base"><span class="n">10</span>Treinos de base</h2>
+<p>As técnicas anteriores apagam incêndios. Estes treinos reduzem o material inflamável.</p>
+<h3 id="s-respiracao-diaria">Respiração diária</h3>
+<p>Cinco minutos por dia de suspiro cíclico ou de expiração longa. É a prática de menor custo e melhor adesão.</p>
+<h3 id="s-meditacao">Meditação</h3>
+<ul>
+  <li><strong>Atenção à respiração:</strong> treina perceber o pensamento sem embarcar nele, a habilidade central contra a ruminação. De 5 a 15 minutos.</li>
+  <li><strong>Escaneamento corporal:</strong> percorra o corpo dos pés à cabeça notando sensações. Melhora a detecção dos sinais precoces.</li>
+  <li><strong>Bondade amorosa:</strong> deseje em silêncio "que você esteja bem, que esteja em paz" para si, para alguém querido, para um neutro e para alguém difícil. Reduz hostilidade e aumenta emoções positivas, com efeito pequeno a moderado.</li>
+</ul>
+<h3 id="s-praticas-estoicas">Práticas estoicas</h3>
+<ul>
+  <li><strong>Ensaio matinal:</strong> "Hoje vou encontrar gente apressada, ingrata, distraída." Não é pessimismo; o que foi previsto não surpreende.</li>
+  <li><strong>Pior caso:</strong> imagine por um minuto o que você teme, veja que seria suportável e o que faria. O medo perde força.</li>
+  <li><strong>Revisão noturna:</strong> três perguntas por escrito. Onde perdi a calma? O que fiz bem? O que faço diferente amanhã? Sem se punir.</li>
+  <li><strong>Desconforto voluntário:</strong> de vez em quando, banho frio, uma refeição simples, um dia sem reclamar. Amplia a tolerância e mostra que você aguenta mais do que pensa.</li>
+</ul>
+<h3 id="s-escrita">Escrita</h3>
+<ul>
+  <li><strong>Escrita expressiva:</strong> 15 a 20 minutos sobre algo que incomoda, por três ou quatro dias seguidos, sem censura e sem mostrar a ninguém. Organiza a experiência e reduz a ruminação.</li>
+  <li><strong>Três coisas boas:</strong> à noite, três coisas que foram bem e por quê. Efeito modesto e consistente sobre o humor.</li>
+</ul>
+<h3 id="s-exposicao-gradual">Exposição gradual</h3>
+<p>Liste suas situações difíceis da mais leve à mais pesada e enfrente em ordem, usando as técnicas. A tolerância cresce pelo contato repetido com o desconforto em dose manejável, e não por evitá-lo.</p>
+<div class="ex"><span class="rot">Exercício 7 · Um dia sem reclamar</span>
+<p>Por 24 horas, não reclame em voz alta de nada: trânsito, clima, pessoas, trabalho. Pode pedir, propor e resolver. Só não reclamar. A cada deslize, recomece a contagem.</p>
+<p class="meta">Mostra quanto da irritação é mantida pelo hábito de narrá-la. Meta: sete dias seguidos.</p></div>
+</section>
+
+<section id="respirar">
+<h2 id="s-11-respiracao-guiada"><span class="n">11</span>Respiração guiada</h2>
+<p>Escolha o padrão e a duração. Acompanhe o círculo e o texto: ele cresce na inspiração e encolhe na expiração. Respire pelo nariz ao inspirar.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="r-padrao">Padrão
+      <select id="r-padrao">
+        <option value="longa" selected>Expiração longa (4 e 6)</option>
+        <option value="suspiro">Suspiro cíclico</option>
+        <option value="quadrada">Quadrada (4-4-4-4)</option>
+      </select>
+    </label>
+    <label for="r-dur">Duração
+      <select id="r-dur"><option value="1">1 minuto</option><option value="3" selected>3 minutos</option><option value="5">5 minutos</option></select>
+    </label>
+    <button type="button" id="r-ini">Começar</button>
+    <button type="button" id="r-fim" class="sec" hidden>Parar</button>
+  </div>
+  <div id="r-palco"><div id="r-circ"></div></div>
+  <p id="r-fase" aria-live="polite">Pronto</p>
+  <p id="r-status">Sente-se com os pés no chão e solte os ombros.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-12-plano-de-8-semanas"><span class="n">12</span>Plano de 8 semanas</h2>
+<p>De dez a vinte minutos por dia. Cada semana acrescenta uma peça.</p>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>O que entra</th><th>Meta</th></tr>
+<tr><td>1</td><td>Diário de gatilhos. Expiração longa cinco vezes ao dia, presa a gatilhos fixos.</td><td>Registrar todos os episódios</td></tr>
+<tr><td>2</td><td>Identificar dois sinais precoces do corpo. Cinco minutos diários de respiração guiada.</td><td>Perceber a emoção antes de 5 de 10</td></tr>
+<tr><td>3</td><td>Nomear a emoção e dar nota. Protocolo PARE.</td><td>Usar o PARE em todo episódio acima de 5</td></tr>
+<tr><td>4</td><td>Ritual de transição entre trabalho e casa. Checagem de origem três vezes ao dia.</td><td>Ritual em todos os dias úteis</td></tr>
+<tr><td>5</td><td>Reavaliação: três explicações alternativas. Regra das mensagens.</td><td>Nenhuma mensagem enviada com nota acima de 5</td></tr>
+<tr><td>6</td><td>Paciência: espera deliberada e margem de 50% nas estimativas.</td><td>Um treino de espera por dia</td></tr>
+<tr><td>7</td><td>Conversas: resumir antes de responder, pedir pausa. Meditação de 10 minutos.</td><td>Uma conversa difícil conduzida com o método</td></tr>
+<tr><td>8</td><td>Revisão noturna. Releitura do diário e comparação com a semana 1.</td><td>Menos episódios, mais curtos e com menos dano</td></tr>
+</table></div>
+<h3 id="s-como-medir-progresso">Como medir progresso</h3>
+<ul>
+  <li><strong>Frequência:</strong> quantos episódios por semana.</li>
+  <li><strong>Intensidade:</strong> a nota de pico.</li>
+  <li><strong>Duração:</strong> quanto tempo até voltar ao normal. É o indicador que melhora primeiro.</li>
+  <li><strong>Dano:</strong> o que foi dito ou feito de que você se arrependeu.</li>
+  <li><strong>Transbordamento:</strong> quantas vezes a carga de um contexto atingiu outro.</li>
+</ul>
+<p>Recaídas fazem parte. Um episódio ruim na semana 6 não apaga o progresso. Trate como dado: o que estava diferente naquele dia?</p>
+</section>
+
+<section id="niveis">
+<h2 id="s-13-niveis"><span class="n">13</span>Níveis</h2>
+<p>Faixas práticas de referência, para você se localizar.</p>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Percepção</th><th>Recuperação</th><th>Sinais</th></tr>
+<tr><td>Reativo</td><td>Só percebe depois de explodir</td><td>Horas ou dias</td><td>Arrependimentos frequentes, um contexto estraga os outros</td></tr>
+<tr><td>Consciente</td><td>Percebe no pico</td><td>Uma a duas horas</td><td>Às vezes consegue sair da situação</td></tr>
+<tr><td>Regulado</td><td>Percebe em 4 ou 5 de 10</td><td>10 a 30 minutos</td><td>Usa técnica de corpo, adia respostas, faz transições</td></tr>
+<tr><td>Estável</td><td>Percebe em 2 ou 3</td><td>Poucos minutos</td><td>Raramente diz o que não queria; os outros notam</td></tr>
+<tr><td>Sereno</td><td>Percebe o início</td><td>Uma ou duas respirações</td><td>Firme sem hostilidade, acalma o ambiente, sustenta isso sob pressão</td></tr>
+</table></div>
+<p>Ninguém mora no último nível o tempo todo. Sob sono ruim ou estresse acumulado, todo mundo desce um ou dois degraus. O objetivo é subir a média e reduzir o estrago nos dias ruins.</p>
+</section>
+
+<section id="vida">
+<h2 id="s-14-sono-corpo-e-rotina"><span class="n">14</span>Sono, corpo e rotina</h2>
+<ul>
+  <li><strong>Sono.</strong> É o fator número um. Em um estudo de imagem, uma noite sem dormir deixou a amígdala cerca de 60% mais reativa a imagens negativas, com o freio do córtex pré-frontal enfraquecido. Sete a nove horas, horário regular.</li>
+  <li><strong>Exercício regular.</strong> Reduz ansiedade e melhora o humor de forma consistente. Três a cinco vezes por semana. Como hábito, qualquer modalidade serve; só não conte com treino intenso para apagar a raiva do momento.</li>
+  <li><strong>Comer em horários regulares.</strong> Fome derruba a tolerância. Não entre em conversa difícil de estômago vazio.</li>
+  <li><strong>Cafeína.</strong> Em excesso imita e amplifica a ansiedade: coração acelerado, inquietação. Se você anda irritadiço, teste reduzir pela metade por duas semanas.</li>
+  <li><strong>Álcool.</strong> Relaxa na hora, piora o sono e aumenta a ansiedade no dia seguinte.</li>
+  <li><strong>Natureza e luz do dia.</strong> Vinte minutos em área verde reduzem marcadores de estresse.</li>
+  <li><strong>Pessoas.</strong> Conversar com alguém de confiança regula. A diferença para o desabafo que piora: buscar compreensão e perspectiva, e não plateia para repetir a raiva.</li>
+  <li><strong>Notícias e redes.</strong> Dose limitada, em horário fixo. Conteúdo feito para indignar mantém a ativação de fundo alta.</li>
+  <li><strong>Folga na agenda.</strong> Pressa crônica é fábrica de impaciência. Deixe espaços vazios.</li>
+  <li><strong>Lazer que absorve.</strong> Algo que ocupe mãos e cabeça: música, cozinha, esporte, jardinagem, marcenaria. Ajuda a desligar do trabalho melhor que tela.</li>
+</ul>
+<div class="nota"><p><strong>Quando procurar ajuda profissional.</strong> Procure um psicólogo ou psiquiatra se houver crises de pânico, ansiedade ou tristeza na maior parte dos dias por semanas, explosões com agressão a pessoas ou objetos, uso de álcool ou outras substâncias para se acalmar, insônia persistente ou prejuízo sério no trabalho e nas relações. Terapia cognitivo-comportamental tem boa evidência para ansiedade e para controle da raiva. As técnicas deste manual somam ao tratamento e não o substituem.</p></div>
+</section>
+
+<section id="erros">
+<h2 id="s-15-erros-e-mitos"><span class="n">15</span>Erros e mitos</h2>
+<h3 id="s-diagnostico-de-falhas">Diagnóstico de falhas</h3>
+<div class="rolar"><table>
+<tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr>
+<tr><td>Só lembro da técnica depois</td><td>Não está automática</td><td>Treino a frio com gatilhos fixos</td></tr>
+<tr><td>Respiro e continuo com raiva</td><td>Segue ruminando durante a respiração</td><td>Contar as expirações; aterramento; sair do local</td></tr>
+<tr><td>Explodo por coisas pequenas</td><td>Carga acumulada de outro contexto, sono, fome</td><td>Checagem de origem; cuidar da base</td></tr>
+<tr><td>Guardo tudo e um dia estouro</td><td>Supressão, falta de conversa no tempo certo</td><td>Falar cedo, em nota 3, com calma</td></tr>
+<tr><td>Chego em casa e desconto</td><td>Sem transição</td><td>Ritual de três tempos; avisar</td></tr>
+<tr><td>Fico remoendo à noite</td><td>Pendências sem plano</td><td>Estacionar por escrito; horário da preocupação</td></tr>
+<tr><td>Sei o que fazer e não faço</td><td>Ativação já passou de 7</td><td>Agir mais cedo; regra de sair</td></tr>
+<tr><td>Fico calmo, mas viro capacho</td><td>Confundiu calma com ceder</td><td>Limites firmes em voz baixa</td></tr>
+</table></div>
+<h3 id="s-mitos">Mitos</h3>
+<ul>
+  <li><strong>"Pôr para fora alivia."</strong> Desabafar com raiva e descarregar em objetos mantém ou aumenta a raiva. Acalmar o corpo funciona melhor.</li>
+  <li><strong>"Correr tira a raiva."</strong> Na hora, exercício intenso mantém o corpo ativado. Como hábito, ótimo. Como extintor, não.</li>
+  <li><strong>"Calma é não sentir."</strong> É sentir e escolher. Quem não sente nada está desligado, e não sereno.</li>
+  <li><strong>"Sou assim, é meu gênio."</strong> Temperamento existe, e reação é hábito treinável.</li>
+  <li><strong>"Pensamento positivo resolve."</strong> Negar o problema não acalma. Interpretar com exatidão, sim.</li>
+  <li><strong>"Quem é calmo é frio ou não se importa."</strong> Calma permite cuidar melhor, porque você ouve e pensa.</li>
+  <li><strong>"Se eu não ficar bravo, não me respeitam."</strong> Firmeza previsível gera mais respeito que explosão. Raiva frequente gera medo ou desprezo.</li>
+  <li><strong>"Conte até dez."</strong> Ajuda um pouco por adiar. Funciona muito melhor contando dez expirações longas.</li>
+  <li><strong>"Tempo cura."</strong> Tempo ruminando piora. O que cura é tempo com o corpo calmo e a atenção em outra coisa.</li>
+</ul>
+</section>
+
+<section id="rotina">
+<h2 id="s-16-rotina-e-kit-de-emergencia"><span class="n">16</span>Rotina e kit de emergência</h2>
+<div class="ex"><span class="rot">Checklist do dia</span>
+<ol>
+  <li><strong>Manhã:</strong> cinco minutos de respiração e uma intenção: "Hoje, quando X acontecer, eu faço Y."</li>
+  <li><strong>Durante o dia:</strong> expiração longa nos gatilhos fixos; checagem de origem três vezes.</li>
+  <li><strong>Entre contextos:</strong> fechar, descarregar, entrar.</li>
+  <li><strong>Um treino de paciência:</strong> espera deliberada ou uma coisa devagar.</li>
+  <li><strong>Noite:</strong> revisão de três perguntas, pendências estacionadas, telas desligadas antes de dormir.</li>
+</ol></div>
+<div class="ex"><span class="rot">Kit de emergência, para decorar</span>
+<ol>
+  <li>Fechar a boca, soltar as mãos.</li>
+  <li>Três expirações longas.</li>
+  <li>"Estou sentindo ___, nota ___. Veio de ___."</li>
+  <li>Acima de 7: "Preciso de um tempo, volto em 30 minutos." Sair.</li>
+  <li>Água fria no rosto, caminhar devagar.</li>
+  <li>Nada de mensagem, decisão ou discussão até baixar de 5.</li>
+</ol></div>
+<h3 id="s-frases-prontas">Frases prontas</h3>
+<ul>
+  <li>"Deixa eu pensar e já te respondo."</li>
+  <li>"Quero entender melhor. Me explica de novo?"</li>
+  <li>"Não estou em condição de conversar bem agora. Podemos retomar às 16h?"</li>
+  <li>"Tive um dia difícil, não é com você."</li>
+  <li>"Entendo o seu ponto. Eu vejo de outro jeito."</li>
+  <li>"Isso eu não aceito. Podemos continuar se for em outro tom."</li>
+</ul>
+<div class="nota"><p><strong>Comece hoje.</strong> Faça três minutos da respiração guiada da seção 11 e escolha três gatilhos fixos para a expiração longa. Hoje à noite, antes de entrar em casa ou de encerrar o trabalho, pare por um minuto e pergunte o que está trazendo com você.</p></div>
+</section>
+
+<section id="fontes">
+<h2 id="s-17-fontes-e-recursos"><span class="n">17</span>Fontes e recursos</h2>
+<h3 id="s-pesquisa-citada">Pesquisa citada</h3>
+<ul>
+  <li>Balban e colegas (2023), respiração estruturada e humor, <em>Cell Reports Medicine</em>: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">artigo completo</a>.</li>
+  <li>Kjærvik e Bushman (2024), meta-análise de 154 estudos sobre raiva, <em>Clinical Psychology Review</em>: <a href="https://www.psypost.org/effective-anger-reduction-techniques-revealed-in-comprehensive-review-of-154-studies/">resumo dos autores</a>.</li>
+  <li>Wendsche e Lohmann-Haislah (2017), meta-análise sobre desligamento do trabalho: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5233687">artigo completo</a>.</li>
+  <li>Gross (1998; 2002), modelo de processo da regulação emocional; reavaliação e supressão.</li>
+  <li>Lieberman e colegas (2007), nomear emoções e atividade da amígdala.</li>
+  <li>Kross e colegas (2014), autodistanciamento e fala em terceira pessoa.</li>
+  <li>Zillmann (1971), transferência de excitação. Wegner (1987), efeito rebote da supressão de pensamentos.</li>
+  <li>Nolen-Hoeksema (2000), ruminação. Borkovec e colegas (1983), horário da preocupação.</li>
+  <li>Yoo, Walker e colegas (2007), privação de sono e reatividade emocional.</li>
+  <li>Sonnentag e Fritz (2007; 2015), recuperação e desligamento psicológico.</li>
+  <li>Pennebaker (1997), escrita expressiva. Gottman, pausas em conflitos de casal.</li>
+</ul>
+<h3 id="s-livros">Livros</h3>
+<ul>
+  <li><em>Meditações</em>, Marco Aurélio, e <em>Manual</em>, Epicteto.</li>
+  <li><em>Sobre a Ira</em> e <em>Sobre a Brevidade da Vida</em>, Sêneca.</li>
+  <li><em>A Mente Vencendo o Humor</em>, Greenberger e Padesky, para o método cognitivo com exercícios.</li>
+  <li><em>Chatter (A Voz na Sua Cabeça)</em>, Ethan Kross.</li>
+  <li><em>Por Que Nós Dormimos</em>, Matthew Walker.</li>
+  <li><em>Atenção Plena (Mindfulness)</em>, Mark Williams e Danny Penman.</li>
+  <li><em>The Third Space</em>, Adam Fraser, sobre transições entre contextos.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Conteúdo educativo, sem valor de orientação médica ou psicológica. As faixas de nível e as metas do plano são referências práticas e variam entre pessoas.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var P={
+    longa:[["Inspire pelo nariz",4,1],["Solte devagar",6,0]],
+    suspiro:[["Inspire pelo nariz",2,0.8],["Inspire mais um pouco",1,1],["Solte pela boca, bem devagar",6,0]],
+    quadrada:[["Inspire",4,1],["Segure",4,1],["Solte",4,0],["Segure vazio",4,0]]
+  };
+  var pad=document.getElementById("r-padrao"),dur=document.getElementById("r-dur"),ini=document.getElementById("r-ini"),
+      fim=document.getElementById("r-fim"),circ=document.getElementById("r-circ"),fase=document.getElementById("r-fase"),
+      status=document.getElementById("r-status");
+  var t=null,inicio=0,total=0,ciclos=0,ativo=false;
+
+  function escala(v,seg){circ.style.transitionDuration=seg+"s";circ.style.transform="scale("+(0.5+0.5*v)+")";}
+  function parar(msg){
+    ativo=false; if(t){clearTimeout(t);t=null;}
+    escala(0,1); fase.textContent="Pronto"; status.textContent=msg;
+    ini.hidden=false; fim.hidden=true; pad.disabled=false; dur.disabled=false;
+  }
+  function passo(seq,i){
+    if(!ativo) return;
+    if(i===0){
+      if(Date.now()-inicio>=total){parar("Sessão concluída: "+ciclos+" ciclos. Note como estão os ombros e a mandíbula.");return;}
+      ciclos++;
+    }
+    var f=seq[i];
+    fase.textContent=f[0]; escala(f[2],f[1]);
+    var resta=Math.max(0,Math.ceil((total-(Date.now()-inicio))/1000));
+    status.textContent="Ciclo "+ciclos+". Restam cerca de "+Math.floor(resta/60)+":"+("0"+(resta%60)).slice(-2)+".";
+    t=setTimeout(function(){passo(seq,(i+1)%seq.length);},f[1]*1000);
+  }
+  ini.addEventListener("click",function(){
+    ativo=true; inicio=Date.now(); total=dur.value*60000; ciclos=0;
+    ini.hidden=true; fim.hidden=false; pad.disabled=true; dur.disabled=true;
+    passo(P[pad.value],0);
+  });
+  fim.addEventListener("click",function(){parar("Sessão interrompida após "+ciclos+" ciclos.");});
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/sono/" style="--c:#1d2a5e;--t:#f7f3df;--f:#f2d16b"><b style="font-family:l-brig7">Dormir bem</b><span>Luz, cafeína, quarto, rotina e o método usado contra a insônia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M58 8A43 43 0 1 0 93 64A34 34 0 0 1 58 8z"/><path d="M76 13L78 22L87 24L78 26L76 35L74 26L65 24L74 22z"/><path d="M92 36L93.1 40.9L98 42L93.1 43.1L92 48L90.9 43.1L86 42L90.9 40.9z"/><path d="M63 39L64.1 43.9L69 45L64.1 46.1L63 51L61.9 46.1L57 45L61.9 43.9z"/></svg></a><a class="l" href="/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">Mente em forma</b><span>Quatro semanas de hábitos simples para sono, foco, memória e paciência.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><a class="l" href="/biblioteca/cerebro/" style="--c:#f6b3c5;--t:#241440;--f:#241440"><b style="font-family:l-bes7">O cérebro por dentro</b><span>Um modelo 3D para tocar, mais sentidos, memória, emoção e doenças.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 10C38 4 26 8 24 18C12 20 8 32 13 41C4 49 6 63 16 68C16 82 28 90 38 86C42 92 47 90 47 84z"/><path d="M53 10C62 4 74 8 76 18C88 20 92 32 87 41C96 49 94 63 84 68C84 82 72 90 62 86C58 92 53 90 53 84z"/><path class="e" d="M47 30C40 30 38 24 32 27M13 41C22 40 28 44 28 50M47 56C40 56 36 60 38 68M24 64C28 66 28 72 26 76M53 30C60 30 62 24 68 27M87 41C78 40 72 44 72 50M53 56C60 56 64 60 62 68M76 64C72 66 72 72 74 76" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/></svg></a><p><a href="/biblioteca/#mente">Mente e emoções</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

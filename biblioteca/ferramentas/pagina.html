@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Biblioteca: /*N*/ livros de graça para ler e consultar</title>
+<meta name="description" content="/*N*/ livros gratuitos em oito estantes: arte, ideias, natureza, saúde, computação, aprender, mente e família. Com busca por assunto no texto inteiro.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://th4r1k.github.io/biblioteca/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://th4r1k.github.io/biblioteca/">
+<meta property="og:title" content="Biblioteca: /*N*/ livros de graça">
+<meta property="og:description" content="Arte, ideias, natureza, saúde, computação, aprender, mente e família. Para ler, consultar e procurar por assunto.">
+<meta property="og:image" content="https://th4r1k.github.io/biblioteca/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uma ilha de papel com um portal aceso escrito Biblioteca, estantes coloridas e um gato dormindo em cima de um livro aberto">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#143d30">
+<link rel="icon" type="image/svg+xml" href="icone.svg">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" href="/inicio/fontes/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/inicio/fontes/piazzolla.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Piazzolla;src:url(/inicio/fontes/piazzolla.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:Atkinson;src:url(/inicio/fontes/atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/*ESTANTE*/
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%;background:#143d30;scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;font:400 1.0625rem/1.5 Atkinson,system-ui,sans-serif;color:#fbf2dc;background:#143d30;--m:max(20px,env(safe-area-inset-left),calc((100vw - 1240px)/2))}
+h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,button{touch-action:manipulation}svg{display:block}
+.topo{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:max(8px,env(safe-area-inset-top)) var(--m) 0}.topo a{display:flex;align-items:center;min-height:48px;text-decoration:none}.topo a:first-child{font:900 1.2rem/1 Piazzolla,Georgia,serif;word-spacing:.09em}.topo a:last-child{font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.5px}
+.entrada{position:relative;isolation:isolate;padding:14px var(--m) 0}
+.entrada h1{font:400 min(calc((100vw - 42px)/11.1),5.4rem)/1 l-bib,Georgia,serif;color:#ffe3a3;margin-left:-.02em}.entrada>p:not(.bib-conta){font-size:clamp(1.0625rem,2.4vw,1.25rem);line-height:1.4;margin:.6em 0 1.1em;max-width:30em}
+.entrada .bib-busca,.entrada .bib-achados,.entrada .bib-conta{max-width:44rem}.bib-achados:not(:empty){padding-bottom:22px!important}
+.ilha{display:none}
+.bib-temas{grid-template-columns:repeat(8,1fr);text-decoration:none}.bib-temas>*{text-decoration:none}
+/* cada estante: a placa, as capas em pé na tábua e a etiqueta embaixo */
+.estantes{padding:38px var(--m) 30px;display:grid;gap:52px}
+.estante{scroll-margin-top:18px}.estante h2{display:inline-block;font:900 1.32rem/1.05 Piazzolla,Georgia,serif;word-spacing:.05em;background:var(--c);color:var(--t);padding:9px 18px 11px;border-radius:3px;box-shadow:0 0 0 2px #143d30,0 0 0 3.5px var(--ouro)}
+.capas{--g:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(42vw,158px),1fr));gap:30px var(--g);margin:22px calc(var(--g)/-2) 0!important;padding:0 calc(var(--g)/2)!important}
+@supports(overflow:clip){.capas{overflow-x:clip}.capas li:last-child>[data-l]::after{margin-right:-1300px!important}}
+.capas li{display:grid;align-items:start}.capas [data-l]{--b:9px;display:grid;grid-template:auto 1fr var(--b) auto auto/100%;position:relative;color:var(--creme)}
+.capas [data-l]::before{content:"";grid-area:1/1/3/2;aspect-ratio:5/7;border-radius:2px 5px 5px 2px;background:linear-gradient(90deg,#0003,#ffffff26 4px,#0000 9px,#0003 10px,#0000 11.5px),var(--c);box-shadow:inset 0 1px 0 #ffffff40,inset -1px 0 0 #0002,6px -2px 12px -5px #0008}
+.capas [data-l]::after{content:"";grid-area:3/1;height:var(--b);margin:0 calc(var(--g)/-2);background:linear-gradient(#c68f58,#9a683a 40%,#7b4f2a);box-shadow:0 7px 9px -4px #0009}
+.capas [data-l] b{grid-area:1/1;z-index:1;color:var(--t);font-size:clamp(1.2rem,5.6vw,1.42rem);line-height:1.07;padding:15px 10px 0 22px;overflow-wrap:break-word}
+.capas [data-l] .des{grid-area:2/1;z-index:1;color:var(--t);width:64%;height:auto;place-self:end;margin:8px 12px 13px 0}
+.capas [data-l] span{grid-area:4/1;font-size:.9375rem;line-height:1.36;margin-top:15px}.capas [data-l] small{grid-area:5/1;justify-self:start;margin-top:7px;font-size:.875rem;font-weight:700;color:var(--ouro);opacity:1}.capas small::after{content:" de leitura"}
+.capas [data-l]::before,.capas [data-l] b,.capas [data-l] .des{transition:translate .24s cubic-bezier(.2,.8,.3,1)}
+@media(hover:hover){.capas [data-l]:hover::before,.capas [data-l]:hover b,.capas [data-l]:hover .des{translate:0 -9px}}
+.bib.buscando .estantes,.bib.buscando .ilha{display:none}
+.pe{border-top:1px solid #fbf2dc30;margin:0 var(--m);padding:26px 0 calc(34px + env(safe-area-inset-bottom));display:grid;gap:4px}.pe p{max-width:38em}.pe nav{display:flex;flex-wrap:wrap;gap:0 28px}.pe nav a{padding:11px 0;text-underline-offset:5px}
+@media(min-width:760px){
+ .topo a:first-child{font-size:1.5rem}.entrada{padding-top:34px}.entrada h1{font-size:min(4.4vw,4.5rem);margin-bottom:.1em}
+ .ilha{display:block;position:absolute;z-index:-1;right:0;top:-64px;height:calc(100% - 62px);aspect-ratio:15/11;max-width:66%;background:url(ilha.webp) 50% 60%/cover;-webkit-mask:linear-gradient(90deg,#0000,#000 30%),linear-gradient(#000 82%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 30%),linear-gradient(#000 82%,#0000);mask-composite:intersect}
+ .entrada .bib-busca,.entrada .bib-achados,.entrada .bib-conta{max-width:min(44rem,56%)}.entrada>p:not(.bib-conta){max-width:min(23em,47vw);text-shadow:0 1px 10px #143d30}
+ .buscando .bib-achados,.buscando .bib-conta{max-width:44rem}
+ .bib-temas{margin-top:clamp(60px,14.6vw,214px)!important;gap:5px!important;padding:0 12px!important}.bib-temas>*{height:150px}.bib-temas>:nth-child(3n+1){height:160px}.bib-temas>:nth-child(4n+3){height:141px}.bib-temas>:nth-child(5){height:166px}.bib-temas span{font-size:1.5rem}
+ .estantes{gap:66px;padding-top:58px}.estante h2{font-size:1.55rem}.capas{--g:24px;row-gap:38px;margin-top:28px!important}.capas [data-l] b{font-size:1.36rem}
+}
+@media(min-width:760px){.buscando .bib-temas{margin-top:30px!important}}
+@media(min-width:1080px){.bib-temas span{writing-mode:horizontal-tb;font-size:1.36rem}.bib-temas>*{height:138px}.bib-temas>:nth-child(3n+1){height:148px}.bib-temas>:nth-child(4n+3){height:129px}.bib-temas>:nth-child(5){height:154px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="topo"><a href="/">Tudo aqui é de graça</a><a href="/#biblioteca">Ver a ilha</a></header>
+<main class="bib" id="bib">
+<section class="entrada">
+<div class="ilha" aria-hidden="true"></div>
+<h1>Biblioteca</h1>
+<p>/*N*/ livros de graça, para ler do começo ao fim ou só consultar. A busca procura no texto de todos eles.</p>
+<!--BUSCA-->
+<!--TEMAS-->
+</section>
+<div class="estantes">
+<!--ESTANTES-->
+</div>
+</main>
+<footer class="pe"><p>Todo o conteúdo é gratuito, para divulgar e compartilhar conhecimento.</p><nav aria-label="Mais"><a href="/#contato">Pedir um assunto ou avisar de um erro</a><a href="/#pix">Ajudar a continuar</a><a href="/#lista">Cursos, jogos e treinos</a></nav></footer>
+<script type="module">
+import { liga } from './estante.js?v=/*VER*/';
+const b = liga(document.getElementById('bib')), q = new URLSearchParams(location.search);
+if (q.has('buscar')) b.campo.focus(); if (q.get('q')) b.busca(q.get('q'));
+</script>
+</body>
+</html>

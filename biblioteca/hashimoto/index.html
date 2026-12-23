@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500..700&amp;display=swap", "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap", "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Literata';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fontes/literata-latin-ext-opsz-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Literata';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Tireoidite de Hashimoto: guia completo do hipotireoidismo autoimune</title>
+<meta name="description" content="Guia completo sobre tireoidite de Hashimoto (hipotireoidismo autoimune): causas, sintomas, diagnóstico, tratamento com levotiroxina, gestação, alimentação, mitos e referências. Revisado em novembro de 2026.">
+<meta name="theme-color" content="#4A3B8F">
+<style>
+/* Paleta inspirada na coloração histológica (hematoxilina e eosina), usada para estudar a tireoide de Hashimoto ao microscópio */
+:root{
+  --paper:#FBFAFD; --paper-2:#FFFFFF; --ink:#231E35; --ink-2:#575070;
+  --hema:#4A3B8F; --hema-tint:#EEEAF8; --st1:#CBC2EC; --st2:#8C7DCF; --st3:#4A3B8F;
+  --eosin:#A8405F; --eosin-tint:#FAECF1;
+  --rule:#E0DAEC; --rule-2:#C8C0DD;
+  --warn:#7E4D00; --warn-bg:#FFF3DA; --danger:#9E1230; --danger-bg:#FCEBEE; --new:#0D6563; --new-bg:#E3F2F0;
+  --serif:"Literata","Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --sans:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --measure:42rem;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --paper:#15121D; --paper-2:#1C1827; --ink:#ECE8F5; --ink-2:#B6AFC9;
+    --hema:#B7AAF3; --hema-tint:#241F36; --st1:#3A3260; --st2:#6E5FC0; --st3:#B7AAF3;
+    --eosin:#F09DB8; --eosin-tint:#2D1C26;
+    --rule:#2F2A42; --rule-2:#433C5C;
+    --warn:#F3BE6A; --warn-bg:#2A2113; --danger:#FF95A4; --danger-bg:#2E161C; --new:#74D6CF; --new-bg:#0F2A2B;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.62;font-kerning:normal}
+@media (min-width:48rem){body{font-size:1.125rem}}
+a{color:var(--hema);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--hema);outline-offset:2px;border-radius:2px}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1.1rem;padding-left:1.3rem}
+li+li{margin-top:.4rem}
+h1,h2{font-family:var(--serif);font-optical-sizing:auto;color:var(--ink)}
+h1{font-size:clamp(2.6rem,10vw,4.4rem);line-height:1.02;letter-spacing:-.02em;font-weight:700;margin:0 0 1.1rem;text-wrap:balance}
+h2{font-size:clamp(1.6rem,5vw,2.15rem);line-height:1.15;letter-spacing:-.01em;font-weight:600;margin:3.75rem 0 1.1rem;padding-top:1.4rem;border-top:1px solid var(--rule);text-wrap:balance}
+h2 .n{color:var(--ink-2);font-weight:500;font-variant-numeric:lining-nums tabular-nums;margin-right:.55rem}
+h3{font-family:var(--sans);font-size:1.1875rem;line-height:1.3;font-weight:700;margin:2.25rem 0 .7rem}
+h3 .n{color:var(--ink-2);font-weight:400;margin-right:.4rem;font-variant-numeric:tabular-nums}
+
+/* Estrutura */
+.skip{position:absolute;left:-9999px;top:.5rem;z-index:60;background:var(--paper);color:var(--hema);padding:.5rem .9rem;border:1px solid var(--rule-2)}
+.skip:focus{left:.5rem}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1rem;background:var(--paper);border-bottom:1px solid var(--rule)}
+@supports (backdrop-filter:blur(4px)){.topbar{background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}}
+.topbar .brand{font-family:var(--serif);font-weight:600;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.btn{font:inherit;font-size:.9375rem;font-weight:700;line-height:1.2;color:var(--hema);background:var(--paper);border:1px solid var(--rule-2);border-radius:999px;padding:.55rem 1rem;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:var(--hema-tint)}
+.shell{max-width:var(--measure);margin:0 auto;padding:0 1.15rem}
+main{padding-bottom:4rem;min-width:0}
+section[id]{scroll-margin-top:4.25rem}
+
+/* Índice: gaveta no celular, coluna fixa no computador */
+.toc{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(21rem,88vw);background:var(--paper);border-right:1px solid var(--rule);overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;padding:.75rem 0 2rem}
+body.toc-open .toc{transform:none;visibility:visible;transition:transform .22s ease,visibility 0s}
+.toc-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.25rem 1rem .75rem;margin-bottom:.5rem;border-bottom:1px solid var(--rule)}
+.toc-head strong{font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc li+li{margin-top:0}
+.toc a{display:flex;gap:.65rem;padding:.5rem 1rem;color:var(--ink);text-decoration:none;border-left:3px solid transparent;font-size:.96875rem;line-height:1.35}
+.toc a .n{min-width:1.35rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.toc a:hover{background:var(--hema-tint)}
+.toc a[aria-current="true"]{border-left-color:var(--hema);color:var(--hema);font-weight:700}
+.scrim{position:fixed;inset:0;z-index:30;background:rgba(18,14,28,.45);opacity:0;pointer-events:none;transition:opacity .2s}
+body.toc-open .scrim{opacity:1;pointer-events:auto}
+body.toc-open{overflow:hidden}
+@media (min-width:68rem){
+  .topbar,.scrim,.toc-head{display:none}
+  .shell{max-width:none;display:grid;grid-template-columns:15rem minmax(0,var(--measure));gap:4rem;justify-content:center;padding:0 2rem}
+  .toc{position:sticky;top:0;align-self:start;height:100vh;width:auto;transform:none;visibility:visible;transition:none;border-right:0;background:transparent;padding:2.75rem 0 2rem;z-index:auto}
+  section[id]{scroll-margin-top:1.5rem}
+  body.toc-open{overflow:visible}
+}
+
+/* Abertura */
+.hero{padding:2.25rem 0 .5rem}
+@media (min-width:68rem){.hero{padding-top:3.25rem}}
+.lede{font-family:var(--serif);font-size:1.25rem;line-height:1.5;max-width:36rem;margin-bottom:1rem}
+@media (min-width:48rem){.lede{font-size:1.375rem}}
+.meta{font-size:.9375rem;color:var(--ink-2);max-width:38rem}
+
+/* O laudo de exemplo */
+.laudo{margin:2rem 0 1rem;background:var(--paper-2);border:1px solid var(--rule-2);border-top:4px solid var(--hema);border-radius:2px}
+.laudo figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;padding:.7rem 1rem;border-bottom:1px solid var(--rule);font-size:.875rem;color:var(--ink-2)}
+.laudo figcaption strong{color:var(--ink)}
+.laudo table{width:100%;border-collapse:collapse}
+.laudo thead th{font-size:.8125rem;font-weight:700;color:var(--ink-2);text-align:left;padding:.6rem 1rem .4rem;border-bottom:1px solid var(--rule)}
+.laudo tbody th,.laudo td{text-align:left;vertical-align:baseline;padding:.85rem 1rem;border-bottom:1px dotted var(--rule-2)}
+.laudo tbody tr:last-child th,.laudo tbody tr:last-child td{border-bottom:0}
+.laudo tbody th{font-weight:700;white-space:nowrap}
+.laudo .val{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.laudo .refv{color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.flag{display:inline-block;margin-left:.4rem;padding:.05rem .45rem;border-radius:3px;font-size:.78rem;font-weight:700;vertical-align:.08em}
+.flag.alto{color:var(--eosin);background:var(--eosin-tint)}
+.flag.ok{color:var(--ink-2);background:var(--hema-tint)}
+@media (max-width:47.99rem){
+  .laudo thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .laudo tbody tr{display:grid;grid-template-columns:1fr auto;column-gap:1rem;padding:.85rem 1rem;border-bottom:1px dotted var(--rule-2)}
+  .laudo tbody tr:last-child{border-bottom:0}
+  .laudo tbody th,.laudo td{display:block;padding:0;border:0}
+  .laudo .val{text-align:right}
+  .laudo .refv{grid-column:1/-1;font-size:.875rem;margin-top:.15rem}
+  .laudo .refv::before{content:"Referência: "}
+  .laudo .le{grid-column:1/-1;margin-top:.45rem;padding-left:.7rem;border-left:2px solid var(--eosin);font-size:.96875rem}
+}
+@media (min-width:48rem){
+  .laudo tbody th,.laudo .val,.laudo .refv{width:1%}
+  .laudo .val .flag{display:block;width:max-content;margin:.3rem 0 0}
+}
+.conclusao{margin:1rem 0 1.25rem}
+
+/* Notas e destaques */
+.callout{margin:1.5rem 0;padding:1rem 1.15rem;background:var(--bg);border-left:4px solid var(--c);border-radius:0 4px 4px 0}
+.callout .label{display:block;font-weight:700;color:var(--c);margin-bottom:.35rem}
+.callout>:last-child{margin-bottom:0}
+.callout ul{padding-left:1.15rem}
+.c-info{--c:var(--hema);--bg:var(--hema-tint)}
+.c-warn{--c:var(--warn);--bg:var(--warn-bg)}
+.c-danger{--c:var(--danger);--bg:var(--danger-bg)}
+.c-new{--c:var(--new);--bg:var(--new-bg)}
+.nota{font-size:.9375rem;color:var(--ink-2);border-left:3px solid var(--rule-2);padding:.15rem 0 .15rem .9rem;margin:1.25rem 0 0}
+.pontos li::marker{color:var(--eosin)}
+.mudancas{list-style:none;padding:0}
+.mudancas li{margin:0;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.mudancas li:first-child{border-top:1px solid var(--rule)}
+.mudancas time{display:block;font-weight:700;color:var(--new);font-size:.9375rem;margin-bottom:.15rem}
+
+/* Tabelas: viram blocos empilhados em telas estreitas */
+.tbl{width:100%;border-collapse:collapse;margin:1.25rem 0 1.75rem;font-size:.96875rem;line-height:1.5}
+.tbl caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 .6rem}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:.75rem .8rem;border-bottom:1px solid var(--rule)}
+.tbl thead th{background:var(--hema-tint);font-size:.875rem;border-bottom:1px solid var(--rule-2)}
+.tbl tbody th{font-weight:700;width:34%}
+.tbl td>:last-child{margin-bottom:0}
+@media (max-width:40rem){
+  .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tbl,.tbl caption,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block;width:100%}
+  .tbl tr{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+  .tbl tbody tr:first-child{border-top:1px solid var(--rule-2)}
+  .tbl th,.tbl td{padding:.15rem 0;border:0}
+  .tbl tbody th{width:auto;font-size:1.03rem;margin-bottom:.2rem}
+  .tbl td[data-label]::before{content:attr(data-label);display:block;font-size:.8125rem;font-weight:700;color:var(--ink-2);margin-top:.35rem}
+}
+
+/* Sequências: passo a passo do diagnóstico e fases da doença */
+.flow{list-style:none;counter-reset:passo;margin:1.5rem 0 2rem;padding:0}
+.flow>li{counter-increment:passo;position:relative;margin:0;padding:0 0 1.35rem 3.1rem}
+.flow>li::before{content:counter(passo);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--hema);color:var(--paper);font-weight:700;font-size:.95rem;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+.flow>li::after{content:"";position:absolute;left:calc(1.05rem - 1px);top:2.2rem;bottom:.2rem;width:2px;background:var(--rule-2)}
+.flow>li:last-child{padding-bottom:0}
+.flow>li:last-child::after{display:none}
+.stages{list-style:none;counter-reset:fase;display:grid;gap:1.25rem;margin:1.5rem 0 1.75rem;padding:0}
+@media (min-width:48rem){.stages{grid-template-columns:repeat(3,1fr);gap:1.5rem}}
+.stages li{counter-increment:fase;margin:0;padding-top:.9rem;border-top:6px solid var(--s)}
+.stages li:nth-child(1){--s:var(--st1)}
+.stages li:nth-child(2){--s:var(--st2)}
+.stages li:nth-child(3){--s:var(--st3)}
+.stages .t{display:block;font-weight:700;font-size:1.0625rem;line-height:1.3}
+.stages .t::before{content:counter(fase) ". ";color:var(--ink-2);font-weight:400}
+.stages .lab{display:block;font-size:.9rem;color:var(--ink-2);margin:.25rem 0 .45rem}
+.stages p{font-size:.96875rem;margin:0}
+
+/* Perguntas frequentes e glossário */
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-of-type{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;position:relative;padding:.9rem 2.25rem .9rem 0;font-weight:700;line-height:1.4}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.35rem;top:.7rem;font-size:1.35rem;line-height:1;color:var(--hema);font-weight:400}
+.faq details[open] summary::after{content:"\2212"}
+.faq details>div{padding:0 0 1rem}
+.faq details>div>:last-child{margin-bottom:0}
+.gloss dt{font-weight:700;margin-top:1.1rem}
+.gloss dd{margin:.15rem 0 0}
+
+/* Citações e referências */
+.c{font-size:.8125em;white-space:nowrap;color:var(--ink-2)}
+.c a{text-decoration:none;padding:0 .08em}
+.c a:hover{text-decoration:underline}
+.refs{font-size:.9375rem;line-height:1.5;padding-left:2.1rem}
+.refs li{margin:.55rem 0;padding:.1rem .25rem;scroll-margin-top:5rem}
+.refs li:target{background:var(--eosin-tint);outline:2px solid var(--eosin);outline-offset:2px}
+.refs a{overflow-wrap:anywhere}
+.refs-group{font-size:1rem;color:var(--ink-2);margin:1.75rem 0 .5rem}
+.to-top{position:fixed;right:1rem;bottom:1rem;z-index:15;opacity:0;pointer-events:none;transition:opacity .2s;padding:.45rem .85rem;font-size:.875rem;box-shadow:0 2px 10px rgba(20,16,30,.14)}
+.to-top.show{opacity:1;pointer-events:auto}
+.rodape{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.9375rem;color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toc,.scrim,.to-top{transition:none}}
+@media print{
+  :root{--paper:#fff;--paper-2:#fff;--ink:#000;--ink-2:#333;--hema:#3B2E78;--hema-tint:#F1EEF8;--st1:#CBC2EC;--st2:#8C7DCF;--st3:#4A3B8F;--eosin:#8E2F4D;--eosin-tint:#F8E9EF;--rule:#bbb;--rule-2:#888;--warn:#6B4100;--warn-bg:#FFF6E6;--danger:#8A0F29;--danger-bg:#FCEDEF;--new:#0B5755;--new-bg:#EAF5F4}
+  body{font-size:10.5pt;line-height:1.45}
+  .topbar,.toc,.scrim,.to-top,.skip{display:none!important}
+  .shell{display:block;max-width:none;padding:0}
+  h2{break-after:avoid;margin-top:1.6rem}
+  h3{break-after:avoid}
+  .callout,.laudo,.tbl tr,.stages li,.flow>li{break-inside:avoid}
+  .refs a::after{content:" " attr(href);font-size:8.5pt;color:#444}
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/biblioteca/hashimoto/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/hashimoto/"><meta property="og:title" content="Hashimoto e a tireoide"><meta property="og:description" content="Exames, tratamento, alimentação, gravidez e o que mudou nas diretrizes."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/hashimoto.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(../fontes/titulos/l-atkhn8.woff2);font-display:swap}@font-face{font-family:l-new6;src:url(../fontes/titulos/l-new6.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#0b7a72"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#saude">Saúde</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topbar">
+  <a class="brand" href="#inicio">Guia de Hashimoto</a>
+  <button class="btn" id="abrir-indice" type="button" aria-controls="toc" aria-expanded="false">Índice</button>
+</header>
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<div class="shell">
+<nav class="toc" id="toc" aria-label="Índice do guia">
+  <div class="toc-head">
+    <strong>Índice</strong>
+    <button class="btn" id="fechar-indice" type="button">Fechar</button>
+  </div>
+  <ol>
+    <li><a href="#resumo"><span class="n"></span>Em resumo</a></li>
+    <li><a href="#novidades"><span class="n"></span>O que mudou em 2025 e 2026</a></li>
+    <li><a href="#o-que-e"><span class="n">1</span>O que é</a></li>
+    <li><a href="#quem"><span class="n">2</span>Quem tem</a></li>
+    <li><a href="#causas"><span class="n">3</span>Causas e fatores de risco</a></li>
+    <li><a href="#sintomas"><span class="n">4</span>Sintomas e sinais</a></li>
+    <li><a href="#diagnostico"><span class="n">5</span>Diagnóstico</a></li>
+    <li><a href="#evolucao"><span class="n">6</span>Como a doença evolui</a></li>
+    <li><a href="#tratamento"><span class="n">7</span>Tratamento</a></li>
+    <li><a href="#alimentacao"><span class="n">8</span>Alimentação e suplementos</a></li>
+    <li><a href="#especiais"><span class="n">9</span>Gravidez e outras situações</a></li>
+    <li><a href="#associadas"><span class="n">10</span>Doenças associadas e complicações</a></li>
+    <li><a href="#acompanhamento"><span class="n">11</span>Acompanhamento</a></li>
+    <li><a href="#alerta"><span class="n">12</span>Quando procurar atendimento</a></li>
+    <li><a href="#mitos"><span class="n">13</span>Mitos e verdades</a></li>
+    <li><a href="#brasil"><span class="n">14</span>No Brasil: SUS e acesso</a></li>
+    <li><a href="#faq"><span class="n">15</span>Perguntas frequentes</a></li>
+    <li><a href="#glossario"><span class="n">16</span>Glossário</a></li>
+    <li><a href="#referencias"><span class="n"></span>Referências</a></li>
+  </ol>
+</nav>
+
+<main id="conteudo">
+
+<header class="hero" id="inicio">
+  <h1>Tireoidite de Hashimoto</h1>
+  <p class="lede">O guia completo do hipotireoidismo autoimune: o que é, como se confirma, como se trata e o que mudou nas diretrizes de 2025 e 2026.</p>
+  <p class="meta">Revisado em 21 de novembro de 2026, com base nas diretrizes da American Thyroid Association (ATA), da European Thyroid Association (ETA), da SBEM e da Febrasgo e em revisões sistemáticas recentes. Os números entre colchetes levam às fontes, no fim da página.</p>
+
+  <figure class="laudo" aria-labelledby="laudo-legenda">
+    <figcaption id="laudo-legenda"><strong>Exemplo ilustrativo de laudo</strong><span>As faixas de referência variam conforme o laboratório</span></figcaption>
+    <table>
+      <thead>
+        <tr><th scope="col">Exame</th><th scope="col">Resultado</th><th scope="col">Referência</th><th scope="col">O que significa</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">TSH</th>
+          <td class="val">7,8 mUI/L <span class="flag alto">acima</span></td>
+          <td class="refv">0,4 a 4,0</td>
+          <td class="le">A hipófise está “pedindo” mais hormônio à tireoide.</td>
+        </tr>
+        <tr>
+          <th scope="row">T4 livre</th>
+          <td class="val">1,1 ng/dL <span class="flag ok">normal</span></td>
+          <td class="refv">0,7 a 1,8</td>
+          <td class="le">A tireoide ainda dá conta: é a fase subclínica.</td>
+        </tr>
+        <tr>
+          <th scope="row">Anti-TPO</th>
+          <td class="val">412 UI/mL <span class="flag alto">positivo</span></td>
+          <td class="refv">menor que 34</td>
+          <td class="le">Há autoimunidade contra a tireoide: a causa é Hashimoto.</td>
+        </tr>
+      </tbody>
+    </table>
+  </figure>
+  <p class="conclusao"><strong>Juntando tudo:</strong> hipotireoidismo subclínico por tireoidite de Hashimoto. O passo seguinte costuma ser repetir TSH e T4 livre para confirmar, antes de decidir sobre tratamento (<a href="#diagnostico">seção 5</a> e <a href="#tratamento">seção 7</a>).</p>
+  <p class="nota">Conteúdo educativo. Não substitui consulta médica: doses, metas de TSH e a decisão de tratar são sempre individuais.</p>
+</header>
+
+<section id="resumo" aria-labelledby="h-resumo">
+  <h2 id="h-resumo">Em resumo</h2>
+  <ul class="pontos">
+    <li>Hashimoto é uma doença autoimune: o sistema de defesa ataca a tireoide aos poucos. É a causa mais comum de hipotireoidismo onde não falta iodo, como no Brasil <span class="c">[<a href="#r14">14</a>]</span>.</li>
+    <li>Ter anti-TPO positivo não significa ter hipotireoidismo. Muita gente passa anos com a tireoide funcionando bem <span class="c">[<a href="#r20">20</a>, <a href="#r21">21</a>]</span>.</li>
+    <li>O diagnóstico se apoia em três exames de sangue: TSH, T4 livre e anti-TPO. A ultrassonografia ajuda em casos selecionados <span class="c">[<a href="#r13">13</a>]</span>.</li>
+    <li>Quando o hipotireoidismo aparece, o tratamento é a levotiroxina, em geral por toda a vida, tomada todos os dias do mesmo jeito <span class="c">[<a href="#r8">8</a>, <a href="#r13">13</a>]</span>.</li>
+    <li>O tratamento é guiado pelo TSH, não pelo nível de anticorpos <span class="c">[<a href="#r2">2</a>, <a href="#r5">5</a>]</span>.</li>
+    <li>Selênio reduz anticorpos em estudos, mas não substitui o hormônio. Dieta sem glúten não tem benefício comprovado para quem não é celíaco <span class="c">[<a href="#r29">29</a>, <a href="#r31">31</a>]</span>.</li>
+    <li>Na gravidez, a dose precisa subir logo no início. Desde 2026, anti-TPO positivo com função normal deixou de ser motivo para usar levotiroxina na gestação <span class="c">[<a href="#r1">1</a>, <a href="#r3">3</a>]</span>.</li>
+    <li>Sonolência extrema com frio intenso, pescoço que cresce rápido ou palpitações depois de um ajuste de dose pedem avaliação médica (<a href="#alerta">seção 12</a>).</li>
+  </ul>
+</section>
+
+<section id="novidades" aria-labelledby="h-novidades">
+  <h2 id="h-novidades">O que mudou em 2025 e 2026</h2>
+  <ul class="mudancas">
+    <li><time datetime="2026-08">Agosto de 2026</time>SBEM e Febrasgo atualizaram as recomendações brasileiras sobre tireoide na gestação, alinhadas à nova diretriz da ATA. Anti-TPO positivo com função normal deixou de indicar levotiroxina, e o Brasil manteve o exame de todas as gestantes no início do pré-natal <span class="c">[<a href="#r3">3</a>, <a href="#r4">4</a>]</span>.</li>
+    <li><time datetime="2026-05">Maio de 2026</time>A ATA publicou diretrizes novas para pré-concepção, gestação e pós-parto, substituindo as de 2017. A abordagem ficou mais conservadora e individualizada: confirmar o hipotireoidismo antes de tratar e não tratar apenas pelo anticorpo <span class="c">[<a href="#r1">1</a>, <a href="#r2">2</a>]</span>.</li>
+    <li><time datetime="2026-03">Março de 2026</time>A FDA, agência reguladora dos EUA, anunciou que vai publicar orientações sobre extratos de tireoide de origem animal não aprovados, depois de iniciar ações sobre esses produtos em agosto de 2025. A ATA reforçou a levotiroxina sintética como tratamento padrão <span class="c">[<a href="#r11">11</a>, <a href="#r12">12</a>]</span>.</li>
+    <li><time datetime="2025-10">Outubro de 2025</time>Uma meta-análise de ensaios clínicos, com autores brasileiros, concluiu que não há base para recomendar dieta sem glúten a quem tem Hashimoto sem doença celíaca <span class="c">[<a href="#r31">31</a>]</span>.</li>
+    <li><time datetime="2025-07">Julho de 2025</time>A ETA publicou uma diretriz para otimizar o tratamento com levotiroxina, com foco na individualização e no papel das formulações líquidas e em cápsula mole <span class="c">[<a href="#r6">6</a>]</span>.</li>
+    <li><time datetime="2024-03">Março de 2024</time>A maior meta-análise sobre selênio, com 35 estudos, mostrou redução de TSH e de anti-TPO em quem ainda não usa levotiroxina <span class="c">[<a href="#r29">29</a>]</span>.</li>
+  </ul>
+</section>
+
+<section id="o-que-e" aria-labelledby="h-o-que-e">
+  <h2 id="h-o-que-e"><span class="n">1</span>O que é</h2>
+  <p>A tireoidite de Hashimoto, também chamada de tireoidite linfocítica crônica ou tireoidite autoimune crônica, é uma inflamação duradoura da tireoide causada pelo próprio sistema imunológico. Linfócitos, que são células de defesa, se infiltram na glândula e produzem anticorpos contra proteínas dela. Com os anos, parte do tecido é destruída e substituída por fibrose, e a produção de hormônio cai <span class="c">[<a href="#r13">13</a>, <a href="#r14">14</a>]</span>.</p>
+  <p>A doença foi descrita em 1912 pelo médico japonês Hakaru Hashimoto, que trabalhava na Alemanha <span class="c">[<a href="#r22">22</a>]</span>. Hoje é a causa mais comum de hipotireoidismo em regiões sem deficiência de iodo <span class="c">[<a href="#r14">14</a>]</span>.</p>
+  <div class="callout c-info">
+    <span class="label">Hashimoto não é sinônimo de hipotireoidismo</span>
+    <p>Hashimoto é a causa: a doença autoimune. Hipotireoidismo é a consequência: a falta de hormônio, que pode surgir ou não. Por isso há pessoas com Hashimoto e tireoide funcionando normalmente, outras com hipotireoidismo leve (subclínico) e outras com hipotireoidismo completo (franco) <span class="c">[<a href="#r13">13</a>]</span>.</p>
+  </div>
+  <h3 id="s-como-a-tireoide-funciona">Como a tireoide funciona</h3>
+  <p>A hipófise, uma glândula na base do cérebro, libera o TSH, que estimula a tireoide a produzir T4 (tiroxina) e um pouco de T3. Nos tecidos, o T4 é convertido em T3, a forma ativa. Quando falta hormônio, a hipófise aumenta o TSH para “cobrar” mais produção. Por isso o TSH alto é o sinal mais precoce do hipotireoidismo causado por um problema na própria tireoide <span class="c">[<a href="#r8">8</a>]</span>.</p>
+</section>
+
+<section id="quem" aria-labelledby="h-quem">
+  <h2 id="h-quem"><span class="n">2</span>Quem tem</h2>
+  <p>Uma meta-análise de 48 estudos estimou que cerca de 7,5% dos adultos no mundo têm tireoidite de Hashimoto, com as mulheres afetadas aproximadamente quatro vezes mais que os homens <span class="c">[<a href="#r18">18</a>]</span>. Em números absolutos, fala-se em cerca de 160 milhões de pessoas <span class="c">[<a href="#r29">29</a>]</span>.</p>
+  <p>A frequência aumenta com a idade e é maior em pessoas com síndrome de Down, síndrome de Turner ou síndrome de Klinefelter. História familiar de doença da tireoide é comum <span class="c">[<a href="#r13">13</a>]</span>. O hipotireoidismo clínico, a forma mais avançada, atinge cerca de 1 em cada 300 pessoas nos EUA <span class="c">[<a href="#r8">8</a>]</span>.</p>
+  <h3 id="s-e-no-brasil">E no Brasil?</h3>
+  <p>Um estudo populacional na Grande São Paulo encontrou sinais de tireoidite autoimune (ultrassonografia compatível e anti-TPO positivo) em 15,6% e 19,5% dos participantes de duas áreas. Em 58,5% deles, a excreção de iodo na urina passava de 300 mcg/L, e os autores atribuíram a frequência alta, provavelmente, à ingestão elevada de iodo entre 1998 e 2004 <span class="c">[<a href="#r19">19</a>]</span>. Em 2013, a Anvisa reduziu a faixa de iodação do sal de 20 a 60 mg para 15 a 45 mg de iodo por quilo <span class="c">[<a href="#r53">53</a>]</span>.</p>
+</section>
+
+<section id="causas" aria-labelledby="h-causas">
+  <h2 id="h-causas"><span class="n">3</span>Causas e fatores de risco</h2>
+  <p>Não existe uma causa única. A doença surge da combinação de predisposição genética com fatores do ambiente, que levam o sistema imune a deixar de reconhecer a tireoide como parte do próprio corpo. Linfócitos T atacam as células da glândula, e linfócitos B produzem anticorpos, principalmente o antiperoxidase (anti-TPO) e o antitireoglobulina (anti-Tg). Alguns pacientes também formam anticorpos que bloqueiam o receptor do TSH <span class="c">[<a href="#r14">14</a>]</span>.</p>
+  <table class="tbl">
+    <caption>Fatores associados à tireoidite de Hashimoto</caption>
+    <thead><tr><th scope="col">Fator</th><th scope="col">O que se sabe</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Sexo feminino</th><td>Cerca de quatro vezes mais frequente em mulheres <span class="c">[<a href="#r18">18</a>]</span>.</td></tr>
+      <tr><th scope="row">Idade</th><td>A frequência aumenta com o passar dos anos <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Genética e família</th><td>História familiar é comum. A doença é mais frequente nas síndromes de Down, Turner e Klinefelter <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Outras doenças autoimunes</th><td>Diabetes tipo 1, doença celíaca, vitiligo e anemia perniciosa, entre outras, aparecem juntas com mais frequência (<a href="#associadas">seção 10</a>) <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Excesso de iodo</th><td>Associado a mais tireoidite autoimune em São Paulo <span class="c">[<a href="#r19">19</a>]</span>. Quem tem Hashimoto, principalmente sem reposição hormonal, deve evitar doses altas de iodo, como comprimidos de algas <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Pouco selênio</th><td>Estudos sugerem que a deficiência pode agravar a doença; a relação ainda é investigada <span class="c">[<a href="#r29">29</a>]</span>.</td></tr>
+      <tr><th scope="row">Gestação e pós-parto</th><td>O primeiro ano após o parto é um período de risco para disfunção da tireoide, principalmente com anti-TPO positivo (<a href="#especiais">seção 9.1</a>) <span class="c">[<a href="#r43">43</a>]</span>.</td></tr>
+      <tr><th scope="row">Medicamentos</th><td>A imunoterapia com inibidores de checkpoint causa tireoidite em 10% a 20% dos pacientes <span class="c">[<a href="#r49">49</a>]</span>. Amiodarona, lítio e interferon também podem alterar a tireoide.</td></tr>
+      <tr><th scope="row">Radiação</th><td>Radioterapia de cabeça e pescoço é causa conhecida de hipotireoidismo <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sintomas" aria-labelledby="h-sintomas">
+  <h2 id="h-sintomas"><span class="n">4</span>Sintomas e sinais</h2>
+  <p>No começo, muitas pessoas não sentem nada: o diagnóstico vem de um exame de rotina ou de um aumento da tireoide, o bócio. Quando os sintomas aparecem, eles se instalam devagar, são inespecíficos e se confundem com cansaço, estresse ou envelhecimento <span class="c">[<a href="#r8">8</a>]</span>.</p>
+  <table class="tbl">
+    <caption>Sintomas mais comuns do hipotireoidismo</caption>
+    <thead><tr><th scope="col">Área</th><th scope="col">O que a pessoa costuma notar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Energia, humor e memória</th><td>Cansaço, sonolência, lentidão, desânimo ou depressão, dificuldade de concentração <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Temperatura e peso</th><td>Intolerância ao frio e ganho de peso, em geral modesto <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Pele, cabelo e unhas</th><td>Pele seca, cabelo fino e com queda, unhas frágeis, inchaço no rosto e em volta dos olhos <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Intestino</th><td>Intestino preso <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Músculos e articulações</th><td>Dores, cãibras, rigidez e dores nas articulações <span class="c">[<a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Voz e pescoço</th><td>Rouquidão. Bócio indolor, firme e mais elástico que o normal, liso ou com nódulos <span class="c">[<a href="#r8">8</a>, <a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Ciclo menstrual e fertilidade</th><td>Menstruação irregular ou mais intensa e dificuldade para engravidar.</td></tr>
+      <tr><th scope="row">Coração e exames de rotina</th><td>Batimentos mais lentos e colesterol mais alto.</td></tr>
+    </tbody>
+  </table>
+  <p>Raramente, no início, a inflamação libera o hormônio armazenado e causa sintomas passageiros de excesso de hormônio, como palpitação, tremor e perda de peso, antes do hipotireoidismo. É a chamada hashitoxicose <span class="c">[<a href="#r13">13</a>]</span>.</p>
+  <p>Em idosos, o quadro pode ser discreto: apatia, piora da memória ou confusão. Em crianças e adolescentes, chamam atenção a desaceleração do crescimento, o bócio, a queda no rendimento escolar e alterações no tempo da puberdade.</p>
+</section>
+
+<section id="diagnostico" aria-labelledby="h-diagnostico">
+  <h2 id="h-diagnostico"><span class="n">5</span>Diagnóstico</h2>
+  <p>O diagnóstico combina sintomas, exame do pescoço e exames de sangue. Rastrear toda a população sem sintomas não é recomendado <span class="c">[<a href="#r8">8</a>, <a href="#r15">15</a>]</span>.</p>
+
+  <h3 id="s-5-1-exames-de-sangue"><span class="n">5.1</span>Exames de sangue</h3>
+  <ul>
+    <li><strong>TSH.</strong> É o primeiro exame e o mais sensível. Em adultos, a faixa de referência costuma ir de cerca de 0,4 até 4,0 ou 4,5 mUI/L, conforme o laboratório <span class="c">[<a href="#r8">8</a>]</span>.</li>
+    <li><strong>T4 livre.</strong> Mostra se a tireoide ainda compensa. Com TSH alto, T4 livre normal indica hipotireoidismo subclínico, e T4 livre baixo indica hipotireoidismo franco.</li>
+    <li><strong>Anti-TPO.</strong> Confirma a causa autoimune e é positivo em mais de 90% das pessoas com Hashimoto <span class="c">[<a href="#r17">17</a>]</span>. Basta dosar uma vez: o valor oscila e não orienta o tratamento <span class="c">[<a href="#r2">2</a>]</span>.</li>
+    <li><strong>Antitireoglobulina (anti-Tg).</strong> Também é frequente e ajuda principalmente quando o anti-TPO vem negativo <span class="c">[<a href="#r17">17</a>]</span>.</li>
+    <li><strong>T3.</strong> Não é necessário para diagnosticar nem para ajustar a levotiroxina no hipotireoidismo <span class="c">[<a href="#r8">8</a>]</span>.</li>
+  </ul>
+
+  <table class="tbl">
+    <caption>Como interpretar o conjunto</caption>
+    <thead><tr><th scope="col">Resultado</th><th scope="col">Leitura provável</th><th scope="col">Próximo passo</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">TSH normal e T4 livre normal</th><td data-label="Leitura provável">Função normal. Se o anti-TPO for positivo, é Hashimoto sem hipotireoidismo.</td><td data-label="Próximo passo">Acompanhar o TSH (<a href="#acompanhamento">seção 11</a>).</td></tr>
+      <tr><th scope="row">TSH alto e T4 livre normal</th><td data-label="Leitura provável">Hipotireoidismo subclínico.</td><td data-label="Próximo passo">Repetir para confirmar e decidir conforme o TSH, a idade, os sintomas e os planos de gravidez (<a href="#quem-trata">seção 7.1</a>).</td></tr>
+      <tr><th scope="row">TSH alto e T4 livre baixo</th><td data-label="Leitura provável">Hipotireoidismo franco.</td><td data-label="Próximo passo">Levotiroxina (<a href="#levotiroxina">seção 7.2</a>).</td></tr>
+      <tr><th scope="row">TSH normal ou baixo e T4 livre baixo</th><td data-label="Leitura provável">Suspeita de problema na hipófise (hipotireoidismo central). Nesse caso, o TSH não serve de guia.</td><td data-label="Próximo passo">Avaliação com endocrinologista.</td></tr>
+      <tr><th scope="row">TSH baixo e T4 livre alto</th><td data-label="Leitura provável">Excesso de hormônio: hashitoxicose, doença de Graves, dose alta de levotiroxina ou interferência de biotina no exame.</td><td data-label="Próximo passo">Investigar a causa antes de qualquer mudança.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="s-5-2-ultrassonografia"><span class="n">5.2</span>Ultrassonografia</h3>
+  <p>Não é obrigatória para todos. É indicada quando há nódulo palpável, bócio ou dúvida diagnóstica. O padrão típico é uma tireoide heterogênea e mais escura que o normal na imagem (hipoecoica), com septos que formam micronódulos. Em geral, não é preciso biópsia para diagnosticar Hashimoto <span class="c">[<a href="#r13">13</a>]</span>. Nódulos encontrados são avaliados pelos mesmos critérios usados para qualquer pessoa, com punção quando indicada.</p>
+
+  <h3 id="s-5-3-o-que-pode-enganar-o-exame"><span class="n">5.3</span>O que pode enganar o exame</h3>
+  <div class="callout c-warn">
+    <span class="label">Antes de colher o sangue</span>
+    <ul>
+      <li>Biotina (vitamina B7), comum em suplementos para cabelo e unhas, pode deixar o TSH falsamente baixo e o T4 falsamente alto. A ATA recomenda suspendê-la por pelo menos 2 dias antes do exame <span class="c">[<a href="#r42">42</a>]</span>.</li>
+      <li>Doenças agudas, internações e alguns remédios, como corticoides em dose alta, alteram o TSH temporariamente. O ideal é repetir o exame depois da recuperação.</li>
+      <li>O TSH oscila naturalmente. Um valor levemente alto deve ser confirmado antes de tratar; na gestação, por exemplo, cerca de metade dos casos leves normaliza em 1 a 3 semanas <span class="c">[<a href="#r3">3</a>]</span>.</li>
+      <li>O TSH sobe com a idade. Acima de 65 anos, um limite superior de 6,0 mUI/L, ou até mais, pode ser mais adequado <span class="c">[<a href="#r15">15</a>]</span>.</li>
+      <li>Na gravidez, o hormônio hCG reduz o TSH, principalmente no início. Os resultados precisam ser lidos de acordo com a fase da gestação <span class="c">[<a href="#r54">54</a>]</span>.</li>
+    </ul>
+  </div>
+
+  <h3 id="s-5-4-passo-a-passo-do-diagnostico"><span class="n">5.4</span>Passo a passo do diagnóstico</h3>
+  <ol class="flow">
+    <li><strong>Suspeita.</strong> Sintomas, bócio, histórico familiar, outra doença autoimune, gravidez ou desejo de engravidar.</li>
+    <li><strong>TSH, de preferência com T4 livre.</strong> Os dois normais praticamente afastam hipotireoidismo naquele momento.</li>
+    <li><strong>TSH alto: confirmar.</strong> Repetir TSH e T4 livre antes de tratar, em geral após 2 a 3 meses; na gestação, em 1 a 3 semanas <span class="c">[<a href="#r3">3</a>]</span>. A exceção é quando o T4 livre já está baixo ou o TSH está muito alto.</li>
+    <li><strong>Anti-TPO, uma vez.</strong> Se positivo, a causa é Hashimoto. Se negativo com quadro sugestivo, considerar anti-Tg e ultrassonografia <span class="c">[<a href="#r17">17</a>]</span>.</li>
+    <li><strong>Ultrassonografia, se indicada.</strong> Nódulo, bócio que muda de tamanho ou dúvida diagnóstica <span class="c">[<a href="#r13">13</a>]</span>.</li>
+    <li><strong>Decidir a conduta.</strong> Acompanhar ou tratar, como descrito na <a href="#tratamento">seção 7</a>.</li>
+  </ol>
+
+  <h3 id="s-5-5-outras-causas-de-tsh-alto"><span class="n">5.5</span>Outras causas de TSH alto</h3>
+  <p>Antes de fechar o diagnóstico, o médico considera outras causas: tireoidites passageiras (pós-parto, silenciosa, subaguda dolorosa ou induzida por remédios), cirurgia ou iodo radioativo prévios, radioterapia de cabeça e pescoço, causas congênitas e, raramente no Brasil, falta de iodo <span class="c">[<a href="#r8">8</a>]</span>.</p>
+</section>
+
+<section id="evolucao" aria-labelledby="h-evolucao">
+  <h2 id="h-evolucao"><span class="n">6</span>Como a doença evolui</h2>
+  <p>Hashimoto costuma avançar em fases, ao longo de anos, mas nem todo mundo passa por todas elas.</p>
+  <ol class="stages">
+    <li><span class="t">Autoimunidade com função normal</span><span class="lab">Anti-TPO positivo; TSH e T4 livre normais</span><p>Pode durar anos ou a vida toda e não exige remédio.</p></li>
+    <li><span class="t">Hipotireoidismo subclínico</span><span class="lab">TSH alto; T4 livre normal</span><p>A hipófise compensa a produção menor. O tratamento depende do caso.</p></li>
+    <li><span class="t">Hipotireoidismo franco</span><span class="lab">TSH alto; T4 livre baixo</span><p>Os sintomas ficam mais claros, e a levotiroxina passa a ser necessária, em geral por toda a vida <span class="c">[<a href="#r13">13</a>]</span>.</p></li>
+  </ol>
+  <p>A progressão não é obrigatória nem tem prazo fixo. No clássico estudo de Whickham, no Reino Unido, mulheres com TSH alto e anticorpos positivos evoluíram para hipotireoidismo franco num ritmo de cerca de 5% ao ano; em quatro anos, TSH alto ou anticorpo isolados não aumentaram o risco de forma significativa <span class="c">[<a href="#r20">20</a>]</span>. Em 20 anos de seguimento, cada um desses achados isolados já se associou a um risco cerca de oito vezes maior nas mulheres <span class="c">[<a href="#r21">21</a>]</span>.</p>
+  <p>O caminho também pode ser o inverso: parte dos casos de hipotireoidismo subclínico volta ao normal sozinha, o que explica a recomendação de confirmar antes de tratar <span class="c">[<a href="#r2">2</a>, <a href="#r3">3</a>]</span>.</p>
+</section>
+
+<section id="tratamento" aria-labelledby="h-tratamento">
+  <h2 id="h-tratamento"><span class="n">7</span>Tratamento</h2>
+  <p>O tratamento corrige a falta de hormônio. Ainda não existe remédio que interrompa a autoimunidade, e baixar os anticorpos não é objetivo do tratamento <span class="c">[<a href="#r2">2</a>, <a href="#r5">5</a>]</span>.</p>
+
+  <h3 id="quem-trata"><span class="n">7.1</span>Quem precisa tratar</h3>
+  <table class="tbl">
+    <caption>Quando a levotiroxina costuma ser indicada</caption>
+    <thead><tr><th scope="col">Situação</th><th scope="col">Conduta habitual</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Hipotireoidismo franco (TSH alto, T4 livre baixo)</th><td>Tratar com levotiroxina <span class="c">[<a href="#r5">5</a>, <a href="#r8">8</a>]</span>.</td></tr>
+      <tr><th scope="row">Subclínico com TSH a partir de 10 mUI/L</th><td>O tratamento costuma ser considerado, especialmente em pessoas mais jovens <span class="c">[<a href="#r15">15</a>]</span>.</td></tr>
+      <tr><th scope="row">Subclínico com TSH entre o limite superior e 10 mUI/L</th><td><p>Decisão individual. Uma diretriz do BMJ recomenda não tratar a maioria dos adultos, porque o tratamento não melhorou sintomas, qualidade de vida, peso, força muscular nem cognição. A recomendação não vale para gestantes ou quem tenta engravidar, TSH acima de 20, sintomas graves ou idade até 30 anos <span class="c">[<a href="#r9">9</a>]</span>.</p><p>Pesam a favor do tratamento: planos de gravidez, sintomas claros, bócio e anti-TPO positivo, que aumenta a chance de progressão <span class="c">[<a href="#r8">8</a>, <a href="#r15">15</a>, <a href="#r20">20</a>]</span>.</p></td></tr>
+      <tr><th scope="row">65 anos ou mais, com subclínico leve</th><td>Em geral, não tratar. No estudo TRUST, com 737 idosos e TSH entre 4,6 e 19,99 mUI/L, a levotiroxina não melhorou sintomas nem cansaço <span class="c">[<a href="#r23">23</a>]</span>.</td></tr>
+      <tr><th scope="row">Anti-TPO positivo com TSH e T4 livre normais</th><td>Não tratar; acompanhar o TSH (<a href="#acompanhamento">seção 11</a>). A reposição é indicada para quem desenvolve hipotireoidismo <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">Gestação ou planejamento de gravidez</th><td>Regras próprias (<a href="#gestacao">seção 9.1</a>).</td></tr>
+    </tbody>
+  </table>
+
+  <h3 id="levotiroxina"><span class="n">7.2</span>Levotiroxina</h3>
+  <p>A levotiroxina (LT4) é idêntica ao T4 produzido pela tireoide. Tem meia-vida longa, de cerca de 7 dias, o que permite uma única tomada por dia e níveis estáveis no sangue. É barata e eficaz <span class="c">[<a href="#r10">10</a>]</span> e está disponível no SUS (<a href="#brasil">seção 14</a>).</p>
+  <p>Em adultos saudáveis com hipotireoidismo franco, a dose de reposição completa fica em torno de 1,5 a 1,8 mcg por quilo de peso por dia <span class="c">[<a href="#r8">8</a>]</span>. Em pessoas com 65 anos ou mais ou com doença cardíaca, o tradicional é começar com 25 a 50 mcg por dia e aumentar aos poucos <span class="c">[<a href="#r51">51</a>]</span>.</p>
+  <p>A dose é ajustada pelo TSH, que leva semanas para se estabilizar. Por isso o exame é repetido algumas semanas depois de começar ou mudar a dose, em geral de 6 a 8, e de 4 a 6 semanas depois de uma troca de marca <span class="c">[<a href="#r41">41</a>]</span>.</p>
+  <p>Para a maioria das pessoas, a meta é um TSH dentro da faixa de referência. Em idosos e em quem tem doença coronariana, metas mais altas, de 4 a 7 mUI/L, podem ser adequadas <span class="c">[<a href="#r16">16</a>]</span>. Excesso de dose não é inofensivo: aumenta o risco de arritmia (fibrilação atrial) e de perda de massa óssea.</p>
+  <div class="callout c-info">
+    <span class="label">Na prática: como tomar</span>
+    <ul>
+      <li>Com água, em jejum, de 30 a 60 minutos antes do café da manhã <span class="c">[<a href="#r39">39</a>]</span>. Ao deitar, pelo menos 3 horas depois da última refeição, também é aceito pela ATA. O importante é manter sempre o mesmo esquema <span class="c">[<a href="#r28">28</a>]</span>.</li>
+      <li>Espere de 30 a 60 minutos para tomar café, que reduz a absorção <span class="c">[<a href="#r35">35</a>, <a href="#r39">39</a>]</span>.</li>
+      <li>Separe por pelo menos 4 horas cálcio, ferro, polivitamínicos com minerais e antiácidos <span class="c">[<a href="#r39">39</a>]</span>.</li>
+      <li>Fique com a mesma marca e apresentação. Se precisar trocar, inclusive entre genérico e referência, refaça o TSH em 4 a 6 semanas <span class="c">[<a href="#r41">41</a>]</span>.</li>
+      <li>Evite levotiroxina manipulada. Um artigo do Departamento de Tireoide da SBEM alerta para trocas por similares, genéricos e manipulados sem garantia de equivalência <span class="c">[<a href="#r40">40</a>]</span>.</li>
+      <li>Esqueceu um dia? Como a meia-vida é longa, um esquecimento isolado raramente causa problema. Tome assim que lembrar e combine com o médico o que fazer se isso acontecer com frequência.</li>
+    </ul>
+  </div>
+  <p>Sobre o horário, os estudos divergem. Um ensaio holandês encontrou níveis hormonais um pouco melhores com a dose noturna <span class="c">[<a href="#r25">25</a>]</span>, e uma meta-análise de 2020 associou a tomada ao deitar a um T4 livre mais alto <span class="c">[<a href="#r28">28</a>]</span>. Já um ensaio brasileiro com idosos, no Hospital de Clínicas de Porto Alegre, não encontrou diferença no TSH <span class="c">[<a href="#r26">26</a>]</span>, e uma revisão de 2024 concluiu que a evidência não basta para eleger o melhor esquema <span class="c">[<a href="#r27">27</a>]</span>. A constância pesa mais que o horário.</p>
+  <p>Além do comprimido, existem levotiroxina líquida e em cápsula mole (softgel), que podem ajudar quem tem má absorção ou dificuldade de separar o remédio do café. A diretriz da ETA de 2025 discute quando usá-las <span class="c">[<a href="#r6">6</a>, <a href="#r35">35</a>]</span>. A disponibilidade no Brasil varia.</p>
+
+  <h3 id="interacoes"><span class="n">7.3</span>Interações com alimentos, remédios e doenças</h3>
+  <table class="tbl">
+    <caption>O que interfere na levotiroxina</caption>
+    <thead><tr><th scope="col">O quê</th><th scope="col">Efeito</th><th scope="col">Como lidar</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Café (inclusive expresso), refeição, fibras, soja e leite</th><td data-label="Efeito">Reduzem a absorção <span class="c">[<a href="#r35">35</a>, <a href="#r37">37</a>, <a href="#r39">39</a>]</span>.</td><td data-label="Como lidar">Tomar em jejum e esperar de 30 a 60 minutos.</td></tr>
+      <tr><th scope="row">Carbonato de cálcio, sulfato ferroso e polivitamínicos com minerais</th><td data-label="Efeito">Prendem a levotiroxina no intestino e reduzem a absorção <span class="c">[<a href="#r35">35</a>, <a href="#r36">36</a>]</span>.</td><td data-label="Como lidar">Separar por pelo menos 4 horas <span class="c">[<a href="#r39">39</a>]</span>.</td></tr>
+      <tr><th scope="row">Antiácidos com alumínio ou magnésio e sucralfato</th><td data-label="Efeito">Reduzem a absorção <span class="c">[<a href="#r37">37</a>]</span>.</td><td data-label="Como lidar">Separar por pelo menos 4 horas.</td></tr>
+      <tr><th scope="row">Omeprazol e outros inibidores da bomba de prótons</th><td data-label="Efeito">Com menos ácido no estômago, o comprimido se dissolve pior <span class="c">[<a href="#r38">38</a>]</span>.</td><td data-label="Como lidar">Manter a rotina e checar o TSH ao começar ou parar o remédio.</td></tr>
+      <tr><th scope="row">Colestiramina, sevelâmer, raloxifeno e orlistate</th><td data-label="Efeito">Reduzem a absorção <span class="c">[<a href="#r36">36</a>, <a href="#r37">37</a>]</span>.</td><td data-label="Como lidar">Separar por pelo menos 4 horas e checar o TSH.</td></tr>
+      <tr><th scope="row">Estrogênio oral (pílula, terapia hormonal)</th><td data-label="Efeito">Pode aumentar a necessidade de levotiroxina <span class="c">[<a href="#r36">36</a>]</span>.</td><td data-label="Como lidar">Checar o TSH algumas semanas após começar.</td></tr>
+      <tr><th scope="row">Anticonvulsivantes (fenobarbital, carbamazepina, fenitoína) e rifampicina</th><td data-label="Efeito">Aceleram a eliminação do hormônio <span class="c">[<a href="#r36">36</a>]</span>.</td><td data-label="Como lidar">Checar o TSH.</td></tr>
+      <tr><th scope="row">Biotina</th><td data-label="Efeito">Não altera o hormônio, mas falseia o exame <span class="c">[<a href="#r42">42</a>]</span>.</td><td data-label="Como lidar">Suspender pelo menos 2 dias antes da coleta.</td></tr>
+    </tbody>
+  </table>
+  <p>Algumas doenças também reduzem a absorção e aumentam a dose necessária: gastrite atrófica, infecção por <i>H. pylori</i>, doença celíaca e intolerância à lactose <span class="c">[<a href="#r37">37</a>]</span>, além da cirurgia bariátrica. Precisar de doses cada vez maiores sem explicação é motivo para investigá-las.</p>
+
+  <h3 id="s-7-4-o-que-nao-e-recomendado"><span class="n">7.4</span>O que não é recomendado</h3>
+  <ul>
+    <li><strong>T3 (liotironina) sozinho ou associado, de rotina.</strong> A SBEM recomenda não usar <span class="c">[<a href="#r10">10</a>]</span>. Catorze ensaios clínicos não mostraram benefício consistente da combinação, e o consenso de 2021 das associações americana, britânica e europeia considera que a dúvida justifica novos estudos <span class="c">[<a href="#r7">7</a>]</span>. Algumas revisões admitem testar a combinação, com especialista, em quem segue com sintomas apesar do TSH normal <span class="c">[<a href="#r34">34</a>]</span>.</li>
+    <li><strong>Tireoide dessecada, de origem animal.</strong> Não é o padrão: a ATA recomenda a levotiroxina sintética, e a FDA questiona a falta de regulação desses produtos <span class="c">[<a href="#r11">11</a>, <a href="#r12">12</a>]</span>. Quem planeja engravidar e usa T3 ou tireoide dessecada deve migrar para levotiroxina <span class="c">[<a href="#r2">2</a>]</span>.</li>
+    <li><strong>Levotiroxina manipulada e trocas frequentes de marca</strong> <span class="c">[<a href="#r40">40</a>]</span>.</li>
+    <li><strong>Suplementos de iodo ou de algas</strong> sem indicação médica <span class="c">[<a href="#r13">13</a>]</span>.</li>
+    <li><strong>Hormônio para emagrecer.</strong> Em excesso, ele sobrecarrega o coração e os ossos.</li>
+  </ul>
+
+  <h3 id="s-7-5-sintomas-que-persistem-com-tsh-normal"><span class="n">7.5</span>Sintomas que persistem com TSH normal</h3>
+  <p>Entre 5% e 15% das pessoas tratadas continuam com queixas apesar de um TSH normal <span class="c">[<a href="#r34">34</a>]</span>. Antes de mudar o tratamento, vale revisar:</p>
+  <ul>
+    <li>A forma de tomar: jejum, café, intervalos com outros remédios e trocas de marca.</li>
+    <li>Anemia, ferro baixo e falta de vitamina B12, mais comum quando há gastrite autoimune.</li>
+    <li>Doença celíaca e outras doenças autoimunes (<a href="#associadas">seção 10</a>).</li>
+    <li>Apneia do sono, depressão, ansiedade, sobrecarga e sono ruim.</li>
+    <li>Menopausa, efeitos de outros remédios e outras doenças crônicas.</li>
+    <li>Insuficiência adrenal, rara, mas importante.</li>
+  </ul>
+
+  <h3 id="s-7-6-cirurgia"><span class="n">7.6</span>Cirurgia</h3>
+  <p>Retirar a tireoide não é o tratamento padrão de Hashimoto. A cirurgia é considerada quando há bócio que comprime a traqueia ou o esôfago, nódulo suspeito de câncer ou incômodo estético importante.</p>
+</section>
+
+<section id="alimentacao" aria-labelledby="h-alimentacao">
+  <h2 id="h-alimentacao"><span class="n">8</span>Alimentação e suplementos</h2>
+  <p>Nenhuma dieta cura Hashimoto. Uma alimentação variada, sem restrições desnecessárias, é a base. Veja o que a evidência mostra sobre as dúvidas mais comuns.</p>
+
+  <h3 id="s-selenio">Selênio</h3>
+  <p>Uma meta-análise de 35 estudos publicada em 2024 mostrou que, em pessoas com Hashimoto que ainda não usam levotiroxina, o selênio reduziu o TSH, o anti-TPO e um marcador de estresse oxidativo, com boa segurança. Houve indícios de redução do anti-TPO também em quem já usa o hormônio <span class="c">[<a href="#r29">29</a>]</span>. Uma meta-análise em rede do mesmo ano sugeriu o selênio como complemento ao tratamento padrão <span class="c">[<a href="#r30">30</a>]</span>.</p>
+  <p>Ainda assim, não está provado que o selênio evite o hipotireoidismo, e ele não substitui a levotiroxina. A recomendação diária para adultos fora da gestação é de 55 a 70 mcg <span class="c">[<a href="#r29">29</a>]</span>, e doses altas por muito tempo podem ser tóxicas. Uma ou duas castanhas-do-pará já fornecem bastante selênio; converse com o médico antes de usar cápsulas.</p>
+
+  <h3 id="s-gluten">Glúten</h3>
+  <p>Para quem não tem doença celíaca, uma meta-análise de ensaios clínicos de 2025 não encontrou efeito da dieta sem glúten sobre TSH, T4 ou T3. Os resultados sobre anticorpos foram contraditórios, a certeza da evidência foi muito baixa, e os autores não recomendam a dieta <span class="c">[<a href="#r31">31</a>]</span>. Uma análise anterior, de 2023, com 87 pacientes, sugeriu algum efeito, mas também concluiu que não havia base para indicá-la a todos <span class="c">[<a href="#r32">32</a>]</span>.</p>
+  <p>A doença celíaca, porém, é mais comum em quem tem doença autoimune da tireoide: cerca de 1 em cada 62 pacientes (1,6%) tem a doença confirmada por biópsia, e a proporção chega a 6,2% entre as crianças <span class="c">[<a href="#r33">33</a>]</span>. Diarreia, distensão abdominal, anemia, perda de peso ou necessidade de doses altas de levotiroxina são motivos para investigar.</p>
+
+  <h3 id="s-iodo">Iodo</h3>
+  <p>O sal brasileiro já é iodado, com 15 a 45 mg de iodo por quilo, e a Anvisa estima um consumo médio de sal alto, em torno de 12 g por dia <span class="c">[<a href="#r53">53</a>]</span>. O excesso de iodo foi associado a mais tireoidite autoimune em São Paulo <span class="c">[<a href="#r19">19</a>]</span>. Por isso, quem tem Hashimoto deve evitar suplementos de iodo e de algas sem indicação; o sal iodado em quantidade normal é adequado <span class="c">[<a href="#r13">13</a>]</span>. Na gestação, as regras são outras (<a href="#gestacao">seção 9.1</a>).</p>
+
+  <h3 id="s-soja-cruciferas-e-cafe">Soja, crucíferas e café</h3>
+  <p>A soja e o café atrapalham a absorção da levotiroxina; basta manter distância entre os horários <span class="c">[<a href="#r35">35</a>]</span>. Brócolis, couve e repolho, nas quantidades habituais e com iodo adequado, não precisam ser evitados.</p>
+
+  <h3 id="s-vitamina-d-e-outros-suplementos">Vitamina D e outros suplementos</h3>
+  <p>Vitamina D baixa aparece associada a anticorpos mais altos em alguns estudos, mas não está provado que suplementar mude a evolução da doença. Corrigir a deficiência, quando ela existe, é o recomendado. Produtos vendidos como “suporte para a tireoide” não têm eficácia comprovada, e muitos contêm algas ricas em iodo.</p>
+
+  <h3 id="s-peso-exercicio-e-sono">Peso, exercício e sono</h3>
+  <p>O hipotireoidismo costuma causar ganho de peso modesto, em boa parte por retenção de líquido. Com a dose certa, o metabolismo volta ao normal, mas a levotiroxina não é remédio para emagrecer. Atividade física regular é segura e ajuda no cansaço e no humor.</p>
+</section>
+
+<section id="especiais" aria-labelledby="h-especiais">
+  <h2 id="h-especiais"><span class="n">9</span>Gravidez e outras situações especiais</h2>
+
+  <h3 id="gestacao"><span class="n">9.1</span>Pré-concepção, gestação e pós-parto</h3>
+  <div class="callout c-new">
+    <span class="label">Novo em 2026</span>
+    <p>As recomendações abaixo seguem a diretriz da ATA de 2026 e a atualização da SBEM e da Febrasgo. Na gestação, o acompanhamento deve ser feito com o obstetra e, de preferência, também com o endocrinologista <span class="c">[<a href="#r1">1</a>, <a href="#r3">3</a>]</span>.</p>
+  </div>
+  <p>O hormônio da tireoide é essencial para o desenvolvimento do cérebro do bebê <span class="c">[<a href="#r2">2</a>]</span>. A tabela resume o que fazer em cada situação.</p>
+  <table class="tbl">
+    <caption>Tireoide antes, durante e depois da gravidez</caption>
+    <thead><tr><th scope="col">Situação</th><th scope="col">O que as diretrizes recomendam</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Já tem hipotireoidismo e planeja engravidar</th><td>Tratar e ajustar antes. Manter o TSH na faixa normal; um valor abaixo de 2,5 mUI/L pode ser buscado como margem de segurança. Quem usa T3 ou tireoide dessecada deve trocar por levotiroxina <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">Teste de gravidez positivo, já usando levotiroxina</th><td>Aumentar a dose assim que a gravidez for confirmada, em cerca de 30% <span class="c">[<a href="#r3">3</a>]</span>. Na prática, isso equivale a duas doses extras por semana, ou nove doses semanais <span class="c">[<a href="#r8">8</a>]</span>. A ATA estima aumento de cerca de 25% até a 12ª semana e de 50% até a 20ª <span class="c">[<a href="#r2">2</a>]</span>. Avise o médico no mesmo dia.</td></tr>
+      <tr><th scope="row">Acompanhamento durante a gestação</th><td>TSH a cada 4 semanas, aproximadamente, até a metade da gestação, e pelo menos uma vez no terceiro trimestre <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Anti-TPO positivo com TSH e T4 livre normais</th><td>Não usar levotiroxina só por causa do anticorpo <span class="c">[<a href="#r1">1</a>, <a href="#r3">3</a>]</span>. Antes de engravidar, repetir o TSH a cada 3 a 6 meses, porque de 7% a 9% evoluem para hipotireoidismo <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Hipotireoidismo subclínico no 1º trimestre</th><td><p>Cerca de metade dos casos com TSH abaixo de 6 mUI/L normaliza em 1 a 3 semanas. As opções são repetir o exame ou iniciar dose baixa depois de conversar com a paciente; TSH a partir de 6 justifica começar sem esperar <span class="c">[<a href="#r3">3</a>]</span>. Quando se trata, a dose inicial é baixa, de 25 a 75 mcg <span class="c">[<a href="#r2">2</a>]</span>.</p><p>As sociedades brasileiras lembram que nem sempre se deve aguardar a repetição, para não perder a janela de benefício <span class="c">[<a href="#r3">3</a>]</span>.</p></td></tr>
+      <tr><th scope="row">Hipotireoidismo subclínico descoberto no 2º ou 3º trimestre</th><td>Não se inicia levotiroxina de rotina, porque não houve benefício para a gestação nem para o desenvolvimento da criança. Repetir o exame em 4 a 6 semanas. TSH acima de 10 mUI/L é tratado em qualquer trimestre <span class="c">[<a href="#r2">2</a>, <a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Hipotireoidismo franco descoberto na gestação</th><td>Iniciar levotiroxina, especialmente com TSH a partir de 6 mUI/L <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">Rastreamento</th><td>A ATA recomenda dosar o TSH em mulheres com fatores de risco e deixou de considerar idade, obesidade e número de gestações como fatores de risco <span class="c">[<a href="#r3">3</a>, <a href="#r54">54</a>]</span>. No Brasil, mantém-se o exame precoce de todas as gestantes <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Iodo</th><td>A ATA recomenda garantir ingestão adequada com suplemento desde antes da concepção. SBEM e Febrasgo não indicam suplemento para todas, apenas em casos como dieta vegana ou muito restritiva, pouco consumo de sal iodado ou má absorção, com 100 a 150 mcg por dia <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Depois do parto</th><td>Voltar à dose de antes da gravidez e checar a função da tireoide cerca de 6 semanas após o parto <span class="c">[<a href="#r2">2</a>]</span>. A levotiroxina é compatível com a amamentação.</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Tireoidite pós-parto.</strong> Mulheres com anti-TPO positivo no 1º trimestre têm de 33% a 50% de chance de desenvolver tireoidite pós-parto no primeiro ano, contra 0% a 5% entre as negativas. No geral, ela ocorre em cerca de 8% das gestações, e quem já teve tem cerca de 42% de chance de repetir <span class="c">[<a href="#r43">43</a>]</span>. O quadro pode ter uma fase de excesso e outra de falta de hormônio, e parte das mulheres evolui para hipotireoidismo permanente.</p>
+
+  <h3 id="s-9-2-fertilidade-e-aborto"><span class="n">9.2</span>Fertilidade e aborto</h3>
+  <p>O anti-TPO está associado a mais risco de aborto e de parto prematuro, mesmo com a função da tireoide normal. Mas no ensaio TABLET, que testou 19.585 mulheres e sorteou 952 com histórico de aborto ou infertilidade para receber levotiroxina ou placebo, 50 mcg diários a partir de antes da concepção não aumentaram a taxa de nascidos vivos <span class="c">[<a href="#r24">24</a>]</span>. Hipotireoidismo de fato, por outro lado, deve ser corrigido antes de tentar engravidar <span class="c">[<a href="#r2">2</a>]</span>.</p>
+
+  <h3 id="s-9-3-idosos"><span class="n">9.3</span>Idosos</h3>
+  <p>O TSH sobe naturalmente com a idade <span class="c">[<a href="#r15">15</a>]</span>. Tratar o hipotireoidismo subclínico leve não trouxe benefício no estudo TRUST <span class="c">[<a href="#r23">23</a>]</span>, e o excesso de dose traz riscos. Por isso, nessa fase, começa-se com doses baixas, ajusta-se devagar, e metas de TSH entre 4 e 7 mUI/L podem ser aceitas em pessoas selecionadas <span class="c">[<a href="#r16">16</a>, <a href="#r51">51</a>]</span>.</p>
+
+  <h3 id="s-9-4-criancas-e-adolescentes"><span class="n">9.4</span>Crianças e adolescentes</h3>
+  <p>Hashimoto é a causa mais comum de hipotireoidismo adquirido na infância e na adolescência. Sinais de alerta são a desaceleração do crescimento, o bócio, o cansaço, a queda no rendimento escolar e alterações no tempo da puberdade. A doença celíaca associada é mais frequente nessa idade <span class="c">[<a href="#r33">33</a>]</span>. A dose de levotiroxina é calculada pelo peso e ajustada pelo pediatra ou pelo endocrinologista pediátrico.</p>
+
+  <h3 id="s-9-5-doenca-do-coracao"><span class="n">9.5</span>Doença do coração</h3>
+  <p>Em quem tem doença coronariana, a levotiroxina começa em dose baixa, com aumentos lentos, porque o hormônio aumenta o trabalho do coração. No estudo TRUST, por exemplo, a dose inicial nesses pacientes foi de 25 mcg <span class="c">[<a href="#r23">23</a>]</span>. Dor no peito ou palpitações depois de um ajuste devem ser relatadas ao médico.</p>
+
+  <h3 id="s-9-6-imunoterapia-contra-o-cancer"><span class="n">9.6</span>Imunoterapia contra o câncer</h3>
+  <p>Os inibidores de checkpoint imunológico, como os anti-PD-1, causam tireoidite em 10% a 20% dos pacientes. O padrão típico é uma fase passageira de excesso de hormônio seguida de hipotireoidismo <span class="c">[<a href="#r49">49</a>]</span>. Em uma coorte de 325 pacientes, 7,7% precisaram de levotiroxina, e nenhum deles conseguiu suspendê-la depois de encerrar a imunoterapia <span class="c">[<a href="#r50">50</a>]</span>.</p>
+</section>
+
+<section id="associadas" aria-labelledby="h-associadas">
+  <h2 id="h-associadas"><span class="n">10</span>Doenças associadas e complicações</h2>
+
+  <h3 id="s-10-1-outras-doencas-autoimunes"><span class="n">10.1</span>Outras doenças autoimunes</h3>
+  <p>Hashimoto pode vir acompanhado de diabetes tipo 1, doença celíaca, vitiligo, cabelos brancos precoces, anemia perniciosa (falta de vitamina B12), artrite reumatoide, lúpus, síndrome de Sjögren, hipoparatireoidismo e doença de Addison, que é a insuficiência adrenal. A associação de Addison com doença autoimune da tireoide recebe o nome de síndrome poliglandular autoimune tipo 2, ou síndrome de Schmidt <span class="c">[<a href="#r13">13</a>]</span>.</p>
+  <div class="callout c-warn">
+    <span class="label">Atenção</span>
+    <p>Se houver insuficiência adrenal junto com o hipotireoidismo, o corticoide deve ser iniciado antes da levotiroxina. Começar pela levotiroxina pode precipitar uma crise adrenal.</p>
+  </div>
+
+  <h3 id="s-10-2-cancer-de-tireoide-e-linfoma"><span class="n">10.2</span>Câncer de tireoide e linfoma</h3>
+  <p>Uma revisão com 64.628 pacientes encontrou associação entre Hashimoto e carcinoma papilífero, com risco relativo de 1,40 entre pessoas com Hashimoto, e também com linfoma de tireoide. Não houve associação com os tipos folicular, medular ou anaplásico <span class="c">[<a href="#r44">44</a>]</span>. O carcinoma papilífero costuma ter excelente prognóstico, e Hashimoto parece até se associar a menor progressão desse tumor <span class="c">[<a href="#r45">45</a>]</span>.</p>
+  <p>O linfoma primário de tireoide é raro, de 1% a 5% dos tumores malignos da glândula <span class="c">[<a href="#r44">44</a>]</span>, e estima-se que apenas cerca de 0,5% das pessoas com Hashimoto o desenvolvam <span class="c">[<a href="#r45">45</a>]</span>. O sinal de alerta é um bócio que cresce rápido.</p>
+
+  <h3 id="s-10-3-encefalopatia-de-hashimoto"><span class="n">10.3</span>Encefalopatia de Hashimoto</h3>
+  <p>É uma complicação rara, com cerca de 2,1 casos por 100 mil adultos, mais comum em mulheres entre 45 e 55 anos. Causa confusão, alterações de comportamento, convulsões ou abalos musculares e costuma responder ao corticoide; por isso também é chamada de SREAT, sigla em inglês para encefalopatia responsiva a esteroides associada à tireoidite autoimune <span class="c">[<a href="#r46">46</a>]</span>. Como anticorpos antitireoidianos são comuns na população, a presença deles, sozinha, não basta para o diagnóstico <span class="c">[<a href="#r47">47</a>]</span>.</p>
+
+  <h3 id="s-10-4-coma-mixedematoso"><span class="n">10.4</span>Coma mixedematoso</h3>
+  <p>É a forma mais grave e rara de hipotireoidismo: alteração da consciência, temperatura corporal baixa, respiração lenta e falência de órgãos. Costuma ser desencadeado por infecções ou pela interrupção do remédio, entre outros fatores, e mesmo com tratamento a mortalidade pode chegar a 25% a 60% <span class="c">[<a href="#r48">48</a>]</span>. É emergência médica.</p>
+
+  <h3 id="s-10-5-hipotireoidismo-sem-tratamento"><span class="n">10.5</span>Hipotireoidismo sem tratamento</h3>
+  <p>Com o tempo, o hipotireoidismo não tratado pode elevar o colesterol e o risco cardiovascular, prejudicar a fertilidade e a gestação, piorar o humor e a memória e, no extremo, levar ao coma mixedematoso <span class="c">[<a href="#r8">8</a>, <a href="#r48">48</a>]</span>.</p>
+</section>
+
+<section id="acompanhamento" aria-labelledby="h-acompanhamento">
+  <h2 id="h-acompanhamento"><span class="n">11</span>Acompanhamento</h2>
+  <p>Hashimoto acompanha a pessoa pela vida toda, mas o seguimento costuma ser simples: um exame de TSH de tempos em tempos.</p>
+  <table class="tbl">
+    <caption>Com que frequência dosar o TSH</caption>
+    <thead><tr><th scope="col">Situação</th><th scope="col">Frequência habitual</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Anti-TPO positivo, função normal</th><td>Periodicamente, em geral uma vez por ano, ou se surgirem sintomas. Antes de engravidar, a cada 3 a 6 meses <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Hipotireoidismo subclínico sem tratamento</th><td>A cada 6 a 12 meses, ou antes se surgirem sintomas.</td></tr>
+      <tr><th scope="row">Início ou mudança de dose</th><td>Em 6 a 8 semanas.</td></tr>
+      <tr><th scope="row">Troca de marca ou de apresentação</th><td>Em 4 a 6 semanas <span class="c">[<a href="#r41">41</a>]</span>.</td></tr>
+      <tr><th scope="row">Dose estável</th><td>A cada 6 a 12 meses.</td></tr>
+      <tr><th scope="row">Gestação</th><td>A cada 4 semanas, aproximadamente, até a metade da gestação, e pelo menos uma vez no 3º trimestre <span class="c">[<a href="#r3">3</a>]</span>.</td></tr>
+      <tr><th scope="row">Pós-parto</th><td>Cerca de 6 semanas depois do parto <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">Anticorpos</th><td>Não precisam ser repetidos, porque não mudam a conduta <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">Ultrassonografia</th><td>Só se houver nódulo, bócio que muda de tamanho ou dúvida diagnóstica <span class="c">[<a href="#r13">13</a>]</span>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="alerta" aria-labelledby="h-alerta">
+  <h2 id="h-alerta"><span class="n">12</span>Quando procurar atendimento</h2>
+  <div class="callout c-danger">
+    <span class="label">Procure um pronto-socorro</span>
+    <ul>
+      <li>Sonolência excessiva ou confusão, corpo frio, respiração lenta ou batimentos muito lentos, sobretudo em idosos com infecção ou em quem parou o remédio <span class="c">[<a href="#r48">48</a>]</span>.</li>
+      <li>Falta de ar ou dificuldade para engolir por aumento do pescoço.</li>
+      <li>Dor no peito, principalmente depois de começar ou aumentar a levotiroxina.</li>
+      <li>Confusão ou mudança de comportamento que piora ao longo de dias ou semanas.</li>
+    </ul>
+  </div>
+  <div class="callout c-warn">
+    <span class="label">Marque uma consulta logo</span>
+    <ul>
+      <li>Bócio que cresce rápido ou rouquidão nova que não passa <span class="c">[<a href="#r45">45</a>]</span>.</li>
+      <li>Palpitações, tremor, insônia, perda de peso ou diarreia depois de um ajuste de dose: pode ser excesso de hormônio.</li>
+      <li>Teste de gravidez positivo: a dose precisa ser ajustada imediatamente <span class="c">[<a href="#r3">3</a>]</span>.</li>
+      <li>Sintomas que voltam apesar do uso correto do remédio.</li>
+      <li>Início de remédios que interferem na levotiroxina (<a href="#interacoes">seção 7.3</a>).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="mitos" aria-labelledby="h-mitos">
+  <h2 id="h-mitos"><span class="n">13</span>Mitos e verdades</h2>
+  <table class="tbl">
+    <caption>O que se ouve e o que a evidência diz</caption>
+    <thead><tr><th scope="col">O que se ouve</th><th scope="col">O que a evidência diz</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">“Hashimoto tem cura.”</th><td>Não há cura para a autoimunidade, mas o hipotireoidismo é controlado com levotiroxina, e a maioria das pessoas leva vida normal.</td></tr>
+      <tr><th scope="row">“Anti-TPO positivo precisa de remédio.”</th><td>Não. Trata-se a função da tireoide, medida pelo TSH e pelo T4 livre, e não o anticorpo <span class="c">[<a href="#r1">1</a>, <a href="#r13">13</a>]</span>.</td></tr>
+      <tr><th scope="row">“O objetivo é zerar os anticorpos.”</th><td>Os níveis oscilam e não orientam o tratamento <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">“Dieta sem glúten cura Hashimoto.”</th><td>Não há benefício comprovado para quem não é celíaco <span class="c">[<a href="#r31">31</a>]</span>.</td></tr>
+      <tr><th scope="row">“Selênio substitui a levotiroxina.”</th><td>Pode reduzir anticorpos, mas não repõe o hormônio que falta <span class="c">[<a href="#r29">29</a>]</span>.</td></tr>
+      <tr><th scope="row">“Levotiroxina engorda”, ou “emagrece”.</th><td>Na dose certa, ela apenas normaliza o metabolismo. Usá-la para emagrecer é perigoso.</td></tr>
+      <tr><th scope="row">“Genérico, similar e referência são iguais; posso trocar à vontade.”</th><td>Todos podem funcionar, mas cada troca pede um novo TSH, porque pequenas diferenças importam neste remédio <span class="c">[<a href="#r40">40</a>, <a href="#r41">41</a>]</span>.</td></tr>
+      <tr><th scope="row">“Posso tomar junto com o café.”</th><td>O café reduz a absorção. Espere de 30 a 60 minutos <span class="c">[<a href="#r35">35</a>, <a href="#r39">39</a>]</span>.</td></tr>
+      <tr><th scope="row">“Hashimoto vira câncer.”</th><td>Há associação pequena com o carcinoma papilífero, em geral de ótimo prognóstico, e risco raro de linfoma. A grande maioria nunca terá câncer <span class="c">[<a href="#r44">44</a>, <a href="#r45">45</a>]</span>.</td></tr>
+      <tr><th scope="row">“Quem tem Hashimoto não deve engravidar nem amamentar.”</th><td>Pode, sim. A levotiroxina é segura na gestação e na amamentação; o que prejudica é o hipotireoidismo sem tratamento <span class="c">[<a href="#r2">2</a>]</span>.</td></tr>
+      <tr><th scope="row">“Iodo e algas fortalecem a tireoide.”</th><td>O sal brasileiro já é iodado, e o excesso de iodo pode piorar a autoimunidade <span class="c">[<a href="#r13">13</a>, <a href="#r19">19</a>]</span>.</td></tr>
+      <tr><th scope="row">“T3 ou tireoide natural são melhores.”</th><td>Não são recomendados de rotina; a levotiroxina é o padrão <span class="c">[<a href="#r10">10</a>, <a href="#r11">11</a>]</span>.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="brasil" aria-labelledby="h-brasil">
+  <h2 id="h-brasil"><span class="n">14</span>No Brasil: SUS e acesso</h2>
+  <ul>
+    <li>TSH e T4 livre podem ser pedidos na atenção básica, nas unidades básicas de saúde. O acompanhamento com endocrinologista é especialmente útil na gestação, em crianças, quando há nódulos e em casos difíceis de controlar.</li>
+    <li>A levotiroxina faz parte da RENAME, a lista de medicamentos essenciais do SUS, e é entregue nas farmácias municipais. As concentrações disponíveis variam por cidade; consulte a lista de medicamentos do seu município, a REMUME <span class="c">[<a href="#r52">52</a>]</span>.</li>
+    <li>Se a marca entregue mudar, avise o médico e refaça o TSH em 4 a 6 semanas <span class="c">[<a href="#r40">40</a>, <a href="#r41">41</a>]</span>.</li>
+    <li>O sal vendido no país deve ter de 15 a 45 mg de iodo por quilo, conforme a Anvisa <span class="c">[<a href="#r53">53</a>]</span>.</li>
+    <li>Na gestação, SBEM e Febrasgo mantêm a dosagem do TSH no início do pré-natal para todas as gestantes <span class="c">[<a href="#r3">3</a>]</span>.</li>
+  </ul>
+</section>
+
+<section id="faq" class="faq" aria-labelledby="h-faq">
+  <h2 id="h-faq"><span class="n">15</span>Perguntas frequentes</h2>
+  <details><summary>Hashimoto tem cura?</summary><div><p>A autoimunidade não tem cura, mas o hipotireoidismo é totalmente controlável com levotiroxina. Com a dose certa, a maioria das pessoas leva vida normal.</p></div></details>
+  <details><summary>Vou tomar remédio para sempre?</summary><div><p>Quando há hipotireoidismo franco por Hashimoto, em geral sim <span class="c">[<a href="#r13">13</a>]</span>. A dose pode mudar ao longo da vida, por exemplo na gravidez, com mudanças de peso ou com a idade.</p></div></details>
+  <details><summary>Posso parar o remédio quando o TSH normalizar?</summary><div><p>Não. O TSH normal mostra que a dose está certa, e não que a doença acabou. Parar por conta própria faz o hipotireoidismo voltar.</p></div></details>
+  <details><summary>Esqueci de tomar. O que eu faço?</summary><div><p>Tome assim que lembrar. Como a levotiroxina age por vários dias, um esquecimento isolado raramente causa problema. Se acontece com frequência, converse com o médico sobre como compensar.</p></div></details>
+  <details><summary>Posso tomar com café, leite ou suco?</summary><div><p>Tome só com água, em jejum, e espere de 30 a 60 minutos antes do café da manhã ou do café <span class="c">[<a href="#r39">39</a>]</span>.</p></div></details>
+  <details><summary>Genérico funciona?</summary><div><p>Funciona. O importante é não ficar alternando entre marcas; se trocar, refaça o TSH <span class="c">[<a href="#r41">41</a>]</span>.</p></div></details>
+  <details><summary>Hashimoto é hereditário?</summary><div><p>Há predisposição familiar <span class="c">[<a href="#r13">13</a>]</span>. Parentes com sintomas devem conversar com o médico sobre dosar o TSH. Exames em quem não tem sintomas não são recomendados para a população em geral <span class="c">[<a href="#r8">8</a>]</span>.</p></div></details>
+  <details><summary>Meu anti-TPO subiu. É grave?</summary><div><p>Não necessariamente. O valor oscila e não orienta o tratamento; o que importa é o TSH <span class="c">[<a href="#r2">2</a>]</span>.</p></div></details>
+  <details><summary>Dá para ter Hashimoto e doença de Graves?</summary><div><p>São doenças autoimunes da tireoide aparentadas e, raramente, podem coexistir <span class="c">[<a href="#r13">13</a>]</span>.</p></div></details>
+  <details><summary>Posso engravidar?</summary><div><p>Sim. O essencial é chegar à gravidez com o TSH controlado e aumentar a dose assim que o teste der positivo (<a href="#gestacao">seção 9.1</a>).</p></div></details>
+  <details><summary>Hashimoto engorda?</summary><div><p>O hipotireoidismo pode causar ganho de peso modesto, em boa parte por retenção de líquido. Com o tratamento, o metabolismo se normaliza.</p></div></details>
+  <details><summary>Preciso de dieta especial?</summary><div><p>Não. Alimentação equilibrada, sem excesso de iodo, é suficiente. Restrições só fazem sentido com um diagnóstico específico, como doença celíaca (<a href="#alimentacao">seção 8</a>).</p></div></details>
+</section>
+
+<section id="glossario" aria-labelledby="h-glossario">
+  <h2 id="h-glossario"><span class="n">16</span>Glossário</h2>
+  <dl class="gloss">
+    <dt>Anti-Tg (antitireoglobulina)</dt><dd>Anticorpo contra a tireoglobulina, a proteína em que o hormônio é fabricado e armazenado.</dd>
+    <dt>Anti-TPO (antiperoxidase)</dt><dd>Anticorpo contra a peroxidase da tireoide, enzima que participa da produção do hormônio. Indica a causa autoimune.</dd>
+    <dt>Bócio</dt><dd>Aumento do tamanho da tireoide.</dd>
+    <dt>Coma mixedematoso</dt><dd>Forma extrema e rara de hipotireoidismo. É emergência médica.</dd>
+    <dt>Eutireoidismo</dt><dd>Função da tireoide normal.</dd>
+    <dt>Hashitoxicose</dt><dd>Fase passageira e rara de excesso de hormônio no início de Hashimoto.</dd>
+    <dt>Hipotireoidismo central</dt><dd>Falta de hormônio causada por problema na hipófise ou no hipotálamo. Nesse caso, o TSH não serve de guia.</dd>
+    <dt>Hipotireoidismo franco ou clínico</dt><dd>TSH alto com T4 livre baixo.</dd>
+    <dt>Hipotireoidismo subclínico</dt><dd>TSH alto com T4 livre normal.</dd>
+    <dt>Levotiroxina (LT4)</dt><dd>Forma sintética do T4 e tratamento padrão do hipotireoidismo.</dd>
+    <dt>Liotironina (LT3)</dt><dd>Forma sintética do T3.</dd>
+    <dt>SREAT</dt><dd>Encefalopatia responsiva a esteroides associada à tireoidite autoimune, também chamada de encefalopatia de Hashimoto.</dd>
+    <dt>T3 (tri-iodotironina)</dt><dd>A forma ativa do hormônio da tireoide, produzida principalmente a partir do T4 nos tecidos.</dd>
+    <dt>T4 livre (tiroxina livre)</dt><dd>A parte do hormônio T4 que circula livre no sangue e fica disponível para os tecidos.</dd>
+    <dt>TSH (hormônio tireoestimulante)</dt><dd>Hormônio da hipófise que estimula a tireoide. Sobe quando falta hormônio.</dd>
+  </dl>
+</section>
+
+<section id="referencias" aria-labelledby="h-referencias">
+  <h2 id="h-referencias">Referências</h2>
+  <p>Fontes consultadas em novembro de 2026. Os números correspondem às citações do texto.</p>
+
+  <h3 id="s-diretrizes-consensos-e-posicionamentos" class="refs-group">Diretrizes, consensos e posicionamentos</h3>
+  <ol class="refs" start="1">
+    <li id="r1">Korevaar TIM, Leung AM, Alexander EK, et al. <a href="https://journals.sagepub.com/doi/10.1177/10507256261445624">American Thyroid Association 2026 Guidelines for Thyroid Disease in Preconception, Pregnancy, and Postpartum</a>. <i>Thyroid</i>. 2026;36(5):481–544.</li>
+    <li id="r2">American Thyroid Association. <a href="https://www.thyroid.org/?p=79814">2026 American Thyroid Association guidelines for thyroid disease in pregnancy: hypothyroidism</a>. <i>Clinical Thyroidology for the Public</i>, 2026.</li>
+    <li id="r3">SBEM e Febrasgo. Atualização das recomendações sobre tireoide na gestação, 2026. Resumo: Medway, <a href="https://www.medway.com.br/conteudos/nova-diretriz-muda-tratamento-da-tireoide-na-gestacao-veja-o-que-mudou/">Nova diretriz muda tratamento da tireoide na gestação; veja o que mudou</a>.</li>
+    <li id="r4">Agência Brasil, reproduzido por IntraMed. <a href="https://www.intramed.net/content/nova-diretriz-muda-tratamento-da-tireoide-na-gestacao-1">Nova diretriz muda tratamento da tireoide na gestação</a>. Agosto de 2026.</li>
+    <li id="r5">Jonklaas J, Bianco AC, Bauer AJ, et al. <a href="https://doi.org/10.1089/thy.2014.0028">Guidelines for the Treatment of Hypothyroidism: prepared by the American Thyroid Association Task Force on Thyroid Hormone Replacement</a>. <i>Thyroid</i>. 2014;24(12):1670–1751.</li>
+    <li id="r6">Centanni M, Duntas L, Feldt-Rasmussen U, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/40622204/">ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism</a>. <i>Eur Thyroid J</i>. 2025;14(4):e250123.</li>
+    <li id="r7">Jonklaas J, Bianco AC, Cappola AR, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8035928">Evidence-Based Use of Levothyroxine/Liothyronine Combinations in Treating Hypothyroidism: A Consensus Document</a>. <i>Thyroid</i>. 2021;31(2):156–182.</li>
+    <li id="r8">Wilson SA, Stem LA, Bruehlman RD. <a href="https://www.aafp.org/pubs/afp/issues/2021/0515/p605.html">Hypothyroidism: Diagnosis and Treatment</a>. <i>Am Fam Physician</i>. 2021;103(10):605–613.</li>
+    <li id="r9">Bekkering GE, Agoritsas T, Lytvyn L, et al. Thyroid hormones treatment for subclinical hypothyroidism: a clinical practice guideline. <i>BMJ</i>. 2019;365:l2006. Resumo: <a href="https://www.aafp.org/pubs/afp/issues/2020/0901/p316.html">Treatment of Subclinical Hypothyroidism: BMJ Rapid Recommendation</a>, <i>Am Fam Physician</i>. 2020;102(5):316–317.</li>
+    <li id="r10">Departamento de Tireoide da SBEM. <a href="https://proqualis.fiocruz.br/sites/proqualis.fiocruz.br/files/CWB%20Tireoide.pdf">Top Five Tireoide: recomendações Choosing Wisely Brasil</a>.</li>
+    <li id="r11">American Thyroid Association. <a href="https://www.thyroid.org/ata-statement-desiccated-thyroid-extract/">American Thyroid Association Statement on Desiccated Thyroid Extract</a>. Setembro de 2025.</li>
+    <li id="r12">U.S. Food and Drug Administration. <a href="https://www.fda.gov/drugs/enforcement-activities-fda/fdas-actions-address-unapproved-thyroid-medications">FDA’s Actions to Address Unapproved Thyroid Medications</a>.</li>
+  </ol>
+
+  <h3 id="s-revisoes-clinicas" class="refs-group">Revisões clínicas</h3>
+  <ol class="refs" start="13">
+    <li id="r13">Boucai L. Tireoidite de Hashimoto. Manual MSD, <a href="https://www.msdmanuals.com/pt-br/profissional/dist%C3%BArbios-end%C3%B3crinos-e-metab%C3%B3licos/dist%C3%BArbios-da-tireoide/tireoidite-de-hashimoto">versão para profissionais de saúde</a> (revisão de janeiro de 2026) e <a href="https://www.msdmanuals.com/pt-br/casa/dist%C3%BArbios-hormonais-e-metab%C3%B3licos/dist%C3%BArbios-da-tireoide/tireoidite-de-hashimoto">versão para o público</a>.</li>
+    <li id="r14"><a href="https://www.ncbi.nlm.nih.gov/books/NBK459262/">Hashimoto Thyroiditis</a>. StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2026.</li>
+    <li id="r15"><a href="https://www.mdedge.com/content/subclinical-hypothyroidism-let-evidence-be-your-guide/page/0/1">Subclinical hypothyroidism: Let the evidence be your guide</a>. <i>J Fam Pract</i>. 2023;72(4):159–163,178.</li>
+    <li id="r16"><a href="https://www.mdedge.com/content/strategies-improved-management-hypothyroidism/page/0/2">Strategies for improved management of hypothyroidism</a>. <i>J Fam Pract</i>. 2022;71(3):110–120.</li>
+    <li id="r17">AMBOSS. <a href="https://amboss.com/us/knowledge/Thyroid_antibodies">Thyroid antibodies</a>.</li>
+  </ol>
+
+  <h3 id="s-epidemiologia-historia-natural-e-historia" class="refs-group">Epidemiologia, história natural e história</h3>
+  <ol class="refs" start="18">
+    <li id="r18">Hu X, Chen Y, Shen Y, Tian R, Sheng Y, Que H. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9608544">Global prevalence and epidemiological trends of Hashimoto’s thyroiditis in adults: A systematic review and meta-analysis</a>. <i>Front Public Health</i>. 2022;10:1020709.</li>
+    <li id="r19">Camargo RYA, Tomimori EK, Neves SC, Knobel M, Medeiros-Neto G. <a href="https://scielo.br/j/clin/a/XtxrxX9kqQDkfDQtdBtKP4L/?lang=en">Prevalence of chronic autoimmune thyroiditis in the urban area neighboring a petrochemical complex and a control area in São Paulo, Brazil</a>. <i>Clinics</i>. 2006;61(4):307–312.</li>
+    <li id="r20">Tunbridge WMG, Brewis M, French JM, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1504057">Natural history of autoimmune thyroiditis</a>. <i>Br Med J</i>. 1981;282:258–262.</li>
+    <li id="r21">Vanderpump MPJ, Tunbridge WMG, French JM, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/7641412/">The incidence of thyroid disorders in the community: a twenty-year follow-up of the Whickham Survey</a>. <i>Clin Endocrinol (Oxf)</i>. 1995;43(1):55–68.</li>
+    <li id="r22">Radiopaedia. <a href="https://www.radiopaedia.org/articles/hashimoto-encephalopathy?lang=us">Hashimoto encephalopathy</a> (nota histórica sobre Hakaru Hashimoto).</li>
+  </ol>
+
+  <h3 id="s-ensaios-clinicos-e-meta-analises" class="refs-group">Ensaios clínicos e meta-análises</h3>
+  <ol class="refs" start="23">
+    <li id="r23">Stott DJ, Rodondi N, Kearney PM, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28402245/">Thyroid Hormone Therapy for Older Adults with Subclinical Hypothyroidism</a> (estudo TRUST). <i>N Engl J Med</i>. 2017;376(26):2534–2544.</li>
+    <li id="r24">Dhillon-Smith RK, Middleton LJ, Sunner KK, et al. <a href="https://www.ndph.ox.ac.uk/publications/publication_modal/986047">Levothyroxine in Women with Thyroid Peroxidase Antibodies before Conception</a> (ensaio TABLET). <i>N Engl J Med</i>. 2019;380:1316–1325.</li>
+    <li id="r25">Bolk N, Visser TJ, Nijman J, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/21149757/">Effects of evening vs morning levothyroxine intake: a randomized double-blind crossover trial</a>. <i>Arch Intern Med</i>. 2010;170(22):1996–2003.</li>
+    <li id="r26">de Mello RB, Giassi K, Stahl G, et al. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9261378/">Evaluation of Bedtime vs. Morning Levothyroxine Intake to Control Hypothyroidism in Older Patients: A Pragmatic Crossover Randomized Clinical Trial</a>. <i>Front Med</i>. 2022;9:828762.</li>
+    <li id="r27"><a href="https://pubmed.ncbi.nlm.nih.gov/38294680/">Revisão sistemática e meta-análise em rede de esquemas alternativos de levotiroxina em adultos com hipotireoidismo</a>. 2024.</li>
+    <li id="r28">Healio. <a href="https://www.healio.com/news/endocrinology/20200302/bedtime-vs-breakfast-levothyroxine-administration-may-boost-free-thyroxine-level">Bedtime vs. breakfast levothyroxine administration may boost free thyroxine level</a>, sobre a meta-análise de Sun R e colaboradores (<i>Clin Endocrinol</i>, 2020). Março de 2020.</li>
+    <li id="r29">Huwiler VV, Maissen-Abgottspon S, Stanga Z, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10951571">Selenium Supplementation in Patients with Hashimoto Thyroiditis: A Systematic Review and Meta-Analysis of Randomized Clinical Trials</a>. <i>Thyroid</i>. 2024;34(3):295–313.</li>
+    <li id="r30">Peng B, Wang W, Gu Q, Wang P, Teng W, Shan Z. <a href="https://doi.org/10.3389/fendo.2024.1445878">Effects of different supplements on Hashimoto’s thyroiditis: a systematic review and network meta-analysis</a>. <i>Front Endocrinol</i>. 2024;15:1445878.</li>
+    <li id="r31"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12609533/">Effects of Gluten-Free Diet in Non-Celiac Hashimoto’s Thyroiditis: A Systematic Review and Meta-Analysis</a>. <i>Nutrients</i>. 2025;17(21):3437.</li>
+    <li id="r32">Piticchio T, Frasca F, Malandrino P, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10405818/">Effect of gluten-free diet on autoimmune thyroiditis progression in patients with no symptoms or histology of celiac disease: a meta-analysis</a>. <i>Front Endocrinol</i>. 2023;14:1200372.</li>
+    <li id="r33">Roy A, Laszkowska M, Sundström J, et al. <a href="https://pubmed.ncbi.nlm.nih.gov/27256300">Prevalence of Celiac Disease in Patients with Autoimmune Thyroid Disease: A Meta-Analysis</a>. <i>Thyroid</i>. 2016.</li>
+    <li id="r34"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8566135/">Revisão sobre sintomas persistentes no hipotireoidismo tratado e terapia combinada T4+T3</a>. <i>Endocrinol Metab (Seoul)</i>. 2021.</li>
+  </ol>
+
+  <h3 id="s-levotiroxina-absorcao-interacoes-e-trocas" class="refs-group">Levotiroxina: absorção, interações e trocas</h3>
+  <ol class="refs" start="35">
+    <li id="r35">Wiesner A, Gajewska D, Paśko P. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8002057">Levothyroxine Interactions with Food and Dietary Supplements: A Systematic Review</a>. <i>Pharmaceuticals</i>. 2021;14(3):206.</li>
+    <li id="r36">Liu H, Lu M, Hu J, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10295503">Medications and Food Interfering with the Bioavailability of Levothyroxine: A Systematic Review</a>. 2023.</li>
+    <li id="r37">Liwanpo L, Hershman JM. <a href="https://pubmed.ncbi.nlm.nih.gov/19942153/">Conditions and drugs interfering with thyroxine absorption</a>. <i>Best Pract Res Clin Endocrinol Metab</i>. 2009.</li>
+    <li id="r38">Agência Europeia de Medicamentos (CMDh). <a href="https://www.ema.europa.eu/pt/documents/psusa/levothyroxine-cmdh-scientific-conclusions-and-grounds-variation-amendments-product-information-and-timetable-implementation-psusa00001860202201_pt.pdf">Levotiroxina: conclusões científicas sobre a interação com inibidores da bomba de prótons</a>.</li>
+    <li id="r39">Patient.info. <a href="https://patient.info/medication-interactions/levothyroxine-and-calcium-interaction">Levothyroxine and calcium interaction</a>.</li>
+    <li id="r40">Ward LS. <a href="https://search.bvsalud.org/gim/resource/fr/lil-607488">Levotiroxina e o problema da permutabilidade de drogas de estreito intervalo terapêutico</a>. <i>Arq Bras Endocrinol Metab</i>. 2011;55(7):429–434.</li>
+    <li id="r41">Trovão E. <a href="https://portal.afya.com.br/endocrinologia/apresentacoes-de-levotiroxina">Apresentações de levotiroxina</a>. Portal Afya.</li>
+    <li id="r42">American Thyroid Association. <a href="https://www.thyroid.org/wp-content/uploads/publications/ctfp/volume11/issue12/ct_public_v1112_3_4.pdf">Biotin supplement use is common and can lead to the false measurement of thyroid hormone in commonly used assays</a>. <i>Clinical Thyroidology for the Public</i>. 2018;11(12).</li>
+  </ol>
+
+  <h3 id="s-situacoes-especiais-e-complicacoes" class="refs-group">Situações especiais e complicações</h3>
+  <ol class="refs" start="43">
+    <li id="r43"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4989649/">Revisão sobre tireoidite pós-parto: prevalência, grupos de risco e papel do anti-TPO</a>.</li>
+    <li id="r44">Resende de Paiva C, Grønhøj C, Feldt-Rasmussen U, von Buchwald C. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5385456">Association between Hashimoto’s Thyroiditis and Thyroid Cancer in 64,628 Patients</a>. <i>Front Oncol</i>. 2017;7:53.</li>
+    <li id="r45">Li J, He S, Xu J, Xue G. <a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2023.1248830/full">Coexistence of primary thyroid diffuse large B cell lymphoma and papillary thyroid carcinoma in a patient with Hashimoto’s thyroiditis: a case report and literature review</a>. <i>Front Oncol</i>. 2023;13:1248830.</li>
+    <li id="r46"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11044667">Hashimoto’s encephalopathy: an endocrinological point of view</a>. <i>Front Endocrinol</i>. 2024;15:1367817.</li>
+    <li id="r47">Valencia-Sanchez C, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8152924">Estudo de 144 casos com suspeita de encefalopatia de Hashimoto e utilidade dos anticorpos antitireoidianos</a>.</li>
+    <li id="r48">Mathew V, Misgar RA, Ghosh S, et al. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3175396/">Myxedema Coma: A New Look into an Old Crisis</a>. <i>J Thyroid Res</i>. 2011;2011:493462.</li>
+    <li id="r49">Mao X, Mao C, Liu J, Wang X, Mao Y. <a href="https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2025.1584675/pdf">Immune checkpoint inhibitor-induced thyroiditis and its potential mechanisms</a>. <i>Front Endocrinol</i>. 2025;16:1584675.</li>
+    <li id="r50"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8090457">Coorte de 325 pacientes tratados com inibidores de PD-1/PD-L1: incidência e evolução da disfunção tireoidiana</a>.</li>
+    <li id="r51">Miller KE. <a href="https://www.aafp.org/pubs/afp/issues/2006/0401/p1271.html">Levothyroxine Starting Dose in Primary Hypothyroid Treatment</a>. <i>Am Fam Physician</i>. 2006;73(7):1271.</li>
+  </ol>
+
+  <h3 id="s-brasil-e-materiais-complementares" class="refs-group">Brasil e materiais complementares</h3>
+  <ol class="refs" start="52">
+    <li id="r52">Ministério da Saúde. <a href="https://saude.sp.gov.br/resources/ses/perfil/gestor/assistencia-farmaceutica/medicamentos-dos-componentes-da-assistencia-farmaceutica/medicamentos-do-componente-basico-da-assistencia-farnaceutica/relacao_nacional_medicamentos_2024.pdf">Relação Nacional de Medicamentos Essenciais: RENAME 2024</a>.</li>
+    <li id="r53">Anvisa. <a href="https://www.gov.br/anvisa/pt-br/centraisdeconteudo/publicacoes/alimentos/relatorio-pro-iodo-2014.pdf">Relatório do Pró-Iodo, 2014</a>, com a RDC nº 23/2013, que fixa de 15 a 45 mg de iodo por quilo de sal.</li>
+    <li id="r54">Healio. <a href="https://www.healio.com/news/endocrinology/20261009/new-thyroid-disease-in-pregnancy-guideline-addresses-drug-regimens-screening-for-dysfunction">New thyroid disease in pregnancy guideline addresses drug regimens, screening for dysfunction</a>. Outubro de 2026.</li>
+  </ol>
+</section>
+
+<footer class="rodape">
+  <p>Guia revisado em 21 de novembro de 2026. As diretrizes mudam à medida que surgem novas evidências; confirme qualquer conduta com o seu médico.</p>
+</footer>
+</main>
+</div>
+
+<a class="btn to-top" id="topo" href="#inicio">Topo</a>
+
+<script>
+(function(){
+  var body=document.body,
+      abrir=document.getElementById('abrir-indice'),
+      fechar=document.getElementById('fechar-indice'),
+      toc=document.getElementById('toc'),
+      scrim=document.getElementById('scrim');
+  function setOpen(open){
+    body.classList.toggle('toc-open',open);
+    if(abrir){abrir.setAttribute('aria-expanded',open?'true':'false');}
+    if(open){var primeiro=toc.querySelector('a');if(primeiro){primeiro.focus({preventScroll:true});}}
+  }
+  if(abrir){abrir.addEventListener('click',function(){setOpen(!body.classList.contains('toc-open'));});}
+  if(fechar){fechar.addEventListener('click',function(){setOpen(false);if(abrir){abrir.focus();}});}
+  if(scrim){scrim.addEventListener('click',function(){setOpen(false);});}
+  toc.addEventListener('click',function(e){if(e.target.closest('a')){setOpen(false);}});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&body.classList.contains('toc-open')){setOpen(false);if(abrir){abrir.focus();}}
+  });
+  var links=[].slice.call(toc.querySelectorAll('a[href^="#"]')),porId={};
+  links.forEach(function(a){porId[a.getAttribute('href').slice(1)]=a;});
+  if('IntersectionObserver' in window){
+    var obs=new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if(en.isIntersecting){
+          var a=porId[en.target.id];
+          if(a){links.forEach(function(l){l.removeAttribute('aria-current');});a.setAttribute('aria-current','true');}
+        }
+      });
+    },{rootMargin:'-15% 0px -75% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){obs.observe(s);});
+  }
+  var topo=document.getElementById('topo');
+  window.addEventListener('scroll',function(){topo.classList.toggle('show',window.scrollY>1000);},{passive:true});
+  window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.setAttribute('open','');});});
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/cancer/" style="--c:#34286e;--t:#f4f3f8;--f:#e58fb0"><b style="font-family:l-atkhn8">Câncer: entender e agir</b><span>Prevenção, rastreamento, tratamentos, direitos do paciente e onde buscar ajuda.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="27" cy="27" r="12" stroke-width="3.6"/><circle cx="27" cy="27" r="4"/><circle class="c" cx="52" cy="19" r="12" stroke-width="3.6"/><circle cx="52" cy="19" r="4"/><circle class="c" cx="76" cy="31" r="12" stroke-width="3.6"/><circle cx="76" cy="31" r="4"/><circle class="c" cx="20" cy="54" r="12" stroke-width="3.6"/><circle cx="20" cy="54" r="4"/><circle class="c" cx="77" cy="59" r="12" stroke-width="3.6"/><circle cx="77" cy="59" r="4"/><circle class="c" cx="33" cy="80" r="12" stroke-width="3.6"/><circle cx="33" cy="80" r="4"/><circle class="c" cx="59" cy="82" r="12" stroke-width="3.6"/><circle cx="59" cy="82" r="4"/><path class="b" d="M50 34C62 32 70 42 67 52C68 62 58 70 48 67C36 68 30 58 34 49C34 40 42 34 50 34z"/><circle class="e" cx="49" cy="51" r="8"/></svg></a><a class="l" href="/biblioteca/demencia/" style="--c:#231e36;--t:#f3f0fa;--f:#a99cf5"><b style="font-family:l-atkhn8">Demência: entender e cuidar</b><span>Sinais, tipos, remédios, cuidado no dia a dia e serviços no Brasil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="b" cx="50" cy="27" r="18.5"/><circle class="b" cx="71.9" cy="42.9" r="18.5"/><circle class="b" cx="63.5" cy="68.6" r="18.5"/><circle class="b" cx="36.5" cy="68.6" r="18.5"/><circle class="b" cx="28.1" cy="42.9" r="18.5"/><circle cx="50" cy="50" r="10"/><circle class="e" cx="50" cy="50" r="4"/></svg></a><a class="l" href="/biblioteca/alzheimer/" style="--c:#e6def6;--t:#1e1a29;--f:#5a3d95"><b style="font-family:l-new6">Conviver com o Alzheimer</b><span>Estágios, diagnóstico, tratamento, cuidado e direitos da família.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="14" cy="14" r="6.6" opacity=".100"/><circle cx="14" cy="32" r="6.6" opacity=".87"/><circle cx="14" cy="50" r="6.6" opacity=".75"/><circle cx="14" cy="68" r="6.1" opacity=".62"/><circle cx="14" cy="86" r="5.6" opacity=".50"/><circle cx="32" cy="14" r="6.6" opacity=".87"/><circle class="b" cx="32" cy="32" r="6.6" opacity=".75"/><circle cx="32" cy="50" r="6.1" opacity=".62"/><circle cx="32" cy="68" r="5.6" opacity=".50"/><circle cx="32" cy="86" r="5.1" opacity=".37"/><circle cx="50" cy="14" r="6.6" opacity=".75"/><circle cx="50" cy="32" r="6.1" opacity=".62"/><circle cx="50" cy="50" r="5.6" opacity=".50"/><circle cx="50" cy="68" r="5.1" opacity=".37"/><circle cx="50" cy="86" r="4.6" opacity=".25"/><circle cx="68" cy="14" r="6.1" opacity=".62"/><circle cx="68" cy="32" r="5.6" opacity=".50"/><circle cx="68" cy="50" r="5.1" opacity=".37"/><circle cx="68" cy="68" r="4.6" opacity=".25"/><circle cx="68" cy="86" r="4.1" opacity=".12"/><circle cx="86" cy="14" r="5.6" opacity=".50"/><circle cx="86" cy="32" r="5.1" opacity=".37"/><circle cx="86" cy="50" r="4.6" opacity=".25"/><circle cx="86" cy="68" r="4.1" opacity=".12"/><circle cx="86" cy="86" r="3.6" opacity=".06"/></svg></a><p><a href="/biblioteca/#saude">Corpo e saúde</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

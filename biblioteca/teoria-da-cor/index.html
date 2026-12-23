@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;family=Instrument+Sans:wdth,wght@75..100,400..700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Gabarito';font-style:normal;font-weight:400 900;font-display:swap;src:url(../fontes/gabarito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(../fontes/instrument-sans-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Teoria da cor para pintura</title>
+<meta name="claude:search" content="Guia interativo de teoria da cor para quem pinta em madeira, papel e tela. A pessoa escolhe um tubo de tinta, dilui e vê a mesma pincelada sobre os três suportes; depois mistura tintas, gira a roda de cores e testa harmonias numa natureza-morta. Fundo cinza neutro com pinceladas de cor. Também: círculo cromático, misturador de tintas, tabela de misturas.">
+<style>
+/* A interface é só preto, cinza e branco: a cor da página inteira vem da tinta. */
+:root{color-scheme:light dark;--p:light-dark(#cdcdcd,#1d1d1d);--f:light-dark(#fff,#2d2d2d);--t:light-dark(#000,#f5f5f5);--m:light-dark(#383838,#c6c6c6);--r:light-dark(#0000003d,#ffffff45);--k1:light-dark(#1f1f1f,#7a7a7a);--k2:light-dark(#5c5c5c,#b0b0b0);--k3:light-dark(#000,#4c4c4c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}[id]{scroll-margin-top:20px}
+body{margin:0;background:var(--p);color:var(--t);font:17px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,b,button,.g{font-family:Gabarito,"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}p{max-width:66ch}ul{list-style:none}
+h1,h2{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.03;letter-spacing:-.012em;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,44px)}h3{font-weight:700;font-size:21px;line-height:1.2}
+.band{padding-block:clamp(44px,6vw,84px);padding-inline:max(16px,4vw,calc((100% - 1240px)/2))}.branco{background:var(--f)}
+.cab{display:grid;gap:12px 56px;margin-bottom:clamp(24px,3.4vw,44px)}@media(min-width:860px){.cab{grid-template-columns:5fr 6fr;align-items:end}}
+button{font-weight:600;font-size:16px;line-height:1.15;min-height:44px;padding:8px 14px;border:2px solid var(--t);border-radius:3px;background:none;color:var(--t);cursor:pointer}
+button[aria-pressed=true]{background:var(--t);color:var(--f)}button:disabled{opacity:.4;cursor:default}.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;align-content:flex-start}
+:focus-visible{outline:3px solid var(--t);outline-offset:3px}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fita{display:flex;height:52px;position:relative;-webkit-mask:var(--esc) 0 0/100% 100% no-repeat;mask:var(--esc) 0 0/100% 100% no-repeat}.fita i{flex:1}.fita::after{content:"";position:absolute;inset:0;background:var(--ced) 0 0/100% 100%}
+.pontas{display:flex;justify-content:space-between;gap:16px;font-size:15px;line-height:1.3;color:var(--m);margin-top:4px}.pontas span+span{text-align:right}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Misture tubos de tinta e veja a mesma cor mudar em madeira, papel e tela."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/teoria-da-cor/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/teoria-da-cor/"><meta property="og:title" content="Teoria da cor para pintar"><meta property="og:description" content="Misture tubos de tinta e veja a mesma cor mudar em madeira, papel e tela."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/teoria-da-cor.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-syn8;src:url(../fontes/titulos/l-syn8.woff2);font-display:swap}@font-face{font-family:l-yous4;src:url(../fontes/titulos/l-yous4.woff2);font-display:swap}@font-face{font-family:l-arc8-110;src:url(../fontes/titulos/l-arc8-110.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#cf3f1d"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#arte">Arte</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+
+<style>
+nav{background:#000;display:flex;overflow-x:auto;scrollbar-width:none;padding-inline:max(6px,calc(4vw - 10px),calc((100% - 1260px)/2))}
+nav a{flex:none;color:#fff;text-decoration:none;font:600 16px/44px Gabarito,system-ui,sans-serif;padding-inline:10px}nav a:hover{text-decoration:underline;text-underline-offset:5px}nav a:focus-visible{outline-color:#fff;outline-offset:-4px}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}[id]{scroll-margin-top:64px}}
+#topo{padding-block:clamp(20px,3vw,40px) clamp(16px,2.4vw,30px)}#topo .cab{margin:0}
+.quadro{position:relative;height:clamp(270px,38vw,430px);display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.quadro canvas{position:absolute;inset:0;width:100%;height:100%}
+.quadro b{position:relative;z-index:1;color:#000;font-weight:800;font-size:clamp(20px,2.8vw,32px);line-height:1;padding:14px clamp(10px,1.6vw,22px)}
+.quadro:not(.ok) b:nth-of-type(1){background:#d9b885}.quadro:not(.ok) b:nth-of-type(2){background:#f1f1ef}.quadro:not(.ok) b:nth-of-type(3){background:#bdae99}
+.lidos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.lidos div::before{content:"";display:block;height:14px;background:var(--c)}
+.lidos span{display:block;min-height:2.9em;padding:7px clamp(10px,1.6vw,22px) 0;font:600 clamp(15px,1.7vw,19px)/1.2 Gabarito,system-ui,sans-serif}
+.ctl{display:grid;gap:18px 48px;padding-block:22px clamp(40px,5vw,68px)}@media(min-width:1000px){.ctl{grid-template-columns:7fr 5fr;align-items:start}}
+.tubos{display:grid;grid-template-columns:repeat(6,1fr);gap:8px 4px}
+.tubos button{all:unset;box-sizing:border-box;min-width:0;cursor:pointer;position:relative;display:flex;flex-direction:column;align-items:center;white-space:nowrap;font:500 14px/1.2 "Instrument Sans",system-ui,sans-serif;font-stretch:78%;padding-top:8px}
+.tubos button:focus-visible{outline:3px solid var(--t);outline-offset:1px}
+.tubos svg{display:block;width:100%;max-width:56px;margin-bottom:5px;transition:transform .16s}.tubos button:active svg{transform:scale(.95)}
+.tubos button[aria-pressed=true] svg{transform:translateY(-7px)}.tubos button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 -3px var(--t);padding-bottom:5px;margin-bottom:-5px}
+.tubos em{position:absolute;top:0;left:calc(50% + 4px);min-width:26px;height:26px;padding-inline:5px;text-align:center;font-style:normal;border-radius:13px;background:var(--t);color:var(--p);font:700 16px/26px Gabarito,system-ui,sans-serif}
+@media(min-width:680px) and (max-width:999px){#tb{grid-template-columns:repeat(12,1fr)}}@media(min-width:1000px){.tubos button{font-size:15px;font-stretch:100%}.tubos svg{max-width:74px}#tb{gap:18px 8px}}
+.ajuste{display:grid;gap:14px}
+label.g{display:flex;justify-content:space-between;font-weight:600;font-size:16px}label.g span{font:15px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--m)}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:none;cursor:pointer}
+input::-webkit-slider-runnable-track{height:24px;background:var(--grad,#888)}input::-moz-range-track{height:24px;background:var(--grad,#888)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:40px;margin-top:-8px;background:#fff;border:3px solid #000;border-radius:3px}input::-moz-range-thumb{width:14px;height:34px;background:#fff;border:3px solid #000;border-radius:3px}
+.seg{display:flex}.seg button{flex:1 1 auto;padding-inline:10px;white-space:nowrap}.seg button+button{margin-left:-2px}.seg button:not(:first-child){border-top-left-radius:0;border-bottom-left-radius:0}.seg button:not(:last-child){border-top-right-radius:0;border-bottom-right-radius:0}
+.nota{font-size:15px;line-height:1.45;color:var(--m)}
+</style>
+<nav aria-label="Seções">
+<a href="#suportes">Suportes</a><a href="#medidas">Medidas</a><a href="#clarear">Clarear e escurecer</a><a href="#primarias">Primárias</a><a href="#misturador">Misturador</a><a href="#harmonias">Harmonias</a><a href="#contraste">Contraste</a><a href="#pratica">Na prática</a><a href="#exercicios">Exercícios</a>
+</nav>
+
+<main>
+<header class="band" id="topo"><div class="cab">
+<h1>Teoria da cor para pintura</h1>
+<p>A luz atravessa a tinta, bate no suporte e volta. É por isso que a mesma mistura muda entre madeira, papel e tela. Escolha um tubo, dilua e compare.</p>
+</div></header>
+
+<section id="suportes" aria-label="A mesma tinta em três suportes">
+<div class="quadro" id="quadro"><b>Madeira</b><b>Papel</b><b>Tela</b><canvas id="cv" role="img" aria-label="Uma pincelada da tinta escolhida atravessa uma tábua de madeira, uma folha de papel e um pedaço de tela de linho"></canvas></div>
+<div class="lidos" id="lidos" aria-live="polite"><div><span></span></div><div><span></span></div><div><span></span></div></div>
+<div class="band ctl">
+<div>
+<div class="tubos" id="tb" role="group" aria-label="Tubo de tinta"></div>
+</div>
+<div class="ajuste">
+<p><b id="qual"></b> <span id="tipo"></span></p>
+<div><label class="g" for="carga">Camada</label>
+<input type="range" id="carga" min="0" max="100" value="25">
+<div class="pontas" style="margin:0"><span>aguada</span><span>cobertura cheia</span></div></div>
+<div class="seg" id="base" role="group" aria-label="Preparo do fundo"><button data-v="0">Sem base</button><button data-v="1">Base branca</button><button data-v="2">Base siena</button></div>
+<div><button id="verniz">Verniz brilhante</button></div>
+<p id="fala" aria-live="polite"></p>
+<p class="nota">Simulação com pigmentos típicos. Marca, diluição e monitor mudam o tom: confirme numa amostra seca.</p>
+</div>
+</div>
+</section>
+
+<style>
+.med{display:grid;gap:10px 40px;align-items:center}.med+.med{margin-top:30px}@media(min-width:860px){.med{grid-template-columns:4fr 8fr}.med .fita{height:76px}.med+.med{margin-top:22px}}
+.duas{display:grid;gap:44px 56px}@media(min-width:760px){.duas{grid-template-columns:1fr 1fr}}
+.duas figure{margin-top:18px}figcaption{margin-bottom:4px;line-height:1.35}
+</style>
+<section class="band branco" id="medidas">
+<div class="cab"><h2 id="s-toda-cor-tem-tres-medidas">Toda cor tem três medidas</h2><p>Quando uma mistura não funciona, falta acertar uma destas. Na tinta elas andam juntas: mexer em uma quase sempre desloca as outras.</p></div>
+<div class="med"><div><h3 id="s-matiz">Matiz</h3><p>O nome da cor, sua posição na roda. Muda somando uma vizinha.</p></div><div class="fita" id="f-matiz" role="img" aria-label="Doze matizes, do amarelo ao amarelo-esverdeado"></div></div>
+<div class="med"><div><h3 id="s-valor">Valor</h3><p>Claro ou escuro. É o que segura o desenho. O marrom desta faixa é só laranja em valor baixo.</p></div><div class="fita" id="f-valor" role="img" aria-label="Laranja do quase preto, passando por marrom, até o branco"></div></div>
+<div class="med"><div><h3 id="s-saturacao">Saturação</h3><p>Viva ou apagada. Cai somando a oposta. Subir, só trocando de tubo.</p></div><div class="fita" id="f-satur" role="img" aria-label="Vermelho vivo que se apaga até o cinza com verde"></div></div>
+</section>
+
+<section class="band branco" id="clarear" style="padding-top:0">
+<div class="cab"><h2 id="s-clarear-e-escurecer-mudam-a-cor-inteira">Clarear e escurecer mudam a cor inteira</h2><p>Nenhum destes caminhos é errado. Cada um serve a uma luz: branco para luz fria e difusa, amarelo para sol, água para transparência.</p></div>
+<div class="duas">
+<div><h3 id="s-um-vermelho-mais-claro">Um vermelho, mais claro</h3>
+<figure><figcaption><b>Com branco:</b> vira rosa e perde saturação</figcaption><div class="fita" id="f-c1"></div></figure>
+<figure><figcaption><b>Com amarelo:</b> vai ao laranja e continua quente</figcaption><div class="fita" id="f-c2"></div></figure>
+<figure><figcaption><b>Com água, no papel:</b> abre sem ficar leitoso</figcaption><div class="fita" id="f-c3"></div></figure></div>
+<div><h3 id="s-um-amarelo-mais-escuro">Um amarelo, mais escuro</h3>
+<figure><figcaption><b>Com preto:</b> esverdeia e vira oliva</figcaption><div class="fita" id="f-e1"></div></figure>
+<figure><figcaption><b>Com violeta, a oposta:</b> apaga para ocre</figcaption><div class="fita" id="f-e2"></div></figure>
+<figure><figcaption><b>Com siena queimada:</b> escurece e esquenta</figcaption><div class="fita" id="f-e3"></div></figure></div>
+</div>
+</section>
+
+<style>
+.tres{display:grid;gap:44px 40px}@media(min-width:860px){.tres{grid-template-columns:repeat(3,1fr)}}
+.tres figure{margin-top:16px}.tres h3{font-size:26px}.tres h3+p{margin-top:6px}
+</style>
+<section class="band" id="primarias">
+<div class="cab"><h2 id="s-cada-primaria-pende-para-um-lado">Cada primária pende para um lado</h2><p>Por isso a paleta básica leva duas de cada, uma quente e uma fria, mais branco e siena queimada. Quando as duas pendem uma para a outra, a mistura sai viva. Quando uma delas carrega a terceira primária, sai apagada.</p></div>
+<div class="tres" id="pares"></div>
+</section>
+
+<style>
+.mist{display:grid;gap:18px 56px;grid-template-areas:"p" "t" "a" "r" "x"}@media(min-width:860px){.mist{grid-template:"p t" auto "p a" 1fr "r x" auto/1fr 1fr;row-gap:24px}}
+#poca{grid-area:p}#tm{grid-area:t}#acoes{grid-area:a}.res{grid-area:r}#receitas{grid-area:x}
+#poca{display:block;width:100%;max-width:560px;margin:auto}#poca g{transition:transform .22s cubic-bezier(.3,1.5,.6,1);transform-origin:200px 172px}
+#poca text{font:700 17px Gabarito,system-ui,sans-serif;text-anchor:middle}
+.res b{display:block;font-weight:800;font-size:28px;line-height:1.1}.res b::first-letter{text-transform:uppercase}.res p{margin-top:6px}
+.regua{display:grid;grid-template-columns:auto 1fr 2.2em;gap:4px 12px;align-items:center;margin-block:12px}.regua i{height:12px;background:linear-gradient(var(--t),var(--t)) 0 0/var(--w,0%) 100% no-repeat,var(--r)}.regua span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+#prontas{margin-top:10px}.regua{margin-block:12px 10px}#prontas button{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px}#prontas i{width:28px;height:28px;border-radius:2px;background:var(--c)}
+</style>
+<section class="band" id="misturador" style="padding-top:0">
+<div class="cab"><h2 id="s-misturador">Misturador</h2><p>Cada toque num tubo põe uma parte na paleta. Comece pela cor clara e some a escura aos poucos: os ftalos dominam qualquer mistura.</p></div>
+<div class="mist">
+<svg id="poca" viewBox="0 0 400 268" role="img" aria-label="Paleta com a mistura atual"></svg>
+<div class="tubos" id="tm" role="group" aria-label="Somar uma parte de tinta"></div>
+<div class="fila" id="acoes"><button id="desfaz">Desfazer</button><button id="limpa">Limpar</button><button id="testa">Testar nos três suportes</button></div>
+<div class="res" aria-live="polite"><b id="mnome"></b><p id="mrec"></p>
+<div class="regua"><span>Valor</span><i id="mv"></i><span id="mvn"></span><span>Saturação</span><i id="ms"></i><span id="msn"></span></div>
+<p id="mdica"></p></div>
+<div id="receitas"><h3 id="s-partir-de-uma-receita">Partir de uma receita</h3><div class="fila" id="prontas"></div></div>
+</div>
+</section>
+
+<style>
+.harm{display:grid;gap:22px 56px}.harm>div>p{margin-top:10px;min-height:4.5em}
+#roda{display:block;width:100%;max-width:440px;margin:0 auto;overflow:visible}#roda g{cursor:pointer}#roda g[data-i]{transition:opacity .2s}#roda g:focus-visible{outline:none}#roda g:focus-visible path:first-child{stroke:var(--t);stroke-width:4}
+#cena svg{display:block;width:100%}#cena{position:relative}#cena::after{content:"";position:absolute;inset:0;background:var(--ced) 0 0/100% 180px;opacity:.3;pointer-events:none}
+@media(min-width:680px){.lidos span{min-height:0}}@media(min-width:860px){.harm>div>p{min-height:3em}.harm{grid-template-columns:6fr 7fr}#esquemas button{padding-inline:11px}#h2{order:-1}#h1{order:-2}#h4{align-self:center}#h5{grid-column:2}#h5>p{min-height:0}}
+.papeis{display:grid;gap:26px 40px;margin-top:36px}@media(min-width:680px){.papeis{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+.papeis li{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.papeis .fita{align-self:stretch;height:64px}.papeis b{font-size:21px;line-height:1.2}.papeis button{margin-top:auto}
+</style>
+<section class="band branco" id="harmonias">
+<div class="cab"><h2 id="s-harmonias-na-roda">Harmonias na roda</h2><p>Toque numa cor da roda para fazer dela a dominante. A roda inteira sai de seis tubos e branco: por fora a cor pura, no meio com branco, por dentro apagada com a oposta.</p></div>
+<div class="harm">
+<div id="h1"><div class="fila" id="esquemas" role="group" aria-label="Tipo de harmonia"></div><p id="esq" aria-live="polite"></p></div>
+<svg id="roda" viewBox="-200 -200 400 400" role="group" aria-label="Roda de cores com doze matizes"></svg>
+<div id="h2"><div class="fila" id="familias" role="group" aria-label="Destacar família na roda"></div><p id="fam" aria-live="polite"></p></div>
+<div id="h4"><div id="cena"></div></div>
+<div id="h5"><div class="fila"><div class="seg" id="luz" role="group" aria-label="Luz da cena"><button data-v="0">Luz quente</button><button data-v="1">Luz fria</button></div><button id="cinza">Ver só os valores</button></div><p id="cenanota" aria-live="polite"></p></div>
+</div>
+<ul class="papeis" id="papeis"></ul>
+</section>
+
+<style>
+#campo{position:relative;display:grid;grid-template-columns:1fr 1fr;height:clamp(240px,34vw,400px)}#campo>i{background:var(--c);display:grid;place-items:center}
+#campo>i::after{content:"";width:clamp(64px,11vw,130px);height:clamp(64px,11vw,130px);background:var(--am)}
+#ponte{position:absolute;left:25%;right:25%;top:50%;height:clamp(24px,4vw,46px);margin-top:calc(clamp(24px,4vw,46px)/-2);background:var(--am);transform:scaleX(0);transition:transform .45s}#ponte.on{transform:none}
+.cont{display:grid;gap:16px 56px}@media(min-width:860px){.cont{grid-template-columns:5fr 6fr}}
+</style>
+<section id="contraste">
+<div class="band" style="padding-bottom:28px"><div class="cab" style="margin:0"><h2 id="s-a-cor-do-lado-muda-a-cor">A cor do lado muda a cor</h2><p>As duas amostras abaixo saíram da mesma mistura. O olho é que corrige cada uma pelo que está em volta.</p></div></div>
+<div id="campo" role="img" aria-label="Duas amostras iguais sobre fundos diferentes"><i></i><i></i><div id="ponte"></div></div>
+<div class="band cont" style="padding-block:20px clamp(44px,6vw,84px)"><div class="fila"><div class="seg" id="tipos" role="group" aria-label="Tipo de contraste" style="flex:1 1 280px"><button data-v="matiz">Matiz</button><button data-v="valor">Valor</button><button data-v="satur">Saturação</button></div><button id="liga">Ligar as amostras</button></div><p id="conttxt" aria-live="polite"></p></div>
+</section>
+
+<style>
+.sup h3{position:relative;height:120px;margin-bottom:6px;font-size:44px;font-weight:800;line-height:120px;padding-left:16px;color:#000}
+.sup h3 canvas{position:absolute;inset:0;width:100%;height:100%}.sup div:nth-child(1) h3{background:#d9b885}.sup div:nth-child(2) h3{background:#f1f1ef}.sup div:nth-child(3) h3{background:#bdae99}.sup h3.ok{color:transparent}
+.sup dt{font:700 17px/1.25 Gabarito,system-ui,sans-serif;margin-top:16px}.sup dd{line-height:1.45}
+</style>
+<section class="band branco" id="pratica">
+<div class="cab"><h2 id="s-madeira-papel-e-tela-na-pratica">Madeira, papel e tela na prática</h2><p>O que cada suporte faz com a cor e em que ordem trabalhar para ela chegar inteira no fim.</p></div>
+<div class="tres sup">
+<div><h3 id="s-madeira">Madeira</h3><dl>
+<dt>O fundo</dt><dd>Amarelo-alaranjado, e soma calor a toda camada fina. O ultramar acinzenta, o ftalo esverdeia, o magenta avermelha. Terras e amarelos ganham força.</dd>
+<dt>Antes de pintar</dt><dd>Lixe no sentido do veio, tire o pó e dê duas demãos de base branca. Se houver nós ou tanino, passe goma-laca antes, para a mancha amarela não subir. MDF absorve muito e pede a mesma base.</dd>
+<dt>Ordem</dt><dd>Cor média chapada, depois as sombras, por último as luzes.</dd>
+<dt>Para clarear</dt><dd>Branco de titânio na mistura. Para manter o veio à vista, menos carga e nenhuma base.</dd>
+<dt>Ao secar</dt><dd>PVA e acrílica escurecem, porque o aglutinante leitoso fica transparente. Misture um tom mais claro.</dd>
+<dt>Cuidado</dt><dd>Verniz à base de óleo amarela e leva azuis para o verde. Sobre cores frias e brancos, prefira acrílico à base d’água.</dd></dl></div>
+<div><h3 id="s-papel">Papel</h3><dl>
+<dt>O fundo</dt><dd>Branco, e é ele que dá a luz. Na aquarela a tinta é um filtro: duas camadas se somam como dois vidros coloridos.</dd>
+<dt>Antes de pintar</dt><dd>Use 300 g/m² ou mais, preso com fita. Para tinta a óleo, sele com gesso acrílico: o óleo degrada a fibra.</dd>
+<dt>Ordem</dt><dd>Aquarela vai do claro ao escuro, com os brancos reservados desde o início. Guache e acrílica aceitam luz por cima.</dd>
+<dt>Para clarear</dt><dd>Mais água. O branco deixa a aquarela opaca e sem brilho; guarde-o para o guache.</dd>
+<dt>Ao secar</dt><dd>Aquarela clareia: carregue mais do que parece certo. No guache, os claros escurecem e os escuros clareiam.</dd>
+<dt>Cuidado</dt><dd>Repassar o pincel na camada úmida levanta a de baixo e vira lama. Espere secar e sobreponha.</dd></dl></div>
+<div><h3 id="s-tela">Tela</h3><dl>
+<dt>O fundo</dt><dd>A comprada pronta costuma vir branca. O linho cru é bege-acinzentado e apaga as camadas finas.</dd>
+<dt>Antes de pintar</dt><dd>Em tela crua, duas ou três demãos de gesso. Depois quebre o branco com siena ou ocre bem diluído: num fundo médio fica mais fácil julgar claros e escuros.</dd>
+<dt>Ordem</dt><dd>Escuros finos primeiro, claros encorpados depois. No óleo, gordo sobre magro: cada camada com mais óleo que a de baixo.</dd>
+<dt>Para clarear</dt><dd>Branco, corrigindo a temperatura: ele apaga e esfria. Uma ponta de amarelo ou laranja devolve o calor.</dd>
+<dt>Ao secar</dt><dd>Acrílica escurece. O óleo quase não muda, mas os escuros podem ficar foscos; o verniz final devolve a profundidade.</dd>
+<dt>Cuidado</dt><dd>Sombra feita só com preto vira buraco. Escureça com a oposta, ou com ultramar e siena.</dd></dl></div>
+</div>
+</section>
+
+<style>
+.noite{background:#000;color:#fff;--t:#fff;--m:#c6c6c6}
+.quatro{display:grid;gap:36px 40px}@media(min-width:640px){.quatro{grid-template-columns:1fr 1fr}}@media(min-width:1080px){.quatro{grid-template-columns:repeat(4,1fr)}}
+.quatro .fita{height:72px;margin-bottom:12px}.quatro p{margin-top:6px}
+footer{border-top:1px solid #ffffff55;margin-top:clamp(40px,5vw,64px);padding-top:18px;font-size:15px;color:#c6c6c6}footer p+p{margin-top:8px}footer a{color:#fff}
+</style>
+<section class="band noite" id="exercicios">
+<div class="cab"><h2 id="s-quatro-exercicios-para-a-bancada">Quatro exercícios para a bancada</h2><p>As faixas são o resultado esperado, para comparar com o seu.</p></div>
+<div class="quatro">
+<div><div class="fita" id="f-x1"></div><h3 id="s-escala-de-valor">Escala de valor</h3><p>Nove quadrados do preto ao branco, em saltos iguais. Depois encaixe cada tubo seu no degrau certo, de olhos semicerrados.</p></div>
+<div><div class="fita" id="f-x2"></div><h3 id="s-um-tubo-tres-suportes">Um tubo, três suportes</h3><p>A mesma tinta em quatro diluições sobre madeira crua, papel e tela. Anote em qual delas os três empatam.</p></div>
+<div><div class="fita" id="f-x3"></div><h3 id="s-verde-de-quatro-jeitos">Verde de quatro jeitos</h3><p>Dois amarelos cruzados com dois azuis. Anote as partes no verso: a folha vira a sua tabela de misturas.</p></div>
+<div><div class="fita" id="f-x4"></div><h3 id="s-preto-sem-tubo-preto">Preto sem tubo preto</h3><p>Ultramar e siena queimada até não dar para dizer se é azul ou marrom. Clareie com branco e veja para que lado puxa.</p></div>
+</div>
+<footer><p>As cores são calculadas por um modelo óptico de tinta (Kubelka-Munk), com curvas aproximadas de pigmentos típicos. Ele acerta a direção da mistura; o tom exato depende da sua marca.</p>
+<p>Para conferir: <a href="https://justpaint.org/?p=15498">Golden, mudança de cor na acrílica</a>; <a href="https://www.dickblick.com/learning-resources/how-to/gouache-vs-watercolor/">Blick, guache e aquarela ao secar</a>; <a href="https://www.rit.edu/science/sites/rit.edu.science/files/2019-03/ArtistSpectralDatabase.pdf">Berns, medição de tintas artísticas</a>.</p></footer>
+</section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tubo" viewBox="0 0 54 86">
+<path fill="var(--k1)" d="M19 1H35V15H19Z"/><path fill="var(--k2)" d="M21 1H24V15H21Z"/><path fill="var(--k3)" d="M31 1H35V15H31Z"/>
+<path fill="#ececec" d="M20 15H34L46 25H8Z"/><path fill="#a8a8a8" d="M30 15H34L46 25H36Z"/>
+<path fill="var(--c)" d="M8 25H46L50 78H4Z"/><path fill="#fff" d="M6.6 43H47.4L48.6 59H5.4Z"/>
+<path fill="#000" opacity=".17" d="M38 25H46L50 78H40Z"/><path fill="#fff" opacity=".34" d="M11 25H16L13.5 78H8Z"/>
+<path fill="#b2b2b2" d="M3 77H51V85H3Z"/><path fill="#ececec" d="M3 77H51V78H3Z"/><path fill="#787878" d="M3 80H51V81H3ZM3 83H51V84H3Z"/>
+<g fill="none" stroke="#000" stroke-width="1.6"><path d="M22 46H32V56H22Z"/><path d="M22 46H32V56H22Z" fill="#000" fill-opacity="var(--o1)" stroke="none"/><path d="M32 46V56H22Z" fill="#000" fill-opacity="var(--o2)" stroke="none"/></g>
+</symbol></svg>
+
+<script>
+{
+/* ---------- tinta: Kubelka-Munk de 400 a 700 nm ---------- */
+const N=31,LAM=Array.from({length:N},(_,i)=>400+10*i);
+const E=(l,c,w)=>1/(1+Math.exp((l-c)/w)),G=(l,c,w)=>Math.exp(-(((l-c)/w)**2));
+// nome curto, nome, código, opacidade (0 transparente, 1 semi, 2 opaca), absorção K(l), espalhamento S
+const TUBOS={
+ branco:['Branco','branco de titânio','PW6',2,l=>.006+.5*E(l,408,5),12],
+ limao:['Limão','amarelo limão','PY3',1,l=>34*E(l,479,7)+.05,2.6],
+ cadmio:['Cádmio','amarelo de cádmio','PY35',2,l=>120*E(l,505,7)+.16,7],
+ verm:['Vermelho','vermelho de cádmio','PR108',2,l=>95*E(l,571,7)+.3,5],
+ mag:['Magenta','magenta','PR122',0,l=>17*G(l,548,38)+9*G(l,505,42)+2.4*G(l,425,48)+.16,.6],
+ ultra:['Ultramar','azul ultramar','PB29',0,l=>13*G(l,604,68)+4*G(l,525,40)+.5*G(l,415,40)+.3,.7],
+ ftalo:['Ftalo','azul ftalo','PB15:3',0,l=>34*G(l,620,52)+30*G(l,700,48)+3.4*G(l,545,36)+2.4*G(l,400,40)+.55,.65],
+ verde:['Verde','verde ftalo','PG7',0,l=>30*G(l,645,50)+22*G(l,705,42)+9*E(l,452,16)+1.05,.6],
+ ocre:['Ocre','ocre','PY43',2,l=>17*E(l,507,13)+1.9*E(l,568,12)+.85,4],
+ siena:['Siena','siena queimada','PBr7',1,l=>24*E(l,548,14)+4.2*E(l,578,12)+2.4,1.8],
+ sombra:['Sombra','sombra queimada','PBr7',1,l=>14*E(l,555,34)+8.5,1.7],
+ preto:['Preto','preto de marfim','PBk9',1,l=>26,.45]};
+const KK={};for(const k in TUBOS)KK[k]=LAM.map(TUBOS[k][4]);
+const D65=[82.75,91.49,93.43,86.68,104.87,117.01,117.81,114.86,115.92,108.81,109.35,107.8,104.79,107.69,104.41,104.05,100,96.33,95.79,88.69,90.01,89.6,87.7,83.29,83.7,80.03,80.21,82.28,78.28,69.72,71.61];
+const OBS=[[.0143,.0435,.1344,.2839,.3483,.3362,.2908,.1954,.0956,.032,.0049,.0093,.0633,.1655,.2904,.4334,.5945,.7621,.9163,1.0263,1.0622,1.0026,.8544,.6424,.4479,.2835,.1649,.0874,.0468,.0227,.0114],
+ [.0004,.0012,.004,.0116,.023,.038,.06,.091,.139,.208,.323,.503,.71,.862,.954,.995,.995,.952,.87,.757,.631,.503,.381,.265,.175,.107,.061,.032,.017,.0082,.0041],
+ [.0679,.2074,.6456,1.3856,1.7471,1.7721,1.6692,1.2876,.813,.4652,.272,.1582,.0782,.0422,.0203,.0087,.0039,.0021,.0017,.0011,.0008,.0003,.0002,.0001,0,0,0,0,0,0,0]];
+const soma=a=>a.reduce((p,q)=>p+q,0),NY=soma(D65.map((d,i)=>d*OBS[1][i])),PESO=OBS.map(o=>o.map((v,i)=>v*D65[i]/NY)),WP=PESO.map(soma);
+const mistura=r=>{let t=0,S=0;const K=new Float64Array(N);for(const k in r)t+=r[k];for(const k in r){const w=r[k]/t;S+=w*TUBOS[k][5];for(let i=0;i<N;i++)K[i]+=w*KK[k][i]}return{K,S}};
+// película de espessura x sobre fundo g: R = (1 - g*A) / (B - g)
+const filme=(m,x)=>{const A=new Float64Array(N),B=new Float64Array(N);for(let i=0;i<N;i++){const a=1+m.K[i]/m.S,b=Math.sqrt(a*a-1),z=b*m.S*x,c=z<1e-7?1e7:b/Math.tanh(z);A[i]=a-c;B[i]=a+c}return{A,B}};
+const M3=[[3.2405,-1.5371,-.4985],[-.9693,1.876,.0416],[.0556,-.204,1.0572]];
+const TG=Uint8Array.from({length:4097},(_,i)=>{const v=i/4096;return Math.round(255*(v<=.0031308?12.92*v:1.055*v**(1/2.4)-.055))}),gama=v=>TG[v<=0?0:v>=1?4096:v*4096+.5|0];
+const xyzR=(R,v)=>{let x=0,y=0,z=0;for(let i=0;i<N;i++){const r=v?.6*R[i]/(1-.4*R[i]):.02+.98*R[i];x+=PESO[0][i]*r;y+=PESO[1][i]*r;z+=PESO[2][i]*r}return[x,y,z]};
+const lin=c=>M3.map(m=>m[0]*c[0]+m[1]*c[1]+m[2]*c[2]),fl=t=>t>.008856?Math.cbrt(t):(903.3*t+16)/116;
+const GESSO=LAM.map(l=>.93-.04*E(l,425,12));
+const cor=(r,x=1,g=GESSO,v=0)=>{const f=filme(mistura(r),x),c=xyzR(Array.from(f.A,(a,i)=>(1-g[i]*a)/(f.B[i]-g[i])),v),[p,q,s]=c.map((t,i)=>fl(t/WP[i])),a=500*(p-q),b=200*(q-s);
+ return{css:'rgb('+lin(c).map(gama)+')',L:116*q-16,a,b,C:Math.hypot(a,b),h:(Math.atan2(b,a)*180/Math.PI+360)%360}};
+const dE=(p,q)=>Math.hypot(p.L-q.L,p.a-q.a,p.b-q.b);
+const nome0=({L,C,h})=>{
+ if(C<5||(C<9&&(L>88||L<33)))return L>90?'branco':L>70?'cinza claro':L>45?'cinza':L>33?'cinza escuro':'quase preto';
+ if(C<15)return L>84?(h<50||h>320?'branco-rosado':h<115?'branco-creme':h<200?'branco-esverdeado':'branco-azulado'):h<35||h>345?(L>50?'cinza-rosado':'marrom-acinzentado'):h<98?(L>66?'bege-acinzentado':'marrom-acinzentado'):h<215?'cinza-esverdeado':h<302?'cinza-azulado':'cinza-violáceo';
+ const t=L>66?' claro':L<33?' escuro':'';
+ if(h>=347||h<14)return L>62?'rosa'+(L>80?' claro':''):L>49&&C<52?(h<14&&h>1?'rosa-avermelhado':'rosa escuro'):L>38&&C>42?'magenta':L>32&&C>34?'carmim':'vinho';
+ if(h<27)return L>58?'rosa'+(L>80?' claro':''):C>46?'carmim':L>40?'terracota':'marrom-avermelhado';
+ if(h<46)return C<24&&L>50?'marrom-rosado':L>64?(L>82?'rosa claro':'salmão'):C>50?(h>36&&L>49?'vermelho-alaranjado':'vermelho'):C>30&&L>42?'terracota':'marrom-avermelhado';
+ if(h<66)return C>50&&L>50?'laranja'+(L>78?' claro':''):L>76?'pêssego':C>36&&L>40?'laranja-queimado':'marrom'+(L<36?' escuro':L>58?' claro':'');
+ if(h<81)return C>66&&L>68?'amarelo-alaranjado':L>78?'bege':L>50?'ocre':'marrom'+(L<36?' escuro':'');
+ if(h<97)return C>56&&L>72?'amarelo':L>80?'creme':L>58?(C>38?'mostarda':'cáqui'):'oliva'+(L<36?' escuro':'');
+ if(h<104&&C>56&&L>80)return'amarelo-limão';
+ if(h<124)return C>44&&L>66?'amarelo-esverdeado':L>84?'creme-esverdeado':'verde-oliva'+(L<36?' escuro':'');
+ if(h<172)return'verde'+t;if(h<205)return'verde-azulado'+t;if(h<218)return'turquesa'+t;if(h<250&&L>62)return'azul-celeste';if(h<236)return'turquesa'+t;
+ if(h<297)return'azul'+t;if(h<311)return(L>58?'lilás':'azul-violeta')+(L<33?' escuro':L>80?' claro':'');
+ if(h<334)return L>64?'lilás'+(L>80?' claro':''):'violeta'+(L<33?' escuro':'');return L>60?'rosa-arroxeado':'púrpura'};
+const nome=c=>{let n=nome0(c);if(c.C<27)n=n.replace(/^(azul|verde|violeta|turquesa|azul-violeta)(?= |$)/,'$1-acinzentado');return c.C>64&&/^(azul|verde|vermelho|laranja|magenta|azul-violeta)( escuro)?$/.test(n)?n.replace(' escuro','')+' vivo':n};
+
+/* ---------- textura e pincelada ---------- */
+const RN=new Float32Array(65536);{let s=7;for(let i=0;i<65536;i++){let t=s=(s+0x6D2B79F5)|0;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);RN[i]=((t^t>>>14)>>>0)/4294967296}}
+const h2=(x,y)=>RN[(x*73+y*179+((x*y)&255)*31)&65535];
+const nz=(x,y)=>{const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u*=u*(3-2*u);v*=v*(3-2*v);const a=h2(i,j),b=h2(i+1,j),c=h2(i,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+h2(i+1,j+1))*u*v};
+const cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,PI=Math.PI;
+const TEX=[
+ (u,v,w,h)=>{const q=(Math.hypot(u-w*.4,(v-h*1.25)*.115)+26*nz(u*.011+3,v*.0042)+5*nz(u*.05,v*.012+9))/13.5,f=q-Math.floor(q),veio=f<.86?(f/.86)**3.2:1-(f-.86)/.14;
+  return cl(1.06-.62*veio*(.55+.45*nz(Math.floor(q)*1.7,2))-.26*(nz(u*1.25,v*.022)*.6+nz(u*2.6+50,v*.05)*.4)-(nz(u*1.6+9,v*.07)>.86?.16:0)+.1*(nz(u*.008,v*.006)-.5))},
+ (u,v)=>{const H=(x,y)=>nz(x*.19,y*.19)*.62+nz(x*.43+7,y*.43)*.38;return cl(.62+(H(u,v)-H(u+1.5,v+1.5))*1.7)},
+ (u,v)=>{const a=u/4.4+.1*nz(u*.05,v*.02),b=v/4.4+.1*nz(u*.02+5,v*.05),i=Math.floor(a),j=Math.floor(b),x=a-i,y=b-j,px=Math.sin(PI*x),py=Math.sin(PI*y),o=(i+j)&1;
+  return cl(.16+.62*(o?py*(.62+.38*px)+.2*(.5-y):px*(.62+.38*py)+.2*(.5-x))+.34*((o?nz(u*.035,j*3.1):nz(i*3.1+40,v*.035))-.4))}];
+const NT=24,NH=48,NR=5; // tons do fundo, espessuras, níveis de relevo
+const cerda=(X,Y)=>nz(X*.0045+20,Y*.55)*.6+nz(X*.013+80,Y*1.3)*.4;
+// carga de tinta da pincelada em (X,Y), num quadro W x H
+const carga=(X,Y,W,yc,hh)=>{const d=(Y+6*nz(X*.006,1)+3*nz(X*.02,7)-4-yc)/hh;if(d>1.25||d<-1.25)return[0,0,0];const b=cerda(X,Y),fr=Math.min(150,W*.17);
+ const m=cl((1-Math.abs(d)+(b-.5)*.2)/.07)*cl((X-W*.022-Math.min(46,W*.06)*b)/9)*cl((W-X-W*.012-fr*b**1.5)/14);return[m,b,d]};
+const indice=(k,b,t,h,r)=>((((k*2+b)*NT+t)*NH+h)*NR+r);
+const FUNDO=[LAM.map(l=>.16+.6/(1+Math.exp(-(l-535)/52))),LAM.map(l=>.9-.03*E(l,430,20)),LAM.map(l=>.27+.3/(1+Math.exp(-(l-520)/60)))];
+const sienaBase=()=>{const f=filme(mistura({siena:3,sombra:1}),.03);return LAM.map((_,i)=>(1-GESSO[i]*f.A[i])/(f.B[i]-GESSO[i]))};
+const SB=sienaBase();
+const tabela=(rec,x,base,v)=>{ // cor de cada combinação suporte/base/tom/espessura/relevo
+ const out=new Uint32Array(6*NT*NH*NR),m=mistura(rec),F=[],R=new Float64Array(N),fo=Math.min(1,x/.4)*.16;
+ for(let h=0;h<NH;h++)F.push(filme(m,x*1.4*h/(NH-1)+1e-6));
+ for(let k=0;k<3;k++)for(let b=0;b<2;b++)for(let t=0;t<NT;t++){const q=t/(NT-1),B=b&&base,s=B?(base==2?SB:GESSO):FUNDO[k],g=s.map((r,i)=>B?r*(k==2?.86+.15*q:.93+.08*q):k==0?r*(.4+i/300)*(1-q)+r*1.1*q:k==1?r*(.8+.25*q):r*(.42+.92*q));
+  for(let h=0;h<NH;h++){const f=F[h];for(let i=0;i<N;i++)R[i]=(1-g[i]*f.A[i])/(f.B[i]-g[i]);const c=lin(xyzR(R,v));
+   for(let r=0;r<NR;r++){const z=h?1+(r-2)/2*fo:1;out[indice(k,b,t,h,r)]=0xff000000|gama(c[2]*z)<<16|gama(c[1]*z)<<8|gama(c[0]*z)}}}
+ return out};
+const pinta=(cv,idx,T)=>{const c=cv.getContext('2d'),im=c.createImageData(cv.width,cv.height),o=new Uint32Array(im.data.buffer);for(let i=0;i<o.length;i++)o[i]=idx[i]==65535?0:T[idx[i]];c.putImageData(im,0,0)};
+const relevo=(X,Y)=>Math.round(cl((cerda(X,Y+.8)-cerda(X,Y-.8))*3.4,-1,1)*2)+2;
+const gera=(W,H,e)=>{const w=Math.round(W*e),h=Math.round(H*e),idx=new Uint16Array(w*h).fill(65535),vao=6,pw=(W-2*vao)/3;
+ for(let k=0;k<3;k++){const x0=k*(pw+vao),a=Math.round(x0*e),z=Math.round((x0+pw)*e);
+  for(let y=0;y<h;y++){const Y=y/e;for(let x=a;x<z;x++){const X=x/e,t=TEX[k](X-x0,Y,pw,H),[m,b,d]=carga(X,Y,W,H*.6,H*.235);
+   let c=0,r=2;if(m>0){c=m*(.42+.85*b+.18*(nz(X*.03,Y*.03)-.5))*(k==0?1.12-.25*t:k==1?1.43-.5*t:1.32-.62*t);if(k==1&&1-Math.abs(d)<.1)c*=1.35;r=relevo(X,Y)}
+   const u=Math.abs(Y-H*.6+3*nz(X*.01,30))/(H*.33),bs=u<1.15&&1-u+(nz(X*.004,Y*.4+300)-.5)*.16>.02?1:0,q=Math.round(cl(c/1.4)*(NH-1));
+   idx[y*w+x]=indice(k,bs,Math.round(t*(NT-1)),q,q?r:2)}}}
+ return{idx,w,h}};
+
+/* ---------- roda e harmonias ---------- */
+const RODA=[['amarelo',{limao:8,cadmio:1}],['amarelo-alaranjado',{cadmio:1}],['laranja',{cadmio:5,verm:1}],['vermelho-alaranjado',{verm:2,cadmio:1}],['vermelho',{verm:1,mag:2}],['vermelho-violeta',{mag:8,branco:1}],['violeta',{mag:3,ultra:2,branco:1}],['azul-violeta',{ultra:6,mag:1,branco:1}],['azul',{ultra:6,ftalo:2,branco:1}],['azul-esverdeado',{ftalo:6,limao:1,branco:2}],['verde',{limao:5,ftalo:1}],['amarelo-esverdeado',{limao:18,ftalo:1}]];
+const op=i=>(i+6)%12,W1={branco:1};
+const junta=(...a)=>{const o={};for(const[r,w]of a){const t=soma(Object.values(r));for(const k in r)o[k]=(o[k]||0)+r[k]/t*w}return o};
+const quebra=(i,alvo)=>{const r=RODA[i][1],c0=cor(r);let m=[1e9,r,0];for(let n=2;n<=60;n++){const j=junta([r,n],[RODA[op(i)][1],1]),c=cor(j);if(Math.abs((c.h-c0.h+540)%360-180)>45)continue;const e=Math.abs(c.C/c0.C-alvo);if(e<m[0])m=[e,j,n]}return m};
+const QUEBRA=RODA.map((_,i)=>quebra(i,.55));
+const ESQ={analogas:['Análogas',[0,11,1],'Vizinhas na roda. Calmas e fáceis de unir; varie bem o valor para não ficarem mornas.'],
+ complementares:['Complementares',[0,0,6],'Opostas na roda, o maior contraste de matiz. Deixe uma dominar e use a outra em pouca área.'],
+ divididas:['Divididas',[0,5,7],'A dominante e as duas vizinhas da oposta. Quase o mesmo contraste, com menos briga.'],
+ triade:['Tríade',[0,4,8],'Três a distâncias iguais. Viva: apague duas e deixe só uma pura.'],
+ tetrade:['Tétrade',[0,2,6,8],'Dois pares de opostas. Rica e difícil: sem uma cor no comando, nenhuma se destaca.']};
+const FAM={prim:['Primárias',[0,4,8],'Amarelo, vermelho e azul, na roda tradicional. As outras nove saem delas; elas, de nenhuma.'],
+ sec:['Secundárias',[2,6,10],'Laranja, violeta e verde. Cada uma junta duas primárias.'],
+ ter:['Terciárias',[1,3,5,7,9,11],'As seis do meio: uma primária com a secundária vizinha.'],
+ que:['Quentes',[0,1,2,3,4,5],'Do amarelo ao vermelho-violeta. Tendem a avançar: parecem mais perto de quem olha.'],
+ fri:['Frias',[6,7,8,9,10,11],'Do violeta ao amarelo-esverdeado. Tendem a recuar: servem ao fundo e à distância.']};
+const paleta=(k,s,fria)=>{const h=ESQ[s][1].map(d=>(k+d)%12),[D,S,A,Z=A]=h,r=i=>RODA[i][1],n=QUEBRA[D][1],luz=fria?{ftalo:1,branco:12}:{cadmio:3,verm:1,branco:40};
+ const som=(R,i,w=1)=>junta([R,5],...(fria?[[r(op(i)),.5*w],[{siena:1},1.5*w]]:[[{ultra:1},2*w],[{siena:1},w]])),cla=(R,w)=>junta([R,1],[W1,w],[luz,w*.6]);
+ return{pl:cla(n,3.4),p:junta([n,1],[W1,1.5]),ps:som(junta([n,1],[W1,1]),D,.35),ml:cla(n,.7),m:junta([n,1],[W1,.18]),ms:som(n,D,.7),mf:som(n,D,1.5),
+  jl:cla(r(S),.5),j:r(S),js:som(r(S),S,1.3),jd:som(r(S),S,3.5),cl:cla(r(S),4.5),c:cla(r(S),1.8),cs:som(junta([r(S),1],[W1,.9]),S,.6),
+  fl:cla(r(A),.45),f:r(A),fs:som(r(A),A,.8),gl:cla(r(Z),.45),g:r(Z),gs:som(r(Z),Z,.8)}};
+const CENA=`<svg viewBox="0 0 640 440" role="img" aria-label="Natureza-morta com jarro, pano e frutas pintada com a harmonia escolhida"><clipPath id="cj"><path id="pj" d="M212 344C158 318 146 246 178 200C197 174 210 156 208 118L204 88C230 78 292 78 318 88L314 118C312 156 326 174 344 200C378 246 366 318 310 344C286 354 236 354 212 344Z"/></clipPath><clipPath id="c1"><circle cx="452" cy="316" r="54"/></clipPath><clipPath id="c2"><circle cx="540" cy="346" r="42"/></clipPath><clipPath id="c3"><path id="pl" d="M64 370C66 364 72 362 77 356C90 336 116 330 138 337C156 343 164 351 171 357C179 357 184 363 183 369C178 374 171 375 164 381C150 393 122 398 100 392C86 388 77 380 71 375C66 376 63 374 64 370Z"/></clipPath>
+<path fill="var(--p1)" d="M0 0H640V290H0Z"/><path fill="var(--pl)" d="M0 0H470C420 90 330 200 236 290H0Z"/><path fill="var(--ps)" d="M640 0V290H392C420 232 470 176 480 120C486 78 540 30 560 0Z"/>
+<path fill="var(--m1)" d="M0 282H640V440H0Z"/><path fill="var(--ml)" d="M0 282H250C210 320 120 380 20 412H0Z"/><path fill="var(--mf)" d="M0 412H640V440H0Z"/><path fill="var(--ms)" d="M300 336C380 318 520 326 640 306V352C560 372 380 372 300 358Z"/>
+<path fill="var(--c1)" d="M150 330C230 306 350 310 396 330C420 344 424 372 408 390C398 404 402 424 396 440H232C224 420 214 404 192 392C160 376 128 344 150 330Z"/><path fill="var(--cl)" d="M150 330C190 316 230 314 262 318C246 346 236 380 250 440H232C224 420 214 404 192 392C160 376 128 344 150 330Z"/><path fill="var(--cs)" d="M300 352C340 366 384 356 412 344C424 360 420 378 408 390C398 404 402 424 396 440H362C366 412 350 384 300 352ZM276 380C284 400 284 420 280 440H300C302 416 294 396 276 380Z"/>
+<path fill="var(--js)" d="M314 104C372 92 402 138 388 192C378 230 358 252 342 258L336 236C352 228 364 208 370 184C378 150 356 118 312 130Z"/><path fill="var(--j1)" d="M314 104C360 96 390 122 390 164C380 132 356 116 313 122Z"/><use href="#pj" fill="var(--j1)"/>
+<g clip-path="url(#cj)"><path fill="var(--js)" d="M292 70C286 150 318 190 320 250C322 306 296 336 250 356H400V70Z"/><path fill="var(--jl)" d="M186 60H226C230 130 212 170 196 204C176 246 180 300 214 350H120V60Z"/></g><path fill="var(--j1)" d="M204 88L178 78C186 100 196 112 209 124Z"/><path fill="var(--jd)" d="M206 88C232 77 290 77 316 88C290 99 232 99 206 88Z"/>
+<circle fill="var(--f1)" cx="452" cy="316" r="54"/><g clip-path="url(#c1)"><path fill="var(--fs)" d="M500 250C510 310 470 356 404 360L440 390H530V250Z"/><path fill="var(--fl)" d="M396 300C404 268 436 258 462 268C436 276 420 296 418 326C404 330 396 320 396 300Z"/></g><path fill="none" stroke="var(--mf)" stroke-width="5" stroke-linecap="round" d="M454 270C456 258 462 250 472 246"/>
+<circle fill="var(--f1)" cx="540" cy="346" r="42"/><g clip-path="url(#c2)"><path fill="var(--fs)" d="M576 294C584 344 552 372 502 376L530 400H600V294Z"/><path fill="var(--fl)" d="M498 334C504 308 530 300 548 308C530 316 518 332 516 354C504 356 496 350 498 334Z"/></g>
+<use href="#pl" fill="var(--g1)"/><g clip-path="url(#c3)"><path fill="var(--gs)" d="M66 378C100 390 140 376 186 352V400H66Z"/><path fill="var(--gl)" d="M80 366C84 348 106 338 130 340C112 346 100 356 98 370Z"/></g></svg>`;
+
+/* ---------- página ---------- */
+const $=i=>document.getElementById(i),ORD=Object.keys(TUBOS),RAIZ=document.documentElement.style;
+const st={p:'ultra',pm:null,x:25,b:0,v:0,m:{limao:3,ftalo:1},u:[],k:8,s:'complementares',q:0,g:0,c:'matiz'};
+const CH='cor-pintura-1',salva=()=>{try{localStorage.setItem(CH,JSON.stringify(st))}catch{}};
+const rec=r=>{const a=ORD.filter(k=>r[k]).sort((p,q)=>r[q]-r[p]).map((k,i)=>r[k]+(i?'':r[k]>1?' partes':' parte')+' de '+TUBOS[k][1]);return a.length>1?a.slice(0,-1).join(', ')+' e '+a[a.length-1]:a[0]||''},Cap=s=>s[0].toUpperCase()+s.slice(1);
+const tubo=(k,extra='')=>{const o=TUBOS[k][3];return`<button data-k="${k}" title="${Cap(TUBOS[k][1])}"><svg viewBox="0 0 54 86" style="--c:${cor({[k]:1}).css};--o1:${o==2?1:0};--o2:${o?1:0}" aria-hidden="true"><use href="#tubo"/></svg>${TUBOS[k][0]}${extra}</button>`};
+
+// faixas: n passos com a mesma distância visual entre si
+const passos=(f,n=9)=>{const M=90,P=Array.from({length:M+1},(_,i)=>f(i/M)),d=[0];for(let i=1;i<=M;i++)d.push(d[i-1]+dE(P[i],P[i-1]));return Array.from({length:n},(_,j)=>{const a=d[M]*j/(n-1);let i=d.findIndex(v=>v>=a-1e-9);return P[i<0?M:i]})};
+const fita=(id,cs)=>{$(id).innerHTML=cs.map(c=>`<i style="background:${c.css}"></i>`).join('')};
+const ent=(a,b,w)=>p=>cor({[a]:(1-p)||1e-9,[b]:p*p||1e-9,...(w?{branco:w}:{})});
+const lar=RODA[2][1];
+fita('f-matiz',RODA.map(r=>cor(r[1])));
+fita('f-valor',passos(p=>p<.5?cor(junta([{preto:1},3*((.5-p)/.5)**2.4],[lar,1])):cor(junta([lar,1],[W1,60*((p-.5)/.5)**3.4])),11));
+fita('f-satur',passos(p=>cor(junta([{verm:1},1],[{verde:1},p*p*3.6],[W1,p*p*2.4])),9));
+fita('f-c1',passos(p=>cor({verm:1,branco:p**3*22})));
+fita('f-c2',passos(p=>cor({verm:1-p*.985,cadmio:p})));
+fita('f-c3',passos(p=>cor({verm:1},10**(-p*2.7))));
+fita('f-e1',passos(p=>cor({limao:1,preto:p*p*.5})));
+fita('f-e2',passos(p=>cor(junta([{limao:1},1],[RODA[6][1],p*p*.8]))));
+fita('f-e3',passos(p=>cor({limao:1,siena:p*p*1.6})));
+fita('f-x1',passos(p=>cor({branco:p**2.6+1e-6,preto:(1-p)+1e-6})));
+fita('f-x2',[.02,.06,.2,1].map(x=>cor({ultra:1},x)));
+fita('f-x3',[{limao:4,ftalo:1},{cadmio:4,ftalo:1},{limao:3,ultra:1},{cadmio:3,ultra:2}].map(r=>cor(r)));
+fita('f-x4',passos(p=>cor(junta([{ultra:5,siena:2},1],[W1,p**3*14])),7));
+
+const PARES=[['Verde','Limão e ftalo já pendem para o verde. Cádmio e ultramar puxam para o vermelho, e o verde vira oliva.',['limao','ftalo'],['cadmio','ultra']],
+ ['Laranja','Cádmio e vermelho pendem um para o outro. Limão e magenta carregam um pouco de azul e seguram o laranja.',['cadmio','verm',0,'amarelo e vermelho de cádmio'],['limao','mag']],
+ ['Violeta','Magenta e ultramar se encontram no violeta. Vermelho de cádmio e ftalo carregam amarelo, e o violeta vira marrom.',['mag','ultra',.35],['verm','ftalo',.12]]];
+$('pares').innerHTML=PARES.map(([n,t,a,b],i)=>`<div><h3>${n}</h3><p>${t}</p>${[a,b].map((p,j)=>`<figure><figcaption><b>${j?'Apagado':'Vivo'}:</b> ${p[3]||TUBOS[p[0]][1]+' com '+TUBOS[p[1]][1]}</figcaption><div class="fita" id="f-p${i}${j}"></div></figure>`).join('')}</div>`).join('');
+PARES.forEach((q,i)=>[q[2],q[3]].forEach((p,j)=>fita(`f-p${i}${j}`,Array.from({length:9},(_,n)=>{const f=ent(p[0],p[1],p[2]);return f(n/8)}))));
+
+// máscara de pincel usada em todas as faixas
+{const w=700,h=60,c=document.createElement('canvas'),d=document.createElement('canvas');c.width=d.width=w;c.height=d.height=h;const x=c.getContext('2d'),y=d.getContext('2d'),A=x.createImageData(w,h),B=y.createImageData(w,h);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const b=cerda(i*.9+400,j*1.1+500),p=(j*w+i)*4,e=1-Math.abs(j-h/2+.5+2.5*(nz(i*.012,4)-.5))/(h/2),m=cl((e+(b-.62)*.16)/.05)*cl((i-1-11*b)/4)*cl((w-i-1-17*b**1.4)/5);A.data[p+3]=255*m;
+  const r=(cerda(i*.9+400,(j+.9)*1.1+500)-cerda(i*.9+400,(j-.9)*1.1+500))*2.2;B.data[p]=B.data[p+1]=B.data[p+2]=r>0?255:0;B.data[p+3]=r>0?cl(r*62,0,58):cl(-r*34,0,30)}
+ x.putImageData(A,0,0);y.putImageData(B,0,0);RAIZ.setProperty('--esc',`url(${c.toDataURL()})`);RAIZ.setProperty('--ced',`url(${d.toDataURL()})`)}
+
+// 1. suportes
+$('tb').innerHTML=ORD.map(k=>tubo(k)).join('');
+const cv=$('cv'),receita=()=>st.p=='mist'&&st.pm?st.pm:{[TUBOS[st.p]?st.p:'ultra']:1},espess=()=>.018*70**(st.x/100);
+let quadro=null,pend=0;
+const SIMB=[0,1,2].map(i=>`<svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true" style="vertical-align:-1.5px"><path d="M1.5 1.5H13.5V13.5H1.5Z" fill="${i==2?'currentColor':'none'}" stroke="currentColor" stroke-width="2"/>${i==1?'<path d="M13.5 1.5V13.5H1.5Z" fill="currentColor"/>':''}</svg>`),OPAC=['transparente','semitransparente','opaca'];
+const suportes=()=>{pend=0;const r=receita(),x=espess(),cheia=x*.95;
+ if(quadro)pinta(cv,quadro.idx,tabela(r,x,st.b,st.v));
+ const g=k=>st.b?(st.b==2?SB:GESSO):FUNDO[k].map(v=>v*[.9,.95,.93][k]),cs=[0,1,2].map(k=>cor(r,cheia,g(k),st.v)),D=Math.max(dE(cs[0],cs[1]),dE(cs[1],cs[2]),dE(cs[0],cs[2]));
+ [...$('lidos').children].forEach((e,i)=>{e.style.setProperty('--c',cs[i].css);const n=nome(cs[i]),s=e.firstChild;if(s.textContent!=n)s.textContent=n});
+ RAIZ.setProperty('--grad','linear-gradient(90deg,'+Array.from({length:9},(_,i)=>cor(r,.018*70**(i/8)).css)+')');
+ for(const b of $('tb').children)b.setAttribute('aria-pressed',b.dataset.k==st.p);
+ const t=TUBOS[st.p];$('qual').textContent=t?Cap(t[1]):'Sua mistura:';$('tipo').innerHTML=t?`(${t[2]}), ${SIMB[t[3]]} ${OPAC[t[3]]}`:rec(r);
+ let f=st.b==1?'A base branca iguala a partida: os três suportes devolvem a mesma luz e só a textura muda.'
+  :st.b==2?(dE(cs[1],cor(r,cheia,GESSO,st.v))>9?'A siena aparece por baixo e aquece as três por igual. É a imprimatura, comum em tela.':'A camada já cobriu a siena: ela só sobrevive nas falhas da pincelada.')
+  :D>=20?'Nesta camada o fundo passa, e cada suporte entra na mistura.':D>=8?'Os três já se aproximam, mas madeira e linho ainda puxam a cor.':'Nesta carga a tinta cobre o fundo: madeira, papel e tela quase empatam.';
+ if(st.v)f+=' O verniz escurece e satura tudo, inclusive a madeira nua.';if($('fala').textContent!=f)$('fala').textContent=f;
+ for(const b of $('base').children)b.setAttribute('aria-pressed',b.dataset.v==st.b);$('verniz').setAttribute('aria-pressed',!!st.v);$('carga').value=st.x;salva()};
+const pede=()=>{if(!pend)pend=requestAnimationFrame(suportes)};
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b){st.p=b.dataset.k;pede()}};
+$('carga').oninput=e=>{st.x=+e.target.value;pede()};
+$('base').onclick=e=>{const b=e.target.closest('button');if(b){st.b=+b.dataset.v;pede()}};
+$('verniz').onclick=()=>{st.v=st.v?0:1;pede()};
+let largura=0,espera=0;
+const mede=()=>{const W=$('quadro').clientWidth,H=$('quadro').clientHeight;if(!W||W==largura)return;largura=W;const e=Math.min(2,window.devicePixelRatio||1,Math.sqrt(9e5/(W*H)));quadro=gera(W,H,e);cv.width=quadro.w;cv.height=quadro.h;suportes();$('quadro').classList.add('ok')};
+const obsQ=new ResizeObserver(()=>{clearTimeout(espera);espera=setTimeout(mede,largura?160:0)});
+
+// 2. misturador
+const PRONTAS=[['Verde-oliva',{cadmio:1,ultra:2}],['Turquesa',{ftalo:1,verde:1,branco:5}],['Lilás',{mag:2,ultra:2,branco:5}],['Terracota',{siena:8,verm:1,branco:3}],['Preto sem preto',{ultra:5,siena:2}],['Pele clara',{branco:24,ocre:5,siena:2}],['Pele média',{branco:4,ocre:4,siena:2}],['Pele escura',{siena:6,ocre:2,ultra:2}]];
+$('prontas').innerHTML=PRONTAS.map(([n,r],i)=>`<button data-i="${i}"><i style="--c:${cor(r).css}"></i>${n}</button>`).join('');
+const BLOB='M62 178C54 142 90 116 128 112C150 98 186 104 214 100C256 92 316 104 334 140C352 162 344 200 318 215C296 236 258 233 232 242C196 254 150 248 122 235C88 227 68 208 62 178Z';
+const mist=()=>{const ks=ORD.filter(k=>st.m[k]),tot=soma(ks.map(k=>st.m[k]));
+ $('tm').innerHTML=ORD.map(k=>tubo(k,st.m[k]?`<em>${st.m[k]}<span class="vh"> partes</span></em>`:'')).join('');
+ $('desfaz').disabled=!st.u.length;$('limpa').disabled=$('testa').disabled=!tot;
+ if(!tot){$('poca').innerHTML=`<path d="${BLOB}" fill="none" stroke="var(--r)" stroke-width="3" stroke-dasharray="9 8"/>`;$('mnome').textContent='Paleta limpa';$('mrec').textContent='Toque num tubo para começar.';for(const i of['mv','ms'])$(i).style.setProperty('--w','0%');$('mvn').textContent=$('msn').textContent='0';$('mdica').textContent='';salva();return}
+ const c=cor(st.m),esc=.74+.26*Math.min(1,tot/9),n=ks.length,ps=Math.min(74,340/n);
+ const ds=ks.map((k,i)=>({c:cor({[k]:1}),q:st.m[k],x:200+(i-(n-1)/2)*ps,r:Math.min(ps/2-3,13+5*Math.sqrt(st.m[k]))}));
+ $('poca').innerHTML=`<g style="transform:scale(${esc})"><path d="${BLOB}" transform="translate(3 9)" fill="#000" opacity=".3"/></g>`
+  +ds.map(d=>{const t=200+(d.x-200)*.5*esc;return`<path d="M${d.x} 40C${d.x} 84 ${t} 92 ${t} 150" fill="none" stroke="${d.c.css}" stroke-width="${d.r*.95}" stroke-linecap="round"/>`}).join('')
+  +`<g style="transform:scale(${esc})"><path d="${BLOB}" fill="${c.css}"/><path d="M336 176C322 214 262 218 210 222C150 226 96 222 66 192C76 214 92 228 122 235C150 248 196 254 232 242C258 233 296 236 318 215C334 206 340 192 336 176Z" fill="#000" opacity=".16"/><g fill="none" stroke-linecap="round"><path d="M104 184C112 148 176 134 226 142C276 146 304 164 288 186C268 208 206 210 170 202C140 194 150 172 186 168C214 166 238 172 244 182" stroke="#000" stroke-width="7" opacity=".12"/><path d="M102 180C110 143 176 129 226 137C278 141 306 160 291 182" stroke="#fff" stroke-width="4" opacity=".34"/><path d="M160 184C152 170 178 162 204 163" stroke="#fff" stroke-width="3" opacity=".3"/></g></g>`
+  +ds.map(d=>`<ellipse cx="${d.x}" cy="40" rx="${d.r}" ry="${d.r*.88}" fill="${d.c.css}"/><path d="M${d.x-d.r*.6} ${40-d.r*.3}Q${d.x-d.r*.3} ${40-d.r*.72} ${d.x+d.r*.2} ${40-d.r*.66}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/><text x="${d.x}" y="47" fill="${d.c.L>58?'#000':'#fff'}">${d.q}</text>`).join('');
+ $('mnome').textContent=nome(c);$('mrec').textContent=rec(st.m);$('mv').style.setProperty('--w',c.L+'%');$('ms').style.setProperty('--w',Math.min(100,c.C)+'%');$('mvn').textContent=Math.round(c.L);$('msn').textContent=Math.round(c.C);
+ const am=st.m.limao||st.m.cadmio,ft=(st.m.ftalo||0)+(st.m.verde||0);
+ $('mdica').textContent=n==1?'Um tubo só, direto da bisnaga.':st.m.preto&&am&&c.h>88&&c.h<125?'Preto com amarelo esverdeia. Para uma sombra quente, troque o preto por siena.':c.C<11&&c.L<34&&!st.m.preto?'Escuro neutro sem tubo preto. Combina melhor com o resto da paleta do que o preto puro.':n>3&&c.C<24?'Muitos tubos na mesma mistura caminham para o cinza. Tente chegar aqui com dois ou três.':ft/tot>.3&&n>1&&!st.m.branco?'O ftalo tomou conta. Tente uma parte dele para cinco ou mais das outras.':st.m.branco&&c.L>70&&c.C<30?'O branco clareou e apagou. Uma ponta da cor pura devolve a vida.':c.C>52?'Mistura viva: os tubos pendem um para o outro.':c.C<18?'Quase neutra: há um pouco das três primárias aqui dentro.':'Saturação média, boa para áreas grandes.';
+ salva()};
+const muda=(m,limpaU)=>{st.u.push(st.m);if(st.u.length>40)st.u.shift();st.m=m;mist()};
+$('tm').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;muda({...st.m,[k]:(st.m[k]||0)+1});$('tm').querySelector(`[data-k=${k}]`).focus({preventScroll:true})};
+$('prontas').onclick=e=>{const b=e.target.closest('button');if(b)muda({...PRONTAS[b.dataset.i][1]})};
+$('desfaz').onclick=()=>{if(st.u.length){st.m=st.u.pop();mist()}};$('limpa').onclick=()=>muda({});
+const vai=id=>$(id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('testa').onclick=()=>{st.pm={...st.m};st.p='mist';suportes();vai('suportes')};
+
+// 3. harmonias
+const P2=(r,g)=>{const a=(g-90)*PI/180;return(r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1)};
+const arco=(a,b,i)=>{const p=.9*150/a,q=.9*150/b,x=i*30-15,y=i*30+15;return`M${P2(a,x+p)}A${a} ${a} 0 0 1 ${P2(a,y-p)}L${P2(b,y-q)}A${b} ${b} 0 0 0 ${P2(b,x+q)}Z`};
+$('esquemas').innerHTML=Object.keys(ESQ).map(k=>`<button data-k="${k}">${ESQ[k][0]}</button>`).join('');
+$('roda').innerHTML=RODA.map(([n,r],i)=>`<g tabindex="0" role="button" data-i="${i}" aria-label="${n}">`+[[194,136,r],[132,94,junta([r,1],[W1,1])],[90,54,junta([QUEBRA[i][1],1],[W1,.35])]].map(([a,b,c])=>`<path d="${arco(a,b,i)}" fill="${cor(c).css}"/>`).join('')+'</g>').join('')+'<g id="liga2" style="pointer-events:none"></g>';
+$('familias').innerHTML=Object.keys(FAM).map(k=>`<button data-k="${k}">${FAM[k][0]}</button>`).join('');
+let fam='';
+$('cena').innerHTML=CENA;const svgC=$('cena').firstChild,MAPA={p:'p1',m:'m1',c:'c1',j:'j1',f:'f1',g:'g1'};
+const harmonia=()=>{const h=ESQ[st.s][1].map(d=>(st.k+d)%12),P=paleta(st.k,st.s,st.q),un=[...new Set(h)];
+ for(const k in P){const c=cor(P[k]);let t=c.css;if(st.g){const y=gama(((c.L+16)/116)**3);t=`rgb(${y},${y},${y})`}svgC.style.setProperty('--'+(MAPA[k]||k),t)}
+ const an=st.s=='analogas',pts=(an?[h[1],h[0],h[2]]:un).map(i=>P2(165,i*30)),fim=pts.length>2&&!an?'Z':'';
+ $('liga2').innerHTML=`<path d="M${pts.join('L')}${fim}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M${pts.join('L')}${fim}" fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round"/>`+un.map((i,n)=>{const[x,y]=P2(165,i*30).split(' ');return`<circle cx="${x}" cy="${y}" r="${n?9:15}" fill="${n?'#fff':cor(RODA[i][1]).css}" stroke="#000" stroke-width="3"/>${n?'':`<circle cx="${x}" cy="${y}" r="18.5" fill="none" stroke="#fff" stroke-width="4"/>`}`}).join('');
+ [...$('roda').querySelectorAll('[data-i]')].forEach((g,i)=>{g.setAttribute('aria-pressed',i==st.k);g.style.opacity=!fam||FAM[fam][1].includes(i)?1:.13});$('liga2').style.display=fam?'none':'';
+ for(const b of $('familias').children)b.setAttribute('aria-pressed',b.dataset.k==fam);$('fam').textContent=fam?FAM[fam][2]:'Famílias: toque para acender cada uma na roda.';
+ for(const b of $('esquemas').children)b.setAttribute('aria-pressed',b.dataset.k==st.s);$('esq').textContent=ESQ[st.s][2];
+ for(const b of $('luz').children)b.setAttribute('aria-pressed',b.dataset.v==st.q);$('cinza').setAttribute('aria-pressed',!!st.g);
+ const dl=Math.abs(cor(P.f).L-cor(P.m).L);
+ $('cenanota').textContent=st.g?(dl<10?'Sem matiz, a fruta some na mesa: hoje ela depende só da cor. Clareie ou escureça uma das duas.':'Sem matiz, a fruta ainda se separa da mesa. A pintura se sustenta pelo valor.'):st.q?'Luz fria pede sombra quente: os escuros desta cena levam siena e a cor oposta.':'Luz quente pede sombra fria: os escuros desta cena levam ultramar, nunca só preto.';
+ const papel=(t,onde,i,a,b,c,x)=>`<li><div class="fita" role="img" aria-label="Luz, cor e sombra de ${RODA[i][0]}">${[a,b,c].map(r=>`<i style="background:${cor(r).css}"></i>`).join('')}</div><b>${t}: ${RODA[i][0]}</b><p>${onde}</p><p>${rec(RODA[i][1])}. ${x}</p><button data-i="${i}">Levar ao misturador</button></li>`;
+ const n=QUEBRA[st.k][2],ap=`Apague com ${n<5?`uma parte de ${RODA[op(st.k)][0]} para cada ${n}`:`um toque de ${RODA[op(st.k)][0]}`} e abra com branco.`;
+ $('papeis').innerHTML=papel('Dominante','No fundo e na mesa, a maior área.',h[0],P.pl,P.p,P.ms,ap)+papel('Apoio','No jarro e no pano, área média.',h[1],P.jl,P.j,P.js,h[1]==h[0]?'É a dominante, agora pura.':'Pura no jarro, com branco no pano.')+papel('Acento','Nas frutas, em pouca área.',h[2],P.fl,P.f,P.fs,'Deixe pura: é ela que chama o olho.')+(h[3]!=null?papel('Segundo acento','No limão, a menor área.',h[3],P.gl,P.g,P.gs,'Se disputar com o acento, apague.'):'');
+ salva()};
+const escolhe=e=>{const g=e.target.closest('[data-i]');if(g){st.k=+g.dataset.i;fam='';harmonia()}};
+$('familias').onclick=e=>{const b=e.target.closest('button');if(b){fam=fam==b.dataset.k?'':b.dataset.k;harmonia()}};
+$('roda').onclick=escolhe;$('roda').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();escolhe(e)}else if(/^Arrow/.test(e.key)){e.preventDefault();st.k=(st.k+(/Right|Down/.test(e.key)?1:11))%12;harmonia();$('roda').querySelector(`[data-i="${st.k}"]`).focus()}};
+$('esquemas').onclick=e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.k;fam='';harmonia()}};
+$('luz').onclick=e=>{const b=e.target.closest('button');if(b){st.q=+b.dataset.v;harmonia()}};
+$('cinza').onclick=()=>{st.g=st.g?0:1;harmonia()};
+$('papeis').onclick=e=>{const b=e.target.closest('button');if(b){muda({...RODA[b.dataset.i][1]});vai('misturador')}};
+
+// 4. contraste
+const CONT={matiz:[{branco:5,preto:2},lar,RODA[8][1],'Cercado de laranja, o cinza parece azulado; cercado de azul, parece alaranjado. Cada cor empurra a vizinha para a própria oposta. Antes de corrigir um tom, olhe o que está em volta.'],
+ valor:[{ultra:2,branco:3},{ultra:1,branco:34},{ultra:6,preto:1},'Sobre o claro a amostra parece mais escura; sobre o escuro, mais clara. Por isso o primeiro tom numa tela branca engana: ele sempre parece escuro demais.'],
+ satur:[{verm:4,verde:2,branco:5},{verm:1},{branco:3,preto:2},'Ao lado do vermelho puro a amostra parece quase cinza; ao lado do cinza, ela acende. Para fazer uma cor brilhar, apague as vizinhas em vez de carregar nela.']};
+const contraste=()=>{const[a,x,y,t]=CONT[st.c],f=$('campo');f.style.setProperty('--am',cor(a).css);f.children[0].style.setProperty('--c',cor(x).css);f.children[1].style.setProperty('--c',cor(y).css);$('conttxt').textContent=t;for(const b of $('tipos').children)b.setAttribute('aria-pressed',b.dataset.v==st.c);salva()};
+$('tipos').onclick=e=>{const b=e.target.closest('button');if(b){st.c=b.dataset.v;contraste()}};
+$('liga').onclick=()=>{const o=$('ponte').classList.toggle('on');$('liga').textContent=o?'Separar as amostras':'Ligar as amostras'};
+
+// 5. nomes pintados em cada suporte
+const letreiros=()=>{const T=tabela({ultra:1},.15,0,0);document.querySelectorAll('.sup h3').forEach((h,k)=>{const W=h.clientWidth,H=h.clientHeight,e=Math.min(2,window.devicePixelRatio||1);if(!W)return;const txt=h.textContent,w=Math.round(W*e),a=Math.round(H*e),m=document.createElement('canvas');m.width=w;m.height=a;const c=m.getContext('2d',{willReadFrequently:true});c.font=`800 ${52*e}px Gabarito,sans-serif`;c.textBaseline='middle';c.fillText(txt,16*e,a*.54);const M=c.getImageData(0,0,w,a).data,idx=new Uint16Array(w*a);
+  for(let y=0;y<a;y++)for(let x=0;x<w;x++){const X=x/e,Y=y/e,t=TEX[k](X,Y,W,H*2.4),v=M[(y*w+x)*4+3]/255,q=v?Math.round(cl(v*(.5+.7*cerda(X*2,Y))*(k==2?1.3-.5*t:1)/1.4)*(NH-1)):0;idx[y*w+x]=indice(k,0,Math.round(t*(NT-1)),q,q?relevo(X*2,Y):2)}
+  let o=h.querySelector('canvas');if(!o){o=document.createElement('canvas');o.setAttribute('aria-hidden','true');h.append(o)}o.width=w;o.height=a;pinta(o,idx,T);h.classList.add('ok')})};
+let larg2=0;const obsL=new ResizeObserver(()=>{const w=document.querySelector('.sup h3').clientWidth;if(w!=larg2){larg2=w;setTimeout(letreiros,60)}});
+
+const inicia=d=>{let s={};try{s=JSON.parse(localStorage.getItem(CH))||{}}catch{}Object.assign(st,s,d||{});
+ if(!ESQ[st.s])st.s='complementares';if(!CONT[st.c])st.c='matiz';if(!(st.k>=0&&st.k<12))st.k=8;if(!Array.isArray(st.u))st.u=[];if(st.p!='mist'&&!TUBOS[st.p]||st.p=='mist'&&!st.pm)st.p='ultra';for(const m of[st.m,st.pm])for(const k in m||{})if(!TUBOS[k])delete m[k];
+ mist();harmonia();contraste();suportes();obsQ.observe($('quadro'));(document.fonts?.load?document.fonts.load('800 52px Gabarito','Madeira').catch(()=>{}):Promise.resolve()).then(()=>obsL.observe(document.querySelector('.sup')))};
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(inicia):inicia(window.claude?.hot?.data);
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#cf3f1d" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/arte/" style="--c:#2c1f17;--t:#f6ecd8;--f:#ecc22e"><b style="font-family:l-syn8">Museu de bolso</b><span>Ars longa: 17 salas e 101 obras para ver de perto, com a história e os pigmentos.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><ellipse class="e" cx="35" cy="33" rx="7.5" ry="12" transform="rotate(38 35 33)"/><path class="b" d="M20 62A33 33 0 0 0 81 58A46 46 0 0 1 20 62z" opacity=".75"/></svg></a><a class="l" href="/biblioteca/acrilica-em-madeira/" style="--c:#2a3b9f;--t:#f6f3ec;--f:#e0a24a"><b style="font-family:l-yous4">Acrílica sobre madeira</b><span>Do preparo ao verniz: madeiras, tintas, pincéis, doze técnicas e conserto de defeitos.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="6" y="60" width="88" height="26" rx="2"/><path class="e" d="M10 68H58M66 68H90M10 77H30M38 77H88" style="fill:none;stroke:var(--c);stroke-width:2.4;opacity:.55"/><path class="c" d="M20 42C32 12 48 60 80 24" stroke-width="17"/></svg></a><a class="l" href="/biblioteca/preparar-tela/" style="--c:#dccca8;--t:#1c1a17;--f:#2236d1"><b style="font-family:l-arc8-110">A tela antes da tinta</b><span>Esticar, selar, passar gesso e lixar, com as medidas e os tempos de cada etapa.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="13" y="13" width="74" height="74" rx="1" stroke-width="6"/><path class="d" d="M31 22V78M22 31H78M40.5 22V78M22 40.5H78M50 22V78M22 50H78M59.5 22V78M22 59.5H78M69 22V78M22 69H78" stroke-width="3"/><path d="M13 13h15l-15 15zM87 13v15l-15-15zM87 87h-15l15-15zM13 87v-15l15 15z"/></svg></a><p><a href="/biblioteca/#arte">Arte e ateliê</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Comunicação e Influência</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Escutar, pedir, discordar, negociar e falar em público."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/comunicacao/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/comunicacao/"><meta property="og:title" content="Conversas que funcionam"><meta property="og:description" content="Escutar, pedir, discordar, negociar e falar em público."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/comunicacao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#4b46c0"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#aprender">Aprender</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Comunicação e Influência</h1>
+  <p class="lead">Como escutar de verdade, falar e escrever com clareza, pedir, discordar, dar retorno, negociar e apresentar ideias de modo que as pessoas entendam, confiem e ajam.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Por que a comunicação falha</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#escuta"><span>03</span>Escuta</a></li>
+    <li><a href="#perguntas"><span>04</span>Perguntas</a></li>
+    <li><a href="#clareza"><span>05</span>Falar com clareza</a></li>
+    <li><a href="#escrita"><span>06</span>Escrever para ser lido</a></li>
+    <li><a href="#canal"><span>07</span>Escolher o canal</a></li>
+    <li><a href="#pedir"><span>08</span>Pedir e dizer não</a></li>
+    <li><a href="#dificeis"><span>09</span>Conversas difíceis</a></li>
+    <li><a href="#discordar"><span>10</span>Discordar bem</a></li>
+    <li><a href="#retorno"><span>11</span>Dar e receber retorno</a></li>
+    <li><a href="#persuasao"><span>12</span>Persuasão honesta</a></li>
+    <li><a href="#negociacao"><span>13</span>Negociação</a></li>
+    <li><a href="#publico"><span>14</span>Falar em público e em reuniões</a></li>
+    <li><a href="#presenca"><span>15</span>Voz, corpo e presença</a></li>
+    <li><a href="#exercicios"><span>16</span>Exercícios de treino</a></li>
+    <li><a href="#ferramentas"><span>17</span>Duas ferramentas interativas</a></li>
+    <li><a href="#plano"><span>18</span>Plano de 6 semanas</a></li>
+    <li><a href="#niveis"><span>19</span>Níveis</a></li>
+    <li><a href="#situacoes"><span>20</span>Situações reais</a></li>
+    <li><a href="#erros"><span>21</span>Erros e mitos</a></li>
+    <li><a href="#kit"><span>22</span>Protocolo de bolso</a></li>
+    <li><a href="#fontes"><span>23</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Comunicar não é dizer. É o que chega do outro lado. A medida do sucesso está na cabeça e na ação de quem recebe, e quase todo o método deste manual consiste em trocar o ponto de vista de quem fala pelo de quem ouve.</p>
+<ul>
+  <li><strong>Você é menos claro do que pensa.</strong> Em um experimento clássico, pessoas batucavam o ritmo de músicas conhecidas para outra adivinhar. Previam acerto em metade das vezes. Os ouvintes acertaram 3 de 120, ou 2,5%. Quem batuca ouve a melodia na cabeça; quem escuta ouve batidas.</li>
+  <li><strong>O texto perde o tom.</strong> Em outro estudo, quem escrevia mensagens sérias ou sarcásticas esperava ser entendido em cerca de 78% das vezes. Por e-mail, o acerto foi de 56%, pouco acima do acaso. Por voz, 73%.</li>
+  <li><strong>Escutar pesa mais do que falar bem.</strong> Uma meta-análise com 664 medidas e cerca de 400 mil observações encontrou associação forte entre ser percebido como bom ouvinte e bons resultados no trabalho, sobretudo na qualidade das relações. A maior parte dos dados vem de questionários, então o tamanho real do efeito é menor, mas ele continua presente quando se tiram os autorrelatos.</li>
+  <li><strong>Técnica sem intenção boa vira manipulação, e as pessoas percebem.</strong> Tudo aqui parte de querer que o outro entenda e decida bem, e não de vencer.</li>
+</ul>
+<div class="nota"><strong>O que este manual entrega:</strong> procedimentos curtos para as situações que mais pesam (pedir, discordar, corrigir, negociar, apresentar) e um treino para as duas habilidades de base, escuta e clareza. Não substitui terapia de casal, mediação profissional ou orientação jurídica em conflitos sérios.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-por-que-a-comunicacao-falha"><span class="n">01</span>Por que a comunicação falha</h2>
+<div class="rolar"><table>
+<tr><th>Mecanismo</th><th>O que acontece</th><th>Correção</th></tr>
+<tr><td>Maldição do conhecimento</td><td>Depois que você sabe algo, não consegue mais imaginar como é não saber. Pula passos e usa termos que só você conhece</td><td>Testar com alguém de fora; exemplo concreto antes do conceito</td></tr>
+<tr><td>Ilusão de transparência</td><td>Suas intenções e emoções parecem óbvias para você, mas quase não aparecem para os outros</td><td>Dizer em palavras o que sente e o que quer</td></tr>
+<tr><td>Atenção limitada</td><td>O ouvinte guarda poucas ideias por vez e se distrai em segundos</td><td>Uma mensagem principal, repetida, com no máximo três apoios</td></tr>
+<tr><td>Leitura de intenção</td><td>O outro interpreta o que você disse pelo humor dele e pela história entre vocês</td><td>Declarar a intenção antes do conteúdo</td></tr>
+<tr><td>Ameaça</td><td>Sentindo-se atacada, a pessoa para de processar o conteúdo e passa a se defender</td><td>Proteger a dignidade do outro: fato em vez de rótulo, pergunta em vez de acusação</td></tr>
+<tr><td>Canal pobre</td><td>Texto elimina voz, rosto e correção imediata</td><td>Assunto delicado ou ambíguo vai para voz ou presença</td></tr>
+<tr><td>Suposição de entendimento</td><td>"Entendeu?" recebe "sim" por educação</td><td>Pedir que o outro diga com as palavras dele o que fica combinado</td></tr>
+</table></div>
+<h3 id="s-o-que-as-pessoas-subestimam">O que as pessoas subestimam</h3>
+<p>Uma linha consistente de pesquisas mostra que somos pessimistas demais sobre o contato com os outros. Depois de uma conversa, as pessoas tendem a achar que o outro gostou delas menos do que de fato gostou. Quem escreve uma mensagem de gratidão subestima o quanto ela será bem recebida. Quem pensa em pedir ajuda superestima a chance de ouvir não. O medo de incomodar custa mais do que o incômodo.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Comece pelo receptor.</strong> Quem é, o que já sabe, o que quer, o que teme e o que precisa fazer depois.</li>
+  <li><strong>Uma mensagem principal.</strong> Se você não consegue dizê-la em uma frase, ainda não sabe o que quer comunicar.</li>
+  <li><strong>Conclusão primeiro.</strong> O ponto ou o pedido vem na frente; o contexto vem depois, para quem quiser.</li>
+  <li><strong>Concreto antes de abstrato.</strong> Exemplo, número, caso, imagem. A regra geral vem depois.</li>
+  <li><strong>Escute até conseguir repetir.</strong> Só responda quando for capaz de resumir a posição do outro de um jeito que ele aprove.</li>
+  <li><strong>Feche o ciclo.</strong> Toda conversa importante termina com quem faz o quê, até quando.</li>
+  <li><strong>Canal proporcional ao risco.</strong> Quanto mais emoção ou ambiguidade, mais rico o canal.</li>
+</ol>
+</section>
+
+<section id="escuta">
+<h2 id="s-03-escuta"><span class="n">03</span>Escuta</h2>
+<p>Escutar é a habilidade com melhor relação entre esforço e resultado, e é treinável: uma meta-análise de 32 estudos com cerca de 3.300 participantes encontrou efeito moderado de treinamentos sobre o comportamento de escuta.</p>
+<h3 id="s-os-tres-niveis">Os três níveis</h3>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Onde está a atenção</th><th>Sinais</th></tr>
+<tr><td>1 · Interno</td><td>No que eu vou dizer em seguida</td><td>Interrompe, completa frases, conta um caso próprio</td></tr>
+<tr><td>2 · Focado</td><td>Nas palavras do outro</td><td>Resume, pergunta, não muda de assunto</td></tr>
+<tr><td>3 · Amplo</td><td>Nas palavras, no tom, no que não foi dito e no que a pessoa precisa</td><td>Nomeia o que percebe, pergunta pelo que falta</td></tr>
+</table></div>
+<h3 id="s-os-seis-comportamentos">Os seis comportamentos</h3>
+<ol>
+  <li><strong>Tire as distrações.</strong> Celular fora da mesa, tela fechada. Atenção dividida é percebida em segundos.</li>
+  <li><strong>Deixe terminar.</strong> Conte dois segundos de silêncio depois que a pessoa para. Muitas vezes ela continua, e o que vem depois é o mais importante.</li>
+  <li><strong>Devolva o conteúdo.</strong> "Deixa eu ver se entendi: ..." com as suas palavras.</li>
+  <li><strong>Nomeie a emoção como hipótese.</strong> "Parece que isso te frustrou." Se errar, a pessoa corrige e se sente ouvida do mesmo jeito.</li>
+  <li><strong>Pergunte antes de aconselhar.</strong> "Você quer ideias ou quer só pensar em voz alta?"</li>
+  <li><strong>Confirme.</strong> "Faltou alguma coisa?"</li>
+</ol>
+<h3 id="s-o-que-mata-a-escuta">O que mata a escuta</h3>
+<ul>
+  <li><strong>Consertar.</strong> Oferecer solução a quem queria ser compreendido.</li>
+  <li><strong>Competir.</strong> "Isso não é nada, comigo foi pior."</li>
+  <li><strong>Minimizar.</strong> "Não é para tanto."</li>
+  <li><strong>Interrogar.</strong> Perguntas em série que servem à sua curiosidade, e não à pessoa.</li>
+  <li><strong>Preparar a resposta.</strong> Parar de ouvir na metade porque já sabe o que vai dizer.</li>
+</ul>
+<div class="ex"><span class="rot">Teste de escuta</span>
+<p>Antes de dar a sua opinião em uma discussão, resuma a do outro e pergunte: "É isso?". Só continue depois do sim. A regra parece lenta e encurta quase todas as discussões.</p></div>
+</section>
+
+<section id="perguntas">
+<h2 id="s-04-perguntas"><span class="n">04</span>Perguntas</h2>
+<p>Em experimentos com conversas reais, quem fez mais perguntas, sobretudo perguntas de continuação sobre o que o outro acabara de dizer, foi mais bem avaliado pelo parceiro de conversa. Em encontros rápidos, quem fazia mais perguntas de continuação recebia mais convites para um segundo encontro. As pessoas não preveem esse efeito.</p>
+<h3 id="s-tipos-e-quando-usar">Tipos e quando usar</h3>
+<div class="rolar"><table>
+<tr><th>Tipo</th><th>Exemplo</th><th>Uso</th></tr>
+<tr><td>Continuação</td><td>"E o que aconteceu depois?" "Como assim?"</td><td>Mostrar interesse e aprofundar. A mais valiosa</td></tr>
+<tr><td>Aberta</td><td>"Como você vê isso?" "O que te preocupa?"</td><td>Explorar; começar conversas</td></tr>
+<tr><td>Fechada</td><td>"Fica pronto na sexta?"</td><td>Confirmar e decidir</td></tr>
+<tr><td>De escala</td><td>"De 0 a 10, quão confiante você está?" e depois "O que levaria a um ponto a mais?"</td><td>Tornar concreto o que é vago</td></tr>
+<tr><td>De exemplo</td><td>"Pode me dar um caso recente?"</td><td>Sair do abstrato</td></tr>
+<tr><td>De critério</td><td>"O que precisaria ser verdade para você concordar?"</td><td>Destravar impasses</td></tr>
+</table></div>
+<h3 id="s-cuidados">Cuidados</h3>
+<ul>
+  <li><strong>Troque "por quê?" por "o que" ou "como".</strong> "Por que você fez isso?" soa como cobrança. "O que te levou a escolher esse caminho?" pede a mesma informação sem acusar.</li>
+  <li><strong>Uma pergunta por vez.</strong> Perguntas empilhadas recebem resposta só para a última.</li>
+  <li><strong>Evite pergunta que é opinião disfarçada.</strong> "Você não acha que...?" é afirmação. Diga a afirmação.</li>
+  <li><strong>Aguente o silêncio.</strong> Depois de perguntar, espere. Quem preenche o silêncio responde à própria pergunta.</li>
+</ul>
+</section>
+
+<section id="clareza">
+<h2 id="s-05-falar-com-clareza"><span class="n">05</span>Falar com clareza</h2>
+<h3 id="s-estruturas-prontas">Estruturas prontas</h3>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>Estrutura</th></tr>
+<tr><td>Responder a uma pergunta</td><td>Resposta em uma frase → motivo → exemplo → resposta de novo</td></tr>
+<tr><td>Atualizar alguém</td><td>Situação atual → o que mudou → o que preciso de você</td></tr>
+<tr><td>Propor algo</td><td>Problema → proposta → benefício → próximo passo</td></tr>
+<tr><td>Explicar algo complexo</td><td>Para que serve → exemplo simples → como funciona → limites</td></tr>
+<tr><td>Relatar um problema</td><td>O que aconteceu → impacto → o que já foi feito → o que falta decidir</td></tr>
+<tr><td>Falar de improviso</td><td>O que → e daí → e agora</td></tr>
+</table></div>
+<h3 id="s-regras-de-construcao">Regras de construção</h3>
+<ul>
+  <li><strong>Teste da frase única.</strong> Antes de falar, complete: "O que eu quero que você saiba ou faça é...".</li>
+  <li><strong>Regra de três.</strong> Até três pontos de apoio. O quarto dilui os outros.</li>
+  <li><strong>Sinalize.</strong> "São dois pontos. Primeiro... Segundo..." O ouvinte precisa de um mapa.</li>
+  <li><strong>Troque jargão por descrição.</strong> Se o termo é necessário, defina na primeira vez.</li>
+  <li><strong>Use números com comparação.</strong> "300 milissegundos a mais" diz pouco. "O dobro do tempo de hoje" diz muito.</li>
+  <li><strong>Analogias.</strong> Ligue o novo a algo que a pessoa já domina, e diga onde a analogia deixa de valer.</li>
+  <li><strong>Pare.</strong> Depois do ponto, silêncio. Continuar falando enfraquece o que foi dito.</li>
+</ul>
+<h3 id="s-adaptar-ao-publico">Adaptar ao público</h3>
+<p>Para quem decide, comece pela recomendação e pelo que você precisa dele. Para um especialista, pela evidência e pelos limites. Para quem executa, pelo passo a passo e pelo critério de pronto. O conteúdo é o mesmo; muda o que vem primeiro.</p>
+</section>
+
+<section id="escrita">
+<h2 id="s-06-escrever-para-ser-lido"><span class="n">06</span>Escrever para ser lido</h2>
+<p>Quem lê está com pressa, no celular, entre outras vinte mensagens. Escreva para ser entendido por alguém que só lerá o assunto e as duas primeiras linhas.</p>
+<h3 id="s-mensagens-e-e-mails">Mensagens e e-mails</h3>
+<ol>
+  <li><strong>Assunto que diz o que você quer.</strong> "Aprovação até quinta: orçamento do servidor" em vez de "Orçamento".</li>
+  <li><strong>Primeira linha com o pedido ou a conclusão.</strong></li>
+  <li><strong>Prazo e motivo do prazo.</strong></li>
+  <li><strong>Contexto mínimo</strong> para decidir, em frases curtas ou lista.</li>
+  <li><strong>Uma mensagem, um assunto.</strong> Dois pedidos na mesma mensagem rendem resposta a um só.</li>
+  <li><strong>Facilite a resposta.</strong> Ofereça opções: "A ou B? Se eu não ouvir até quarta, sigo com A."</li>
+</ol>
+<h3 id="s-regras-de-estilo">Regras de estilo</h3>
+<ul>
+  <li><strong>Frases curtas.</strong> Uma ideia por frase. Se passou de duas linhas, corte em duas.</li>
+  <li><strong>Voz ativa e sujeito claro.</strong> "A equipe de dados corrige até sexta" em vez de "será corrigido".</li>
+  <li><strong>Verbo em vez de substantivo.</strong> "Decidir" em vez de "realizar a tomada de decisão".</li>
+  <li><strong>Corte o enchimento.</strong> "Basicamente", "na verdade", "de certa forma", "gostaria de aproveitar para".</li>
+  <li><strong>Palavra comum.</strong> Texto simples é lido como mais competente, e não menos.</li>
+  <li><strong>Destaque com parcimônia.</strong> Negrito só no que é ação ou prazo.</li>
+</ul>
+<h3 id="s-tom-por-escrito">Tom por escrito</h3>
+<ul>
+  <li><strong>Releia como o destinatário num dia ruim.</strong> Mensagem neutra é lida como fria; mensagem curta, como ríspida.</li>
+  <li><strong>Declare o tom quando houver risco.</strong> "Pergunta genuína, sem crítica:" evita uma troca inteira de mal-entendidos.</li>
+  <li><strong>Ironia e bronca nunca por texto.</strong></li>
+  <li><strong>Escreveu com raiva?</strong> Salve como rascunho e releia no dia seguinte.</li>
+</ul>
+<h3 id="s-documentos">Documentos</h3>
+<p>Resumo de três a cinco linhas no topo com problema, proposta e decisão pedida. Títulos que afirmam ("A migração cabe em três etapas") em vez de rótulos ("Etapas"). Quem lê só o resumo e os títulos deve sair com o essencial.</p>
+</section>
+
+<section id="canal">
+<h2 id="s-07-escolher-o-canal"><span class="n">07</span>Escolher o canal</h2>
+<div class="rolar"><table>
+<tr><th>Canal</th><th>Bom para</th><th>Ruim para</th></tr>
+<tr><td>Presencial ou vídeo</td><td>Conflito, retorno difícil, negociação, pedido grande, notícia ruim, primeira conversa</td><td>Informação que precisa ficar registrada</td></tr>
+<tr><td>Ligação ou áudio ao vivo</td><td>Destravar um mal-entendido, assunto com emoção, urgência</td><td>Detalhes técnicos longos</td></tr>
+<tr><td>Texto imediato</td><td>Pergunta curta, combinação, aviso</td><td>Qualquer coisa com carga emocional ou mais de três trocas</td></tr>
+<tr><td>E-mail ou documento</td><td>Registro, decisão, contexto longo, muitos destinatários</td><td>Discussão, crítica, urgência</td></tr>
+</table></div>
+<ul>
+  <li><strong>Regra das três trocas.</strong> Se a conversa por texto foi e voltou três vezes sem resolver, ligue.</li>
+  <li><strong>Regra da emoção.</strong> Se você sentiu algo forte ao ler ou ao escrever, mude para voz.</li>
+  <li><strong>Depois da conversa, registre.</strong> Duas linhas por escrito com o que ficou combinado.</li>
+</ul>
+<div class="nota"><strong>Pedir pessoalmente.</strong> Em um experimento, 45 pessoas pediram a 10 desconhecidos cada que respondessem a um questionário, com o mesmo texto. Os dois grupos previam cerca de metade de respostas positivas. Pessoalmente, perto de 8 em 10 aceitaram. Por e-mail, 0,3 em 10. O cenário é extremo, com desconhecidos e um link, mas o sentido se mantém: o texto é mais fácil de enviar e muito mais fácil de ignorar.</div>
+</section>
+
+<section id="pedir">
+<h2 id="s-08-pedir-e-dizer-nao"><span class="n">08</span>Pedir e dizer não</h2>
+<h3 id="s-como-pedir">Como pedir</h3>
+<ol>
+  <li><strong>Seja específico.</strong> O quê, quanto e até quando. "Você pode revisar as seções 2 e 3 até quinta? Uns 20 minutos."</li>
+  <li><strong>Dê o motivo.</strong> Um motivo real, em uma frase.</li>
+  <li><strong>Mostre por que essa pessoa.</strong> "Você conhece esse módulo melhor do que ninguém."</li>
+  <li><strong>Deixe a saída aberta.</strong> "Se não der, sem problema." Liberdade para recusar aumenta a qualidade do sim.</li>
+  <li><strong>Peça pelo canal mais rico possível.</strong></li>
+  <li><strong>Agradeça com o resultado.</strong> Conte depois o que a ajuda permitiu.</li>
+</ol>
+<p>As pessoas subestimam de forma consistente a disposição dos outros em ajudar. O custo de dizer não a um pedido direto é maior do que quem pede imagina.</p>
+<h3 id="s-como-dizer-nao">Como dizer não</h3>
+<div class="rolar"><table>
+<tr><th>Forma</th><th>Exemplo</th></tr>
+<tr><td>Não com motivo curto</td><td>"Não consigo. Estou comprometido com a entrega do dia 20."</td></tr>
+<tr><td>Não com alternativa</td><td>"Isso não dá, mas posso revisar o resumo na sexta."</td></tr>
+<tr><td>Não com troca</td><td>"Consigo se a tarefa X sair da minha lista. Qual você prefere?"</td></tr>
+<tr><td>Ainda não</td><td>"Agora não. Me procure depois do dia 15."</td></tr>
+<tr><td>Não por regra</td><td>"Eu não assumo compromissos novos na semana de fechamento."</td></tr>
+</table></div>
+<ul>
+  <li><strong>Responda rápido.</strong> Um não rápido é mais gentil que um talvez arrastado.</li>
+  <li><strong>Não se explique demais.</strong> Cada justificativa extra é um ponto para negociar.</li>
+  <li><strong>Recuse o pedido, não a pessoa.</strong> "Não posso isso" é diferente de "não posso te ajudar".</li>
+</ul>
+</section>
+
+<section id="dificeis">
+<h2 id="s-09-conversas-dificeis"><span class="n">09</span>Conversas difíceis</h2>
+<p>Toda conversa difícil tem três camadas: o que aconteceu, o que cada um sente e o que aquilo diz sobre quem cada um é. A terceira é a que faz as pessoas se defenderem.</p>
+<h3 id="s-preparar-10-minutos">Preparar (10 minutos)</h3>
+<ol>
+  <li><strong>Objetivo.</strong> O que eu quero que seja diferente depois da conversa? Para mim, para o outro e para a relação.</li>
+  <li><strong>Fatos.</strong> O que uma câmera teria gravado, sem adjetivos.</li>
+  <li><strong>Minha história.</strong> Que conclusão eu tirei dos fatos? Que outras explicações são possíveis?</li>
+  <li><strong>Minha parte.</strong> O que eu fiz ou deixei de fazer que contribuiu?</li>
+  <li><strong>Pedido.</strong> O comportamento concreto que eu quero daqui para a frente.</li>
+</ol>
+<h3 id="s-conduzir">Conduzir</h3>
+<div class="rolar"><table>
+<tr><th>Passo</th><th>Frase modelo</th></tr>
+<tr><td>Abrir com intenção</td><td>"Quero conversar sobre X porque me importo com o nosso trabalho junto e quero resolver."</td></tr>
+<tr><td>Fato</td><td>"Nas duas últimas entregas, o código chegou depois do prazo combinado."</td></tr>
+<tr><td>Impacto</td><td>"Com isso, o teste ficou para o fim de semana e eu me senti sobrecarregado."</td></tr>
+<tr><td>Convite</td><td>"Como você vê isso? O que eu não estou enxergando?"</td></tr>
+<tr><td>Escuta</td><td>Resumir a versão do outro até ele dizer "é isso"</td></tr>
+<tr><td>Pedido</td><td>"O que eu gostaria: se o prazo for escorregar, me avisa dois dias antes."</td></tr>
+<tr><td>Acordo</td><td>"Então fica assim: ... Revisamos em duas semanas?"</td></tr>
+</table></div>
+<h3 id="s-quando-esquenta">Quando esquenta</h3>
+<ul>
+  <li><strong>Baixe a voz e a velocidade.</strong> O outro tende a acompanhar.</li>
+  <li><strong>Nomeie o que está acontecendo.</strong> "Acho que a gente saiu do assunto e começou a se atacar. Posso voltar um passo?"</li>
+  <li><strong>Peça pausa com hora de volta.</strong> "Preciso de vinte minutos. Retomamos às três."</li>
+  <li><strong>Volte ao objetivo comum.</strong> "Nós dois queremos que isso funcione."</li>
+  <li><strong>Reconheça a sua parte primeiro.</strong> É o gesto que mais desarma.</li>
+</ul>
+<h3 id="s-quatro-padroes-que-corroem-relacoes">Quatro padrões que corroem relações</h3>
+<p>O pesquisador John Gottman descreveu quatro comportamentos frequentes em casais que acabam mal: crítica ao caráter em vez do comportamento, desprezo (ironia, revirar os olhos), defensividade e bloqueio (fechar-se e parar de responder). As porcentagens de previsão de divórcio associadas a esse trabalho são contestadas, mas a descrição é útil como lista do que evitar. Os antídotos são queixa específica, apreço declarado, assumir uma parte e pausa combinada.</p>
+</section>
+
+<section id="discordar">
+<h2 id="s-10-discordar-bem"><span class="n">10</span>Discordar bem</h2>
+<p>Pesquisadores analisaram milhares de textos de discordância para descobrir que linguagem faz alguém parecer aberto ao outro lado. Chamaram o conjunto de receptividade conversacional. Quem escreve assim é visto como mais confiável e mais persuasivo, e em um estudo com editores da Wikipédia recebeu menos ataques pessoais nas discussões. Um treino de cinco minutos bastou para aumentar a receptividade percebida.</p>
+<h3 id="s-a-receita">A receita</h3>
+<div class="rolar"><table>
+<tr><th>Elemento</th><th>Exemplo</th></tr>
+<tr><td>Reconhecer</td><td>"Entendo que para você o prazo é o ponto principal."</td></tr>
+<tr><td>Apontar concordância</td><td>"Concordo que o sistema atual não aguenta mais um ano."</td></tr>
+<tr><td>Atenuar a certeza</td><td>"Pelo que vi até agora, me parece que..." "Talvez..."</td></tr>
+<tr><td>Formular em positivo</td><td>"Acho que funciona melhor se..." em vez de "Isso não vai funcionar"</td></tr>
+<tr><td>Evitar tom de aula</td><td>Menos "porque", "portanto", "obviamente" encadeados; menos negações secas</td></tr>
+</table></div>
+<p>Receptividade não é ceder. Você mantém a posição e muda a forma. Atenuar a certeza é honesto quando há incerteza; quando há um fato, diga o fato.</p>
+<h3 id="s-praticas">Práticas</h3>
+<ul>
+  <li><strong>Versão forte do outro.</strong> Apresente o melhor argumento do outro lado antes do seu.</li>
+  <li><strong>Separe fatos, interpretações e valores.</strong> Discorda-se de coisas diferentes em cada camada, e só a primeira se resolve com dados.</li>
+  <li><strong>Pergunte o que mudaria a opinião.</strong> Dele e a sua.</li>
+  <li><strong>Discorde e comprometa-se.</strong> Depois de ouvido, se a decisão não for a sua, execute como se fosse.</li>
+  <li><strong>Discordar de quem tem mais poder.</strong> Peça licença ("Posso trazer uma visão diferente?"), ligue ao objetivo dele e proponha um teste em vez de um veredito.</li>
+</ul>
+</section>
+
+<section id="retorno">
+<h2 id="s-11-dar-e-receber-retorno"><span class="n">11</span>Dar e receber retorno</h2>
+<p>Retorno não melhora o desempenho automaticamente. A meta-análise de referência, com 607 medidas e mais de 23 mil observações, encontrou melhora média moderada, mas em mais de um terço dos casos o retorno piorou o desempenho. O padrão: funciona quando dirige a atenção para a tarefa e falha quando dirige para a pessoa.</p>
+<h3 id="s-dar">Dar</h3>
+<ol>
+  <li><strong>Pergunte antes.</strong> "Posso te dar um retorno sobre a apresentação?" O sim prepara a escuta.</li>
+  <li><strong>Perto do fato.</strong> No mesmo dia ou na mesma semana, em particular.</li>
+  <li><strong>Situação, comportamento, impacto.</strong> "Na reunião de terça, você respondeu antes de o cliente terminar. Ele parou de falar e não voltou ao ponto."</li>
+  <li><strong>Sobre a tarefa, nunca sobre o caráter.</strong> "O relatório veio sem os números de março" e não "você é desatento".</li>
+  <li><strong>Um ponto por vez.</strong> Três críticas juntas viram ataque.</li>
+  <li><strong>Para a frente.</strong> "Da próxima vez, o que ajudaria é..." ou "O que você faria diferente?"</li>
+  <li><strong>Elogio do mesmo jeito.</strong> Específico, sobre o que foi feito e o efeito. "Bom trabalho" não ensina nada.</li>
+</ol>
+<div class="nota"><strong>O "sanduíche" de elogio, crítica e elogio</strong> é popular e pouco sustentado: as pessoas aprendem a esperar a crítica depois do elogio, ou saem lembrando só dos elogios. Diga os dois separados e sinceros.</div>
+<h3 id="s-receber">Receber</h3>
+<ul>
+  <li><strong>Respire e agradeça.</strong> "Obrigado por me dizer." Explicações ficam para depois.</li>
+  <li><strong>Peça exemplo.</strong> "Pode me dar um caso? Quero entender direito."</li>
+  <li><strong>Separe o conteúdo da forma.</strong> Retorno mal dado pode estar certo.</li>
+  <li><strong>Procure os 10% verdadeiros.</strong> Mesmo quando discorda do todo.</li>
+  <li><strong>Decida depois.</strong> Você não precisa aceitar nem rebater na hora.</li>
+</ul>
+<h3 id="s-pedir">Pedir</h3>
+<p>"O que achou?" rende "ficou bom". Pergunte de forma específica e fácil de responder: "Qual foi a parte mais confusa?" "Se você tivesse que cortar um trecho, qual seria?" "Uma coisa que eu deveria fazer diferente na próxima?"</p>
+</section>
+
+<section id="persuasao">
+<h2 id="s-12-persuasao-honesta"><span class="n">12</span>Persuasão honesta</h2>
+<p>Persuadir é ajudar alguém a ver o que você vê e decidir livremente. Manipular é obter o sim escondendo o que faria a pessoa dizer não. O teste: você ficaria confortável se o outro soubesse exatamente o que você está fazendo e por quê?</p>
+<h3 id="s-o-que-move-uma-decisao">O que move uma decisão</h3>
+<ul>
+  <li><strong>Interesse do outro.</strong> Comece pelo problema dele, com as palavras dele. As pessoas se convencem pelos próprios motivos.</li>
+  <li><strong>Credibilidade.</strong> Competência demonstrada, franqueza sobre os limites da proposta e histórico de cumprir o que diz.</li>
+  <li><strong>Prova concreta.</strong> Um caso real, um número com comparação, uma demonstração.</li>
+  <li><strong>Facilidade.</strong> Reduza o esforço do sim: próximo passo pequeno, já preparado.</li>
+  <li><strong>Autonomia.</strong> Ofereça opções e deixe a escolha com a pessoa. Pressão gera resistência.</li>
+</ul>
+<h3 id="s-principios-classicos-de-influencia">Princípios clássicos de influência</h3>
+<div class="rolar"><table>
+<tr><th>Princípio</th><th>Uso honesto</th><th>Uso a evitar</th></tr>
+<tr><td>Reciprocidade</td><td>Ajudar primeiro, sem cobrar</td><td>Favor com fatura embutida</td></tr>
+<tr><td>Prova social</td><td>Mostrar quem já usa e com que resultado</td><td>Inventar ou inflar adesão</td></tr>
+<tr><td>Autoridade</td><td>Citar evidência e experiência reais</td><td>Título no lugar de argumento</td></tr>
+<tr><td>Coerência</td><td>Ligar a proposta a um objetivo que a pessoa já declarou</td><td>Usar um sim pequeno para prender</td></tr>
+<tr><td>Afinidade</td><td>Interesse real pelo outro</td><td>Simpatia de fachada</td></tr>
+<tr><td>Escassez</td><td>Informar um limite real de prazo ou vaga</td><td>Urgência fabricada</td></tr>
+</table></div>
+<p>Esses princípios, popularizados por Robert Cialdini, têm base experimental, mas os efeitos variam muito conforme o contexto. Use como lista de verificação, e não como alavancas garantidas.</p>
+<h3 id="s-montar-um-argumento">Montar um argumento</h3>
+<ol>
+  <li>Problema, nas palavras do outro.</li>
+  <li>Custo de não agir, com número.</li>
+  <li>Proposta em uma frase.</li>
+  <li>Prova: caso, dado ou teste.</li>
+  <li>Objeção principal, dita por você antes que o outro diga, com resposta franca.</li>
+  <li>Próximo passo pequeno e reversível.</li>
+</ol>
+<h3 id="s-lidar-com-resistencia">Lidar com resistência</h3>
+<p>Da entrevista motivacional, método de conversa sobre mudança com boa base de pesquisa na área de saúde: não discuta com a resistência. Pergunte o que a pessoa ganha e o que perde com a situação atual, reflita o que ouviu e deixe que ela mesma diga os motivos para mudar. Argumento que a pessoa pronuncia vale mais do que argumento que ela ouve.</p>
+</section>
+
+<section id="negociacao">
+<h2 id="s-13-negociacao"><span class="n">13</span>Negociação</h2>
+<h3 id="s-preparar">Preparar</h3>
+<div class="rolar"><table>
+<tr><th>Item</th><th>Pergunta</th></tr>
+<tr><td>Interesses</td><td>O que eu realmente preciso, por trás do que estou pedindo? E o outro?</td></tr>
+<tr><td>Alternativa</td><td>O que eu faço se não houver acordo? Quanto melhor a alternativa, mais força</td></tr>
+<tr><td>Limite</td><td>A partir de que ponto é melhor ir embora?</td></tr>
+<tr><td>Alvo</td><td>Qual o melhor resultado realista que consigo justificar?</td></tr>
+<tr><td>Moedas</td><td>O que custa pouco para mim e vale muito para o outro, e o contrário?</td></tr>
+<tr><td>Critérios</td><td>Que referência externa os dois aceitariam (mercado, tabela, precedente)?</td></tr>
+</table></div>
+<h3 id="s-conduzir-2">Conduzir</h3>
+<ul>
+  <li><strong>Posição e interesse são coisas diferentes.</strong> "Quero 20% a mais" é posição. "Preciso que meu salário acompanhe a responsabilidade nova" é interesse, e admite várias soluções.</li>
+  <li><strong>Pergunte muito antes de propor.</strong> "O que é mais importante para você neste acordo?" "O que tornaria isso fácil de aprovar?"</li>
+  <li><strong>Primeira oferta.</strong> Experimentos indicam que o primeiro número funciona como âncora e puxa o resultado. Se você conhece bem os valores, abra com um número ambicioso e justificável. Se não conhece, pesquise antes ou deixe o outro abrir.</li>
+  <li><strong>Negocie o pacote.</strong> Vários itens ao mesmo tempo permitem trocas. Um item por vez vira cabo de guerra.</li>
+  <li><strong>Troque, não ceda.</strong> "Consigo esse prazo se o escopo for este."</li>
+  <li><strong>Use o silêncio.</strong> Depois de fazer a proposta, pare de falar.</li>
+  <li><strong>Separe a pessoa do problema.</strong> Duro com o tema, gentil com a pessoa.</li>
+  <li><strong>Confirme por escrito</strong> o que foi combinado.</li>
+</ul>
+<h3 id="s-taticas-dificeis-e-respostas">Táticas difíceis e respostas</h3>
+<ul>
+  <li><strong>Pressão de tempo.</strong> "Entendo a urgência. Preciso de um dia para responder bem."</li>
+  <li><strong>Oferta extrema.</strong> Não contraproponha em cima dela. "Esse número está fora do que consigo considerar. Com base em X, a faixa razoável é..."</li>
+  <li><strong>"É pegar ou largar".</strong> Volte aos interesses: "O que faz esse ser o limite?"</li>
+  <li><strong>Autoridade ausente.</strong> "O que seria necessário para a pessoa que decide aprovar?"</li>
+</ul>
+</section>
+
+<section id="publico">
+<h2 id="s-14-falar-em-publico-e-em-reunioes"><span class="n">14</span>Falar em público e em reuniões</h2>
+<h3 id="s-preparar-uma-apresentacao">Preparar uma apresentação</h3>
+<ol>
+  <li><strong>Público e objetivo.</strong> Quem são e o que devem saber, sentir ou fazer ao final.</li>
+  <li><strong>Mensagem em uma frase.</strong></li>
+  <li><strong>Três blocos.</strong> Cada um com uma afirmação, uma prova e um exemplo.</li>
+  <li><strong>Abertura.</strong> Um caso, um número surpreendente ou uma pergunta. Nunca desculpas nem agenda lida.</li>
+  <li><strong>Fechamento.</strong> A mensagem de novo e o próximo passo. Decore a primeira e a última frases.</li>
+  <li><strong>Apoio visual depois.</strong> Uma ideia por tela, pouco texto, letra grande. A tela apoia quem fala.</li>
+  <li><strong>Ensaie em voz alta</strong> pelo menos três vezes, uma delas gravando ou para uma pessoa.</li>
+</ol>
+<h3 id="s-nervosismo">Nervosismo</h3>
+<p>Em experimentos com fala em público, canto e matemática, participantes instruídos a dizer "estou animado" antes da tarefa se saíram melhor do que os instruídos a dizer "estou calmo", e foram avaliados como mais persuasivos e competentes. São estudos de um único laboratório, então trate como técnica barata para testar. A lógica: ansiedade e animação têm a mesma ativação no corpo, e é mais fácil mudar o rótulo do que desligar a ativação.</p>
+<ul>
+  <li><strong>Antes.</strong> Chegar cedo, testar o equipamento, conversar com duas pessoas da plateia, expirar longo três vezes.</li>
+  <li><strong>No começo.</strong> Primeira frase decorada, olhar para um rosto amigável, falar mais devagar do que parece natural.</li>
+  <li><strong>Deu branco.</strong> Pause, tome água, repita a última ideia. A plateia percebe muito menos do que você.</li>
+  <li><strong>Perguntas.</strong> Ouça até o fim, repita em resumo, responda curto. "Não sei, vou verificar e te respondo até amanhã" aumenta a credibilidade.</li>
+</ul>
+<h3 id="s-reunioes">Reuniões</h3>
+<ul>
+  <li><strong>Só marque com objetivo declarado:</strong> decidir, resolver ou alinhar. Informar se faz por escrito.</li>
+  <li><strong>Pauta em forma de perguntas</strong> a responder, enviada antes.</li>
+  <li><strong>Fale cedo.</strong> A primeira contribuição nos primeiros minutos torna as seguintes mais fáceis.</li>
+  <li><strong>Para entrar na conversa:</strong> "Quero acrescentar um ponto ao que a Ana disse."</li>
+  <li><strong>Se for interrompido:</strong> "Deixa só eu concluir a ideia."</li>
+  <li><strong>Feche com decisões, donos e datas,</strong> e envie por escrito.</li>
+</ul>
+</section>
+
+<section id="presenca">
+<h2 id="s-15-voz-corpo-e-presenca"><span class="n">15</span>Voz, corpo e presença</h2>
+<div class="nota"><strong>O mito dos 7%.</strong> A ideia de que as palavras respondem por 7% da comunicação, a voz por 38% e o corpo por 55% vem de dois experimentos pequenos de 1967 sobre palavras isoladas ditas com tom contraditório. O próprio autor, Albert Mehrabian, afirma que os números não valem para a comunicação em geral. O conteúdo importa, e muito. Voz e corpo decidem se ele será ouvido e crido.</div>
+<h3 id="s-voz">Voz</h3>
+<ul>
+  <li><strong>Velocidade.</strong> Mais devagar nos pontos importantes. A pressa lê-se como insegurança.</li>
+  <li><strong>Pausa.</strong> Antes e depois da ideia principal. É o negrito da fala.</li>
+  <li><strong>Volume.</strong> Para a última fileira, sem gritar.</li>
+  <li><strong>Final de frase.</strong> Afirmações terminam para baixo. Subir o tom transforma tudo em pergunta.</li>
+  <li><strong>Muletas.</strong> "Né", "tipo", "então" e "ééé" somem quando você aceita o silêncio no lugar.</li>
+</ul>
+<h3 id="s-corpo">Corpo</h3>
+<ul>
+  <li><strong>Olhar.</strong> Uma ideia completa por pessoa, e não varredura.</li>
+  <li><strong>Postura.</strong> Pés firmes, ombros soltos, peito aberto.</li>
+  <li><strong>Mãos.</strong> Visíveis e livres. Gestos que acompanham o conteúdo ajudam quem ouve.</li>
+  <li><strong>Rosto.</strong> Coerente com a mensagem. Sorriso em notícia ruim confunde.</li>
+  <li><strong>Em vídeo.</strong> Câmera na altura dos olhos, luz de frente, olhar para a lente nos pontos principais.</li>
+</ul>
+<h3 id="s-presenca">Presença</h3>
+<p>Presença é atenção inteira no outro. Vem menos de técnica e mais de preparo, descanso e interesse real. Uma pessoa preparada e curiosa parece confiante sem tentar.</p>
+</section>
+
+<section id="exercicios">
+<h2 id="s-16-exercicios-de-treino"><span class="n">16</span>Exercícios de treino</h2>
+<div class="ex"><span class="rot">Exercício 1 · Dois segundos</span>
+<p>Em todas as conversas do dia, espere dois segundos depois que o outro terminar antes de falar. Conte quantas vezes interrompeu.</p>
+<p class="meta">Meta: um dia inteiro com no máximo duas interrupções.</p></div>
+<div class="ex"><span class="rot">Exercício 2 · Resumo aprovado</span>
+<p>Uma vez por dia, resuma o que alguém disse e pergunte "é isso?". Anote quantas vezes ouviu "sim" de primeira.</p>
+<p class="meta">Meta: sim de primeira em 4 de cada 5 tentativas.</p></div>
+<div class="ex"><span class="rot">Exercício 3 · Três perguntas de continuação</span>
+<p>Em uma conversa por dia, faça três perguntas seguidas sobre o que a pessoa acabou de dizer antes de falar de você.</p>
+<p class="meta">Meta: sete conversas na semana.</p></div>
+<div class="ex"><span class="rot">Exercício 4 · Uma frase</span>
+<p>Antes de cada mensagem importante ou fala em reunião, escreva a mensagem principal em uma frase de até 20 palavras.</p>
+<p class="meta">Meta: dez frases escritas na semana.</p></div>
+<div class="ex"><span class="rot">Exercício 5 · Cortar pela metade</span>
+<p>Pegue um e-mail ou documento seu e reduza à metade sem perder informação. Passe o resultado no analisador da seção 17.</p>
+<p class="meta">Meta: três textos reescritos; média abaixo de 18 palavras por frase.</p></div>
+<div class="ex"><span class="rot">Exercício 6 · Explicar para leigo</span>
+<p>Explique em dois minutos um tema técnico do seu trabalho a alguém de fora, sem jargão, e peça que a pessoa repita com as palavras dela.</p>
+<p class="meta">Meta: a pessoa acerta o essencial em 3 de 4 tentativas.</p></div>
+<div class="ex"><span class="rot">Exercício 7 · Um minuto gravado</span>
+<p>Grave um minuto de fala sobre qualquer assunto com a estrutura "o que, e daí, e agora". Ouça e conte muletas e frases sem fim.</p>
+<p class="meta">Meta: menos de três muletas por minuto.</p></div>
+<div class="ex"><span class="rot">Exercício 8 · Pedido direto</span>
+<p>Faça um pedido por dia que você normalmente evitaria, de forma específica e pessoalmente ou por voz.</p>
+<p class="meta">Meta: sete pedidos; anotar quantos receberam sim.</p></div>
+<div class="ex"><span class="rot">Exercício 9 · Não limpo</span>
+<p>Recuse três pedidos no mês usando uma das cinco formas da seção 08, sem mais de uma frase de justificativa.</p>
+<p class="meta">Meta: três recusas em até 24 horas do pedido.</p></div>
+<div class="ex"><span class="rot">Exercício 10 · Retorno específico</span>
+<p>Dê um elogio e um ponto de melhoria por semana no formato situação, comportamento, impacto.</p>
+<p class="meta">Meta: oito retornos em um mês.</p></div>
+<div class="ex"><span class="rot">Exercício 11 · Discordância receptiva</span>
+<p>Na próxima discordância por escrito, reescreva a resposta com os quatro elementos da receita da seção 10 antes de enviar.</p>
+<p class="meta">Meta: cinco respostas reescritas.</p></div>
+<div class="ex"><span class="rot">Exercício 12 · Conversa adiada</span>
+<p>Escolha a conversa que você vem adiando. Prepare com o roteiro da seção 17 e marque para esta semana.</p>
+<p class="meta">Meta: uma conversa realizada e um acordo registrado.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-17-duas-ferramentas-interativas"><span class="n">17</span>Duas ferramentas interativas</h2>
+
+<h3 id="s-roteiro-de-conversa-dificil">Roteiro de conversa difícil</h3>
+<p>Preencha os campos e gere um roteiro para ler antes da conversa. Não leia o roteiro para a pessoa; use para organizar a cabeça.</p>
+<div class="treino">
+  <div class="linha"><label for="r-int">Intenção: por que quero ter esta conversa e o que quero preservar<textarea id="r-int" class="txt" rows="2" placeholder="Ex.: quero que a gente volte a confiar nos prazos um do outro"></textarea></label></div>
+  <div class="linha"><label for="r-fato">Fato: o que uma câmera teria gravado, sem adjetivos<textarea id="r-fato" class="txt" rows="2" placeholder="Ex.: nas duas últimas entregas, o código chegou um dia depois do combinado"></textarea></label></div>
+  <div class="linha"><label for="r-imp">Impacto: a consequência prática e como me senti<textarea id="r-imp" class="txt" rows="2" placeholder="Ex.: os testes ficaram para o fim de semana e eu fiquei sobrecarregado"></textarea></label></div>
+  <div class="linha"><label for="r-parte">Minha parte: o que eu fiz ou deixei de fazer<textarea id="r-parte" class="txt" rows="2" placeholder="Ex.: não avisei que o prazo era rígido"></textarea></label></div>
+  <div class="linha"><label for="r-ped">Pedido: o comportamento concreto daqui para a frente<textarea id="r-ped" class="txt" rows="2" placeholder="Ex.: se o prazo for escorregar, me avise dois dias antes"></textarea></label></div>
+  <div class="linha"><button id="r-gerar" type="button">Gerar roteiro</button></div>
+  <div id="r-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-analisador-de-clareza">Analisador de clareza</h3>
+<p>Cole um texto seu (mensagem, e-mail, parágrafo de documento). A análise acontece no seu aparelho e nada é enviado.</p>
+<div class="treino">
+  <div class="linha"><label for="a-texto">Texto<textarea id="a-texto" class="txt" rows="7" placeholder="Cole aqui o texto"></textarea></label></div>
+  <div class="linha"><button id="a-analisar" type="button">Analisar</button><button id="a-limpar" class="sec" type="button">Limpar</button></div>
+  <div id="a-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-18-plano-de-6-semanas"><span class="n">18</span>Plano de 6 semanas</h2>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>Foco</th><th>Prática diária (10 a 15 min)</th><th>Entrega</th></tr>
+<tr><td>1</td><td>Escuta</td><td>Exercícios 1 e 2</td><td>Um dia com no máximo duas interrupções; cinco resumos aprovados</td></tr>
+<tr><td>2</td><td>Perguntas</td><td>Exercício 3; trocar "por quê" por "o que" e "como"</td><td>Sete conversas com três perguntas de continuação</td></tr>
+<tr><td>3</td><td>Clareza</td><td>Exercícios 4, 5 e 6; conclusão primeiro em toda mensagem</td><td>Três textos cortados pela metade; uma explicação para leigo</td></tr>
+<tr><td>4</td><td>Pedir e recusar</td><td>Exercícios 8 e 9; canal pela regra das três trocas</td><td>Sete pedidos diretos e uma recusa limpa</td></tr>
+<tr><td>5</td><td>Retorno e discordância</td><td>Exercícios 10 e 11</td><td>Dois retornos específicos e duas discordâncias reescritas</td></tr>
+<tr><td>6</td><td>Conversa difícil e fala</td><td>Exercícios 7 e 12</td><td>Uma conversa adiada realizada; um minuto gravado com menos de três muletas</td></tr>
+</table></div>
+<p>Manutenção: resumo antes de opinar, conclusão na primeira linha e uma revisão semanal de cinco minutos com a pergunta "qual conversa eu estou evitando?".</p>
+</section>
+
+<section id="niveis">
+<h2 id="s-19-niveis"><span class="n">19</span>Níveis</h2>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Como se comunica</th><th>Marcas observáveis</th></tr>
+<tr><td>1 · Transmissor</td><td>Fala o que pensa, na ordem em que pensa</td><td>Mal-entendidos frequentes; mensagens longas; evita conversas difíceis</td></tr>
+<tr><td>2 · Atento</td><td>Percebe o receptor e ajusta às vezes</td><td>Interrompe menos; revisa mensagens importantes</td></tr>
+<tr><td>3 · Claro</td><td>Conclusão primeiro, uma mensagem, pedido específico</td><td>Recebe respostas rápidas; reuniões terminam com dono e data</td></tr>
+<tr><td>4 · Confiável</td><td>Escuta até o resumo aprovado; discorda e dá retorno sem estragar a relação</td><td>É procurado para mediar; ouve notícias ruins cedo</td></tr>
+<tr><td>5 · Fora da curva</td><td>Adapta estrutura e canal a qualquer público; melhora a comunicação do grupo</td><td>Explica o complexo a leigos em minutos; conversas difíceis saem com acordo e relação mais forte</td></tr>
+</table></div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-20-situacoes-reais"><span class="n">20</span>Situações reais</h2>
+<h3 id="s-explicar-algo-tecnico-para-quem-nao-e-tecnico">Explicar algo técnico para quem não é técnico</h3>
+<ul>
+  <li>Comece pelo efeito para a pessoa: prazo, custo, risco, o que muda no dia dela.</li>
+  <li>Use uma analogia e diga onde ela falha.</li>
+  <li>Dê a opção recomendada e uma alternativa, com o custo de cada uma.</li>
+  <li>Detalhe técnico só se pedirem.</li>
+</ul>
+<h3 id="s-revisao-de-codigo-e-de-trabalho-alheio">Revisão de código e de trabalho alheio</h3>
+<ul>
+  <li>Comente o código, não o autor: "esta função faz duas coisas" e não "você misturou".</li>
+  <li>Diferencie bloqueio, sugestão e gosto pessoal, com marcação explícita.</li>
+  <li>Pergunte quando não entender a intenção. Pode haver um motivo que você não vê.</li>
+  <li>Explique o motivo da mudança pedida, e aponte também o que ficou bom.</li>
+  <li>Divergência longa sai dos comentários e vai para uma conversa de cinco minutos.</li>
+</ul>
+<h3 id="s-relatar-um-incidente-ou-atraso">Relatar um incidente ou atraso</h3>
+<ul>
+  <li>Avise cedo. Notícia ruim piora com o tempo.</li>
+  <li>O que aconteceu, impacto, o que já foi feito, próxima atualização com horário.</li>
+  <li>Sem especular causa antes de saber, e sem procurar culpado.</li>
+  <li>Traga a notícia com uma proposta ou com as opções.</li>
+</ul>
+<h3 id="s-conversa-com-o-chefe">Conversa com o chefe</h3>
+<ul>
+  <li>Leve prioridades, obstáculos e o que precisa dele, nessa ordem.</li>
+  <li>Para pedir aumento ou promoção: resultados com números, referência de mercado, pedido específico e pergunta sobre o que falta.</li>
+  <li>Para discordar: ligue ao objetivo dele e proponha um teste.</li>
+</ul>
+<h3 id="s-em-casa">Em casa</h3>
+<ul>
+  <li>Assunto sério não se trata com fome, sono ou pressa. Marque hora.</li>
+  <li>Queixa específica sobre um comportamento, com pedido. Nunca "você sempre" ou "você nunca".</li>
+  <li>Apreço dito em voz alta todos os dias. O que não é dito não conta.</li>
+  <li>Com crianças: abaixar na altura, uma instrução por vez, dizer o que fazer em vez do que não fazer.</li>
+</ul>
+<h3 id="s-pessoa-agressiva-ou-que-nao-escuta">Pessoa agressiva ou que não escuta</h3>
+<ul>
+  <li>Não espelhe o tom. Fale mais baixo e mais devagar.</li>
+  <li>Reconheça a emoção sem aceitar o ataque: "Vejo que isso te irritou. Quero resolver, e consigo se a gente conversar sem gritar."</li>
+  <li>Estabeleça o limite e a consequência, e cumpra: "Se continuar assim, eu encerro e retomamos amanhã."</li>
+  <li>Em caso de ameaça ou abuso, a prioridade é segurança e apoio de terceiros, e não técnica de conversa.</li>
+</ul>
+<h3 id="s-pedir-desculpas">Pedir desculpas</h3>
+<p>Nomeie o que fez, reconheça o impacto, diga o que fará diferente e repare o que for possível. Sem "mas" e sem "se você se sentiu ofendido".</p>
+</section>
+
+<section id="erros">
+<h2 id="s-21-erros-e-mitos"><span class="n">21</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Erro ou mito</th><th>O que acontece de fato</th><th>Correção</th></tr>
+<tr><td>"93% da comunicação é não verbal"</td><td>Leitura errada de experimentos sobre palavras isoladas</td><td>Cuidar do conteúdo e alinhar voz e corpo a ele</td></tr>
+<tr><td>"Comunicar bem é falar bem"</td><td>Os melhores comunicadores se destacam pela escuta</td><td>Resumo aprovado antes de opinar</td></tr>
+<tr><td>"Ficou claro para mim, então está claro"</td><td>Maldição do conhecimento</td><td>Testar com alguém de fora; pedir que repitam</td></tr>
+<tr><td>"Mais detalhe convence mais"</td><td>Detalhe demais esconde a mensagem</td><td>Uma mensagem, três apoios</td></tr>
+<tr><td>"Ser direto é ser grosso"</td><td>Dá para ser direto no conteúdo e cuidadoso na forma</td><td>Fato, impacto, pedido, com intenção declarada</td></tr>
+<tr><td>"Retorno sempre ajuda"</td><td>Em mais de um terço dos casos estudados, piorou</td><td>Foco na tarefa, específico, para a frente</td></tr>
+<tr><td>"Sanduíche de elogios suaviza"</td><td>Dilui a mensagem e desvaloriza o elogio</td><td>Elogio e correção separados</td></tr>
+<tr><td>"Linguagem corporal revela mentira"</td><td>As pessoas detectam mentiras pouco acima do acaso, e sinais como desviar o olhar não são confiáveis</td><td>Conferir fatos e fazer perguntas abertas</td></tr>
+<tr><td>"Extrovertidos comunicam melhor"</td><td>Falar muito não é comunicar; preparo e escuta favorecem os quietos</td><td>Treinar estrutura e perguntas</td></tr>
+<tr><td>"Por texto é mais rápido"</td><td>Em assunto delicado, o texto gera mais trocas e mais ruído</td><td>Regra das três trocas e regra da emoção</td></tr>
+<tr><td>"Preciso de uma técnica com nome"</td><td>Métodos populares, como a comunicação não violenta, têm lógica útil e poucos estudos controlados</td><td>Usar a estrutura (fato, sentimento, necessidade, pedido) sem rigidez</td></tr>
+<tr><td>Adiar a conversa difícil</td><td>O problema cresce e a conversa fica mais difícil</td><td>Preparar em dez minutos e marcar na mesma semana</td></tr>
+<tr><td>Vencer a discussão</td><td>O outro cede e não muda</td><td>Buscar entendimento e acordo; perguntar o que mudaria a opinião</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-22-protocolo-de-bolso"><span class="n">22</span>Protocolo de bolso</h2>
+<h3 id="s-antes-de-qualquer-comunicacao-importante-1-min">Antes de qualquer comunicação importante (1 minuto)</h3>
+<ol>
+  <li>Quem recebe e o que já sabe?</li>
+  <li>Qual é a mensagem em uma frase?</li>
+  <li>O que eu quero que a pessoa faça depois?</li>
+  <li>Qual o canal certo para o nível de emoção?</li>
+</ol>
+<h3 id="s-durante">Durante</h3>
+<ul>
+  <li>Conclusão primeiro.</li>
+  <li>Concreto: exemplo ou número.</li>
+  <li>Dois segundos de silêncio antes de responder.</li>
+  <li>Resumo do que ouvi antes da minha opinião.</li>
+</ul>
+<h3 id="s-para-fechar">Para fechar</h3>
+<ul>
+  <li>Quem faz o quê, até quando.</li>
+  <li>"Faltou alguma coisa?"</li>
+  <li>Registro por escrito em duas linhas.</li>
+</ul>
+<h3 id="s-frases-que-resolvem">Frases que resolvem</h3>
+<ul>
+  <li>"Deixa eu ver se entendi."</li>
+  <li>"O que eu não estou enxergando?"</li>
+  <li>"O que te ajudaria agora: ideias ou só ouvir?"</li>
+  <li>"Posso trazer uma visão diferente?"</li>
+  <li>"Qual seria um bom resultado para você?"</li>
+  <li>"Eu errei nisso. O que posso fazer para consertar?"</li>
+  <li>"Não sei. Verifico e respondo até amanhã."</li>
+  <li>"Preciso de uma pausa. Retomamos às três?"</li>
+</ul>
+<h3 id="s-sinais-de-alerta">Sinais de alerta</h3>
+<ul>
+  <li>Você está escrevendo a terceira resposta longa sobre o mesmo ponto.</li>
+  <li>Usou "sempre", "nunca" ou "todo mundo".</li>
+  <li>Está pensando na resposta enquanto o outro fala.</li>
+  <li>Quer enviar agora uma mensagem escrita com raiva.</li>
+  <li>A conversa terminou sem dono e sem data.</li>
+</ul>
+</section>
+
+<section id="fontes">
+<h2 id="s-23-fontes-e-recursos"><span class="n">23</span>Fontes e recursos</h2>
+<h3 id="s-estudos-citados">Estudos citados</h3>
+<ul>
+  <li>Newton (1990). Tese de doutorado em Stanford sobre o experimento de batucar músicas, divulgada por Chip e Dan Heath.</li>
+  <li>Kruger, Epley, Parker e Ng (2005). <em>Egocentrism over e-mail: can we communicate as well as we think?</em> Journal of Personality and Social Psychology.</li>
+  <li>Kluger e colegas (2024). <em>A meta-analytic systematic review and theory of the effects of perceived listening on work outcomes.</em> Journal of Business and Psychology.</li>
+  <li>Itzchakov e colegas (2022). Treinamento de escuta e seus efeitos, com a meta-análise de 32 estudos citada no texto. Human Resource Management.</li>
+  <li>Huang, Yeomans, Brooks, Minson e Gino (2017). <em>It doesn't hurt to ask: question-asking increases liking.</em> Journal of Personality and Social Psychology.</li>
+  <li>Roghanizad e Bohns (2017). <em>Ask in person: you're less persuasive than you think over email.</em> Journal of Experimental Social Psychology.</li>
+  <li>Kluger e DeNisi (1996). <em>The effects of feedback interventions on performance.</em> Psychological Bulletin.</li>
+  <li>Yeomans, Minson, Collins, Chen e Gino (2020). <em>Conversational receptiveness: improving engagement with opposing views.</em> Organizational Behavior and Human Decision Processes.</li>
+  <li>Brooks (2014). <em>Get excited: reappraising pre-performance anxiety as excitement.</em> Journal of Experimental Psychology: General.</li>
+  <li>Mencionados sem números: Boothby e colegas (subestimar o quanto gostaram de nós); Kumar e Epley (gratidão); Flynn e Lake (subestimar a ajuda); Galinsky e Mussweiler (primeira oferta); Mehrabian (origem do mito dos 7%); Gottman (quatro padrões); Miller e Rollnick (entrevista motivacional).</li>
+</ul>
+<h3 id="s-livros">Livros</h3>
+<ul>
+  <li>Stone, Patton e Heen, <em>Conversas Difíceis</em>. As três camadas e a preparação.</li>
+  <li>Fisher, Ury e Patton, <em>Como Chegar ao Sim</em>. Interesses, alternativas e critérios.</li>
+  <li>Stone e Heen, <em>Obrigado pelo Feedback</em>. Como receber retorno.</li>
+  <li>Chip e Dan Heath, <em>Ideias que Colam</em>. Mensagens simples, concretas e memoráveis.</li>
+  <li>Robert Cialdini, <em>As Armas da Persuasão</em>. Os princípios de influência.</li>
+  <li>Barbara Minto, <em>O Princípio da Pirâmide</em>. Conclusão primeiro e estrutura de documentos.</li>
+  <li>Kate Murphy, <em>Você Não Está Ouvindo</em>. Escuta.</li>
+  <li>Alison Wood Brooks, <em>Talk</em>. A ciência da conversa.</li>
+  <li>Marshall Rosenberg, <em>Comunicação Não Violenta</em>. Estrutura útil, com a ressalva da tabela de mitos.</li>
+  <li>William Zinsser, <em>Como Escrever Bem</em>. Clareza e corte.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Manual de estudo. As faixas de nível, as metas dos exercícios, o plano de seis semanas, as regras de canal (três trocas, emoção) e os limites usados pelo analisador de clareza são referências práticas do autor deste guia, e não resultados de estudos. Não substitui mediação, terapia ou orientação jurídica em conflitos sérios.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function v(id){return el(id).value.trim().replace(/\s+/g," ");}
+  function semPonto(s){return s.replace(/[.!?;,\s]+$/,"");}
+  function minuscula(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+
+  /* Roteiro */
+  var rs=el("r-saida");
+  el("r-gerar").addEventListener("click",function(){
+    var i=v("r-int"), f=v("r-fato"), m=v("r-imp"), p=v("r-parte"), d=v("r-ped");
+    limpa(rs);
+    if(!f||!d){rs.appendChild(cria("p","Preencha pelo menos o fato e o pedido."));return;}
+    var passos=[];
+    passos.push(["Abrir", i ? "Quero conversar com você porque "+minuscula(semPonto(i))+"." : "Quero conversar sobre um ponto que está me incomodando, porque quero resolver bem com você."]);
+    passos.push(["Fato", "O que eu observei: "+minuscula(semPonto(f))+"."]);
+    if(m){passos.push(["Impacto", "O efeito para mim: "+minuscula(semPonto(m))+"."]);}
+    if(p){passos.push(["Minha parte", "Reconheço que do meu lado "+minuscula(semPonto(p))+"."]);}
+    passos.push(["Convite", "Como você vê isso? O que eu não estou enxergando?"]);
+    passos.push(["Escutar", "Resumir o que ouvir até a pessoa dizer \"é isso\". Só então seguir."]);
+    passos.push(["Pedido", "O que eu gostaria daqui para a frente: "+minuscula(semPonto(d))+". Isso funciona para você?"]);
+    passos.push(["Fechar", "Repetir o combinado, com data para revisar."]);
+    var ol=cria("ol");
+    passos.forEach(function(x){var li=cria("li"); li.appendChild(cria("strong",x[0]+". ")); li.appendChild(document.createTextNode(x[1])); ol.appendChild(li);});
+    rs.appendChild(ol);
+    var av=[];
+    if(/(?<![A-Za-zÀ-ÿ])(sempre|nunca|todo mundo|ninguém)(?![A-Za-zÀ-ÿ])/i.test(f+" "+m)){av.push("Há generalizações (\"sempre\", \"nunca\") no fato ou no impacto. Troque por ocasiões específicas.");}
+    if(/(?<![A-Za-zÀ-ÿ])(você|vc) é(?![A-Za-zÀ-ÿ])/i.test(f+" "+m+" "+d)){av.push("\"Você é...\" descreve a pessoa. Descreva o comportamento.");}
+    if(!p){av.push("O campo \"minha parte\" ficou vazio. Quase sempre existe alguma, e dizê-la primeiro desarma.");}
+    av.forEach(function(a){rs.appendChild(cria("p",a,"aviso"));});
+  });
+
+  /* Analisador */
+  var as=el("a-saida");
+  var ENCH=["basicamente","na verdade","de certa forma","de certo modo","realmente","simplesmente","literalmente","meio que","um pouco","de fato","obviamente","claramente","enfim","no sentido de","a nível de","gostaria de","venho por meio","com relação a","no que diz respeito","tipo assim","efetivamente","praticamente"];
+  var PED=/(?<![A-Za-zÀ-ÿ])(preciso|precisamos|peço|pedimos|pode|podem|poderia|poderiam|consegue|conseguem|favor|aprovar|aprovação|confirmar|confirma|decidir|responder|até (segunda|terça|quarta|quinta|sexta|sábado|domingo|amanhã|hoje|dia|o dia|as|às))(?![A-Za-zÀ-ÿ])/i;
+  function palavras(s){var m=s.match(/[A-Za-zÀ-ÿ0-9]+(?:[-'][A-Za-zÀ-ÿ0-9]+)*/g);return m?m:[];}
+  el("a-analisar").addEventListener("click",function(){
+    var t=el("a-texto").value.trim(); limpa(as);
+    if(!t){as.appendChild(cria("p","Cole um texto para analisar."));return;}
+    var frases=t.split(/(?<=[.!?…])\s+|\n+/).map(function(x){return x.trim();}).filter(function(x){return palavras(x).length>0;});
+    var tot=palavras(t).length, nf=frases.length||1, media=tot/nf;
+    var longas=frases.filter(function(x){return palavras(x).length>25;});
+    var maior=0; frases.forEach(function(x){var n=palavras(x).length;if(n>maior){maior=n;}});
+    var baixo=" "+t.toLowerCase().replace(/\s+/g," ")+" ", achados=[];
+    ENCH.forEach(function(e){var n=baixo.split(" "+e+" ").length-1+baixo.split(" "+e+",").length-1+baixo.split(" "+e+".").length-1;if(n>0){achados.push(e+(n>1?" ("+n+")":""));}});
+    var inicio=frases.slice(0,2).join(" "), pedidoCedo=PED.test(inicio)||/\?/.test(inicio), pedidoAlgum=PED.test(t)||/\?/.test(t);
+    var pl=palavras(t), compridas=pl.filter(function(w){return w.length>=13;}).length;
+    var ul=cria("ul");
+    function item(a,b){var li=cria("li");li.appendChild(cria("strong",a+" "));li.appendChild(document.createTextNode(b));ul.appendChild(li);}
+    item("Tamanho:",tot+" palavras em "+nf+" frase"+(nf>1?"s":"")+". Leitura em cerca de "+Math.max(1,Math.round(tot/200))+" min.");
+    item("Média por frase:",media.toFixed(1).replace(".",",")+" palavras. "+(media<=18?"Boa.":media<=25?"Aceitável; dá para cortar.":"Alta; quebre as frases."));
+    item("Frases longas (mais de 25 palavras):",longas.length+" de "+nf+". Maior frase: "+maior+" palavras.");
+    item("Enchimento:",achados.length?achados.join(", ")+". Teste cortar.":"nenhum termo da lista encontrado.");
+    item("Palavras muito compridas (13 letras ou mais):",compridas+(compridas>tot*0.05?". Muitas; procure sinônimos curtos.":"."));
+    item("Pedido ou conclusão no começo:",pedidoCedo?"há sinal de pedido ou pergunta nas duas primeiras frases.":pedidoAlgum?"o pedido parece estar mais abaixo. Suba para a primeira linha.":"não encontrei pedido nem pergunta. Se o texto espera uma ação, diga qual e até quando.");
+    as.appendChild(ul);
+    if(longas.length){
+      as.appendChild(cria("p","Frases para dividir:","aviso"));
+      var ol=cria("ol"); longas.slice(0,3).forEach(function(x){ol.appendChild(cria("li",x.length>180?x.slice(0,180)+"…":x));}); as.appendChild(ol);
+    }
+    as.appendChild(cria("p","Os limites (18 e 25 palavras, 5% de palavras compridas) são referências deste guia. A checagem de pedido procura palavras-chave e pode errar.","aviso"));
+  });
+  el("a-limpar").addEventListener("click",function(){el("a-texto").value="";limpa(as);});
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/financas/" style="--c:#0f5132;--t:#f6f3d8;--f:#d9b44a"><b style="font-family:l-brig7">Dinheiro em ordem</b><span>Orçamento, dívidas, reserva e investimentos no Brasil, passo a passo.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="9" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="9" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="40" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="29" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="18" width="23" height="8.4" rx="4.2"/><rect x="4" y="94" width="92" height="4" rx="2"/></svg></a><a class="l" href="/biblioteca/foco/" style="--c:#bf3a1a;--t:#ffffff;--f:#ffcdb8"><b style="font-family:l-brig7">Foco e atenção</b><span>Ambiente, método de sessão e treino para chegar ao trabalho profundo.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="5" opacity=".35"/><circle class="c" cx="50" cy="50" r="29" stroke-width="6" opacity=".70"/><circle class="b" cx="50" cy="50" r="14"/></svg></a><a class="l" href="/biblioteca/habitos/" style="--c:#26755a;--t:#ffffff;--f:#bdebd4"><b style="font-family:l-brig7">Hábitos que ficam</b><span>Desenhar rotinas que sobrevivem aos dias ruins e largar as que atrapalham.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="13" cy="17" r="5.6"/><circle cx="27.8" cy="17" r="5.6"/><circle cx="42.6" cy="17" r="5.6"/><circle cx="57.4" cy="17" r="5.6"/><circle cx="72.2" cy="17" r="5.6"/><circle cx="87" cy="17" r="5.6"/><circle cx="13" cy="33.5" r="5.6"/><circle cx="27.8" cy="33.5" r="5.6"/><circle cx="42.6" cy="33.5" r="5.6"/><circle cx="57.4" cy="33.5" r="5.6"/><circle cx="72.2" cy="33.5" r="5.6"/><circle cx="87" cy="33.5" r="5.6"/><circle cx="13" cy="50" r="5.6"/><circle cx="27.8" cy="50" r="5.6"/><circle cx="42.6" cy="50" r="5.6"/><circle cx="57.4" cy="50" r="5.6"/><circle cx="72.2" cy="50" r="5.6"/><circle cx="87" cy="50" r="5.6"/><circle cx="13" cy="66.5" r="5.6"/><circle cx="27.8" cy="66.5" r="5.6"/><circle class="b" cx="42.6" cy="66.5" r="5.6"/><circle cx="57.4" cy="66.5" r="5.6" opacity=".25"/><circle cx="72.2" cy="66.5" r="5.6" opacity=".25"/><circle cx="87" cy="66.5" r="5.6" opacity=".25"/><circle cx="13" cy="83" r="5.6" opacity=".25"/><circle cx="27.8" cy="83" r="5.6" opacity=".25"/><circle cx="42.6" cy="83" r="5.6" opacity=".25"/><circle cx="57.4" cy="83" r="5.6" opacity=".25"/><circle cx="72.2" cy="83" r="5.6" opacity=".25"/><circle cx="87" cy="83" r="5.6" opacity=".25"/></svg></a><p><a href="/biblioteca/#aprender">Aprender e viver melhor</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

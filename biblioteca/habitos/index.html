@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Hábitos e Disciplina</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;width:100%;box-sizing:border-box}
+.treino input[type=text]::placeholder{color:var(--suave);opacity:.7}
+#h-ficha{border-left:3px solid var(--rota);background:var(--rota-fraca);border-radius:0 6px 6px 0;padding:12px 14px;font-family:var(--f-corpo,inherit)}
+#h-ficha p{margin:0 0 8px;font-size:16px;color:var(--tinta)}
+#h-ficha p:last-child{margin-bottom:0}
+.rotulo-grade{font-size:13px;color:var(--suave);margin:0 0 10px}
+#g-grade{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-bottom:12px}
+@media(max-width:560px){#g-grade{grid-template-columns:repeat(6,1fr)}}
+#g-grade .dia{padding:0;min-height:40px;font-family:var(--f-mono);font-size:13px;background:var(--fundo);color:var(--suave);border:1px solid var(--linha);border-radius:6px}
+#g-grade .dia[aria-pressed=true]{background:var(--rota);color:#fff;border-color:var(--rota)}
+#g-status{font-size:14px;color:var(--tinta);margin:0 0 12px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Desenhar rotinas que sobrevivem aos dias ruins e largar as que atrapalham."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/habitos/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/habitos/"><meta property="og:title" content="Hábitos que ficam"><meta property="og:description" content="Desenhar rotinas que sobrevivem aos dias ruins e largar as que atrapalham."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/habitos.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(../fontes/titulos/l-atkhn8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#4b46c0"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#aprender">Aprender</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Hábitos e Disciplina</h1>
+  <p class="lead">Como um comportamento vira automático, como desenhar hábitos que sobrevivem aos dias ruins, como largar os que atrapalham e o que a disciplina é de verdade.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como um hábito funciona</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#escolher"><span>03</span>Escolher o que vale</a></li>
+    <li><a href="#desenhar"><span>04</span>Desenhar o hábito</a></li>
+    <li><a href="#ambiente"><span>05</span>Ambiente e atrito</a></li>
+    <li><a href="#comecar"><span>06</span>Começar: vencer a procrastinação</a></li>
+    <li><a href="#manter"><span>07</span>Manter: do dia 10 ao dia 100</a></li>
+    <li><a href="#quebrar"><span>08</span>Largar um hábito ruim</a></li>
+    <li><a href="#disciplina"><span>09</span>O que a disciplina é de verdade</a></li>
+    <li><a href="#recaida"><span>10</span>Quando você falhar</a></li>
+    <li><a href="#pessoas"><span>11</span>Pessoas e compromisso</a></li>
+    <li><a href="#construtor"><span>12</span>Construtor e registro</a></li>
+    <li><a href="#plano"><span>13</span>Plano de 8 semanas</a></li>
+    <li><a href="#niveis"><span>14</span>Níveis</a></li>
+    <li><a href="#vida"><span>15</span>Energia, sono e carga</a></li>
+    <li><a href="#erros"><span>16</span>Erros e mitos</a></li>
+    <li><a href="#rotina"><span>17</span>Revisão semanal e kit</a></li>
+    <li><a href="#fontes"><span>18</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Disciplina não é aguentar sofrimento todos os dias. Quem parece ter muita força de vontade, na maior parte do tempo, está apenas executando rotinas que já não exigem decisão. O trabalho real é feito antes: escolher poucas coisas, deixá-las fáceis de começar e repetir no mesmo contexto até que o comportamento rode sozinho.</p>
+<ul>
+  <li><strong>Não existe a regra dos 21 dias.</strong> Uma revisão sistemática de 2024, com 20 estudos e 2.601 adultos, encontrou medianas de 59 a 66 dias para um hábito de saúde se formar, médias de 106 a 154 dias e variação individual de 4 a 335 dias. Só quatro dos estudos mediram o tempo diretamente, então trate esses números como ordem de grandeza.</li>
+  <li><strong>Falhar um dia não destrói nada.</strong> Nos estudos de formação de hábito, perder uma oportunidade isolada não alterou de forma relevante a curva de automatização. O que derruba um hábito é a sequência de faltas.</li>
+  <li><strong>Plano concreto vale mais que motivação.</strong> Decidir de antemão quando, onde e como agir tem efeito consistente em centenas de experimentos. Motivação alta sem plano costuma virar intenção não cumprida.</li>
+  <li><strong>Pessoas disciplinadas resistem menos, e não mais.</strong> Estudos com amostragem do dia a dia mostram que quem tem alto autocontrole relata menos tentações e menos conflito, porque organiza a vida para não precisar lutar.</li>
+</ul>
+<div class="nota"><strong>O que este manual entrega:</strong> um método para instalar um hábito por vez, com projeto, ambiente, registro e plano de recuperação. Seguindo o plano de oito semanas você sai com um ou dois hábitos funcionando e, mais importante, com o processo para instalar qualquer outro.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-um-habito-funciona"><span class="n">01</span>Como um hábito funciona</h2>
+<p>Hábito, no sentido técnico, é uma associação aprendida entre um contexto e uma resposta. Quando o contexto aparece, a resposta é disparada com pouca ou nenhuma deliberação. Isso é diferente de rotina (uma sequência que você ainda decide fazer) e de meta (um resultado que você quer).</p>
+<h3 id="s-o-ciclo">O ciclo</h3>
+<div class="rolar"><table>
+<tr><th>Peça</th><th>O que é</th><th>Exemplo</th></tr>
+<tr><td>Deixa</td><td>Sinal estável que antecede a ação: hora, lugar, ação anterior, estado emocional, pessoas</td><td>Terminar o café da manhã</td></tr>
+<tr><td>Resposta</td><td>O comportamento em si</td><td>Abrir o caderno e estudar 20 minutos</td></tr>
+<tr><td>Recompensa</td><td>O que o cérebro registra como "valeu a pena"</td><td>Sensação de avanço, marcar o dia, um café melhor depois</td></tr>
+<tr><td>Repetição</td><td>O que cola deixa e resposta</td><td>Mesmo horário, mesmo lugar, por semanas</td></tr>
+</table></div>
+<h3 id="s-dois-sistemas-de-controle">Dois sistemas de controle</h3>
+<p>O comportamento dirigido por objetivo é flexível e caro: pesa prós e contras a cada vez. O comportamento habitual é rígido e barato: responde ao contexto. No começo, toda ação nova depende do primeiro sistema, por isso cansa. Com repetição no mesmo contexto, o controle migra para o segundo. Estudos com diário estimam que algo em torno de 40% do que fazemos em um dia é repetição no mesmo contexto.</p>
+<h3 id="s-a-curva-de-automatizacao">A curva de automatização</h3>
+<ul>
+  <li><strong>Sobe rápido no início e achata depois.</strong> As primeiras repetições rendem mais automatismo que as últimas. Não há um dia em que o hábito "liga"; há um platô que vai sendo alcançado.</li>
+  <li><strong>Depende do comportamento.</strong> Beber um copo de água ao acordar automatiza em semanas. Ir à academia leva meses. Quanto mais passos e mais esforço, mais longa a curva.</li>
+  <li><strong>Depende da estabilidade.</strong> Repetir no mesmo lugar e horário acelera. Variar o contexto de propósito atrasa.</li>
+  <li><strong>Depende de escolha e de gosto.</strong> Na revisão de 2024, hábitos escolhidos pela própria pessoa, praticados de manhã e avaliados como agradáveis ficaram mais fortes.</li>
+</ul>
+<h3 id="s-por-que-habito-ruim-e-tao-resistente">Por que hábito ruim é tão resistente</h3>
+<ul>
+  <li><strong>A recompensa é imediata e o custo é adiado.</strong> O cérebro desconta fortemente o futuro. Com hábito bom acontece o inverso.</li>
+  <li><strong>A associação não é apagada.</strong> Um hábito antigo fica inibido, e não deletado. Por isso volta com estresse, cansaço ou ao reencontrar a deixa antiga.</li>
+  <li><strong>A deixa trabalha sem pedir licença.</strong> Ver o celular já inicia o gesto de pegá-lo. A intenção chega depois.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Um de cada vez.</strong> Cada hábito novo consome decisão até automatizar. Instalar cinco juntos é o caminho mais comum para ficar sem nenhum.</li>
+  <li><strong>Contexto estável.</strong> Mesma deixa, mesmo lugar, mesma ordem. O hábito se prende ao contexto, e não ao seu desejo.</li>
+  <li><strong>Começo ridículo de fácil.</strong> A versão mínima precisa caber no seu pior dia. O tamanho cresce depois que a presença está garantida.</li>
+  <li><strong>Decidir antes.</strong> Tudo que puder ser decidido com antecedência (quando, onde, o quê, o que fazer se der errado) sai da conta do momento.</li>
+  <li><strong>Mexer no ambiente antes de mexer em si.</strong> Atrito de segundos muda comportamento mais do que discursos internos.</li>
+  <li><strong>Medir a presença.</strong> Registro visível do que foi feito, todo dia. O que não é registrado é lembrado de forma generosa demais.</li>
+  <li><strong>Nunca duas vezes seguidas.</strong> Faltar um dia é ruído. Faltar dois é o início de outro hábito.</li>
+</ol>
+</section>
+
+<section id="escolher">
+<h2 id="s-03-escolher-o-que-vale"><span class="n">03</span>Escolher o que vale</h2>
+<p>A maior parte das falhas começa aqui: hábito demais, hábito vago ou hábito que você acha que deveria querer.</p>
+<h3 id="s-filtro-de-quatro-perguntas">Filtro de quatro perguntas</h3>
+<ol>
+  <li><strong>Para que serve?</strong> Ligue o hábito a um resultado que importa para você em um ano. Sem ligação clara, ele perde para qualquer imprevisto.</li>
+  <li><strong>É "quero" ou "devo"?</strong> Metas que a pessoa endossa de verdade geram menos tentação concorrente e são cumpridas mais vezes que metas impostas. Se for "devo", procure a parte que você quer ou troque de hábito.</li>
+  <li><strong>É um comportamento ou um resultado?</strong> "Emagrecer" é resultado. "Caminhar 20 minutos depois do almoço" é comportamento. Só comportamento vira hábito.</li>
+  <li><strong>Qual é o hábito de maior alavanca?</strong> Alguns puxam outros: sono regular, exercício, planejamento do dia seguinte. Comece por um deles se estiver em dúvida.</li>
+</ol>
+<h3 id="s-identidade">Identidade</h3>
+<p>Formular o hábito como parte de quem você é ajuda a sustentar a repetição: "sou alguém que treina" em vez de "estou tentando treinar". Use como moldura, e não como mágica. A identidade é construída pelas repetições registradas; a frase sozinha não faz nada.</p>
+<div class="ex"><span class="rot">Exercício 1 · Auditoria de um dia</span>
+<p>Durante um dia comum, anote tudo que você faz em blocos de 30 minutos, sem julgar. No fim, marque cada linha com <strong>+</strong> (aproxima do que você quer), <strong>−</strong> (afasta) ou <strong>=</strong> (neutro).</p>
+<p class="meta">Resultado: uma lista de hábitos que já existem, bons e ruins, e os horários em que há espaço real. Meta: escolher um único hábito para instalar e, no máximo, um para largar.</p></div>
+</section>
+
+<section id="desenhar">
+<h2 id="s-04-desenhar-o-habito"><span class="n">04</span>Desenhar o hábito</h2>
+<p>Um hábito bem desenhado tem cinco peças escritas. Se faltar uma, ele depende de sorte.</p>
+<h3 id="s-1-a-deixa">1. A deixa</h3>
+<ul>
+  <li><strong>Prefira um evento a um horário.</strong> "Depois de escovar os dentes" é mais confiável que "às 7h", porque o evento acontece mesmo quando o dia atrasa.</li>
+  <li><strong>Empilhe sobre algo que já é automático.</strong> Café, banho, chegar em casa, fechar o notebook, deitar. A fórmula é "depois de X, eu faço Y".</li>
+  <li><strong>A deixa tem que ser precisa.</strong> "Depois do almoço" é vago. "Quando eu colocar o prato na pia" é um instante.</li>
+  <li><strong>Cheque a frequência.</strong> A deixa precisa acontecer tantas vezes quanto você quer o hábito. Deixa de dia útil não serve para hábito diário.</li>
+</ul>
+<h3 id="s-2-a-versao-minima">2. A versão mínima</h3>
+<p>Defina a menor versão que ainda conta: uma flexão, uma frase escrita, abrir o material e ler um parágrafo, vestir a roupa de treino. A regra é fazer a versão mínima todo dia e a versão completa quando der. A versão mínima mantém a associação deixa-resposta viva nos dias ruins, e é isso que forma o hábito.</p>
+<h3 id="s-3-o-plano-se-entao">3. O plano se-então</h3>
+<p>Planos no formato "se acontecer X, então eu faço Y" são a técnica mais testada desta área. Uma meta-análise de 94 testes encontrou efeito médio a grande sobre o cumprimento de metas, e uma atualização de 2024 com 642 testes encontrou efeitos de pequenos a médio-grandes, maiores quando o plano usa o formato condicional explícito, quando a pessoa está motivada e quando o plano é ensaiado. Em estudos de campo sobre atividade física o ganho é menor, então espere ajuda, e não milagre.</p>
+<ul>
+  <li><strong>Plano de ação:</strong> "Se eu terminar o café, então abro o caderno na mesa da sala e estudo 20 minutos."</li>
+  <li><strong>Plano de obstáculo:</strong> "Se eu estiver cansado demais, então faço só os 5 minutos da versão mínima."</li>
+  <li><strong>Plano de tentação:</strong> "Se eu sentir vontade de pegar o celular, então anoto a vontade no papel e continuo até o alarme."</li>
+  <li><strong>Ensaie.</strong> Leia o plano em voz alta e imagine a cena uma vez. O ensaio aumenta o efeito.</li>
+</ul>
+<h3 id="s-4-contraste-mental-woop">4. Contraste mental (WOOP)</h3>
+<p>Imaginar apenas o resultado bom reduz o esforço. O contraste mental corrige isso em quatro passos: <strong>desejo</strong>, <strong>melhor resultado</strong>, <strong>obstáculo interno principal</strong>, <strong>plano</strong> se-então para esse obstáculo. Uma meta-análise com 21 estudos encontrou efeito pequeno a médio, com sinais de viés de publicação. Custa cinco minutos e vale como forma de descobrir o obstáculo certo.</p>
+<h3 id="s-5-a-recompensa">5. A recompensa</h3>
+<ul>
+  <li><strong>Imediata.</strong> O hábito bom paga tarde; acrescente algo que pague na hora: marcar o dia, um café especial, uma música, dizer "feito".</li>
+  <li><strong>Pacote de tentação.</strong> Reserve algo de que você gosta (um podcast, uma série em áudio) apenas para a hora do hábito. Em estudo de campo isso aumentou a ida à academia nas primeiras semanas, com efeito que enfraqueceu depois de uma interrupção. Funciona, mas precisa ser retomado após pausas.</li>
+  <li><strong>Torne o próprio ato mais agradável.</strong> Gostar da atividade prevê a força do hábito. Escolha a modalidade de que você gosta, e não a teoricamente ideal.</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 2 · Ficha do hábito</span>
+<p>Escreva em um cartão, à mão:</p>
+<ol>
+  <li>Depois de <em>(deixa)</em>, eu vou <em>(ação)</em> em <em>(lugar)</em>.</li>
+  <li>Versão mínima: <em>(dois minutos ou menos)</em>.</li>
+  <li>Se <em>(obstáculo mais provável)</em>, então <em>(resposta)</em>.</li>
+  <li>Logo depois, eu <em>(recompensa e registro)</em>.</li>
+</ol>
+<p class="meta">Deixe o cartão no local da deixa por duas semanas. O construtor da seção 12 monta essa ficha para você.</p></div>
+</section>
+
+<section id="ambiente">
+<h2 id="s-05-ambiente-e-atrito"><span class="n">05</span>Ambiente e atrito</h2>
+<p>Comportamento segue o caminho de menor resistência. Em vez de pedir mais força de vontade, mude o que é fácil e o que é difícil.</p>
+<div class="rolar"><table>
+<tr><th>Objetivo</th><th>Reduza o atrito do bom</th><th>Aumente o atrito do ruim</th></tr>
+<tr><td>Treinar de manhã</td><td>Roupa e tênis separados na véspera, garrafa cheia</td><td>Despertador longe da cama</td></tr>
+<tr><td>Ler à noite</td><td>Livro em cima do travesseiro</td><td>Celular carregando fora do quarto</td></tr>
+<tr><td>Comer melhor</td><td>Fruta lavada à vista, marmitas prontas</td><td>Não ter o item em casa; se tiver, no alto e em pote opaco</td></tr>
+<tr><td>Estudar</td><td>Material aberto na página certa, mesa limpa</td><td>Sair das contas das redes, bloqueador com horário</td></tr>
+<tr><td>Dormir cedo</td><td>Alarme para começar a desligar, luz baixa</td><td>Tomada da TV em temporizador</td></tr>
+<tr><td>Gastar menos</td><td>Transferência automática no dia do pagamento</td><td>Apagar cartões salvos, regra de 48 horas para compras</td></tr>
+</table></div>
+<ul>
+  <li><strong>Regra dos 20 segundos.</strong> Se o hábito bom ficar 20 segundos mais perto e o ruim 20 segundos mais longe, a balança já muda.</li>
+  <li><strong>Prepare na véspera.</strong> A noite anterior é a melhor hora para o hábito da manhã: você decide descansado pelo você cansado.</li>
+  <li><strong>Um lugar, uma função.</strong> Se a mesa serve para estudar e para jogar, a deixa é ambígua. Separar lugares, ou ao menos arrumações, cria deixas limpas.</li>
+  <li><strong>Padrões automáticos.</strong> Tudo que puder virar padrão (débito automático, pedido recorrente de mercado, agenda fixa) deixa de ser hábito a manter.</li>
+  <li><strong>Mudanças de vida são janelas.</strong> Mudar de casa, de emprego ou de horário desfaz deixas antigas. É o melhor momento para instalar e para largar.</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 3 · Reforma de dez minutos</span>
+<p>Para o hábito escolhido, faça três mudanças físicas hoje: uma que encurte o começo, uma que deixe a deixa visível e uma que afaste a distração principal.</p>
+<p class="meta">Meta: conseguir começar o hábito em menos de 30 segundos a partir da deixa.</p></div>
+</section>
+
+<section id="comecar">
+<h2 id="s-06-comecar-vencer-a-procrastinacao"><span class="n">06</span>Começar: vencer a procrastinação</h2>
+<p>Procrastinar raramente é preguiça. É fuga de uma emoção ligada à tarefa: tédio, insegurança, medo de fazer mal feito, confusão sobre por onde começar. As saídas atacam essa emoção, e não o caráter.</p>
+<ul>
+  <li><strong>Próxima ação física.</strong> Troque "fazer o relatório" por "abrir o arquivo e escrever os três títulos". A tarefa precisa descrever um gesto.</li>
+  <li><strong>Cinco minutos.</strong> Combine consigo que vai trabalhar cinco minutos e pode parar depois. O difícil é a entrada; na maior parte das vezes você continua.</li>
+  <li><strong>Rascunho ruim de propósito.</strong> Autorize a primeira versão a ser fraca. Isso desarma o perfeccionismo, que é uma das principais causas de adiamento.</li>
+  <li><strong>Hora marcada com início e fim.</strong> "Das 9h às 9h40, parte 1." Tarefa sem horário concorre com tudo. Com fim marcado, parece menor.</li>
+  <li><strong>Deixe a ponta solta.</strong> Pare no meio de uma frase ou com o próximo passo anotado. Retomar fica fácil.</li>
+  <li><strong>A mais difícil primeiro, se a sua energia for matinal.</strong> Se não for, comece por uma pequena para aquecer e ataque a difícil em seguida, sem intervalo.</li>
+  <li><strong>Datas de recomeço.</strong> Segunda-feira, dia primeiro e aniversário aumentam a disposição para começar. Use como empurrão inicial, sem adiar o começo para esperar por eles.</li>
+  <li><strong>Reduza a ambiguidade.</strong> Se você não sabe o que fazer, a primeira tarefa é "listar o que não sei". Confusão disfarçada é a causa mais subestimada.</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 4 · Destravar em três linhas</span>
+<p>Escolha a tarefa que você mais adia e escreva:</p>
+<ol>
+  <li>O que eu sinto quando penso nela? <em>(uma palavra)</em></li>
+  <li>Qual é o primeiro gesto, de dois minutos?</li>
+  <li>Quando e onde eu faço esse gesto hoje?</li>
+</ol>
+<p class="meta">Meta: executar o gesto no horário marcado, sem obrigação de continuar. Repita por sete dias com tarefas diferentes.</p></div>
+</section>
+
+<section id="manter">
+<h2 id="s-07-manter-do-dia-10-ao-dia-100"><span class="n">07</span>Manter: do dia 10 ao dia 100</h2>
+<p>O entusiasmo cai entre a segunda e a quarta semana, bem antes de o hábito estar automático. Esse intervalo é onde quase todo mundo desiste, e é para ele que o método existe.</p>
+<h3 id="s-registro">Registro</h3>
+<p>Uma meta-análise de 138 experimentos, com quase 20 mil participantes, mostrou que acompanhar o progresso aumenta o cumprimento de metas. O efeito foi maior quando o registro ficava anotado fisicamente e quando era relatado a outra pessoa.</p>
+<ul>
+  <li><strong>Marque logo depois do ato.</strong> A marcação é parte da recompensa.</li>
+  <li><strong>Meça presença, e não desempenho.</strong> A pergunta do dia é "fiz ou não fiz".</li>
+  <li><strong>Deixe à vista.</strong> Calendário na parede ou a grade da seção 12.</li>
+  <li><strong>Olhe a taxa, e não só a sequência.</strong> 85% em 60 dias é excelente, mesmo sem sequência longa.</li>
+</ul>
+<h3 id="s-nunca-duas-vezes-seguidas">Nunca duas vezes seguidas</h3>
+<p>Em um megaestudo com 61.293 frequentadores de academia e 54 programas testados, o que mais aumentou a frequência foi uma microrrecompensa por voltar depois de um treino perdido. A lição prática: o momento decisivo é o dia seguinte à falta. Tenha um plano escrito para ele.</p>
+<h3 id="s-crescer-sem-quebrar">Crescer sem quebrar</h3>
+<ul>
+  <li><strong>Só aumente depois de duas semanas estáveis.</strong> E aumente pouco, algo como 10% a 20%.</li>
+  <li><strong>Mantenha a versão mínima para sempre.</strong> Ela é o seu seguro para dias de doença, viagem e sobrecarga.</li>
+  <li><strong>Teto nos dias bons.</strong> Fazer três vezes mais em um dia de empolgação cobra o preço no seguinte.</li>
+</ul>
+<h3 id="s-tedio-e-plato">Tédio e platô</h3>
+<ul>
+  <li><strong>Tédio é sinal de automatização,</strong> e não de erro. Varie o conteúdo mantendo a deixa e o horário.</li>
+  <li><strong>Resultado atrasa.</strong> O comportamento é diário e o resultado aparece em semanas ou meses. Meça o comportamento para ter o que comemorar.</li>
+  <li><strong>Reveja o motivo a cada mês.</strong> Releia para que o hábito serve. Se o motivo mudou, mude o hábito sem culpa.</li>
+</ul>
+<h3 id="s-viagem-doenca-e-semanas-caoticas">Viagem, doença e semanas caóticas</h3>
+<ul>
+  <li><strong>Defina antes a versão de viagem.</strong> "Em viagem, a versão mínima no quarto, depois do banho."</li>
+  <li><strong>Doença suspende o hábito sem culpa.</strong> Marque como pausa, e não como falha, e defina o dia de retorno.</li>
+  <li><strong>Depois de uma pausa longa, recomece pela versão mínima</strong> por três dias antes de voltar ao volume anterior.</li>
+</ul>
+</section>
+
+<section id="quebrar">
+<h2 id="s-08-largar-um-habito-ruim"><span class="n">08</span>Largar um hábito ruim</h2>
+<p>Como a associação antiga não é apagada, a estratégia é dupla: tirar a deixa do caminho e colocar outra resposta no lugar.</p>
+<ol>
+  <li><strong>Mapeie por uma semana.</strong> Toda vez que o hábito acontecer, anote hora, lugar, o que veio antes, o que você sentia e o que ganhou com ele. O ganho real costuma ser alívio de tédio, de ansiedade ou de cansaço.</li>
+  <li><strong>Remova ou esconda a deixa.</strong> Notificações desligadas, aplicativo fora da tela inicial, item fora de casa, rota diferente.</li>
+  <li><strong>Aumente o atrito.</strong> Senha longa, sair da conta, deixar em outro cômodo, pagar só em dinheiro.</li>
+  <li><strong>Substitua pela mesma recompensa.</strong> Se o ganho é uma pausa, troque por uma pausa de verdade: água, alongar, andar dois minutos. Largar sem substituir deixa um vazio que o hábito antigo ocupa.</li>
+  <li><strong>Escreva o se-então.</strong> "Se eu sentir vontade de X depois do almoço, então eu faço Y."</li>
+  <li><strong>Surfe a vontade.</strong> A vontade sobe, chega a um pico e desce em minutos, mesmo que você não ceda. Observe onde ela aparece no corpo, respire devagar e espere dez minutos antes de decidir.</li>
+  <li><strong>Compromisso prévio.</strong> Decisões tomadas a frio que limitam o você de depois: bloqueador com senha guardada por outra pessoa, limite no cartão, combinar com alguém.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>Hábito</th><th>Deixa comum</th><th>Ganho real</th><th>Substituto</th></tr>
+<tr><td>Celular sem parar</td><td>Qualquer espera, tédio, tarefa difícil</td><td>Novidade, fuga</td><td>Celular em outro cômodo, bloco de papel para anotar a vontade</td></tr>
+<tr><td>Beliscar à noite</td><td>Sofá, TV, cansaço</td><td>Conforto, pausa</td><td>Chá, escovar os dentes cedo, não comer na frente da tela</td></tr>
+<tr><td>Dormir tarde</td><td>"Só mais um episódio"</td><td>Tempo próprio</td><td>Reservar tempo próprio mais cedo, alarme de desligar</td></tr>
+<tr><td>Adiar tarefas</td><td>Tarefa vaga ou assustadora</td><td>Alívio imediato</td><td>Primeiro gesto de dois minutos</td></tr>
+<tr><td>Compra por impulso</td><td>Promoção, estresse</td><td>Empolgação</td><td>Lista de desejos com espera de 48 horas</td></tr>
+</table></div>
+<div class="nota"><strong>Limite deste manual:</strong> dependência de álcool, nicotina, outras substâncias, jogo e compulsões tem componente clínico. As técnicas ajudam, mas o caminho mais eficaz inclui acompanhamento profissional.</div>
+<div class="ex"><span class="rot">Exercício 5 · Dez minutos de espera</span>
+<p>Quando a vontade aparecer, ligue um cronômetro de dez minutos. Durante esse tempo, faça o substituto e observe a vontade subir e descer. Ao final, decida livremente.</p>
+<p class="meta">Meta: registrar a nota da vontade (0 a 10) no início e no fim, por duas semanas. A queda da nota é a prova de que a vontade passa.</p></div>
+</section>
+
+<section id="disciplina">
+<h2 id="s-09-o-que-a-disciplina-e-de-verdade"><span class="n">09</span>O que a disciplina é de verdade</h2>
+<p>Em um conjunto de seis estudos com 2.274 participantes, o que explicou os bons resultados de quem tem alto autocontrole foram os hábitos: essas pessoas estudavam, dormiam e se exercitavam de forma mais automática e com menos esforço de inibição. Em outros estudos, quem bateu as metas do semestre foi quem enfrentou menos tentações, e não quem resistiu mais vezes.</p>
+<p>Disciplina, então, é um conjunto de estratégias, da mais barata para a mais cara:</p>
+<div class="rolar"><table>
+<tr><th>Ordem</th><th>Estratégia</th><th>Exemplo</th></tr>
+<tr><td>1</td><td>Escolher a situação</td><td>Estudar na biblioteca, e não no sofá</td></tr>
+<tr><td>2</td><td>Modificar a situação</td><td>Celular na mochila, fechado</td></tr>
+<tr><td>3</td><td>Dirigir a atenção</td><td>Olhar para a tarefa, sentar de costas para a distração</td></tr>
+<tr><td>4</td><td>Mudar a interpretação</td><td>"Esse desconforto é o treino funcionando"</td></tr>
+<tr><td>5</td><td>Resistir no braço</td><td>Segurar a vontade com ela na sua frente</td></tr>
+</table></div>
+<p>Quanto mais cedo na lista você agir, menos custa. Depender só do item 5 é o modo mais frágil de ter disciplina.</p>
+<h3 id="s-regras-claras">Regras claras</h3>
+<ul>
+  <li><strong>Regra clara vence regra de bom senso.</strong> "Não como doce em dia de semana" não exige negociação. "Vou comer menos doce" exige uma decisão a cada vez.</li>
+  <li><strong>Menos decisões por dia.</strong> Cardápio, roupa, horário de treino e ordem das tarefas podem ser fixos.</li>
+  <li><strong>Sem exceções nas primeiras oito semanas.</strong> Cada exceção ensina ao cérebro que a regra é negociável.</li>
+</ul>
+<h3 id="s-tolerar-desconforto">Tolerar desconforto</h3>
+<p>Mesmo com tudo bem desenhado, sobra um resto de desconforto no começo de cada sessão. Essa tolerância treina, em doses pequenas: terminar o banho com 30 segundos de água fria, ficar mais dois minutos na tarefa depois de querer parar, esperar dez minutos antes de comer o doce. O objetivo é aprender, pela experiência, que a vontade de parar é uma onda que passa.</p>
+<h3 id="s-motivacao">Motivação</h3>
+<ul>
+  <li><strong>Ela vem depois da ação com mais frequência do que antes.</strong> Comece pela versão mínima e deixe a disposição aparecer.</li>
+  <li><strong>Progresso visível é o melhor combustível.</strong> Daí a importância do registro.</li>
+  <li><strong>Autonomia, competência e vínculo.</strong> Hábitos que você escolheu, em que percebe melhora e que o ligam a outras pessoas duram mais.</li>
+</ul>
+<div class="nota"><strong>Sobre "força de vontade que acaba":</strong> a ideia de que o autocontrole é um tanque que esvazia ao longo do dia não se confirmou em uma grande tentativa de replicação em vários laboratórios. Cansaço e fome continuam atrapalhando, mas não planeje sua vida em torno de um tanque. Planeje em torno de sono, alimentação, ambiente e decisões antecipadas.</div>
+</section>
+
+<section id="recaida">
+<h2 id="s-10-quando-voce-falhar"><span class="n">10</span>Quando você falhar</h2>
+<p>Você vai falhar. A diferença entre quem mantém e quem abandona está no que acontece nas 24 horas seguintes.</p>
+<h3 id="s-o-efeito-ja-que">O efeito "já que"</h3>
+<p>Depois de um deslize pequeno, surge o pensamento "já que estraguei, tanto faz". Esse pensamento causa mais dano que o deslize. Um biscoito vira o pacote, um dia perdido vira a semana. Reconheça a frase e responda com a regra: a próxima oportunidade é a que conta.</p>
+<h3 id="s-protocolo-de-retorno">Protocolo de retorno</h3>
+<ol>
+  <li><strong>Nomeie sem drama.</strong> "Faltei ontem." Fato, sem adjetivo.</li>
+  <li><strong>Faça a versão mínima hoje,</strong> mesmo fora do horário. O objetivo é não ter dois dias seguidos em branco.</li>
+  <li><strong>Pergunte o que quebrou:</strong> a deixa não aconteceu, o começo estava difícil, o horário é ruim, ou o hábito está grande demais?</li>
+  <li><strong>Ajuste uma peça</strong> e reescreva a ficha se for preciso.</li>
+</ol>
+<h3 id="s-autocritica-e-autocompaixao">Autocrítica e autocompaixão</h3>
+<p>Tratar-se com dureza depois de uma falha parece disciplina, mas costuma aumentar a fuga, porque a tarefa passa a carregar vergonha. Tratar a falha como se trataria a de um amigo (reconhecer, entender, corrigir) está associado a retomar mais depressa. Exigência alta com tom gentil é a combinação que funciona.</p>
+<h3 id="s-quando-o-problema-e-o-projeto">Quando o problema é o projeto</h3>
+<div class="rolar"><table>
+<tr><th>Sintoma</th><th>Causa provável</th><th>Correção</th></tr>
+<tr><td>Esqueço de fazer</td><td>Deixa fraca ou invisível</td><td>Trocar a deixa por um evento certo, lembrete físico no local</td></tr>
+<tr><td>Lembro e não começo</td><td>Começo com atrito</td><td>Preparar na véspera, encolher a versão mínima</td></tr>
+<tr><td>Faço três dias e paro</td><td>Hábito grande demais</td><td>Cortar pela metade, manter por duas semanas</td></tr>
+<tr><td>Faço e detesto</td><td>Modalidade errada, sem recompensa</td><td>Trocar a forma, juntar algo agradável</td></tr>
+<tr><td>Funciona na semana, some no fim de semana</td><td>Deixa só existe em dia útil</td><td>Definir deixa própria para sábado e domingo</td></tr>
+<tr><td>Some quando viajo</td><td>Contexto mudou</td><td>Versão de viagem escrita antes</td></tr>
+</table></div>
+</section>
+
+<section id="pessoas">
+<h2 id="s-11-pessoas-e-compromisso"><span class="n">11</span>Pessoas e compromisso</h2>
+<ul>
+  <li><strong>Relatar a alguém.</strong> Nos experimentos sobre acompanhamento de progresso, o registro relatado a outra pessoa teve efeito bem maior que o registro guardado para si. Uma mensagem diária de "feito" para um amigo basta.</li>
+  <li><strong>Fazer junto.</strong> Horário marcado com outra pessoa transforma o hábito em compromisso social. Faltar passa a ter custo.</li>
+  <li><strong>Normas do grupo.</strong> No megaestudo das academias, dizer às pessoas que se exercitar é comum e está crescendo foi uma das intervenções que mais funcionaram. Conviva com gente para quem o hábito é normal.</li>
+  <li><strong>Contrato de compromisso.</strong> Colocar algo em jogo (dinheiro para uma causa de que você não gosta, uma tarefa chata) funciona para algumas pessoas. Use prazos curtos e regras verificáveis.</li>
+  <li><strong>Cuidado com anunciar metas.</strong> Contar o plano para muita gente pode dar uma sensação de avanço antes de qualquer ação. Relate o que fez, e não o que pretende fazer.</li>
+  <li><strong>Negocie com quem mora com você.</strong> Hábitos disputam tempo e espaço. Combine horários e peça ajuda específica: "não me ofereça sobremesa durante a semana".</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 6 · Parceiro de relato</span>
+<p>Escolha uma pessoa e combine: todo dia, até certa hora, você envia uma palavra ("feito" ou "faltei"). Sem justificativas e sem sermão do outro lado.</p>
+<p class="meta">Meta: 30 dias de relato, incluindo os dias de falta. Relatar a falta é a parte que mais ensina.</p></div>
+</section>
+
+<section id="construtor">
+<h2 id="s-12-construtor-e-registro"><span class="n">12</span>Construtor e registro</h2>
+<p>Preencha os campos para montar a ficha do seu hábito. Depois use a grade de 66 dias para marcar a presença. As marcações ficam salvas apenas neste navegador.</p>
+<div class="treino">
+  <div class="campos">
+    <label for="h-acao">Hábito (ação concreta)
+      <input type="text" id="h-acao" placeholder="estudar inglês por 20 minutos" autocomplete="off">
+    </label>
+    <label for="h-deixa">Deixa: depois de...
+      <input type="text" id="h-deixa" placeholder="terminar o café da manhã" autocomplete="off">
+    </label>
+    <label for="h-lugar">Lugar
+      <input type="text" id="h-lugar" placeholder="na mesa da sala" autocomplete="off">
+    </label>
+    <label for="h-min">Versão mínima (até 2 minutos)
+      <input type="text" id="h-min" placeholder="abrir o aplicativo e fazer uma lição" autocomplete="off">
+    </label>
+    <label for="h-obs">Obstáculo mais provável
+      <input type="text" id="h-obs" placeholder="acordar atrasado" autocomplete="off">
+    </label>
+    <label for="h-resp">Resposta ao obstáculo
+      <input type="text" id="h-resp" placeholder="faço a versão mínima no ônibus" autocomplete="off">
+    </label>
+    <label for="h-rec">Recompensa imediata
+      <input type="text" id="h-rec" placeholder="marco o dia e tomo o segundo café" autocomplete="off">
+    </label>
+  </div>
+  <div class="linha">
+    <button type="button" id="h-montar">Montar ficha</button>
+  </div>
+  <div id="h-ficha" aria-live="polite" hidden></div>
+</div>
+
+<div class="treino">
+  <p class="rotulo-grade">Grade de 66 dias</p>
+  <div id="g-grade" role="group" aria-label="Dias do hábito"></div>
+  <p id="g-status" aria-live="polite">Toque no dia depois de cumprir o hábito, mesmo que tenha sido a versão mínima.</p>
+  <div class="linha">
+    <button type="button" id="g-limpar" class="sec">Apagar marcações</button>
+  </div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-13-plano-de-8-semanas"><span class="n">13</span>Plano de 8 semanas</h2>
+<p>Um hábito para instalar durante as oito semanas. Um hábito para largar a partir da quinta. De cinco a quinze minutos de gestão por dia, fora o tempo do próprio hábito.</p>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>O que entra</th><th>Meta</th></tr>
+<tr><td>1</td><td>Auditoria de um dia. Escolha de um hábito. Ficha escrita. Reforma do ambiente. Só a versão mínima.</td><td>7 de 7 dias na versão mínima</td></tr>
+<tr><td>2</td><td>Versão mínima todo dia, versão completa quando der. Registro visível.</td><td>Pelo menos 6 de 7</td></tr>
+<tr><td>3</td><td>Plano de obstáculo ensaiado. Parceiro de relato. Versão completa na maioria dos dias.</td><td>6 de 7, nenhuma falta dupla</td></tr>
+<tr><td>4</td><td>Semana do vale: o entusiasmo cai. Recompensa imediata reforçada. Primeira revisão semanal.</td><td>6 de 7, revisão feita</td></tr>
+<tr><td>5</td><td>Aumento de 10% a 20% no tamanho. Início do mapeamento do hábito a largar.</td><td>Mapa de sete dias completo</td></tr>
+<tr><td>6</td><td>Hábito a largar: remover deixa, atrito, substituto, se-então. Exercício dos dez minutos.</td><td>Metade das ocorrências da semana 5</td></tr>
+<tr><td>7</td><td>Teste de estresse: manter em um dia ruim e fora de casa, com a versão de viagem.</td><td>Hábito mantido em dois contextos diferentes</td></tr>
+<tr><td>8</td><td>Revisão geral. Decidir: manter, aumentar ou acrescentar um segundo hábito.</td><td>Taxa de 85% ou mais nas oito semanas</td></tr>
+</table></div>
+<div class="nota"><strong>Depois da semana 8:</strong> o hábito ainda não está garantido. Mantenha registro até completar pelo menos 66 marcações e só então reduza a vigilância. Um segundo hábito pode entrar quando o primeiro já acontecer sem lembrete.</div>
+</section>
+
+<section id="niveis">
+<h2 id="s-14-niveis"><span class="n">14</span>Níveis</h2>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Como é</th><th>Marcador prático</th></tr>
+<tr><td>1 · Intenção</td><td>Quer mudar, começa e para. Depende de empolgação.</td><td>Nenhum hábito com mais de duas semanas</td></tr>
+<tr><td>2 · Estrutura</td><td>Tem ficha, deixa e registro. Ainda precisa de lembrete.</td><td>Um hábito com 70% ou mais em 30 dias</td></tr>
+<tr><td>3 · Consistência</td><td>Recupera-se das faltas no dia seguinte.</td><td>Um hábito com 85% em 60 dias, sem falta dupla</td></tr>
+<tr><td>4 · Automático</td><td>Faz sem pensar; estranha quando não faz.</td><td>Hábito mantido em viagem e em semana ruim</td></tr>
+<tr><td>5 · Sistema</td><td>Instala e remove hábitos como rotina de manutenção.</td><td>Três ou mais hábitos automáticos e revisão semanal por seis meses</td></tr>
+</table></div>
+<p>O nível 3 já coloca você acima da maioria. O que separa o 3 do 5 é tempo e a revisão semanal.</p>
+</section>
+
+<section id="vida">
+<h2 id="s-15-energia-sono-e-carga"><span class="n">15</span>Energia, sono e carga</h2>
+<ul>
+  <li><strong>Sono.</strong> Poucas horas dormidas pioram o controle de impulsos e aumentam a busca por recompensa imediata. Horário regular de dormir e acordar é o hábito que sustenta os outros.</li>
+  <li><strong>Fome e glicemia instável.</strong> Decisões ruins se concentram quando você está há muitas horas sem comer. Não agende o hábito difícil para esse momento.</li>
+  <li><strong>Seu horário de pico.</strong> Coloque o hábito que exige mais esforço no período em que você rende melhor. Na revisão de 2024, práticas matinais tenderam a formar hábitos mais fortes, provavelmente porque a manhã tem menos imprevistos.</li>
+  <li><strong>Estresse.</strong> Sob estresse o cérebro recorre ao que é automático, bom ou ruim. É mais um motivo para automatizar os bons antes da fase difícil.</li>
+  <li><strong>Carga total.</strong> Se a sua semana já está no limite, um hábito novo precisa substituir algo, e não ser empilhado em cima.</li>
+  <li><strong>Exercício.</strong> Além dos benefícios próprios, costuma melhorar sono e humor, o que facilita os demais hábitos.</li>
+  <li><strong>Álcool.</strong> Reduz a inibição e piora o sono. Deslizes se concentram nas noites com álcool e nas manhãs seguintes.</li>
+</ul>
+</section>
+
+<section id="erros">
+<h2 id="s-16-erros-e-mitos"><span class="n">16</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Crença ou erro</th><th>O que ocorre de fato</th><th>O que fazer</th></tr>
+<tr><td>"Hábito se forma em 21 dias"</td><td>O número vem de uma observação clínica dos anos 1960 sobre adaptação, e não de pesquisa sobre hábitos</td><td>Contar em meses e medir presença</td></tr>
+<tr><td>"Preciso de motivação para começar"</td><td>Motivação oscila e costuma vir depois da ação</td><td>Versão mínima e deixa fixa</td></tr>
+<tr><td>"Falhei um dia, perdi tudo"</td><td>Uma falta isolada quase não altera a curva</td><td>Voltar no dia seguinte</td></tr>
+<tr><td>Mudar tudo em janeiro</td><td>Vários hábitos disputam a mesma atenção</td><td>Um por vez, o próximo quando o atual não precisar de lembrete</td></tr>
+<tr><td>Meta vaga ("ser saudável")</td><td>Sem comportamento definido não há o que repetir</td><td>Ação, deixa e lugar por escrito</td></tr>
+<tr><td>Confiar na memória</td><td>A lembrança infla o que foi feito</td><td>Registro diário visível</td></tr>
+<tr><td>Começar grande</td><td>Funciona enquanto dura o entusiasmo</td><td>Começar mínimo e crescer devagar</td></tr>
+<tr><td>Punição por falhar</td><td>Aumenta a aversão ao hábito</td><td>Protocolo de retorno</td></tr>
+<tr><td>"Disciplina é resistir"</td><td>Quem tem alto autocontrole encontra menos tentação</td><td>Ajustar o ambiente primeiro</td></tr>
+<tr><td>Recompensa distante</td><td>O cérebro não liga o prêmio do mês ao ato de hoje</td><td>Recompensa nos segundos seguintes</td></tr>
+<tr><td>Depender de aplicativo</td><td>A ferramenta vira o projeto</td><td>Papel e uma grade bastam</td></tr>
+<tr><td>Copiar a rotina de outra pessoa</td><td>Hábitos escolhidos por você ficam mais fortes</td><td>Adaptar à sua vida e ao seu horário</td></tr>
+</table></div>
+</section>
+
+<section id="rotina">
+<h2 id="s-17-revisao-semanal-e-kit"><span class="n">17</span>Revisão semanal e kit</h2>
+<h3 id="s-revisao-de-dez-minutos-uma-vez-por-semana">Revisão de dez minutos, uma vez por semana</h3>
+<ol>
+  <li><strong>Conte.</strong> Quantos dias de sete? Houve falta dupla?</li>
+  <li><strong>Olhe as faltas.</strong> O que elas têm em comum: dia, horário, lugar, estado?</li>
+  <li><strong>Ajuste uma peça.</strong> Só uma: deixa, tamanho, ambiente ou recompensa.</li>
+  <li><strong>Prepare a semana.</strong> Veja a agenda, antecipe os dias difíceis e escreva o se-então para eles.</li>
+  <li><strong>Releia o motivo.</strong> Uma frase sobre para que isso serve.</li>
+</ol>
+<h3 id="s-rotina-diaria-de-sustentacao">Rotina diária de sustentação</h3>
+<ul>
+  <li><strong>Noite:</strong> preparar o ambiente do hábito de amanhã em dois minutos.</li>
+  <li><strong>Deixa:</strong> começar em até 30 segundos, sem negociar.</li>
+  <li><strong>Depois:</strong> marcar o dia, relatar ao parceiro, recompensa.</li>
+</ul>
+<h3 id="s-kit-de-emergencia">Kit de emergência</h3>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>Resposta</th></tr>
+<tr><td>Sem vontade nenhuma</td><td>Versão mínima, cronômetro de cinco minutos, permissão para parar depois</td></tr>
+<tr><td>Dia tomado por imprevistos</td><td>Versão mínima em qualquer horário antes de dormir</td></tr>
+<tr><td>Faltei ontem</td><td>Hoje é o dia mais importante. Fazer cedo.</td></tr>
+<tr><td>Faltei a semana toda</td><td>Recomeçar pela versão mínima por três dias. Rever a ficha.</td></tr>
+<tr><td>Vontade forte do hábito ruim</td><td>Dez minutos de espera, substituto, sair do ambiente</td></tr>
+<tr><td>"Já que estraguei..."</td><td>"A próxima oportunidade é a que conta."</td></tr>
+<tr><td>Enjoei</td><td>Mudar o conteúdo, manter a deixa e o horário</td></tr>
+</table></div>
+<h3 id="s-frases-de-bolso">Frases de bolso</h3>
+<ul>
+  <li>"Só o começo."</li>
+  <li>"Nunca duas vezes seguidas."</li>
+  <li>"Faço pequeno, mas faço hoje."</li>
+  <li>"Decidi ontem, hoje eu só executo."</li>
+</ul>
+</section>
+
+<section id="fontes">
+<h2 id="s-18-fontes-e-recursos"><span class="n">18</span>Fontes e recursos</h2>
+<h3 id="s-pesquisas-citadas">Pesquisas citadas</h3>
+<ul>
+  <li>Singh, Murphy, Maher e Smith (2024). Revisão sistemática e meta-análise sobre o tempo de formação de hábitos de saúde. <em>Healthcare</em>, 12(23), 2488.</li>
+  <li>Lally, van Jaarsveld, Potts e Wardle (2010). Como os hábitos se formam no dia a dia. <em>European Journal of Social Psychology</em>.</li>
+  <li>Gollwitzer e Sheeran (2006). Meta-análise de 94 testes sobre intenções de implementação. <em>Advances in Experimental Social Psychology</em>.</li>
+  <li>Sheeran, Listrom e Gollwitzer (2024). Meta-análise de 642 testes sobre planos se-então.</li>
+  <li>Wang, Wang e Gai (2021). Meta-análise sobre contraste mental com intenções de implementação. <em>Frontiers in Psychology</em>.</li>
+  <li>Harkin e colegas (2016). Meta-análise sobre monitoramento de progresso. <em>Psychological Bulletin</em>, 142(2).</li>
+  <li>Galla e Duckworth (2015). Hábitos benéficos como elo entre autocontrole e bons resultados. <em>Journal of Personality and Social Psychology</em>.</li>
+  <li>Hofmann e colegas (2012); Milyavskaya e Inzlicht (2017). Tentações no dia a dia e cumprimento de metas.</li>
+  <li>Milkman e colegas (2021). Megaestudo sobre frequência à academia. <em>Nature</em>, 600.</li>
+  <li>Hagger e colegas (2016). Replicação em vários laboratórios do efeito de esgotamento do autocontrole.</li>
+  <li>Wood, Quinn e Kashy (2002). Hábitos na vida diária.</li>
+</ul>
+<h3 id="s-livros">Livros</h3>
+<ul>
+  <li><em>Hábitos Atômicos</em>, James Clear. O mais prático para projeto de hábitos.</li>
+  <li><em>Micro-Hábitos (Tiny Habits)</em>, BJ Fogg. Versão mínima e empilhamento.</li>
+  <li><em>Good Habits, Bad Habits</em>, Wendy Wood. A ciência, pela principal pesquisadora da área.</li>
+  <li><em>Como Mudar (How to Change)</em>, Katy Milkman. Recomeços, pacote de tentação e compromisso.</li>
+  <li><em>O Poder do Hábito</em>, Charles Duhigg. O ciclo deixa, rotina e recompensa em histórias.</li>
+  <li><em>Rethinking Positive Thinking</em>, Gabriele Oettingen. O método do contraste mental.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Conteúdo educativo, sem valor de orientação médica ou psicológica. As faixas de nível, as metas do plano e regras como a dos 20 segundos são referências práticas e variam entre pessoas.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  var campos={acao:el("h-acao"),deixa:el("h-deixa"),lugar:el("h-lugar"),min:el("h-min"),obs:el("h-obs"),resp:el("h-resp"),rec:el("h-rec")};
+  var ficha=el("h-ficha");
+  var CHAVE_F="habitos.ficha.v1", CHAVE_G="habitos.grade.v1";
+
+  function ler(chave){try{var v=localStorage.getItem(chave);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function gravar(chave,valor){try{localStorage.setItem(chave,JSON.stringify(valor));}catch(e){}}
+
+  function limpo(s){return String(s||"").trim().replace(/[.\s]+$/,"");}
+  function linha(rotulo,texto){
+    var p=document.createElement("p"),b=document.createElement("strong");
+    b.textContent=rotulo+" ";p.appendChild(b);p.appendChild(document.createTextNode(texto));return p;
+  }
+  function montar(salvar){
+    var v={};for(var k in campos){v[k]=limpo(campos[k].value);}
+    ficha.textContent="";
+    if(!v.acao||!v.deixa){
+      ficha.appendChild(linha("Falta o essencial.","Preencha ao menos o hábito e a deixa."));
+      ficha.hidden=false;return;
+    }
+    ficha.appendChild(linha("Plano:","Depois de "+v.deixa+", eu vou "+v.acao+(v.lugar?" "+v.lugar:"")+"."));
+    if(v.min){ficha.appendChild(linha("Versão mínima:",v.min+". Vale para qualquer dia ruim."));}
+    if(v.obs&&v.resp){ficha.appendChild(linha("Se-então:","Se "+v.obs+", então "+v.resp+"."));}
+    if(v.rec){ficha.appendChild(linha("Logo depois:",v.rec+"."));}
+    ficha.appendChild(linha("Regra:","nunca duas vezes seguidas. Se faltar hoje, amanhã é a versão mínima logo cedo."));
+    var falta=[];
+    if(!v.min){falta.push("versão mínima");}
+    if(!v.obs||!v.resp){falta.push("plano de obstáculo");}
+    if(!v.rec){falta.push("recompensa imediata");}
+    if(falta.length){ficha.appendChild(linha("Ainda falta:",falta.join(", ")+"."));}
+    ficha.hidden=false;
+    if(salvar){gravar(CHAVE_F,v);}
+  }
+  el("h-montar").addEventListener("click",function(){montar(true);});
+  var salvo=ler(CHAVE_F);
+  if(salvo){for(var k in campos){if(typeof salvo[k]==="string"){campos[k].value=salvo[k];}}if(salvo.acao&&salvo.deixa){montar(false);}}
+
+  var N=66, grade=el("g-grade"), status=el("g-status"), limpar=el("g-limpar");
+  var dias=ler(CHAVE_G);
+  if(!Array.isArray(dias)||dias.length!==N){dias=[];for(var i=0;i<N;i++){dias.push(0);}}
+  var botoes=[];
+  function resumo(){
+    var feitos=0,ultimo=-1,maior=0,atual=0,dupla=false;
+    for(var i=0;i<N;i++){if(dias[i]){feitos++;ultimo=i;}}
+    for(i=0;i<=ultimo;i++){
+      if(dias[i]){atual++;if(atual>maior){maior=atual;}}
+      else{atual=0;if(i>0&&!dias[i-1]){dupla=true;}}
+    }
+    if(feitos===0){status.textContent="Toque no dia depois de cumprir o hábito, mesmo que tenha sido a versão mínima.";return;}
+    var taxa=Math.round(100*feitos/(ultimo+1));
+    var t=feitos+" de "+(ultimo+1)+" dias ("+taxa+"%). Maior sequência: "+maior+". ";
+    t+=dupla?"Houve falta dupla: revise a ficha e volte pela versão mínima.":"Nenhuma falta dupla até aqui.";
+    if(feitos===N){t="66 de 66. O hábito deve estar perto do automático. Mantenha a versão mínima como seguro.";}
+    status.textContent=t;
+  }
+  function pintar(i){botoes[i].setAttribute("aria-pressed",dias[i]?"true":"false");}
+  for(var d=0;d<N;d++){
+    (function(i){
+      var b=document.createElement("button");
+      b.type="button";b.className="dia";b.textContent=String(i+1);
+      b.setAttribute("aria-label","Dia "+(i+1));
+      b.addEventListener("click",function(){dias[i]=dias[i]?0:1;pintar(i);gravar(CHAVE_G,dias);resumo();armado=false;limpar.textContent="Apagar marcações";});
+      grade.appendChild(b);botoes.push(b);pintar(i);
+    })(d);
+  }
+  var armado=false;
+  limpar.addEventListener("click",function(){
+    if(!armado){armado=true;limpar.textContent="Toque de novo para apagar";return;}
+    armado=false;limpar.textContent="Apagar marcações";
+    for(var i=0;i<N;i++){dias[i]=0;pintar(i);}
+    gravar(CHAVE_G,dias);resumo();
+  });
+  resumo();
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/memoria/" style="--c:#f4c531;--t:#16202e;--f:#16202e"><b style="font-family:l-brig7">Memória de campeão</b><span>Palácio da memória, sistema Major e treino, do primeiro item ao baralho.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L94 32H6z"/><rect x="14" y="38" width="11" height="38"/><rect x="33.5" y="38" width="11" height="38"/><rect x="55.5" y="38" width="11" height="38"/><rect x="75" y="38" width="11" height="38"/><rect x="6" y="82" width="88" height="9"/><circle class="e" cx="50" cy="23.5" r="4.5"/></svg></a><a class="l" href="/biblioteca/habilidades/" style="--c:#5b3fa8;--t:#ffffff;--f:#d9cdfb"><b style="font-family:l-brig7">Aprender qualquer habilidade</b><span>As primeiras vinte horas, prática deliberada, retorno e como sair do platô.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 90V72H28V55H48V38H68V21H92V90z"/><path class="b" d="M80 21V2L95 7.5L80 13"/><path class="d" d="M80 21V2" stroke-width="3"/></svg></a><a class="l" href="/biblioteca/ler-melhor/" style="--c:#1d35c4;--t:#ffffff;--f:#ffe600"><b style="font-family:l-atkhn8">Ler melhor</b><span>Entender mais e esquecer menos, do livro de cabeceira à documentação técnica.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="d" d="M12 40C16 20 34 20 38 38C42 20 62 20 66 38C69 24 84 24 88 38" stroke-width="4.5"/><circle class="b" cx="12" cy="40" r="5"/><circle class="b" cx="38" cy="40" r="5"/><circle class="b" cx="66" cy="40" r="5"/><circle class="b" cx="88" cy="40" r="5"/><rect x="8" y="50" width="84" height="8" rx="4"/><rect x="8" y="66" width="84" height="8" rx="4"/><rect x="8" y="82" width="50" height="8" rx="4"/></svg></a><p><a href="/biblioteca/#aprender">Aprender e viver melhor</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

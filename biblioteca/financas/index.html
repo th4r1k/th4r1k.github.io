@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Finanças Pessoais</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Orçamento, dívidas, reserva e investimentos no Brasil, passo a passo."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/financas/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/financas/"><meta property="og:title" content="Dinheiro em ordem"><meta property="og:description" content="Orçamento, dívidas, reserva e investimentos no Brasil, passo a passo."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/financas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#4b46c0"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#aprender">Aprender</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · fatos, método e treino</p>
+  <h1>Finanças Pessoais</h1>
+  <p class="lead">Como organizar o dinheiro, sair de dívidas, montar reserva, proteger o que tem e investir com método no Brasil, do primeiro orçamento ao patrimônio de longo prazo.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como o dinheiro funciona</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#retrato"><span>03</span>O retrato financeiro</a></li>
+    <li><a href="#orcamento"><span>04</span>Orçamento que funciona sozinho</a></li>
+    <li><a href="#gastos"><span>05</span>Gastar bem</a></li>
+    <li><a href="#dividas"><span>06</span>Sair das dívidas</a></li>
+    <li><a href="#credito"><span>07</span>Cartão e crédito</a></li>
+    <li><a href="#reserva"><span>08</span>Reserva de emergência</a></li>
+    <li><a href="#protecao"><span>09</span>Proteção: seguros, garantias e golpes</a></li>
+    <li><a href="#renda"><span>10</span>Aumentar a renda</a></li>
+    <li><a href="#investir"><span>11</span>Investir: fundamentos</a></li>
+    <li><a href="#fixa"><span>12</span>Renda fixa no Brasil</a></li>
+    <li><a href="#variavel"><span>13</span>Renda variável</a></li>
+    <li><a href="#carteira"><span>14</span>Montar e manter a carteira</a></li>
+    <li><a href="#comportamento"><span>15</span>O investidor contra si mesmo</a></li>
+    <li><a href="#longo"><span>16</span>Aposentadoria e longo prazo</a></li>
+    <li><a href="#impostos"><span>17</span>Impostos: o essencial</a></li>
+    <li><a href="#exercicios"><span>18</span>Exercícios</a></li>
+    <li><a href="#ferramentas"><span>19</span>Três ferramentas interativas</a></li>
+    <li><a href="#plano"><span>20</span>Plano de 6 semanas</a></li>
+    <li><a href="#niveis"><span>21</span>Níveis</a></li>
+    <li><a href="#situacoes"><span>22</span>Situações reais</a></li>
+    <li><a href="#erros"><span>23</span>Erros e mitos</a></li>
+    <li><a href="#kit"><span>24</span>Protocolo de bolso</a></li>
+    <li><a href="#fontes"><span>25</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Finanças pessoais são simples de entender e difíceis de executar. As regras cabem em uma página: gastar menos do que ganha, não pagar juros caros, manter uma reserva, investir a diferença com custo baixo e não mexer. O que separa as pessoas é o comportamento ao longo de décadas.</p>
+<ul>
+  <li><strong>A dívida cara destrói mais do que qualquer investimento constrói.</strong> Em agosto de 2026, a taxa média do rotativo do cartão de crédito foi de 15,18% ao mês, cerca de 445% ao ano, segundo o Banco Central. Nenhuma aplicação chega perto disso. Quitar essa dívida é o melhor "investimento" disponível.</li>
+  <li><strong>Quase ninguém ganha operando no curto prazo.</strong> Um estudo com todos os brasileiros que começaram a fazer day trade em minicontratos entre 2013 e 2015 mostrou que, entre os que persistiram por mais de 300 pregões, 97% perderam dinheiro, e cerca de 1% ganhou mais que um salário mínimo.</li>
+  <li><strong>Mexer muito custa caro.</strong> Em 66.465 famílias americanas acompanhadas de 1991 a 1996, as que mais negociavam ações tiveram retorno líquido de 11,4% ao ano, contra 17,9% do mercado.</li>
+  <li><strong>Profissionais também perdem para o índice.</strong> Nos relatórios da S&amp;P para a América Latina, entre 86% e 88% dos fundos de ações brasileiros de gestão ativa ficaram abaixo do índice de referência em períodos de dez anos.</li>
+  <li><strong>O contexto brasileiro é de dívida generalizada.</strong> Em agosto de 2026, 82% das famílias declaravam ter alguma dívida e 29,9% tinham contas em atraso, segundo a pesquisa da CNC.</li>
+</ul>
+<div class="nota"><strong>O que este manual é e o que não é.</strong> É um material de educação financeira: explica conceitos, regras em vigor e métodos de organização. Não é recomendação de investimento, não conhece a sua situação e não foi escrito por consultor ou planejador financeiro. Taxas, limites e regras tributárias citados valem para novembro de 2026 e mudam; confira nas fontes oficiais antes de decidir. Para decisões grandes, procure um planejador financeiro certificado ou um consultor registrado na CVM, de preferência remunerado por você e não por comissão.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-dinheiro-funciona"><span class="n">01</span>Como o dinheiro funciona</h2>
+<h3 id="s-juros-compostos">Juros compostos</h3>
+<p>Juros compostos são juros sobre juros. O efeito é pequeno no começo e enorme no fim, e funciona nos dois sentidos: a favor de quem investe, contra quem deve.</p>
+<div class="rolar"><table>
+<tr><th>R$ 500 por mês a 5% ao ano acima da inflação</th><th>Total aportado</th><th>Valor acumulado (em dinheiro de hoje)</th></tr>
+<tr><td>10 anos</td><td>R$ 60 mil</td><td>cerca de R$ 77 mil</td></tr>
+<tr><td>20 anos</td><td>R$ 120 mil</td><td>cerca de R$ 203 mil</td></tr>
+<tr><td>30 anos</td><td>R$ 180 mil</td><td>cerca de R$ 408 mil</td></tr>
+<tr><td>40 anos</td><td>R$ 240 mil</td><td>cerca de R$ 742 mil</td></tr>
+</table></div>
+<p>A taxa de 5% real é só uma ilustração; retornos futuros não são garantidos. O ponto é a forma da curva: os últimos dez anos rendem mais do que os trinta primeiros somados, e por isso começar cedo pesa mais do que escolher o melhor produto.</p>
+<div class="ex"><span class="rot">Regra do 72</span>
+<p>Divida 72 pela taxa anual para estimar em quantos anos o dinheiro dobra. A 6% ao ano, 12 anos. A 12%, 6 anos. Em uma dívida a 15% ao mês, o saldo dobra em cerca de cinco meses.</p></div>
+<h3 id="s-inflacao-e-retorno-real">Inflação e retorno real</h3>
+<p>O que importa é quanto o dinheiro compra. Em outubro de 2026, o IPCA acumulado em 12 meses estava em 4,63%. Uma aplicação que rende 10% no ano, depois de impostos, entregou cerca de 5,1% de ganho real. Dinheiro parado em conta perdeu 4,4% de poder de compra.</p>
+<p><strong>Conta exata:</strong> retorno real = (1 + retorno nominal) ÷ (1 + inflação) − 1.</p>
+<h3 id="s-risco-e-retorno">Risco e retorno</h3>
+<ul>
+  <li><strong>Não há retorno alto sem risco.</strong> Quando alguém oferece os dois juntos, um deles está escondido.</li>
+  <li><strong>Risco não é só oscilar.</strong> Há risco de crédito (o emissor não pagar), de liquidez (não conseguir sacar), de mercado (o preço cair quando você precisa vender) e de inflação (o dinheiro seguro perder valor).</li>
+  <li><strong>O prazo muda o risco.</strong> Ações são arriscadas para o dinheiro do ano que vem e menos arriscadas para o de daqui a vinte anos. Com a renda fixa de curto prazo acontece o inverso diante da inflação.</li>
+</ul>
+<h3 id="s-taxa-basica-e-o-seu-bolso">Taxa básica e o seu bolso</h3>
+<p>A Selic é a taxa básica definida pelo Banco Central. Em 4 de novembro de 2026 o Copom a manteve em 13,75% ao ano. Ela puxa o rendimento da renda fixa pós-fixada e o custo do crédito. O CDI, referência de CDBs e fundos, anda colado nela. Juros altos são bons para quem tem reserva e péssimos para quem deve.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Gaste menos do que ganha, por método e não por força de vontade.</strong> A diferença sai da conta no dia do pagamento, antes de você decidir qualquer coisa.</li>
+  <li><strong>Elimine juros caros antes de investir.</strong> Nenhuma carteira compensa cartão, cheque especial ou empréstimo pessoal.</li>
+  <li><strong>Reserva antes de risco.</strong> Quem investe sem reserva vende na pior hora.</li>
+  <li><strong>Cuide das decisões grandes.</strong> Moradia, transporte e renda definem o resultado. O cafezinho é ruído.</li>
+  <li><strong>Custos e impostos são certos; retornos, não.</strong> Controle o que é controlável.</li>
+  <li><strong>Diversifique e simplifique.</strong> Poucos produtos baratos e amplos superam uma coleção de apostas.</li>
+  <li><strong>Tempo e constância vencem esperteza.</strong> Aportar todo mês e não mexer é a estratégia que mais pessoas conseguem manter.</li>
+</ol>
+</section>
+
+<section id="retrato">
+<h2 id="s-03-o-retrato-financeiro"><span class="n">03</span>O retrato financeiro</h2>
+<p>Antes de mudar algo, meça. Três números bastam.</p>
+<h3 id="s-1-patrimonio-liquido">1. Patrimônio líquido</h3>
+<p>Tudo o que você tem menos tudo o que você deve.</p>
+<div class="rolar"><table>
+<tr><th>Tenho</th><th>Devo</th></tr>
+<tr><td>Saldo em contas e aplicações</td><td>Fatura e parcelas do cartão</td></tr>
+<tr><td>FGTS e previdência</td><td>Empréstimos e consignado</td></tr>
+<tr><td>Imóvel e veículo pelo valor de venda realista</td><td>Financiamento imobiliário e de veículo (saldo devedor)</td></tr>
+<tr><td>Valores a receber prováveis</td><td>Impostos e contas em atraso</td></tr>
+</table></div>
+<p>Atualize a cada três meses. A direção desse número ao longo dos anos é o placar real.</p>
+<h3 id="s-2-fluxo-mensal">2. Fluxo mensal</h3>
+<p>Baixe os extratos de conta e cartão dos últimos três meses e classifique cada lançamento em quatro grupos:</p>
+<ul>
+  <li><strong>Essenciais fixos:</strong> moradia, contas, transporte, alimentação em casa, saúde, escola.</li>
+  <li><strong>Dívidas:</strong> parcelas e juros.</li>
+  <li><strong>Estilo de vida:</strong> restaurantes, lazer, assinaturas, compras.</li>
+  <li><strong>Futuro:</strong> reserva e investimentos.</li>
+</ul>
+<p>Some também os gastos anuais (IPVA, IPTU, seguro, matrícula, presentes, viagem) e divida por doze. Esse valor mensal é o que mais derruba orçamentos.</p>
+<h3 id="s-3-taxa-de-poupanca">3. Taxa de poupança</h3>
+<p>O que sobra dividido pela renda líquida. É o indicador mais importante da fase de acumulação, porque depende de você e não do mercado.</p>
+<div class="nota"><strong>Referências práticas.</strong> Abaixo de zero, o problema é urgente. De 0 a 10% é frágil. De 10 a 20% é sólido. Acima de 20% acelera muito. São faixas deste guia; a renda e a fase da vida mudam o que é possível.</div>
+</section>
+
+<section id="orcamento">
+<h2 id="s-04-orcamento-que-funciona-sozinho"><span class="n">04</span>Orçamento que funciona sozinho</h2>
+<p>Planilhas detalhadas duram três semanas. O que dura é uma estrutura de contas que faz o dinheiro ir para o lugar certo sem decisão diária.</p>
+<h3 id="s-sistema-de-tres-contas">Sistema de três contas</h3>
+<ol>
+  <li><strong>Conta de entrada e contas fixas.</strong> Recebe o salário e paga os essenciais em débito automático.</li>
+  <li><strong>Conta ou aplicação do futuro.</strong> No dia do pagamento, uma transferência automática leva a parcela da reserva e dos investimentos.</li>
+  <li><strong>Conta ou cartão do dia a dia.</strong> Recebe um valor fixo por mês para estilo de vida. Quando acaba, acabou.</li>
+</ol>
+<p>Com isso, só há um número para acompanhar: o saldo da terceira conta.</p>
+<h3 id="s-uma-divisao-de-partida">Uma divisão de partida</h3>
+<p>A regra popular 50-30-20 sugere metade para essenciais, 30% para estilo de vida e 20% para futuro e dívidas. É um ponto de partida, não uma lei: quem ganha pouco gasta mais com o essencial, e quem está endividado precisa de mais de 20% para sair.</p>
+<h3 id="s-provisoes">Provisões</h3>
+<p>Crie "caixinhas" separadas para os gastos anuais e para objetivos de curto prazo (viagem, troca de computador, manutenção do carro). Aporte um doze avos por mês. Quando o IPVA chegar, o dinheiro já existe.</p>
+<h3 id="s-revisao-mensal-de-20-minutos">Revisão mensal de 20 minutos</h3>
+<ol>
+  <li>A transferência para o futuro aconteceu?</li>
+  <li>O dia a dia fechou dentro do valor?</li>
+  <li>Surgiu algum gasto recorrente novo?</li>
+  <li>Qual é o patrimônio líquido de hoje?</li>
+</ol>
+<h3 id="s-em-casal">Em casal</h3>
+<p>Combinem um modelo e escrevam: tudo junto; ou contas individuais mais uma conta comum com contribuição proporcional à renda. O que não funciona é não ter modelo. Uma conversa mensal curta sobre números evita a maioria das brigas por dinheiro.</p>
+</section>
+
+<section id="gastos">
+<h2 id="s-05-gastar-bem"><span class="n">05</span>Gastar bem</h2>
+<h3 id="s-as-tres-decisoes-que-definem-o-orcamento">As três decisões que definem o orçamento</h3>
+<ul>
+  <li><strong>Moradia.</strong> Costuma ser o maior gasto. Uma referência usual é manter aluguel ou parcela mais condomínio abaixo de 30% da renda líquida.</li>
+  <li><strong>Transporte.</strong> O custo de um carro vai muito além da parcela: seguro, IPVA, combustível, manutenção, estacionamento e desvalorização. Some tudo por mês antes de comprar ou trocar.</li>
+  <li><strong>Custos fixos assumidos.</strong> Escola, plano, financiamentos. São fáceis de contratar e difíceis de desfazer.</li>
+</ul>
+<h3 id="s-alugar-ou-comprar">Alugar ou comprar</h3>
+<p>Nenhuma das opções é sempre melhor. Compare o custo total de cada uma no seu caso.</p>
+<div class="rolar"><table>
+<tr><th>Comprar custa</th><th>Alugar custa</th></tr>
+<tr><td>Juros do financiamento, ITBI e cartório, condomínio, IPTU, manutenção, e o rendimento que a entrada deixaria de gerar</td><td>Aluguel, condomínio, reajustes, mudanças, e a incerteza de renovação</td></tr>
+</table></div>
+<p>Pesam a favor da compra: ficar muitos anos no mesmo lugar, juros do financiamento baixos, aluguel alto em relação ao preço. Pesam a favor do aluguel: mobilidade, juros altos, aluguel baixo em relação ao preço. Com a Selic em dois dígitos, o custo de oportunidade da entrada é alto.</p>
+<h3 id="s-cortes-que-valem-a-pena">Cortes que valem a pena</h3>
+<ol>
+  <li><strong>Recorrentes esquecidos.</strong> Liste todas as assinaturas e tarifas. Cancele o que não usou no último mês.</li>
+  <li><strong>Renegociações anuais.</strong> Internet, celular, seguros e tarifas bancárias aceitam renegociação ou troca. Uma hora por ano.</li>
+  <li><strong>Tarifas de banco.</strong> Existe pacote de serviços essenciais gratuito por regra do Banco Central, e contas digitais sem tarifa.</li>
+  <li><strong>Compras parceladas "sem juros".</strong> Comprometem a renda futura e escondem o total. Limite o número de parcelas abertas.</li>
+</ol>
+<h3 id="s-filtros-para-compras">Filtros para compras</h3>
+<ul>
+  <li><strong>Horas de trabalho.</strong> Divida o preço pelo que você ganha líquido por hora. A pergunta passa a ser "isso vale 30 horas da minha vida?".</li>
+  <li><strong>Espera.</strong> Para compras não planejadas acima de um valor que você define, espere 48 horas; para as grandes, 30 dias.</li>
+  <li><strong>Custo por uso.</strong> Um item caro usado todo dia pode sair mais barato do que um barato usado duas vezes.</li>
+</ul>
+<p>Economizar não é o objetivo. O objetivo é gastar com o que importa para você e cortar sem dó o que não importa.</p>
+</section>
+
+<section id="dividas">
+<h2 id="s-06-sair-das-dividas"><span class="n">06</span>Sair das dívidas</h2>
+<h3 id="s-passo-1-o-mapa">Passo 1: o mapa</h3>
+<p>Liste todas as dívidas com credor, saldo, taxa de juros mensal, parcela e atraso. Sem a taxa, não há como priorizar.</p>
+<div class="rolar"><table>
+<tr><th>Modalidade</th><th>Ordem de grandeza do custo</th><th>Observação</th></tr>
+<tr><td>Rotativo do cartão</td><td>cerca de 15% ao mês (média de agosto de 2026)</td><td>A mais cara do país</td></tr>
+<tr><td>Parcelamento da fatura</td><td>cerca de 9% ao mês</td><td>Menor que o rotativo, ainda muito alta</td></tr>
+<tr><td>Cheque especial</td><td>cerca de 136% ao ano</td><td>Use por dias, nunca por meses</td></tr>
+<tr><td>Empréstimo pessoal</td><td>varia muito conforme banco e perfil</td><td>Compare o custo efetivo total</td></tr>
+<tr><td>Consignado</td><td>bem abaixo do pessoal</td><td>Desconta em folha; reduz a renda por anos</td></tr>
+<tr><td>Financiamento imobiliário</td><td>a mais baixa das linhas comuns</td><td>Prazo longo; amortizar reduz muito os juros</td></tr>
+</table></div>
+<h3 id="s-passo-2-estancar">Passo 2: estancar</h3>
+<ul>
+  <li>Pare de usar o crédito que gerou a dívida. Guarde o cartão.</li>
+  <li>Pague o mínimo de todas para não atrasar e direcione toda a sobra para uma só.</li>
+</ul>
+<h3 id="s-passo-3-trocar-divida-cara-por-barata">Passo 3: trocar dívida cara por barata</h3>
+<ul>
+  <li><strong>Renegocie com o credor.</strong> Bancos preferem receber menos a não receber. Mutirões e plataformas oficiais de renegociação costumam dar descontos grandes em dívidas antigas.</li>
+  <li><strong>Portabilidade.</strong> É direito seu levar a dívida para outro banco com taxa menor.</li>
+  <li><strong>Consolidação.</strong> Um empréstimo mais barato (consignado, com garantia) para quitar cartão e cheque especial faz sentido apenas se o cartão parar de ser usado.</li>
+  <li><strong>Teto legal do cartão.</strong> Desde 2024, os juros e encargos do rotativo e do parcelamento da fatura não podem ultrapassar 100% do valor original da dívida.</li>
+</ul>
+<h3 id="s-passo-4-a-ordem-de-ataque">Passo 4: a ordem de ataque</h3>
+<div class="rolar"><table>
+<tr><th>Método</th><th>Como</th><th>Vantagem</th></tr>
+<tr><td>Avalanche</td><td>Primeiro a de maior taxa de juros</td><td>Paga menos juros no total</td></tr>
+<tr><td>Bola de neve</td><td>Primeiro a de menor saldo</td><td>Vitórias rápidas mantêm a motivação</td></tr>
+</table></div>
+<p>A avalanche é matematicamente melhor. A bola de neve funciona melhor para quem já tentou e desistiu. Quando uma dívida acaba, a parcela dela passa inteira para a próxima.</p>
+<h3 id="s-superendividamento">Superendividamento</h3>
+<p>Se as dívidas de consumo tornaram impossível pagar o básico, a lei brasileira prevê repactuação conjunta preservando o mínimo existencial. Procon, Defensoria Pública e núcleos de conciliação dos tribunais atendem gratuitamente.</p>
+<div class="nota"><strong>Dívida boa existe?</strong> Dívida é uma ferramenta. Pode fazer sentido quando o custo é baixo e financia algo que dura ou aumenta a renda: imóvel para morar, formação com retorno claro, equipamento de trabalho. Dívida para consumo que acaba antes das parcelas quase nunca faz.</div>
+</section>
+
+<section id="credito">
+<h2 id="s-07-cartao-e-credito"><span class="n">07</span>Cartão e crédito</h2>
+<h3 id="s-regras-de-uso-do-cartao">Regras de uso do cartão</h3>
+<ol>
+  <li>Fatura sempre paga inteira, em débito automático.</li>
+  <li>Limite ajustado no aplicativo para o valor que você pode pagar no mês, e não o que o banco oferece.</li>
+  <li>Poucos cartões. Um ou dois bastam.</li>
+  <li>Parcelas abertas somadas abaixo de um teto que você define.</li>
+  <li>Se a fatura não fechar em um mês, pare de usar até zerar.</li>
+</ol>
+<p>Pontos, milhas e cashback valem cerca de 1% do gasto. Um único mês de rotativo consome anos desse benefício.</p>
+<h3 id="s-como-comparar-emprestimos">Como comparar empréstimos</h3>
+<ul>
+  <li>Olhe o <strong>custo efetivo total</strong> (CET), que inclui tarifas e seguros, e não só a taxa de juros.</li>
+  <li>Compare o <strong>total pago</strong>, não a parcela. Prazo longo reduz a parcela e multiplica os juros.</li>
+  <li>Recuse seguro embutido que você não pediu.</li>
+</ul>
+<h3 id="s-score-e-cadastro">Score e cadastro</h3>
+<p>O score melhora com contas pagas em dia, cadastro positivo ativo e pouco uso do limite. Consultar o próprio CPF nos birôs é gratuito. O Registrato do Banco Central mostra todas as contas, dívidas e chaves Pix em seu nome, e serve para detectar fraudes.</p>
+<h3 id="s-emprestar-o-nome">Emprestar o nome</h3>
+<p>Ser fiador, avalista ou emprestar o cartão é assumir a dívida inteira. Se não puder pagar sozinho sem sofrimento, a resposta é não.</p>
+</section>
+
+<section id="reserva">
+<h2 id="s-08-reserva-de-emergencia"><span class="n">08</span>Reserva de emergência</h2>
+<p>É o dinheiro que impede um imprevisto de virar dívida cara. Vem antes de qualquer investimento de risco.</p>
+<h3 id="s-quanto">Quanto</h3>
+<div class="rolar"><table>
+<tr><th>Situação</th><th>Referência usual</th></tr>
+<tr><td>Servidor estável, sem dependentes</td><td>3 meses de gastos essenciais</td></tr>
+<tr><td>Empregado CLT</td><td>6 meses</td></tr>
+<tr><td>Autônomo, PJ ou renda variável</td><td>9 a 12 meses</td></tr>
+<tr><td>Único provedor da família</td><td>some 3 meses ao seu caso</td></tr>
+</table></div>
+<p>A base de cálculo são os gastos essenciais, não a renda.</p>
+<h3 id="s-onde">Onde</h3>
+<p>Três critérios, nesta ordem: segurança, liquidez diária e rendimento próximo de 100% do CDI. Atendem a isso, em geral, o Tesouro Selic, CDBs de liquidez diária de bancos sólidos e fundos DI de taxa muito baixa. A reserva não é lugar para buscar retorno.</p>
+<h3 id="s-como-montar">Como montar</h3>
+<ol>
+  <li><strong>Primeiro degrau:</strong> um mês de gastos. Mesmo com dívidas, esse colchão evita voltar ao cartão no primeiro imprevisto.</li>
+  <li><strong>Depois de quitar as dívidas caras:</strong> complete até a meta com aportes automáticos.</li>
+  <li><strong>Usou? Reponha</strong> antes de voltar a investir.</li>
+</ol>
+<h3 id="s-o-que-e-emergencia">O que é emergência</h3>
+<p>Perda de renda, saúde, conserto essencial, viagem inadiável. Promoção, viagem de férias e troca de celular são objetivos, e têm caixinha própria.</p>
+</section>
+
+<section id="protecao">
+<h2 id="s-09-protecao-seguros-garantias-e-golpes"><span class="n">09</span>Proteção: seguros, garantias e golpes</h2>
+<h3 id="s-seguros">Seguros</h3>
+<p>Seguro serve para riscos raros e grandes, que você não conseguiria absorver. Riscos pequenos se cobrem com a reserva.</p>
+<div class="rolar"><table>
+<tr><th>Seguro</th><th>Para quem faz sentido</th></tr>
+<tr><td>Vida</td><td>Quem tem dependentes da sua renda</td></tr>
+<tr><td>Invalidez e doenças graves</td><td>Quem vive do próprio trabalho, sobretudo autônomos</td></tr>
+<tr><td>Saúde</td><td>Quase todos; compare coparticipação e rede</td></tr>
+<tr><td>Residencial</td><td>Custo baixo diante do risco coberto</td></tr>
+<tr><td>Auto</td><td>Quem não pode repor o veículo; cobertura a terceiros é a parte mais importante</td></tr>
+<tr><td>Garantia estendida, proteção de celular</td><td>Raramente compensam</td></tr>
+</table></div>
+<h3 id="s-fundo-garantidor-de-creditos">Fundo Garantidor de Créditos</h3>
+<ul>
+  <li>Cobre até <strong>R$ 250 mil por CPF em cada instituição ou conglomerado</strong>, somando principal e rendimentos, com teto global de R$ 1 milhão a cada quatro anos.</li>
+  <li>Entram: conta corrente, poupança, CDB, RDB, LCI, LCA e letras de câmbio.</li>
+  <li>Não entram: Tesouro Direto (garantido pelo Tesouro Nacional), fundos, ações, debêntures, CRI e CRA.</li>
+  <li>A garantia não é instantânea: o dinheiro para de render na data da liquidação e o pagamento leva semanas. Taxa muito acima do mercado em banco pequeno é sinal de risco, com ou sem FGC.</li>
+</ul>
+<h3 id="s-golpes-e-fraudes">Golpes e fraudes</h3>
+<p><strong>Sinais de alerta:</strong></p>
+<ul>
+  <li>Retorno alto e garantido. Com a Selic perto de 1,1% ao mês, quem promete 3% ou 5% ao mês sem risco está mentindo ou vai quebrar.</li>
+  <li>Pressa: "só hoje", "últimas vagas".</li>
+  <li>Ganho por indicar outras pessoas.</li>
+  <li>Pedido de transferência para conta de pessoa física ou de terceiros.</li>
+  <li>Empresa sem registro. Consulte a CVM (ofertas e consultores), o Banco Central (instituições) e a Susep (seguros e previdência).</li>
+</ul>
+<p><strong>Higiene básica:</strong></p>
+<ul>
+  <li>Banco não liga pedindo senha, código ou transferência "de segurança". Desligue e ligue você para o número oficial.</li>
+  <li>Limite de Pix noturno baixo; verificação em duas etapas em e-mail, banco e mensageiro.</li>
+  <li>Combine com a família uma pergunta de confirmação para pedidos de dinheiro por mensagem.</li>
+  <li>Em caso de golpe por Pix, acione imediatamente o banco para o mecanismo de devolução e registre boletim de ocorrência.</li>
+</ul>
+<h3 id="s-documentos">Documentos</h3>
+<p>Mantenha uma lista de contas, aplicações, seguros e senhas mestras em local que uma pessoa de confiança saiba acessar. Indique beneficiários em seguros e previdência.</p>
+</section>
+
+<section id="renda">
+<h2 id="s-10-aumentar-a-renda"><span class="n">10</span>Aumentar a renda</h2>
+<p>Cortar gastos tem limite; a renda, em princípio, não. Para a maioria das pessoas, o maior ativo financeiro é a capacidade de trabalhar pelas próximas décadas.</p>
+<ul>
+  <li><strong>Habilidades com preço de mercado.</strong> Invista tempo no que é raro e demandado na sua área. Uma hora de estudo no começo da carreira rende mais do que qualquer aplicação.</li>
+  <li><strong>Negocie.</strong> Leve dados de mercado e resultados concretos. Peça um número. Quem não pede recebe o que sobrou do orçamento.</li>
+  <li><strong>Mude quando o teto chegar.</strong> As maiores correções salariais costumam acontecer em trocas de empresa ou de função.</li>
+  <li><strong>Renda extra com o que você já sabe.</strong> Consultoria, aulas, freelas, produto pequeno. Comece pequeno e meça o ganho por hora.</li>
+  <li><strong>Aumento vira aporte.</strong> A cada reajuste, direcione pelo menos metade para o futuro antes de se acostumar com o novo padrão.</li>
+</ul>
+<h3 id="s-clt-ou-pj">CLT ou PJ</h3>
+<p>Compare o pacote anual, não o valor mensal. No CLT entram 13º, férias com um terço, FGTS, benefícios e a proteção em caso de demissão. No PJ saem impostos, contador, férias não remuneradas e previdência por conta própria, e a reserva precisa ser maior. Faça a conta com um contador antes de aceitar.</p>
+</section>
+
+<section id="investir">
+<h2 id="s-11-investir-fundamentos"><span class="n">11</span>Investir: fundamentos</h2>
+<h3 id="s-a-ordem">A ordem</h3>
+<ol>
+  <li>Dívidas caras quitadas.</li>
+  <li>Reserva de emergência completa.</li>
+  <li>Objetivos definidos com valor e prazo.</li>
+  <li>Só então, investimentos de prazo mais longo e risco maior.</li>
+</ol>
+<h3 id="s-o-prazo-define-o-tipo-de-aplicacao">O prazo define o tipo de aplicação</h3>
+<div class="rolar"><table>
+<tr><th>Para quando é o dinheiro</th><th>O que importa</th><th>Classes que costumam servir</th></tr>
+<tr><td>Até 2 anos</td><td>Não perder; liquidez</td><td>Pós-fixados de liquidez diária</td></tr>
+<tr><td>2 a 5 anos</td><td>Previsibilidade</td><td>Renda fixa com vencimento próximo da data do objetivo</td></tr>
+<tr><td>Mais de 5 a 10 anos</td><td>Vencer a inflação</td><td>Títulos atrelados à inflação e uma parcela de renda variável</td></tr>
+</table></div>
+<h3 id="s-cinco-ideias-que-sustentam-tudo">Cinco ideias que sustentam tudo</h3>
+<ul>
+  <li><strong>Diversificação.</strong> Espalhar entre emissores, classes e países reduz o risco sem reduzir o retorno esperado na mesma proporção.</li>
+  <li><strong>Custos.</strong> Uma taxa de 2% ao ano parece pequena e consome, em 30 anos, cerca de 30% do patrimônio final de quem aporta todo mês e mais de 40% de um valor aplicado de uma só vez, em comparação com a mesma aplicação sem taxa (simulação com 8% contra 6% ao ano).</li>
+  <li><strong>Impostos.</strong> O retorno que interessa é o líquido.</li>
+  <li><strong>Liquidez.</strong> Saiba quando e a que preço você consegue sair.</li>
+  <li><strong>Simplicidade.</strong> Você precisa entender onde está o dinheiro e por que ele rende. Se não consegue explicar um produto em duas frases, não compre.</li>
+</ul>
+<h3 id="s-conflito-de-interesses">Conflito de interesses</h3>
+<p>Gerentes de banco e assessores de investimento são, em geral, remunerados por comissão sobre o que vendem. O conselho pode ser bom, mas o incentivo existe. Pergunte sempre: "quanto você ganha se eu aplicar nisso?". Consultores e planejadores que cobram honorário fixo não têm esse conflito.</p>
+<h3 id="s-perfil-de-risco">Perfil de risco</h3>
+<p>Tolerância se descobre na queda, não no questionário. Comece com menos risco do que acha que aguenta e aumente depois de atravessar uma baixa sem vender.</p>
+</section>
+
+<section id="fixa">
+<h2 id="s-12-renda-fixa-no-brasil"><span class="n">12</span>Renda fixa no Brasil</h2>
+<p>Renda fixa é empréstimo: você empresta ao governo, a um banco ou a uma empresa e recebe juros. "Fixa" é a regra de remuneração, não o preço do título antes do vencimento.</p>
+<h3 id="s-tres-formas-de-remuneracao">Três formas de remuneração</h3>
+<div class="rolar"><table>
+<tr><th>Tipo</th><th>Como rende</th><th>Quando protege</th><th>Risco principal</th></tr>
+<tr><td>Pós-fixado</td><td>Acompanha Selic ou CDI</td><td>Juros em alta; reserva e curto prazo</td><td>Render menos se os juros caírem</td></tr>
+<tr><td>Prefixado</td><td>Taxa definida na compra</td><td>Juros em queda</td><td>Inflação acima do esperado; oscilação antes do vencimento</td></tr>
+<tr><td>Atrelado à inflação</td><td>IPCA mais uma taxa real</td><td>Longo prazo; preserva poder de compra</td><td>Oscilação forte antes do vencimento</td></tr>
+</table></div>
+<div class="nota"><strong>Marcação a mercado.</strong> Títulos prefixados e de inflação mudam de preço todo dia. Se os juros sobem depois da compra, o preço cai, e quem vende antes do vencimento pode ter prejuízo. Quem leva até o vencimento recebe exatamente a taxa contratada. Por isso o vencimento deve casar com a data do objetivo.</div>
+<h3 id="s-os-principais-produtos">Os principais produtos</h3>
+<div class="rolar"><table>
+<tr><th>Produto</th><th>Emissor</th><th>Garantia</th><th>Imposto de renda</th><th>Observação</th></tr>
+<tr><td>Tesouro Selic</td><td>Governo federal</td><td>Tesouro Nacional</td><td>Tabela regressiva</td><td>Liquidez diária; oscila muito pouco</td></tr>
+<tr><td>Tesouro Prefixado e Tesouro IPCA+</td><td>Governo federal</td><td>Tesouro Nacional</td><td>Tabela regressiva</td><td>Oscilam antes do vencimento</td></tr>
+<tr><td>CDB e RDB</td><td>Bancos e financeiras</td><td>FGC até o limite</td><td>Tabela regressiva</td><td>Verifique liquidez e solidez do emissor</td></tr>
+<tr><td>LCI e LCA</td><td>Bancos</td><td>FGC até o limite</td><td>Isentas para pessoa física</td><td>Têm prazo de carência</td></tr>
+<tr><td>Poupança</td><td>Bancos</td><td>FGC até o limite</td><td>Isenta</td><td>Com a Selic acima de 8,5%, rende 0,5% ao mês mais TR, bem abaixo do CDI</td></tr>
+<tr><td>Debêntures, CRI, CRA</td><td>Empresas e securitizadoras</td><td>Sem FGC</td><td>Varia; incentivadas, CRI e CRA são isentos</td><td>Risco de crédito real; exige análise ou fundo</td></tr>
+<tr><td>Fundos de renda fixa</td><td>Gestoras</td><td>Sem FGC</td><td>Tabela regressiva com antecipação semestral</td><td>Olhe a taxa de administração</td></tr>
+</table></div>
+<h3 id="s-comparar-isento-com-tributado">Comparar isento com tributado</h3>
+<p>Para saber qual CDB equivale a uma LCI: divida o percentual da LCI por (1 − alíquota do IR do prazo).</p>
+<div class="ex"><span class="rot">Exemplo</span>
+<p>LCI a 90% do CDI por dois anos e pouco (alíquota de 15% no CDB): 90 ÷ 0,85 = 105,9. Um CDB do mesmo prazo e risco precisa pagar mais de 106% do CDI para ganhar.</p></div>
+<h3 id="s-perguntas-antes-de-aplicar">Perguntas antes de aplicar</h3>
+<ol>
+  <li>Quem é o emissor e o que acontece se ele quebrar?</li>
+  <li>Posso sacar antes? A que preço?</li>
+  <li>Qual é o rendimento líquido de imposto e taxas?</li>
+  <li>O vencimento combina com o meu objetivo?</li>
+  <li>Estou dentro do limite do FGC neste conglomerado?</li>
+</ol>
+</section>
+
+<section id="variavel">
+<h2 id="s-13-renda-variavel"><span class="n">13</span>Renda variável</h2>
+<p>Em renda variável você vira sócio ou dono de um pedaço de algo. Não há promessa de retorno; há participação em resultados que podem ser bons ou ruins.</p>
+<h3 id="s-as-classes">As classes</h3>
+<div class="rolar"><table>
+<tr><th>Classe</th><th>O que é</th><th>De onde vem o retorno</th></tr>
+<tr><td>Ações</td><td>Fração de uma empresa</td><td>Valorização e dividendos</td></tr>
+<tr><td>ETFs</td><td>Fundo negociado em bolsa que replica um índice</td><td>O retorno do índice menos uma taxa pequena</td></tr>
+<tr><td>Fundos imobiliários</td><td>Cotas de fundos donos de imóveis ou de títulos imobiliários</td><td>Rendimentos mensais e variação da cota</td></tr>
+<tr><td>Fundos de ações e multimercado</td><td>Gestor decide por você</td><td>Depende do gestor, após taxas</td></tr>
+<tr><td>Exterior</td><td>Ativos em outras moedas e economias</td><td>Mercados globais e câmbio</td></tr>
+<tr><td>Criptoativos</td><td>Ativos digitais sem fluxo de caixa</td><td>Apenas variação de preço; volatilidade extrema</td></tr>
+</table></div>
+<h3 id="s-gestao-passiva-e-ativa">Gestão passiva e ativa</h3>
+<p>Fundos de índice compram o mercado inteiro a custo baixo. Fundos ativos tentam superá-lo e cobram por isso. A evidência acumulada em vários países, incluindo os relatórios da S&amp;P para o Brasil, mostra que a grande maioria dos fundos ativos de ações fica abaixo do índice em dez anos, e que é difícil identificar antes quais serão as exceções. Um ou dois fundos de índice amplos são, para a maioria das pessoas, um ponto de partida racional. Isso é uma descrição da evidência, não uma indicação de produto.</p>
+<h3 id="s-escolher-acoes-por-conta-propria">Escolher ações por conta própria</h3>
+<ul>
+  <li>Exige tempo, leitura de balanços e controle emocional.</li>
+  <li>Poucas ações concentram o risco; para diversificar de verdade são necessárias dezenas.</li>
+  <li>Do outro lado de cada negócio há profissionais com mais informação.</li>
+  <li>Se quiser tentar, limite a uma fatia pequena e meça o resultado contra o índice por anos.</li>
+</ul>
+<h3 id="s-day-trade-e-operacoes-alavancadas">Day trade e operações alavancadas</h3>
+<p>Os dados brasileiros são claros: entre quem persistiu, 97% perderam, e os pesquisadores não encontraram sinal de que a prática melhora o resultado. Cursos e sinais pagos lucram com a mensalidade, não com as operações. Trate como jogo: se fizer, com dinheiro que pode perder inteiro.</p>
+<h3 id="s-volatilidade-e-o-preco">Volatilidade é o preço</h3>
+<p>Quedas de 30% a 50% em bolsa acontecem algumas vezes por geração. Quem não pode ver isso sem vender deve ter uma parcela menor em renda variável. Dinheiro com data marcada nos próximos cinco anos não pertence a essa classe.</p>
+</section>
+
+<section id="carteira">
+<h2 id="s-14-montar-e-manter-a-carteira"><span class="n">14</span>Montar e manter a carteira</h2>
+<h3 id="s-a-alocacao-decide-quase-tudo">A alocação decide quase tudo</h3>
+<p>A divisão entre classes (pós-fixado, inflação, ações, exterior) explica a maior parte do comportamento da carteira. A escolha de produtos dentro de cada classe pesa bem menos.</p>
+<h3 id="s-um-metodo-em-quatro-passos">Um método em quatro passos</h3>
+<ol>
+  <li><strong>Liste objetivos</strong> com valor e data: entrada do imóvel em 4 anos, aposentadoria em 30.</li>
+  <li><strong>Um balde por prazo.</strong> Curto prazo em pós-fixados. Médio em renda fixa com vencimento casado. Longo em uma combinação de inflação e renda variável.</li>
+  <li><strong>Defina percentuais para o balde de longo prazo</strong> e escreva. Exemplo de estrutura, apenas ilustrativa: uma parte em títulos de inflação, uma em ações brasileiras, uma em ações globais. Os percentuais dependem da sua tolerância e do prazo.</li>
+  <li><strong>Escolha poucos produtos</strong> de custo baixo para preencher cada parte.</li>
+</ol>
+<h3 id="s-aportes">Aportes</h3>
+<ul>
+  <li>Mensais e automáticos, no dia do pagamento.</li>
+  <li>Aporte sempre na classe que está mais abaixo do percentual definido. Isso rebalanceia sem vender e sem imposto.</li>
+  <li>Aportar todo mês, com o mercado alto ou baixo, dispensa adivinhar o melhor momento.</li>
+</ul>
+<h3 id="s-rebalanceamento">Rebalanceamento</h3>
+<p>Uma vez por ano, ou quando uma classe se afastar muito do alvo, volte aos percentuais. É uma forma disciplinada de vender o que subiu e comprar o que caiu.</p>
+<h3 id="s-politica-de-investimento-em-uma-pagina">Política de investimento em uma página</h3>
+<p>Escreva e assine: objetivos e prazos; percentuais por classe; produtos permitidos; valor e data dos aportes; regra de rebalanceamento; e o que você <strong>não</strong> fará (vender em queda, comprar por dica, operar no curto prazo). Releia antes de qualquer mudança.</p>
+<h3 id="s-quantos-produtos">Quantos produtos</h3>
+<p>De três a seis resolvem para quase todo mundo. Vinte aplicações pequenas em dez instituições não são diversificação; são bagunça.</p>
+</section>
+
+<section id="comportamento">
+<h2 id="s-15-o-investidor-contra-si-mesmo"><span class="n">15</span>O investidor contra si mesmo</h2>
+<p>A diferença entre o retorno de um investimento e o retorno que as pessoas de fato obtêm nele vem do comportamento: entrar depois da alta, sair depois da queda.</p>
+<div class="rolar"><table>
+<tr><th>Viés</th><th>Como aparece</th><th>Antídoto</th></tr>
+<tr><td>Excesso de confiança</td><td>Negociar muito, concentrar em poucas apostas</td><td>Medir o próprio resultado contra o índice; limitar a fatia "ativa"</td></tr>
+<tr><td>Aversão à perda</td><td>Segurar o que caiu esperando voltar; vender cedo o que subiu</td><td>Perguntar: "eu compraria isto hoje?"</td></tr>
+<tr><td>Efeito manada</td><td>Comprar o que todos comentam</td><td>Regra de espera de 30 dias para qualquer ativo novo</td></tr>
+<tr><td>Viés do recente</td><td>Projetar os últimos meses para sempre</td><td>Olhar séries de décadas</td></tr>
+<tr><td>Contabilidade mental</td><td>Tratar restituição, bônus ou 13º como dinheiro "de sobra"</td><td>Regra fixa: metade de todo extra vai para o futuro</td></tr>
+<tr><td>Viés do presente</td><td>Adiar o começo</td><td>Automatizar o aporte</td></tr>
+<tr><td>Ancoragem</td><td>Prender-se ao preço pago</td><td>O mercado não sabe quanto você pagou</td></tr>
+</table></div>
+<h3 id="s-habitos-que-protegem">Hábitos que protegem</h3>
+<ul>
+  <li>Olhe a carteira no máximo uma vez por mês. Quem olha todo dia vê mais perdas e mexe mais.</li>
+  <li>Em quedas fortes, releia a política de investimento antes de abrir o aplicativo.</li>
+  <li>Desative notificações de corretora e saia de grupos de dicas.</li>
+  <li>Desconfie da própria certeza: quanto mais óbvia parece a oportunidade, mais gente já a viu.</li>
+</ul>
+</section>
+
+<section id="longo">
+<h2 id="s-16-aposentadoria-e-longo-prazo"><span class="n">16</span>Aposentadoria e longo prazo</h2>
+<h3 id="s-as-tres-fontes">As três fontes</h3>
+<ul>
+  <li><strong>INSS.</strong> Base pública, com teto. Garante cobertura por invalidez, pensão e aposentadoria, e depende de contribuição regular. Autônomos e PJ precisam contribuir por conta própria; consulte o extrato no Meu INSS.</li>
+  <li><strong>Previdência complementar.</strong> Planos de empresa com contrapartida do empregador costumam ser muito vantajosos: a contrapartida é retorno imediato. Planos abertos são PGBL e VGBL.</li>
+  <li><strong>Patrimônio próprio.</strong> O que você acumula e investe.</li>
+</ul>
+<h3 id="s-pgbl-vgbl-e-tabelas">PGBL, VGBL e tabelas</h3>
+<div class="rolar"><table>
+<tr><th></th><th>PGBL</th><th>VGBL</th></tr>
+<tr><td>Para quem</td><td>Quem faz declaração completa e contribui para a previdência oficial</td><td>Quem faz declaração simplificada ou é isento</td></tr>
+<tr><td>Benefício</td><td>Deduz as contribuições até 12% da renda tributável do ano</td><td>Sem dedução</td></tr>
+<tr><td>Imposto no resgate</td><td>Sobre o valor total</td><td>Só sobre os rendimentos</td></tr>
+</table></div>
+<p>Na tabela regressiva, a alíquota cai com o tempo até 10% depois de dez anos; na progressiva, segue a tabela do imposto de renda. Atenção às taxas: taxa de carregamento e administração altas anulam a vantagem fiscal.</p>
+<h3 id="s-de-quanto-preciso">De quanto preciso</h3>
+<p>Uma referência conhecida, a regra dos 4%, vem de estudos com dados históricos dos Estados Unidos: retirar por ano 4% do patrimônio inicial, corrigido pela inflação, sustentou carteiras por 30 anos na maior parte dos períodos analisados. Isso equivale a acumular cerca de 25 vezes o gasto anual.</p>
+<div class="nota"><strong>Ressalvas.</strong> A regra foi calibrada para outro país, outra moeda e um horizonte de 30 anos. No Brasil, juros reais e inflação têm história diferente, e aposentadorias mais longas pedem taxa de retirada menor. Use como ordem de grandeza: algo entre 25 e 33 vezes o gasto anual que não será coberto por INSS e outras rendas.</div>
+<h3 id="s-o-que-mais-pesa">O que mais pesa</h3>
+<ol>
+  <li>Quando você começa.</li>
+  <li>Quanto poupa da renda.</li>
+  <li>Quanto paga de taxas.</li>
+  <li>Não interromper nem sacar no caminho.</li>
+</ol>
+<h3 id="s-planejamento-sucessorio-minimo">Planejamento sucessório mínimo</h3>
+<p>Beneficiários indicados em previdência e seguro de vida, que não passam por inventário; lista de bens e contas; e, se houver patrimônio ou situação familiar complexa, conversa com um advogado sobre testamento.</p>
+</section>
+
+<section id="impostos">
+<h2 id="s-17-impostos-o-essencial"><span class="n">17</span>Impostos: o essencial</h2>
+<p>Regras em vigor em novembro de 2026. A legislação tributária muda com frequência e há propostas em discussão; confirme na Receita Federal ou com um contador.</p>
+<h3 id="s-renda-do-trabalho">Renda do trabalho</h3>
+<ul>
+  <li>Desde janeiro de 2026, quem recebe até R$ 5 mil por mês não paga imposto de renda, e há redução gradual até R$ 7.350. Acima disso, vale a tabela progressiva, com alíquota máxima de 27,5%.</li>
+  <li>A isenção no salário não dispensa automaticamente a declaração anual; os critérios de obrigatoriedade são outros (rendimentos, bens, operações em bolsa).</li>
+  <li>Declaração completa ou simplificada: o programa calcula as duas. Na completa, guarde recibos de saúde, educação, dependentes e previdência.</li>
+</ul>
+<h3 id="s-renda-fixa">Renda fixa</h3>
+<div class="rolar"><table>
+<tr><th>Prazo da aplicação</th><th>Alíquota sobre o rendimento</th></tr>
+<tr><td>Até 180 dias</td><td>22,5%</td></tr>
+<tr><td>181 a 360 dias</td><td>20%</td></tr>
+<tr><td>361 a 720 dias</td><td>17,5%</td></tr>
+<tr><td>Acima de 720 dias</td><td>15%</td></tr>
+</table></div>
+<ul>
+  <li>Vale para CDB, Tesouro Direto e fundos de renda fixa; é retido na fonte.</li>
+  <li>Resgates antes de 30 dias pagam também IOF sobre o rendimento.</li>
+  <li>LCI, LCA, CRI, CRA, debêntures incentivadas e poupança seguem isentos para pessoa física.</li>
+</ul>
+<h3 id="s-renda-variavel">Renda variável</h3>
+<ul>
+  <li>Ganho na venda de ações: 15%, com isenção quando o total vendido no mês fica em até R$ 20 mil. Day trade: 20%, sem isenção.</li>
+  <li>O imposto é apurado e pago por você, mensalmente, por meio de DARF. Prejuízos podem ser compensados com lucros futuros do mesmo tipo.</li>
+  <li>ETFs e fundos imobiliários têm regras próprias, e a tributação de dividendos de valores elevados mudou em 2026. Verifique antes de investir.</li>
+</ul>
+<h3 id="s-organizacao">Organização</h3>
+<p>Guarde informes de rendimento, notas de corretagem e recibos em uma pasta por ano. Uma hora por mês evita a correria de abril e erros que levam à malha fina.</p>
+</section>
+
+<section id="exercicios">
+<h2 id="s-18-exercicios"><span class="n">18</span>Exercícios</h2>
+<p>Faça na ordem. As metas são referências práticas deste guia.</p>
+<div class="ex"><span class="rot">Exercício 1 · Patrimônio líquido</span>
+<p>Liste tudo o que tem e tudo o que deve, com valores de hoje.</p>
+<p class="meta">Meta: um número, com data. Repetir a cada três meses.</p></div>
+<div class="ex"><span class="rot">Exercício 2 · Três meses de extrato</span>
+<p>Classifique todos os lançamentos de conta e cartão nos quatro grupos da seção 03.</p>
+<p class="meta">Meta: saber o gasto mensal médio em cada grupo e a taxa de poupança.</p></div>
+<div class="ex"><span class="rot">Exercício 3 · Caça aos recorrentes</span>
+<p>Liste todas as assinaturas, tarifas e débitos automáticos. Cancele ou renegocie.</p>
+<p class="meta">Meta: reduzir pelo menos um recorrente e eliminar tarifas bancárias.</p></div>
+<div class="ex"><span class="rot">Exercício 4 · Mapa das dívidas</span>
+<p>Tabela com credor, saldo, taxa mensal e parcela. Ordene pela taxa.</p>
+<p class="meta">Meta: saber qual dívida atacar primeiro e ligar para renegociar a mais cara.</p></div>
+<div class="ex"><span class="rot">Exercício 5 · Automatizar</span>
+<p>Configure a transferência automática para o futuro no dia do pagamento e o débito automático das contas e da fatura.</p>
+<p class="meta">Meta: três meses seguidos sem nenhuma transferência manual.</p></div>
+<div class="ex"><span class="rot">Exercício 6 · Provisão anual</span>
+<p>Some os gastos anuais previsíveis, divida por doze e crie a caixinha.</p>
+<p class="meta">Meta: pagar o próximo IPVA, IPTU ou seguro sem parcelar.</p></div>
+<div class="ex"><span class="rot">Exercício 7 · Primeiro mês de reserva</span>
+<p>Acumule um mês de gastos essenciais em aplicação de liquidez diária.</p>
+<p class="meta">Meta: um mês completo; depois, a meta da seção 08.</p></div>
+<div class="ex"><span class="rot">Exercício 8 · Raio-x do nome</span>
+<p>Consulte o Registrato do Banco Central e o seu CPF em um birô de crédito.</p>
+<p class="meta">Meta: nenhuma conta, dívida ou chave Pix desconhecida.</p></div>
+<div class="ex"><span class="rot">Exercício 9 · Custo real</span>
+<p>Para cada aplicação e fundo que você tem, descubra a taxa de administração, o imposto e quem é o emissor.</p>
+<p class="meta">Meta: saber o custo anual de tudo e o total por conglomerado diante do limite do FGC.</p></div>
+<div class="ex"><span class="rot">Exercício 10 · Política em uma página</span>
+<p>Escreva a política de investimento da seção 14.</p>
+<p class="meta">Meta: documento assinado e guardado.</p></div>
+<div class="ex"><span class="rot">Exercício 11 · Simulação de queda</span>
+<p>Calcule quanto sua carteira perderia, em reais, se a parte de renda variável caísse 40%. Escreva o que faria.</p>
+<p class="meta">Meta: um valor que você suporta ver sem vender. Se não suporta, reduza a parcela.</p></div>
+<div class="ex"><span class="rot">Exercício 12 · Doze meses</span>
+<p>Mantenha aportes automáticos por doze meses sem resgatar nem trocar de estratégia.</p>
+<p class="meta">Meta: doze aportes e patrimônio líquido maior do que no exercício 1.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-19-tres-ferramentas-interativas"><span class="n">19</span>Três ferramentas interativas</h2>
+<p>Os cálculos acontecem no seu aparelho e nada é enviado ou guardado. São simulações com taxa constante; a vida real oscila.</p>
+<h3 id="s-juros-compostos-com-inflacao">Juros compostos com inflação</h3>
+<div class="treino">
+  <div class="linha"><label for="j-ini">Valor inicial (R$)<input id="j-ini" type="number" inputmode="decimal" min="0" placeholder="0"></label></div>
+  <div class="linha"><label for="j-apo">Aporte mensal (R$)<input id="j-apo" type="number" inputmode="decimal" min="0" placeholder="500"></label></div>
+  <div class="linha"><label for="j-taxa">Rendimento anual líquido (%)<input id="j-taxa" type="number" inputmode="decimal" min="-50" max="100" step="0.1" placeholder="10"></label></div>
+  <div class="linha"><label for="j-inf">Inflação anual (%)<input id="j-inf" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="4,5"></label></div>
+  <div class="linha"><label for="j-anos">Prazo (anos)<input id="j-anos" type="number" inputmode="numeric" min="1" max="60" placeholder="20"></label></div>
+  <div class="linha"><button id="j-calc" type="button">Simular</button></div>
+  <div id="j-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-quitacao-de-divida">Quitação de dívida</h3>
+<p>Mostra em quanto tempo a dívida acaba com um pagamento mensal fixo e quanto de juros você paga. A taxa alternativa simula a troca por um crédito mais barato.</p>
+<div class="treino">
+  <div class="linha"><label for="d-saldo">Saldo devedor (R$)<input id="d-saldo" type="number" inputmode="decimal" min="0" placeholder="5000"></label></div>
+  <div class="linha"><label for="d-taxa">Juros ao mês (%)<input id="d-taxa" type="number" inputmode="decimal" min="0" max="50" step="0.01" placeholder="9"></label></div>
+  <div class="linha"><label for="d-pag">Pagamento mensal (R$)<input id="d-pag" type="number" inputmode="decimal" min="0" placeholder="600"></label></div>
+  <div class="linha"><label for="d-alt">Taxa alternativa ao mês (%), opcional<input id="d-alt" type="number" inputmode="decimal" min="0" max="50" step="0.01" placeholder="2,5"></label></div>
+  <div class="linha"><button id="d-calc" type="button">Calcular</button></div>
+  <div id="d-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-taxa-de-poupanca-e-reserva">Taxa de poupança e reserva</h3>
+<div class="treino">
+  <div class="linha"><label for="r-renda">Renda líquida mensal (R$)<input id="r-renda" type="number" inputmode="decimal" min="0" placeholder="6000"></label></div>
+  <div class="linha"><label for="r-gasto">Gasto total mensal (R$)<input id="r-gasto" type="number" inputmode="decimal" min="0" placeholder="5200"></label></div>
+  <div class="linha"><label for="r-ess">Gastos essenciais mensais (R$)<input id="r-ess" type="number" inputmode="decimal" min="0" placeholder="3500"></label></div>
+  <div class="linha"><label for="r-tem">Reserva atual (R$)<input id="r-tem" type="number" inputmode="decimal" min="0" placeholder="2000"></label></div>
+  <div class="linha"><label for="r-meses">Meses de reserva desejados<input id="r-meses" type="number" inputmode="numeric" min="1" max="24" placeholder="6"></label></div>
+  <div class="linha"><button id="r-calc" type="button">Calcular</button></div>
+  <div id="r-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-20-plano-de-6-semanas"><span class="n">20</span>Plano de 6 semanas</h2>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>Foco</th><th>Tarefas</th><th>Entrega</th></tr>
+<tr><td>1</td><td>Retrato</td><td>Exercícios 1 e 2</td><td>Patrimônio líquido, gasto por grupo, taxa de poupança</td></tr>
+<tr><td>2</td><td>Vazamentos e dívidas</td><td>Exercícios 3 e 4; ligar para renegociar a dívida mais cara</td><td>Recorrentes cortados; ordem de ataque definida</td></tr>
+<tr><td>3</td><td>Estrutura</td><td>Sistema de três contas; exercícios 5 e 6</td><td>Automação ligada; caixinha anual criada</td></tr>
+<tr><td>4</td><td>Proteção</td><td>Exercício 8; revisar seguros; ajustar limites de Pix e senhas; iniciar a reserva</td><td>Primeiro aporte na reserva</td></tr>
+<tr><td>5</td><td>Entender o que tem</td><td>Exercício 9; ler as seções 11 a 13; listar objetivos com valor e data</td><td>Custos conhecidos; objetivos escritos</td></tr>
+<tr><td>6</td><td>Política</td><td>Exercícios 10 e 11; marcar a revisão mensal na agenda</td><td>Política de uma página; rotina mensal fixada</td></tr>
+</table></div>
+<p><strong>Depois:</strong> quem tem dívida cara segue no ataque até zerar e só então completa a reserva. Quem já tem reserva passa aos aportes mensais do exercício 12. A revisão é mensal, de 20 minutos; a de patrimônio, trimestral; a de política, anual.</p>
+</section>
+
+<section id="niveis">
+<h2 id="s-21-niveis"><span class="n">21</span>Níveis</h2>
+<p>Referências práticas deste guia. Servem para indicar o próximo passo.</p>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Situação</th><th>Próximo passo</th></tr>
+<tr><td>0 · No vermelho</td><td>Gasta mais do que ganha; usa rotativo ou cheque especial</td><td>Estancar, mapear e renegociar</td></tr>
+<tr><td>1 · Equilíbrio</td><td>Contas em dia; sem dívida cara; sobra pouco ou nada</td><td>Automatizar 5 a 10% e montar um mês de reserva</td></tr>
+<tr><td>2 · Protegido</td><td>Reserva completa; seguros adequados; poupa 10 a 15%</td><td>Definir objetivos e política; começar a investir para o longo prazo</td></tr>
+<tr><td>3 · Acumulando</td><td>Aportes automáticos há mais de dois anos; carteira diversificada e barata; poupa 20% ou mais</td><td>Elevar a renda; rebalancear; não mexer</td></tr>
+<tr><td>4 · Fora da curva</td><td>Patrimônio equivalente a vários anos de gastos; atravessou ao menos uma grande queda sem vender; decisões guiadas por política escrita</td><td>Planejar a fase de uso do patrimônio, a sucessão e a proteção</td></tr>
+</table></div>
+<div class="nota"><strong>O que distingue o nível 4.</strong> Raramente é um retorno excepcional. É taxa de poupança alta por muito tempo, custos baixos e ausência de erros grandes: sem dívida cara, sem golpe, sem aposta concentrada, sem venda em pânico.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-22-situacoes-reais"><span class="n">22</span>Situações reais</h2>
+<h3 id="s-recebi-um-valor-extra-13-bonus-restituicao">Recebi um valor extra (13º, bônus, restituição)</h3>
+<p>Ordem de uso: dívida cara; reserva incompleta; provisões anuais; objetivos de longo prazo. Reserve uma parte pequena, definida antes, para gastar sem culpa.</p>
+<h3 id="s-perdi-a-renda">Perdi a renda</h3>
+<p>No primeiro dia: corte o estilo de vida ao mínimo, pause aportes, calcule quantos meses a reserva cobre. Avise credores antes de atrasar e renegocie parcelas. Verifique seguro-desemprego, FGTS e seguros embutidos em financiamentos.</p>
+<h3 id="s-renda-variavel-ou-autonomo">Renda variável ou autônomo</h3>
+<p>Pague a si mesmo um "salário" fixo, igual à média dos piores meses, a partir de uma conta de passagem. O excedente dos meses bons forma a reserva maior e a provisão de impostos.</p>
+<h3 id="s-vou-ter-filho">Vou ter filho</h3>
+<p>Revise seguro de vida e plano de saúde, aumente a reserva, estime os custos fixos novos antes de assumi-los. A melhor herança é não depender dos filhos na velhice: não pare a previdência para pagar extras.</p>
+<h3 id="s-familiar-pede-dinheiro-emprestado">Familiar pede dinheiro emprestado</h3>
+<p>Empreste apenas o que você pode nunca receber. Se não puder, diga não com clareza e ofereça ajuda de outro tipo, como organizar as dívidas da pessoa.</p>
+<h3 id="s-heranca-ou-valor-grande-de-uma-vez">Herança ou valor grande de uma vez</h3>
+<p>Não decida nada por três a seis meses. Deixe em pós-fixado de baixo risco, quite dívidas caras, procure um planejador remunerado por honorário e desconfie de quem aparecer com oportunidades.</p>
+<h3 id="s-o-mercado-despencou">O mercado despencou</h3>
+<p>Não abra o aplicativo. Releia a política. Se a alocação saiu do alvo, o rebalanceamento manda comprar o que caiu, não vender. Se o dinheiro tinha data próxima, ele não deveria estar ali; anote a lição.</p>
+<h3 id="s-oferta-imperdivel-do-gerente">Oferta "imperdível" do gerente</h3>
+<p>Peça por escrito taxas, prazo, carência, emissor e quanto o banco ganha. Compare com um título público de prazo parecido. Consórcio, capitalização e seguro embutido são os campeões de venda e raramente servem a quem compra.</p>
+<h3 id="s-comprar-a-vista-ou-parcelar-sem-juros">Comprar à vista ou parcelar sem juros</h3>
+<p>Se o preço é realmente igual e você tem o dinheiro aplicado, parcelar é levemente vantajoso. Na prática, o parcelamento facilita comprar mais e trava o orçamento. Se houver desconto à vista, compare o desconto com o que o dinheiro renderia no período.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-23-erros-e-mitos"><span class="n">23</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Erro ou mito</th><th>O que acontece de fato</th><th>O que fazer</th></tr>
+<tr><td>Pagar o mínimo da fatura</td><td>Entra no crédito mais caro do país</td><td>Fatura integral em débito automático; se não der, renegociar no mesmo mês</td></tr>
+<tr><td>Investir tendo dívida cara</td><td>Rende 1% e paga 9% a 15% ao mês</td><td>Quitar primeiro</td></tr>
+<tr><td>Investir sem reserva</td><td>Resgata com perda no primeiro imprevisto</td><td>Reserva antes de risco</td></tr>
+<tr><td>"Poupança é o mais seguro"</td><td>Tem a mesma garantia de um CDB e rende menos com juros altos</td><td>Comparar com pós-fixados de liquidez diária</td></tr>
+<tr><td>"Imóvel nunca desvaloriza"</td><td>Desvaloriza em termos reais, tem custo de manutenção e pouca liquidez</td><td>Tratar como um ativo entre outros</td></tr>
+<tr><td>"Aluguel é dinheiro jogado fora"</td><td>Juros do financiamento também são; depende da conta</td><td>Comparar custo total das duas opções</td></tr>
+<tr><td>Buscar a aplicação que mais rendeu no ano passado</td><td>Retorno passado atrai dinheiro logo antes de reverter</td><td>Alocação fixa e rebalanceamento</td></tr>
+<tr><td>Viver de day trade</td><td>97% dos persistentes perderam no estudo brasileiro</td><td>Não fazer, ou tratar como entretenimento</td></tr>
+<tr><td>Confiar em "garantido" acima do mercado</td><td>Risco oculto ou fraude</td><td>Checar registro e emissor; recusar pressa</td></tr>
+<tr><td>Ignorar taxas</td><td>Custos compostos consomem grande parte do resultado</td><td>Saber o custo anual de cada produto</td></tr>
+<tr><td>Diversificar comprando muitos produtos parecidos</td><td>Risco igual, controle pior</td><td>Poucos produtos, classes diferentes</td></tr>
+<tr><td>Subir o padrão a cada aumento</td><td>Renda maior com a mesma fragilidade</td><td>Metade de todo aumento para o futuro</td></tr>
+<tr><td>Esperar sobrar para poupar</td><td>Nunca sobra</td><td>Transferir no dia do pagamento</td></tr>
+<tr><td>Não falar de dinheiro em casa</td><td>Decisões desalinhadas e surpresas</td><td>Conversa mensal com números</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-24-protocolo-de-bolso"><span class="n">24</span>Protocolo de bolso</h2>
+<h3 id="s-a-ordem-das-prioridades">A ordem das prioridades</h3>
+<ol>
+  <li>Contas essenciais em dia.</li>
+  <li>Um mês de reserva.</li>
+  <li>Quitar dívidas caras, da maior taxa para a menor.</li>
+  <li>Completar a reserva (3 a 12 meses de essenciais).</li>
+  <li>Proteger: seguros certos, senhas, beneficiários.</li>
+  <li>Investir para objetivos, com prazo casado e custo baixo.</li>
+  <li>Aumentar a renda e a taxa de poupança.</li>
+</ol>
+<h3 id="s-antes-de-qualquer-compra-grande">Antes de qualquer compra grande</h3>
+<ul>
+  <li>Quanto custa por mês, somando tudo?</li>
+  <li>Quantas horas de trabalho isso representa?</li>
+  <li>De qual caixinha sai?</li>
+  <li>Esperei o prazo que defini?</li>
+</ul>
+<h3 id="s-antes-de-qualquer-investimento">Antes de qualquer investimento</h3>
+<ul>
+  <li>Para qual objetivo e para quando?</li>
+  <li>Quem é o emissor e qual é a garantia?</li>
+  <li>Quanto custa e quanto rende líquido?</li>
+  <li>Posso sair? A que preço?</li>
+  <li>Cabe na minha política escrita?</li>
+  <li>Quem está me oferecendo ganha o quê?</li>
+</ul>
+<h3 id="s-rotina">Rotina</h3>
+<ul>
+  <li><strong>Mensal, 20 minutos:</strong> transferências feitas, dia a dia dentro do valor, recorrentes novos.</li>
+  <li><strong>Trimestral:</strong> patrimônio líquido.</li>
+  <li><strong>Anual:</strong> renegociar serviços, rebalancear, revisar seguros, política e beneficiários.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">Uma frase para lembrar</h3>
+<p>Gaste menos do que ganha, não pague juros caros, invista a diferença com custo baixo e deixe o tempo trabalhar.</p>
+</section>
+
+<section id="fontes">
+<h2 id="s-25-fontes-e-recursos"><span class="n">25</span>Fontes e recursos</h2>
+<h3 id="s-dados-e-estudos-citados">Dados e estudos citados</h3>
+<ul>
+  <li>Banco Central do Brasil. Decisão do Copom de 4 de novembro de 2026 (Selic em 13,75% ao ano) e estatísticas de crédito com as taxas médias do cartão e do cheque especial em agosto de 2026.</li>
+  <li>IBGE. IPCA de outubro de 2026: 0,14% no mês e 4,63% em 12 meses.</li>
+  <li>CNC. Pesquisa de Endividamento e Inadimplência do Consumidor, agosto de 2026.</li>
+  <li>Fundo Garantidor de Créditos. Regulamento e limites da garantia ordinária.</li>
+  <li>Chague, De-Losso e Giovannetti (2020). <em>Day trading for a living?</em> FGV e USP, com dados da CVM.</li>
+  <li>Barber e Odean (2000). <em>Trading is hazardous to your wealth.</em> The Journal of Finance.</li>
+  <li>S&amp;P Dow Jones Indices. Scorecards SPIVA da América Latina, edições de 2020 a 2026.</li>
+  <li>Lei 11.033 de 2004 (tabela regressiva e isenções da renda fixa) e as regras do imposto de renda em vigor desde janeiro de 2026.</li>
+  <li>Bengen (1994) e o chamado estudo Trinity (1998), origem da regra dos 4%, com dados dos Estados Unidos.</li>
+</ul>
+<h3 id="s-servicos-oficiais-gratuitos">Serviços oficiais gratuitos</h3>
+<ul>
+  <li><strong>Banco Central:</strong> Registrato, Calculadora do Cidadão, ranking de taxas de juros por instituição e o canal de reclamações.</li>
+  <li><strong>Tesouro Direto:</strong> simulador e preços dos títulos públicos.</li>
+  <li><strong>CVM:</strong> consulta de registro de ofertas, consultores e gestores; Portal do Investidor.</li>
+  <li><strong>Receita Federal:</strong> Meu Imposto de Renda, com regras e simuladores.</li>
+  <li><strong>Meu INSS:</strong> extrato de contribuições e simulação de aposentadoria.</li>
+  <li><strong>Procon, Defensoria Pública e consumidor.gov.br:</strong> renegociação e superendividamento.</li>
+</ul>
+<h3 id="s-profissionais">Profissionais</h3>
+<p>Planejador financeiro com certificação CFP, consultor de valores mobiliários registrado na CVM e contador. Pergunte sempre como a pessoa é remunerada.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Manual de educação financeira, sem caráter de recomendação de investimento, consultoria ou planejamento individual. Taxas, limites e regras tributárias refletem novembro de 2026 e mudam; confirme nas fontes oficiais. Os níveis, as metas dos exercícios, as faixas de taxa de poupança, o plano de seis semanas e as demais regras práticas são referências do autor deste guia. Rentabilidade passada não garante resultado futuro, e as simulações usam taxas constantes que não ocorrem na prática.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(/\s/g,"");if(s===""){return null;}if(s.indexOf(",")>=0){s=s.replace(/\./g,"").replace(",",".");}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function rs(n){var neg=n<0; n=Math.abs(Math.round(n)); var s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,"."); return (neg?"-":"")+"R$ "+s;}
+  function pc(n,c){return n.toFixed(c===undefined?1:c).replace(".",",")+"%";}
+  function tabela(cab,linhas){
+    var d=cria("div",null,"rolar"), t=cria("table"), tr=cria("tr");
+    cab.forEach(function(c){tr.appendChild(cria("th",c));}); t.appendChild(tr);
+    linhas.forEach(function(l){var r=cria("tr"); l.forEach(function(c){r.appendChild(cria("td",c));}); t.appendChild(r);});
+    d.appendChild(t); return d;
+  }
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+  function tempo(m){var a=Math.floor(m/12), r=m%12, p=[]; if(a>0){p.push(a+(a===1?" ano":" anos"));} if(r>0||a===0){p.push(r+(r===1?" mês":" meses"));} return p.join(" e ");}
+
+  /* Juros compostos */
+  function compostos(ini,apo,taxa,inf,anos){
+    var i=Math.pow(1+taxa/100,1/12)-1, saldo=ini, marcos=[], n=anos*12;
+    for(var m=1;m<=n;m++){
+      saldo=saldo*(1+i)+apo;
+      if(m%12===0){var a=m/12; marcos.push({ano:a, saldo:saldo, aportado:ini+apo*m, real:saldo/Math.pow(1+inf/100,a)});}
+    }
+    var fim=marcos[marcos.length-1];
+    return {final:fim.saldo, aportado:fim.aportado, juros:fim.saldo-fim.aportado, real:fim.real, marcos:marcos, taxaReal:((1+taxa/100)/(1+inf/100)-1)*100};
+  }
+  var js=el("j-saida");
+  el("j-calc").addEventListener("click",function(){
+    var ini=num("j-ini"), apo=num("j-apo"), tx=num("j-taxa"), inf=num("j-inf"), anos=num("j-anos");
+    limpa(js);
+    ini=ini===null?0:ini; apo=apo===null?0:apo; inf=inf===null?0:inf;
+    if(tx===null||anos===null){js.appendChild(cria("p","Informe o rendimento anual e o prazo."));return;}
+    anos=Math.round(anos);
+    if(ini<0||apo<0||(ini===0&&apo===0)||anos<1||anos>60||tx<=-100||tx>100||inf<0||inf>100){js.appendChild(cria("p","Confira os valores: informe um valor inicial ou aporte, prazo de 1 a 60 anos e taxas plausíveis."));return;}
+    var r=compostos(ini,apo,tx,inf,anos);
+    js.appendChild(lista([
+      "Valor final: "+rs(r.final)+".",
+      "Total que saiu do seu bolso: "+rs(r.aportado)+".",
+      "Rendimento acumulado: "+rs(r.juros)+".",
+      "Em poder de compra de hoje: "+rs(r.real)+" (rendimento real de "+pc(r.taxaReal)+" ao ano)."
+    ]));
+    var passo = anos<=10?1:(anos<=25?5:10), linhas=[];
+    r.marcos.forEach(function(k){ if(k.ano%passo===0||k.ano===anos){ linhas.push([String(k.ano), rs(k.aportado), rs(k.saldo), rs(k.real)]); } });
+    js.appendChild(tabela(["Ano","Aportado","Saldo","Em valores de hoje"],linhas));
+    js.appendChild(cria("p","Simulação com taxa constante e aportes sem correção. Retornos reais variam ano a ano e não são garantidos.","aviso"));
+  });
+
+  /* Dívida */
+  function quita(saldo,taxa,pag){
+    var i=taxa/100, juros1=saldo*i;
+    if(pag<=juros1){return {nunca:true, juros1:juros1};}
+    var m=0, total=0, jur=0, s=saldo;
+    while(s>0.005&&m<1200){ var j=s*i; s+=j; jur+=j; var p=Math.min(pag,s); s-=p; total+=p; m++; }
+    return {nunca:false, meses:m, total:total, juros:jur, juros1:juros1};
+  }
+  var ds=el("d-saida");
+  el("d-calc").addEventListener("click",function(){
+    var s=num("d-saldo"), t=num("d-taxa"), p=num("d-pag"), alt=num("d-alt");
+    limpa(ds);
+    if(s===null||t===null||p===null){ds.appendChild(cria("p","Informe saldo, juros ao mês e pagamento mensal."));return;}
+    if(s<=0||t<0||t>50||p<=0||(alt!==null&&(alt<0||alt>50))){ds.appendChild(cria("p","Confira os valores: saldo e pagamento positivos, juros entre 0 e 50% ao mês."));return;}
+    var r=quita(s,t,p), itens=[];
+    itens.push("Taxa de "+pc(t,2)+" ao mês equivale a "+pc((Math.pow(1+t/100,12)-1)*100)+" ao ano.");
+    if(r.nunca){
+      itens.push("Só de juros, o primeiro mês custa "+rs(r.juros1)+". Com "+rs(p)+" por mês a dívida não diminui.");
+      itens.push("Para começar a reduzir, o pagamento precisa superar "+rs(r.juros1)+", ou a taxa precisa cair. Procure renegociação ou portabilidade.");
+    }else{
+      itens.push("Quitação em "+tempo(r.meses)+".");
+      itens.push("Total pago: "+rs(r.total)+", dos quais "+rs(r.juros)+" são juros ("+pc(r.juros/s*100,0)+" do saldo original).");
+      var r2=quita(s,t,p*1.2);
+      if(!r2.nunca&&r2.meses<r.meses){itens.push("Pagando 20% a mais por mês ("+rs(p*1.2)+"): "+tempo(r2.meses)+" e "+rs(r2.juros)+" de juros, economia de "+rs(r.juros-r2.juros)+".");}
+    }
+    if(alt!==null){
+      var ra=quita(s,alt,p);
+      if(ra.nunca){itens.push("Na taxa alternativa de "+pc(alt,2)+" ao mês, o pagamento ainda não cobre os juros.");}
+      else if(r.nunca){itens.push("Na taxa alternativa de "+pc(alt,2)+" ao mês: quitação em "+tempo(ra.meses)+", com "+rs(ra.juros)+" de juros.");}
+      else{itens.push("Na taxa alternativa de "+pc(alt,2)+" ao mês: "+tempo(ra.meses)+" e "+rs(ra.juros)+" de juros, diferença de "+rs(r.juros-ra.juros)+".");}
+    }
+    ds.appendChild(lista(itens));
+    ds.appendChild(cria("p","Cálculo simplificado, sem tarifas, seguros, IOF ou multa. O contrato real informa o custo efetivo total.","aviso"));
+  });
+
+  /* Reserva */
+  function reserva(renda,gasto,ess,tem,meses){
+    var sobra=renda-gasto, taxa=renda>0?sobra/renda*100:0, meta=ess*meses, falta=Math.max(0,meta-tem), cobre=ess>0?tem/ess:0;
+    var faixa = taxa<0?"negativa: você gasta mais do que ganha":(taxa<10?"frágil":(taxa<20?"sólida":"alta"));
+    var prazo = falta===0?0:(sobra>0?Math.ceil(falta/sobra):null);
+    return {sobra:sobra,taxa:taxa,faixa:faixa,meta:meta,falta:falta,cobre:cobre,prazo:prazo};
+  }
+  var rsd=el("r-saida");
+  el("r-calc").addEventListener("click",function(){
+    var renda=num("r-renda"), gasto=num("r-gasto"), ess=num("r-ess"), tem=num("r-tem"), meses=num("r-meses");
+    limpa(rsd);
+    if(renda===null||gasto===null||ess===null){rsd.appendChild(cria("p","Informe renda, gasto total e gastos essenciais."));return;}
+    tem=tem===null?0:tem; meses=meses===null?6:Math.round(meses);
+    if(renda<=0||gasto<0||ess<=0||tem<0||meses<1||meses>24){rsd.appendChild(cria("p","Confira os valores: renda e essenciais positivos, meses entre 1 e 24."));return;}
+    var r=reserva(renda,gasto,ess,tem,meses), itens=[];
+    itens.push("Sobra mensal: "+rs(r.sobra)+". Taxa de poupança: "+pc(r.taxa)+" ("+r.faixa+").");
+    if(ess>gasto){itens.push("Atenção: os essenciais informados são maiores que o gasto total. Confira os números.");}
+    itens.push("Meta de reserva para "+meses+" meses: "+rs(r.meta)+". A reserva atual cobre "+r.cobre.toFixed(1).replace(".",",")+" mês(es) de essenciais.");
+    if(r.falta===0){itens.push("Reserva completa. A sobra pode ir para os objetivos de prazo mais longo.");}
+    else if(r.prazo===null){itens.push("Faltam "+rs(r.falta)+", e hoje não há sobra. O primeiro passo é abrir espaço no orçamento (seções 04 a 06).");}
+    else{
+      itens.push("Faltam "+rs(r.falta)+". Com toda a sobra atual, a meta é atingida em "+tempo(r.prazo)+".");
+      var s10=renda*0.1; if(r.sobra<s10){itens.push("Se a sobra chegasse a 10% da renda ("+rs(s10)+"), o prazo seria de "+tempo(Math.ceil(r.falta/s10))+".");}
+    }
+    rsd.appendChild(lista(itens));
+    rsd.appendChild(cria("p","As faixas de taxa de poupança são referências deste guia. O número de meses adequado depende da estabilidade da sua renda.","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={compostos:compostos,quita:quita,reserva:reserva};}
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/foco/" style="--c:#bf3a1a;--t:#ffffff;--f:#ffcdb8"><b style="font-family:l-brig7">Foco e atenção</b><span>Ambiente, método de sessão e treino para chegar ao trabalho profundo.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="5" opacity=".35"/><circle class="c" cx="50" cy="50" r="29" stroke-width="6" opacity=".70"/><circle class="b" cx="50" cy="50" r="14"/></svg></a><a class="l" href="/biblioteca/habitos/" style="--c:#26755a;--t:#ffffff;--f:#bdebd4"><b style="font-family:l-brig7">Hábitos que ficam</b><span>Desenhar rotinas que sobrevivem aos dias ruins e largar as que atrapalham.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="13" cy="17" r="5.6"/><circle cx="27.8" cy="17" r="5.6"/><circle cx="42.6" cy="17" r="5.6"/><circle cx="57.4" cy="17" r="5.6"/><circle cx="72.2" cy="17" r="5.6"/><circle cx="87" cy="17" r="5.6"/><circle cx="13" cy="33.5" r="5.6"/><circle cx="27.8" cy="33.5" r="5.6"/><circle cx="42.6" cy="33.5" r="5.6"/><circle cx="57.4" cy="33.5" r="5.6"/><circle cx="72.2" cy="33.5" r="5.6"/><circle cx="87" cy="33.5" r="5.6"/><circle cx="13" cy="50" r="5.6"/><circle cx="27.8" cy="50" r="5.6"/><circle cx="42.6" cy="50" r="5.6"/><circle cx="57.4" cy="50" r="5.6"/><circle cx="72.2" cy="50" r="5.6"/><circle cx="87" cy="50" r="5.6"/><circle cx="13" cy="66.5" r="5.6"/><circle cx="27.8" cy="66.5" r="5.6"/><circle class="b" cx="42.6" cy="66.5" r="5.6"/><circle cx="57.4" cy="66.5" r="5.6" opacity=".25"/><circle cx="72.2" cy="66.5" r="5.6" opacity=".25"/><circle cx="87" cy="66.5" r="5.6" opacity=".25"/><circle cx="13" cy="83" r="5.6" opacity=".25"/><circle cx="27.8" cy="83" r="5.6" opacity=".25"/><circle cx="42.6" cy="83" r="5.6" opacity=".25"/><circle cx="57.4" cy="83" r="5.6" opacity=".25"/><circle cx="72.2" cy="83" r="5.6" opacity=".25"/><circle cx="87" cy="83" r="5.6" opacity=".25"/></svg></a><a class="l" href="/biblioteca/memoria/" style="--c:#f4c531;--t:#16202e;--f:#16202e"><b style="font-family:l-brig7">Memória de campeão</b><span>Palácio da memória, sistema Major e treino, do primeiro item ao baralho.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L94 32H6z"/><rect x="14" y="38" width="11" height="38"/><rect x="33.5" y="38" width="11" height="38"/><rect x="55.5" y="38" width="11" height="38"/><rect x="75" y="38" width="11" height="38"/><rect x="6" y="82" width="88" height="9"/><circle class="e" cx="50" cy="23.5" r="4.5"/></svg></a><p><a href="/biblioteca/#aprender">Aprender e viver melhor</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

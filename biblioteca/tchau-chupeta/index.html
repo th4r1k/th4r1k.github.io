@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&amp;family=Sniglet:wght@800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Sniglet';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/sniglet-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Tchau, chupeta</title>
+<style>
+/* VOICE everyday and tender: warm, calm, plenty of air, never alarming
+   IDEA the growth ruler on a bedroom door frame, plus the sticker chart on the fridge
+   PICTURE an age ruler: drag the pacifier along the months and the phase card answers
+   COLOUR white ground (plum night in dark), coral from the pacifier shield, sun-yellow stars, plum for getting help
+   TYPE Sniglet 800, bubbly like a pacifier, with Nunito for reading
+   LAYOUT laptop: title and readout on top, ruler full width, card beside phase list; phone: title, ruler, card, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1320);--ink:light-dark(#2a1b24,#f6ece8);--soft:light-dark(#6b5560,#c9b5bd);--tint:light-dark(#fff1ea,#251a28);--card:light-dark(#ffffff,#2c2030);--line:light-dark(#f1d8cd,#433141);--coral:light-dark(#e8553f,#ff7a63);--link:light-dark(#b23a26,#ff9a87);--sun:light-dark(#ffbf2f,#ffc94d);--plum:light-dark(#7a3355,#e08aae);--p1:light-dark(#ffe6dc,#3b2a33);--p2:light-dark(#ffc4ad,#6a3b3d);--p3:light-dark(#ff9478,#9a4234);--p4:light-dark(#e8553f,#e8553f);--p5:light-dark(#7a3355,#b4527e);--r:26px;--f1:"Sniglet","Nunito",ui-rounded,system-ui,sans-serif;--f2:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f2);overflow-x:clip}
+h1,h2,h3{font-family:var(--f1);font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,28px);letter-spacing:-.01em}
+h3{font-size:20px}
+p,ul,ol,dl,dd{margin:0}
+a{color:var(--link);font-weight:700;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band{--panel:var(--tint);padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.tint{--panel:var(--card);background:var(--tint)}
+.wrap{max-width:1240px;margin-inline:auto}
+.intro{color:var(--soft);max-width:62ch;margin-top:10px}
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}
+.lede{max-width:60ch;margin-top:14px}
+.readout{text-align:end}
+.readout label{display:block;font-size:14px;font-weight:800;color:var(--soft)}
+.readout output{display:block;font:800 clamp(24px,3.4vw,28px)/1.15 var(--f1);color:var(--link);white-space:nowrap}
+.readout small{display:block;font-size:14px;color:var(--soft)}
+.ruler{margin-top:24px}
+input[type=range]{--track:linear-gradient(90deg,var(--p1) 0 calc(var(--r) + (100% - 2*var(--r))*.125),var(--p2) 0 calc(var(--r) + (100% - 2*var(--r))*.25),var(--p3) 0 calc(var(--r) + (100% - 2*var(--r))*.5),var(--p4) 0 calc(var(--r) + (100% - 2*var(--r))*.75),var(--p5) 0);-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:40px;border-radius:20px;background:var(--track);box-shadow:inset 0 0 0 1px var(--line)}
+input[type=range]::-moz-range-track{height:40px;border-radius:20px;background:var(--track);box-shadow:inset 0 0 0 1px var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:52px;height:52px;margin-top:-6px;border-radius:50%;border:4px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='9' r='6' fill='none' stroke='%23e8553f' stroke-width='3'/%3E%3Cellipse cx='16' cy='19' rx='14' ry='9' fill='%23e8553f'/%3E%3Cellipse cx='8' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Cellipse cx='24' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='19' r='4.5' fill='%23ffbf2f'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='9' r='6' fill='none' stroke='%23e8553f' stroke-width='3'/%3E%3Cellipse cx='16' cy='19' rx='14' ry='9' fill='%23e8553f'/%3E%3Cellipse cx='8' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Cellipse cx='24' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='19' r='4.5' fill='%23ffbf2f'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--link);outline-offset:3px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--link);outline-offset:3px}
+.ticks{position:relative;height:34px;margin:6px var(--r) 0;background:repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px calc(100%/48)) top/100% 6px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px calc(100%/4)) top/100% 12px no-repeat}
+.ticks::after{content:"";position:absolute;right:-1px;top:0;width:2px;height:12px;background:var(--ink)}
+.ticks span{position:absolute;top:14px;left:calc(var(--x)*100%);transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.hero-bottom{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:20px}
+.res{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.res .tag{font-size:14px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--pc,var(--p3));color:var(--ink)}
+.res[data-p="1"]{--pc:var(--p1)}
+.res[data-p="2"]{--pc:var(--p2)}
+.res[data-p="3"]{--pc:var(--p3)}
+.res[data-p="4"]{--pc:var(--p4)}
+.res[data-p="5"]{--pc:var(--p5)}
+.res[data-p="4"] .tag{color:light-dark(#2a1b24,#1b1320)}
+.res[data-p="5"] .tag{color:light-dark(#ffffff,#1b1320)}
+.goal{font-weight:800}
+.go{margin-top:auto}
+.phases{list-style:none;padding:0;display:grid;gap:4px;align-content:start}
+.phases button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 14px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.phases button:hover{background:var(--tint)}
+.phases button[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--coral)}
+.phases span{display:grid;line-height:1.3}
+.phases b{font-weight:800}
+.phases small{font-size:14px;color:var(--soft)}
+.sw{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+.secnav{position:relative;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,16px)}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--ink);font-size:14px;text-decoration:none}
+.scroll a:hover{background:var(--tint)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.why>div{background:var(--panel);border-radius:22px;padding:22px}
+.why p{margin-top:8px}
+.steps-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
+.side{position:sticky;top:96px}
+.meter{margin-top:20px}
+.meter p{font-weight:800;margin-bottom:8px}
+.bar{height:12px;border-radius:6px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:6px;transition:width .3s}
+.toc{list-style:none;padding:0;margin-top:18px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:12px;color:var(--ink);font-size:14px;text-decoration:none}
+.toc a::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--coral)}
+.toc a.is-done::before{background:var(--coral)}
+.toc a:hover{background:var(--tint)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding-block:26px;border-top:1px solid var(--line)}
+.step:first-child{padding-top:0;border-top:0}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 28px/1 var(--f1);color:var(--coral);box-shadow:inset 0 0 0 3px var(--coral);transition:background .2s}
+.step.is-done .num{background:var(--coral);color:light-dark(#ffffff,#1b1320)}
+.step h3{padding-top:12px}
+.step p{margin-top:8px}
+.step ul{margin-top:10px;padding-left:1.15em}
+.step li+li{margin-top:4px}
+.step li::marker{color:var(--coral)}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.say>div{background:var(--panel);border-radius:18px;padding:14px 16px}
+.say b{font-size:14px}
+.say p{margin-top:6px}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:0 18px 0 12px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;cursor:pointer;user-select:none}
+.done input{width:22px;height:22px;margin:0;accent-color:var(--coral)}
+.step.is-done .done{box-shadow:inset 0 0 0 2px var(--coral)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 14px/1 var(--f2);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.list>.btn{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.method{background:var(--panel);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.who{font-size:14px;font-weight:800;color:var(--link);margin-top:-8px}
+.method dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.method dt{font-weight:800}
+.mini{font-size:14px;font-weight:800;color:var(--soft);margin-top:auto;padding-top:6px}
+.stages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stages li{font-size:14px;line-height:1.35}
+.stages li::before{content:"";display:block;height:14px;border-radius:7px;background:var(--c);margin-bottom:8px}
+.stages b{display:block}
+.rituals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.ritual{background:var(--panel);border-radius:24px;padding:22px}
+.ic{display:block;width:64px;height:64px;margin-bottom:14px}
+.ic .c{fill:var(--coral)}
+.ic .s{fill:var(--sun)}
+.ic .t{fill:var(--p2)}
+.ic .k{fill:var(--ink)}
+.ritual p{margin-top:8px}
+.note{margin-top:20px;font-weight:700;max-width:70ch}
+.avoid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:24px}
+.avoid li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--coral);position:relative}
+.x::before,.x::after{content:"";position:absolute;left:9px;right:9px;top:16.5px;height:3px;border-radius:2px;background:light-dark(#ffffff,#1b1320);transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.avoid p{margin-top:6px}
+.safe{margin-top:36px;background:var(--panel);border-radius:24px;padding:24px 26px}
+.safe ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;margin-top:12px;padding-left:1.15em}
+.safe li::marker{color:var(--coral)}
+.stars-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start}
+.field{display:grid;gap:6px;max-width:360px;margin-top:20px}
+.field label{font-size:14px;font-weight:800}
+.field input{font:inherit;font-size:17px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.count{margin-top:22px;font-weight:800}
+.count b{font:800 28px/1 var(--f1);color:var(--link);margin-right:4px}
+#starNote{margin-top:6px;color:var(--soft);max-width:48ch}
+#resetStars{margin-top:16px}
+.chart{background:var(--panel);border-radius:26px;padding:22px 24px}
+.chart h3{margin-bottom:10px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;align-items:center;gap:8px;min-height:60px;border-top:1px dashed var(--line)}
+.row>span:first-child{font-weight:800}
+.row.head{min-height:36px;border-top:0;font-size:14px;font-weight:800;color:var(--soft)}
+.row.head span{text-align:center;white-space:nowrap}
+.row.head span:first-child{text-align:start}
+.mi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:4px}
+.star{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0}
+.star:hover{background:var(--bg)}
+.star svg{width:42px;height:42px;fill:transparent;stroke:var(--soft);stroke-width:1.5;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:var(--sun);stroke:light-dark(#c98a00,#ffc94d)}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.faq-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.faq{margin-top:20px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{position:relative;list-style:none;cursor:pointer;font-weight:800;padding:14px 40px 14px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:10px;font:800 26px/1 var(--f1);color:var(--coral)}
+details[open]>summary::after{content:"−"}
+details p{padding-bottom:16px}
+.help{background:var(--panel);border-radius:26px;padding:26px;box-shadow:inset 0 0 0 2px var(--plum)}
+.help p{margin-top:12px}
+.help ul{margin-top:10px;padding-left:1.15em}
+.help li+li{margin-top:6px}
+.help li::marker{color:var(--plum)}
+.src{columns:2 320px;column-gap:48px;margin-top:18px;padding-left:1.4em;font-size:14px}
+.src li{break-inside:avoid;margin-bottom:8px}
+.foot{margin-top:28px;font-size:14px;color:var(--soft);max-width:72ch}
+@media(prefers-reduced-motion:no-preference){.star[aria-pressed=true] svg{animation:pop .35s ease-out}}
+@media(prefers-reduced-motion:reduce){.bar i,.num{transition:none}}
+@media(min-width:900px){.secnav{position:sticky;top:0}html{scroll-padding-top:84px}}
+@media(max-width:1000px){.why,.rituals,.avoid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.steps-grid{display:block}.side{display:contents}.toc{display:none}.meter{position:sticky;top:0;z-index:4;background:var(--bg);margin:16px 0 8px;padding:10px 0}.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:860px){.hero-bottom,.stars-grid{grid-template-columns:minmax(0,1fr)}.stars-grid{gap:28px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.safe ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero-top,.why,.avoid,.say{grid-template-columns:minmax(0,1fr)}.readout{text-align:start}.step{grid-template-columns:44px minmax(0,1fr);gap:14px}.num{width:44px;height:44px;font-size:22px}.step h3{padding-top:8px}}
+@media(max-width:560px){.rituals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.ticks .t6{display:none}}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Como tirar aos poucos, com carinho, e ideias para o dia da despedida."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/tchau-chupeta/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/tchau-chupeta/"><meta property="og:title" content="Tchau, chupeta"><meta property="og:description" content="Como tirar aos poucos, com carinho, e ideias para o dia da despedida."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/tchau-chupeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-ale8;src:url(../fontes/titulos/l-ale8.woff2);font-display:swap}@font-face{font-family:l-bal28;src:url(../fontes/titulos/l-bal28.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#c43a70"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#familia">Família</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5 14.47 9.1 21.51 9.41 15.99 13.8 17.88 20.59 12 16.7 6.12 20.59 8.01 13.8 2.49 9.41 9.53 9.1Z"/></symbol></svg>
+
+<header class="band hero" id="idade">
+<div class="wrap">
+<div class="hero-top">
+<div>
+<h1>Tchau, chupeta</h1>
+<p class="lede">Guia passo a passo para a criança largar a chupeta com carinho e sem castigo. Em resumo: comece a reduzir no primeiro ano, retire aos poucos até os 2 anos e não passe dos 3. Já passou disso? Tudo bem: o melhor momento é agora.</p>
+</div>
+<div class="readout">
+<label for="idade-r">Idade da criança</label>
+<output id="ageOut" for="idade-r">1 ano e 8 meses</output>
+<small>Arraste a chupeta pela régua</small>
+</div>
+</div>
+<div class="ruler">
+<input type="range" id="idade-r" min="0" max="48" step="1" value="20" aria-valuetext="1 ano e 8 meses">
+<div class="ticks" aria-hidden="true"><span style="--x:0">0</span><span class="t6" style="--x:.125">6 m</span><span style="--x:.25">1 ano</span><span style="--x:.5">2 anos</span><span style="--x:.75">3 anos</span><span style="--x:1">4+</span></div>
+</div>
+<div class="hero-bottom">
+<div class="res" id="res" data-p="3" aria-live="polite">
+<h2 id="resTitle">Hora de retirar, aos poucos</h2>
+<p class="tag" id="resTag">1 a 2 anos</p>
+<p id="resText">Depois dos 12 meses os riscos aumentam e, por volta dos 18 meses, quando nascem os caninos, a chupeta já pode afetar a mordida. A ABOPED e o Ministério da Saúde consideram ideal tirar de forma gradual até os 2 anos.</p>
+<p class="goal" id="resGoal">Meta: sem chupeta até os 2 anos. Faltam 4 meses.</p>
+<a class="go" href="#passos">Ver o passo a passo</a>
+</div>
+<ol class="phases" aria-label="Fases por idade">
+<li><button type="button" data-m="3" aria-current="false"><i class="sw" style="--c:var(--p1)"></i><span><b>Se usar, só para acalmar e dormir</b><small>0 a 6 meses</small></span></button></li>
+<li><button type="button" data-m="9" aria-current="false"><i class="sw" style="--c:var(--p2)"></i><span><b>Comece a reduzir</b><small>6 a 12 meses</small></span></button></li>
+<li><button type="button" data-m="18" aria-current="true"><i class="sw" style="--c:var(--p3)"></i><span><b>Retire aos poucos</b><small>1 a 2 anos</small></span></button></li>
+<li><button type="button" data-m="30" aria-current="false"><i class="sw" style="--c:var(--p4)"></i><span><b>Prazo final: 3 anos</b><small>2 a 3 anos</small></span></button></li>
+<li><button type="button" data-m="40" aria-current="false"><i class="sw" style="--c:var(--p5)"></i><span><b>Procure avaliação</b><small>3 anos ou mais</small></span></button></li>
+</ol>
+</div>
+</div>
+</header>
+
+<nav class="secnav" aria-label="Seções do guia"><div class="wrap scroll">
+<a href="#idade">Idade</a><a href="#porque">Por que tirar</a><a href="#passos">Passo a passo</a><a href="#metodos">Dois jeitos</a><a href="#despedida">Despedida</a><a href="#evite">O que evitar</a><a href="#estrelas">Estrelinhas</a><a href="#duvidas">Dúvidas</a><a href="#fontes">Fontes</a>
+</div></nav>
+
+<main>
+<section class="band tint" id="porque"><div class="wrap">
+<h2 id="s-por-que-tirar-no-tempo-certo">Por que tirar no tempo certo</h2>
+<p class="intro">A chupeta acalma, e muitas famílias usam. O cuidado é com o uso prolongado.</p>
+<div class="why">
+<div><h3 id="s-dentes-e-mordida">Dentes e mordida</h3><p>Usar chupeta aos 3 anos ou mais aumenta a chance de mordida aberta, quando os dentes da frente não se encostam. O uso contínuo também pode levar à mordida cruzada.</p></div>
+<div><h3 id="s-ouvidos">Ouvidos</h3><p>A otite é mais comum em quem usa chupeta: a sucção não estimula direito o canal que liga o ouvido à garganta. A chupeta é um dos fatores de risco evitáveis para otites de repetição.</p></div>
+<div><h3 id="s-fala-mastigacao-e-respiracao">Fala, mastigação e respiração</h3><p>Sugar a chupeta usa músculos diferentes dos da mamada, o que pode trazer problemas na mastigação, na fala, no alinhamento dos dentes e na respiração.</p></div>
+<div><h3 id="s-infeccoes-na-boca">Infecções na boca</h3><p>Aftas e candidíase oral, o sapinho, são comuns em crianças que usam chupeta.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="passos"><div class="wrap steps-grid">
+<div class="side">
+<h2 id="s-passo-a-passo">Passo a passo</h2>
+<p class="intro">Oito passos, na ordem. Marque cada um quando concluir.</p>
+<div class="meter"><p><span id="stepCount">0</span> de 8 passos feitos</p><div class="bar" id="stepMeter" role="progressbar" aria-label="Passos feitos" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="stepBar"></i></div></div>
+<ol class="toc">
+<li><a href="#passo-1">Combinar com todos</a></li>
+<li><a href="#passo-2">Escolher o momento</a></li>
+<li><a href="#passo-3">Conversar e preparar</a></li>
+<li><a href="#passo-4">Diminuir horários e lugares</a></li>
+<li><a href="#passo-5">Oferecer outros confortos</a></li>
+<li><a href="#passo-6">Marcar a despedida</a></li>
+<li><a href="#passo-7">Atravessar os primeiros dias</a></li>
+<li><a href="#passo-8">Comemorar e acompanhar</a></li>
+</ol>
+</div>
+<div class="list">
+<article class="step" id="passo-1"><div class="num" aria-hidden="true">1</div><div>
+<h3 id="s-combine-com-todos-os-adultos">Combine com todos os adultos</h3>
+<p>Pais, avós, babá e escola precisam seguir o mesmo plano. Se alguém devolve a chupeta “só dessa vez”, a criança aprende que insistir funciona.</p>
+<ul>
+<li>Decidam juntos o jeito (aos poucos ou de uma vez) e a data.</li>
+<li>Avisem a creche ou a escola: ela precisa participar.</li>
+<li>Combinem o que fazer na hora do choro: acolher, sem devolver.</li>
+<li>Mandem este guia para quem cuida da criança.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-1"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-2"><div class="num" aria-hidden="true">2</div><div>
+<h3 id="s-escolha-um-momento-tranquilo">Escolha um momento tranquilo</h3>
+<p>Evite começar junto com outra grande mudança: adaptação na escola, chegada de irmão, mudança de casa, desfralde, luto, doença ou viagem.</p>
+<ul>
+<li>Prefira semanas de rotina previsível.</li>
+<li>Para o dia da despedida, escolha uma sexta-feira ou véspera de feriado: as primeiras noites costumam ser as mais cansativas.</li>
+<li>Se a criança adoecer no meio do caminho, fiquem na etapa em que estão e só avancem quando ela melhorar.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-2"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-3"><div class="num" aria-hidden="true">3</div><div>
+<h3 id="s-converse-e-prepare">Converse e prepare</h3>
+<p>A partir de uns 2 anos a criança já entende melhor os combinados. Explique alguns dias antes, com palavras simples e tom animado. Para bebês, a preparação é dos adultos: rotina de sono firme e outras formas de acalmar.</p>
+<div class="say">
+<div><b>Diga assim</b><p>“Você está crescendo e vai conseguir dormir sem a chupeta.”</p><p>“Na sexta, a chupeta vai para a fada e você vai ganhar uma surpresa.”</p><p>“Estou aqui com você.”</p></div>
+<div><b>Evite dizer</b><p>“Chupeta é coisa de bebê.”</p><p>“Seus dentes vão ficar tortos.”</p><p>“Se chorar, não ganha presente.”</p></div>
+</div>
+<p>Livros infantis sobre dar tchau para a chupeta ajudam a criança a imaginar o que vai acontecer.</p>
+<label class="done"><input type="checkbox" id="feito-3"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-4"><div class="num" aria-hidden="true">4</div><div>
+<h3 id="s-diminua-os-horarios-e-os-lugares">Diminua os horários e os lugares</h3>
+<p>Tire a chupeta primeiro dos momentos acordados: brincadeiras, passeios, carro, televisão. Ela passa a ficar na cama, só para dormir. Depois, sai dos cochilos e, por último, da noite.</p>
+<ul>
+<li>Exemplo de ritmo: duas semanas só para dormir (cochilos e noite), mais duas só à noite e, então, nenhuma.</li>
+<li>Não leve chupeta na bolsa nem deixe à vista pela casa.</li>
+<li>Quando a criança pegar no sono, tire a chupeta da boca com delicadeza e não coloque de volta.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-4"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-5"><div class="num" aria-hidden="true">5</div><div>
+<h3 id="s-ofereca-outros-confortos">Ofereça outros confortos</h3>
+<p>A chupeta é sinônimo de segurança. Antes de oferecer qualquer coisa, tente entender o choro: a chupeta pode acalmar sem resolver o que a criança precisa, seja fome, sono, dor ou tédio.</p>
+<ul>
+<li>Colo, música, conversa, história e banho morno antes de dormir.</li>
+<li>Mãos ocupadas e brincadeiras quando o pedido vem do tédio.</li>
+<li>Um bichinho ou paninho preferido. Para dormir, só depois de 1 ano: antes disso, o berço deve ficar livre de objetos fofos, inclusive naninhas.</li>
+<li>Uma rotina de sono sempre igual: banho, pijama, dentes escovados, história, luz baixa.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-5"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-6"><div class="num" aria-hidden="true">6</div><div>
+<h3 id="s-marque-o-dia-da-despedida">Marque o dia da despedida</h3>
+<p>Escolha a data e um <a href="#despedida">ritual de despedida</a>. Com crianças maiores, decidam juntos. No dia, recolha todas as chupetas: casa, carro, bolsa, casa dos avós e escola.</p>
+<ul>
+<li>Conte a história do ritual com entusiasmo e cumpra o que prometeu.</li>
+<li>Deixe a criança participar: embrulhar, entregar, desenhar uma cartinha.</li>
+<li>Deixe o objeto de conforto e a rotina de sono prontos para a primeira noite.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-6"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-7"><div class="num" aria-hidden="true">7</div><div>
+<h3 id="s-atravesse-os-primeiros-dias">Atravesse os primeiros dias</h3>
+<p>Os primeiros dias, e principalmente as primeiras noites, costumam ser os mais difíceis. Fique por perto, acolha o choro e mantenha a rotina. Elogie cada conquista e marque no <a href="#estrelas">quadro de estrelinhas</a>.</p>
+<ul>
+<li>Choro e protesto são esperados: acolha e mantenha o combinado.</li>
+<li>Dê mais colo e atenção nesses dias. A criança está se despedindo de um conforto.</li>
+<li>Se aparecer medo, tensão forte ou semanas de sono ruim, pare e converse com o pediatra antes de tentar de novo.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-7"> Feito</label>
+</div></article>
+
+<article class="step" id="passo-8"><div class="num" aria-hidden="true">8</div><div>
+<h3 id="s-comemore-e-acompanhe">Comemore e acompanhe</h3>
+<p>Depois de uma semana sem chupeta, celebre: um passeio, o presente combinado, uma chamada de vídeo para contar a novidade aos avós. Nas semanas seguintes, observe se a criança passa a chupar o dedo, a mamadeira ou a roupa.</p>
+<ul>
+<li>Se ela trocar pelo dedo, veja o que fazer nas <a href="#duvidas">dúvidas comuns</a>.</li>
+<li>Recaídas em dias de doença ou cansaço acontecem. Acolha, sem trazer a chupeta de volta.</li>
+<li>Leve a criança ao odontopediatra para acompanhar dentes e mordida.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-8"> Feito</label>
+</div></article>
+<button class="btn" type="button" id="resetSteps">Desmarcar todos os passos</button>
+</div>
+</div></section>
+
+<section class="band tint" id="metodos"><div class="wrap">
+<h2 id="s-dois-jeitos-de-fazer">Dois jeitos de fazer</h2>
+<p class="intro">Os dois funcionam. O que mais pesa é a família seguir o combinado até o fim.</p>
+<div class="two">
+<article class="method">
+<h3 id="s-aos-poucos">Aos poucos</h3>
+<p class="who">Orientação da ABOPED e do Ministério da Saúde</p>
+<dl>
+<dt>Para quem</dt><dd>Bebês e crianças pequenas, ou famílias que preferem ir por etapas.</dd>
+<dt>Como</dt><dd>A chupeta sai primeiro dos momentos acordados, depois dos cochilos e, por fim, da noite.</dd>
+<dt>Atenção</dt><dd>Exige firmeza para não devolver fora dos horários combinados.</dd>
+</dl>
+<p class="mini">Exemplo de ritmo usado por pediatras</p>
+<ol class="stages">
+<li style="--c:var(--p2)"><b>Semanas 1&nbsp;e&nbsp;2</b>Só para dormir</li>
+<li style="--c:var(--p3)"><b>Semanas 3&nbsp;e&nbsp;4</b>Só à noite</li>
+<li style="--c:var(--p4)"><b>Depois</b>Sem chupeta</li>
+</ol>
+</article>
+<article class="method">
+<h3 id="s-de-uma-vez-com-ritual">De uma vez, com ritual</h3>
+<p class="who">Para quem já entende combinados</p>
+<dl>
+<dt>Para quem</dt><dd>Crianças que já entendem combinados, em geral a partir dos 2 ou 3 anos.</dd>
+<dt>Como</dt><dd>Prepare por alguns dias, marque a data, faça o ritual e recolha todas as chupetas.</dd>
+<dt>Atenção</dt><dd>As primeiras noites costumam ser mais difíceis, e todos os adultos precisam estar alinhados.</dd>
+</dl>
+<p class="mini">Exemplo de ritmo</p>
+<ol class="stages">
+<li style="--c:var(--p2)"><b>3 a 5 dias antes</b>Conversa e histórias</li>
+<li style="--c:var(--p4)"><b>Dia da despedida</b>Ritual e tchau</li>
+<li style="--c:var(--sun)"><b>Primeira semana</b>Quadro de estrelinhas</li>
+</ol>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="despedida"><div class="wrap">
+<h2 id="s-ideias-para-o-dia-da-despedida">Ideias para o dia da despedida</h2>
+<p class="intro">Um ritual dá começo, meio e fim à história. Escolha um que combine com a sua família e que você consiga cumprir.</p>
+<div class="rituals">
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M11 55.5 34.5 32l3 3L14 58.5z"/><use href="#star" class="s" width="24" height="24" transform="translate(26 4) scale(1.45)"/><circle class="c" cx="12" cy="24" r="3"/><circle class="c" cx="52" cy="50" r="3.5"/><circle class="c" cx="22" cy="10" r="2"/></svg>
+<h3 id="s-fada-da-chupeta">Fada da chupeta</h3>
+<p>À noite, a criança deixa as chupetas num lugar combinado. De manhã, encontra um presente deixado pela fada.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="12" y="28" width="40" height="28" rx="4"/><rect class="c" x="8" y="20" width="48" height="10" rx="3"/><rect class="s" x="29" y="20" width="6" height="36"/><ellipse class="s" cx="25" cy="15" rx="8" ry="5" transform="rotate(-25 25 15)"/><ellipse class="s" cx="39" cy="15" rx="8" ry="5" transform="rotate(25 39 15)"/></svg>
+<h3 id="s-troca-por-um-brinquedo">Troca por um brinquedo</h3>
+<p>Vão juntos a uma loja e a criança “paga” um brinquedo especial com as chupetas. Funciona bem com crianças maiores.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="k" x="8" y="49" width="44" height="3" rx="1.5" opacity=".15"/><rect class="t" x="12" y="40" width="9" height="10" rx="4"/><rect class="t" x="35" y="40" width="9" height="10" rx="4"/><circle class="t" cx="54" cy="38" r="6.5"/><path class="c" d="M6 44a22 19 0 0 1 44 0z"/><circle class="t" cx="20" cy="37" r="4"/><circle class="t" cx="29" cy="30" r="4"/><circle class="t" cx="38" cy="38" r="4"/><circle class="k" cx="56" cy="36.5" r="1.5"/></svg>
+<h3 id="s-presente-para-um-bichinho">Presente para um bichinho</h3>
+<p>Uma entrega simbólica a um animal, como as tartarugas ou um cavalo, costuma dar certo a partir dos 2 anos.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="18" width="48" height="34" rx="4"/><path class="c" d="M10 20h44L32 37z"/><path class="s" d="M32 50c-6.5-4.2-9.5-7.4-9.5-10.6a4.7 4.7 0 0 1 9.5-1.2 4.7 4.7 0 0 1 9.5 1.2c0 3.2-3 6.4-9.5 10.6z"/></svg>
+<h3 id="s-cartinha-de-tchau">Cartinha de tchau</h3>
+<p>A criança desenha ou dita uma carta de despedida e coloca no envelope junto com as chupetas. Combina com qualquer um dos outros rituais.</p>
+</article>
+</div>
+<p class="note">Seja qual for o ritual, a chupeta sai de casa de verdade: nada de guardar uma reserva escondida.</p>
+</div></section>
+
+<section class="band tint" id="evite"><div class="wrap">
+<h2 id="s-o-que-evitar">O que evitar</h2>
+<ul class="avoid">
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-cortar-ou-furar-o-bico">Cortar ou furar o bico</h3><p>Pedaços podem se soltar e causar engasgo. A maioria dos pediatras não recomenda.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-passar-doce-pimenta-ou-amargo">Passar doce, pimenta ou amargo</h3><p>Açúcar e mel causam cárie, e mel antes de 1 ano traz risco de botulismo. Pimenta e produtos amargos transformam a despedida em castigo.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-brigar-ameacar-ou-ridicularizar">Brigar, ameaçar ou ridicularizar</h3><p>Palavras duras, provocações e castigos podem abalar a criança. Elogie o que deu certo.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-voltar-atras-depois-da-despedida">Voltar atrás depois da despedida</h3><p>Depois que a chupeta foi embora, trazê-la de volta faz o processo recomeçar do zero.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-usar-a-chupeta-como-premio">Usar a chupeta como prêmio</h3><p>“Se comer tudo, ganha a chupeta” faz ela valer ainda mais. A recompensa é por ficar sem.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-trocar-por-doce-ou-tela">Trocar por doce ou tela</h3><p>Dar doce ou celular a cada choro só troca um hábito por outro. Prefira colo e atenção.</p></div></li>
+</ul>
+<div class="safe">
+<h3 id="s-enquanto-a-chupeta-ainda-existe">Enquanto a chupeta ainda existe</h3>
+<ul>
+<li>Prefira chupeta de peça única e confira sempre: rasgada ou mudando de cor, vai para o lixo.</li>
+<li>Nunca amarre a chupeta no berço, no pescoço ou na mão. Cordões e prendedores podem causar asfixia ou estrangulamento, e a chupeta pendurada fica disponível o tempo todo.</li>
+<li>Não use bico de mamadeira como chupeta: ele pode se soltar do aro e engasgar a criança.</li>
+<li>Não “limpe” a chupeta na sua boca: isso passa germes para a criança.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="estrelas"><div class="wrap stars-grid">
+<div>
+<h2 id="s-quadro-de-estrelinhas">Quadro de estrelinhas</h2>
+<p class="intro">Elogios e pequenas recompensas ajudam. Na primeira semana, marque uma estrela para cada dia e cada noite sem chupeta e combine com a criança um prêmio simples para o fim.</p>
+<div class="field"><label for="nome">Nome da criança</label><input id="nome" type="text" autocomplete="off" maxlength="30" placeholder="Ex.: Ana"></div>
+<p class="count"><b id="starCount">3</b> de 14 estrelinhas</p>
+<p id="starNote">Exemplo: é assim que o quadro fica depois de um dia e meio. Toque em qualquer estrela para começar o seu.</p>
+<button class="btn" type="button" id="resetStars">Zerar o quadro</button>
+</div>
+<div class="chart">
+<h3 id="chartTitle">Conquistas da semana</h3>
+<div class="row head" aria-hidden="true"><span></span><span><svg class="mi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>De dia</span><span><svg class="mi" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>À noite</span></div>
+<div class="row"><span>Dia 1</span><button class="star" type="button" aria-pressed="true" aria-label="Dia 1, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="true" aria-label="Dia 1, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 2</span><button class="star" type="button" aria-pressed="true" aria-label="Dia 2, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 2, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 3</span><button class="star" type="button" aria-pressed="false" aria-label="Dia 3, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 3, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 4</span><button class="star" type="button" aria-pressed="false" aria-label="Dia 4, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 4, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 5</span><button class="star" type="button" aria-pressed="false" aria-label="Dia 5, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 5, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 6</span><button class="star" type="button" aria-pressed="false" aria-label="Dia 6, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 6, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Dia 7</span><button class="star" type="button" aria-pressed="false" aria-label="Dia 7, de dia"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Dia 7, à noite"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+</div>
+</div></section>
+
+<section class="band tint" id="duvidas"><div class="wrap faq-grid">
+<div>
+<h2 id="s-duvidas-comuns">Dúvidas comuns</h2>
+<div class="faq">
+<details><summary>Chupeta ortodôntica é melhor?</summary><p>Não há evidência de que seja. Uma revisão sistemática não encontrou diferença entre bicos ortodônticos e convencionais, e a SBP afirma que não existem bicos ortodônticos: todos podem afetar as funções da boca e a mordida. O que mais pesa é o tempo, a frequência e a força da sucção.</p></details>
+<details><summary>A chupeta já mexeu nos dentes. Tem volta?</summary><p>Muitas vezes, sim. A mordida aberta causada pela chupeta tende a melhorar quando ela sai antes dos 3 anos e, se o hábito parar antes de nascerem os dentes permanentes da frente, a mordida muitas vezes se corrige sozinha. Peça ao odontopediatra para avaliar.</p></details>
+<details><summary>Posso deixar só para dormir?</summary><p>Pode, como etapa do jeito “aos poucos” (passo 4). Só não deixe essa etapa virar definitiva: combine a data da fase seguinte.</p></details>
+<details><summary>A escola ou a avó continua dando chupeta. E agora?</summary><p>Volte ao passo 1: converse antes de começar, explique o plano e mande este guia. Com cada adulto agindo de um jeito, o processo se arrasta.</p></details>
+<details><summary>Vai nascer um irmão. Tiro antes ou depois?</summary><p>Evite fazer as duas coisas ao mesmo tempo. Se der, conclua com folga antes da chegada do bebê; se não, espere a rotina da casa se acomodar.</p></details>
+<details><summary>E se a criança começar a chupar o dedo?</summary><p>Sem bronca. O dedo está sempre à mão, então esse hábito costuma ser mais difícil de controlar, e ele está mais ligado a alguns problemas de mordida do que a chupeta. Elogie os momentos sem, ocupe as mãos com brincadeiras e converse com o odontopediatra se continuar.</p></details>
+</div>
+</div>
+<aside class="help" aria-labelledby="ajuda-t">
+<h2 id="ajuda-t">Quando procurar ajuda</h2>
+<p>Se o hábito já está bem instalado, a SBP sugere buscar apoio profissional para a retirada. Procure, principalmente, se:</p>
+<ul>
+<li>a chupeta continua depois dos 3 anos;</li>
+<li>você nota mudanças no céu da boca ou no alinhamento dos dentes;</li>
+<li>as otites se repetem;</li>
+<li>a criança respira muito pela boca ou tem dificuldade na fala;</li>
+<li>a retirada causa medo, sofrimento intenso ou semanas de sono ruim;</li>
+<li>a criança já fala bem, tem 7 anos ou mais e ainda depende da chupeta. Para a SBP, é um sinal de alerta, e vale olhar também para o lado emocional.</li>
+</ul>
+<p>Quem procurar: pediatra, odontopediatra e fonoaudiólogo. Se houver sofrimento emocional, um psicólogo infantil ajuda.</p>
+</aside>
+</div></section>
+
+<section class="band" id="fontes"><div class="wrap">
+<h2 id="s-fontes">Fontes</h2>
+<ol class="src">
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/primeira-infancia/uso-de-chupeta-os-pros-e-os-contras/">SBP: Uso de chupeta, os prós e os contras (2023)</a></li>
+<li><a href="https://www.sbp.com.br/uso-da-chupeta-pode-atrapalhar-a-amamentacao-materna-e-causar-outros-problemas-para-o-bebe-alerta-a-sociedade-brasileira-de-pediatria/">SBP: documento científico sobre chupeta em crianças amamentadas</a></li>
+<li><a href="https://www.sbp.com.br/?p=67232">SBP: orientações de saúde bucal sobre mamadeiras e chupetas (2026)</a></li>
+<li><a href="https://www.sbp.com.br/imprensa/detalhe/nid/bebe-deve-dormir-de-barriga-para-cima-ou-de-lado-pediatras-reforcam-recomendacoes-para-o-sono-seguro/">SBP: recomendações para o sono seguro (2023)</a></li>
+<li><a href="https://edisciplinas.usp.br/mod/resource/view.php?id=2949293">ABOPED e Ministério da Saúde, em material da USP: até que idade usar chupeta</a></li>
+<li><a href="https://www.scielo.br/j/jped/a/MCHGMn3mmnTbsPvq8DTxZGh/?lang=en">Jornal de Pediatria: fatores de risco para otite média aguda recorrente (2006)</a></li>
+<li><a href="https://www.scielo.br/j/codas/a/ZNLHLwCZkzgpVnkZjBfBdLQ/?lang=pt">CoDAS: bicos ortodônticos e convencionais, revisão sistemática</a></li>
+<li><a href="https://www.aapd.org/research/oral-health-policies--recommendations/p_pacifiers.pdf/">Academia Americana de Odontopediatria: Policy on Pacifiers (2024, em inglês)</a></li>
+<li><a href="https://www.aafp.org/afp/2025/0300/pacifiers">American Family Physician: Pacifiers, Common Questions and Answers (2025, em inglês)</a></li>
+<li><a href="https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Pacifiers-and-Thumb-Sucking.aspx">Academia Americana de Pediatria: Pacifiers and Thumb Sucking (em inglês)</a></li>
+<li><a href="https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/art-20048140">Mayo Clinic: Pacifiers, are they good for your baby? (em inglês)</a></li>
+<li><a href="https://childrenswi.org/newshub/stories/pacifier-weaning">Children’s Wisconsin: Pacifier weaning (em inglês)</a></li>
+<li><a href="https://healthcare.utah.edu/healthfeed/2024/09/pacifier-dilemma-when-start-when-stop-and-how-transition">University of Utah Health: The Pacifier Dilemma (2024, em inglês)</a></li>
+<li><a href="https://www.bannerhealth.com/healthcareblog/advise-me/bye-bye-pacifier-when-and-how-to-stop">Banner Health: Bye-bye pacifier (em inglês)</a></li>
+<li><a href="https://www.deltadental.com/protect-my-smile/life-stages/infants-toddlers/pacifiers-oral-health/">Delta Dental: Pacifiers and oral health (em inglês)</a></li>
+<li><a href="https://www.agazeta.com.br/revista-ag/vida/como-fazer-a-crianca-largar-a-chupeta-sem-traumas-1119">A Gazeta: como fazer a criança largar a chupeta sem traumas (2019)</a></li>
+<li><a href="https://www.folhavitoria.com.br/geral/a-hora-certa-de-dar-adeus-a-chupeta/">Folha Vitória: a hora certa de dar adeus à chupeta</a></li>
+<li><a href="https://www.folhavitoria.com.br/saude/qual-e-a-hora-certa-de-tirar-a-chupeta/">Folha Vitória: qual é a hora certa de tirar a chupeta?</a></li>
+<li><a href="https://blog.segurosunimed.com.br/chupar-o-dedo">Seguros Unimed: chupar o dedo</a></li>
+</ol>
+<p class="foot">Guia informativo, montado a partir das fontes acima. Não substitui a consulta com o pediatra ou o odontopediatra, que conhecem a sua criança. Revisado em novembro de 2026.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const KEY='tchau-chupeta:';
+const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const falta=n=>(n===1?'Falta ':'Faltam ')+pl(n,'mês','meses');
+const fmt=m=>m===0?'Recém-nascido':m>=48?'4 anos ou mais':m<12?pl(m,'mês','meses'):pl(Math.floor(m/12),'ano','anos')+(m%12?' e '+pl(m%12,'mês','meses'):'');
+const phases=[
+{max:5,tag:'0 a 6 meses',title:'Ainda não é hora de um plano',text:'Se a família optar pela chupeta, ofereça só para dormir ou em momentos de choro forte, e nunca antes de a amamentação estar bem estabelecida. No Brasil, a SBP e a OMS desencorajam a chupeta em bebês amamentados; a Academia Americana de Pediatria aceita o uso na hora de dormir a partir de 3 a 4 semanas de vida.',goal:m=>falta(6-m)+' para a fase de começar a reduzir.'},
+{max:11,tag:'6 a 12 meses',title:'Bom momento para começar a reduzir',text:'A Academia Americana de Pediatria recomenda diminuir ou parar a chupeta no segundo semestre de vida, para reduzir o risco de otite, e a SBP sugere limitar o uso até 1 ano. Comece tirando a chupeta dos momentos em que o bebê está acordado.',goal:m=>'Meta: limitar o uso até 1 ano. '+falta(12-m)+'.'},
+{max:23,tag:'1 a 2 anos',title:'Hora de retirar, aos poucos',text:'Depois dos 12 meses os riscos aumentam e, por volta dos 18 meses, quando nascem os caninos, a chupeta já pode afetar a mordida. A ABOPED e o Ministério da Saúde consideram ideal tirar de forma gradual até os 2 anos.',goal:m=>'Meta: sem chupeta até os 2 anos. '+falta(24-m)+'.'},
+{max:35,tag:'2 a 3 anos',title:'Reta final: até os 3 anos',text:'O limite indicado pela ABOPED, pelo Ministério da Saúde e pela Academia Americana de Odontopediatria é 3 anos. Nessa idade a criança já entende combinados: converse, envolva-a na decisão e escolha um ritual de despedida.',goal:m=>'Meta: sem chupeta antes dos 3 anos. '+falta(36-m)+'.'},
+{max:48,tag:'3 anos ou mais',title:'Vale uma avaliação profissional',text:'Se a chupeta continua depois dos 3 anos, a Academia Americana de Odontopediatria recomenda avaliação profissional. A boa notícia: quando o hábito para antes de nascerem os dentes permanentes da frente, a mordida muitas vezes se corrige sozinha.',goal:()=>'Próximo passo: marque uma consulta com o odontopediatra e siga o passo a passo com o apoio dele.'}
+];
+const age=$('#idade-r');
+const phaseBtns=$$('.phases button');
+const showAge=()=>{
+const m=Math.max(0,Math.min(48,parseInt(age.value,10)||0));
+const i=phases.findIndex(p=>m<=p.max);
+const p=phases[i];
+$('#ageOut').textContent=fmt(m);
+age.setAttribute('aria-valuetext',fmt(m));
+$('#resTag').textContent=p.tag;
+$('#resTitle').textContent=p.title;
+$('#resText').textContent=p.text;
+$('#resGoal').textContent=p.goal(m);
+$('#res').dataset.p=String(i+1);
+phaseBtns.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+save('idade',m);
+};
+const savedAge=Number(load('idade',20));
+age.value=String(Number.isFinite(savedAge)?savedAge:20);
+age.addEventListener('input',showAge);
+phaseBtns.forEach(b=>b.addEventListener('click',()=>{age.value=b.dataset.m;showAge()}));
+showAge();
+
+const boxes=$$('.step input[type=checkbox]');
+const tocLinks=$$('.toc a');
+const saved=load('passos',[]);
+const showSteps=()=>{
+const n=boxes.filter(c=>c.checked).length;
+$('#stepCount').textContent=String(n);
+$('#stepBar').style.width=(n/boxes.length*100)+'%';
+$('#stepMeter').setAttribute('aria-valuenow',String(n));
+boxes.forEach((c,i)=>{c.closest('.step').classList.toggle('is-done',c.checked);if(tocLinks[i])tocLinks[i].classList.toggle('is-done',c.checked)});
+};
+boxes.forEach((c,i)=>{c.checked=Array.isArray(saved)&&saved[i]===true;c.addEventListener('change',()=>{save('passos',boxes.map(b=>b.checked));showSteps()})});
+$('#resetSteps').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false});save('passos',[]);showSteps()});
+showSteps();
+
+const stars=$$('.star');
+let st=load('estrelas',null);
+let demo=false;
+if(!Array.isArray(st)||st.length!==stars.length){st=stars.map((_,i)=>i<3);demo=true}
+const nome=$('#nome');
+const showName=()=>{const v=nome.value.trim();$('#chartTitle').textContent=v?'Conquistas de '+v:'Conquistas da semana'};
+const showStars=()=>{
+stars.forEach((b,i)=>b.setAttribute('aria-pressed',String(st[i]===true)));
+const n=st.filter(x=>x===true).length;
+$('#starCount').textContent=String(n);
+$('#starNote').textContent=demo?'Exemplo: é assim que o quadro fica depois de um dia e meio. Toque em qualquer estrela para começar o seu.':n===stars.length?'Semana completa! Hora da comemoração combinada.':'Uma estrela para cada dia e cada noite sem chupeta.';
+};
+stars.forEach((b,i)=>b.addEventListener('click',()=>{if(demo){st=stars.map(()=>false);demo=false}st[i]=!st[i];save('estrelas',st);showStars()}));
+$('#resetStars').addEventListener('click',()=>{st=stars.map(()=>false);demo=false;save('estrelas',st);showStars()});
+nome.value=String(load('nome','')).slice(0,30);
+nome.addEventListener('input',()=>{save('nome',nome.value);showName()});
+showName();
+showStars();
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#c43a70" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/relacoes/" style="--c:#a92c64;--t:#ffffff;--f:#ffd3e4"><b style="font-family:l-brig7">Amizades e vínculos</b><span>Fazer amigos, manter quem importa, reparar mágoas e pôr limites.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="35" cy="50" r="25" stroke-width="10"/><path class="d" d="M45.3 34.6A25 25 0 1 1 47 67.4" stroke-width="10"/><path class="d" d="M41.5 58.6A25 25 0 0 1 42.5 39" stroke-width="10"/></svg></a><a class="l" href="/biblioteca/terapia-de-casal/" style="--c:#2b55a6;--t:#ffffff;--f:#f0c27a"><b style="font-family:l-ale8">Terapia de casal</b><span>Quando procurar, como funciona, quanto custa e práticas para o dia a dia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 10A40 40 0 0 0 44 90z"/><path class="b" d="M56 10A40 40 0 0 1 56 90z"/><path class="c" d="M44 40H56M44 60H56" stroke-width="5"/></svg></a><a class="l" href="/biblioteca/desfralde/" style="--c:#ffd146;--t:#1d1a15;--f:#2a3fc4"><b style="font-family:l-bal28">Adeus, fralda</b><span>O desfralde em dez passos: os sinais da criança, os escapes e a noite.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M66 40V20A9 9 0 0 1 84 20V40z"/><rect x="10" y="38" width="80" height="11" rx="5.5"/><path d="M18 52H82C81 68 74 78 66 82V92H34V82C26 78 19 68 18 52z"/></svg></a><p><a href="/biblioteca/#familia">Família e vínculos</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Schibsted+Grotesk:wght@700;800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Documentação sobre rinite</title>
+<style>
+/* VOICE   clínico e calmo: uma bula bem-feita, precisa e fácil de ler
+   IDEA    folheto de farmácia recortado em caixas, como a embalagem de um remédio
+   PICTURE corte frontal do nariz: metade saudável, metade com rinite (conchas inchadas, ar bloqueado, muco)
+   COLOUR  fundo branco; rosa da mucosa lidera, azul do ar apoia, amarelo do pólen marca alertas
+   TYPE    Schibsted Grotesk 800 nos títulos, Atkinson Hyperlegible no texto
+   LAYOUT  título no topo, figura do nariz embaixo com legenda ao lado; no celular, tudo empilhado */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140d10);--ink:light-dark(#22151a,#f6edef);--muted:light-dark(#5b474e,#cdbcc1);
+--field:light-dark(#ffe6e2,#2a161c);--panel:light-dark(#fff5f4,#1e1317);--line:light-dark(#ecd6d6,#3d2a30);
+--rose:light-dark(#bf2d48,#ff8396);--air:light-dark(#1b659b,#8acbf4);--air-soft:light-dark(#e2f0fa,#12283a);
+--pollen:light-dark(#dc9b00,#ffcf4d);--warn:light-dark(#fff2c4,#2d2409);--warn-ink:light-dark(#674800,#ffd772);
+--tissue:light-dark(#f6d2cb,#4a2a31);--bone:light-dark(#e09f95,#76424c);
+--mucosa:light-dark(#ec98a2,#b5596b);--mucosa-sh:light-dark(#d77f8b,#8c4252);
+--inflamed:light-dark(#d3324e,#ff5c77);--inflamed-sh:light-dark(#a91f39,#c23a54);
+--mucus:light-dark(#b8dbf1,#3f6e8d);--mite:light-dark(#7b5847,#dcc2b1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800;max-width:26ch}
+h2{font-size:clamp(25px,3.1vw,32px);font-weight:800;max-width:32ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:1.4em}
+h4{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 .4em}
+h3:first-child{margin-top:0}
+p,li,dd{max-width:70ch}
+p{margin:0 0 .9em}
+ul,ol{margin:.3em 0 1em;padding-left:1.25em}
+li{margin:.3em 0}
+figure{margin:0}
+a{color:var(--air);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--air);outline-offset:2px;border-radius:4px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--panel)}
+.alt .card,.alt .tool{background:var(--bg)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.after{margin-top:16px}
+.hero{background:var(--field)}
+.lead{font-size:19px;max-width:62ch;margin-bottom:.6em}
+.intro{display:grid;gap:8px 40px;align-items:end}
+@media(min-width:900px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,19em)}}
+.label{font-size:14px;line-height:1.5;color:var(--muted);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent);border-radius:12px;padding:12px 14px;margin:0 0 .6em;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.label b{display:block;color:var(--ink)}
+.herofig{display:grid;gap:20px 32px;margin-top:24px;align-items:center}
+@media(min-width:640px){.herofig{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px}
+.halves{display:flex;justify-content:space-between;gap:12px;font:700 15px "Schibsted Grotesk",system-ui,sans-serif;margin:0 4px 6px}
+.halves span:first-child{color:var(--air)}
+.halves span:last-child{color:var(--rose)}
+.nose{position:relative;aspect-ratio:480/340;width:100%}
+.nose svg{position:absolute;inset:0;width:100%;height:100%}
+.pin,.k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 14px/1 "Schibsted Grotesk",system-ui,sans-serif}
+.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--bg)}
+.panel figcaption{font-size:14px;color:var(--muted);margin:8px 4px 0}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin:0}
+.legend li>span:last-child{padding-top:2px}
+.k.sw{background:var(--bg);border:1px solid var(--line)}
+.k svg{width:22px;height:22px}
+.tis{fill:var(--tissue)}.bone{fill:var(--bone)}.air{fill:var(--air-soft)}
+.muc{fill:var(--mucosa)}.muc-sh{fill:var(--mucosa-sh)}.inf{fill:var(--inflamed)}.inf-sh{fill:var(--inflamed-sh)}
+.hl{fill:#fff;opacity:.32}
+.arr{fill:none;stroke:var(--air);stroke-width:7;stroke-linecap:round}.arrh{fill:var(--air)}
+.blk{stroke:var(--rose);stroke-width:5;stroke-linecap:round}
+.pol{fill:var(--pollen)}.polr{fill:none;stroke:var(--pollen);stroke-width:2;stroke-dasharray:1.6 2.4}
+.mite{fill:var(--mite)}.legs{fill:none;stroke:var(--mite);stroke-width:1.4;stroke-linecap:round}
+.dust{fill:var(--mite);opacity:.7}
+.mucus{fill:var(--mucus);stroke:var(--air);stroke-width:1.2;stroke-opacity:.55}
+.spark{stroke:var(--pollen);stroke-width:2.4;stroke-linecap:round}
+.toc{background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.toc nav{display:flex;gap:4px 20px;overflow-x:auto;max-width:1160px;margin:0 auto;scrollbar-width:thin}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 0 9px;border-bottom:3px solid transparent}
+.toc a:hover{border-color:var(--rose)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.cols{display:grid;gap:20px clamp(24px,4vw,48px)}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.g1,.g2,.g3{display:grid;gap:16px;align-content:start}
+@media(min-width:700px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card>:last-child{margin-bottom:0}
+.sym{display:grid;gap:14px 28px;margin:0;align-content:start}
+@media(min-width:520px){.sym{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sym dt{font:800 19px/1.2 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose)}
+.sym dd{margin:4px 0 0}
+.flow{list-style:none;padding:0;margin:8px 0 24px;display:grid;gap:18px}
+.flow li{position:relative;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.flow li p{margin:0}
+.flow li+li::before{content:"";position:absolute;left:28px;top:-14px;border:8px solid transparent;border-top-color:var(--rose);border-bottom-width:0}
+@media(min-width:820px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li+li::before{left:-14px;top:calc(50% - 8px);border:8px solid transparent;border-left-color:var(--rose);border-right-width:0}}
+.bars{display:grid;gap:12px;margin:12px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:6px 12px;align-items:center}
+.bar .tr{height:24px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--rose)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar span{grid-column:1/-1}}
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin:10px 0 16px}
+.num{display:block;font:800 clamp(34px,4.6vw,46px)/1.05 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose);letter-spacing:-.02em;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+thead th{font:700 15px "Schibsted Grotesk",system-ui,sans-serif;background:var(--panel)}
+.alt thead th{background:var(--field)}
+tbody th,.stack td:first-child{font-weight:700}
+td b{display:block}
+.cap{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:600px){table{font-size:15px}.lead{font-size:17px}.stack,.stack tbody{display:block;width:100%}.stack colgroup{display:none}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font:700 13px "Schibsted Grotesk",system-ui,sans-serif;color:var(--muted);margin-top:4px}.stack td:first-child{font-size:17px}.stack td:first-child::before{display:none}.aria tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aria th{grid-column:1/-1;padding-bottom:0;border:0}.panel{padding:12px 10px 10px}}
+.steps{padding-left:1.4em}
+.steps li{margin:.55em 0}
+.steps li::marker{font-weight:700;color:var(--rose)}
+.ladder{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.ladder li{margin:0;border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.ladder li:nth-child(1){background:color-mix(in srgb,var(--rose) 7%,var(--bg))}
+.ladder li:nth-child(2){background:color-mix(in srgb,var(--rose) 13%,var(--bg))}
+.ladder li:nth-child(3){background:color-mix(in srgb,var(--rose) 19%,var(--bg))}
+.ladder li:nth-child(4){background:color-mix(in srgb,var(--rose) 25%,var(--bg))}
+.ladder p{margin:0}
+@media(min-width:900px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.ladder li:nth-child(1){min-height:170px}.ladder li:nth-child(2){min-height:210px}.ladder li:nth-child(3){min-height:250px}.ladder li:nth-child(4){min-height:290px}}
+.base{margin:10px 0 0;border-radius:14px;padding:14px 18px;background:var(--air-soft);max-width:none}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;align-self:start}
+.tool fieldset{border:0;padding:0;margin:0 0 12px}
+.tool legend{font-weight:700;padding:0;margin-bottom:2px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;line-height:1.4}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--rose)}
+.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:4px}
+.lbl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:4px 0;accent-color:var(--rose)}
+.vas{position:relative;margin:2px 0 4px}
+.zones{display:grid;grid-template-columns:2fr 3fr 5fr;height:12px;border-radius:6px;overflow:hidden}
+.zones i:nth-child(1){background:var(--air)}.zones i:nth-child(2){background:var(--pollen)}.zones i:nth-child(3){background:var(--rose)}
+.mk{position:absolute;top:-5px;left:60%;width:6px;height:22px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(-50%)}
+.ticks{position:relative;height:22px;font-size:14px;color:var(--muted)}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.res{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;gap:8px}
+.res strong{font:800 21px/1.2 "Schibsted Grotesk",system-ui,sans-serif}
+.ctl{justify-self:start;padding:4px 12px;border-radius:999px;font-weight:700}
+.ctl.ok{background:var(--air-soft);color:var(--air)}
+.ctl.mid{background:var(--warn);color:var(--warn-ink)}
+.ctl.bad{background:color-mix(in srgb,var(--rose) 15%,var(--bg));color:var(--rose)}
+.faq{display:grid;gap:12px}
+@media(min-width:760px){.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:12px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font:700 22px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px}
+.warnb{background:var(--warn)}
+.warnb .card{background:var(--bg)}
+.tel{white-space:nowrap;font-weight:700}
+.gl{display:grid;gap:16px 32px;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));margin:0}
+.gl dt{font-weight:700}
+.gl dd{margin:2px 0 0;color:var(--muted)}
+.refs{padding-left:1.3em;font-size:15px}
+.refs li{margin:.5em 0}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.foot p{margin:0}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Gatilhos, lavagem nasal, remédios e o jeito certo de usar o spray."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/rinite/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/rinite/"><meta property="og:title" content="Rinite: respirar melhor"><meta property="og:description" content="Gatilhos, lavagem nasal, remédios e o jeito certo de usar o spray."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/rinite.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(../fontes/titulos/l-lit7.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(../fontes/titulos/l-atkhn8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#0b7a72"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#saude">Saúde</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<header class="band hero" id="topo">
+<div class="wrap">
+<div class="intro">
+<div>
+<h1>Rinite: o que é, por que acontece e como se trata</h1>
+<p class="lead">Rinite é a inflamação da mucosa do nariz, que provoca espirros, coceira, coriza e nariz entupido. Entre as formas crônicas, a alérgica é a mais comum e, embora persistente, costuma ser bem controlada: o corticoide nasal é a base do tratamento, e o descongestionante nasal não deve passar de cerca de 5 dias.</p>
+</div>
+<p class="label"><b>Fontes principais</b>V Consenso Brasileiro sobre Rinites (2024) e diretrizes ARIA-EAACI 2024–2025. Revisado em novembro de 2026. Conteúdo informativo, que não substitui avaliação médica.</p>
+</div>
+<div class="herofig">
+<figure class="panel">
+<div class="halves" aria-hidden="true"><span>Nariz saudável</span><span>Com rinite</span></div>
+<div class="nose" role="img" aria-label="Esquema do nariz em corte frontal. À esquerda, fossa nasal saudável, com o ar passando livre. À direita, fossa com rinite: conchas inchadas e vermelhas, passagem de ar bloqueada e muco em excesso.">
+<svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+<defs>
+<g id="pz"><circle r="4.5" class="pol"/><circle r="7.5" class="polr"/></g>
+<g id="mz"><path class="legs" d="M-4,-3l-4,-4M0,-4l-1,-5M4,-3l3,-4M-4,3l-4,4M0,4l-1,5M4,3l3,4"/><ellipse rx="6.5" ry="4.3" class="mite"/><circle cx="7" r="2.4" class="mite"/></g>
+<clipPath id="cl"><path d="M233,32L196,32C160,34 132,62 116,104C100,146 88,196 84,250C82,282 84,302 96,312L233,312Z"/></clipPath>
+<clipPath id="cr"><path d="M247,32L284,32C320,34 348,62 364,104C380,146 392,196 396,250C398,282 396,302 384,312L247,312Z"/></clipPath>
+</defs>
+<path class="tis" d="M58,22Q240,2 422,22Q454,26 457,58L462,302Q462,328 434,330L46,330Q18,328 18,302L23,58Q26,26 58,22Z"/>
+<path class="air" d="M233,32L196,32C160,34 132,62 116,104C100,146 88,196 84,250C82,282 84,302 96,312L233,312Z"/>
+<path class="air" d="M247,32L284,32C320,34 348,62 364,104C380,146 392,196 396,250C398,282 396,302 384,312L247,312Z"/>
+<rect class="bone" x="232" y="24" width="16" height="296" rx="8"/>
+<g clip-path="url(#cl)">
+<g class="muc-sh" transform="translate(2 5)">
+<path d="M132,62C162,56 190,66 192,82C194,96 178,102 160,100C142,99 126,99 112,100Z"/>
+<path d="M104,120C148,110 196,124 200,148C203,168 182,178 152,174C128,172 108,172 88,174Z"/>
+<path d="M84,200C132,188 198,204 206,236C212,262 190,280 152,276C122,273 98,274 76,278Z"/>
+</g>
+<g class="muc">
+<path d="M132,62C162,56 190,66 192,82C194,96 178,102 160,100C142,99 126,99 112,100Z"/>
+<path d="M104,120C148,110 196,124 200,148C203,168 182,178 152,174C128,172 108,172 88,174Z"/>
+<path d="M84,200C132,188 198,204 206,236C212,262 190,280 152,276C122,273 98,274 76,278Z"/>
+</g>
+<g class="hl">
+<ellipse cx="164" cy="70" rx="15" ry="3.5" transform="rotate(4 164 70)"/>
+<ellipse cx="156" cy="126" rx="26" ry="4.5" transform="rotate(4 156 126)"/>
+<ellipse cx="150" cy="206" rx="32" ry="5.5" transform="rotate(4 150 206)"/>
+</g>
+</g>
+<g clip-path="url(#cr)">
+<g class="inf-sh" transform="translate(2 5)">
+<path d="M348,62C318,54 282,64 278,84C275,102 296,110 320,108C338,107 354,101 368,100Z"/>
+<path d="M376,118C330,104 264,118 258,148C254,176 284,188 326,184C352,182 372,172 392,174Z"/>
+<path d="M396,196C340,180 264,194 256,232C250,266 282,288 332,284C358,282 382,274 404,278Z"/>
+</g>
+<g class="inf">
+<path d="M348,62C318,54 282,64 278,84C275,102 296,110 320,108C338,107 354,101 368,100Z"/>
+<path d="M376,118C330,104 264,118 258,148C254,176 284,188 326,184C352,182 372,172 392,174Z"/>
+<path d="M396,196C340,180 264,194 256,232C250,266 282,288 332,284C358,282 382,274 404,278Z"/>
+</g>
+<g class="hl">
+<ellipse cx="302" cy="66" rx="17" ry="3.5" transform="rotate(-4 302 66)"/>
+<ellipse cx="294" cy="122" rx="30" ry="5" transform="rotate(-4 294 122)"/>
+<ellipse cx="294" cy="202" rx="36" ry="6" transform="rotate(-4 294 202)"/>
+</g>
+</g>
+<path class="mucus" d="M254,312C266,299 372,297 386,312Z"/>
+<path class="mucus" d="M292,284C296,294 300,298 300,302A8,8 0 1 1 284,302C284,298 288,294 292,284Z"/>
+<path class="mucus" d="M346,284C349,291 352,294 352,297A6,6 0 1 1 340,297C340,294 343,291 346,284Z"/>
+<path class="arr" d="M220,304V80"/>
+<path class="arrh" d="M220,58L208,82H232Z"/>
+<path class="arr" d="M262,302V287"/>
+<path class="blk" d="M251,279H273"/>
+<use href="#pz" x="150" y="298"/>
+<use href="#mz" x="190" y="300"/>
+<circle class="dust" cx="132" cy="186" r="2.2"/>
+<circle class="dust" cx="176" cy="184" r="2"/>
+<circle class="dust" cx="118" cy="292" r="2"/>
+<use href="#pz" x="302" y="188"/>
+<path class="spark" d="M302,172v-7M314,176l6,-5M290,176l-6,-5"/>
+<use href="#pz" x="296" y="110"/>
+<path class="spark" d="M296,94v-7M308,98l6,-5M284,98l-6,-5"/>
+<use href="#mz" x="370" y="298"/>
+<circle class="dust" cx="320" cy="304" r="2"/>
+</svg>
+<span class="pin" aria-hidden="true" style="left:50%;top:6.5%">A</span>
+<span class="pin" aria-hidden="true" style="left:31.3%;top:69.4%">B</span>
+<span class="pin" aria-hidden="true" style="left:68.8%;top:68.2%">C</span>
+<span class="pin" aria-hidden="true" style="left:45.8%;top:38.2%">D</span>
+<span class="pin" aria-hidden="true" style="left:54.6%;top:94.7%">E</span>
+<span class="pin" aria-hidden="true" style="left:72.1%;top:89.4%">F</span>
+</div>
+<figcaption>Corte frontal das fossas nasais, em esquema simplificado.</figcaption>
+</figure>
+<ol class="legend">
+<li><span class="k">A</span><span><b>Septo nasal:</b> a parede que divide o nariz em duas fossas.</span></li>
+<li><span class="k">B</span><span><b>Conchas nasais:</b> estruturas cobertas de mucosa que aquecem, umidificam e filtram o ar.</span></li>
+<li><span class="k">C</span><span><b>Mucosa inflamada:</b> na rinite, as conchas incham e ficam vermelhas.</span></li>
+<li><span class="k">D</span><span><b>Ar livre:</b> passa entre as conchas e o septo.</span></li>
+<li><span class="k">E</span><span><b>Ar bloqueado:</b> a passagem estreita e o nariz entope.</span></li>
+<li><span class="k">F</span><span><b>Muco em excesso:</b> a coriza, que escorre ou desce pela garganta.</span></li>
+<li><span class="k sw"><svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="4.5" class="pol"/><circle r="8" class="polr"/></svg></span><span><b>Alérgenos</b>, como pólen e ácaros: inofensivos para a maioria, disparam a reação em quem é sensibilizado.</span></li>
+</ol>
+</div>
+</div>
+</header>
+
+<div class="toc"><nav aria-label="Seções">
+<a href="#oque">O que é</a><a href="#tipos">Tipos</a><a href="#mecanismo">Mecanismo</a><a href="#gatilhos">Gatilhos</a><a href="#numeros">Números</a><a href="#sinais">Sinais</a><a href="#classificacao">Classificação</a><a href="#diagnostico">Diagnóstico</a><a href="#tratamento">Tratamento</a><a href="#outras">Outras rinites</a><a href="#especiais">Casos especiais</a><a href="#tecnica">Spray e lavagem</a><a href="#duvidas">Dúvidas</a><a href="#alerta">Sinais de alerta</a><a href="#glossario">Glossário</a><a href="#fontes">Fontes</a>
+</nav></div>
+
+<main>
+<section class="band" id="oque"><div class="wrap cols">
+<div>
+<h2 id="s-rinite-e-a-inflamacao-da-mucosa-que-reveste-o">Rinite é a inflamação da mucosa que reveste o nariz por dentro</h2>
+<p>A mucosa nasal aquece, umidifica e filtra o ar. Quando ela inflama, surgem quatro sintomas típicos, sozinhos ou combinados. Se os olhos também coçam, lacrimejam e ficam vermelhos, o nome é rinoconjuntivite.</p>
+<p>Não é “só um nariz escorrendo”. A rinite atrapalha o sono, a concentração e o rendimento na escola e no trabalho, e reduz a qualidade de vida. É uma das doenças crônicas mais comuns e, mesmo assim, costuma ser subestimada.</p>
+</div>
+<dl class="sym">
+<div><dt>Espirros</dt><dd>Muitas vezes em salvas, um atrás do outro.</dd></div>
+<div><dt>Coceira</dt><dd>No nariz e, às vezes, nos olhos, no céu da boca e nos ouvidos.</dd></div>
+<div><dt>Coriza</dt><dd>Secreção clara que escorre pela frente ou desce pela garganta (gota pós-nasal).</dd></div>
+<div><dt>Obstrução</dt><dd>Nariz entupido, respiração pela boca, ronco e olfato reduzido.</dd></div>
+</dl>
+</div></section>
+
+<section class="band alt" id="tipos"><div class="wrap">
+<h2 id="s-ha-tres-grandes-grupos-e-a-alergica-e-a-mais-c">Há três grandes grupos, e a alérgica é a mais comum das rinites crônicas</h2>
+<div class="g3">
+<article class="card"><h3 id="s-alergica">Alérgica</h3><p>Reação mediada pela IgE a alérgenos do ar, como ácaros, pólen, fungos, baratas e animais.</p><ul>
+<li>Intermitente ou persistente, conforme a frequência dos sintomas.</li>
+<li>Local: a IgE é produzida só no nariz; os testes de pele e de sangue dão negativo, e o diagnóstico exige provocação nasal.</li>
+<li>Dual: local para um alérgeno e sistêmica para outros.</li>
+<li>Mista: alérgica e não alérgica ao mesmo tempo, o que acontece com 30% a 50% dos alérgicos.</li></ul></article>
+<article class="card"><h3 id="s-infecciosa">Infecciosa</h3><p>Causada sobretudo por vírus, como no resfriado comum (rinovírus, influenza, adenovírus), e às vezes por bactérias ou fungos.</p><ul>
+<li>Pode vir com febre, tosse e mal-estar.</li>
+<li>A viral costuma melhorar sozinha em uma semana a dez dias.</li>
+<li>Antibiótico não é rotina.</li></ul></article>
+<article class="card"><h3 id="s-nao-alergica">Não alérgica</h3><p>Inflamação ou hiper-reatividade do nariz sem alergia comprovada. As principais formas:</p><ul>
+<li>Medicamentosa: rebote do descongestionante nasal usado por tempo demais.</li>
+<li>Por outros remédios: anti-inflamatórios, alguns anti-hipertensivos, inibidores de PDE5, e também cocaína.</li>
+<li>Hormonal: gestação e hipotireoidismo.</li>
+<li>Ocupacional, gustativa, emocional, do idoso e atrófica.</li>
+<li>Eosinofílica não alérgica (RENA) e idiopática, antes chamada de vasomotora.</li></ul></article>
+</div>
+<p class="muted after">Parece rinite, mas é outra coisa: desvio de septo, aumento das conchas, colapso da válvula nasal, adenoide aumentada nas crianças, corpo estranho e tumores. Por isso, sintomas de um lado só merecem avaliação.</p>
+</div></section>
+
+<section class="band" id="mecanismo"><div class="wrap">
+<h2 id="s-na-rinite-alergica-o-sistema-imune-trata-parti">Na rinite alérgica, o sistema imune trata partículas inofensivas como ameaça</h2>
+<ol class="flow">
+<li><h3 id="s-sensibilizacao">Sensibilização</h3><p>No primeiro contato, quem tem predisposição produz IgE contra o alérgeno. Essa IgE se fixa nos mastócitos da mucosa. Ainda não há sintomas.</p></li>
+<li><h3 id="s-fase-imediata-em-minutos">Fase imediata, em minutos</h3><p>Na exposição seguinte, o alérgeno se liga à IgE e os mastócitos liberam histamina, leucotrienos e prostaglandinas. Vêm os espirros, a coceira e a coriza.</p></li>
+<li><h3 id="s-fase-tardia-horas-depois">Fase tardia, horas depois</h3><p>Em geral de 4 a 8 horas depois, chegam eosinófilos e outras células da inflamação do tipo 2, movidas por IL-4, IL-5 e IL-13. O nariz entope por mais tempo e fica sensível a frio, cheiros e fumaça.</p></li>
+</ol>
+<div class="cols">
+<p>A genética pesa: a herdabilidade estimada da rinite alérgica vai de 33% a 91%. O ambiente também: poluição, fumaça de cigarro, infecções virais e pouco contato com a diversidade de micróbios no início da vida aumentam o risco. Alérgenos como o Der p 1, do ácaro, ainda danificam a barreira do epitélio, o que ajuda a manter a inflamação acesa.</p>
+<p>Nas rinites não alérgicas o mecanismo é outro. Predominam vias nervosas, com fibras sensitivas hiper-reativas e excesso de estímulo parassimpático, ou, na forma eosinofílica, uma inflamação que não depende da IgE.</p>
+</div>
+</div></section>
+
+<section class="band alt" id="gatilhos"><div class="wrap">
+<h2 id="s-acaros-sao-o-principal-gatilho-no-brasil-no-su">Ácaros são o principal gatilho no Brasil; no Sul, o pólen do azevém também pesa</h2>
+<div class="cols">
+<div class="card"><h3 id="s-alergenos">Alérgenos</h3><ul>
+<li><b>Ácaros da poeira:</b> <i>Dermatophagoides pteronyssinus</i>, <i>D. farinae</i> e <i>Blomia tropicalis</i>, os mais importantes do país. Vivem em colchões, travesseiros, sofás, tapetes e pelúcias.</li>
+<li><b>Baratas.</b></li>
+<li><b>Fungos do mofo</b>, como <i>Alternaria</i>, em ambientes úmidos.</li>
+<li><b>Animais:</b> pelos, saliva e descamação de gatos e cães.</li>
+<li><b>Pólen:</b> no Sul, sobretudo do azevém (<i>Lolium multiflorum</i>), gramínea trazida por imigrantes europeus e hoje uma das principais forrageiras de inverno. A polinose aparece principalmente na primavera.</li></ul></div>
+<div class="card"><h3 id="s-irritantes-e-outros-gatilhos">Irritantes e outros gatilhos</h3><ul>
+<li>Fumaça de cigarro e de queimadas, poluição do ar e fogão a gás.</li>
+<li>Cheiros fortes, como perfumes, produtos de limpeza e tinta.</li>
+<li>Ar frio ou seco e mudanças bruscas de temperatura.</li>
+<li>Comida apimentada e, em algumas pessoas, bebida alcoólica.</li>
+<li>Estresse e fatores emocionais.</li>
+<li>Remédios, como o descongestionante nasal usado por muitos dias.</li></ul>
+<p class="muted">Irritantes pioram o nariz de quem tem qualquer tipo de rinite, mas não causam alergia.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="numeros"><div class="wrap">
+<h2 id="s-a-rinite-e-comum-no-brasil-e-quase-nunca-anda">A rinite é comum no Brasil e quase nunca anda sozinha</h2>
+<div class="cols">
+<div>
+<h3 id="s-quantos-tem-rinite-alergica">Quantos têm rinite alérgica</h3>
+<div class="bars" role="list">
+<div class="bar" role="listitem"><span>Crianças de 6 a 7 anos</span><div class="tr"><i style="width:42.7%"></i></div><b>12,8%</b></div>
+<div class="bar" role="listitem"><span>Adolescentes de 13 a 14 anos</span><div class="tr"><i style="width:60%"></i></div><b>18%</b></div>
+<div class="bar" role="listitem"><span>Adultos, amostra de São Paulo</span><div class="tr"><i style="width:84%"></i></div><b>25,2%</b></div>
+</div>
+<p class="cap">Escala de 0 a 30%. Dados do estudo ISAAC no Brasil e de uma amostra de adultos em São Paulo, reunidos no V Consenso Brasileiro (2024). A frequência subiu na maioria das cidades estudadas e tende a ser maior perto da linha do Equador.</p>
+</div>
+<div>
+<h3 id="s-nariz-e-pulmoes-sao-uma-via-aerea-so">Nariz e pulmões são uma via aérea só</h3>
+<div class="figs">
+<div><span class="num">20% a 40%</span>das pessoas com rinite alérgica também têm asma.</div>
+<div><span class="num">Mais de 80%</span>das pessoas com asma têm sintomas de rinite.</div>
+</div>
+<p>Tratar a rinite reduz sintomas e crises de asma. Também costumam acompanhá-la: conjuntivite alérgica, rinossinusite (inclusive com pólipos), otite média com secreção em crianças, ronco e apneia do sono, dermatite atópica e doença respiratória exacerbada por aspirina.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="sinais"><div class="wrap">
+<h2 id="s-alguns-sinais-no-rosto-e-no-exame-ajudam-a-rec">Alguns sinais no rosto e no exame ajudam a reconhecer a rinite alérgica</h2>
+<div class="cols">
+<ul>
+<li><b>Saudação alérgica:</b> esfregar a ponta do nariz para cima com a palma da mão.</li>
+<li><b>Prega nasal:</b> uma linha horizontal no dorso do nariz, de tanto esfregar.</li>
+<li><b>Olheiras e linhas de Dennie-Morgan:</b> escurecimento e dobras extras abaixo dos olhos.</li>
+</ul>
+<ul>
+<li><b>Olhos vermelhos</b> e lacrimejando.</li>
+<li><b>Boca aberta para respirar</b>, ronco e boca seca ao acordar.</li>
+<li><b>No exame do nariz:</b> conchas inferiores aumentadas e pálidas, com secreção clara.</li>
+</ul>
+</div>
+<h3 id="s-alergia-resfriado-ou-sinusite">Alergia, resfriado ou sinusite?</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th scope="col">Característica</th><th scope="col">Rinite alérgica</th><th scope="col">Resfriado</th><th scope="col">Rinossinusite bacteriana</th></tr></thead>
+<tbody>
+<tr><td>Como começa</td><td>Logo após o contato com o alérgeno; repete em certas épocas ou o ano todo</td><td>Aos poucos, depois de contágio</td><td>Após um resfriado que não melhora, ou que piora de novo</td></tr>
+<tr><td>Coceira no nariz e nos olhos</td><td>Frequente e marcante</td><td>Rara</td><td>Rara</td></tr>
+<tr><td>Espirros</td><td>Em salvas</td><td>Comuns no início</td><td>Pouco comuns</td></tr>
+<tr><td>Secreção</td><td>Clara e aquosa</td><td>Clara; pode engrossar após alguns dias</td><td>Espessa e escura, às vezes com mau cheiro</td></tr>
+<tr><td>Febre e mal-estar</td><td>Ausentes</td><td>Febre baixa, dor de garganta e no corpo</td><td>Pode haver febre</td></tr>
+<tr><td>Dor no rosto</td><td>Rara</td><td>Leve, quando há</td><td>Comum; piora ao abaixar a cabeça</td></tr>
+<tr><td>Duração</td><td>Enquanto houver exposição</td><td>Cerca de 7 a 10 dias</td><td>Mais de 10 dias sem melhora, ou piora depois de melhorar</td></tr>
+</tbody></table></div>
+<p class="cap">A cor da secreção, sozinha, não prova infecção bacteriana nem indica antibiótico.</p>
+</div></section>
+
+<section class="band" id="classificacao"><div class="wrap">
+<h2 id="s-a-rinite-alergica-e-classificada-por-frequenci">A rinite alérgica é classificada por frequência e impacto, e o controle é medido de 0 a 10</h2>
+<div class="cols">
+<div>
+<div class="tw"><table class="aria">
+<tbody>
+<tr><th scope="row">Frequência</th><td><b>Intermitente</b>menos de 4 dias por semana, ou por menos de 4 semanas seguidas</td><td><b>Persistente</b>4 dias ou mais por semana, por 4 semanas seguidas ou mais</td></tr>
+<tr><th scope="row">Impacto</th><td><b>Leve</b>nenhum dos quatro itens de impacto</td><td><b>Moderada a grave</b>pelo menos um: sono prejudicado; atividades diárias, lazer ou esporte prejudicados; escola ou trabalho prejudicados; sintomas que incomodam</td></tr>
+</tbody></table></div>
+<p class="cap">Classificação ARIA, adotada pelo consenso brasileiro.</p>
+<h3 id="s-controle-a-nota-de-0-a-10">Controle: a nota de 0 a 10</h3>
+<p>Na escala visual analógica (EVA), a pessoa marca quanto os sintomas incomodaram, de 0 (nada) a 10 (o máximo). Até 2, a rinite está controlada; acima de 2 e abaixo de 5, parcialmente controlada; 5 ou mais indica falta de controle e pede revisão do tratamento.</p>
+<p class="muted">Questionários como CARAT e RCAT também medem o controle. Dados de mais de 23 mil usuários do aplicativo MASK-air sugeriram um corte mais baixo, de 3,5, para separar o parcialmente controlado do não controlado.</p>
+</div>
+<form class="tool" id="cls">
+<h3 id="s-experimente-a-classificacao">Experimente a classificação</h3>
+<p class="small muted">Exemplo já preenchido: mude as respostas. Ferramenta educativa; quem classifica e trata é o médico.</p>
+<fieldset><legend>Com que frequência há sintomas?</legend>
+<label class="opt" for="f-i"><input type="radio" name="freq" value="i" id="f-i"> Menos de 4 dias por semana, ou por menos de 4 semanas seguidas</label>
+<label class="opt" for="f-p"><input type="radio" name="freq" value="p" id="f-p" checked> 4 dias ou mais por semana, por 4 semanas seguidas ou mais</label>
+</fieldset>
+<fieldset><legend>Os sintomas…</legend>
+<label class="opt" for="i-sono"><input type="checkbox" name="imp" id="i-sono" checked> atrapalham o sono</label>
+<label class="opt" for="i-dia"><input type="checkbox" name="imp" id="i-dia"> atrapalham atividades diárias, lazer ou esporte</label>
+<label class="opt" for="i-esc"><input type="checkbox" name="imp" id="i-esc"> atrapalham a escola ou o trabalho</label>
+<label class="opt" for="i-inc"><input type="checkbox" name="imp" id="i-inc"> incomodam muito</label>
+</fieldset>
+<label class="lbl" for="eva">Quanto incomodaram, de 0 a 10 <output id="evav" for="eva">6</output></label>
+<input type="range" id="eva" min="0" max="10" step="0.5" value="6">
+<div class="vas" aria-hidden="true"><div class="zones"><i></i><i></i><i></i></div><span class="mk" id="mk"></span></div>
+<div class="ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:20%">2</span><span style="left:50%">5</span><span style="left:100%">10</span></div>
+<div class="res" aria-live="polite"><strong id="r1">Persistente, moderada a grave</strong><span class="ctl bad" id="r2">Não controlada</span></div>
+</form>
+</div>
+</div></section>
+
+<section class="band alt" id="diagnostico"><div class="wrap">
+<h2 id="s-o-diagnostico-comeca-pela-conversa-os-testes-a">O diagnóstico começa pela conversa; os testes apontam o alérgeno</h2>
+<div class="cols">
+<ol class="steps">
+<li><b>Conversa detalhada.</b> Quais sintomas, desde quando, em que épocas, o que piora, como são a casa e o trabalho, outras alergias e casos na família. É a etapa mais importante.</li>
+<li><b>Exame do nariz.</b> A rinoscopia mostra conchas aumentadas e pálidas e outras alterações. A endoscopia nasal ajuda quando o tratamento falha ou há dúvida.</li>
+<li><b>Teste cutâneo (prick test).</b> Gotas de extratos de alérgenos sobre a pele e uma leve puntura; é positivo quando a pápula fica 3 mm ou mais acima do controle negativo. Anti-histamínicos precisam ser suspensos alguns dias antes, conforme orientação.</li>
+<li><b>IgE específica no sangue.</b> Alternativa ao teste de pele, sem interferência de remédios. A IgE total não é necessária para o diagnóstico.</li>
+<li><b>Provocação nasal.</b> O alérgeno é aplicado no próprio nariz, em serviço especializado. É o padrão-ouro para a rinite alérgica local.</li>
+<li><b>Outros exames, se preciso.</b> Citologia nasal, medida do fluxo de ar, testes de olfato e questionários de qualidade de vida e de sono. Tomografia só com suspeita de sinusite crônica ou pólipos; ressonância, de tumor.</li>
+</ol>
+<div class="g1">
+<div class="card"><h3 id="s-teste-positivo-nao-e-sinonimo-de-alergia">Teste positivo não é sinônimo de alergia</h3><p>Ele mostra sensibilização. O diagnóstico exige três peças: história compatível, IgE contra o alérgeno e evidência de que essa reação causa os sintomas.</p></div>
+<div class="card"><h3 id="s-no-brasil-o-painel-comeca-pelos-acaros">No Brasil, o painel começa pelos ácaros</h3><p>Os testes devem incluir <i>D. pteronyssinus</i>, <i>D. farinae</i> e <i>Blomia tropicalis</i>; baratas, fungos e pólens entram conforme a região e a história. O exame por componentes moleculares ajuda a separar reatividade cruzada de cossensibilização, mas ainda é caro para a rotina.</p></div>
+<div class="card"><h3 id="s-um-lado-so-e-sinal-de-alerta">Um lado só é sinal de alerta</h3><p>Sintomas unilaterais, sangramento, dor, secreção purulenta ou perda isolada de olfato pedem investigação de outras causas. <a href="#alerta">Veja os sinais de alerta</a>.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tratamento"><div class="wrap">
+<h2 id="s-o-tratamento-combina-ambiente-lavagem-nasal-e">O tratamento combina ambiente, lavagem nasal e remédios em degraus</h2>
+<p>A meta é controle: dormir bem, estudar e trabalhar sem sintomas. A escolha leva em conta gravidade, comorbidades, preferência e custo. A baixa adesão é o principal obstáculo: nos estudos, de 28% a 77% das pessoas dizem usar o corticoide nasal como prescrito sempre ou quase sempre.</p>
+<div class="cols">
+<div class="card"><h3 id="s-controle-do-ambiente">Controle do ambiente</h3><ul>
+<li>Capas antiácaro no colchão e no travesseiro, com poros menores que 10 micrômetros.</li>
+<li>Roupa de cama lavada toda semana em água quente e seca em secadora.</li>
+<li>Umidade da casa entre 35% e 50% e aspirador com filtro HEPA uma vez por semana.</li>
+<li>Acaricidas têm efeito limitado e passageiro, de até cerca de 3 meses.</li>
+<li>Animais fora de casa ou, ao menos, fora do quarto; o alérgeno pode levar até 6 meses para diminuir.</li>
+<li>Baratas: vedar frestas e ralos, não deixar comida e água expostas e usar iscas regularizadas.</li>
+<li>Mofo: ventilar, deixar o sol entrar, limpar com produto à base de cloro e controlar a umidade.</li>
+<li>Nada de fumaça de cigarro em casa.</li></ul></div>
+<div class="card"><h3 id="s-lavagem-nasal-com-soro">Lavagem nasal com soro</h3><ul>
+<li>Fortemente recomendada: melhora os sintomas e a limpeza do muco e pode reduzir a necessidade de remédios.</li>
+<li>Soro isotônico (0,9%) é o mais confortável para uso contínuo.</li>
+<li>O hipertônico (2% a 3%) fica para crostas ou inchaço intenso, por dias a poucas semanas, porque pode arder e irritar.</li>
+<li>Em adultos, a lavagem de alto volume usa cerca de 100 mL por narina. Seringa, frasco ou bisnaga: vale o mais confortável.</li>
+<li>Soro caseiro só com água fervida e amornada ou estéril, nunca direto da torneira.</li></ul>
+<p class="muted">O passo a passo está em <a href="#tecnica">Spray e lavagem</a>.</p></div>
+</div>
+
+<h3 id="s-os-remedios-classe-por-classe">Os remédios, classe por classe</h3>
+<div class="tw"><table class="stack">
+<colgroup><col style="width:16%"><col style="width:21%"><col style="width:26%"><col></colgroup>
+<thead><tr><th scope="col">Classe</th><th scope="col">Exemplos</th><th scope="col">Para que serve</th><th scope="col">Atenção</th></tr></thead>
+<tbody>
+<tr><td>Corticoide nasal</td><td>budesonida, fluticasona, mometasona, ciclesonida, beclometasona, triancinolona</td><td>É o mais eficaz para todos os sintomas, inclusive o entupimento. Base do tratamento da rinite persistente ou moderada a grave.</td><td>Começa a agir em horas, mas o efeito pleno pede uso diário e contínuo. Mire a asa do nariz, não o septo. Pode irritar, ressecar ou causar pequenos sangramentos. Em adultos, a ARIA 2024–2025 sugere preferir fluticasona (furoato ou propionato).</td></tr>
+<tr><td>Anti-histamínico oral de 2ª geração</td><td>bilastina, cetirizina, desloratadina, ebastina, fexofenadina, levocetirizina, loratadina, rupatadina</td><td>Alivia espirros, coceira, coriza e sintomas dos olhos. Ajuda pouco no entupimento.</td><td>Sempre preferível aos de 1ª geração (como dexclorfeniramina, hidroxizina e prometazina), que dão sono e efeitos anticolinérgicos. Nenhum é claramente superior. A cetirizina pode dar algum sono; bilastina e fexofenadina são preferidas em doença renal ou hepática; sucos de fruta reduzem a absorção de alguns. Desde 2021, a maioria é vendida sem receita no Brasil.</td></tr>
+<tr><td>Anti-histamínico nasal</td><td>azelastina, olopatadina</td><td>Age em cerca de 15 minutos sobre espirros, coceira, coriza e olhos, com algum efeito no entupimento.</td><td>O gosto amargo é a queixa mais comum. Para a ARIA, ele e o oral são escolhas aceitáveis: o nasal é mais eficaz; o oral tem menos efeitos adversos e custa menos. É alternativa para quem tem sangramento ou glaucoma com o corticoide nasal.</td></tr>
+<tr><td>Combinação nasal fixa</td><td>azelastina + fluticasona, a única no Brasil, aprovada a partir dos 6 anos</td><td>Mais eficaz que cada componente isolado e de início rápido, para quando um remédio só não basta.</td><td>A ARIA 2024–2025 passou a sugerir a combinação em vez do corticoide nasal sozinho nesses casos. Mometasona + olopatadina existe em outros países, mas não é vendida no Brasil.</td></tr>
+<tr><td>Antileucotrieno</td><td>montelucaste</td><td>Não é primeira escolha: é menos eficaz que o anti-histamínico e o corticoide nasal, e somá-lo ao anti-histamínico não é recomendado.</td><td>Desde 2020 a FDA exige alerta em destaque por risco de alterações de humor, sono e comportamento, incluindo pensamentos e atos suicidas. Para rinite, fica reservado a quem não responde ou não tolera as outras opções.</td></tr>
+<tr><td>Descongestionante nasal</td><td>nafazolina, oximetazolina, xilometazolina, fenoxazolina</td><td>Desentope em minutos.</td><td>No máximo cerca de 5 dias: depois vem o efeito rebote, a rinite medicamentosa. Contraindicado abaixo de 6 anos pelo risco de intoxicação grave; desaconselhado até os 12 anos, na gestação e em idosos. Não é recomendado como parceiro de rotina do corticoide nasal.</td></tr>
+<tr><td>Descongestionante oral</td><td>pseudoefedrina, fenilefrina, comuns em antigripais</td><td>Alivia o entupimento, mas não é para uso regular.</td><td>Pode elevar a pressão e causar palpitação, insônia, irritação e retenção urinária. Evitar na gestação, sobretudo no 1º trimestre, e em crianças. Em 2024 a FDA propôs retirar a fenilefrina oral dos descongestionantes de venda livre por falta de eficácia.</td></tr>
+<tr><td>Corticoide oral ou injetável</td><td>comprimidos; injeções de depósito</td><td>Curso curto de comprimido apenas em casos graves e excepcionais, com orientação médica.</td><td>A injeção de depósito tem benefício limitado e inconsistente e expõe o corpo todo ao corticoide. Diretrizes internacionais desaconselham fortemente o uso sistêmico na rinite.</td></tr>
+<tr><td>Outros</td><td>cromoglicato nasal; ipratrópio nasal; colírios anti-histamínicos</td><td>Cromoglicato: prevenção muito segura, liberada a partir de 1 ano. Ipratrópio: coriza aquosa por frio, comida apimentada ou idade. Colírio: alívio rápido dos olhos.</td><td>O cromoglicato é menos eficaz e exige várias aplicações por dia. O ipratrópio nasal está hoje indisponível no Brasil e deve ser evitado com glaucoma de ângulo fechado ou próstata aumentada. Para os olhos, a ARIA prefere o anti-histamínico oral e deixa o colírio para alívio muito rápido ou para a rinite perene.</td></tr>
+</tbody></table></div>
+<p class="cap">Doses variam com idade, peso e produto: siga a receita e a bula. Os exemplos não indicam preferência, salvo quando dito.</p>
+
+<h3 id="s-os-degraus">Os degraus</h3>
+<ol class="ladder">
+<li><h4>Sintomas leves ou ocasionais</h4><p>Anti-histamínico de 2ª geração, oral ou nasal, ou corticoide nasal, conforme o perfil e a preferência.</p></li>
+<li><h4>Sintomas persistentes ou que atrapalham</h4><p>Corticoide nasal todos os dias, a opção mais eficaz, inclusive para o entupimento.</p></li>
+<li><h4>Sem controle com um remédio</h4><p>Combinação nasal de anti-histamínico com corticoide; no Brasil, azelastina + fluticasona.</p></li>
+<li><h4>Ainda sem controle</h4><p>Rever diagnóstico, técnica, adesão, ambiente e comorbidades, e considerar imunoterapia com especialista. Corticoide oral em curso curto, só como exceção.</p></li>
+</ol>
+<p class="base">Em todas as etapas: informação, controle do ambiente, lavagem nasal com soro e reavaliação do controle pela nota de 0 a 10.</p>
+<p class="cap">Esquema simplificado, inspirado nas recomendações ARIA-EAACI 2024–2025 e no V Consenso Brasileiro. O tratamento é individual e definido com o médico.</p>
+
+<div class="g3 after">
+<div class="card"><h3 id="s-imunoterapia">Imunoterapia</h3><p>É o único tratamento que muda a evolução da alergia.</p><ul>
+<li>Indicada para alergia comprovada mediada por IgE, sobretudo moderada a grave; ácaros têm a melhor evidência.</li>
+<li>Sublingual, em gotas ou comprimidos, a partir dos 2 anos; subcutânea, com injeções, a partir dos 5; em geral até cerca de 65 anos.</li>
+<li>Dura de 3 a 5 anos a partir da dose de manutenção; o benefício pode persistir por 7 a 10 anos ou mais.</li>
+<li>Pode reduzir o risco de a criança com rinite desenvolver asma.</li>
+<li>Na subcutânea, observação de pelo menos 30 minutos no serviço, com adrenalina à mão; na sublingual, a primeira dose é supervisionada.</li>
+<li>Não se inicia na gestação nem com asma não controlada.</li></ul></div>
+<div class="card"><h3 id="s-biologicos-e-complementares">Biológicos e complementares</h3><ul>
+<li>O omalizumabe (anti-IgE) tem bons resultados na rinite, mas não é aprovado para rinite isolada. Dupilumabe e tezepelumabe têm dados sobretudo em quem também tem asma.</li>
+<li>Pelo custo, só se justificam quando há comorbidade relevante, como asma ou dermatite atópica.</li>
+<li>Acupuntura pode ser um complemento, sobretudo para quem recusa o tratamento convencional, mas os estudos são heterogêneos. Moxabustão e fitoterapia chinesa têm evidência limitada.</li></ul></div>
+<div class="card"><h3 id="s-cirurgia">Cirurgia</h3><ul>
+<li>Indicada para entupimento que não melhora com remédios, por aumento das conchas inferiores ou desvio de septo (septoplastia).</li>
+<li>A redução das conchas pode usar radiofrequência, coblação, laser, microdebridador ou cauterização; técnicas que preservam a mucosa são preferidas.</li>
+<li>Retirar as conchas por inteiro não melhora o resultado e pode causar a síndrome do nariz vazio.</li>
+<li>Para coriza persistente: neurectomia ou crioablação do nervo nasal posterior.</li>
+<li>A cirurgia melhora a respiração, mas não cura a alergia: o tratamento clínico continua.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="outras"><div class="wrap">
+<h2 id="s-cada-rinite-nao-alergica-tem-uma-pista-e-uma-c">Cada rinite não alérgica tem uma pista e uma conduta próprias</h2>
+<div class="tw"><table class="stack">
+<colgroup><col style="width:20%"><col style="width:36%"><col></colgroup>
+<thead><tr><th scope="col">Tipo</th><th scope="col">Como reconhecer</th><th scope="col">Como se trata</th></tr></thead>
+<tbody>
+<tr><td>Medicamentosa</td><td>Uso de descongestionante nasal por mais de 5 dias; o nariz volta a entupir cada vez mais rápido</td><td>Suspender o descongestionante com orientação; o corticoide nasal ajuda na retirada. Casos resistentes podem exigir curso de corticoide oral ou redução das conchas.</td></tr>
+<tr><td>Por outros remédios</td><td>Começou após anti-inflamatório, anti-hipertensivo (alfa ou betabloqueador, inibidor da ECA), remédio para disfunção erétil ou uso de cocaína</td><td>Rever a medicação com o médico, sem suspender nada por conta própria.</td></tr>
+<tr><td>Eosinofílica não alérgica (RENA)</td><td>Testes alérgicos negativos e mais de 20% de eosinófilos na citologia nasal</td><td>Corticoide nasal é a primeira linha; azelastina e antileucotrieno são alternativas.</td></tr>
+<tr><td>Idiopática</td><td>Crises com frio, cheiros fortes e mudanças de temperatura; é diagnóstico de exclusão</td><td>Corticoide nasal, azelastina, ipratrópio e lavagem, com resposta variável. Nos casos refratários, crioterapia ou neurectomia do nervo nasal posterior.</td></tr>
+<tr><td>Gustativa</td><td>Coriza aquosa ao comer, sobretudo pratos apimentados</td><td>Evitar o alimento gatilho; ipratrópio tópico quando houver exposição.</td></tr>
+<tr><td>Do idoso</td><td>Coriza aquosa, ressecamento e crostas ligados ao envelhecimento da mucosa</td><td>Lavagem com soro e anticolinérgico tópico; evitar anti-histamínicos de 1ª geração.</td></tr>
+<tr><td>Da gestação</td><td>Nariz entupido na gravidez, sem outra causa; costuma sumir até cerca de duas semanas após o parto</td><td>Soro, cabeceira elevada, exercício e dilatador nasal; nos casos mais intensos, corticoide nasal com o obstetra.</td></tr>
+<tr><td>Ocupacional</td><td>Piora no trabalho e melhora em fins de semana e férias; pode ser alérgica ou irritativa</td><td>Reduzir a exposição com apoio da medicina do trabalho. Pode anteceder asma ocupacional.</td></tr>
+<tr><td>Emocional</td><td>Sintomas que acompanham estresse e tensão</td><td>Manejo do estresse, lavagem nasal e, em alguns casos, psicoterapia, como a terapia cognitivo-comportamental.</td></tr>
+<tr><td>Atrófica</td><td>Nariz seco, crostas e mau cheiro</td><td>Higiene com soro e hidratação da mucosa; antibiótico só se houver infecção; acompanhamento com otorrino.</td></tr>
+<tr><td>Alérgica local</td><td>Sintomas típicos de alergia com testes de pele e de sangue negativos</td><td>Diagnóstico por provocação nasal; trata-se como a rinite alérgica, e a imunoterapia mostrou eficácia em adultos.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="especiais"><div class="wrap">
+<h2 id="s-gestacao-infancia-velhice-e-esporte-pedem-esco">Gestação, infância, velhice e esporte pedem escolhas diferentes</h2>
+<div class="g2">
+<div class="card"><h3 id="s-gestacao-e-amamentacao">Gestação e amamentação</h3><ul>
+<li>Primeiro, medidas sem remédio: soro, dilatador nasal, cabeceira elevada e exercício.</li>
+<li>Os corticoides nasais budesonida, fluticasona e mometasona são considerados seguros; a ARIA aponta preocupação com a triancinolona.</li>
+<li>Os anti-histamínicos mais recomendados são loratadina, cetirizina, fexofenadina e azelastina; o cromoglicato não tem contraindicação.</li>
+<li>Evitar descongestionante oral no 1º trimestre e não iniciar imunoterapia.</li>
+<li>Na amamentação, loratadina e cetirizina são as preferidas, por passarem pouco para o leite.</li>
+<li>Decisões sempre com o obstetra.</li></ul></div>
+<div class="card"><h3 id="s-criancas">Crianças</h3><ul>
+<li>A rinite pode atrapalhar sono, atenção e aprendizado; respiração pela boca e ronco merecem avaliação.</li>
+<li>Abaixo de 2 anos, as opções se resumem basicamente a anti-histamínicos de 2ª geração aprovados para a idade.</li>
+<li>Corticoides nasais como mometasona, triancinolona e furoato de fluticasona podem ser usados já na idade pré-escolar, com orientação.</li>
+<li>Descongestionante nasal pode intoxicar gravemente, até pelo nariz e sobretudo abaixo de 3 anos: sonolência, palidez, suor, corpo frio e batimentos lentos. Guarde fora do alcance.</li>
+<li>A dose depende de idade, peso e produto: siga a receita e a bula.</li></ul></div>
+<div class="card"><h3 id="s-idosos">Idosos</h3><ul>
+<li>Evitar anti-histamínicos de 1ª geração: sono, confusão, quedas, boca seca e retenção urinária.</li>
+<li>Evitar descongestionantes, que elevam a pressão e podem prender a urina.</li>
+<li>Corticoides nasais são bem tolerados. Atenção ao glaucoma, sobretudo com outros corticoides em uso, e ao risco teórico de osteoporose com doses altas por muito tempo.</li>
+<li>Esquemas simples ajudam quem tem dificuldade de memória ou de coordenação.</li></ul></div>
+<div class="card"><h3 id="s-atletas">Atletas</h3><ul>
+<li>A rinite é comum entre atletas; exercício intenso, ar frio e cloro de piscina podem piorar os sintomas.</li>
+<li>A prescrição deve considerar a lista da Agência Mundial Antidopagem (WADA), com cuidado especial para descongestionantes e corticoides sistêmicos.</li>
+<li>Em geral, corticoide nasal e anti-histamínicos são permitidos, enquanto pseudoefedrina e corticoide oral ou injetável têm restrições em competição. Confira sempre a lista vigente.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="tecnica"><div class="wrap">
+<h2 id="s-usar-o-spray-do-jeito-certo-pesa-tanto-quanto">Usar o spray do jeito certo pesa tanto quanto escolher o remédio</h2>
+<div class="cols">
+<div class="card"><h3 id="s-spray-nasal-passo-a-passo">Spray nasal, passo a passo</h3><ol class="steps">
+<li>Assoe o nariz ou faça a lavagem antes.</li>
+<li>Agite o frasco. Na primeira vez, ou após dias sem uso, acione no ar até sair névoa.</li>
+<li>Incline a cabeça levemente para a frente.</li>
+<li>Use a mão oposta: a direita na narina esquerda, e vice-versa.</li>
+<li>Aponte o bico para a asa do nariz, em direção ao canto externo do olho, e não para o septo.</li>
+<li>Acione enquanto inspira devagar, sem fungar com força.</li>
+<li>Limpe o bico e tampe o frasco.</li></ol>
+<p class="muted">O corticoide nasal funciona com uso diário: aplicado só nos dias ruins, rende bem menos.</p></div>
+<div class="card"><h3 id="s-lavagem-nasal-passo-a-passo">Lavagem nasal, passo a passo</h3><ol class="steps">
+<li>Use soro fisiológico 0,9% em temperatura ambiente ou morno.</li>
+<li>Incline-se sobre a pia, com a cabeça levemente de lado.</li>
+<li>Introduza o soro devagar pela narina de cima; ele sai pela outra narina ou pela boca.</li>
+<li>Respire pela boca durante a lavagem.</li>
+<li>Repita do outro lado e assoe com suavidade.</li>
+<li>Lave e seque a seringa ou o frasco depois do uso.</li></ol></div>
+</div>
+</div></section>
+
+<section class="band" id="duvidas"><div class="wrap">
+<h2 id="s-duvidas-comuns-com-respostas-curtas">Dúvidas comuns, com respostas curtas</h2>
+<div class="faq">
+<details><summary>Rinite tem cura?</summary><p>A alérgica é crônica, mas pode ficar muito bem controlada, e a imunoterapia é o único tratamento capaz de mudar sua evolução. As rinites causadas por remédio, gestação ou exposição no trabalho costumam melhorar quando a causa sai de cena.</p></details>
+<details><summary>Corticoide nasal vicia ou faz mal?</summary><p>Não vicia. Nas doses usuais, pouco chega ao resto do corpo e os efeitos costumam ser locais. Quem causa dependência é o descongestionante nasal.</p></details>
+<details><summary>Dá para usar descongestionante só para dormir?</summary><p>O risco é o hábito: depois de cerca de 5 dias vem o rebote, e o nariz passa a depender do spray. Se o entupimento noturno é frequente, o caminho é tratar a inflamação, em geral com corticoide nasal.</p></details>
+<details><summary>“Injeção para alergia” é o mesmo que vacina de alergia?</summary><p>Não. A injeção de corticoide de depósito não é recomendada para rinite. A vacina de alergia é a imunoterapia subcutânea: usa extratos do próprio alérgeno, em doses progressivas, e é conduzida por especialista.</p></details>
+<details><summary>Preciso mudar a casa inteira?</summary><p>Não. A prioridade é o quarto, sobretudo colchão, travesseiro e roupa de cama, onde o contato com ácaros é maior. Comece por ali e ajuste o resto conforme os seus gatilhos.</p></details>
+<details><summary>Ar-condicionado piora a rinite?</summary><p>Pode, se o ar ficar frio e seco ou se os filtros acumularem poeira e mofo. Limpe os filtros com regularidade e evite ar muito frio e seco.</p></details>
+</div>
+</div></section>
+
+<section class="band warnb" id="alerta"><div class="wrap">
+<h2 id="s-alguns-sinais-pedem-consulta-e-outros-atendime">Alguns sinais pedem consulta, e outros, atendimento imediato</h2>
+<div class="cols">
+<div class="card"><h3 id="s-procure-avaliacao-medica">Procure avaliação médica</h3><ul>
+<li>Sintomas de um lado só.</li>
+<li>Nariz entupido isolado, que não melhora.</li>
+<li>Sangramentos nasais que se repetem.</li>
+<li>Secreção purulenta descendo pela garganta, ou com mau cheiro de um lado só; em criança, pode ser corpo estranho.</li>
+<li>Dor no rosto.</li>
+<li>Perda de olfato sem outros sintomas.</li>
+<li>Ronco alto ou pausas na respiração durante o sono.</li>
+<li>Sintomas que não melhoram com o tratamento.</li></ul></div>
+<div class="card"><h3 id="s-procure-atendimento-imediato">Procure atendimento imediato</h3><ul>
+<li>Inchaço ou vermelhidão ao redor do olho, visão dupla ou alterada.</li>
+<li>Dor de cabeça intensa com febre, rigidez na nuca ou confusão.</li>
+<li>Falta de ar ou chiado forte no peito.</li>
+<li>Líquido claro escorrendo de um lado só depois de pancada na cabeça.</li>
+<li>Criança que engoliu ou usou descongestionante e ficou sonolenta, pálida, suando, fria ou com batimentos lentos.</li></ul>
+<p><b>SAMU:</b> <span class="tel">192</span>. <b>Disque-Intoxicação (Anvisa):</b> <span class="tel">0800 722 6001</span>, ligação gratuita, 24 horas.</p></div>
+</div>
+<p class="after">Quem trata: o clínico ou o pediatra no início; o alergista e imunologista para investigar alergias e indicar imunoterapia; o otorrinolaringologista para alterações estruturais, endoscopia e cirurgia.</p>
+</div></section>
+
+<section class="band alt" id="glossario"><div class="wrap">
+<h2 id="s-glossario">Glossário</h2>
+<dl class="gl">
+<div><dt>Alérgeno</dt><dd>Substância, como ácaro ou pólen, capaz de provocar alergia.</dd></div>
+<div><dt>Atopia</dt><dd>Tendência hereditária a produzir IgE contra alérgenos comuns.</dd></div>
+<div><dt>Conchas nasais</dt><dd>Também chamadas de cornetos: estruturas nas paredes laterais do nariz que aquecem, umidificam e filtram o ar.</dd></div>
+<div><dt>Coriza</dt><dd>Secreção nasal que escorre; em linguagem técnica, rinorreia.</dd></div>
+<div><dt>EVA</dt><dd>Escala visual analógica, de 0 a 10, usada para medir incômodo e controle.</dd></div>
+<div><dt>Gota pós-nasal</dt><dd>Secreção que desce do nariz para a garganta.</dd></div>
+<div><dt>Histamina</dt><dd>Substância liberada pelos mastócitos; causa coceira, espirros e coriza.</dd></div>
+<div><dt>IgE</dt><dd>Anticorpo envolvido nas reações alérgicas.</dd></div>
+<div><dt>Imunoterapia</dt><dd>Tratamento com doses progressivas do alérgeno para induzir tolerância.</dd></div>
+<div><dt>Mastócito</dt><dd>Célula da mucosa que armazena histamina e outros mediadores.</dd></div>
+<div><dt>Mucosa</dt><dd>Tecido úmido que reveste o nariz por dentro.</dd></div>
+<div><dt>Polinose</dt><dd>Rinite alérgica causada por pólen, típica de uma estação do ano.</dd></div>
+<div><dt>Rinite medicamentosa</dt><dd>Rebote causado pelo uso prolongado de descongestionante nasal.</dd></div>
+<div><dt>Rinoconjuntivite</dt><dd>Rinite com coceira, vermelhidão e lacrimejamento dos olhos.</dd></div>
+<div><dt>Sensibilização</dt><dd>Presença de IgE contra um alérgeno, com ou sem sintomas.</dd></div>
+<div><dt>Septo nasal</dt><dd>Parede que divide o nariz em duas fossas.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="fontes"><div class="wrap">
+<h2 id="s-fontes-consultadas">Fontes consultadas</h2>
+<ol class="refs">
+<li>Solé D, Kuschnir FC, et al. <a href="https://scielo.br/j/bjorl/a/qM3R7gHqgbby5Fq67VmYgps">V Consenso Brasileiro sobre Rinites – 2024</a>. ASBAI, SBP e SBORL. Braz J Otorhinolaryngol. 2025;91:101500.</li>
+<li>Sousa-Pinto B, Bousquet J, Vieira RJ, et al. <a href="https://doi.org/10.1111/all.70131">ARIA-EAACI Guidelines 2024–2025, Parte I: tratamentos intranasais</a>. Allergy. 2026;81(4):954–976.</li>
+<li>Vieira RJ, Sousa-Pinto B, Bousquet J, et al. <a href="https://doi.org/10.1111/all.70305">ARIA-EAACI Guidelines 2024–2025, Parte II: tratamentos orais e oculares</a>. Allergy. 2026;81(6):1947–1970.</li>
+<li>Sousa-Pinto B, et al. <a href="https://www.pubmed.gov/36566778/">Cutoff values of MASK-air patient-reported outcome measures</a>. J Allergy Clin Immunol Pract. 2023;11(4):1281–1289.</li>
+<li>FDA. <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug">Alerta em destaque sobre efeitos psiquiátricos do montelucaste</a>, 2020.</li>
+<li>FDA. <a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-ending-use-oral-phenylephrine-otc-monograph-nasal-decongestant-active-ingredient-after">Proposta de retirada da fenilefrina oral como descongestionante</a>, 2024.</li>
+<li>Bucaretchi F, Dragosavac S, Vieira RJ. <a href="https://scielo.br/j/jped/a/xLS39xd4jvTdBBtGztgKLnP/?lang=en">Exposição aguda a derivados imidazolínicos em crianças</a>. J Pediatr (Rio J). 2003;79(6):519–524.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9445768">Pollen allergic disease: pollens and its major allergens</a>, sobre o <i>Lolium multiflorum</i> no Sul do Brasil.</li>
+<li>Vieira FM, Braga GL, Oliveira Filho PF. <a href="https://pesquisa.bvsalud.org/gim/resource/en/lil-547570">Prevalência de polinose em soldados do exército no sul do Brasil</a>. Rev Bras Alergia Imunopatol. 2009;32(6):221–226.</li>
+<li>CFM. <a href="https://portal.cfm.org.br/noticias/anvisa-cria-disque-intoxicacao/">Anvisa cria o Disque-Intoxicação (0800 722 6001)</a>.</li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap"><p>Documentação informativa sobre rinite, revisada em novembro de 2026 com base nas fontes acima. Não substitui consulta: diagnóstico, remédios e doses dependem de cada caso. <a href="#topo">Voltar ao início</a></p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+for(const t of document.querySelectorAll('table.stack')){
+const h=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());
+for(const r of t.tBodies[0].rows){[...r.cells].forEach((c,i)=>{c.dataset.l=h[i]||''})}
+}
+const f=$('cls'),eva=$('eva'),evav=$('evav'),mk=$('mk'),r1=$('r1'),r2=$('r2');
+const upd=()=>{
+const pers=$('f-p').checked;
+const n=f.querySelectorAll('input[name=imp]:checked').length;
+const v=Number(eva.value);
+const c=v<=2?['Controlada','ok']:v<5?['Parcialmente controlada','mid']:['Não controlada','bad'];
+const vt=v.toLocaleString('pt-BR');
+evav.textContent=vt;
+mk.style.left=(v*10)+'%';
+r1.textContent=(pers?'Persistente':'Intermitente')+', '+(n?'moderada a grave':'leve');
+r2.textContent=c[0];
+r2.className='ctl '+c[1];
+eva.setAttribute('aria-valuetext',vt+' de 10, '+c[0].toLowerCase());
+};
+f.addEventListener('input',upd);
+f.addEventListener('change',upd);
+f.addEventListener('submit',e=>e.preventDefault());
+upd();
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/hashimoto/" style="--c:#b3a6ea;--t:#17122b;--f:#4a3b8f"><b style="font-family:l-lit7">Hashimoto e a tireoide</b><span>Exames, tratamento, alimentação, gravidez e o que mudou nas diretrizes.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 60C40 34 36 12 23 14C6 18 8 66 24 84C36 94 44 78 50 72C56 78 64 94 76 84C92 66 94 18 77 14C64 12 60 34 55 60z"/><circle class="b" cx="24" cy="36" r="5"/><circle class="b" cx="28" cy="58" r="6.5"/><circle class="b" cx="76" cy="44" r="6.5"/><circle class="b" cx="72" cy="66" r="4.5"/><circle class="b" cx="22" cy="72" r="3.5"/><circle class="b" cx="80" cy="28" r="3.5"/></svg></a><a class="l" href="/biblioteca/cancer/" style="--c:#34286e;--t:#f4f3f8;--f:#e58fb0"><b style="font-family:l-atkhn8">Câncer: entender e agir</b><span>Prevenção, rastreamento, tratamentos, direitos do paciente e onde buscar ajuda.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="27" cy="27" r="12" stroke-width="3.6"/><circle cx="27" cy="27" r="4"/><circle class="c" cx="52" cy="19" r="12" stroke-width="3.6"/><circle cx="52" cy="19" r="4"/><circle class="c" cx="76" cy="31" r="12" stroke-width="3.6"/><circle cx="76" cy="31" r="4"/><circle class="c" cx="20" cy="54" r="12" stroke-width="3.6"/><circle cx="20" cy="54" r="4"/><circle class="c" cx="77" cy="59" r="12" stroke-width="3.6"/><circle cx="77" cy="59" r="4"/><circle class="c" cx="33" cy="80" r="12" stroke-width="3.6"/><circle cx="33" cy="80" r="4"/><circle class="c" cx="59" cy="82" r="12" stroke-width="3.6"/><circle cx="59" cy="82" r="4"/><path class="b" d="M50 34C62 32 70 42 67 52C68 62 58 70 48 67C36 68 30 58 34 49C34 40 42 34 50 34z"/><circle class="e" cx="49" cy="51" r="8"/></svg></a><a class="l" href="/biblioteca/demencia/" style="--c:#231e36;--t:#f3f0fa;--f:#a99cf5"><b style="font-family:l-atkhn8">Demência: entender e cuidar</b><span>Sinais, tipos, remédios, cuidado no dia a dia e serviços no Brasil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="b" cx="50" cy="27" r="18.5"/><circle class="b" cx="71.9" cy="42.9" r="18.5"/><circle class="b" cx="63.5" cy="68.6" r="18.5"/><circle class="b" cx="36.5" cy="68.6" r="18.5"/><circle class="b" cx="28.1" cy="42.9" r="18.5"/><circle cx="50" cy="50" r="10"/><circle class="e" cx="50" cy="50" r="4"/></svg></a><p><a href="/biblioteca/#saude">Corpo e saúde</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

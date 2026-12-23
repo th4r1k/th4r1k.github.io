@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Decisão e Pensamento Claro</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Probabilidade, vieses, risco e exercícios para escolher melhor sem ter certeza."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/decisao/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/decisao/"><meta property="og:title" content="Decidir com clareza"><meta property="og:description" content="Probabilidade, vieses, risco e exercícios para escolher melhor sem ter certeza."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/decisao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-corg7;src:url(../fontes/titulos/l-corg7.woff2);font-display:swap}@font-face{font-family:l-inss4;src:url(../fontes/titulos/l-inss4.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#eda81c"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#ideias">Ideias</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, método e treino</p>
+  <h1>Decisão e Pensamento Claro</h1>
+  <p class="lead">Como julgar melhor sob incerteza: pensar em probabilidades, ampliar opções, neutralizar vieses e ruído, testar o plano antes de executar e aprender com cada escolha.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como a mente decide</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#classificar"><span>03</span>Classificar a decisão</a></li>
+    <li><a href="#enquadrar"><span>04</span>Enquadrar e ampliar opções</a></li>
+    <li><a href="#probabilidade"><span>05</span>Pensar em probabilidades</a></li>
+    <li><a href="#atualizar"><span>06</span>Atualizar crenças</a></li>
+    <li><a href="#valor"><span>07</span>Valor esperado e risco</a></li>
+    <li><a href="#vieses"><span>08</span>Vieses e antídotos</a></li>
+    <li><a href="#ruido"><span>09</span>Ruído e higiene de decisão</a></li>
+    <li><a href="#estado"><span>10</span>Emoção, estado e distância</a></li>
+    <li><a href="#premortem"><span>11</span>Pré-mortem e teste de estresse</a></li>
+    <li><a href="#grupo"><span>12</span>Decidir em grupo</a></li>
+    <li><a href="#depois"><span>13</span>Depois da decisão</a></li>
+    <li><a href="#exercicios"><span>14</span>Exercícios de treino</a></li>
+    <li><a href="#ferramentas"><span>15</span>Três ferramentas interativas</a></li>
+    <li><a href="#plano"><span>16</span>Plano de 6 semanas</a></li>
+    <li><a href="#niveis"><span>17</span>Níveis</a></li>
+    <li><a href="#vida"><span>18</span>Decisões da vida real</a></li>
+    <li><a href="#erros"><span>19</span>Erros e mitos</a></li>
+    <li><a href="#kit"><span>20</span>Protocolo de bolso</a></li>
+    <li><a href="#fontes"><span>21</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Decidir bem não é acertar sempre. É montar um processo que, repetido muitas vezes, produz mais acertos do que a alternativa. Uma boa decisão pode dar errado por azar, e uma decisão ruim pode dar certo por sorte. Quem julga escolhas só pelo resultado aprende as lições erradas.</p>
+<ul>
+  <li><strong>Conhecer vieses não basta.</strong> Saber o nome de vinte vieses quase não muda o comportamento. O que funciona é procedimento: uma pergunta fixa, uma lista, uma regra, um registro. Este manual é feito de procedimentos.</li>
+  <li><strong>Regras simples batem a intuição com frequência.</strong> Uma meta-análise de 136 estudos comparou o julgamento de profissionais com fórmulas e regras mecânicas em saúde e comportamento. As fórmulas foram, em média, cerca de 10% mais precisas, e o julgamento humano só foi claramente melhor em uma pequena minoria dos estudos.</li>
+  <li><strong>Julgamento se treina.</strong> Em dois experimentos, uma única sessão de treino com jogo ou vídeo reduziu vieses medidos em pelo menos um quinto, e o efeito ainda aparecia dois meses depois. Em um torneio de previsão geopolítica, um módulo curto de treino em probabilidade foi associado a previsões mais precisas, embora uma reanálise de 2024 questione o tamanho desse efeito.</li>
+  <li><strong>O ganho vem de poucas decisões.</strong> Carreira, parceiro, saúde, moradia, dinheiro e onde você põe seu tempo decidem a maior parte do resultado. O método pesado vai para essas. O resto pede regras rápidas.</li>
+</ul>
+<div class="nota"><strong>O que este manual entrega:</strong> um sistema para as decisões grandes, regras para as pequenas e um treino para o julgamento do dia a dia. Não é aconselhamento financeiro, médico ou jurídico. Para essas áreas, use o método para preparar perguntas melhores a um profissional.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-a-mente-decide"><span class="n">01</span>Como a mente decide</h2>
+<h3 id="s-dois-modos-de-pensar">Dois modos de pensar</h3>
+<div class="rolar"><table>
+<tr><th>Modo</th><th>Como funciona</th><th>Quando confiar</th></tr>
+<tr><td>Intuitivo</td><td>Rápido, automático, baseado em padrões já vistos. Dá uma resposta pronta e uma sensação de certeza</td><td>Em ambientes regulares, onde você praticou muito e recebeu retorno rápido e claro</td></tr>
+<tr><td>Deliberado</td><td>Lento, exige esforço, compara, calcula e segue regras</td><td>Em situações novas, raras, de alto custo ou com números</td></tr>
+</table></div>
+<p>A sensação de certeza não distingue os dois casos. Ela aparece igual quando a intuição é fruto de mil repetições com retorno e quando é só uma história coerente montada com pouca informação.</p>
+<h3 id="s-quando-a-intuicao-de-especialista-vale">Quando a intuição de especialista vale</h3>
+<p>Daniel Kahneman e Gary Klein, que partiam de posições opostas, chegaram a um acordo: a intuição é confiável quando três condições estão presentes.</p>
+<ul>
+  <li><strong>O ambiente tem regularidade.</strong> As mesmas pistas levam aos mesmos desfechos (xadrez, anestesia, combate a incêndio).</li>
+  <li><strong>Houve prática longa.</strong> Muitos casos, não apenas muitos anos.</li>
+  <li><strong>O retorno foi rápido e claro.</strong> Você soube logo se acertou.</li>
+</ul>
+<p>Prever o mercado, o sucesso de uma contratação ou o rumo da política falha nas três. Nesses terrenos, a confiança de um especialista diz pouco sobre a precisão dele.</p>
+<h3 id="s-vies-e-ruido">Viés e ruído</h3>
+<ul>
+  <li><strong>Viés</strong> é erro que puxa sempre para o mesmo lado: otimismo no prazo, apego ao que já foi gasto, busca de confirmação.</li>
+  <li><strong>Ruído</strong> é variação sem motivo: a mesma pessoa julga o mesmo caso de formas diferentes conforme o dia, o humor ou a ordem das informações. Duas pessoas igualmente competentes dão respostas distantes.</li>
+</ul>
+<p>Os dois somam erro. Viés se combate com perguntas contrárias e visão de fora. Ruído se combate com estrutura: regras, listas e médias de julgamentos independentes.</p>
+<h3 id="s-o-que-o-cerebro-faz-com-falta-de-informacao">O que o cérebro faz com falta de informação</h3>
+<p>A mente monta a melhor história possível com o que está à vista e não avisa o que falta. Kahneman chamou isso de "o que você vê é tudo o que há". Boa parte do método deste manual existe para forçar a pergunta: o que eu não estou vendo?</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<ol>
+  <li><strong>Separe processo de resultado.</strong> Avalie a decisão pelo que era possível saber na hora, não pelo que aconteceu depois.</li>
+  <li><strong>Gaste esforço na proporção do peso e da irreversibilidade.</strong> Decisão barata e reversível se toma rápido. Decisão cara e irreversível merece método.</li>
+  <li><strong>Pense em probabilidades.</strong> Troque "vai dar certo" por "70% de chance". Quase nada é 0% ou 100%.</li>
+  <li><strong>Comece pela visão de fora.</strong> Antes dos detalhes do seu caso, pergunte o que costuma acontecer em casos parecidos.</li>
+  <li><strong>Amplie as opções.</strong> "Faço ou não faço" é quase sempre uma pergunta pobre. Procure a terceira e a quarta alternativas.</li>
+  <li><strong>Procure o que derruba a sua ideia.</strong> Busque ativamente a evidência contrária e a pessoa que discorda.</li>
+  <li><strong>Escreva.</strong> Decisão registrada pode ser revista, medida e melhorada. Decisão só na cabeça é reescrita pela memória.</li>
+</ol>
+</section>
+
+<section id="classificar">
+<h2 id="s-03-classificar-a-decisao"><span class="n">03</span>Classificar a decisão</h2>
+<p>O primeiro passo é decidir quanto decidir. Duas perguntas resolvem.</p>
+<div class="rolar"><table>
+<tr><th></th><th>Reversível</th><th>Difícil de reverter</th></tr>
+<tr><td><strong>Peso baixo</strong></td><td>Decida em segundos. Use regra ou hábito (cardápio, roupa, qual tarefa pequena primeiro)</td><td>Decida em minutos com uma checagem rápida (assinatura anual barata, mensagem que não dá para apagar)</td></tr>
+<tr><td><strong>Peso alto</strong></td><td>Decida rápido e teste. Vale mais experimentar do que analisar (novo método de trabalho, curso com reembolso)</td><td>Use o método completo deste manual (emprego, sociedade, casamento, imóvel, cirurgia eletiva, mudança de cidade)</td></tr>
+</table></div>
+<h3 id="s-regras-para-nao-gastar-demais">Regras para não gastar demais</h3>
+<ul>
+  <li><strong>Bom o bastante.</strong> Defina antes os critérios mínimos e fique com a primeira opção que atende a todos. Quem busca sempre a melhor opção possível tende a gastar mais tempo e a ficar menos satisfeito com a escolha.</li>
+  <li><strong>Prazo para decidir.</strong> Toda decisão recebe uma data. Sem data, a análise se expande até ocupar o tempo disponível.</li>
+  <li><strong>Regra dos 70%.</strong> Em decisão reversível, decida quando tiver cerca de 70% da informação que gostaria. Esperar os 100% costuma custar mais do que o erro.</li>
+  <li><strong>Regra dos 37%.</strong> Quando as opções aparecem em sequência e não dá para voltar (candidatos, apartamentos), a matemática do problema clássico sugere observar o primeiro terço sem escolher, só para calibrar o padrão, e depois ficar com a primeira opção melhor que todas as anteriores. É um modelo idealizado; use como referência.</li>
+  <li><strong>Diferença pequena, decisão rápida.</strong> Se duas opções parecem muito próximas depois de análise honesta, o custo de errar é baixo. Escolha qualquer uma e siga.</li>
+</ul>
+<div class="nota"><strong>O custo de não decidir.</strong> Adiar também é escolher, e escolhe a situação atual. Em um experimento com milhares de pessoas indecisas que aceitaram jogar uma moeda, quem foi sorteado para mudar em decisões importantes tinha maior chance de mudar e relatava mais felicidade seis meses depois. Os participantes se ofereceram e a felicidade foi autorrelatada, então o achado vale como sinal: quem já está em dúvida séria costuma pender demais para ficar como está.</div>
+</section>
+
+<section id="enquadrar">
+<h2 id="s-04-enquadrar-e-ampliar-opcoes"><span class="n">04</span>Enquadrar e ampliar opções</h2>
+<h3 id="s-acerte-a-pergunta">Acerte a pergunta</h3>
+<ul>
+  <li><strong>Escreva a decisão em uma frase.</strong> "Escolher onde trabalhar nos próximos três anos" é diferente de "aceitar ou não a proposta da empresa X".</li>
+  <li><strong>Pergunte o objetivo por trás.</strong> Faça "para quê?" três vezes. A proposta pode ser um meio para renda, aprendizado ou autonomia, e cada um abre opções diferentes.</li>
+  <li><strong>Liste critérios antes das opções.</strong> Definir o que importa depois de ver as opções faz os critérios se moldarem à favorita.</li>
+</ul>
+<h3 id="s-seis-formas-de-gerar-opcoes">Seis formas de gerar opções</h3>
+<ol>
+  <li><strong>Teste do sumiço.</strong> Se as opções atuais deixassem de existir, o que você faria?</li>
+  <li><strong>Custo de oportunidade.</strong> Com o mesmo dinheiro, tempo e energia, o que mais seria possível?</li>
+  <li><strong>"E" em vez de "ou".</strong> Dá para fazer as duas em parte, ou uma depois da outra?</li>
+  <li><strong>Versão pequena.</strong> Existe um teste de duas semanas antes do compromisso de dois anos?</li>
+  <li><strong>Quem já resolveu isso.</strong> Procure três pessoas que passaram pela mesma escolha e pergunte o que consideraram.</li>
+  <li><strong>O oposto.</strong> Qual seria a decisão contrária à sua inclinação, e em que condições ela seria a certa?</li>
+</ol>
+<div class="ex"><span class="rot">Regra prática</span>
+<p>Nenhuma decisão de peso alto vai adiante com menos de três opções reais. "Não fazer nada" conta como uma, desde que seja descrita com o mesmo cuidado das outras.</p></div>
+<h3 id="s-cuidado-com-a-moldura">Cuidado com a moldura</h3>
+<p>A mesma informação muda de efeito conforme a apresentação: "90% de sobrevivência" e "10% de mortalidade" são idênticos e provocam reações diferentes. Reescreva a decisão nas duas molduras, ganho e perda, antes de escolher. Se a preferência inverte, a moldura estava decidindo por você.</p>
+</section>
+
+<section id="probabilidade">
+<h2 id="s-05-pensar-em-probabilidades"><span class="n">05</span>Pensar em probabilidades</h2>
+<h3 id="s-troque-palavras-por-numeros">Troque palavras por números</h3>
+<p>"Provável" significa 55% para uma pessoa e 90% para outra. Números expõem a discordância e permitem conferir depois. Use esta escala até criar o hábito.</p>
+<div class="rolar"><table>
+<tr><th>Expressão</th><th>Faixa sugerida</th></tr>
+<tr><td>Quase certo</td><td>95% ou mais</td></tr>
+<tr><td>Muito provável</td><td>80 a 95%</td></tr>
+<tr><td>Provável</td><td>60 a 80%</td></tr>
+<tr><td>Meio a meio</td><td>40 a 60%</td></tr>
+<tr><td>Improvável</td><td>20 a 40%</td></tr>
+<tr><td>Muito improvável</td><td>5 a 20%</td></tr>
+<tr><td>Quase impossível</td><td>5% ou menos</td></tr>
+</table></div>
+<h3 id="s-visao-de-fora-primeiro">Visão de fora primeiro</h3>
+<p>A visão de dentro olha os detalhes do seu caso e monta um plano. A visão de fora pergunta: de cada 100 casos parecidos, quantos terminaram como eu espero? Esse número é a taxa de base.</p>
+<ol>
+  <li><strong>Escolha a classe de referência.</strong> "Reformas de apartamento", "migrações de sistema legado", "restaurantes novos no bairro".</li>
+  <li><strong>Encontre o que costuma acontecer.</strong> Dados, histórico da sua equipe ou a experiência de três pessoas que já fizeram.</li>
+  <li><strong>Ancore nesse número.</strong> Só então ajuste pelo que o seu caso tem de realmente diferente, e ajuste pouco.</li>
+</ol>
+<p>Esse é o melhor remédio conhecido contra a falácia do planejamento, a tendência de subestimar prazo e custo dos próprios projetos mesmo sabendo que os anteriores atrasaram.</p>
+<h3 id="s-estimativa-de-fermi">Estimativa de Fermi</h3>
+<p>Para qualquer número desconhecido, quebre em partes que você consegue estimar e multiplique. Os erros das partes tendem a se compensar. Exemplo: quanto tempo leva a migração? Número de módulos, vezes o tempo médio dos três últimos módulos migrados, vezes um fator de imprevisto tirado do histórico.</p>
+<h3 id="s-faixas-em-vez-de-pontos">Faixas em vez de pontos</h3>
+<p>Em vez de "vai custar 20 mil", diga "entre 16 e 30 mil, com 90% de confiança". Quase todo mundo faz faixas estreitas demais: quando pedem intervalos de 90%, o valor real cai fora muito mais do que uma vez em dez. O treino de calibragem da seção 15 mede isso em você.</p>
+<h3 id="s-frequencias-naturais">Frequências naturais</h3>
+<p>Probabilidades condicionais confundem até profissionais. Em um estudo, apenas 1 de 24 médicos chegou à resposta certa sobre o significado de um exame positivo quando os dados vinham em porcentagens. Com os mesmos dados em contagens de pessoas, 16 de 24 acertaram. Sempre converta para "de cada 1.000 casos".</p>
+</section>
+
+<section id="atualizar">
+<h2 id="s-06-atualizar-crencas"><span class="n">06</span>Atualizar crenças</h2>
+<p>Opinião boa é opinião com número e com disposição de mudar. A lógica de Bayes cabe em três perguntas.</p>
+<ol>
+  <li><strong>Qual era a chance antes da evidência?</strong> (taxa de base)</li>
+  <li><strong>Se a hipótese for verdadeira, com que frequência eu veria esta evidência?</strong></li>
+  <li><strong>Se a hipótese for falsa, com que frequência eu veria esta mesma evidência?</strong></li>
+</ol>
+<p>A força da evidência é a razão entre a segunda e a terceira respostas. Evidência que aparece quase tanto num caso quanto no outro não deveria mudar nada, por mais vívida que seja.</p>
+<div class="ex"><span class="rot">Exemplo com números ilustrativos</span>
+<p>Uma condição atinge 1% das pessoas. O exame detecta 80% dos casos reais e dá positivo por engano em 9,6% das pessoas saudáveis. De cada 1.000 pessoas, 10 têm a condição e 8 delas dão positivo. Das 990 saudáveis, cerca de 95 também dão positivo. Um resultado positivo significa 8 em 103, perto de 8%, e não 80%.</p>
+<p class="meta">A calculadora da seção 15 faz essa conta para qualquer situação.</p></div>
+<h3 id="s-habitos-de-quem-atualiza-bem">Hábitos de quem atualiza bem</h3>
+<ul>
+  <li><strong>Passos pequenos e frequentes.</strong> Mude de 60% para 65% diante de uma evidência moderada. Saltos de 20% para 90% por causa de uma única notícia quase sempre são excesso.</li>
+  <li><strong>Defina antes o que faria mudar de ideia.</strong> "Se em três meses a métrica X não chegar a Y, paro." Sem isso, toda evidência vira confirmação.</li>
+  <li><strong>Separe confiança de identidade.</strong> "Eu acho, com 70%" se revisa sem dor. "Eu sou do tipo que acredita em" não se revisa.</li>
+  <li><strong>Pergunte a origem.</strong> Quem está dizendo, como soube, o que ganha, e o que eu veria se fosse falso?</li>
+  <li><strong>Desconfie do caso único.</strong> Uma história marcante pesa mais na cabeça do que uma tabela com mil casos. Dê à tabela o peso que ela merece.</li>
+</ul>
+</section>
+
+<section id="valor">
+<h2 id="s-07-valor-esperado-e-risco"><span class="n">07</span>Valor esperado e risco</h2>
+<h3 id="s-valor-esperado">Valor esperado</h3>
+<p>Multiplique cada desfecho pela sua probabilidade e some. Uma aposta com 30% de chance de ganhar 100 e 70% de chance de perder 20 vale 0,3 × 100 − 0,7 × 20 = 16 por tentativa. Decisões com valor esperado positivo, repetidas muitas vezes, ganham no longo prazo, mesmo perdendo na maioria das vezes.</p>
+<h3 id="s-tres-limites-do-valor-esperado">Três limites do valor esperado</h3>
+<ul>
+  <li><strong>Ruína.</strong> Se um dos desfechos tira você do jogo (falência, saúde, reputação, liberdade), a média não se aplica, porque você não vai repetir a aposta. Primeiro sobreviva, depois otimize.</li>
+  <li><strong>Tamanho da aposta.</strong> Mesmo uma boa aposta quebra quem aposta demais. Dimensione para aguentar uma sequência de azar.</li>
+  <li><strong>Probabilidades inventadas.</strong> Com números chutados, teste a conclusão: ela se mantém se a chance for metade do que você estimou?</li>
+</ul>
+<h3 id="s-assimetria">Assimetria</h3>
+<div class="rolar"><table>
+<tr><th>Tipo</th><th>Perda possível</th><th>Ganho possível</th><th>O que fazer</th></tr>
+<tr><td>Favorável</td><td>Pequena e limitada</td><td>Grande</td><td>Fazer muitas: enviar a candidatura, propor a ideia, testar o protótipo, pedir o desconto</td></tr>
+<tr><td>Neutra</td><td>Parecida com o ganho</td><td>Parecida com a perda</td><td>Decidir pelo valor esperado e pelo gosto</td></tr>
+<tr><td>Desfavorável</td><td>Grande ou irreversível</td><td>Pequeno</td><td>Evitar mesmo com chance baixa: dirigir cansado, pular a cópia de segurança, avalizar dívida</td></tr>
+</table></div>
+<h3 id="s-ferramentas-de-risco">Ferramentas de risco</h3>
+<ul>
+  <li><strong>Margem de segurança.</strong> Planeje para o cenário ruim plausível, não para o médio. Prazo, caixa e energia com folga.</li>
+  <li><strong>Compre informação.</strong> Antes de decidir, pergunte se um teste barato reduziria muito a incerteza. Uma semana de piloto vale mais que um mês de debate.</li>
+  <li><strong>Mantenha opções abertas quando custa pouco.</strong> Cláusula de saída, período de experiência, aluguel antes da compra.</li>
+  <li><strong>Critério de saída definido antes.</strong> O valor, a data ou a condição que encerra a tentativa. Decidido a frio, ele protege contra o apego ao que já foi gasto.</li>
+  <li><strong>Arrependimento projetado.</strong> Pergunte de qual escolha você se arrependeria mais daqui a dez anos. Pesquisas sobre arrependimento indicam que, no longo prazo, as pessoas lamentam mais o que deixaram de fazer do que o que fizeram.</li>
+</ul>
+</section>
+
+<section id="vieses">
+<h2 id="s-08-vieses-e-antidotos"><span class="n">08</span>Vieses e antídotos</h2>
+<p>A lista é longa na literatura. Estes doze causam a maior parte do estrago, e cada um tem uma pergunta que o enfraquece.</p>
+<div class="rolar"><table>
+<tr><th>Viés</th><th>Como aparece</th><th>Antídoto</th></tr>
+<tr><td>Confirmação</td><td>Procurar e lembrar só o que apoia a ideia inicial</td><td>"O que eu esperaria ver se estivesse errado?" e ir procurar exatamente isso</td></tr>
+<tr><td>Excesso de confiança</td><td>Faixas estreitas, certeza acima do acerto real</td><td>Dar número, alargar a faixa, conferir o histórico de previsões</td></tr>
+<tr><td>Falácia do planejamento</td><td>Prazos e custos otimistas</td><td>Visão de fora: quanto levaram projetos parecidos?</td></tr>
+<tr><td>Ancoragem</td><td>O primeiro número visto puxa a estimativa</td><td>Estimar antes de ver o número dos outros; gerar a própria âncora com dados</td></tr>
+<tr><td>Disponibilidade</td><td>Julgar frequência pelo que vem fácil à memória</td><td>Buscar a contagem real; desconfiar do que é recente e vívido</td></tr>
+<tr><td>Custo afundado</td><td>Continuar porque já investiu muito</td><td>"Se eu começasse hoje, sem nada investido, entraria nisto?"</td></tr>
+<tr><td>Status quo</td><td>Preferir o atual só por ser o atual</td><td>Inverter: se eu já estivesse na outra opção, trocaria pela atual?</td></tr>
+<tr><td>Aversão à perda</td><td>Perder pesa mais do que ganhar o mesmo valor</td><td>Olhar o conjunto de apostas, e não cada uma isolada</td></tr>
+<tr><td>Viés do presente</td><td>Trocar muito depois por pouco agora</td><td>Decidir com antecedência e amarrar o compromisso</td></tr>
+<tr><td>Retrospectiva</td><td>"Era óbvio" depois que o resultado aparece</td><td>Diário de decisão escrito antes do resultado</td></tr>
+<tr><td>Efeito halo</td><td>Uma qualidade contamina a avaliação das outras</td><td>Avaliar cada critério separadamente, antes da nota geral</td></tr>
+<tr><td>Raciocínio motivado</td><td>Exigir muita prova do que desagrada e pouca do que agrada</td><td>Aplicar o mesmo padrão: "eu aceitaria esta evidência se apontasse para o outro lado?"</td></tr>
+</table></div>
+<div class="nota"><strong>Considere o oposto.</strong> A instrução genérica "seja imparcial" quase não funciona. A que funciona nos experimentos é específica: antes de concluir, liste razões concretas pelas quais a conclusão contrária poderia ser a verdadeira.</div>
+<h3 id="s-o-ponto-cego">O ponto cego</h3>
+<p>É fácil ver vieses nos outros e difícil ver em si. Por isso o antídoto mais confiável é externo: uma lista que você segue mesmo sem sentir necessidade, e uma pessoa com permissão explícita para discordar.</p>
+</section>
+
+<section id="ruido">
+<h2 id="s-09-ruido-e-higiene-de-decisao"><span class="n">09</span>Ruído e higiene de decisão</h2>
+<p>Higiene de decisão é um conjunto de procedimentos que reduz erro sem que você precise saber qual erro estava cometendo, do mesmo modo que lavar as mãos evita infecções que você nunca verá.</p>
+<h3 id="s-os-seis-procedimentos">Os seis procedimentos</h3>
+<ol>
+  <li><strong>Quebre o julgamento em partes.</strong> Avalie cada critério isoladamente, com nota, antes de formar a impressão geral.</li>
+  <li><strong>Adie a intuição.</strong> A impressão global vem por último, depois das notas. Ela continua valendo, mas informada.</li>
+  <li><strong>Colha julgamentos independentes.</strong> Cada pessoa estima sozinha e por escrito antes de qualquer conversa. Depois, tire a média.</li>
+  <li><strong>Use escalas relativas.</strong> Comparar com casos conhecidos ("melhor que o projeto A, pior que o B") é mais estável do que dar nota absoluta.</li>
+  <li><strong>Use a visão de fora.</strong> Taxa de base antes dos detalhes.</li>
+  <li><strong>Padronize o que se repete.</strong> Para decisões recorrentes, crie uma regra ou uma lista e siga.</li>
+</ol>
+<h3 id="s-listas-de-verificacao">Listas de verificação</h3>
+<p>Em oito hospitais de oito cidades, a adoção de uma lista de 19 itens em cirurgias foi acompanhada de queda nas complicações graves, de 11% para 7%, e nas mortes, de 1,5% para 0,8%, em cerca de 7.700 pacientes. O estudo comparou antes e depois, sem sorteio, então parte do efeito pode vir de outras mudanças. Ainda assim, mostra o princípio: profissionais experientes erram por omissão em tarefas complexas, e uma lista curta captura esses erros.</p>
+<ul>
+  <li><strong>Curta.</strong> De cinco a nove itens, só os que são críticos e costumam ser esquecidos.</li>
+  <li><strong>Em pontos de pausa.</strong> Antes de assinar, antes de publicar, antes de pagar.</li>
+  <li><strong>Revista.</strong> Cada erro novo vira candidato a item.</li>
+</ul>
+<h3 id="s-regras-simples">Regras simples</h3>
+<p>Para decisões que se repetem (contratar, priorizar, investir, aceitar clientes), uma fórmula com poucos critérios e pesos iguais costuma igualar ou superar o julgamento caso a caso, porque aplica sempre o mesmo padrão. Escolha de três a seis critérios que importam, dê nota a cada um e some. A matriz da seção 15 faz isso.</p>
+<h3 id="s-a-multidao-dentro-de-voce">A multidão dentro de você</h3>
+<p>A média de várias estimativas independentes erra menos do que uma estimativa típica. Dá para usar o princípio sozinho: estime, espere algumas horas ou dias, estime de novo supondo que a primeira estava errada e pensando por quê, e use a média das duas.</p>
+</section>
+
+<section id="estado">
+<h2 id="s-10-emocao-estado-e-distancia"><span class="n">10</span>Emoção, estado e distância</h2>
+<p>Emoção não é inimiga da decisão. Ela informa o que importa para você. O problema é a emoção de outro assunto vazar para esta escolha, ou um estado passageiro decidir algo permanente.</p>
+<h3 id="s-estados-em-que-nao-se-decide-nada-grande">Estados em que não se decide nada grande</h3>
+<div class="rolar"><table>
+<tr><th>Estado</th><th>Tendência</th><th>Regra</th></tr>
+<tr><td>Raiva</td><td>Mais certeza, mais risco, mais culpa nos outros</td><td>Escrever a resposta e enviar só no dia seguinte</td></tr>
+<tr><td>Medo e ansiedade</td><td>Superestimar risco, fugir</td><td>Pôr número na chance e descrever o pior cenário realista</td></tr>
+<tr><td>Euforia</td><td>Subestimar risco, prometer demais</td><td>Não assinar nem prometer no mesmo dia</td></tr>
+<tr><td>Tristeza</td><td>Buscar alívio imediato, aceitar menos</td><td>Adiar compras e mudanças grandes</td></tr>
+<tr><td>Cansaço e sono ruim</td><td>Atalhos, opção padrão, impulsividade</td><td>Decisões de peso pela manhã e descansado</td></tr>
+<tr><td>Fome, pressa, álcool</td><td>Foco estreito no imediato</td><td>Resolver o estado primeiro</td></tr>
+</table></div>
+<h3 id="s-tecnicas-de-distancia">Técnicas de distância</h3>
+<ul>
+  <li><strong>Conselho a um amigo.</strong> O que você diria a um amigo na mesma situação? Pesquisas sobre o tema mostram que as pessoas raciocinam com mais equilíbrio sobre o problema dos outros do que sobre o próprio, e que tomar distância reduz essa diferença.</li>
+  <li><strong>Terceira pessoa.</strong> Escreva o dilema usando o seu nome: "A Ana está em dúvida entre...". O texto sai mais frio.</li>
+  <li><strong>10-10-10.</strong> Como vou me sentir com isso daqui a 10 minutos, 10 meses e 10 anos?</li>
+  <li><strong>Regra das 24 horas.</strong> Para qualquer decisão tomada sob emoção forte, uma noite de sono antes de executar.</li>
+  <li><strong>Sucessor.</strong> Se alguém competente assumisse o seu lugar hoje, sem história com o assunto, o que faria?</li>
+</ul>
+<h3 id="s-use-a-emocao-como-dado">Use a emoção como dado</h3>
+<p>Depois da análise, jogue uma moeda para as duas finalistas e observe a reação ao resultado. Alívio ou decepção revela uma preferência que a planilha não capturou. Você não precisa obedecer à moeda. Precisa ouvir a reação e perguntar de onde ela vem.</p>
+</section>
+
+<section id="premortem">
+<h2 id="s-11-pre-mortem-e-teste-de-estresse"><span class="n">11</span>Pré-mortem e teste de estresse</h2>
+<p>O pré-mortem, proposto por Gary Klein, inverte a análise de risco. Em vez de perguntar o que pode dar errado, você assume que já deu.</p>
+<h3 id="s-passo-a-passo">Passo a passo</h3>
+<ol>
+  <li><strong>Cenário.</strong> "Estamos um ano à frente. A decisão foi um fracasso completo."</li>
+  <li><strong>Escrita individual.</strong> Cada pessoa escreve em silêncio, por cinco minutos, todas as causas do fracasso.</li>
+  <li><strong>Rodada.</strong> Cada um lê uma causa por vez até esgotar as listas, sem debate.</li>
+  <li><strong>Seleção.</strong> Marque as causas mais prováveis e as mais graves.</li>
+  <li><strong>Ajuste.</strong> Para cada uma, uma prevenção, um sinal de alerta precoce ou um plano de contingência.</li>
+</ol>
+<p>A base é um experimento de 1989: imaginar que o evento já aconteceu levou as pessoas a gerar cerca de 30% mais razões do que imaginar que ele poderia acontecer. O estudo contou razões e não avaliou a qualidade delas, e as comparações diretas do pré-mortem com outras técnicas ainda são poucas. O ganho mais seguro é social: a técnica dá permissão para falar das dúvidas que todos tinham e ninguém dizia.</p>
+<h3 id="s-outros-testes">Outros testes</h3>
+<ul>
+  <li><strong>Pré-desfile.</strong> O inverso: deu muito certo. O que precisou acontecer? Essas condições estão no plano?</li>
+  <li><strong>Advogado contrário.</strong> Uma pessoa recebe a tarefa de montar o melhor caso contra a decisão. O papel protege quem discorda.</li>
+  <li><strong>Três cenários.</strong> Descreva o ruim plausível, o esperado e o bom plausível, com probabilidades. Se o ruim é insuportável, a decisão muda ou ganha proteção.</li>
+  <li><strong>Teste da manchete.</strong> Você ficaria tranquilo se a decisão e os motivos fossem publicados?</li>
+  <li><strong>Suposição crítica.</strong> Qual é a única suposição que, se for falsa, derruba tudo? Teste essa primeiro.</li>
+</ul>
+</section>
+
+<section id="grupo">
+<h2 id="s-12-decidir-em-grupo"><span class="n">12</span>Decidir em grupo</h2>
+<p>Grupos somam informação quando as opiniões chegam independentes e amplificam erro quando uma opinião contamina as outras. A ordem dos passos define qual dos dois acontece.</p>
+<ol>
+  <li><strong>Material antes.</strong> Todos leem o mesmo documento curto antes da reunião.</li>
+  <li><strong>Voto escrito antes da fala.</strong> Cada um registra posição, número e confiança antes de ouvir os outros.</li>
+  <li><strong>Quem tem mais poder fala por último.</strong> A opinião do chefe dita primeiro vira a opinião do grupo.</li>
+  <li><strong>Discordância com dono.</strong> Alguém é designado para defender a alternativa.</li>
+  <li><strong>Separar ideia de autor.</strong> Critica-se a proposta, nunca a pessoa.</li>
+  <li><strong>Um responsável.</strong> O grupo informa e uma pessoa decide e responde pelo resultado. Consenso total costuma produzir a opção que ninguém rejeita e ninguém defende.</li>
+  <li><strong>Registro.</strong> Decisão, motivos, alternativas descartadas, previsão e data de revisão.</li>
+</ol>
+<h3 id="s-pedir-conselho-direito">Pedir conselho direito</h3>
+<ul>
+  <li><strong>Descreva a situação sem revelar sua inclinação.</strong> Quem sabe o que você prefere tende a concordar.</li>
+  <li><strong>Pergunte a quem já viveu o desfecho,</strong> não a quem está na mesma dúvida.</li>
+  <li><strong>Peça a taxa de base.</strong> "Dos casos que você viu, quantos deram certo?" vale mais do que "o que você acha?".</li>
+  <li><strong>Procure pelo menos uma pessoa que provavelmente discorda.</strong></li>
+</ul>
+</section>
+
+<section id="depois">
+<h2 id="s-13-depois-da-decisao"><span class="n">13</span>Depois da decisão</h2>
+<h3 id="s-diario-de-decisao">Diário de decisão</h3>
+<p>Para cada decisão de peso, registre no momento em que decide, antes de qualquer resultado:</p>
+<ol>
+  <li>Data e a decisão em uma frase.</li>
+  <li>Opções consideradas e por que as outras foram descartadas.</li>
+  <li>O que espero que aconteça, com probabilidade e prazo.</li>
+  <li>O que me faria mudar de ideia.</li>
+  <li>Como estou me sentindo física e emocionalmente.</li>
+  <li>Data de revisão.</li>
+</ol>
+<p>O diário é a única defesa real contra o viés de retrospectiva, porque a memória reescreve o que você pensava. Não há ensaios mostrando que o diário melhora resultados; ele é recomendado por quem estuda julgamento porque fornece o retorno que falta nas decisões da vida.</p>
+<h3 id="s-a-revisao-em-quatro-quadrantes">A revisão em quatro quadrantes</h3>
+<div class="rolar"><table>
+<tr><th></th><th>Resultado bom</th><th>Resultado ruim</th></tr>
+<tr><td><strong>Processo bom</strong></td><td>Mérito. Repita</td><td>Azar. Repita mesmo assim</td></tr>
+<tr><td><strong>Processo ruim</strong></td><td>Sorte. Não repita</td><td>Erro. Corrija o processo</td></tr>
+</table></div>
+<p>As lições mais valiosas estão nos dois quadrantes desconfortáveis: admitir a sorte e manter um bom processo depois de um azar.</p>
+<h3 id="s-placar-de-calibragem">Placar de calibragem</h3>
+<ul>
+  <li><strong>Anote previsões com número.</strong> "80%: entrego até dia 30." "60%: o cliente renova."</li>
+  <li><strong>Confira em lote.</strong> De todas as vezes em que você disse 80%, quantas aconteceram? Calibrado é quem acerta perto de 8 em 10.</li>
+  <li><strong>Ajuste.</strong> Se os seus "90%" acontecem 70% das vezes, passe a dizer 70% quando sentir 90%.</li>
+</ul>
+<h3 id="s-viver-com-a-escolha">Viver com a escolha</h3>
+<ul>
+  <li><strong>Feche a porta.</strong> Depois de decidir algo irreversível, pare de comparar. Continuar pesquisando alternativas só reduz a satisfação.</li>
+  <li><strong>Execute bem.</strong> Em muitas escolhas, a qualidade da execução pesa mais do que a diferença entre as opções.</li>
+  <li><strong>Revise na data marcada,</strong> e não a cada oscilação de humor.</li>
+</ul>
+</section>
+
+<section id="exercicios">
+<h2 id="s-14-exercicios-de-treino"><span class="n">14</span>Exercícios de treino</h2>
+<div class="ex"><span class="rot">Exercício 1 · Número em tudo</span>
+<p>Durante uma semana, toda vez que disser ou pensar "acho que", acrescente uma porcentagem. Anote cinco por dia e confira no fim da semana.</p>
+<p class="meta">Meta: 35 previsões anotadas e conferidas.</p></div>
+<div class="ex"><span class="rot">Exercício 2 · Faixas de 90%</span>
+<p>Faça o teste de calibragem da seção 15. Depois, crie o hábito no trabalho: toda estimativa de prazo sai como faixa de 90%, e você registra se o real caiu dentro.</p>
+<p class="meta">Meta: 9 de cada 10 valores reais dentro da faixa.</p></div>
+<div class="ex"><span class="rot">Exercício 3 · Fermi diário</span>
+<p>Uma estimativa por dia de algo que dá para conferir: quantos carros passam na sua rua por hora, quantas linhas tem um módulo, quanto pesa a compra do mês. Quebre em partes, estime e confira.</p>
+<p class="meta">Meta: errar por menos de um fator de 3 em 8 de 10 tentativas.</p></div>
+<div class="ex"><span class="rot">Exercício 4 · Visão de fora</span>
+<p>Pegue três projetos seus já concluídos. Compare o prazo previsto com o real e calcule o seu fator pessoal de atraso. Aplique esse fator à próxima estimativa.</p>
+<p class="meta">Meta: conhecer o próprio fator e usá-lo por um mês.</p></div>
+<div class="ex"><span class="rot">Exercício 5 · Considere o oposto</span>
+<p>Escolha uma opinião sua sobre trabalho ou tecnologia. Escreva em dez minutos o melhor argumento contrário, de modo que alguém do outro lado dissesse "é isso mesmo".</p>
+<p class="meta">Meta: uma vez por semana. Sinal de progresso: mudar alguma probabilidade.</p></div>
+<div class="ex"><span class="rot">Exercício 6 · Três opções</span>
+<p>Nas próximas cinco decisões que chegarem em forma de "sim ou não", gere pelo menos mais duas alternativas antes de responder, usando as seis formas da seção 04.</p>
+<p class="meta">Meta: cinco decisões, quinze opções.</p></div>
+<div class="ex"><span class="rot">Exercício 7 · Pré-mortem solo</span>
+<p>Antes do próximo compromisso relevante, escreva por cinco minutos: "Deu errado. Por quê?". Escolha as duas causas mais prováveis e defina uma ação preventiva para cada.</p>
+<p class="meta">Meta: três pré-mortens no mês.</p></div>
+<div class="ex"><span class="rot">Exercício 8 · Bayes de cabeça</span>
+<p>Diante de uma notícia ou sinal ("o teste passou", "o candidato foi bem na entrevista"), faça as três perguntas da seção 06 e escreva o antes e o depois.</p>
+<p class="meta">Meta: dez atualizações escritas.</p></div>
+<div class="ex"><span class="rot">Exercício 9 · Autópsia sem culpa</span>
+<p>Escolha uma decisão antiga que deu errado e outra que deu certo. Classifique cada uma nos quatro quadrantes usando só o que você sabia na época.</p>
+<p class="meta">Meta: encontrar pelo menos um caso de sorte e um de azar.</p></div>
+<div class="ex"><span class="rot">Exercício 10 · Diário por 30 dias</span>
+<p>Registre toda decisão de peso médio ou alto com os seis campos da seção 13. Revise na data marcada.</p>
+<p class="meta">Meta: oito registros e oito revisões.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-15-tres-ferramentas-interativas"><span class="n">15</span>Três ferramentas interativas</h2>
+
+<h3 id="s-teste-de-calibragem">Teste de calibragem</h3>
+<p>Para cada pergunta, informe um valor mínimo e um máximo de modo que você tenha 90% de certeza de que a resposta está entre os dois. Não pesquise. O objetivo é medir a largura das suas faixas, e não o seu conhecimento.</p>
+<div class="treino">
+  <div id="c-lista"></div>
+  <div class="linha"><button id="c-conf" type="button">Conferir</button><button id="c-limpar" class="sec" type="button">Limpar</button></div>
+  <p id="c-saida" class="saida" aria-live="polite">Dez perguntas. Calibrado significa acertar cerca de 9.</p>
+</div>
+
+<h3 id="s-calculadora-de-evidencia">Calculadora de evidência</h3>
+<p>Converte as três perguntas de Bayes em contagens de casos. Serve para exame, alerta de monitoramento, teste automatizado, entrevista ou qualquer sinal imperfeito.</p>
+<div class="treino">
+  <div class="linha"><label for="b-base">Frequência de base: em quantos % dos casos a hipótese é verdadeira?</label><input id="b-base" type="number" min="0" max="100" step="0.1" value="1" inputmode="decimal"></div>
+  <div class="linha"><label for="b-sens">Quando é verdadeira, o sinal aparece em quantos %?</label><input id="b-sens" type="number" min="0" max="100" step="0.1" value="80" inputmode="decimal"></div>
+  <div class="linha"><label for="b-fp">Quando é falsa, o sinal aparece mesmo assim em quantos %?</label><input id="b-fp" type="number" min="0" max="100" step="0.1" value="9.6" inputmode="decimal"></div>
+  <div class="linha"><button id="b-calc" type="button">Calcular</button></div>
+  <p id="b-saida" class="saida" aria-live="polite"></p>
+</div>
+
+<h3 id="s-matriz-de-decisao-ponderada">Matriz de decisão ponderada</h3>
+<p>Dê nome às opções e aos critérios, peso de 1 a 5 a cada critério e nota de 0 a 10 a cada opção. Defina critérios e pesos antes de dar as notas. Linhas sem peso são ignoradas.</p>
+<div class="treino">
+  <div class="rolar"><table id="m-tabela" class="mz"></table></div>
+  <div class="linha"><button id="m-calc" type="button">Calcular</button></div>
+  <p id="m-saida" class="saida" aria-live="polite">A matriz organiza o julgamento. Se o resultado incomodar, descubra qual critério ficou de fora.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-16-plano-de-6-semanas"><span class="n">16</span>Plano de 6 semanas</h2>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>Foco</th><th>Prática diária (10 a 20 min)</th><th>Entrega</th></tr>
+<tr><td>1</td><td>Números</td><td>Exercício 1: porcentagem em cinco previsões por dia. Teste de calibragem no primeiro dia</td><td>35 previsões conferidas e a nota inicial de calibragem</td></tr>
+<tr><td>2</td><td>Visão de fora e Fermi</td><td>Exercícios 3 e 4. Toda estimativa de prazo com faixa de 90%</td><td>Seu fator pessoal de atraso</td></tr>
+<tr><td>3</td><td>Opções e moldura</td><td>Exercício 6. Classificar cada decisão do dia na tabela da seção 03</td><td>Cinco decisões com três opções cada</td></tr>
+<tr><td>4</td><td>Evidência e oposto</td><td>Exercícios 5 e 8. Uma atualização escrita por dia</td><td>Dez atualizações e um argumento contrário completo</td></tr>
+<tr><td>5</td><td>Risco e teste de estresse</td><td>Exercício 7. Valor esperado e três cenários em uma decisão real</td><td>Uma decisão de peso com pré-mortem e critério de saída</td></tr>
+<tr><td>6</td><td>Sistema</td><td>Exercícios 9 e 10. Montar a lista pessoal de verificação</td><td>Diário ativo, lista de sete itens e segunda nota de calibragem</td></tr>
+</table></div>
+<p>Depois da sexta semana, o sistema se mantém com três hábitos: número em toda previsão, diário para decisões de peso e revisão mensal de trinta minutos.</p>
+</section>
+
+<section id="niveis">
+<h2 id="s-17-niveis"><span class="n">17</span>Níveis</h2>
+<div class="rolar"><table>
+<tr><th>Nível</th><th>Como decide</th><th>Marcas observáveis</th></tr>
+<tr><td>1 · Reativo</td><td>Pela primeira impressão e pelo humor do dia</td><td>Julga pelo resultado; não lembra o que pensava antes</td></tr>
+<tr><td>2 · Consciente</td><td>Conhece os vieses, usa prós e contras</td><td>Às vezes adia de propósito; pede opinião, mas de quem concorda</td></tr>
+<tr><td>3 · Metódico</td><td>Classifica a decisão, gera três opções, usa números</td><td>Diário ativo; faixas de 90% acertam 6 a 7 em 10</td></tr>
+<tr><td>4 · Calibrado</td><td>Visão de fora por padrão, atualiza em passos pequenos, faz pré-mortem</td><td>Faixas acertam 8 a 9 em 10; tem critério de saída escrito; procura quem discorda</td></tr>
+<tr><td>5 · Fora da curva</td><td>Processo automático, regras para o recorrente, energia concentrada nas poucas decisões que importam</td><td>Histórico de previsões medido por anos; muda de ideia em público sem custo; melhora as decisões do grupo</td></tr>
+</table></div>
+</section>
+
+<section id="vida">
+<h2 id="s-18-decisoes-da-vida-real"><span class="n">18</span>Decisões da vida real</h2>
+<h3 id="s-carreira-e-trabalho">Carreira e trabalho</h3>
+<ul>
+  <li><strong>Compare trajetórias.</strong> Onde cada opção coloca você em três anos em aprendizado, rede de contatos e novas opções?</li>
+  <li><strong>Teste antes.</strong> Projeto paralelo, conversa com três pessoas que estão no cargo, período de experiência.</li>
+  <li><strong>Peso para o chefe direto e para a equipe.</strong> Eles definem o dia a dia mais do que a marca da empresa.</li>
+</ul>
+<h3 id="s-decisoes-tecnicas">Decisões técnicas</h3>
+<ul>
+  <li><strong>Reversibilidade manda.</strong> Escolha de biblioteca interna se troca. Formato de dados, contrato de API pública e esquema de banco em produção custam caro para reverter e merecem pré-mortem.</li>
+  <li><strong>Registro de decisão de arquitetura.</strong> Contexto, opções, decisão, consequências. É o diário de decisão da equipe.</li>
+  <li><strong>Migração em fatias.</strong> Uma fatia pequena de ponta a ponta compra informação real sobre prazo antes do compromisso total.</li>
+  <li><strong>Estimativa pela referência.</strong> Quanto levaram as últimas três tarefas parecidas, e não quanto esta "deveria" levar.</li>
+</ul>
+<h3 id="s-dinheiro">Dinheiro</h3>
+<ul>
+  <li><strong>Regras antes do caso.</strong> Defina com antecedência percentual de reserva, limite por compra e o que nunca fazer (avalizar, investir no que não entende).</li>
+  <li><strong>Espera proporcional.</strong> Um dia para compra média, uma semana para grande, um mês para muito grande.</li>
+  <li><strong>Pense no custo por uso</strong> e no que mais aquele dinheiro compraria.</li>
+  <li><strong>Desconfie de urgência.</strong> Pressão para decidir agora é sinal para não decidir agora.</li>
+</ul>
+<h3 id="s-relacoes">Relações</h3>
+<ul>
+  <li><strong>Padrão vale mais que episódio.</strong> Olhe os últimos seis meses, e não a última briga nem o último dia bom.</li>
+  <li><strong>Decisões irreversíveis nunca no pico da emoção.</strong></li>
+  <li><strong>Pergunte em vez de supor.</strong> Muita decisão ruim nasce de uma suposição sobre o que o outro quer que nunca foi conferida.</li>
+</ul>
+<h3 id="s-saude">Saúde</h3>
+<ul>
+  <li><strong>Peça números absolutos.</strong> "De cada 100 pessoas como eu, quantas melhoram com e sem o tratamento? Quantas têm efeito colateral?"</li>
+  <li><strong>Pergunte as alternativas,</strong> incluindo esperar e observar.</li>
+  <li><strong>Segunda opinião</strong> em procedimentos grandes e eletivos.</li>
+</ul>
+<h3 id="s-sob-pressao-de-tempo">Sob pressão de tempo</h3>
+<p>Quando há segundos, não há método. Há preparo. Decida antes as regras para as situações previsíveis ("se o serviço cair, primeiro reverto, depois investigo") e, na hora, siga a regra.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-19-erros-e-mitos"><span class="n">19</span>Erros e mitos</h2>
+<div class="rolar"><table>
+<tr><th>Erro ou mito</th><th>O que acontece de fato</th><th>Correção</th></tr>
+<tr><td>"Confie sempre na intuição"</td><td>Vale em ambiente regular com muita prática e retorno; fora disso é palpite com confiança</td><td>Perguntar se as três condições da seção 01 estão presentes</td></tr>
+<tr><td>"Mais informação é sempre melhor"</td><td>Depois de certo ponto, cresce a confiança e não a precisão</td><td>Definir antes quais informações mudariam a decisão</td></tr>
+<tr><td>"Lista de prós e contras resolve"</td><td>Sem pesos e sem opções extras, ela só justifica a favorita</td><td>Critérios com peso, definidos antes, e pelo menos três opções</td></tr>
+<tr><td>"Deu certo, então foi boa decisão"</td><td>Resultado mistura qualidade e sorte</td><td>Revisão em quatro quadrantes</td></tr>
+<tr><td>"Especialista confiante sabe"</td><td>Confiança e acerto andam separados em terrenos imprevisíveis</td><td>Pedir histórico de acertos e taxa de base</td></tr>
+<tr><td>"Opções demais sempre paralisam"</td><td>O efeito existe em algumas condições e some em outras; as meta-análises divergem</td><td>Filtrar por critérios mínimos em vez de temer a quantidade</td></tr>
+<tr><td>"Força de vontade para decidir acaba ao longo do dia"</td><td>Os estudos famosos sobre esgotamento e sobre juízes cansados foram contestados</td><td>Mesmo assim, proteger sono e não decidir exausto</td></tr>
+<tr><td>"Conhecer vieses me protege"</td><td>O ponto cego permanece</td><td>Procedimento externo: lista, registro, pessoa que discorda</td></tr>
+<tr><td>Análise sem fim</td><td>Adiar mantém o estado atual e custa oportunidades</td><td>Prazo para decidir e regra dos 70%</td></tr>
+<tr><td>Decidir só entre "sim" e "não"</td><td>Opções melhores ficam invisíveis</td><td>Teste do sumiço e versão pequena</td></tr>
+<tr><td>Mudar o critério de saída no meio</td><td>Custo afundado disfarçado de persistência</td><td>Critério escrito antes e revisado só na data marcada</td></tr>
+<tr><td>Método pesado para tudo</td><td>Cansaço e abandono do método</td><td>Classificar primeiro; regras para o que é pequeno</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-20-protocolo-de-bolso"><span class="n">20</span>Protocolo de bolso</h2>
+<h3 id="s-para-decisoes-de-peso-alto-30-a-90-minutos">Para decisões de peso alto (30 a 90 minutos)</h3>
+<ol>
+  <li><strong>Frase.</strong> Qual é a decisão e qual é o objetivo por trás?</li>
+  <li><strong>Classe.</strong> É reversível? Qual o prazo para decidir?</li>
+  <li><strong>Critérios.</strong> De três a seis, com peso, antes das opções.</li>
+  <li><strong>Opções.</strong> Pelo menos três, incluindo uma versão pequena.</li>
+  <li><strong>Visão de fora.</strong> O que costuma acontecer em casos assim?</li>
+  <li><strong>Números.</strong> Probabilidade e faixa para os desfechos principais; três cenários.</li>
+  <li><strong>Oposto.</strong> O que eu veria se estivesse errado? Quem discorda?</li>
+  <li><strong>Pré-mortem.</strong> Deu errado: por quê? Prevenção e sinal de alerta.</li>
+  <li><strong>Estado.</strong> Estou descansado e calmo? Se não, uma noite de sono.</li>
+  <li><strong>Registro.</strong> Diário com previsão, critério de saída e data de revisão.</li>
+</ol>
+<h3 id="s-para-decisoes-medias-2-minutos">Para decisões médias (2 minutos)</h3>
+<ul>
+  <li>O que eu diria a um amigo?</li>
+  <li>Qual é a terceira opção?</li>
+  <li>Qual o pior desfecho realista, e eu aguento?</li>
+  <li>Se eu começasse hoje do zero, escolheria isto?</li>
+</ul>
+<h3 id="s-para-decisoes-pequenas">Para decisões pequenas</h3>
+<p>Regra fixa ou primeira opção que atende ao mínimo. Sem revisão.</p>
+<h3 id="s-sinais-de-alerta-para-parar-e-pensar">Sinais de alerta para parar e pensar</h3>
+<ul>
+  <li>Alguém pressiona por resposta imediata.</li>
+  <li>Você sente certeza total sobre algo que nunca fez.</li>
+  <li>Só existe uma opção na mesa.</li>
+  <li>Todos concordam rápido demais.</li>
+  <li>Você está procurando argumentos, e não informação.</li>
+  <li>O principal motivo para continuar é o que já foi gasto.</li>
+</ul>
+</section>
+
+<section id="fontes">
+<h2 id="s-21-fontes-e-recursos"><span class="n">21</span>Fontes e recursos</h2>
+<h3 id="s-estudos-citados">Estudos citados</h3>
+<ul>
+  <li>Grove, Zald, Lebow, Snitz e Nelson (2000). <em>Clinical versus mechanical prediction: a meta-analysis.</em> Psychological Assessment. 136 estudos.</li>
+  <li>Morewedge e colegas (2015). <em>Debiasing decisions: improved decision making with a single training intervention.</em> Policy Insights from the Behavioral and Brain Sciences.</li>
+  <li>Sellier, Scopelliti e Morewedge (2019). Experimento de campo com 290 estudantes de pós-graduação em negócios sobre treino contra o viés de confirmação.</li>
+  <li>Mellers e colegas (2014). <em>Psychological strategies for winning a geopolitical forecasting tournament.</em> Psychological Science. Reanálise crítica publicada na mesma revista em 2024.</li>
+  <li>Haynes e colegas (2009). <em>A surgical safety checklist to reduce morbidity and mortality in a global population.</em> New England Journal of Medicine.</li>
+  <li>Hoffrage e Gigerenzer (1998) e Hoffrage, Lindsey, Hertwig e Gigerenzer (2000). Frequências naturais e raciocínio diagnóstico.</li>
+  <li>Mitchell, Russo e Pennington (1989). <em>Back to the future: temporal perspective in the explanation of events.</em> Journal of Behavioral Decision Making.</li>
+  <li>Klein (2007). <em>Performing a project premortem.</em> Harvard Business Review.</li>
+  <li>Levitt (2021). <em>Heads or tails: the impact of a coin toss on major life decisions and subsequent happiness.</em> Review of Economic Studies.</li>
+  <li>Kahneman e Klein (2009). <em>Conditions for intuitive expertise: a failure to disagree.</em> American Psychologist.</li>
+  <li>Outros trabalhos mencionados sem números: Buehler, Griffin e Ross (falácia do planejamento); Lord, Lepper e Preston (considerar o oposto); Grossmann e Kross (distância e sabedoria); Gilovich e Medvec (arrependimento); Herzog e Hertwig (média de estimativas próprias); Dawes (modelos lineares simples); Schwartz (maximizadores).</li>
+</ul>
+<h3 id="s-livros">Livros</h3>
+<ul>
+  <li>Daniel Kahneman, <em>Rápido e Devagar</em>. A base. Alguns estudos de pré-ativação citados no livro não se replicaram, como o próprio autor reconheceu.</li>
+  <li>Kahneman, Sibony e Sunstein, <em>Ruído</em>. Higiene de decisão.</li>
+  <li>Philip Tetlock e Dan Gardner, <em>Superprevisões</em>. Como pensam os melhores previsores.</li>
+  <li>Annie Duke, <em>Pensar em Apostas</em> e <em>How to Decide</em>. Processo e resultado, diário de decisão.</li>
+  <li>Chip e Dan Heath, <em>Decisive</em> (em português, <em>Gente que Resolve</em>). Ampliar opções, testar suposições, tomar distância.</li>
+  <li>Gerd Gigerenzer, <em>Risk Savvy</em> (em português, <em>Preparados para o Risco</em>). Frequências naturais e regras simples.</li>
+  <li>Atul Gawande, <em>Checklist</em>. Listas de verificação.</li>
+  <li>Douglas Hubbard, <em>How to Measure Anything</em>. Calibragem e estimativa.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Manual de estudo. As faixas de nível, as metas dos exercícios, o plano de seis semanas, as regras de tempo (70%, 24 horas, esperas para compras) e a escala de palavras para probabilidades são referências práticas do autor deste guia, e não resultados de estudos. Não substitui orientação profissional em finanças, saúde ou direito.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function num(v){if(v===null||v===undefined){return NaN;}v=String(v).replace(",",".").trim();if(v===""){return NaN;}return parseFloat(v);}
+  function fmt(n,d){return n.toLocaleString("pt-BR",{maximumFractionDigits:d===undefined?0:d});}
+
+  /* Calibragem */
+  var Q=[
+    ["Ano da queda de Constantinopla",1453,""],
+    ["Altura do monte Everest, em metros",8849," m"],
+    ["Distância média da Terra à Lua, em quilômetros",384400," km"],
+    ["Número de ossos no corpo de um adulto",206,""],
+    ["Ano da Proclamação da República no Brasil",1889,""],
+    ["Diâmetro médio da Terra, em quilômetros",12742," km"],
+    ["Número de teclas de um piano padrão",88,""],
+    ["Ano de publicação de A Origem das Espécies, de Darwin",1859,""],
+    ["Área do Brasil, em milhares de quilômetros quadrados",8510," mil km²"],
+    ["Ano da morte de Mozart",1791,""]
+  ];
+  var lista=el("c-lista"), cs=el("c-saida"), campos=[];
+  Q.forEach(function(q,i){
+    var bloco=cria("div",null,"cq");
+    bloco.appendChild(cria("p",(i+1)+". "+q[0],"cq-p"));
+    var linha=cria("div",null,"cq-l");
+    var a=cria("input"); a.type="number"; a.inputMode="decimal"; a.placeholder="mínimo"; a.setAttribute("aria-label","Mínimo da pergunta "+(i+1));
+    var b=cria("input"); b.type="number"; b.inputMode="decimal"; b.placeholder="máximo"; b.setAttribute("aria-label","Máximo da pergunta "+(i+1));
+    var r=cria("span","","cq-r");
+    linha.appendChild(a); linha.appendChild(b); bloco.appendChild(linha); bloco.appendChild(r);
+    lista.appendChild(bloco); campos.push([a,b,r]);
+  });
+  el("c-conf").addEventListener("click",function(){
+    var falta=false, vals=[];
+    campos.forEach(function(c){var lo=num(c[0].value),hi=num(c[1].value);if(isNaN(lo)||isNaN(hi)){falta=true;}vals.push([lo,hi]);});
+    if(falta){cs.textContent="Preencha mínimo e máximo das dez perguntas antes de conferir.";return;}
+    var ac=0;
+    campos.forEach(function(c,i){
+      var lo=Math.min(vals[i][0],vals[i][1]), hi=Math.max(vals[i][0],vals[i][1]), v=Q[i][1], ok=(v>=lo&&v<=hi);
+      if(ok){ac++;}
+      c[2].textContent=(ok?"Dentro. ":"Fora. ")+"Resposta: "+fmt(v)+Q[i][2];
+      c[2].className="cq-r "+(ok?"ok":"no");
+    });
+    var t="Você acertou "+ac+" de 10. ";
+    if(ac>=9){t+="Dentro do esperado para faixas de 90%. Se as faixas ficaram enormes, o próximo passo é estreitá-las sem perder acertos.";}
+    else if(ac>=7){t+="Leve excesso de confiança: suas faixas de 90% funcionaram como faixas de "+(ac*10)+"%. Alargue um pouco.";}
+    else{t+="Excesso de confiança claro, o padrão mais comum: suas faixas de 90% funcionaram como faixas de "+(ac*10)+"%. Na prática, alargue bastante as estimativas quando sentir 90% de certeza.";}
+    t+=" Dez perguntas são uma amostra pequena; repita com outras perguntas e com previsões reais.";
+    cs.textContent=t;
+  });
+  el("c-limpar").addEventListener("click",function(){
+    campos.forEach(function(c){c[0].value="";c[1].value="";c[2].textContent="";c[2].className="cq-r";});
+    cs.textContent="Dez perguntas. Calibrado significa acertar cerca de 9.";
+  });
+
+  /* Bayes */
+  var bs=el("b-saida");
+  function bayes(){
+    var b=num(el("b-base").value), s=num(el("b-sens").value), f=num(el("b-fp").value);
+    if(isNaN(b)||isNaN(s)||isNaN(f)||b<0||b>100||s<0||s>100||f<0||f>100){bs.textContent="Informe três porcentagens entre 0 e 100.";return;}
+    var N=10000, v=N*b/100, nv=N-v, pv=v*s/100, pf=nv*f/100, tot=pv+pf;
+    if(tot<=0){bs.textContent="Com esses números o sinal nunca aparece, então não há o que calcular.";return;}
+    var p=100*pv/tot;
+    var t="De cada "+fmt(N)+" casos, "+fmt(v,1)+" são verdadeiros e "+fmt(nv,1)+" são falsos. O sinal aparece em "+fmt(pv,1)+" dos verdadeiros e em "+fmt(pf,1)+" dos falsos. Quando o sinal aparece, a chance de a hipótese ser verdadeira é "+fmt(pv,1)+" em "+fmt(tot,1)+", ou "+fmt(p,1)+"%. Antes do sinal era "+fmt(b,1)+"%. ";
+    if(f>0){var rz=s/f; t+="Força da evidência: o sinal é "+fmt(rz,1)+" vezes mais frequente quando a hipótese é verdadeira. "+(rz<2?"É evidência fraca.":rz<10?"É evidência moderada.":"É evidência forte.");}
+    else{t+="Sem falsos alarmes, o sinal é conclusivo.";}
+    bs.textContent=t;
+  }
+  el("b-calc").addEventListener("click",bayes);
+  bayes();
+
+  /* Matriz */
+  var tb=el("m-tabela"), ms=el("m-saida"), NO=3, NC=4, nomes=[], crit=[];
+  var padO=["Opção A","Opção B","Opção C"], padC=["Critério 1","Critério 2","Critério 3","Critério 4"];
+  function campo(tipo,val,rot,min,max){var i=cria("input");i.type=tipo;if(val!==""){i.value=val;}i.setAttribute("aria-label",rot);if(tipo==="number"){i.min=min;i.max=max;i.inputMode="decimal";}return i;}
+  var cab=cria("tr"); cab.appendChild(cria("th","Critério")); cab.appendChild(cria("th","Peso"));
+  for(var o=0;o<NO;o++){var th=cria("th"); var n=campo("text",padO[o],"Nome da opção "+(o+1)); th.appendChild(n); nomes.push(n); cab.appendChild(th);}
+  tb.appendChild(cab);
+  for(var c=0;c<NC;c++){
+    var tr=cria("tr"), td=cria("td"), nc=campo("text",padC[c],"Nome do critério "+(c+1)); td.appendChild(nc); tr.appendChild(td);
+    var tp=cria("td"), pw=campo("number","","Peso do critério "+(c+1),1,5); tp.appendChild(pw); tr.appendChild(tp);
+    var notas=[];
+    for(var k=0;k<NO;k++){var tn=cria("td"), nt=campo("number","","Nota da opção "+(k+1)+" no critério "+(c+1),0,10); tn.appendChild(nt); tr.appendChild(tn); notas.push(nt);}
+    crit.push([nc,pw,notas]); tb.appendChild(tr);
+  }
+  el("m-calc").addEventListener("click",function(){
+    var soma=[0,0,0], pesos=0, usados=0, erro="";
+    crit.forEach(function(r){
+      var w=num(r[1].value); if(isNaN(w)){return;}
+      if(w<1||w>5){erro="Pesos vão de 1 a 5.";return;}
+      var linha=[];
+      for(var k=0;k<NO;k++){var x=num(r[2][k].value); if(isNaN(x)||x<0||x>10){erro="Em cada critério com peso, dê nota de 0 a 10 às três opções.";return;} linha.push(x);}
+      for(var j=0;j<NO;j++){soma[j]+=w*linha[j];}
+      pesos+=w; usados++;
+    });
+    if(erro){ms.textContent=erro;return;}
+    if(usados<2){ms.textContent="Preencha pelo menos dois critérios com peso e notas.";return;}
+    var res=[]; for(var j=0;j<NO;j++){res.push([nomes[j].value.trim()||padO[j], soma[j]/pesos]);}
+    res.sort(function(a,b){return b[1]-a[1];});
+    var t=res.map(function(r,i){return (i+1)+"º "+r[0]+": "+fmt(r[1],1);}).join(" · ")+". ";
+    if(res[0][1]-res[1][1]<0.5){t+="As duas primeiras estão em empate técnico. Decida pelo critério de maior peso, pela reversibilidade ou por um teste pequeno.";}
+    else{t+="Antes de aceitar, mude os pesos que você tem menos certeza e veja se a ordem se mantém.";}
+    ms.textContent=t;
+  });
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#eda81c" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/filosofia/" style="--c:#1b3d91;--t:#ffffff;--f:#f2c94c"><b style="font-family:l-corg7">Compêndio de filosofia</b><span>360 pensadores, 81 correntes, paradoxos, lógica e um glossário para consultar.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="31" cy="46" r="21" stroke-width="6"/><circle class="c" cx="69" cy="46" r="21" stroke-width="6"/><circle class="b" cx="31" cy="46" r="9"/><circle class="b" cx="69" cy="46" r="9"/><path class="b" d="M50 56L43 68L50 82L57 68z"/><path class="c" d="M8 14C20 20 38 18 50 28C62 18 80 20 92 14" stroke-width="6"/></svg></a><a class="l" href="/biblioteca/tempo/" style="--c:#f6f4ee;--t:#121212;--f:#d1121b"><b style="font-family:l-inss4">O que é o tempo</b><span>Relógios, calendários, física e fusos, do tempo de Planck ao fim das estrelas.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="d" d="M50 9A41 41 0 1 1 10.6 38.7" stroke-width="6"/><path class="c" d="M50 19A31 31 0 1 1 32.7 75.7" stroke-width="6"/><path class="c" d="M50 29A21 21 0 0 1 66.5 62.9" stroke-width="6"/><circle class="c" cx="50" cy="50" r="41" stroke-width="1" opacity=".30"/><circle class="c" cx="50" cy="50" r="31" stroke-width="1" opacity=".30"/><circle class="c" cx="50" cy="50" r="21" stroke-width="1" opacity=".30"/><circle cx="50" cy="50" r="4"/></svg></a><p><a href="/biblioteca/#ideias">Ideias e perguntas</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

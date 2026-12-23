@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-greek-opsz-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-greek-opsz-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-greek-opsz-italic.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-greek-wght-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-greek-wght-normal.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Memória de Campeão</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Palácio da memória, sistema Major e treino, do primeiro item ao baralho."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/memoria/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/memoria/"><meta property="og:title" content="Memória de campeão"><meta property="og:description" content="Palácio da memória, sistema Major e treino, do primeiro item ao baralho."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/memoria.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(../fontes/titulos/l-atkhn8.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(../fontes/titulos/l-bes7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#4b46c0"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#aprender">Aprender</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Manual completo · ciência, técnica e treino</p>
+  <h1>Memória de Campeão</h1>
+  <p class="lead">Do funcionamento do cérebro ao baralho memorizado em menos de um minuto: tudo o que atletas de memória usam, na ordem em que você deve aprender.</p>
+</header>
+
+<nav class="indice" aria-label="Índice">
+  <h2 id="s-rota-de-estudo">Rota de estudo</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>A verdade antes de começar</a></li>
+    <li><a href="#ciencia"><span>01</span>Como a memória funciona</a></li>
+    <li><a href="#principios"><span>02</span>Os sete princípios</a></li>
+    <li><a href="#imagens"><span>03</span>Imagens e associações</a></li>
+    <li><a href="#palacio"><span>04</span>Palácio da memória</a></li>
+    <li><a href="#numeros"><span>05</span>Números: sistema Major</a></li>
+    <li><a href="#pao"><span>06</span>PAO e sistemas avançados</a></li>
+    <li><a href="#cartas"><span>07</span>Baralho</a></li>
+    <li><a href="#nomes"><span>08</span>Nomes, palavras e o resto</a></li>
+    <li><a href="#estudo"><span>09</span>Memória de longo prazo</a></li>
+    <li><a href="#treinador"><span>10</span>Treinador de dígitos</a></li>
+    <li><a href="#plano"><span>11</span>Plano de treino</a></li>
+    <li><a href="#niveis"><span>12</span>Níveis e recordes</a></li>
+    <li><a href="#competicao"><span>13</span>Competições</a></li>
+    <li><a href="#corpo"><span>14</span>Sono, corpo e foco</a></li>
+    <li><a href="#erros"><span>15</span>Erros e mitos</a></li>
+    <li><a href="#rotina"><span>16</span>Rotina diária</a></li>
+    <li><a href="#fontes"><span>17</span>Fontes e recursos</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>A verdade antes de começar</h2>
+<p>Nenhum texto transforma alguém em campeão só pela leitura. O que este manual entrega é o mapa completo. O resultado vem de aplicar o mapa todos os dias. A boa notícia é que a memória de atleta é habilidade treinada, e não dom.</p>
+<ul>
+  <li><strong>Campeões não nascem diferentes.</strong> Estudos de neuroimagem com os melhores atletas do mundo não acharam cérebros anatomicamente especiais nem QI fora do comum. Acharam pessoas que usam estratégias mnemônicas, principalmente o método dos lugares.</li>
+  <li><strong>Leigos melhoram rápido.</strong> Em um estudo publicado na <em>Neuron</em> em 2017, adultos sem experiência treinaram o método dos lugares por seis semanas, 30 minutos por dia. Eles partiram de 26 a 30 palavras lembradas em uma lista de 72 e mais que dobraram esse número. Quatro meses depois, sem treinar, o ganho continuava lá.</li>
+  <li><strong>O teto é alto.</strong> Nos anos 1980, um estudante comum conhecido como SF foi de 7 para cerca de 80 dígitos ouvidos uma única vez, após pouco mais de 200 horas de prática.</li>
+</ul>
+<div class="nota"><p><strong>O que esperar de verdade.</strong> Com 20 a 30 minutos diários: em uma semana você memoriza listas de 30 itens; em um mês, um baralho inteiro; em três meses, chega a tempos de competidor amador. Nível de campeonato nacional costuma pedir de um a três anos de treino consistente. Nível mundial pede mais, com uma a duas horas por dia.</p></div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-a-memoria-funciona"><span class="n">01</span>Como a memória funciona</h2>
+<p>Memória não é um arquivo. É um processo em três etapas, e cada técnica deste manual ataca uma delas.</p>
+<h3 id="s-as-tres-etapas">As três etapas</h3>
+<ol>
+  <li><strong>Codificação.</strong> A informação entra. Só entra bem o que recebeu atenção e ganhou significado. Quase todo "esquecimento" do dia a dia é falha aqui: o nome nunca foi gravado.</li>
+  <li><strong>Consolidação.</strong> O traço frágil se estabiliza ao longo de horas e dias, com o hipocampo "reensinando" o córtex, em boa parte durante o sono.</li>
+  <li><strong>Recuperação.</strong> Você reconstrói a lembrança a partir de pistas. Sem pista, a informação pode estar guardada e inacessível. Cada recuperação bem-sucedida fortalece o traço.</li>
+</ol>
+<h3 id="s-os-sistemas-de-memoria">Os sistemas de memória</h3>
+<div class="rolar"><table>
+<tr><th>Sistema</th><th>O que guarda</th><th>Limite</th></tr>
+<tr><td>Sensorial</td><td>Eco e imagem do que acabou de acontecer</td><td>Frações de segundo a poucos segundos</td></tr>
+<tr><td>De trabalho</td><td>O que você manipula agora</td><td>Cerca de 4 blocos (a estimativa clássica é 7 ± 2), por segundos</td></tr>
+<tr><td>Episódica</td><td>Eventos vividos, com lugar e tempo</td><td>Enorme, e muito sensível a imagens e locais</td></tr>
+<tr><td>Semântica</td><td>Fatos e conceitos</td><td>Enorme, cresce por conexão com o que já se sabe</td></tr>
+<tr><td>Procedural</td><td>Habilidades motoras e hábitos</td><td>Lenta para adquirir, quase não se perde</td></tr>
+</table></div>
+<p>A memória de trabalho é o gargalo. As mnemônicas contornam o gargalo de duas formas: <strong>agrupam</strong> (seis dígitos viram uma cena) e <strong>transferem</strong> o conteúdo direto para a memória episódica e espacial, que é vasta.</p>
+<h3 id="s-por-que-imagens-e-lugares-vencem">Por que imagens e lugares vencem</h3>
+<p>O cérebro humano evoluiu para lembrar onde fica a água, que caminho leva para casa e qual rosto é perigoso. O hipocampo tem células que mapeiam o espaço. Taxistas de Londres, que decoram milhares de ruas, apresentam o hipocampo posterior aumentado. O método dos lugares pega dados abstratos (dígitos, cartas, nomes) e os disfarça no formato que essa máquina antiga processa melhor: cenas concretas em lugares conhecidos.</p>
+<h3 id="s-leis-que-voce-vai-explorar">Leis que você vai explorar</h3>
+<ul>
+  <li><strong>Curva do esquecimento.</strong> Material sem sentido se perde depressa: mais da metade em cerca de uma hora, perto de dois terços em um dia. Cada revisão achata a curva.</li>
+  <li><strong>Efeito do teste.</strong> Tentar lembrar grava mais do que reler. Reler dá sensação de domínio e pouco resultado.</li>
+  <li><strong>Efeito do espaçamento.</strong> Quatro revisões espalhadas em semanas vencem dez revisões no mesmo dia.</li>
+  <li><strong>Profundidade de processamento.</strong> Quanto mais você elabora (por que, como, com o que se parece), mais forte o traço.</li>
+  <li><strong>Efeito de geração.</strong> O que você mesmo produz fica mais do que o que recebe pronto. Por isso suas imagens valem mais que as de qualquer lista.</li>
+  <li><strong>Efeito de isolamento.</strong> O estranho, o absurdo e o emocional se destacam.</li>
+  <li><strong>Primazia e recência.</strong> Início e fim de uma lista ficam; o meio some. O palácio elimina isso, porque cada item tem endereço próprio.</li>
+  <li><strong>Interferência.</strong> Conteúdos parecidos se confundem. A defesa é fazer imagens bem distintas e usar palácios diferentes.</li>
+  <li><strong>Dependência de pista e contexto.</strong> Lembrar é mais fácil com as mesmas pistas da gravação. O locus é uma pista que você carrega consigo.</li>
+  <li><strong>Reconsolidação.</strong> Cada lembrança reaberta pode ser reforçada ou distorcida. Revise conferindo com o original.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>Os sete princípios</h2>
+<p>Todas as técnicas são combinações destes sete. Se algo falhar, um deles foi violado.</p>
+<ol>
+  <li><strong>Atenção total.</strong> Sem foco não há codificação. Celular longe, uma tarefa por vez.</li>
+  <li><strong>Imagem concreta.</strong> Transforme tudo em algo que se vê, toca e ouve.</li>
+  <li><strong>Associação.</strong> Nada fica solto. O novo sempre se prende a algo que você já sabe.</li>
+  <li><strong>Lugar.</strong> Cada imagem tem um endereço fixo, em ordem.</li>
+  <li><strong>Exagero e emoção.</strong> Tamanho absurdo, movimento, humor, nojo, perigo.</li>
+  <li><strong>Recuperação ativa.</strong> Feche os olhos e puxe da cabeça antes de conferir.</li>
+  <li><strong>Revisão espaçada.</strong> Reveja em intervalos crescentes, pouco antes de esquecer.</li>
+</ol>
+</section>
+
+<section id="imagens">
+<h2 id="s-03-imagens-e-associacoes"><span class="n">03</span>Imagens e associações</h2>
+<p>Esta é a habilidade de base. Atletas rápidos não têm palácios melhores; têm imagens que aparecem instantaneamente.</p>
+<h3 id="s-receita-de-uma-imagem-que-gruda">Receita de uma imagem que gruda</h3>
+<ul>
+  <li><strong>Sentidos.</strong> Cor, peso, textura, cheiro, som. Um limão: amarelo, áspero, o ácido na boca.</li>
+  <li><strong>Exagero.</strong> Gigante, minúsculo, em quantidade absurda.</li>
+  <li><strong>Ação.</strong> A imagem faz alguma coisa ao lugar ou a outra imagem: esmaga, derrete, explode, morde.</li>
+  <li><strong>Você na cena.</strong> Envolvimento pessoal aumenta a retenção: você escorrega, leva o susto, sente a dor.</li>
+  <li><strong>Interação, e não vizinhança.</strong> Duas imagens lado a lado se perdem. Duas imagens colidindo ficam.</li>
+</ul>
+<p>Não é preciso "ver" em alta definição. Muita gente tem imaginação visual fraca, e há atletas de ponta que relatam quase não ver nada. Basta saber o que está acontecendo, com sensação de espaço e de movimento.</p>
+
+<h3 id="s-metodo-da-ligacao-historia">Método da ligação (história)</h3>
+<p>Para listas curtas sem palácio: ligue cada item ao seguinte com uma ação absurda. Lista: pão, pilha, sabonete, vela. O pão é rasgado e de dentro saltam pilhas; as pilhas se cravam em um sabonete gigante que espuma; a espuma apaga uma vela do tamanho de um poste.</p>
+<p>Limite: se um elo quebra, o resto da corrente se perde. Por isso o palácio é superior para qualquer coisa séria.</p>
+
+<h3 id="s-sistemas-de-gancho">Sistemas de gancho</h3>
+<p>Ganchos são imagens fixas para os números de 1 a 10, úteis para listas rápidas sem ordem longa.</p>
+<ul>
+  <li><strong>Por forma:</strong> 1 vela, 2 cisne, 3 algemas, 4 barco a vela, 5 anzol, 6 taco de golfe, 7 bumerangue, 8 boneco de neve, 9 balão com fio, 0 bola.</li>
+  <li><strong>Por rima:</strong> um atum, dois arroz, três freguês, quatro prato, cinco brinco, seis reis, sete chiclete, oito biscoito, nove chove, dez pés.</li>
+</ul>
+
+<div class="ex"><span class="rot">Exercício 1 · Aquecimento de imagens</span>
+<p>Abra um livro em página aleatória, aponte 10 substantivos e crie para cada um uma imagem com sentido, exagero e ação. Cronometre.</p>
+<p class="meta">Meta: 10 imagens em 60 segundos, depois em 30. Faça todos os dias na primeira semana.</p></div>
+<div class="ex"><span class="rot">Exercício 2 · Corrente de 20</span>
+<p>Peça a alguém 20 palavras aleatórias ou use um gerador. Ligue em história. Recite na ordem e depois de trás para frente.</p>
+<p class="meta">Meta: 20 de 20 em menos de 3 minutos de memorização.</p></div>
+</section>
+
+<section id="palacio">
+<h2 id="s-04-palacio-da-memoria"><span class="n">04</span>Palácio da memória</h2>
+<p>Também chamado de método dos lugares ou método de loci. A tradição o atribui ao poeta grego Simônides, há cerca de 2.500 anos, e os oradores romanos o descrevem em detalhe. É a técnica central de praticamente todo atleta de memória.</p>
+<p>A ideia: um trajeto real que você conhece de cor, com pontos fixos em ordem (os <em>loci</em>). Para memorizar, você deposita uma imagem em cada ponto. Para lembrar, refaz o trajeto e olha o que está em cada ponto.</p>
+
+<h3 id="s-como-construir-o-primeiro-passo-a-passo">Como construir o primeiro, passo a passo</h3>
+<ol>
+  <li><strong>Escolha um lugar muito familiar.</strong> Sua casa atual é o padrão.</li>
+  <li><strong>Defina um sentido fixo.</strong> Sempre horário, por exemplo, a partir da porta de entrada. Nunca cruze o próprio caminho.</li>
+  <li><strong>Marque 5 loci por cômodo.</strong> Objetos grandes e fixos: porta, sofá, TV, estante, janela. Cinco por cômodo facilita a contagem: o 23º locus é o terceiro do quinto cômodo.</li>
+  <li><strong>Escreva a lista numerada.</strong> No papel, 1 a 30.</li>
+  <li><strong>Percorra de verdade</strong>, andando, tocando em cada ponto. Depois percorra de olhos fechados, ida e volta, até fazer os 30 em menos de 30 segundos.</li>
+  <li><strong>Use.</strong> Memorize 30 palavras, uma por locus, fazendo a imagem agir sobre o locus: o abacaxi não está no sofá, ele rasga o estofado com a coroa.</li>
+</ol>
+
+<h3 id="s-regras-de-um-bom-locus">Regras de um bom locus</h3>
+<ul>
+  <li><strong>Distinto.</strong> Quatro cadeiras iguais são um locus só, e não quatro.</li>
+  <li><strong>Espaçado.</strong> Entre um e três metros de distância entre pontos dentro de um cômodo.</li>
+  <li><strong>Bem iluminado e de tamanho médio.</strong> Do porte de uma poltrona a uma porta. Uma tomada é pequena demais.</li>
+  <li><strong>Fixo.</strong> Móveis e arquitetura, nunca objetos que mudam de lugar.</li>
+  <li><strong>Ponto de vista constante.</strong> Olhe cada locus sempre do mesmo ângulo.</li>
+</ul>
+
+<h3 id="s-quantos-palacios-e-de-onde-tirar">Quantos palácios e de onde tirar</h3>
+<p>Um competidor sério mantém de 1.000 a mais de 3.000 loci, em dezenas de trajetos. Fontes: casas onde morou, casas de parentes, escola, faculdade, trabalho, shopping, igreja, academia, trajetos de rua, parques, hotéis de viagens, cenários de jogos, mapas do Google Street View, museus virtuais. Trajetos em videogame funcionam tão bem quanto os reais se você os conhece de cor.</p>
+<div class="rolar"><table>
+<tr><th>Fase</th><th>Loci</th><th>Serve para</th></tr>
+<tr><td>Semana 1</td><td>30</td><td>Listas, primeiros números</td></tr>
+<tr><td>Mês 1</td><td>100 a 150</td><td>Um baralho, 80 a 120 dígitos</td></tr>
+<tr><td>Mês 3</td><td>300 a 500</td><td>Treino diário sem repetir palácio</td></tr>
+<tr><td>Ano 1</td><td>1.000 ou mais</td><td>Provas longas de competição</td></tr>
+</table></div>
+
+<h3 id="s-reutilizacao-e-imagens-fantasmas">Reutilização e imagens fantasmas</h3>
+<p>Depois de usado, um palácio guarda resíduo das imagens antigas. Em treino de velocidade, o resíduo some sozinho em um a três dias. Por isso se faz rodízio: seis ou mais palácios para cartas, usando um por dia. Para conteúdo permanente (matéria, idiomas, discursos), reserve palácios que nunca serão reutilizados.</p>
+
+<h3 id="s-truques-de-quem-compete">Truques de quem compete</h3>
+<ul>
+  <li><strong>Duas ou três imagens por locus.</strong> Leia sempre na mesma ordem: sujeito, verbo, objeto, ou de cima para baixo, da esquerda para a direita.</li>
+  <li><strong>Marcos a cada 5 ou 10 loci.</strong> Permitem pular direto para a posição 40.</li>
+  <li><strong>Palácios virtuais.</strong> Se faltar lugar, multiplique: o mesmo cômodo em versões "congelado", "em chamas", "submerso".</li>
+  <li><strong>Subloci.</strong> Em um carro: capô, volante, banco, porta-malas. Um objeto grande rende quatro pontos.</li>
+</ul>
+
+<div class="ex"><span class="rot">Exercício 3 · Primeiro palácio</span>
+<p>Monte 30 loci em casa hoje. Memorize 30 palavras aleatórias, uma por locus, olhando cada palavra uma única vez. Espere 10 minutos fazendo outra coisa e escreva tudo na ordem.</p>
+<p class="meta">Meta: 27 de 30 na primeira semana. Quem nunca treinou costuma lembrar de 7 a 10 sem técnica.</p></div>
+<div class="ex"><span class="rot">Exercício 4 · Corrida de loci</span>
+<p>Percorra mentalmente cada palácio o mais rápido possível, sem imagens, só vendo os pontos.</p>
+<p class="meta">Meta: menos de meio segundo por locus. Esse é o teto de velocidade de tudo o que vem depois.</p></div>
+</section>
+
+<section id="numeros">
+<h2 id="s-05-numeros-sistema-major"><span class="n">05</span>Números: sistema Major</h2>
+<p>Dígitos são abstratos, então precisam virar imagens. O sistema fonético, conhecido como Major e usado desde o século XVII, dá a cada dígito um som consonantal. Vogais não valem nada e servem para formar palavras.</p>
+<div class="rolar"><table>
+<tr><th>Dígito</th><th>Sons (versão para o português)</th><th>Como lembrar</th></tr>
+<tr><td class="mono">0</td><td>s, ss, ç, z, c suave (ce, ci)</td><td>Zero começa com z</td></tr>
+<tr><td class="mono">1</td><td>t, d</td><td>O t tem uma haste</td></tr>
+<tr><td class="mono">2</td><td>n, nh</td><td>O n tem duas pernas</td></tr>
+<tr><td class="mono">3</td><td>m</td><td>O m tem três pernas</td></tr>
+<tr><td class="mono">4</td><td>r, rr</td><td>Quatro termina com som de r</td></tr>
+<tr><td class="mono">5</td><td>l, lh</td><td>L é 50 em romano</td></tr>
+<tr><td class="mono">6</td><td>j, g suave (ge, gi), ch, x chiado</td><td>O j lembra um 6 espelhado</td></tr>
+<tr><td class="mono">7</td><td>c forte (ca, co, cu), k, q, g forte (ga, go, gu)</td><td>O K é feito de dois 7</td></tr>
+<tr><td class="mono">8</td><td>f, v</td><td>O f cursivo tem dois laços</td></tr>
+<tr><td class="mono">9</td><td>p, b</td><td>O p é um 9 espelhado</td></tr>
+</table></div>
+<p>Vale o <strong>som</strong>, e não a letra. O s entre vogais soa z e continua sendo 0 (casa = 70). O h mudo e as nasais de fim de sílaba (o n de "canto") não contam. Se preferir outra convenção, tudo bem, desde que nunca mude.</p>
+
+<h3 id="s-lista-de-00-a-99">Lista de 00 a 99</h3>
+<p>Esta é uma lista de partida. Troque qualquer palavra por outra que você visualize melhor. Imagens pessoais sempre ganham.</p>
+<div class="grade100" id="grade100" aria-label="Imagens de 00 a 99"></div>
+
+<h3 id="s-como-usar">Como usar</h3>
+<p>Quebre o número em pares, converta cada par em imagem e deposite duas imagens por locus, a primeira agindo sobre a segunda. O número 31 41 59 26 vira: uma moto atropela um rato no primeiro locus; um lobo devora um nacho no segundo.</p>
+<p>Com duas imagens por locus, 30 loci guardam 120 dígitos.</p>
+
+<h3 id="s-como-decorar-a-lista">Como decorar a lista</h3>
+<ol>
+  <li>Aprenda 10 imagens por dia, em dez dias.</li>
+  <li>Use cartões (Anki ou papel): frente com o número, verso com a imagem. Sempre nos dois sentidos.</li>
+  <li>Treine em qualquer lugar: placas de carro, preços, telefones, horários.</li>
+  <li>Só pare quando o número <strong>for</strong> a imagem, sem tradução consciente. A meta final é abaixo de um segundo por par.</li>
+</ol>
+
+<div class="ex"><span class="rot">Exercício 5 · Tradução instantânea</span>
+<p>Embaralhe cartões de 00 a 99 e cronometre quanto leva para dizer a imagem de todos.</p>
+<p class="meta">Metas: 5 minutos (aprendido), 2 minutos (fluente), 1 minuto (pronto para velocidade).</p></div>
+<div class="ex"><span class="rot">Exercício 6 · Números do cotidiano</span>
+<p>Memorize hoje, com Major e palácio: seu CPF, o telefone de três pessoas e as 40 primeiras casas de π.</p>
+<p class="meta">Meta: lembrar tudo amanhã sem consultar.</p></div>
+</section>
+
+<section id="pao">
+<h2 id="s-06-pao-e-sistemas-avancados"><span class="n">06</span>PAO e sistemas avançados</h2>
+<h3 id="s-pessoa-acao-objeto">Pessoa, Ação, Objeto</h3>
+<p>Em vez de um objeto por par, cada número de 00 a 99 recebe três coisas: uma pessoa, a ação típica dela e um objeto. Seis dígitos viram uma única cena: a pessoa do primeiro par faz a ação do segundo com o objeto do terceiro.</p>
+<div class="rolar"><table>
+<tr><th>Nº</th><th>Pessoa</th><th>Ação</th><th>Objeto</th></tr>
+<tr><td class="mono">10</td><td>Pelé (camisa 10)</td><td>chutando</td><td>bola de couro</td></tr>
+<tr><td class="mono">07</td><td>James Bond</td><td>atirando</td><td>pistola</td></tr>
+<tr><td class="mono">15</td><td>Einstein (iniciais A=1, E=5)</td><td>escrevendo na lousa</td><td>lousa</td></tr>
+</table></div>
+<p>O número 10 07 15 vira Pelé atirando em uma lousa. Já 15 10 07 vira Einstein chutando uma pistola. A ordem fica embutida na gramática da cena.</p>
+<p><strong>Como escolher as pessoas:</strong> associação direta (camisa, idade, data), iniciais pelo código de Dominic (1=A, 2=B, 3=C, 4=D, 5=E, 6=S, 7=G, 8=H, 9=N, 0=O) ou sons do Major. Misture família, amigos, personagens e celebridades. Cada pessoa precisa de ação e objeto únicos, que não se confundam com os de nenhuma outra.</p>
+<p><strong>Capacidade:</strong> um locus guarda 6 dígitos. Trinta loci guardam 180.</p>
+
+<h3 id="s-escada-de-sistemas">Escada de sistemas</h3>
+<div class="rolar"><table>
+<tr><th>Sistema</th><th>Imagens a decorar</th><th>Dígitos por locus</th><th>Para quem</th></tr>
+<tr><td>Major, 1 imagem por par</td><td>100</td><td>4 (2 imagens)</td><td>Todo iniciante</td></tr>
+<tr><td>PAO de 2 dígitos</td><td>300 (100 × 3)</td><td>6</td><td>Do mês 2 em diante</td></tr>
+<tr><td>3 dígitos (000 a 999)</td><td>1.000</td><td>6 a 9</td><td>Quem mira títulos</td></tr>
+<tr><td>Duas cartas por imagem</td><td>1.352 ou 2.704</td><td>4 a 6 cartas</td><td>Elite em cartas</td></tr>
+</table></div>
+<p>Regra prática: só suba de degrau quando o sistema atual estiver instantâneo e seus tempos pararem de cair. Um sistema de 100 imagens bem dominado vence um de 1.000 mal dominado. Montar um sistema de mil imagens leva de três a doze meses.</p>
+
+<h3 id="s-binarios">Binários</h3>
+<p>Agrupe de três em três bits e converta para um dígito: 000=0, 001=1, 010=2, 011=3, 100=4, 101=5, 110=6, 111=7. Seis bits viram um par de dígitos, que é uma imagem já conhecida. Uma linha de 30 bits vira cinco imagens.</p>
+
+<h3 id="s-numeros-falados">Números falados</h3>
+<p>Um dígito por segundo, ouvido uma vez. Aqui pesa a velocidade pura do sistema. Treine com gravações, começando com um dígito a cada dois segundos. Muitos atletas usam uma imagem por par, sem PAO, para não travar esperando o terceiro par.</p>
+</section>
+
+<section id="cartas">
+<h2 id="s-07-baralho"><span class="n">07</span>Baralho</h2>
+<p>A prova mais famosa: decorar a ordem de 52 cartas embaralhadas. Cada carta precisa de uma imagem fixa.</p>
+<h3 id="s-sistema-inicial-aproveitando-o-major">Sistema inicial, aproveitando o Major</h3>
+<p>O naipe dá o primeiro dígito e o valor dá o segundo (Ás = 1, 10 = 0):</p>
+<div class="rolar"><table>
+<tr><th>Naipe</th><th>Som</th><th>Dezena</th><th>Exemplo</th></tr>
+<tr><td>Copas</td><td>C</td><td class="mono">7x</td><td>3 de copas = 73 = cama</td></tr>
+<tr><td>Espadas</td><td>S</td><td class="mono">0x</td><td>9 de espadas = 09 = sapo</td></tr>
+<tr><td>Ouros</td><td>R (ouro)</td><td class="mono">4x</td><td>Ás de ouros = 41 = rato</td></tr>
+<tr><td>Paus</td><td>P</td><td class="mono">9x</td><td>5 de paus = 95 = bola</td></tr>
+</table></div>
+<p>Para valete, dama e rei, use 12 pessoas marcantes, de preferência agrupadas por naipe: copas para a família, espadas para vilões, ouros para ricos e famosos, paus para atletas.</p>
+<h3 id="s-progressao">Progressão</h3>
+<ol>
+  <li><strong>Uma carta por locus</strong>, 52 loci. Primeiro baralho completo: de 10 a 20 minutos. É normal.</li>
+  <li><strong>Duas cartas por locus</strong>, 26 loci. A primeira age sobre a segunda.</li>
+  <li><strong>PAO com três cartas por locus</strong>, 18 loci. É o padrão para ficar abaixo de um minuto.</li>
+  <li><strong>Sistema de duas cartas por imagem.</strong> Território dos recordistas.</li>
+</ol>
+<h3 id="s-tecnica-de-velocidade">Técnica de velocidade</h3>
+<ul>
+  <li>Abra as cartas em leque de duas ou três e passe com o polegar, em ritmo constante.</li>
+  <li>Treine com <strong>metrônomo</strong>: fixe um ritmo um pouco acima do confortável e acompanhe mesmo errando.</li>
+  <li>Uma passada só. Revisar durante a memorização custa mais tempo do que salva quando o sistema está maduro.</li>
+  <li>Regra dos 80%: se você acerta 100%, está lento demais. Se acerta menos de 80%, rápido demais.</li>
+  <li>Na recordação, as cartas que faltam você deduz por eliminação com o segundo baralho.</li>
+</ul>
+<div class="ex"><span class="rot">Exercício 7 · Reconhecimento de cartas</span>
+<p>Vire o baralho carta por carta dizendo a imagem, sem memorizar.</p>
+<p class="meta">Metas: 52 cartas em 60 s, depois em 40 s, depois em 30 s. O tempo de memorização nunca será menor que o dobro disso.</p></div>
+<div class="ex"><span class="rot">Exercício 8 · Meio baralho</span>
+<p>Memorize 26 cartas e reconstrua a ordem com outro baralho. Quando ficar abaixo de 2 minutos sem erro, passe para 52.</p></div>
+</section>
+
+<section id="nomes">
+<h2 id="s-08-nomes-palavras-e-o-resto"><span class="n">08</span>Nomes, palavras e o resto</h2>
+<h3 id="s-nomes-e-rostos">Nomes e rostos</h3>
+<ol>
+  <li><strong>Ouça.</strong> Repita o nome em voz alta na hora: "Prazer, Marcelo".</li>
+  <li><strong>Ache um traço do rosto.</strong> Sobrancelha grossa, queixo quadrado, covinha. O que você notaria em uma caricatura.</li>
+  <li><strong>Transforme o nome em imagem.</strong> Marcelo = mar e céu; Bruna = bruma; Rafael = rifa; Paula = pau; Souza = sousplat ou "sua asa". Ou use alguém que você conhece com o mesmo nome.</li>
+  <li><strong>Prenda a imagem no traço.</strong> Ondas do mar quebrando na sobrancelha do Marcelo.</li>
+  <li><strong>Revise.</strong> Use o nome uma vez na conversa e outra na despedida. À noite, repasse os rostos do dia.</li>
+</ol>
+<p>Com o tempo você forma um dicionário fixo: todo João é sempre a mesma imagem. Atletas mantêm centenas de nomes prontos, inclusive estrangeiros, porque as provas internacionais misturam origens.</p>
+
+<h3 id="s-palavras-aleatorias">Palavras aleatórias</h3>
+<p>Palavras concretas são diretas. Para abstratas, use substituição: por som (liberdade = "libra" + "dado") ou por símbolo (justiça = balança, paz = pomba). Duas palavras por locus, a primeira sempre no alto ou à esquerda.</p>
+
+<h3 id="s-datas">Datas</h3>
+<p>Nas provas, o milênio quase nunca importa. Converta os três últimos dígitos em uma imagem (ou o século em um palácio e o ano em um par) e ligue ao evento. "1789, Revolução Francesa": 7 = cão, 89 = fubá; um cão coberto de fubá derruba a guilhotina.</p>
+
+<h3 id="s-textos-discursos-e-poemas">Textos, discursos e poemas</h3>
+<ul>
+  <li><strong>Só ideias (discurso, apresentação):</strong> uma imagem por tópico, um locus por tópico. Você fala naturalmente e o palácio garante a ordem.</li>
+  <li><strong>Palavra por palavra:</strong> entenda o texto, divida em frases, coloque as palavras-chave de cada frase em um locus e complete com recitação ativa. Tape o texto, tente dizer, confira, repita. Use também a técnica das iniciais: escreva só a primeira letra de cada palavra e recite a partir delas.</li>
+</ul>
+
+<h3 id="s-vocabulario-de-outro-idioma">Vocabulário de outro idioma</h3>
+<p>Método da palavra-chave: ache uma palavra do português que soe parecida e ligue ao significado. Em inglês, <em>pillow</em> (travesseiro) soa como "pilo": você pila alho em cima do travesseiro. Em alemão, <em>Tisch</em> (mesa) soa como "tiche": um espirro em cima da mesa. Combine com repetição espaçada.</p>
+
+<h3 id="s-formulas-codigo-e-conteudo-tecnico">Fórmulas, código e conteúdo técnico</h3>
+<p>Primeiro entenda, depois memorize. Compreensão já é a melhor mnemônica. Para o que é arbitrário (portas de rede, códigos de status, parâmetros, constantes), crie um alfabeto visual de símbolos: Σ é uma cobra, √ é um telhado, λ é uma pessoa de pernas abertas. Para listas ordenadas, acrônimos e frases servem.</p>
+
+<h3 id="s-imagens-abstratas">Imagens abstratas</h3>
+<p>Nas provas com figuras, dê a cada textura ou forma um apelido imediato ("nuvem", "raio", "pele de onça") e trate como palavra.</p>
+
+<div class="ex"><span class="rot">Exercício 9 · Vinte rostos</span>
+<p>Use um site de treino com nomes e rostos ou a lista de funcionários de uma empresa qualquer. Estude 20 rostos por 5 minutos e teste com as fotos embaralhadas.</p>
+<p class="meta">Metas: 12 de 20 no início, 18 de 20 em um mês.</p></div>
+</section>
+
+<section id="estudo">
+<h2 id="s-09-memoria-de-longo-prazo"><span class="n">09</span>Memória de longo prazo</h2>
+<p>Provas de competição pedem retenção por minutos ou horas. Guardar por anos (faculdade, concursos, idiomas, profissão) exige somar duas coisas às mnemônicas: recuperação ativa e espaçamento.</p>
+<h3 id="s-repeticao-espacada">Repetição espaçada</h3>
+<p>Revise cada item pouco antes de esquecer. Uma sequência manual segura:</p>
+<div class="rolar"><table>
+<tr><th>Revisão</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th><th>7ª</th></tr>
+<tr><td>Quando</td><td>10 min</td><td>1 dia</td><td>3 dias</td><td>7 dias</td><td>16 dias</td><td>35 dias</td><td>3 meses</td></tr>
+</table></div>
+<p>Programas como o Anki calculam isso por item. Acertou, o intervalo cresce. Errou, volta ao início. Quinze a trinta minutos diários sustentam dezenas de milhares de fatos.</p>
+
+<h3 id="s-como-escrever-bons-cartoes">Como escrever bons cartões</h3>
+<ul>
+  <li><strong>Um fato por cartão.</strong> Cartões longos são sempre errados e viram frustração.</li>
+  <li><strong>Entenda antes de criar o cartão.</strong> Não decore o que não compreende.</li>
+  <li><strong>Pergunta precisa, resposta curta.</strong> "Qual porta padrão do PostgreSQL?" e não "Fale sobre PostgreSQL".</li>
+  <li><strong>Lacunas</strong> para definições e listas: uma lacuna por cartão.</li>
+  <li><strong>Coloque a mnemônica no verso.</strong> Quando errar, você reaprende a imagem, e não só o fato.</li>
+  <li><strong>Limite cartões novos.</strong> De 10 a 20 por dia. As revisões acumulam.</li>
+</ul>
+
+<h3 id="s-tecnicas-de-estudo-da-melhor-para-a-pior">Técnicas de estudo, da melhor para a pior</h3>
+<div class="rolar"><table>
+<tr><th>Técnica</th><th>Utilidade segundo a pesquisa</th></tr>
+<tr><td>Autoteste (recuperação ativa)</td><td>Alta</td></tr>
+<tr><td>Prática distribuída (espaçamento)</td><td>Alta</td></tr>
+<tr><td>Intercalar assuntos e tipos de problema</td><td>Moderada</td></tr>
+<tr><td>Explicar o porquê, com suas palavras</td><td>Moderada</td></tr>
+<tr><td>Resumir, grifar, reler</td><td>Baixa</td></tr>
+</table></div>
+
+<h3 id="s-fluxo-completo-para-qualquer-materia">Fluxo completo para qualquer matéria</h3>
+<ol>
+  <li>Leia buscando a estrutura: títulos, perguntas, resumo.</li>
+  <li>Feche o material e escreva de cabeça tudo o que lembra. Só então confira o que faltou.</li>
+  <li>Explique em voz alta como se ensinasse uma criança. Onde travar, está o buraco.</li>
+  <li>Transforme o arbitrário em imagens e coloque em um palácio reservado para aquela matéria.</li>
+  <li>Crie cartões só do essencial.</li>
+  <li>Revise no esquema espaçado e percorra o palácio nos mesmos intervalos.</li>
+  <li>Durma. A consolidação acontece à noite.</li>
+</ol>
+</section>
+
+<section id="treinador">
+<h2 id="s-10-treinador-de-digitos"><span class="n">10</span>Treinador de dígitos</h2>
+<p>Use para os exercícios de números. Escolha a quantidade e o tempo, memorize, esconda e digite o que lembra. A correção é dígito a dígito.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="t-qtd">Dígitos
+      <select id="t-qtd"><option value="20">20</option><option value="40" selected>40</option><option value="80">80</option><option value="120">120</option><option value="200">200</option></select>
+    </label>
+    <label for="t-tempo">Tempo de memorização
+      <select id="t-tempo"><option value="60">1 minuto</option><option value="120">2 minutos</option><option value="300" selected>5 minutos</option><option value="0">Sem limite</option></select>
+    </label>
+    <button type="button" id="t-novo">Gerar e começar</button>
+    <button type="button" id="t-ocultar" class="sec" hidden>Já memorizei</button>
+  </div>
+  <div id="t-visor" aria-live="polite">31 41 59 26 53 58 97 93 23 84</div>
+  <p id="t-status">Exemplo acima: as primeiras casas de π em pares. Toque em "Gerar e começar".</p>
+  <div id="t-resp" hidden>
+    <label for="t-entrada">Digite o que lembra (espaços são ignorados)
+      <textarea id="t-entrada" inputmode="numeric" autocomplete="off"></textarea>
+    </label>
+    <div class="linha" style="margin:12px 0 0"><button type="button" id="t-corrigir">Corrigir</button></div>
+  </div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-11-plano-de-treino"><span class="n">11</span>Plano de treino</h2>
+<p>Trinta minutos por dia, seis dias por semana. Consistência vale mais que sessões longas. Anote todo resultado em uma planilha: data, prova, quantidade, tempo, erros.</p>
+<h3 id="s-primeiras-12-semanas">Primeiras 12 semanas</h3>
+<div class="rolar"><table>
+<tr><th>Semana</th><th>Foco</th><th>Meta ao final</th></tr>
+<tr><td>1</td><td>Imagens e corrente; primeiro palácio de 30 loci</td><td>30 palavras em ordem</td></tr>
+<tr><td>2</td><td>Mais dois palácios (90 loci); Major de 00 a 49</td><td>40 dígitos em 5 min</td></tr>
+<tr><td>3</td><td>Major de 50 a 99; tradução rápida</td><td>00 a 99 em 3 min; 60 dígitos em 5 min</td></tr>
+<tr><td>4</td><td>Imagens das 52 cartas; 150 loci no total</td><td>Um baralho em 10 min</td></tr>
+<tr><td>5 e 6</td><td>Duas imagens por locus; nomes e rostos</td><td>Baralho em 5 min; 100 dígitos em 5 min</td></tr>
+<tr><td>7 e 8</td><td>Criar pessoas do PAO (00 a 99)</td><td>Pessoas em 2 min; 20 nomes em 5 min</td></tr>
+<tr><td>9 e 10</td><td>Ações e objetos do PAO; binários</td><td>120 dígitos em 5 min; baralho em 3 min</td></tr>
+<tr><td>11 e 12</td><td>Velocidade com metrônomo; simulado completo</td><td>Baralho em 2 min; 160 dígitos em 5 min</td></tr>
+</table></div>
+
+<h3 id="s-estrutura-de-uma-sessao-de-30-minutos">Estrutura de uma sessão de 30 minutos</h3>
+<ol>
+  <li><strong>5 min, aquecimento:</strong> tradução de números ou cartas contra o relógio.</li>
+  <li><strong>15 min, prova principal:</strong> a disciplina do dia, cronometrada, em palácio descansado.</li>
+  <li><strong>5 min, análise:</strong> onde errou e por quê (veja a tabela de erros na seção 15).</li>
+  <li><strong>5 min, ponto fraco:</strong> corrija as imagens que falharam, uma a uma.</li>
+</ol>
+
+<h3 id="s-pratica-deliberada">Prática deliberada</h3>
+<ul>
+  <li><strong>Sempre com cronômetro e sempre com registro.</strong> O que não é medido não melhora.</li>
+  <li><strong>No limite.</strong> Treine em um ritmo que produza de 10 a 20% de erro. Conforto é estagnação.</li>
+  <li><strong>Isole o gargalo.</strong> Se a leitura é lenta, treine só leitura. Se os loci são lentos, só corrida de loci.</li>
+  <li><strong>Troque imagens fracas.</strong> A carta que sempre falha tem imagem ruim. Substitua sem pena.</li>
+  <li><strong>Alterne velocidade e precisão.</strong> Um dia forçando ritmo, outro buscando 100%.</li>
+  <li><strong>Platôs são normais.</strong> Duram semanas. Saia deles com metrônomo, sistema maior ou descanso de três dias.</li>
+</ul>
+
+<h3 id="s-do-mes-4-ao-ano-2">Do mês 4 ao ano 2</h3>
+<ul>
+  <li><strong>Meses 4 a 6:</strong> uma hora por dia, 500 loci, todas as disciplinas de 5 minutos, primeira competição online (Memory League).</li>
+  <li><strong>Meses 7 a 12:</strong> provas longas (15 e 30 minutos), 1.000 loci, primeiro campeonato presencial. Resistência mental passa a ser o fator limitante.</li>
+  <li><strong>Ano 2:</strong> decisão sobre sistema de três dígitos ou de duas cartas, simulados mensais do decatlo completo, mira em recordes nacionais.</li>
+</ul>
+</section>
+
+<section id="niveis">
+<h2 id="s-12-niveis-e-recordes"><span class="n">12</span>Níveis e recordes</h2>
+<p>Use para saber onde você está. As três primeiras colunas são faixas práticas de referência. Os recordes foram consultados em novembro de 2026 e caem todos os anos.</p>
+<div class="rolar"><table>
+<tr><th>Prova</th><th>Iniciante treinado</th><th>Competidor</th><th>Elite</th><th>Recorde mundial</th></tr>
+<tr><td>Baralho (velocidade)</td><td>5 min</td><td>1 a 2 min</td><td>menos de 30 s</td><td>12,74 s</td></tr>
+<tr><td>Números, 5 min</td><td>60 a 100</td><td>160 a 280</td><td>400 ou mais</td><td>642 dígitos</td></tr>
+<tr><td>Números, 1 hora</td><td>300</td><td>1.000</td><td>2.500 ou mais</td><td>4.620 dígitos</td></tr>
+<tr><td>Cartas, 1 hora</td><td>3 baralhos</td><td>10 baralhos</td><td>25 ou mais</td><td>2.530 cartas</td></tr>
+<tr><td>Binários, 30 min</td><td>500</td><td>1.500 a 2.500</td><td>4.500 ou mais</td><td>7.485 dígitos</td></tr>
+<tr><td>Números falados</td><td>20</td><td>60 a 100</td><td>200 ou mais</td><td>660 dígitos</td></tr>
+<tr><td>Palavras, 15 min</td><td>60</td><td>120 a 180</td><td>250 ou mais</td><td>335 palavras</td></tr>
+<tr><td>Nomes e rostos, 15 min</td><td>30</td><td>70 a 100</td><td>150 ou mais</td><td>224 nomes</td></tr>
+<tr><td>Datas, 5 min</td><td>20</td><td>50 a 80</td><td>110 ou mais</td><td>154 datas</td></tr>
+</table></div>
+<p>A norma clássica de Grande Mestre de Memória resume bem o alvo de um competidor sério: 1.000 dígitos em uma hora, 10 baralhos em uma hora e um baralho em menos de dois minutos.</p>
+</section>
+
+<section id="competicao">
+<h2 id="s-13-competicoes"><span class="n">13</span>Competições</h2>
+<p>O esporte existe formalmente desde 1991. Hoje há duas entidades com mundiais próprios: a WMSC, organizadora original, e a IAM, criada em 2016. Há ainda o formato Memory League, com duelos online de até um minuto.</p>
+<h3 id="s-as-dez-provas-do-mundial">As dez provas do mundial</h3>
+<ol>
+  <li>Números em uma hora</li>
+  <li>Números em 5 minutos</li>
+  <li>Números falados, um por segundo</li>
+  <li>Dígitos binários em 30 minutos</li>
+  <li>Cartas em uma hora</li>
+  <li>Palavras aleatórias em 15 minutos</li>
+  <li>Nomes e rostos em 15 minutos</li>
+  <li>Datas históricas fictícias em 5 minutos</li>
+  <li>Imagens (abstratas na WMSC, concretas na IAM)</li>
+  <li>Baralho em velocidade, sempre a última</li>
+</ol>
+<h3 id="s-regras-de-pontuacao-que-mudam-a-estrategia">Regras de pontuação que mudam a estratégia</h3>
+<ul>
+  <li><strong>Números:</strong> linhas de 40 dígitos. Um erro na linha vale metade dos pontos; dois erros zeram a linha. Confira o regulamento da sua competição.</li>
+  <li><strong>Palavras:</strong> colunas de 20, com a mesma lógica de metade e zero.</li>
+  <li><strong>Números falados:</strong> conta até o primeiro erro. Precisão absoluta.</li>
+  <li><strong>Datas:</strong> resposta errada desconta. Em branco é melhor que chute.</li>
+  <li><strong>Cartas em velocidade:</strong> só vale o tempo se as 52 estiverem certas. Duas tentativas: a primeira segura, a segunda no risco.</li>
+</ul>
+<p>Consequência: em provas longas, <strong>revisar vale mais que avançar</strong>. A divisão típica em uma hora é memorizar por 35 a 40 minutos e revisar o resto, em duas passadas.</p>
+<h3 id="s-dia-de-prova">Dia de prova</h3>
+<ul>
+  <li>Planeje antes qual palácio vai para qual prova. Nunca decida na hora.</li>
+  <li>Protetor auricular ou abafador. O silêncio da sala é relativo.</li>
+  <li>Simule o campeonato inteiro em casa, com os tempos reais e intervalos, ao menos duas vezes.</li>
+  <li>Coma leve, hidrate, durma bem nas duas noites anteriores.</li>
+  <li>Na recordação, escreva primeiro o que está frágil (o fim da prova), depois o resto.</li>
+</ul>
+</section>
+
+<section id="corpo">
+<h2 id="s-14-sono-corpo-e-foco"><span class="n">14</span>Sono, corpo e foco</h2>
+<ul>
+  <li><strong>Sono.</strong> É o fator número um. De 7 a 9 horas. O sono profundo consolida fatos; privação reduz muito a capacidade de gravar no dia seguinte. Revisar à noite e dormir em seguida funciona bem. Virar a noite antes de prova é o pior negócio possível.</li>
+  <li><strong>Exercício aeróbico.</strong> De 150 minutos por semana para cima. Aumenta o fluxo sanguíneo cerebral e fatores de crescimento neuronal, e está associado a ganho de volume no hipocampo em adultos mais velhos.</li>
+  <li><strong>Alimentação.</strong> Padrão mediterrâneo: vegetais, peixes, azeite, castanhas, pouco ultraprocessado. Evite refeição pesada antes de treinar.</li>
+  <li><strong>Hidratação.</strong> Desidratação leve já prejudica a atenção.</li>
+  <li><strong>Cafeína.</strong> Ajuda o alerta em dose moderada. Corte de 8 a 10 horas antes de dormir.</li>
+  <li><strong>Álcool.</strong> Fragmenta o sono e atrapalha a consolidação, mesmo em dose pequena à noite.</li>
+  <li><strong>Estresse.</strong> Um pouco de ativação ajuda; estresse crônico prejudica o hipocampo. Respiração lenta (4 segundos inspirando, 6 expirando) por dois minutos antes da prova.</li>
+  <li><strong>Atenção.</strong> Dez minutos diários de meditação de foco na respiração treinam o músculo que segura a imagem na mente. Multitarefa é o oposto do treino.</li>
+  <li><strong>Suplementos.</strong> Nenhum tem evidência sólida de melhorar a memória de adultos saudáveis. Dinheiro mais bem gasto em um bom baralho e um cronômetro.</li>
+</ul>
+</section>
+
+<section id="erros">
+<h2 id="s-15-erros-e-mitos"><span class="n">15</span>Erros e mitos</h2>
+<h3 id="s-diagnostico-de-falhas">Diagnóstico de falhas</h3>
+<div class="rolar"><table>
+<tr><th>Sintoma</th><th>Causa</th><th>Correção</th></tr>
+<tr><td>Locus vazio na recordação</td><td>Imagem sem interação com o lugar</td><td>Faça a imagem danificar ou usar o locus</td></tr>
+<tr><td>Imagem certa, ordem trocada</td><td>Imagens lado a lado, sem direção</td><td>Sujeito age sobre objeto, sempre no mesmo sentido</td></tr>
+<tr><td>Confunde dois números ou cartas</td><td>Imagens parecidas (dois homens de terno)</td><td>Troque uma delas por algo bem diferente</td></tr>
+<tr><td>Imagem de ontem aparece</td><td>Palácio reutilizado cedo demais</td><td>Mais palácios, rodízio</td></tr>
+<tr><td>Lento para converter</td><td>Sistema não automatizado</td><td>Volte aos cartões de tradução</td></tr>
+<tr><td>Trava no meio do trajeto</td><td>Palácio mal conhecido</td><td>Corrida de loci antes de usar</td></tr>
+<tr><td>Bom no treino, ruim na prova</td><td>Nervosismo, falta de simulado</td><td>Simulados com tempo real e barulho</td></tr>
+<tr><td>Esquece dias depois</td><td>Sem revisão espaçada</td><td>Revise em 10 min, 1 dia, 3 dias, 7 dias</td></tr>
+</table></div>
+<h3 id="s-erros-de-quem-comeca">Erros de quem começa</h3>
+<ul>
+  <li>Ler sobre técnicas por semanas e não praticar. Dez minutos de prática valem mais que dez artigos.</li>
+  <li>Copiar o sistema de outra pessoa sem adaptar. As imagens precisam ser suas.</li>
+  <li>Pular para sistemas enormes antes de dominar o básico.</li>
+  <li>Treinar sem cronômetro e sem anotar.</li>
+  <li>Imagens tímidas. Se a cena não tem ação, não é imagem, é rótulo.</li>
+  <li>Usar mnemônica no lugar de entender. Decorar a fórmula não substitui saber de onde ela vem.</li>
+</ul>
+<h3 id="s-mitos">Mitos</h3>
+<ul>
+  <li><strong>"Memória fotográfica."</strong> Não há caso comprovado de adulto que guarde páginas como foto. Os campeões afirmam ter memória comum fora das provas.</li>
+  <li><strong>"Usamos 10% do cérebro."</strong> Falso. Usamos tudo.</li>
+  <li><strong>"Memória piora com a idade e não há o que fazer."</strong> A velocidade cai um pouco, mas a técnica compensa com folga. Há campeões e recordistas com mais de 50 anos.</li>
+  <li><strong>"Jogos de treino cerebral deixam mais inteligente."</strong> Melhoram o próprio jogo. A transferência para outras tarefas é pequena.</li>
+  <li><strong>"Mnemônica melhora a memória em geral."</strong> Parcialmente falso. Você continua esquecendo onde pôs a chave se não aplicar a técnica. O ganho é uma ferramenta que funciona sempre que você decide usá-la.</li>
+  <li><strong>"Criar imagens dá mais trabalho que decorar."</strong> No começo, sim. Depois de automatizado, é várias vezes mais rápido e dura mais.</li>
+</ul>
+</section>
+
+<section id="rotina">
+<h2 id="s-16-rotina-diaria"><span class="n">16</span>Rotina diária</h2>
+<div class="ex"><span class="rot">Checklist de 30 minutos</span>
+<ol>
+  <li>Tradução de 00 a 99 ou das 52 cartas contra o relógio (5 min).</li>
+  <li>Uma prova cronometrada em palácio descansado (15 min).</li>
+  <li>Anotar resultado, erros e causa (5 min).</li>
+  <li>Consertar as imagens que falharam (5 min).</li>
+</ol>
+<p class="meta">Fora do treino: guardar um nome novo por dia, converter números que aparecem na rua, revisar cartões do Anki, dormir bem.</p></div>
+<h3 id="s-uso-no-dia-a-dia">Uso no dia a dia</h3>
+<ul>
+  <li><strong>Lista de compras:</strong> palácio de 10 loci reservado só para isso.</li>
+  <li><strong>Senhas e PINs:</strong> Major mais uma cena no local de uso (o caixa eletrônico).</li>
+  <li><strong>Onde deixei as chaves:</strong> ao largar o objeto, faça uma imagem absurda dele com o lugar e diga em voz alta.</li>
+  <li><strong>Tarefas futuras:</strong> ligue a tarefa a um gatilho que você certamente verá (a porta de casa explodindo em cartas = levar a correspondência).</li>
+  <li><strong>Reuniões e aulas:</strong> um locus por ponto importante e, ao sair, dois minutos escrevendo tudo de cabeça.</li>
+  <li><strong>Apresentações:</strong> um palácio por palestra, um tópico por locus, sem ler slides.</li>
+</ul>
+<div class="nota"><p><strong>Comece hoje.</strong> Faça o Exercício 3 agora: 30 loci em casa e 30 palavras. A primeira vez que você recita 30 itens na ordem e de trás para frente é o momento em que tudo isto deixa de ser teoria.</p></div>
+</section>
+
+<section id="fontes">
+<h2 id="s-17-fontes-e-recursos"><span class="n">17</span>Fontes e recursos</h2>
+<h3 id="s-pesquisa-citada">Pesquisa citada</h3>
+<ul>
+  <li>Dresler e colegas (2017), treino mnemônico e redes cerebrais, <em>Neuron</em>: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5439266">artigo completo</a> e <a href="https://www.sciencedaily.com/releases/2017/03/170308131236.htm">resumo para leigos</a>.</li>
+  <li>Maguire e colegas (2000 e 2003), hipocampo de taxistas e estratégias de memorizadores superiores.</li>
+  <li>Ericsson, Chase e Faloon (1980), aquisição de uma habilidade de memória (o caso SF).</li>
+  <li>Roediger e Karpicke (2006), efeito do teste. Cepeda e colegas (2006), efeito do espaçamento.</li>
+  <li>Dunlosky e colegas (2013), comparação de dez técnicas de estudo.</li>
+  <li>Cowan (2001), limite de cerca de quatro blocos na memória de trabalho.</li>
+</ul>
+<h3 id="s-recordes-e-competicoes">Recordes e competições</h3>
+<ul>
+  <li><a href="https://en.wikipedia.org/wiki/World_Memory_Championships">World Memory Championships</a>, tabela de recordes e provas (consulta em novembro de 2026).</li>
+  <li><a href="https://iam-stats.org/">Estatísticas da IAM</a>, rankings e recordes atualizados.</li>
+  <li><a href="https://arxiv.org/abs/2504.06747">Introdução a competições, recordes e técnicas</a>, visão geral acadêmica.</li>
+</ul>
+<h3 id="s-para-treinar-e-ler">Para treinar e ler</h3>
+<ul>
+  <li><a href="https://artofmemory.com/">Art of Memory</a>: fórum, wiki de técnicas e ferramentas de treino.</li>
+  <li><a href="https://memoryleague.com/">Memory League</a>: duelos online em todas as disciplinas.</li>
+  <li><a href="https://apps.ankiweb.net/">Anki</a>: repetição espaçada gratuita.</li>
+  <li>Livros: <em>A Arte e a Ciência de Memorizar Tudo</em> (Joshua Foer), <em>Fixe o Conhecimento</em> (Brown, Roediger e McDaniel), obras de Dominic O'Brien e Harry Lorayne, <em>A Arte da Memória</em> (Frances Yates) para a história.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Conteúdo educativo. As faixas de nível são referências práticas e variam entre pessoas. Recordes mudam com frequência; confira as páginas oficiais antes de citar.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var W="Zeus seta sino soma soro selo sushi saco sofá sapo taça dado duna dama touro tela tacho taco tufo tubo noz nota nenê nome Nero anel nacho nuca navio nabo maçã moto mina múmia mar mala ameixa mico máfia mapa rosa rato rainha remo arara rolo rocha arco rifa rabo laço lata lona lama lira lula loja lago luva lobo giz jato gênio gema jarra gelo chuchu jaca chave chapéu casa gato cana cama carro cola queijo coco café copo vaso foto vinho fumo ferro vela faixa faca vovó fubá peso pato pano puma pera bola peixe boca pavão pipa".split(" ");
+  var g=document.getElementById("grade100");
+  W.forEach(function(w,i){
+    var d=document.createElement("div"),b=document.createElement("b");
+    b.textContent=(i<10?"0":"")+i; d.appendChild(b); d.appendChild(document.createTextNode(w)); g.appendChild(d);
+  });
+
+  var visor=document.getElementById("t-visor"),status=document.getElementById("t-status"),
+      novo=document.getElementById("t-novo"),ocultar=document.getElementById("t-ocultar"),
+      resp=document.getElementById("t-resp"),entrada=document.getElementById("t-entrada"),
+      corrigir=document.getElementById("t-corrigir");
+  var seq="",timer=null,inicio=0,gasto=0;
+
+  function pares(s){return s.replace(/(..)/g,"$1 ").trim();}
+  function mmss(t){t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+("0"+(t%60)).slice(-2);}
+  function parar(){if(timer){clearInterval(timer);timer=null;}}
+
+  function esconder(){
+    parar(); gasto=(Date.now()-inicio)/1000;
+    visor.textContent="• • •";
+    status.textContent="Memorizado em "+mmss(gasto)+". Agora escreva de cabeça.";
+    ocultar.hidden=true; resp.hidden=false; entrada.value=""; entrada.focus();
+  }
+
+  novo.addEventListener("click",function(){
+    parar();
+    var n=+document.getElementById("t-qtd").value, lim=+document.getElementById("t-tempo").value;
+    seq=""; for(var i=0;i<n;i++) seq+=Math.floor(Math.random()*10);
+    visor.textContent=pares(seq); resp.hidden=true; ocultar.hidden=false; inicio=Date.now();
+    function tick(){
+      var t=(Date.now()-inicio)/1000;
+      if(lim&&t>=lim){esconder();return;}
+      status.textContent=lim?("Tempo restante: "+mmss(lim-t)):("Tempo decorrido: "+mmss(t));
+    }
+    tick(); timer=setInterval(tick,500);
+  });
+  ocultar.addEventListener("click",esconder);
+
+  corrigir.addEventListener("click",function(){
+    if(!seq) return;
+    var r=entrada.value.replace(/\D/g,""),ok=0;
+    visor.textContent="";
+    for(var i=0;i<seq.length;i++){
+      var s=document.createElement("span"),c=r[i]===seq[i];
+      if(c) ok++;
+      s.className=c?"ok":"no"; s.textContent=seq[i]+(i%2?" ":"");
+      visor.appendChild(s);
+    }
+    var primeiro=0; while(primeiro<seq.length&&r[primeiro]===seq[primeiro]) primeiro++;
+    status.textContent="Acertos: "+ok+" de "+seq.length+" ("+Math.round(100*ok/seq.length)+"%). Sequência correta desde o início: "+primeiro+". Tempo: "+mmss(gasto)+". Em vermelho, os dígitos errados ou em branco.";
+  });
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/habilidades/" style="--c:#5b3fa8;--t:#ffffff;--f:#d9cdfb"><b style="font-family:l-brig7">Aprender qualquer habilidade</b><span>As primeiras vinte horas, prática deliberada, retorno e como sair do platô.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 90V72H28V55H48V38H68V21H92V90z"/><path class="b" d="M80 21V2L95 7.5L80 13"/><path class="d" d="M80 21V2" stroke-width="3"/></svg></a><a class="l" href="/biblioteca/ler-melhor/" style="--c:#1d35c4;--t:#ffffff;--f:#ffe600"><b style="font-family:l-atkhn8">Ler melhor</b><span>Entender mais e esquecer menos, do livro de cabeceira à documentação técnica.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="d" d="M12 40C16 20 34 20 38 38C42 20 62 20 66 38C69 24 84 24 88 38" stroke-width="4.5"/><circle class="b" cx="12" cy="40" r="5"/><circle class="b" cx="38" cy="40" r="5"/><circle class="b" cx="66" cy="40" r="5"/><circle class="b" cx="88" cy="40" r="5"/><rect x="8" y="50" width="84" height="8" rx="4"/><rect x="8" y="66" width="84" height="8" rx="4"/><rect x="8" y="82" width="50" height="8" rx="4"/></svg></a><a class="l" href="/biblioteca/escrever-melhor/" style="--c:#ffe070;--t:#25227a;--f:#d8322a"><b style="font-family:l-bes7">Escrever melhor</b><span>Clareza, gramática, modelos prontos e uma caneta vermelha para o seu texto.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="9" rx="4.5"/><rect x="8" y="36" width="84" height="9" rx="4.5" opacity=".45"/><rect x="8" y="56" width="66" height="9" rx="4.5"/><rect x="8" y="76" width="40" height="9" rx="4.5"/><path class="d" d="M4 48L96 33" stroke-width="6"/><path class="d" d="M54 92L62 78L70 92" stroke-width="5"/></svg></a><p><a href="/biblioteca/#aprender">Aprender e viver melhor</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

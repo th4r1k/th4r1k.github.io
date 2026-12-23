@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Newsreader:opsz,wght@6..72,500..700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:500 700;font-display:swap;src:url(../fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Documentação sobre depressão</title>
+<meta name="description" content="Guia de referência sobre depressão: sintomas, diagnóstico, tipos, causas, tratamento, prevenção do suicídio, como ajudar e onde buscar ajuda no Brasil.">
+<style>
+:root {
+  /* Layout: faixa de ajuda fixa no topo · sumário lateral fixo a partir de 1040px · coluna de leitura de ~68ch · no celular, uma coluna com o sumário logo após o cabeçalho */
+  --paper: #f2f6f6;
+  --ink: #132226;
+  --muted: #4b5e63;
+  --line: #d0dcdd;
+  --accent: #0e5d69;
+  --signal: #e0a800; /* amarelo do Setembro Amarelo, reservado para ajuda em crise */
+  --tint: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  --alert-tint: color-mix(in srgb, var(--signal) 24%, var(--paper));
+  --font-display: "Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --helpbar-h: 2.75rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1a1c;
+    --ink: #e2eced;
+    --muted: #a0b2b5;
+    --line: #29393d;
+    --accent: #74c4ce;
+    --signal: #e9b92a;
+    --alert-tint: color-mix(in srgb, var(--signal) 18%, var(--paper));
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1a1c;
+  --ink: #e2eced;
+  --muted: #a0b2b5;
+  --line: #29393d;
+  --accent: #74c4ce;
+  --signal: #e9b92a;
+  --alert-tint: color-mix(in srgb, var(--signal) 18%, var(--paper));
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin: 0.3rem 0; }
+li::marker { color: var(--accent); }
+.small { font-size: 0.875rem; color: var(--muted); }
+
+.skip {
+  position: absolute; left: 16px; top: -4rem; z-index: 30;
+  background: var(--ink); color: var(--paper);
+  padding: 0.5rem 0.85rem; border-radius: 6px;
+  text-decoration: none; font-weight: 700;
+}
+.skip:focus { top: 0.5rem; }
+
+/* Faixa de ajuda */
+.helpbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  min-height: var(--helpbar-h);
+  padding: 0.45rem 16px;
+  background: var(--alert-tint);
+  border-bottom: 2px solid var(--signal);
+  font-size: 0.9375rem; line-height: 1.3;
+}
+.helpbar p { margin: 0; }
+.helpbar a { color: var(--ink); font-weight: 700; }
+.helpbar .tel { font-variant-numeric: tabular-nums; }
+.helpbar .wide { display: none; }
+.helpbar .toplink { flex: none; font-weight: 400; }
+@media (min-width: 720px) {
+  .helpbar .wide { display: inline; }
+  .helpbar .narrow { display: none; }
+}
+
+/* Cabeçalho */
+.masthead { max-width: 1180px; margin: 0 auto; padding: 2.5rem 16px 1.75rem; }
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+}
+h1 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display); font-weight: 600; font-optical-sizing: auto;
+  font-size: clamp(2.75rem, 8vw, 4.25rem); line-height: 1.02; letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.lede { max-width: 58ch; margin: 0 0 1.25rem; font-size: 1.1875rem; }
+.meta {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+  margin: 0; padding: 0; list-style: none;
+  font-size: 0.875rem; color: var(--muted);
+}
+.meta li { margin: 0; }
+
+/* Estrutura */
+.shell {
+  max-width: 1180px; margin: 0 auto; padding: 0 16px 3rem;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem;
+}
+.toc { border-top: 2px solid var(--ink); padding-top: 0.75rem; scroll-margin-top: calc(var(--helpbar-h) + 0.75rem); }
+.toc h2 {
+  display: block; margin: 0 0 0.4rem;
+  font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+}
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 1.25rem; }
+.toc li { margin: 0; break-inside: avoid; }
+.toc a {
+  display: flex; gap: 0.55rem; padding: 0.4rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: 0.9375rem; line-height: 1.3;
+}
+.toc a:hover span:last-child { text-decoration: underline; }
+.toc .n { flex: none; min-width: 1.4rem; padding-top: 0.12rem; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.toc a[aria-current="true"] { color: var(--accent); font-weight: 700; }
+.toc a[aria-current="true"] .n { color: var(--accent); }
+@media (min-width: 1040px) {
+  .shell { grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; }
+  .toc {
+    position: sticky; top: calc(var(--helpbar-h) + 1.5rem); align-self: start;
+    max-height: calc(100vh - var(--helpbar-h) - 3rem); overflow-y: auto;
+  }
+  .toc ol { columns: 1; }
+}
+
+.content { min-width: 0; }
+.content > section {
+  padding: 2.25rem 0 0.75rem;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--helpbar-h) + 0.5rem);
+}
+.content > section:first-child { border-top: 0; padding-top: 0.25rem; }
+.content > section > :is(p, ul, ol, h3, dl, .callout) { max-width: 68ch; }
+
+h2 {
+  display: flex; align-items: baseline; gap: 0.75rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(1.75rem, 4.4vw, 2.35rem); line-height: 1.12; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+h2 .n { flex: none; font-family: var(--font-mono); font-size: 0.875rem; font-weight: 500; color: var(--accent); }
+h3 { margin: 2rem 0 0.6rem; font-size: 1.1875rem; font-weight: 700; line-height: 1.3; text-wrap: balance; }
+
+/* Tabelas */
+.table-wrap {
+  overflow-x: auto; margin: 0 0 1.25rem;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.45; }
+th, td { padding: 0.6rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+thead th {
+  background: var(--tint);
+  font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 700; }
+th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nowrap { white-space: nowrap; }
+.code { font-family: var(--font-mono); font-size: 0.875rem; white-space: nowrap; }
+
+/* Destaques */
+.callout {
+  margin: 0 0 1.25rem; padding: 0.9rem 1.1rem;
+  background: var(--tint); border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0;
+}
+.callout.alert { background: var(--alert-tint); border-left-color: var(--signal); }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout a { color: var(--ink); font-weight: 700; }
+.callout-title { display: block; margin-bottom: 0.25rem; }
+
+/* Números */
+.facts { margin: 0 0 1rem; border-top: 2px solid var(--ink); }
+.facts > div {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.2rem 1.25rem;
+  padding: 0.9rem 0; border-bottom: 1px solid var(--line);
+}
+.facts dt {
+  font-family: var(--font-display); font-weight: 600; font-size: 1.9rem; line-height: 1.05;
+  color: var(--accent); font-variant-numeric: tabular-nums lining-nums;
+}
+.facts dd { margin: 0; }
+.facts .src { display: block; margin-top: 0.2rem; font-size: 0.8125rem; color: var(--muted); }
+@media (min-width: 560px) {
+  .facts > div { grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; }
+}
+
+/* Grupos de listas */
+.groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2rem; margin: 0 0 1.5rem; }
+@media (min-width: 640px) { .groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .groups.three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.group h3 { margin: 0 0 0.5rem; padding-top: 0.6rem; border-top: 2px solid var(--accent); font-size: 1.0625rem; }
+.group ul { margin: 0; }
+
+/* Critérios */
+.criteria { list-style: none; margin: 0 0 0.75rem; padding: 0; counter-reset: crit; display: grid; gap: 0.45rem; }
+.criteria li {
+  counter-increment: crit; position: relative; margin: 0;
+  padding: 0.6rem 0.85rem 0.6rem 3.1rem;
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.criteria li::before {
+  content: counter(crit);
+  position: absolute; left: 0.8rem; top: 0.55rem;
+  width: 1.65rem; height: 1.65rem; border-radius: 50%;
+  display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: 0.8125rem;
+  border: 1.5px solid var(--accent); color: var(--accent);
+}
+.criteria li.core { background: var(--tint); border-color: var(--accent); }
+.criteria li.core::before { background: var(--accent); color: var(--paper); }
+
+/* Gravidade e glossário */
+.levels, .glossary { margin: 0 0 1.25rem; border-top: 1px solid var(--line); }
+.levels > div {
+  display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem;
+  padding: 0.65rem 0; border-bottom: 1px solid var(--line);
+}
+.levels dt { font-weight: 700; color: var(--accent); }
+.levels dd { margin: 0; }
+.glossary > div { padding: 0.65rem 0; border-bottom: 1px solid var(--line); }
+.glossary dt { font-weight: 700; }
+.glossary dd { margin: 0.1rem 0 0; }
+
+/* Linha do tempo */
+.phases { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+.phases li { position: relative; margin: 0 0 0 0.55rem; padding: 0 0 1.4rem 1.9rem; border-left: 2px solid var(--line); }
+.phases li:last-child { border-left-color: transparent; padding-bottom: 0.25rem; }
+.phases li::before {
+  content: ""; position: absolute; left: -0.6rem; top: 0.2rem;
+  width: 1.05rem; height: 1.05rem; border-radius: 50%;
+  background: var(--paper); border: 3px solid var(--accent);
+}
+.phases h3 { margin: 0 0 0.3rem; font-size: 1.0625rem; }
+.phases p { margin: 0; }
+.when {
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.55rem;
+  background: var(--tint); border-radius: 999px;
+  font-size: 0.8125rem; font-weight: 700; color: var(--accent); white-space: nowrap;
+}
+
+/* Ajuda e atrapalha */
+.twocol { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem 2.25rem; margin: 0 0 1.25rem; }
+@media (min-width: 720px) { .twocol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.twocol h3 { margin-top: 0; }
+.marks { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.marks li { position: relative; margin: 0; padding: 0.5rem 0 0.5rem 1.75rem; border-bottom: 1px solid var(--line); }
+.marks li::before { position: absolute; left: 0.2rem; top: 0.5rem; font-weight: 700; }
+.marks.yes li::before { content: "✓"; color: var(--accent); }
+.marks.no li::before { content: "✕"; color: var(--muted); }
+
+/* Mitos */
+.myths { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 2px solid var(--ink); }
+.myths li { margin: 0; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+.myths p { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.75rem; margin: 0; }
+.myths p + p { margin-top: 0.4rem; }
+.myths .label { padding-top: 0.22rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.myths .claim .label { color: var(--muted); }
+.myths .claim span:last-child { font-weight: 700; }
+.myths .fact .label { color: var(--accent); }
+
+/* Serviços */
+.services { list-style: none; margin: 0 0 1.5rem; padding: 0; border-top: 2px solid var(--ink); }
+.services li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1.25rem;
+  margin: 0; padding: 0.9rem 0; border-bottom: 1px solid var(--line);
+}
+.services .name { grid-column: 1; grid-row: 1; font-weight: 700; font-size: 1.0625rem; }
+.services .desc { grid-column: 1; grid-row: 2; margin: 0; font-size: 0.9375rem; }
+.services .contact {
+  grid-column: 2; grid-row: 1 / span 2; align-self: start;
+  font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.services .contact a { text-decoration: none; }
+.services .contact a:hover { text-decoration: underline; }
+
+.refs { font-size: 0.9375rem; padding-left: 1.6rem; }
+.refs li { margin: 0.5rem 0; overflow-wrap: anywhere; }
+
+.footer {
+  max-width: 1180px; margin: 0 auto; padding: 1.75rem 16px 3rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem;
+}
+.footer p { max-width: 68ch; }
+
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  .lede { font-size: 1.0625rem; }
+  th, td { padding: 0.5rem 0.6rem; }
+  .levels > div, .myths p { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  .services li { grid-template-columns: minmax(0, 1fr); }
+  .services .name, .services .desc, .services .contact { grid-column: 1; grid-row: auto; }
+  .services .contact { font-size: 1.6rem; margin: 0.15rem 0 0.2rem; }
+}
+
+@media print {
+  .helpbar, .toc, .skip { display: none !important; }
+  body { background: #fff; color: #000; }
+  .shell { display: block; }
+  a { color: inherit; }
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/biblioteca/depressao/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/depressao/"><meta property="og:title" content="Depressão: entender e buscar ajuda"><meta property="og:description" content="Sinais, tratamento, como apoiar alguém e onde encontrar ajuda no Brasil."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/depressao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(../fontes/titulos/l-fra7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#8a4fc4"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#mente">Mente</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="helpbar" role="region" aria-label="Ajuda em crise">
+  <p><strong class="wide">Em crise ou pensando em suicídio?</strong><strong class="narrow">Ajuda agora:</strong> CVV <a class="tel" href="tel:188">188</a> · SAMU <a class="tel" href="tel:192">192</a><span class="wide"> · gratuitos, 24 horas</span></p>
+  <a class="toplink" href="#sumario">Sumário</a>
+</div>
+
+<header class="masthead" id="topo">
+  <p class="eyebrow">Saúde mental · Guia de referência</p>
+  <h1>Depressão</h1>
+  <p class="lede">O que é, como reconhecer, como é feito o diagnóstico, quais tratamentos funcionam e onde buscar ajuda no Brasil. Para quem convive com a doença, para familiares e amigos e para quem quer entender o assunto com informação confiável.</p>
+  <ul class="meta">
+    <li>Revisado em novembro de 2026</li>
+    <li>Fontes: OMS, DSM-5-TR, CID-11, NICE, Ministério da Saúde</li>
+    <li>Conteúdo informativo; não substitui avaliação profissional</li>
+  </ul>
+</header>
+
+<div class="shell">
+  <nav class="toc" id="sumario" aria-label="Sumário">
+    <h2 id="s-sumario">Sumário</h2>
+    <ol>
+      <li><a href="#o-que-e"><span class="n">01</span><span>O que é depressão</span></a></li>
+      <li><a href="#sintomas"><span class="n">02</span><span>Sinais e sintomas</span></a></li>
+      <li><a href="#diagnostico"><span class="n">03</span><span>Diagnóstico</span></a></li>
+      <li><a href="#tipos"><span class="n">04</span><span>Tipos de depressão</span></a></li>
+      <li><a href="#causas"><span class="n">05</span><span>Causas e fatores de risco</span></a></li>
+      <li><a href="#tratamento"><span class="n">06</span><span>Tratamento</span></a></li>
+      <li><a href="#fases"><span class="n">07</span><span>Fases e recuperação</span></a></li>
+      <li><a href="#grupos"><span class="n">08</span><span>Grupos e contextos</span></a></li>
+      <li><a href="#suicidio"><span class="n">09</span><span>Depressão e suicídio</span></a></li>
+      <li><a href="#como-ajudar"><span class="n">10</span><span>Como ajudar alguém</span></a></li>
+      <li><a href="#mitos"><span class="n">11</span><span>Mitos e fatos</span></a></li>
+      <li><a href="#onde-buscar-ajuda"><span class="n">12</span><span>Onde buscar ajuda</span></a></li>
+      <li><a href="#glossario"><span class="n">13</span><span>Glossário</span></a></li>
+      <li><a href="#referencias"><span class="n">14</span><span>Referências</span></a></li>
+    </ol>
+  </nav>
+
+  <main class="content" id="conteudo">
+
+    <section id="o-que-e" aria-labelledby="t-o-que-e">
+      <h2 id="t-o-que-e"><span class="n">01</span><span>O que é depressão</span></h2>
+      <p>A depressão (transtorno depressivo) é um transtorno mental comum que afeta o humor, os pensamentos, o corpo e o comportamento. A pessoa sente tristeza, vazio ou irritação na maior parte do dia, quase todos os dias, ou perde o interesse e o prazer pelas coisas, por pelo menos duas semanas. Esses sintomas atrapalham o trabalho, os estudos, as relações e o cuidado consigo mesma.</p>
+      <p>É uma condição de saúde que tem tratamento. Os sintomas não dependem da vontade da pessoa e não são sinal de fraqueza ou de falha de caráter. Sem tratamento, a depressão tende a durar mais e a voltar; com tratamento adequado, a maioria das pessoas melhora.</p>
+
+      <h3 id="s-tristeza-luto-e-depressao">Tristeza, luto e depressão</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Aspecto</th><th scope="col">Tristeza comum</th><th scope="col">Depressão</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Duração</th><td>Horas ou dias; diminui com o tempo</td><td>Pelo menos 2 semanas, na maior parte do dia, quase todos os dias</td></tr>
+            <tr><th scope="row">Prazer</th><td>Ainda há momentos de alegria</td><td>Perda de interesse ou de prazer em quase tudo (anedonia)</td></tr>
+            <tr><th scope="row">Autoimagem</th><td>Preservada</td><td>Culpa excessiva, sensação de inutilidade</td></tr>
+            <tr><th scope="row">Rotina</th><td>Mantida, mesmo com algum esforço</td><td>Prejuízo claro no trabalho, nos estudos ou em casa</td></tr>
+            <tr><th scope="row">Gatilho</th><td>Em geral, ligada a um acontecimento</td><td>Pode surgir com ou sem motivo aparente</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>No <strong>luto</strong>, a dor costuma vir em ondas, ligada às lembranças de quem se foi, e a autoestima tende a se manter. O luto não é doença, mas pode vir acompanhado de um episódio depressivo. Desesperança persistente, culpa sem relação com a perda, ideias de morte e dificuldade de funcionar por semanas pedem avaliação.</p>
+
+      <h3 id="s-em-numeros">Em números</h3>
+      <dl class="facts">
+        <div>
+          <dt>322 mi</dt>
+          <dd>de pessoas vivem com depressão no mundo. Entre adultos, a prevalência é de 5,2%: 6,2% nas mulheres e 4,1% nos homens, o que torna a doença cerca de 1,5 vez mais comum entre elas. <span class="src">OMS, atualização de setembro de 2026</span></dd>
+        </div>
+        <div>
+          <dt>10,2%</dt>
+          <dd>dos adultos brasileiros relataram diagnóstico de depressão em 2019, cerca de 16,3 milhões de pessoas. Em 2013, eram 7,6%. <span class="src">IBGE, Pesquisa Nacional de Saúde</span></dd>
+        </div>
+        <div>
+          <dt>12,3%</dt>
+          <dd>dos adultos das capitais relataram diagnóstico médico de depressão em 2023: 16,8% das mulheres e 7,1% dos homens. <span class="src">Vigitel 2023, inquérito telefônico nas 26 capitais e no Distrito Federal</span></dd>
+        </div>
+        <div>
+          <dt>1 em 3</dt>
+          <dd>é a proporção aproximada de pessoas com depressão que recebem tratamento de saúde mental nos países de alta renda. <span class="src">OMS</span></dd>
+        </div>
+        <div>
+          <dt>727 mil</dt>
+          <dd>mortes por suicídio no mundo em 2021. A depressão é um dos principais fatores de risco. <span class="src">OMS</span></dd>
+        </div>
+      </dl>
+      <p class="small">As pesquisas usam métodos diferentes e não são diretamente comparáveis. A PNS cobre todo o país, com entrevistas nos domicílios; o Vigitel cobre só as capitais, por telefone.</p>
+    </section>
+
+    <section id="sintomas" aria-labelledby="t-sintomas">
+      <h2 id="t-sintomas"><span class="n">02</span><span>Sinais e sintomas</span></h2>
+      <p>Os sintomas variam de pessoa para pessoa em tipo, número e intensidade. Costumam aparecer em quatro áreas.</p>
+      <div class="groups">
+        <div class="group">
+          <h3 id="s-humor-e-emocoes">Humor e emoções</h3>
+          <ul>
+            <li>Tristeza, vazio ou desânimo que não passam</li>
+            <li>Perda de interesse ou de prazer (anedonia)</li>
+            <li>Irritabilidade, comum em adolescentes e em homens</li>
+            <li>Ansiedade e angústia</li>
+            <li>Culpa excessiva e sensação de inutilidade</li>
+            <li>Desesperança em relação ao futuro</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3 id="s-pensamento">Pensamento</h3>
+          <ul>
+            <li>Dificuldade de concentração e de memória</li>
+            <li>Indecisão e pensamento lento</li>
+            <li>Pensamentos negativos repetitivos (ruminação)</li>
+            <li>Autocrítica intensa</li>
+            <li>Pensamentos de morte ou de suicídio</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3 id="s-corpo">Corpo</h3>
+          <ul>
+            <li>Cansaço e falta de energia, mesmo sem esforço</li>
+            <li>Insônia, despertar de madrugada ou sono excessivo</li>
+            <li>Perda ou aumento de apetite e de peso</li>
+            <li>Dores sem causa clara (cabeça, costas, estômago)</li>
+            <li>Lentidão ou agitação nos movimentos e na fala</li>
+            <li>Diminuição do desejo sexual</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3 id="s-comportamento">Comportamento</h3>
+          <ul>
+            <li>Isolamento de amigos e da família</li>
+            <li>Abandono de atividades de que gostava</li>
+            <li>Queda no desempenho no trabalho ou nos estudos</li>
+            <li>Descuido com higiene, alimentação e saúde</li>
+            <li>Aumento do uso de álcool ou de outras drogas</li>
+            <li>Choro fácil ou dificuldade de sentir emoções</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p>Muita gente procura o médico por cansaço, dor ou insônia sem perceber que se trata de depressão. Sintomas físicos persistentes e sem explicação merecem uma conversa sobre o humor.</p>
+      </div>
+      <div class="callout alert">
+        <p><strong>Pensamentos de morte ou de suicídio são sinal de gravidade.</strong> Procure ajuda no mesmo dia: CVV <a href="tel:188">188</a>, SAMU <a href="tel:192">192</a> ou pronto-socorro. Veja a seção <a href="#suicidio">09</a>.</p>
+      </div>
+    </section>
+
+    <section id="diagnostico" aria-labelledby="t-diagnostico">
+      <h2 id="t-diagnostico"><span class="n">03</span><span>Diagnóstico</span></h2>
+      <p>O diagnóstico é clínico. Um profissional de saúde (médico de família, clínico geral, psiquiatra ou psicólogo) conversa sobre os sintomas, há quanto tempo existem, o impacto na vida, o histórico pessoal e familiar e o uso de medicamentos, álcool e outras substâncias. Não existe exame de sangue ou de imagem que confirme a depressão; exames podem ser pedidos para descartar outras causas.</p>
+
+      <h3 id="s-criterios-do-dsm-5-tr-para-episodio-depressivo">Critérios do DSM-5-TR para episódio depressivo maior</h3>
+      <p>O manual da Associação Americana de Psiquiatria (2022) exige <strong>cinco ou mais</strong> dos sintomas abaixo no mesmo período de <strong>duas semanas</strong>, representando uma mudança em relação ao funcionamento anterior. Pelo menos um deles precisa ser o 1 ou o 2.</p>
+      <ol class="criteria">
+        <li class="core">Humor deprimido na maior parte do dia, quase todos os dias. Em crianças e adolescentes, pode ser humor irritável.</li>
+        <li class="core">Perda acentuada de interesse ou de prazer em todas ou quase todas as atividades.</li>
+        <li>Perda ou ganho de peso significativo sem dieta (por exemplo, mais de 5% do peso em um mês), ou diminuição ou aumento do apetite.</li>
+        <li>Insônia ou sono excessivo quase todos os dias.</li>
+        <li>Agitação ou lentidão psicomotora, perceptível por outras pessoas.</li>
+        <li>Cansaço ou perda de energia quase todos os dias.</li>
+        <li>Sentimento de inutilidade ou culpa excessiva ou inadequada.</li>
+        <li>Dificuldade para pensar ou se concentrar, ou indecisão.</li>
+        <li>Pensamentos recorrentes de morte, ideação suicida, plano ou tentativa de suicídio.</li>
+      </ol>
+      <p class="small">Os itens em destaque são os sintomas centrais; pelo menos um deles precisa estar presente.</p>
+      <p>Além disso, os sintomas precisam causar sofrimento importante ou prejuízo na vida social, profissional ou em outras áreas, e não podem ser explicados por uma substância ou por outra condição médica. Para o diagnóstico de transtorno depressivo maior, não pode haver histórico de episódio de mania ou de hipomania, que indicaria transtorno bipolar. A CID-11, da OMS, usa critérios semelhantes e inclui a desesperança entre os sintomas.</p>
+
+      <h3 id="s-codigos-de-classificacao">Códigos de classificação</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Condição</th><th scope="col" class="nowrap">CID-10</th><th scope="col" class="nowrap">CID-11</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Episódio depressivo (único)</th><td class="code">F32</td><td class="code">6A70</td></tr>
+            <tr><th scope="row">Transtorno depressivo recorrente</th><td class="code">F33</td><td class="code">6A71</td></tr>
+            <tr><th scope="row">Distimia (transtorno distímico)</th><td class="code">F34.1</td><td class="code">6A72</td></tr>
+            <tr><th scope="row">Transtorno misto de ansiedade e depressão</th><td class="code">F41.2</td><td class="code">6A73</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small">A CID-11 está em vigor na OMS desde 2022. Atestados e laudos no Brasil podem trazer códigos de qualquer uma das duas versões.</p>
+
+      <h3 id="s-gravidade">Gravidade</h3>
+      <dl class="levels">
+        <div><dt>Leve</dt><dd>Poucos sintomas além do mínimo, de intensidade menor. A pessoa mantém a maior parte das atividades, com esforço.</dd></div>
+        <div><dt>Moderada</dt><dd>Mais sintomas ou sintomas mais intensos, com dificuldade clara no trabalho, nos estudos ou em casa.</dd></div>
+        <div><dt>Grave</dt><dd>Muitos sintomas, intensos, com grande prejuízo. Pode haver ideação suicida importante e, em alguns casos, sintomas psicóticos, como delírios de culpa, de ruína ou de doença.</dd></div>
+      </dl>
+
+      <h3 id="s-questionarios-de-rastreamento">Questionários de rastreamento</h3>
+      <p>Questionários ajudam a identificar quem precisa de avaliação e a acompanhar o tratamento. Eles não fecham diagnóstico.</p>
+      <ul>
+        <li><strong>PHQ-2:</strong> duas perguntas sobre humor deprimido e perda de interesse nas últimas duas semanas. Pontuação de 3 ou mais indica aplicar o PHQ-9.</li>
+        <li><strong>PHQ-9:</strong> nove perguntas que correspondem aos nove critérios acima. Cada uma vale de 0 (nenhuma vez) a 3 (quase todos os dias), com total de 0 a 27.</li>
+      </ul>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">PHQ-9</th><th scope="col">Sintomas</th><th scope="col">Conduta usual</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="num">0 a 4</td><td>Mínimos</td><td>Sem tratamento indicado; reavaliar se houver queixas</td></tr>
+            <tr><td class="num">5 a 9</td><td>Leves</td><td>Acompanhar e repetir o questionário</td></tr>
+            <tr><td class="num">10 a 14</td><td>Moderados</td><td>Plano de tratamento: psicoterapia, acompanhamento e, se indicado, medicamento</td></tr>
+            <tr><td class="num">15 a 19</td><td>Moderadamente graves</td><td>Tratamento ativo com psicoterapia e/ou medicamento</td></tr>
+            <tr><td class="num">20 a 27</td><td>Graves</td><td>Início imediato do tratamento; especialista se houver prejuízo grave ou pouca resposta</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O item 9 pergunta sobre pensamentos de morte ou de se machucar. Qualquer resposta diferente de zero pede avaliação do risco de suicídio sem demora, seja qual for o total.</p>
+      <p>Outras escalas: EPDS (Escala de Depressão Pós-Parto de Edimburgo), GDS-15 (Escala de Depressão Geriátrica), BDI-II (Inventário de Depressão de Beck) e as escalas aplicadas por profissionais, como Hamilton (HAM-D) e Montgomery-Åsberg (MADRS).</p>
+
+      <h3 id="s-o-que-mais-precisa-ser-considerado">O que mais precisa ser considerado</h3>
+      <ul>
+        <li><strong>Transtorno bipolar:</strong> períodos de euforia ou irritação com muita energia, pouca necessidade de sono e impulsividade. O tratamento é diferente, e antidepressivo sem estabilizador de humor pode desencadear mania.</li>
+        <li><strong>Doenças clínicas:</strong> hipotireoidismo, anemia, deficiência de vitamina B12, apneia do sono, doenças neurológicas (como Parkinson e AVC) e dor crônica podem causar ou imitar sintomas depressivos.</li>
+        <li><strong>Substâncias e medicamentos:</strong> álcool, uso ou abstinência de outras drogas e alguns medicamentos, como corticoides e interferon.</li>
+        <li><strong>Luto e crises de vida:</strong> reações esperadas a perdas e mudanças, que podem evoluir para depressão.</li>
+        <li><strong>Burnout:</strong> na CID-11, é um fenômeno ligado ao trabalho (código QD85), e não um diagnóstico de doença mental. Os sintomas se sobrepõem aos da depressão, e as duas condições podem coexistir.</li>
+        <li><strong>Ansiedade:</strong> acompanha a depressão com frequência e também precisa de tratamento.</li>
+      </ul>
+    </section>
+
+    <section id="tipos" aria-labelledby="t-tipos">
+      <h2 id="t-tipos"><span class="n">04</span><span>Tipos de depressão</span></h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Tipo</th><th scope="col">Características principais</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Transtorno depressivo maior</th><td>Um ou mais episódios depressivos, únicos ou recorrentes. É a forma mais conhecida.</td></tr>
+            <tr><th scope="row">Transtorno depressivo persistente (distimia)</th><td>Humor deprimido na maior parte dos dias por 2 anos ou mais (1 ano em crianças e adolescentes). Os sintomas podem ser menos intensos, porém duram muito e desgastam.</td></tr>
+            <tr><th scope="row">Depressão perinatal</th><td>Começa na gestação ou após o parto. O DSM-5-TR considera o início durante a gravidez ou nas 4 semanas após o parto; na prática clínica, costuma-se acompanhar todo o primeiro ano. Difere do <em>baby blues</em>, que é leve e passa em cerca de duas semanas.</td></tr>
+            <tr><th scope="row">Com padrão sazonal</th><td>Episódios que se repetem numa época do ano, em geral outono e inverno, e melhoram em outra.</td></tr>
+            <tr><th scope="row">Transtorno disfórico pré-menstrual</th><td>Irritabilidade, tristeza ou ansiedade intensas na semana anterior à menstruação, que melhoram poucos dias depois do início dela.</td></tr>
+            <tr><th scope="row">Com sintomas psicóticos</th><td>Depressão grave com delírios ou alucinações, geralmente com temas de culpa, ruína ou doença. Exige atendimento especializado.</td></tr>
+            <tr><th scope="row">Depressão bipolar</th><td>Episódio depressivo em quem tem transtorno bipolar. Os sintomas podem ser iguais, mas o tratamento é diferente.</td></tr>
+            <tr><th scope="row">Induzida por substância ou por outra condição</th><td>Sintomas causados por álcool, drogas, medicamentos ou por uma doença, como o hipotireoidismo.</td></tr>
+            <tr><th scope="row">Transtorno disruptivo da desregulação do humor</th><td>Em crianças e adolescentes de 6 a 18 anos: irritabilidade persistente e explosões de raiva graves e frequentes, que começam antes dos 10 anos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>O DSM-5-TR também usa <strong>especificadores</strong> para descrever o episódio. Alguns exemplos: com sintomas ansiosos; com características melancólicas (perda quase total de prazer, piora pela manhã, despertar muito cedo); com características atípicas (humor que melhora com acontecimentos positivos, aumento do sono e do apetite, sensibilidade à rejeição); com características mistas; com catatonia.</p>
+    </section>
+
+    <section id="causas" aria-labelledby="t-causas">
+      <h2 id="t-causas"><span class="n">05</span><span>Causas e fatores de risco</span></h2>
+      <p>Não existe uma causa única. A depressão resulta da interação de fatores biológicos, psicológicos e sociais, e o peso de cada um varia de pessoa para pessoa. Fatores de risco aumentam a chance, mas não determinam quem vai adoecer. A depressão pode aparecer mesmo quando a vida parece ir bem.</p>
+      <div class="groups three">
+        <div class="group">
+          <h3 id="s-biologicos">Biológicos</h3>
+          <ul>
+            <li>Histórico familiar; estudos com gêmeos estimam a herdabilidade em cerca de 37%</li>
+            <li>Alterações em circuitos cerebrais ligados ao humor, à motivação e ao estresse</li>
+            <li>Mudanças hormonais, como no pós-parto, em doenças da tireoide e na perimenopausa</li>
+            <li>Doenças crônicas, como diabetes, doenças cardíacas, câncer, AVC e dor crônica</li>
+            <li>Álcool, outras drogas e alguns medicamentos</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3 id="s-psicologicos">Psicológicos</h3>
+          <ul>
+            <li>Experiências adversas na infância, como violência, negligência e perdas</li>
+            <li>Traumas em qualquer fase da vida</li>
+            <li>Padrões de pensamento muito autocríticos ou pessimistas</li>
+            <li>Tendência à ruminação</li>
+            <li>Episódios depressivos anteriores</li>
+          </ul>
+        </div>
+        <div class="group">
+          <h3 id="s-sociais-e-de-vida">Sociais e de vida</h3>
+          <ul>
+            <li>Perdas, como luto, separação e desemprego</li>
+            <li>Estresse prolongado, sobrecarga, cuidar de alguém doente</li>
+            <li>Isolamento e solidão</li>
+            <li>Pobreza, dívidas e insegurança</li>
+            <li>Violência, inclusive doméstica</li>
+            <li>Discriminação e preconceito</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <p><strong class="callout-title">E a serotonina?</strong>A ideia de que a depressão é simplesmente “falta de serotonina” é uma simplificação. Uma revisão ampla de estudos publicada em 2022 não encontrou evidência consistente de que a causa seja um déficit de serotonina. Isso não invalida os antidepressivos, cuja eficácia foi demonstrada em ensaios clínicos; o modo como agem parece envolver mudanças mais amplas no cérebro, como a neuroplasticidade e a regulação do estresse.</p>
+      </div>
+    </section>
+
+    <section id="tratamento" aria-labelledby="t-tratamento">
+      <h2 id="t-tratamento"><span class="n">06</span><span>Tratamento</span></h2>
+      <p>A depressão tem tratamento eficaz. O plano é definido com o profissional e depende da gravidade, do histórico, das preferências da pessoa e do acesso aos serviços. Segundo a OMS, as psicoterapias são o primeiro tratamento para a depressão, e os antidepressivos podem ser associados a elas nos casos moderados e graves.</p>
+
+      <h3 id="s-conforme-a-gravidade">Conforme a gravidade</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Quadro</th><th scope="col">Abordagem habitual</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Leve</th><td>Informação sobre a doença, acompanhamento próximo, psicoterapia individual ou em grupo, atividade física orientada e autoajuda guiada. Antidepressivos em geral não são necessários.</td></tr>
+            <tr><th scope="row">Moderado</th><td>Psicoterapia. Um antidepressivo pode ser associado, conforme a avaliação e a preferência da pessoa.</td></tr>
+            <tr><th scope="row">Grave</th><td>Psicoterapia combinada com antidepressivo, com acompanhamento psiquiátrico.</td></tr>
+            <tr><th scope="row">Grave com risco</th><td>Risco de suicídio, sintomas psicóticos ou incapacidade de se cuidar pedem atendimento de urgência. Pode envolver internação, antipsicótico associado ou eletroconvulsoterapia.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-psicoterapias-com-eficacia-comprovada">Psicoterapias com eficácia comprovada</h3>
+      <ul>
+        <li><strong>Terapia cognitivo-comportamental (TCC):</strong> identifica e modifica pensamentos e comportamentos que mantêm a depressão.</li>
+        <li><strong>Ativação comportamental:</strong> retoma aos poucos atividades com sentido e prazer, quebrando o ciclo de inatividade e desânimo.</li>
+        <li><strong>Terapia interpessoal (TIP):</strong> trabalha relações, conflitos, lutos e mudanças de papel na vida.</li>
+        <li><strong>Terapia de resolução de problemas:</strong> ensina a enfrentar dificuldades concretas de forma organizada.</li>
+        <li><strong>Psicoterapia psicodinâmica breve:</strong> explora padrões emocionais e de relacionamento.</li>
+        <li><strong>Terapia cognitiva baseada em mindfulness:</strong> indicada sobretudo para prevenir recaídas em quem já teve episódios.</li>
+      </ul>
+      <p>A relação com o terapeuta influencia o resultado. Se não houver conexão depois de algumas sessões, vale falar sobre isso na própria terapia ou procurar outro profissional.</p>
+
+      <h3 id="s-antidepressivos">Antidepressivos</h3>
+      <p>São indicados principalmente na depressão moderada e grave. A escolha considera os sintomas, os efeitos colaterais, outras doenças, interações, gestação e experiências anteriores. Todos exigem prescrição e acompanhamento médico. Os nomes abaixo são exemplos, e não recomendações.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th scope="col">Classe</th><th scope="col">Exemplos</th><th scope="col">Observações</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">ISRS <span class="sub">inibidores seletivos da recaptação de serotonina</span></th><td>fluoxetina, sertralina, escitalopram, citalopram, paroxetina</td><td>Costumam ser a primeira escolha. Efeitos comuns: náusea, alterações intestinais e do sono, disfunção sexual.</td></tr>
+            <tr><th scope="row">IRSN <span class="sub">inibidores da recaptação de serotonina e noradrenalina</span></th><td>venlafaxina, desvenlafaxina, duloxetina</td><td>Alternativa quando o ISRS não funciona; a duloxetina também é usada em dor crônica. Podem elevar a pressão arterial.</td></tr>
+            <tr><th scope="row">Outros mecanismos</th><td>bupropiona, mirtazapina, vortioxetina, agomelatina, trazodona</td><td>Perfis diferentes. A bupropiona causa menos efeitos sexuais; a mirtazapina pode aumentar o sono e o apetite.</td></tr>
+            <tr><th scope="row">Tricíclicos</th><td>amitriptilina, nortriptilina, imipramina, clomipramina</td><td>Eficazes, com mais efeitos colaterais (boca seca, intestino preso, sonolência) e maior risco em caso de superdosagem.</td></tr>
+            <tr><th scope="row">IMAO <span class="sub">inibidores da monoamina oxidase</span></th><td>tranilcipromina</td><td>Uso restrito, com cuidados de dieta e de interações.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-o-que-saber-antes-de-comecar">O que saber antes de começar</h3>
+      <ul>
+        <li><strong>O efeito não é imediato.</strong> Os primeiros sinais de melhora costumam aparecer em 2 a 4 semanas, e o efeito completo pode levar de 6 a 8 semanas.</li>
+        <li><strong>Efeitos colaterais</strong> são mais comuns no início e muitas vezes diminuem. Conte ao médico em vez de interromper por conta própria.</li>
+        <li><strong>Não causam dependência</strong> como as drogas de abuso, mas parar de repente pode provocar sintomas de retirada, como tontura, irritabilidade, sensação de choques e mal-estar parecido com gripe. Em algumas pessoas, esses sintomas são intensos ou duram mais. A retirada deve ser gradual e combinada com o médico.</li>
+        <li><strong>Depois da melhora</strong>, o tratamento costuma continuar por pelo menos 6 meses para reduzir o risco de recaída. Quem já teve vários episódios pode precisar de tratamento por mais tempo.</li>
+        <li><strong>Até os 24 anos</strong>, pode haver aumento de pensamentos suicidas no início do tratamento. O acompanhamento próximo nas primeiras semanas é essencial.</li>
+        <li><strong>Crianças e adolescentes:</strong> a OMS não recomenda antidepressivos para crianças e não os considera a primeira opção para adolescentes.</li>
+        <li><strong>Interações:</strong> evite álcool e informe todos os medicamentos e suplementos que usa. A erva-de-são-joão, por exemplo, interage com antidepressivos.</li>
+        <li><strong>Ajustes são normais.</strong> Muitas vezes é preciso mudar a dose ou trocar de medicamento até encontrar o mais adequado.</li>
+      </ul>
+
+      <h3 id="s-quando-o-primeiro-tratamento-nao-funciona">Quando o primeiro tratamento não funciona</h3>
+      <p>Fala-se em <strong>depressão resistente</strong> quando não há resposta adequada a pelo menos dois antidepressivos usados em dose e por tempo adequados. Antes disso, revisam-se o diagnóstico, a adesão e o que pode estar atrapalhando, como álcool, outras doenças, problemas de sono e situações de vida.</p>
+      <ul>
+        <li>Ajuste de dose, troca de medicamento ou combinação de dois antidepressivos.</li>
+        <li>Potencialização com lítio ou com alguns antipsicóticos, como aripiprazol e quetiapina.</li>
+        <li><strong>Esketamina</strong> em spray nasal, aplicada em serviço de saúde, sob supervisão.</li>
+        <li><strong>Eletroconvulsoterapia (ECT):</strong> feita com anestesia geral e relaxante muscular, está entre os tratamentos mais eficazes para a depressão grave. Pode causar falhas de memória, em geral passageiras.</li>
+        <li><strong>Estimulação magnética transcraniana (EMT):</strong> pulsos magnéticos aplicados sobre áreas do cérebro, sem anestesia, em sessões diárias por algumas semanas.</li>
+      </ul>
+
+      <h3 id="s-habitos-que-ajudam">Hábitos que ajudam</h3>
+      <p>Hábitos complementam o tratamento e ajudam a prevenir recaídas. Na depressão leve, podem fazer parte do tratamento principal, com orientação profissional. Na moderada e na grave, não substituem psicoterapia e medicamento.</p>
+      <ul>
+        <li><strong>Atividade física regular:</strong> caminhada, corrida, musculação e ioga mostraram benefício em uma grande revisão de estudos (BMJ, 2024). Começar pequeno já conta.</li>
+        <li><strong>Sono:</strong> horários regulares para deitar e acordar. Insônia persistente tem tratamento próprio, como a TCC para insônia.</li>
+        <li><strong>Álcool e outras drogas:</strong> pioram o humor e o sono e interferem nos medicamentos.</li>
+        <li><strong>Rotina com metas pequenas:</strong> uma tarefa por vez, incluindo atividades agradáveis mesmo sem vontade. A disposição costuma vir depois da ação.</li>
+        <li><strong>Contato com outras pessoas:</strong> uma conversa curta ou uma mensagem já ajudam.</li>
+        <li><strong>Luz natural</strong> e tempo ao ar livre, especialmente no padrão sazonal.</li>
+        <li><strong>Alimentação</strong> regular e variada.</li>
+      </ul>
+    </section>
+
+    <section id="fases" aria-labelledby="t-fases">
+      <h2 id="t-fases"><span class="n">07</span><span>Fases do tratamento e recuperação</span></h2>
+      <ol class="phases">
+        <li>
+          <h3 id="s-fase-aguda-semanas-a-poucos-meses">Fase aguda <span class="when">semanas a poucos meses</span></h3>
+          <p>Objetivo: aliviar os sintomas até a remissão, quando eles desaparecem ou ficam mínimos. As consultas são mais frequentes, para ajustes.</p>
+        </li>
+        <li>
+          <h3 id="s-continuacao-pelo-menos-6-meses">Continuação <span class="when">pelo menos 6 meses</span></h3>
+          <p>Objetivo: evitar a recaída. O tratamento que funcionou é mantido depois da remissão.</p>
+        </li>
+        <li>
+          <h3 id="s-manutencao-meses-a-anos">Manutenção <span class="when">meses a anos</span></h3>
+          <p>Para quem tem episódios recorrentes ou alto risco. Objetivo: evitar novos episódios.</p>
+        </li>
+      </ol>
+
+      <h3 id="s-a-melhora-nao-e-linear">A melhora não é linear</h3>
+      <p>Dias melhores e piores se alternam. O que importa é a tendência ao longo das semanas, e questionários como o PHQ-9 ajudam a acompanhá-la.</p>
+      <div class="callout alert">
+        <p><strong>Procure o profissional imediatamente se houver:</strong></p>
+        <ul>
+          <li>pensamentos de suicídio ou piora súbita;</li>
+          <li>agitação intensa, inquietação ou insônia grave depois de começar ou trocar um medicamento;</li>
+          <li>euforia, aceleração, gastos ou comportamentos impulsivos fora do habitual, que podem indicar virada para mania;</li>
+          <li>efeitos colaterais intensos.</li>
+        </ul>
+      </div>
+
+      <h3 id="s-sinais-de-que-uma-recaida-pode-estar-comecando">Sinais de que uma recaída pode estar começando</h3>
+      <p>Alterações no sono, isolamento, irritação, perda de interesse ou cansaço que voltam e duram mais de alguns dias. Um plano por escrito, combinado com o profissional, com os sinais de alerta pessoais, o que fazer e quem procurar, ajuda a agir cedo.</p>
+    </section>
+
+    <section id="grupos" aria-labelledby="t-grupos">
+      <h2 id="t-grupos"><span class="n">08</span><span>Grupos e contextos específicos</span></h2>
+      <h3 id="s-criancas-e-adolescentes">Crianças e adolescentes</h3>
+      <p>Podem mostrar irritabilidade em vez de tristeza, queda no rendimento escolar, isolamento, queixas físicas, mudanças no sono e no apetite e perda de interesse por amigos e atividades. Quando esses sinais duram semanas e atrapalham a vida, não devem ser vistos como fase ou rebeldia. A psicoterapia é a primeira opção, e medicamentos, quando indicados, exigem acompanhamento próximo. Atenção a bullying, inclusive virtual, e a qualquer menção à morte.</p>
+
+      <h3 id="s-gestacao-e-pos-parto">Gestação e pós-parto</h3>
+      <p>Segundo a OMS, mais de 10% das gestantes e das mulheres que acabaram de ter bebê têm depressão. O <em>baby blues</em> (choro fácil, oscilação de humor e ansiedade nos primeiros dias) é comum e passa em cerca de duas semanas. Sintomas que persistem ou são intensos pedem avaliação, e pensamentos de machucar a si mesma ou ao bebê exigem ajuda no mesmo dia. Há tratamentos compatíveis com a gestação e a amamentação, definidos com o médico. Parceiros e parceiras também podem ter depressão no pós-parto.</p>
+
+      <h3 id="s-pessoas-idosas">Pessoas idosas</h3>
+      <p>A depressão não faz parte do envelhecimento normal. Em idosos, aparece muitas vezes como queixas físicas, desânimo, perda de apetite, isolamento e dificuldade de memória e de concentração, que pode ser confundida com demência. Perdas, doenças crônicas, dor e solidão aumentam o risco. A OMS estima que 5,4% das pessoas com 70 anos ou mais tenham depressão.</p>
+
+      <h3 id="s-homens">Homens</h3>
+      <p>Tendem a expressar a depressão como irritabilidade, raiva, comportamentos de risco, excesso de trabalho e uso de álcool, e procuram menos ajuda. No mundo, mais homens do que mulheres morrem por suicídio.</p>
+
+      <h3 id="s-trabalho">Trabalho</h3>
+      <p>Sobrecarga, assédio, insegurança e pouco controle sobre o próprio trabalho aumentam o risco. Se a depressão impede de trabalhar, o médico pode emitir atestado. Para quem tem carteira assinada, os primeiros 15 dias de afastamento são pagos pela empresa; a partir do 16º dia, é possível pedir ao INSS o benefício por incapacidade temporária, concedido após avaliação do instituto.</p>
+
+      <h3 id="s-doencas-cronicas">Doenças crônicas</h3>
+      <p>A depressão é mais frequente em quem tem diabetes, doenças cardíacas, câncer, AVC ou dor crônica, e piora a evolução dessas doenças. O caminho inverso também existe: tratar a depressão ajuda a pessoa a cuidar da outra condição.</p>
+    </section>
+
+    <section id="suicidio" aria-labelledby="t-suicidio">
+      <h2 id="t-suicidio"><span class="n">09</span><span>Depressão e suicídio</span></h2>
+      <div class="callout alert">
+        <p><strong class="callout-title">Se você está pensando em tirar a própria vida</strong>Você não precisa enfrentar isso sozinho(a). Ligue agora para o CVV (<a href="tel:188">188</a>, gratuito, 24 horas) ou para o SAMU (<a href="tel:192">192</a>), ou vá ao pronto-socorro ou à UPA mais próxima. Se puder, chame alguém de confiança para ficar com você.</p>
+      </div>
+      <p>A maioria das pessoas com depressão não tenta suicídio, mas a depressão é um dos principais fatores de risco. Segundo a OMS, cerca de 727 mil pessoas morreram por suicídio no mundo em 2021, e o suicídio é a terceira causa de morte entre pessoas de 15 a 29 anos. Para cada morte, estima-se que ocorram cerca de 20 tentativas. Entre 2000 e 2021, a taxa caiu em todas as regiões do mundo, exceto nas Américas, onde subiu 17%.</p>
+
+      <h3 id="s-sinais-de-alerta">Sinais de alerta</h3>
+      <ul>
+        <li>Falar sobre querer morrer, sobre não ter saída ou sobre ser um peso para os outros</li>
+        <li>Desesperança intensa, dizer que nada vai melhorar</li>
+        <li>Procurar meios para se machucar</li>
+        <li>Despedir-se, doar objetos de valor ou organizar pendências de forma incomum</li>
+        <li>Isolar-se cada vez mais</li>
+        <li>Aumentar o uso de álcool ou de drogas</li>
+        <li>Mudança brusca de comportamento, incluindo uma calma repentina depois de um período de grande sofrimento</li>
+        <li>Tentativa anterior, um dos fatores de risco mais importantes</li>
+      </ul>
+
+      <h3 id="s-o-que-fazer">O que fazer</h3>
+      <ol>
+        <li><strong>Pergunte diretamente</strong>, por exemplo: “Você está pensando em se matar?”. Perguntar com cuidado não aumenta o risco e pode trazer alívio.</li>
+        <li><strong>Ouça sem julgar</strong>, sem discutir e sem minimizar o sofrimento.</li>
+        <li><strong>Se o risco parece imediato</strong>, não deixe a pessoa sozinha. Ligue 192 ou leve-a a um pronto-socorro.</li>
+        <li><strong>Afaste meios perigosos</strong>, como medicamentos guardados em quantidade, armas e objetos cortantes.</li>
+        <li><strong>Busque ajuda profissional</strong> e indique o CVV (188) para apoio emocional. Ajude a marcar a consulta e, se possível, vá junto.</li>
+        <li><strong>Não prometa segredo</strong> quando há risco de vida.</li>
+        <li><strong>Mantenha o contato depois da crise.</strong> As semanas após uma tentativa ou uma alta hospitalar são de risco maior.</li>
+      </ol>
+    </section>
+
+    <section id="como-ajudar" aria-labelledby="t-como-ajudar">
+      <h2 id="t-como-ajudar"><span class="n">10</span><span>Como ajudar alguém</span></h2>
+      <p>Quem está deprimido costuma ter dificuldade de pedir ajuda e de dar o primeiro passo. A presença de alguém próximo faz diferença, mesmo sem saber exatamente o que dizer.</p>
+      <div class="twocol">
+        <div>
+          <h3 id="s-ajuda">Ajuda</h3>
+          <ul class="marks yes">
+            <li>Ouvir com atenção, sem pressa e sem julgamento</li>
+            <li>Dizer que se importa: “Estou aqui”, “Você não está sozinho(a)”</li>
+            <li>Reconhecer o sofrimento: “Deve estar sendo muito difícil”</li>
+            <li>Incentivar a busca de ajuda profissional e oferecer apoio prático, como pesquisar serviços, marcar a consulta e ir junto</li>
+            <li>Manter contato regular, mesmo com mensagens curtas</li>
+            <li>Convidar para atividades simples, sem insistir</li>
+            <li>Ajudar com tarefas do dia a dia que ficaram pesadas</li>
+            <li>Ter paciência, porque a melhora leva semanas</li>
+            <li>Cuidar de si mesmo(a) também</li>
+          </ul>
+        </div>
+        <div>
+          <h3 id="s-atrapalha">Atrapalha</h3>
+          <ul class="marks no">
+            <li>Frases como “Isso é frescura”, “Anima!”, “Tem gente pior” ou “É só querer”</li>
+            <li>Comparar o sofrimento com o de outras pessoas</li>
+            <li>Dar sermões ou soluções rápidas</li>
+            <li>Levar para o lado pessoal o isolamento ou a irritação</li>
+            <li>Sugerir parar o tratamento ou trocar o remédio por conta própria</li>
+            <li>Fazer piada sobre suicídio ou mudar de assunto quando ele aparece</li>
+            <li>Assumir sozinho(a) a responsabilidade pela recuperação da outra pessoa</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="mitos" aria-labelledby="t-mitos">
+      <h2 id="t-mitos"><span class="n">11</span><span>Mitos e fatos</span></h2>
+      <ul class="myths">
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Depressão é frescura ou falta de força de vontade.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>É uma condição de saúde que envolve fatores biológicos, psicológicos e sociais. Ninguém escolhe ter depressão, e esforço sozinho não resolve.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Só fica deprimido quem tem motivo.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>A depressão pode surgir mesmo quando a vida parece ir bem. Acontecimentos difíceis aumentam o risco, mas não são necessários.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Antidepressivo vicia.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Não provoca fissura nem exige doses cada vez maiores para fazer efeito, como as drogas de abuso. A interrupção deve ser gradual, porque pode causar sintomas de retirada.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Antidepressivo muda a personalidade.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>O objetivo é que a pessoa volte a se sentir como ela mesma. Apatia ou embotamento emocional são efeitos colaterais que devem ser relatados ao médico para ajuste.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Falar sobre suicídio dá ideia a quem está deprimido.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Perguntar de forma direta e acolhedora não aumenta o risco e abre espaço para pedir ajuda.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Terapia é só conversa.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Psicoterapias estruturadas, como a TCC e a terapia interpessoal, têm eficácia comprovada e são o primeiro tratamento recomendado pela OMS.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Quando melhorar, é só parar o remédio.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Parar cedo aumenta o risco de recaída. O tratamento costuma continuar por pelo menos 6 meses após a melhora, e a retirada é planejada com o médico.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Criança não tem depressão.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Crianças e adolescentes também têm depressão, muitas vezes com irritabilidade, queda no rendimento escolar e isolamento.</span></p>
+        </li>
+        <li>
+          <p class="claim"><span class="label">Mito</span><span>Eletroconvulsoterapia é um tratamento cruel e ultrapassado.</span></p>
+          <p class="fact"><span class="label">Fato</span><span>Hoje é feita com anestesia e monitoramento, é segura e está entre os tratamentos mais eficazes para a depressão grave.</span></p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="onde-buscar-ajuda" aria-labelledby="t-ajuda">
+      <h2 id="t-ajuda"><span class="n">12</span><span>Onde buscar ajuda no Brasil</span></h2>
+      <p>O caminho depende da urgência. Na dúvida, procure o serviço mais rápido.</p>
+
+      <h3 id="s-risco-imediato">Risco imediato</h3>
+      <ul class="services">
+        <li>
+          <span class="name">SAMU</span>
+          <span class="contact"><a href="tel:192">192</a></span>
+          <p class="desc">Emergências médicas, inclusive risco de suicídio. Gratuito, 24 horas.</p>
+        </li>
+        <li>
+          <span class="name">UPA ou pronto-socorro</span>
+          <p class="desc">Atendimento de urgência 24 horas, sem agendamento.</p>
+        </li>
+      </ul>
+
+      <h3 id="s-para-conversar-agora">Para conversar agora</h3>
+      <ul class="services">
+        <li>
+          <span class="name">CVV, Centro de Valorização da Vida</span>
+          <span class="contact"><a href="tel:188">188</a></span>
+          <p class="desc">Apoio emocional e prevenção do suicídio, por voluntários, com sigilo. Ligação gratuita de qualquer telefone, 24 horas. Também atende por chat e e-mail em <a href="https://cvv.org.br">cvv.org.br</a>.</p>
+        </li>
+      </ul>
+
+      <h3 id="s-avaliacao-e-tratamento">Avaliação e tratamento</h3>
+      <ul class="services">
+        <li>
+          <span class="name">UBS (posto de saúde)</span>
+          <p class="desc">Porta de entrada do SUS. O médico de família ou clínico pode avaliar, iniciar o tratamento e encaminhar quando necessário.</p>
+        </li>
+        <li>
+          <span class="name">CAPS, Centro de Atenção Psicossocial</span>
+          <p class="desc">Serviço do SUS para sofrimento psíquico intenso e transtornos mentais graves ou persistentes. Há CAPS para adultos, infantojuvenis (CAPSi) e para álcool e outras drogas (CAPS AD). A UBS ou a Secretaria Municipal de Saúde informa como ser atendido.</p>
+        </li>
+        <li>
+          <span class="name">Clínicas-escola de Psicologia</span>
+          <p class="desc">Universidades oferecem atendimento gratuito ou a preço baixo, com estudantes supervisionados por professores.</p>
+        </li>
+        <li>
+          <span class="name">Plano de saúde</span>
+          <p class="desc">Desde agosto de 2022, a ANS proíbe limitar o número de sessões com psicólogo quando há indicação do médico assistente. Planos antigos, não adaptados à Lei 9.656/98, podem ter regras diferentes.</p>
+        </li>
+        <li>
+          <span class="name">Mapa da Saúde Mental</span>
+          <p class="desc">Mapa colaborativo do Instituto Vita Alere com atendimento gratuito ou a preço social, incluindo serviços públicos, ONGs e clínicas-escola. Acesse <a href="https://mapasaudemental.com.br">mapasaudemental.com.br</a>.</p>
+        </li>
+        <li>
+          <span class="name">Disque Saúde</span>
+          <span class="contact"><a href="tel:136">136</a></span>
+          <p class="desc">Ouvidoria do SUS, com informações sobre serviços. Segunda a sexta, das 8h às 20h; sábados, das 8h às 18h.</p>
+        </li>
+      </ul>
+      <p class="small">Se um número não abrir ao tocar, disque-o diretamente no telefone.</p>
+    </section>
+
+    <section id="glossario" aria-labelledby="t-glossario">
+      <h2 id="t-glossario"><span class="n">13</span><span>Glossário</span></h2>
+      <dl class="glossary">
+        <div><dt>Anedonia</dt><dd>Perda da capacidade de sentir prazer ou interesse.</dd></div>
+        <div><dt>Comorbidade</dt><dd>Presença de duas ou mais condições de saúde ao mesmo tempo.</dd></div>
+        <div><dt>Distimia</dt><dd>Forma persistente de depressão, com sintomas por pelo menos dois anos em adultos.</dd></div>
+        <div><dt>Eutimia</dt><dd>Humor estável, sem depressão nem euforia.</dd></div>
+        <div><dt>Ideação suicida</dt><dd>Pensamentos sobre morrer ou tirar a própria vida.</dd></div>
+        <div><dt>Psicoeducação</dt><dd>Informação organizada sobre a doença e o tratamento, para a pessoa e para a família.</dd></div>
+        <div><dt>Psicomotor</dt><dd>Relativo aos movimentos e à fala. Na depressão, pode haver lentidão ou agitação perceptíveis por outras pessoas.</dd></div>
+        <div><dt>Recaída</dt><dd>Volta dos sintomas durante o tratamento ou pouco depois da remissão, dentro do mesmo episódio.</dd></div>
+        <div><dt>Recorrência</dt><dd>Novo episódio depressivo depois da recuperação completa.</dd></div>
+        <div><dt>Remissão</dt><dd>Fase em que os sintomas desaparecem ou ficam mínimos.</dd></div>
+        <div><dt>Resposta</dt><dd>Redução de pelo menos 50% dos sintomas em relação ao início do tratamento.</dd></div>
+        <div><dt>Ruminação</dt><dd>Pensamento repetitivo e circular sobre problemas, falhas ou tristeza.</dd></div>
+      </dl>
+    </section>
+
+    <section id="referencias" aria-labelledby="t-referencias">
+      <h2 id="t-referencias"><span class="n">14</span><span>Referências</span></h2>
+      <ol class="refs">
+        <li>Organização Mundial da Saúde. <em>Depressive disorder (depression)</em>. Nota descritiva, 11 set. 2026. <a href="https://www.who.int/news-room/fact-sheets/detail/depression">who.int</a></li>
+        <li>Organização Mundial da Saúde. <em>Suicide</em>. Nota descritiva, 25 mar. 2025. <a href="https://www.who.int/news-room/fact-sheets/detail/suicide">who.int</a></li>
+        <li>Organização Mundial da Saúde. <em>World mental health today</em>. Relatório, set. 2025.</li>
+        <li>Ministério da Saúde. <em>Depressão</em>. <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/d/depressao">gov.br/saude</a></li>
+        <li>IBGE. <em>Pesquisa Nacional de Saúde 2019</em>. Rio de Janeiro: IBGE, 2020.</li>
+        <li>Coocorrência de comportamentos de risco à saúde e depressão na população brasileira: análise de um inquérito de base populacional (Vigitel, 2023). <em>Revista Brasileira de Epidemiologia</em>. <a href="https://www.scielo.br/j/rbepid/a/xKkpQxgJnD7cGQFjvYcZ6pK/?lang=pt">scielo.br</a></li>
+        <li>American Psychiatric Association. <em>DSM-5-TR: Manual diagnóstico e estatístico de transtornos mentais, texto revisado</em>. 2022.</li>
+        <li>Organização Mundial da Saúde. <em>CID-11: Classificação Internacional de Doenças, 11ª revisão</em>. <a href="https://icd.who.int">icd.who.int</a></li>
+        <li>NICE. <em>Depression in adults: treatment and management</em> (NG222). 2022. <a href="https://www.nice.org.uk/guidance/ng222">nice.org.uk</a></li>
+        <li>Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. <em>Journal of General Internal Medicine</em>, 2001.</li>
+        <li>Sullivan PF, Neale MC, Kendler KS. Genetic epidemiology of major depression: review and meta-analysis. <em>American Journal of Psychiatry</em>, 2000.</li>
+        <li>Moncrieff J et al. The serotonin theory of depression: a systematic umbrella review of the evidence. <em>Molecular Psychiatry</em>, 2022.</li>
+        <li>Noetel M et al. Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials. <em>BMJ</em>, 2024.</li>
+        <li>Dazzi T et al. Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? <em>Psychological Medicine</em>, 2014.</li>
+        <li>CVV, Centro de Valorização da Vida. <a href="https://cvv.org.br">cvv.org.br</a></li>
+        <li>Idec. <em>Fim do limite de sessões de fono, fisioterapeuta e psicólogo</em>. <a href="https://idec.org.br/dicas-e-direitos/fim-do-limite-de-sessoes-de-fono-fisioterapeuta-e-psicologo-o-que-fazer-em-caso-de">idec.org.br</a></li>
+        <li>Instituto Vita Alere. <em>Mapa da Saúde Mental</em>. <a href="https://mapasaudemental.com.br">mapasaudemental.com.br</a></li>
+      </ol>
+    </section>
+
+  </main>
+</div>
+
+<footer class="footer">
+  <p>Este conteúdo é informativo e não substitui avaliação, diagnóstico ou tratamento por profissional de saúde. Revisado em novembro de 2026.</p>
+  <p>Se este tema é pessoal para você, procurar ajuda é um passo importante. Dá para começar pela UBS mais próxima ou ligando para o CVV, no 188.</p>
+  <p><a href="#topo">Voltar ao topo</a></p>
+</footer>
+
+<script>
+(function () {
+  try {
+    if (!("IntersectionObserver" in window)) return;
+    var links = document.querySelectorAll('.toc a[href^="#"]');
+    var byId = {};
+    for (var i = 0; i < links.length; i++) byId[links[i].getAttribute("href").slice(1)] = links[i];
+    var current = null;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var link = byId[entry.target.id];
+        if (!link || link === current) return;
+        if (current) current.removeAttribute("aria-current");
+        link.setAttribute("aria-current", "true");
+        current = link;
+      });
+    }, { rootMargin: "-15% 0px -75% 0px", threshold: 0 });
+    Object.keys(byId).forEach(function (id) {
+      var section = document.getElementById(id);
+      if (section) observer.observe(section);
+    });
+  } catch (err) {
+    /* O sumário continua funcionando sem o destaque da seção atual. */
+  }
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/calma/" style="--c:#a9cdeb;--t:#16202e;--f:#1d4ed8"><b style="font-family:l-brig7">Calma e serenidade</b><span>O que fazer quando a emoção sobe e como treinar a paciência.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="b" cx="70" cy="26" r="14"/><path class="c" d="M4 56C14 44 24 44 34 56S54 68 64 56S84 44 96 56" stroke-width="6"/><path class="c" d="M4 74C14 66 24 66 34 74S54 82 64 74S84 66 96 74" stroke-width="6" opacity=".70"/><path class="c" d="M4 90C14 86 24 86 34 90S54 94 64 90S84 86 96 90" stroke-width="6" opacity=".45"/></svg></a><a class="l" href="/biblioteca/sono/" style="--c:#1d2a5e;--t:#f7f3df;--f:#f2d16b"><b style="font-family:l-brig7">Dormir bem</b><span>Luz, cafeína, quarto, rotina e o método usado contra a insônia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M58 8A43 43 0 1 0 93 64A34 34 0 0 1 58 8z"/><path d="M76 13L78 22L87 24L78 26L76 35L74 26L65 24L74 22z"/><path d="M92 36L93.1 40.9L98 42L93.1 43.1L92 48L90.9 43.1L86 42L90.9 40.9z"/><path d="M63 39L64.1 43.9L69 45L64.1 46.1L63 51L61.9 46.1L57 45L61.9 43.9z"/></svg></a><a class="l" href="/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">Mente em forma</b><span>Quatro semanas de hábitos simples para sono, foco, memória e paciência.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><p><a href="/biblioteca/#mente">Mente e emoções</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>

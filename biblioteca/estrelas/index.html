@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1530">
+<!--fontes {"g": [], "c": ["https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400.css", "https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/400-italic.css", "https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible@5.3.1/700.css", "https://cdn.jsdelivr.net/npm/@fontsource/bodoni-moda@5.3.1/600.css"]}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/bodoni-moda-math-wght-normal.woff2) format('woff2');unicode-range:U+0302-0303,U+0305,U+0307-0308,U+0310,U+0312,U+0315,U+031A,U+0326-0327,U+032C,U+032F-0330,U+0332-0333,U+0338,U+033A,U+0346,U+034D,U+0391-03A1,U+03A3-03A9,U+03B1-03C9,U+03D1,U+03D5-03D6,U+03F0-03F1,U+03F4-03F5,U+2016-2017,U+2034-2038,U+203C,U+2040,U+2043,U+2047,U+2050,U+2057,U+205F,U+2070-2071,U+2074-208E,U+2090-209C,U+20D0-20DC,U+20E1,U+20E5-20EF,U+2100-2112,U+2114-2115,U+2117-2121,U+2123-214F,U+2190,U+2192,U+2194-21AE,U+21B0-21E5,U+21F1-21F2,U+21F4-2211,U+2213-2214,U+2216-22FF,U+2308-230B,U+2310,U+2319,U+231C-2321,U+2336-237A,U+237C,U+2395,U+239B-23B7,U+23D0,U+23DC-23E1,U+2474-2475,U+25AF,U+25B3,U+25B7,U+25BD,U+25C1,U+25CA,U+25CC,U+25FB,U+266D-266F,U+27C0-27FF,U+2900-2AFF,U+2B0E-2B11,U+2B30-2B4C,U+2BFE,U+3030,U+FF5B,U+FF5D,U+1D400-1D7FF,U+1EE00-1EEFF}@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:600;font-display:swap;src:url(../fontes/bodoni-moda-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Observação de estrelas com telescópio: guia para o céu do sul</title>
+<script>
+  try { if (localStorage.getItem('guia-observacao:visao') === '1') document.documentElement.setAttribute('data-visao', 'noturna'); } catch (e) {}
+</script>
+<style>
+  :root {
+    --ceu: #0E1530;
+    --ceu-2: #151E3E;
+    --ceu-3: #1D2850;
+    --linha: #2B3763;
+    --texto: #E8EBF5;
+    --texto-2: #A9B2CE;
+    --rigel: #9EC3FF;
+    --antares: #F3A45F;
+    --alerta: #FF8A78;
+    --st-b: #BCD3FF;
+    --st-a: #F2F5FF;
+    --st-f: #FFF3D6;
+    --st-g: #FFE3A6;
+    --st-k: #FFC287;
+    --st-m: #FF9B6A;
+    --via: #C9D6FF;
+    --fonte-texto: "Atkinson Hyperlegible", "Segoe UI", Roboto, system-ui, sans-serif;
+    --fonte-titulo: "Bodoni Moda", "Bodoni 72", Didot, "Times New Roman", serif;
+    --medida: 46rem;
+    color-scheme: dark;
+  }
+
+  /* Visão noturna: tudo em vermelho fraco, para não perder a adaptação ao escuro */
+  html[data-visao="noturna"] {
+    --ceu: #000000;
+    --ceu-2: #0D0201;
+    --ceu-3: #170403;
+    --linha: #3D0C08;
+    --texto: #E2392B;
+    --texto-2: #A82A1F;
+    --rigel: #F2513F;
+    --antares: #C93123;
+    --alerta: #FF4D3A;
+    --st-b: #E2392B;
+    --st-a: #E2392B;
+    --st-f: #E2392B;
+    --st-g: #E2392B;
+    --st-k: #E2392B;
+    --st-m: #E2392B;
+    --via: #8C1E14;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--ceu);
+    color: var(--texto);
+    font: 400 1.0625rem/1.65 var(--fonte-texto);
+  }
+
+  :focus-visible { outline: 2px solid var(--rigel); outline-offset: 2px; }
+
+  .pular { position: absolute; left: -999px; top: .5rem; }
+  .pular:focus { left: 1rem; z-index: 30; background: var(--ceu-2); padding: .5rem .75rem; color: var(--texto); }
+
+  /* Barra superior */
+  .barra { position: sticky; top: 0; z-index: 20; background: var(--ceu); border-bottom: 1px solid var(--linha); }
+  .barra-in { max-width: 76rem; margin: 0 auto; padding: .5rem 1.25rem; display: flex; align-items: center; gap: .75rem; }
+  .marca { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.05rem; color: var(--texto); text-decoration: none; margin-right: auto; }
+  .link-sumario { display: none; color: var(--texto-2); font-weight: 700; font-size: .95rem; text-decoration: none; }
+  @media (min-width: 480px) { .marca { font-size: 1.15rem; } .link-sumario { display: inline; } }
+  @media (min-width: 1100px) { .link-sumario { display: none; } }
+
+  .botao {
+    font: 700 .95rem/1 var(--fonte-texto);
+    color: var(--rigel);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: .6rem .85rem;
+    cursor: pointer;
+  }
+  .botao:hover { background: rgba(158, 195, 255, .1); }
+  .botao-noite { display: inline-flex; align-items: center; gap: .5rem; }
+  .botao-noite .ponto { width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px solid #E2392B; }
+  .botao-noite[aria-pressed="true"] { color: var(--texto); border-color: var(--texto); }
+  .botao-noite[aria-pressed="true"] .ponto { background: #E2392B; }
+
+  /* Abertura */
+  .topo { max-width: 76rem; margin: 0 auto; padding: 2.5rem 1.25rem 2.5rem; display: grid; gap: 2.25rem; }
+  @media (min-width: 960px) {
+    .topo { grid-template-columns: minmax(0, 1fr) minmax(0, 31rem); align-items: center; gap: 3.5rem; padding-top: 4.5rem; padding-bottom: 3.5rem; }
+  }
+  h1 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: clamp(2.6rem, 7.2vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -.015em;
+    margin: 0 0 1.25rem;
+    max-width: 12ch;
+    text-wrap: balance;
+  }
+  .abertura { font-size: 1.25rem; line-height: 1.5; max-width: 34rem; margin: 0 0 1rem; }
+  .contexto { color: var(--texto-2); max-width: 34rem; margin: 0 0 1.75rem; }
+  .destaque { border-top: 2px solid var(--antares); padding-top: 1rem; max-width: 34rem; }
+  .destaque h2 { font-family: var(--fonte-texto); font-size: 1.05rem; font-weight: 700; line-height: 1.4; margin: 0 0 .35rem; letter-spacing: 0; }
+  .destaque p { margin: 0 0 .5rem; }
+
+  .carta { margin: 0; }
+  .carta svg { display: block; width: 100%; height: auto; max-width: 31rem; margin: 0 auto; }
+  .carta figcaption { color: var(--texto-2); font-size: .92rem; line-height: 1.55; max-width: 31rem; margin: 1rem auto 0; }
+
+  /* Carta celeste */
+  .fundo-carta { fill: var(--ceu-2); stroke: var(--linha); stroke-width: 1; }
+  .anel { fill: none; stroke: var(--linha); stroke-width: 1; stroke-dasharray: 2 4; }
+  .via-lactea { fill: none; stroke: var(--via); stroke-width: 74; stroke-linecap: round; opacity: .08; }
+  .via-lactea-nucleo { fill: none; stroke: var(--via); stroke-width: 30; stroke-linecap: round; opacity: .07; }
+  .saco { fill: var(--ceu-2); opacity: .92; }
+  .nuvem { fill: var(--via); opacity: .2; }
+  .figura { stroke: var(--texto-2); stroke-width: .9; opacity: .6; }
+  .figura-falsa { stroke: var(--texto-2); stroke-width: .9; stroke-dasharray: 2 3; opacity: .5; }
+  .halo { opacity: .14; }
+  .guia { fill: none; stroke-width: 1.7; }
+  .guia-cruz { stroke: var(--antares); stroke-dasharray: 7 5; }
+  .guia-ponteiros { stroke: var(--rigel); stroke-dasharray: .5 4.5; stroke-linecap: round; stroke-width: 2.2; }
+  .meio-ponteiros { fill: var(--rigel); }
+  .polo line, .polo circle { stroke: var(--texto); stroke-width: 1.3; fill: none; }
+  .rotulo {
+    font: 700 13.5px var(--fonte-texto);
+    fill: var(--texto);
+    paint-order: stroke;
+    stroke: var(--ceu-2);
+    stroke-width: 4px;
+    stroke-linejoin: round;
+  }
+  .rotulo-sec { font-weight: 400; font-size: 11.5px; fill: var(--texto-2); }
+  @media (max-width: 520px) { .rotulo-sec { display: none; } .rotulo { font-size: 15px; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .revela { stroke-dasharray: 1; stroke-dashoffset: 1; animation: revelar 1.4s cubic-bezier(.4, 0, .2, 1) forwards; }
+    .revela.r1 { animation-delay: .5s; }
+    .revela.r2 { animation-delay: 1.6s; }
+    .polo { opacity: 0; animation: surgir .7s ease-out 2.8s forwards; }
+  }
+  @keyframes revelar { to { stroke-dashoffset: 0; } }
+  @keyframes surgir { to { opacity: 1; } }
+
+  /* Corpo */
+  .corpo { max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 4rem; display: grid; gap: 2.5rem; }
+  @media (min-width: 1100px) {
+    .corpo { grid-template-columns: 13rem minmax(0, var(--medida)); justify-content: space-between; gap: 4rem; }
+  }
+
+  .indice { display: none; }
+  @media (min-width: 1100px) {
+    .indice { display: block; position: sticky; top: 4.75rem; align-self: start; max-height: calc(100vh - 6rem); overflow: auto; }
+  }
+  .indice p { font-weight: 700; margin: 0 0 .6rem; }
+  .indice ul { list-style: none; padding: 0; margin: 0; }
+  .indice li { margin: 0; }
+  .indice a {
+    display: block;
+    padding: .32rem 0 .32rem .85rem;
+    border-left: 2px solid var(--linha);
+    color: var(--texto-2);
+    text-decoration: none;
+    font-size: .95rem;
+    line-height: 1.35;
+  }
+  .indice a:hover { color: var(--texto); }
+  .indice a[aria-current="location"] { color: var(--texto); border-left-color: var(--antares); }
+
+  .sumario-movel { border: 1px solid var(--linha); border-radius: 8px; padding: .85rem 1rem; background: var(--ceu-2); }
+  @media (min-width: 1100px) { .sumario-movel { display: none; } }
+  .sumario-movel summary { font-weight: 700; cursor: pointer; }
+  .sumario-movel ul { columns: 2; column-gap: 1.5rem; padding: 0; margin: .75rem 0 .25rem; list-style: none; }
+  .sumario-movel li { margin: .3rem 0; break-inside: avoid; }
+
+  main { min-width: 0; }
+  main > section { padding-top: 3.5rem; }
+  main > section:first-child { padding-top: 0; }
+  section[id], h3[id] { scroll-margin-top: 4.5rem; }
+
+  h2 {
+    font-family: var(--fonte-titulo);
+    font-weight: 600;
+    font-size: clamp(1.85rem, 4.2vw, 2.5rem);
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    margin: 0 0 1.1rem;
+    text-wrap: balance;
+  }
+  h3 { font-size: 1.15rem; line-height: 1.35; font-weight: 700; margin: 2.1rem 0 .6rem; }
+  p { margin: 0 0 1rem; }
+  ul, ol { padding-left: 1.25rem; margin: 0 0 1rem; }
+  li { margin: .4rem 0; }
+  li::marker { color: var(--texto-2); }
+  ol.passos li::marker { color: var(--antares); font-weight: 700; }
+  a { color: var(--rigel); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .nota { color: var(--texto-2); font-size: .95rem; }
+
+  /* Tabelas */
+  .tabela { overflow-x: auto; margin: 0 0 1.25rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+  caption { text-align: left; color: var(--texto-2); font-size: .9rem; padding-bottom: .5rem; }
+  th { font-weight: 700; color: var(--texto-2); text-align: left; padding: .5rem .9rem .5rem 0; border-bottom: 1px solid var(--linha); vertical-align: bottom; }
+  td { padding: .75rem .9rem .75rem 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
+  td:first-child { font-weight: 700; }
+  td:last-child, th:last-child { padding-right: 0; }
+  .sem-quebra { white-space: nowrap; }
+
+  /* As quatro tabelas de estação usam as mesmas colunas, para alinhar na leitura */
+  @media (min-width: 701px) {
+    .estacao { table-layout: fixed; }
+    .estacao th:nth-child(1) { width: 23%; }
+    .estacao th:nth-child(2) { width: 16%; }
+    .estacao th:nth-child(3) { width: 18%; }
+    .estacao th:nth-child(4) { width: 10%; }
+  }
+
+  @media (max-width: 700px) {
+    .resp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .resp, .resp tbody, .resp tr, .resp td { display: block; width: 100%; }
+    .resp tr { padding: .9rem 0; border-bottom: 1px solid var(--linha); }
+    .resp td { border: 0; padding: .15rem 0; display: grid; grid-template-columns: 6.25rem minmax(0, 1fr); gap: .75rem; }
+    .resp td::before { content: attr(data-rotulo); color: var(--texto-2); font-weight: 400; font-size: .88rem; padding-top: .1rem; }
+    .resp td:first-child { display: block; font-size: 1.05rem; padding-bottom: .4rem; }
+    .resp td:first-child::before { content: none; }
+    .resp .sem-quebra { white-space: normal; }
+  }
+
+  /* Avisos */
+  .aviso { margin: 1.5rem 0; padding: 1.1rem 1.25rem; border-left: 3px solid var(--antares); background: var(--ceu-2); border-radius: 0 8px 8px 0; }
+  .aviso > :last-child { margin-bottom: 0; }
+  .aviso-perigo { border-left-color: var(--alerta); background: var(--ceu-2); background: color-mix(in srgb, var(--alerta) 9%, var(--ceu)); }
+  .aviso-perigo h3 { margin-top: 0; color: var(--alerta); }
+
+  /* Calculadora */
+  .calc { margin: 1.75rem 0; padding: 1.4rem; border: 1px solid var(--linha); border-radius: 10px; background: var(--ceu-2); }
+  .calc h3 { margin-top: 0; }
+  .calc-grade { display: grid; gap: 1.5rem; }
+  @media (min-width: 720px) { .calc-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem; } }
+  .campo-form { display: grid; gap: .3rem; margin-bottom: .85rem; }
+  .campo-form label { font-weight: 700; font-size: .95rem; }
+  .campo-form .dica { color: var(--texto-2); font-size: .85rem; line-height: 1.4; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: end; }
+  input[type="text"], select {
+    font: inherit;
+    font-size: 1rem;
+    color: var(--texto);
+    background: var(--ceu);
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    padding: .55rem .7rem;
+    width: 100%;
+  }
+  select { appearance: auto; }
+  .resultado-principal { display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
+  .campo-visual { width: 8.5rem; height: 8.5rem; flex: none; }
+  .campo-fundo { fill: var(--ceu); }
+  .campo-borda { fill: none; stroke: var(--texto-2); stroke-width: 1.5; }
+  .lua { fill: var(--texto-2); opacity: .5; }
+  .numero-grande { font-family: var(--fonte-titulo); font-weight: 600; font-size: 2.6rem; line-height: 1; margin: 0 0 .25rem; }
+  .resultados dl { display: grid; grid-template-columns: auto auto; gap: .45rem 1rem; margin: 0; }
+  .resultados dt { color: var(--texto-2); }
+  .resultados dd { margin: 0; font-weight: 700; text-align: right; }
+  .mensagens { margin: 1rem 0 0; padding: 0; list-style: none; }
+  .mensagens li { padding-left: 1rem; position: relative; margin: .4rem 0; }
+  .mensagens li::before { content: ""; position: absolute; left: 0; top: .62em; width: .4rem; height: .4rem; border-radius: 50%; background: var(--antares); }
+  .erro { color: var(--alerta); font-weight: 700; }
+
+  /* Escala de cor */
+  .escala-cor { height: .9rem; border-radius: 999px; margin: 1.25rem 0 .75rem; background: linear-gradient(90deg, var(--st-b), var(--st-a) 30%, var(--st-g) 62%, var(--st-k) 82%, var(--st-m)); }
+  .escala-legenda { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.25rem; list-style: none; padding: 0; margin: 0 0 1.5rem; font-size: .92rem; line-height: 1.45; }
+  @media (min-width: 720px) { .escala-legenda { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .escala-legenda li { margin: 0; }
+  .escala-legenda strong { display: block; }
+  .escala-legenda span { color: var(--texto-2); }
+
+  /* Ficha de observação */
+  .ficha { border: 1px solid var(--linha); border-radius: 8px; padding: 1.25rem; background: var(--ceu-2); margin: 1rem 0; }
+  .ficha-titulo { font-family: var(--fonte-titulo); font-weight: 600; font-size: 1.45rem; margin: 0 0 1rem; }
+  .ficha-campos { display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem 1.5rem; margin-bottom: 1rem; }
+  @media (min-width: 560px) { .ficha-campos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .linha-campo { display: flex; gap: .5rem; align-items: flex-end; font-size: .88rem; color: var(--texto-2); }
+  .linha-campo .l { flex: 1; border-bottom: 1px solid var(--texto-2); opacity: .55; min-height: 1.3rem; }
+  .ficha-objeto { display: grid; grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 1rem; padding-top: 1rem; margin-top: .5rem; border-top: 1px dashed var(--linha); }
+  @media (min-width: 560px) { .ficha-objeto { grid-template-columns: minmax(0, 1fr) 8rem; } }
+  .ficha-objeto .linha-campo { margin-bottom: .7rem; }
+  .linhas-desc span { display: block; height: 1.7rem; border-bottom: 1px solid var(--texto-2); opacity: .35; }
+  .esboco { width: 100%; aspect-ratio: 1; border: 1px solid var(--texto-2); border-radius: 50%; }
+  .esboco-legenda { font-size: .8rem; color: var(--texto-2); text-align: center; margin: .35rem 0 0; }
+  .so-impressao { display: none; }
+  .ficha-impressao { display: none; }
+
+  details.exemplo { border: 1px solid var(--linha); border-radius: 8px; padding: .85rem 1rem; margin: 1rem 0 1.5rem; }
+  details.exemplo summary { font-weight: 700; cursor: pointer; }
+  details.exemplo dl { margin: 1rem 0 0; }
+  details.exemplo dt { color: var(--texto-2); font-size: .9rem; margin-top: .75rem; }
+  details.exemplo dd { margin: .15rem 0 0; }
+
+  .codigo {
+    font: .84rem/1.5 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    background: var(--ceu);
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    padding: .85rem 1rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0 0 .75rem;
+  }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 0 0 1rem; }
+  .status { color: var(--texto-2); font-size: .92rem; }
+
+  /* Checklist */
+  .checklist fieldset { border: 0; padding: 0; margin: 0 0 1.5rem; min-width: 0; }
+  .checklist legend { font-weight: 700; font-size: 1.1rem; padding: 0; margin-bottom: .35rem; }
+  .checklist label { display: flex; gap: .75rem; align-items: flex-start; padding: .5rem 0; border-bottom: 1px solid var(--linha); cursor: pointer; }
+  .checklist input { width: 1.15rem; height: 1.15rem; margin: .25rem 0 0; accent-color: var(--antares); flex: none; }
+  .checklist input:checked + span { color: var(--texto-2); text-decoration: line-through; text-decoration-color: var(--texto-2); }
+
+  /* Glossário */
+  .glossario { margin: 0; }
+  .glossario div { padding: .8rem 0; border-bottom: 1px solid var(--linha); }
+  @media (min-width: 720px) { .glossario div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.25rem; } }
+  .glossario dt { font-weight: 700; }
+  .glossario dd { margin: .15rem 0 0; }
+  @media (min-width: 720px) { .glossario dd { margin: 0; } }
+
+  .rodape { border-top: 1px solid var(--linha); margin-top: 1rem; }
+  .rodape-in { max-width: 76rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; color: var(--texto-2); font-size: .92rem; }
+  .rodape-in p { max-width: 46rem; }
+  .rodape-in ul { padding-left: 1.1rem; max-width: 46rem; }
+
+  /* Impressão */
+  @media print {
+    :root, html[data-visao="noturna"] {
+      --ceu: #fff; --ceu-2: #fff; --ceu-3: #fff; --linha: #9a9a9a; --texto: #000; --texto-2: #333;
+      --rigel: #000; --antares: #000; --alerta: #000; --via: #bdbdbd;
+      --st-b: #000; --st-a: #000; --st-f: #000; --st-g: #000; --st-k: #000; --st-m: #000;
+    }
+    body { font-size: 11pt; }
+    .barra, .indice, .sumario-movel, .calc, .nao-imprimir, .pular { display: none !important; }
+    .corpo { display: block; }
+    a { color: #000; text-decoration: none; }
+    h2, h3 { break-after: avoid; }
+    tr, li, .aviso { break-inside: avoid; }
+    .so-impressao { display: grid !important; }
+    .ficha { border: 0; padding: 0; }
+    body:not(.imprimindo-ficha) .ficha-impressao { display: none !important; }
+    body.imprimindo-ficha > *:not(.ficha-impressao) { display: none !important; }
+    body.imprimindo-ficha .ficha-impressao { display: block !important; margin: 0; }
+    .ficha-impressao .ficha-objeto { grid-template-columns: minmax(0, 1fr) 4.2cm; }
+    .ficha-impressao .linhas-desc span { height: .9cm; }
+  }
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Equipamento, mapas do céu e um roteiro do que procurar em cada noite."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/estrelas/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/estrelas/"><meta property="og:title" content="O céu do sul ao telescópio"><meta property="og:description" content="Equipamento, mapas do céu e um roteiro do que procurar em cada noite."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/estrelas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-barc7;src:url(../fontes/titulos/l-barc7.woff2);font-display:swap}@font-face{font-family:l-zils7;src:url(../fontes/titulos/l-zils7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#2e7d3a"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#natureza">Natureza</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><!--/topo-->
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="barra">
+  <div class="barra-in">
+    <a class="marca" href="#topo">Guia de observação</a>
+    <a class="link-sumario" href="#sumario-movel">Sumário</a>
+    <button class="botao botao-noite" id="botao-noite" type="button" aria-pressed="false" title="Deixa a página vermelha e escura para usar ao lado do telescópio">
+      <span class="ponto" aria-hidden="true"></span>Visão noturna
+    </button>
+  </div>
+</header>
+
+<div class="topo" id="topo">
+  <div>
+    <h1>Observação de estrelas com telescópio</h1>
+    <p class="abertura">Um guia de campo para o céu do hemisfério sul: entender o equipamento, preparar a noite, encontrar os alvos e registrar o que você viu.</p>
+    <p class="contexto">Os horários e as alturas deste guia foram calculados para cerca de 23° de latitude sul, a do norte do Paraná. Daqui, o polo sul celeste fica 23° acima do horizonte sul, e nenhuma estrela brilhante marca o lugar. Quem aponta o caminho é o Cruzeiro do Sul, como mostra a carta.</p>
+    <aside class="destaque" aria-labelledby="destaque-titulo">
+      <h2 id="destaque-titulo">Dezembro de 2026 no céu</h2>
+      <p>Na noite de 13 para 14 de dezembro, as Geminídeas, a chuva de meteoros mais forte do ano, chegam ao pico, e a Lua crescente se põe cedo. Não precisa de telescópio: deite-se e olhe para o céu depois da meia-noite. Júpiter e Marte nascem perto da meia-noite, e Saturno brilha no início da noite.</p>
+      <p><a href="#calendario">Calendário até fevereiro de 2027</a></p>
+    </aside>
+  </div>
+
+  <figure class="carta">
+    <svg viewBox="0 0 460 460" role="img" aria-labelledby="carta-titulo carta-desc">
+      <title id="carta-titulo">Como achar o polo sul celeste</title>
+      <desc id="carta-desc">Carta do céu ao redor do polo sul celeste. O Cruzeiro do Sul aparece em pé, no alto, com Alfa e Beta Centauri à esquerda. Uma linha tracejada prolonga o eixo maior do Cruzeiro até perto do polo, no centro. Uma linha pontilhada sai do meio entre Alfa e Beta Centauri e encontra a primeira perto do polo. Também aparecem a Grande e a Pequena Nuvem de Magalhães, Canopus, Achernar, o Triângulo Austral e o Falso Cruzeiro.</desc>
+      <defs>
+        <clipPath id="recorte-carta"><circle cx="230" cy="230" r="205"/></clipPath>
+        <filter id="desfoque-largo" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="10"/></filter>
+        <filter id="desfoque" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+        <mask id="mascara-cruz" maskUnits="userSpaceOnUse" x="0" y="0" width="460" height="460">
+          <path class="revela r1" d="M229.1,59.1 L245.0,234.7" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/>
+        </mask>
+        <mask id="mascara-ponteiros" maskUnits="userSpaceOnUse" x="0" y="0" width="460" height="460">
+          <path class="revela r2" d="M159.2,96.2 L248.3,228.8" pathLength="1" stroke="#fff" stroke-width="8" fill="none"/>
+        </mask>
+      </defs>
+
+      <circle class="fundo-carta" cx="230" cy="230" r="207"/>
+
+      <g clip-path="url(#recorte-carta)">
+        <path class="via-lactea" filter="url(#desfoque-largo)" d="M461.6,91.7 L437.5,89.5 L413.8,87.8 L390.6,86.6 L367.8,85.8 L345.4,85.4 L323.3,85.5 L301.4,85.9 L279.7,86.6 L258.2,87.7 L236.8,89.2 L215.5,91.1 L194.2,93.3 L173.0,95.8 L151.6,98.8 L130.2,102.1 L108.6,105.8 L86.8,110.0 L64.8,114.6 L42.5,119.7 L19.9,125.3 L-3.1,131.4"/>
+        <path class="via-lactea-nucleo" filter="url(#desfoque)" d="M461.6,91.7 L437.5,89.5 L413.8,87.8 L390.6,86.6 L367.8,85.8 L345.4,85.4 L323.3,85.5 L301.4,85.9 L279.7,86.6 L258.2,87.7 L236.8,89.2 L215.5,91.1 L194.2,93.3 L173.0,95.8 L151.6,98.8 L130.2,102.1 L108.6,105.8 L86.8,110.0 L64.8,114.6 L42.5,119.7 L19.9,125.3 L-3.1,131.4"/>
+        <ellipse class="saco" filter="url(#desfoque)" cx="212" cy="93" rx="15" ry="11"/>
+        <ellipse class="nuvem" filter="url(#desfoque)" cx="329" cy="259.5" rx="27" ry="21" transform="rotate(-25 329 259.5)"/>
+        <ellipse class="nuvem" filter="url(#desfoque)" cx="238.7" cy="317" rx="13" ry="8" transform="rotate(35 238.7 317)"/>
+        <circle class="anel" cx="230" cy="230" r="50.6"/>
+        <circle class="anel" cx="230" cy="230" r="102.1"/>
+        <circle class="anel" cx="230" cy="230" r="155.1"/>
+      </g>
+
+      <!-- Figuras -->
+      <line class="figura" x1="229.1" y1="59.1" x2="232.1" y2="91.6"/>
+      <line class="figura" x1="217.9" y1="73.7" x2="240.5" y2="68.4"/>
+      <line class="figura" x1="149.3" y1="102.8" x2="169.1" y2="89.6"/>
+      <polyline class="figura" fill="none" points="133.2,184.2 123.4,144.5 156.8,149.3 133.2,184.2"/>
+      <line class="figura-falsa" x1="363.4" y1="105.5" x2="369.1" y2="155.6"/>
+      <line class="figura-falsa" x1="348.6" y1="124.0" x2="383.2" y2="127.9"/>
+
+      <!-- Guias para o polo -->
+      <path class="guia guia-cruz" d="M229.1,59.1 L245.0,234.7" mask="url(#mascara-cruz)"/>
+      <path class="guia guia-ponteiros" d="M159.2,96.2 L248.3,228.8" mask="url(#mascara-ponteiros)"/>
+      <circle class="meio-ponteiros" cx="159.2" cy="96.2" r="1.8"/>
+
+      <!-- Estrelas (tamanho pela magnitude, cor pelo tipo espectral) -->
+      <circle class="halo" cx="149.3" cy="102.8" r="13" fill="var(--st-g)"/>
+      <circle class="halo" cx="169.1" cy="89.6" r="10.5" fill="var(--st-b)"/>
+      <circle class="halo" cx="232.1" cy="91.6" r="10" fill="var(--st-b)"/>
+      <circle class="halo" cx="425.3" cy="235.2" r="14" fill="var(--st-f)"/>
+      <circle class="halo" cx="279.6" cy="392.8" r="11" fill="var(--st-b)"/>
+      <circle cx="232.1" cy="91.6" r="4.7" fill="var(--st-b)"><title>Acrux</title></circle>
+      <circle cx="217.9" cy="73.7" r="4.2" fill="var(--st-b)"><title>Mimosa</title></circle>
+      <circle cx="229.1" cy="59.1" r="3.7" fill="var(--st-m)"><title>Gacrux, alaranjada</title></circle>
+      <circle cx="240.5" cy="68.4" r="2.4" fill="var(--st-b)"><title>Delta Crucis</title></circle>
+      <circle cx="235.8" cy="77.2" r="1.5" fill="var(--st-k)"><title>Épsilon Crucis, a Intrometida</title></circle>
+      <circle cx="149.3" cy="102.8" r="5.9" fill="var(--st-g)"><title>Alfa Centauri</title></circle>
+      <circle cx="169.1" cy="89.6" r="4.9" fill="var(--st-b)"><title>Beta Centauri (Hadar)</title></circle>
+      <circle cx="133.2" cy="184.2" r="3.4" fill="var(--st-k)"><title>Atria, Alfa do Triângulo Austral</title></circle>
+      <circle cx="123.4" cy="144.5" r="2.3" fill="var(--st-f)"><title>Beta do Triângulo Austral</title></circle>
+      <circle cx="156.8" cy="149.3" r="2.3" fill="var(--st-a)"><title>Gama do Triângulo Austral</title></circle>
+      <circle cx="279.6" cy="392.8" r="5.1" fill="var(--st-b)"><title>Achernar</title></circle>
+      <circle cx="425.3" cy="235.2" r="6.5" fill="var(--st-f)"><title>Canopus</title></circle>
+      <circle cx="228.8" cy="294.6" r="2.4" fill="var(--st-g)"><title>Beta Hydri</title></circle>
+      <circle cx="78.6" cy="313.6" r="3.4" fill="var(--st-b)"><title>Peacock, Alfa do Pavão</title></circle>
+      <circle cx="308.4" cy="162.3" r="3.7" fill="var(--st-a)"><title>Miaplacidus</title></circle>
+      <circle cx="369.1" cy="155.6" r="3.5" fill="var(--st-k)"><title>Avior, do Falso Cruzeiro</title></circle>
+      <circle cx="348.6" cy="124.0" r="3.1" fill="var(--st-a)"><title>Iota Carinae, do Falso Cruzeiro</title></circle>
+      <circle cx="383.2" cy="127.9" r="3.3" fill="var(--st-a)"><title>Delta Velorum, do Falso Cruzeiro</title></circle>
+      <circle cx="363.4" cy="105.5" r="2.8" fill="var(--st-b)"><title>Kappa Velorum, do Falso Cruzeiro</title></circle>
+      <circle cx="225.9" cy="233.4" r="1.1" fill="var(--st-f)"><title>Sigma Octantis, magnitude 5,4</title></circle>
+
+      <!-- Polo sul celeste -->
+      <g class="polo">
+        <circle cx="230" cy="230" r="3.2"/>
+        <line x1="230" y1="218" x2="230" y2="225"/>
+        <line x1="230" y1="235" x2="230" y2="242"/>
+        <line x1="218" y1="230" x2="225" y2="230"/>
+        <line x1="235" y1="230" x2="242" y2="230"/>
+      </g>
+
+      <!-- Rótulos -->
+      <text class="rotulo" x="250" y="62">Cruzeiro do Sul</text>
+      <text class="rotulo" x="139" y="107" text-anchor="end">α e β Centauri</text>
+      <text class="rotulo" x="230" y="260" text-anchor="middle">Polo Sul Celeste</text>
+      <text class="rotulo" x="366" y="177" text-anchor="middle">Falso Cruzeiro</text>
+      <text class="rotulo" x="431" y="219" text-anchor="end">Canopus</text>
+      <text class="rotulo" x="329" y="298" text-anchor="middle"><tspan x="329">Grande Nuvem</tspan><tspan x="329" dy="15">de Magalhães</tspan></text>
+      <text class="rotulo" x="239" y="342" text-anchor="middle">Pequena Nuvem</text>
+      <text class="rotulo" x="291" y="398">Achernar</text>
+      <text class="rotulo rotulo-sec" x="214" y="238" text-anchor="end">σ Oct</text>
+      <text class="rotulo rotulo-sec" x="128" y="209" text-anchor="middle">Triângulo Austral</text>
+      <text class="rotulo rotulo-sec" x="209" y="280">−80°</text>
+      <text class="rotulo rotulo-sec" x="185" y="325">−70°</text>
+      <text class="rotulo rotulo-sec" x="160" y="372">−60°</text>
+    </svg>
+    <figcaption>O Cruzeiro aparece em pé, como fica no alto do céu sul por volta das 21h em meados de maio. O céu gira no sentido horário em volta do polo; em dezembro, o Cruzeiro nasce tombado no sudeste entre 22h e 23h. A linha tracejada prolonga o eixo maior do Cruzeiro, de Gacrux para Acrux, cerca de 4,5 vezes. A pontilhada sai do meio entre Alfa e Beta Centauri, em ângulo reto. As duas se encontram a poucos graus do polo.</figcaption>
+  </figure>
+</div>
+
+<div class="corpo">
+  <nav class="indice" aria-label="Sumário">
+    <p>Sumário</p>
+    <ul>
+      <li><a href="#o-que-esperar">O que esperar</a></li>
+      <li><a href="#equipamento">Seu equipamento</a></li>
+      <li><a href="#aumento">Aumento, campo e limites</a></li>
+      <li><a href="#preparacao">Antes de observar</a></li>
+      <li><a href="#encontrar">Como encontrar os objetos</a></li>
+      <li><a href="#roteiro">Roteiro do céu do sul</a></li>
+      <li><a href="#duplas">Estrelas duplas e cores</a></li>
+      <li><a href="#registro">Registro das observações</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#checklist">Checklist da noite</a></li>
+      <li><a href="#glossario">Glossário</a></li>
+    </ul>
+  </nav>
+
+  <details class="sumario-movel" id="sumario-movel">
+    <summary>Sumário</summary>
+    <ul>
+      <li><a href="#o-que-esperar">O que esperar</a></li>
+      <li><a href="#equipamento">Seu equipamento</a></li>
+      <li><a href="#aumento">Aumento e campo</a></li>
+      <li><a href="#preparacao">Antes de observar</a></li>
+      <li><a href="#encontrar">Encontrar objetos</a></li>
+      <li><a href="#roteiro">Roteiro do céu</a></li>
+      <li><a href="#duplas">Duplas e cores</a></li>
+      <li><a href="#registro">Registro</a></li>
+      <li><a href="#seguranca">Segurança</a></li>
+      <li><a href="#calendario">Calendário</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#glossario">Glossário</a></li>
+    </ul>
+  </details>
+
+  <main id="conteudo">
+
+    <section id="o-que-esperar">
+      <h2 id="s-o-que-esperar">O que esperar</h2>
+      <p>Pelo telescópio, uma estrela continua sendo um ponto, por maior que seja o aumento: ela está longe demais para mostrar um disco. O que o instrumento entrega é luz. Uma abertura de 114 mm capta cerca de 265 vezes mais luz que a pupila do olho, e isso revela milhares de estrelas invisíveis a olho nu, cores mais nítidas, pares de estrelas que parecem uma só, aglomerados, nebulosas e galáxias.</p>
+      <ul>
+        <li><strong>Céu profundo é discreto.</strong> Nebulosas e galáxias aparecem como manchas acinzentadas e suaves. As cores das fotos vêm de exposições longas, que acumulam luz por minutos ou horas; o olho não faz isso.</li>
+        <li><strong>A atmosfera manda.</strong> Em noites turbulentas, as estrelas “fervem” no campo e nenhum aumento resolve. Em noites estáveis, o mesmo telescópio mostra muito mais.</li>
+        <li><strong>O olho aprende.</strong> Quanto mais tempo você passa num objeto, mais detalhes aparecem. Cinco minutos num aglomerado rendem mais que dez objetos vistos às pressas.</li>
+        <li><strong>A imagem pode vir invertida ou espelhada.</strong> É normal. Refletores newtonianos invertem a imagem; refratores e catadióptricos com diagonal a espelham. Alguns apps têm uma opção para mostrar o céu do mesmo jeito.</li>
+      </ul>
+    </section>
+
+    <section id="equipamento">
+      <h2 id="s-seu-equipamento">Seu equipamento</h2>
+      <p>Três números definem um telescópio. Eles costumam vir impressos no tubo, no formato “114/900” ou “D = 114 mm, F = 900 mm”.</p>
+      <ul>
+        <li><strong>Abertura (D):</strong> o diâmetro da lente ou do espelho principal, em mm. É o número mais importante: define quanta luz entra e quanto detalhe dá para separar.</li>
+        <li><strong>Distância focal (F):</strong> o “comprimento” óptico do telescópio, em mm. Junto com a ocular, define o aumento.</li>
+        <li><strong>Razão focal (f/):</strong> F ÷ D. Valores baixos (f/4 a f/6) dão campos amplos; valores altos (f/10 a f/15) favorecem aumentos altos com oculares confortáveis.</li>
+      </ul>
+
+      <h3 id="s-tipos-de-telescopio">Tipos de telescópio</h3>
+      <div class="tabela">
+        <table class="resp">
+          <thead><tr><th scope="col">Tipo</th><th scope="col">Como funciona</th><th scope="col">A favor</th><th scope="col">Contra</th><th scope="col">Melhor para</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Refrator</td>
+              <td data-rotulo="Como funciona">Uma lente na frente do tubo concentra a luz.</td>
+              <td data-rotulo="A favor">Imagem nítida e contrastada; quase não pede manutenção; esfria rápido.</td>
+              <td data-rotulo="Contra">Caro por milímetro de abertura; os acromáticos mostram um halo violeta em volta de objetos brilhantes.</td>
+              <td data-rotulo="Melhor para">Lua, planetas, estrelas duplas, campos amplos.</td>
+            </tr>
+            <tr>
+              <td>Refletor newtoniano e dobsoniano</td>
+              <td data-rotulo="Como funciona">Um espelho côncavo no fundo do tubo concentra a luz; um espelho plano a desvia para a lateral.</td>
+              <td data-rotulo="A favor">Mais abertura pelo mesmo preço; excelente para céu profundo; o dobsoniano é simples e firme.</td>
+              <td data-rotulo="Contra">Precisa de colimação de vez em quando; o tubo aberto junta poeira; mais volumoso.</td>
+              <td data-rotulo="Melhor para">Aglomerados, nebulosas, galáxias e uso geral.</td>
+            </tr>
+            <tr>
+              <td>Catadióptrico (Schmidt-Cassegrain, Maksutov)</td>
+              <td data-rotulo="Como funciona">Espelhos e uma lente corretora; o caminho da luz é dobrado dentro do tubo.</td>
+              <td data-rotulo="A favor">Compacto e fácil de levar; distância focal longa num tubo curto.</td>
+              <td data-rotulo="Contra">Campo estreito; demora a esfriar, sobretudo o Maksutov; mais caro.</td>
+              <td data-rotulo="Melhor para">Lua, planetas e duplas; para quem precisa de portabilidade.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-montagens">Montagens</h3>
+      <ul>
+        <li><strong>Altazimutal:</strong> move para cima e para baixo e para os lados, como um tripé de foto. É a mais intuitiva.</li>
+        <li><strong>Dobsoniana:</strong> uma altazimutal em forma de caixa, apoiada no chão. Estável e rápida de montar.</li>
+        <li><strong>Equatorial:</strong> um dos eixos fica paralelo ao eixo da Terra. Depois de alinhada ao polo, basta girar um eixo para acompanhar o objeto. Veja <a href="#polo">como achar o polo sul</a>.</li>
+        <li><strong>GoTo:</strong> motorizada e computadorizada; depois de um alinhamento com duas ou três estrelas, aponta sozinha para os objetos. Ainda assim, vale aprender a se localizar no céu.</li>
+      </ul>
+
+      <h3 id="s-acessorios-que-fazem-diferenca">Acessórios que fazem diferença</h3>
+      <ul>
+        <li><strong>Oculares:</strong> o número gravado é a distância focal, em mm. Quanto menor o número, maior o aumento. Para começar, uma de 25 mm (aumento baixo) e uma de 10 mm (médio).</li>
+        <li><strong>Barlow 2×:</strong> dobra o aumento de qualquer ocular.</li>
+        <li><strong>Buscadora:</strong> uma pequena luneta ou mira de ponto vermelho presa ao tubo. Só funciona se estiver alinhada com o telescópio.</li>
+        <li><strong>Lanterna de luz vermelha:</strong> para ler cartas e anotar sem perder a adaptação ao escuro. Algumas camadas de celofane vermelho sobre uma lanterna comum resolvem.</li>
+        <li><strong>Filtro lunar:</strong> reduz o brilho da Lua cheia ou quase cheia.</li>
+        <li><strong>Filtro de nebulosa (UHC ou OIII):</strong> aumenta o contraste de nebulosas de emissão. Não ajuda em galáxias nem em aglomerados.</li>
+        <li><strong>Cadeira:</strong> sentado, você observa melhor e por mais tempo.</li>
+      </ul>
+      <div class="aviso">
+        <p>Desconfie de propagandas de “600× de aumento”. O limite prático é cerca de 2 vezes a abertura em mm, e a atmosfera raramente deixa passar de 200× a 250×. Uma ocular de 4 mm num telescópio pequeno só produz uma imagem grande, escura e borrada.</p>
+      </div>
+    </section>
+
+    <section id="aumento">
+      <h2 id="s-aumento-campo-e-limites">Aumento, campo e limites</h2>
+      <p>As contas abaixo usam como exemplo um refletor 114/900 (abertura de 114 mm, focal de 900 mm), um dos telescópios de entrada mais comuns.</p>
+      <div class="tabela">
+        <table class="resp">
+          <thead><tr><th scope="col">Grandeza</th><th scope="col">Fórmula</th><th scope="col">Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td>Aumento</td><td data-rotulo="Fórmula">F ÷ focal da ocular</td><td data-rotulo="Exemplo">900 ÷ 25 = 36×</td></tr>
+            <tr><td>Aumento com Barlow</td><td data-rotulo="Fórmula">(F × fator da Barlow) ÷ focal da ocular</td><td data-rotulo="Exemplo">(900 × 2) ÷ 10 = 180×</td></tr>
+            <tr><td>Aumento máximo útil</td><td data-rotulo="Fórmula">cerca de 2 × D (em mm)</td><td data-rotulo="Exemplo">cerca de 228×</td></tr>
+            <tr><td>Aumento mínimo útil</td><td data-rotulo="Fórmula">cerca de D ÷ 7</td><td data-rotulo="Exemplo">cerca de 16×</td></tr>
+            <tr><td>Pupila de saída</td><td data-rotulo="Fórmula">D ÷ aumento</td><td data-rotulo="Exemplo">114 ÷ 36 ≈ 3,2 mm</td></tr>
+            <tr><td>Campo real</td><td data-rotulo="Fórmula">campo aparente da ocular ÷ aumento</td><td data-rotulo="Exemplo">52° ÷ 36 ≈ 1,4°, quase 3 Luas cheias</td></tr>
+            <tr><td>Resolução (limite de Dawes)</td><td data-rotulo="Fórmula">cerca de 116 ÷ D, em segundos de arco</td><td data-rotulo="Exemplo">cerca de 1,0″</td></tr>
+            <tr><td>Ganho de luz sobre o olho</td><td data-rotulo="Fórmula">(D ÷ 7)²</td><td data-rotulo="Exemplo">cerca de 265×</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="nota">O aumento mínimo útil supõe uma pupila de 7 mm, típica de jovens. Com a idade, a pupila abre menos (perto de 5 mm aos 50 anos); nesse caso, use D ÷ 5.</p>
+
+      <h3 id="s-qual-pupila-de-saida-para-cada-alvo">Qual pupila de saída para cada alvo</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th scope="col">Pupila de saída</th><th scope="col">Bom para</th></tr></thead>
+          <tbody>
+            <tr><td class="sem-quebra">5 a 7 mm</td><td>Campos amplos, aglomerados grandes, nebulosas extensas com filtro</td></tr>
+            <tr><td class="sem-quebra">2 a 4 mm</td><td>A maioria dos aglomerados, galáxias e nebulosas</td></tr>
+            <tr><td class="sem-quebra">1 a 2 mm</td><td>Aglomerados globulares, nebulosas planetárias, detalhes da Lua</td></tr>
+            <tr><td class="sem-quebra">0,5 a 1 mm</td><td>Planetas e estrelas duplas fechadas, se o ar estiver estável</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="calc" id="calculadora">
+        <h3 id="s-calculadora">Calculadora</h3>
+        <p class="nota">Preencha com os números do seu telescópio e da ocular, ou comece por um exemplo.</p>
+        <div class="calc-grade">
+          <form id="calc-form" onsubmit="return false">
+            <div class="campo-form">
+              <label for="c-exemplo">Exemplo</label>
+              <select id="c-exemplo">
+                <option value="">Escolher um telescópio comum</option>
+                <option value="70,700">Refrator 70/700</option>
+                <option value="80,400">Refrator 80/400</option>
+                <option value="114,900">Refletor 114/900</option>
+                <option value="130,650">Refletor 130/650</option>
+                <option value="150,1200">Dobsoniano 150/1200</option>
+                <option value="200,1200">Dobsoniano 200/1200</option>
+                <option value="127,1500">Maksutov 127/1500</option>
+                <option value="203,2032">Schmidt-Cassegrain 203/2032</option>
+              </select>
+            </div>
+            <div class="par">
+              <div class="campo-form">
+                <label for="c-abertura">Abertura (mm)</label>
+                <input type="text" inputmode="decimal" id="c-abertura" value="114" autocomplete="off">
+              </div>
+              <div class="campo-form">
+                <label for="c-focal">Focal (mm)</label>
+                <input type="text" inputmode="decimal" id="c-focal" value="900" autocomplete="off">
+              </div>
+            </div>
+            <div class="par">
+              <div class="campo-form">
+                <label for="c-ocular">Ocular (mm)</label>
+                <input type="text" inputmode="decimal" id="c-ocular" value="25" autocomplete="off">
+              </div>
+              <div class="campo-form">
+                <label for="c-afov">Campo aparente (°)</label>
+                <input type="text" inputmode="decimal" id="c-afov" value="52" autocomplete="off" aria-describedby="dica-afov">
+              </div>
+            </div>
+            <p class="dica nota" id="dica-afov">Campo aparente: Plössl comum, 50° a 52°; grande-angular, 66° a 82°. Vem no manual ou gravado na ocular.</p>
+            <div class="campo-form">
+              <label for="c-barlow">Barlow</label>
+              <select id="c-barlow">
+                <option value="1">Sem Barlow</option>
+                <option value="1.5">1,5×</option>
+                <option value="2">2×</option>
+                <option value="2.5">2,5×</option>
+                <option value="3">3×</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="resultados" aria-live="polite">
+            <p class="erro" id="calc-erro" hidden>Preencha abertura, focal, ocular e campo aparente com números maiores que zero.</p>
+            <div id="calc-saida">
+              <div class="resultado-principal">
+                <svg class="campo-visual" viewBox="0 0 160 160" aria-hidden="true">
+                  <defs><clipPath id="clip-campo"><circle cx="80" cy="80" r="64"/></clipPath></defs>
+                  <circle class="campo-fundo" cx="80" cy="80" r="64"/>
+                  <g clip-path="url(#clip-campo)"><circle class="lua" id="lua-campo" cx="80" cy="80" r="22"/></g>
+                  <circle class="campo-borda" cx="80" cy="80" r="64"/>
+                </svg>
+                <div>
+                  <p class="numero-grande" id="r-aumento">36×</p>
+                  <p class="nota" id="lua-legenda">O campo tem 2,9 vezes o diâmetro da Lua cheia.</p>
+                </div>
+              </div>
+              <dl>
+                <dt>Campo real</dt><dd id="r-campo">1,4°</dd>
+                <dt>Pupila de saída</dt><dd id="r-pupila">3,2 mm</dd>
+                <dt>Razão focal</dt><dd id="r-razao">f/7,9</dd>
+                <dt>Aumento útil</dt><dd id="r-util">16× a 228×</dd>
+                <dt>Resolução</dt><dd id="r-dawes">1,0″</dd>
+                <dt>Luz em relação ao olho</dt><dd id="r-luz">265×</dd>
+              </dl>
+              <ul class="mensagens" id="r-mensagens"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="preparacao">
+      <h2 id="s-antes-de-observar">Antes de observar</h2>
+
+      <h3 id="s-de-dia">De dia</h3>
+      <ol class="passos">
+        <li><strong>Alinhe a buscadora.</strong> Com a ocular de menor aumento, aponte o telescópio para um ponto distante e fixo, como o topo de uma torre ou antena a mais de 1 km. Centralize-o na ocular e ajuste os parafusos da buscadora até ela mirar o mesmo ponto. Nunca use o Sol para isso.</li>
+        <li><strong>Escolha de 3 a 5 alvos.</strong> Confira no app quando cada um estará alto no céu. Perto do horizonte, a luz atravessa mais atmosfera, poeira e brilho da cidade.</li>
+        <li><strong>Veja a previsão.</strong> Nuvens, umidade e vento. O Clear Outside e o Meteoblue (aba de astronomia) mostram nuvens por altitude e a estabilidade do ar, hora a hora.</li>
+        <li><strong>Carregue as baterias</strong> da buscadora de ponto vermelho, da lanterna e da montagem GoTo.</li>
+      </ol>
+
+      <h3 id="s-o-local">O local</h3>
+      <ul>
+        <li>Fuja da luz direta de postes, refletores e faróis. Mesmo no quintal, uma sombra bem escolhida ajuda.</li>
+        <li>Quanto mais longe da cidade, melhor. O mapa em <a href="https://www.lightpollutionmap.info" rel="noopener">lightpollutionmap.info</a> mostra o brilho do céu e a classe na escala de Bortle, de 1 (céu rural perfeito) a 9 (centro de cidade grande).</li>
+        <li>Prefira grama ou terra. Concreto e asfalto soltam o calor do dia e criam turbulência logo acima do chão.</li>
+        <li>Deixe livre o lado do céu onde estão os seus alvos.</li>
+      </ul>
+
+      <h3 id="s-as-condicoes">As condições</h3>
+      <ul>
+        <li><strong>Seeing</strong> é a estabilidade do ar. Com seeing ruim, as estrelas cintilam muito e “fervem” na ocular, o que atrapalha planetas, Lua e estrelas duplas.</li>
+        <li><strong>Transparência</strong> é a limpidez do ar. Névoa, fumaça e umidade alta apagam o céu profundo.</li>
+        <li>Uma noite pode ter seeing bom e transparência ruim, ou o contrário. Escolha os alvos de acordo.</li>
+        <li><strong>No norte do Paraná,</strong> o verão (dezembro a março) é chuvoso, com nuvens e pancadas no fim da tarde e à noite. Outono e inverno (abril a agosto) costumam trazer as noites mais secas e limpas do ano, e também as mais frias.</li>
+      </ul>
+
+      <h3 id="s-a-lua">A Lua</h3>
+      <ul>
+        <li>Para nebulosas, galáxias e aglomerados fracos, observe sem Lua: do quarto minguante até uns três dias depois da Lua nova.</li>
+        <li>A própria Lua rende mais perto dos quartos crescente e minguante. Ao longo do terminador, a linha que separa o dia da noite lunar, as sombras revelam crateras e montanhas. A Lua cheia é ofuscante e parece achatada, sem sombras.</li>
+      </ul>
+
+      <h3 id="s-no-local-antes-de-olhar">No local, antes de olhar</h3>
+      <ol class="passos">
+        <li><strong>Monte o telescópio e deixe-o esfriar.</strong> A óptica precisa chegar à temperatura do ar: de 15 minutos, num refrator pequeno, a uma hora ou mais, em espelhos grandes e no Maksutov. Sem isso, a imagem treme.</li>
+        <li><strong>Confira a colimação, se for um refletor.</strong> Use uma tampa de colimação ou um colimador a laser. No campo, faça o teste da estrela: com aumento alto, desfoque um pouco uma estrela brilhante; os anéis de luz devem ficar concêntricos.</li>
+        <li><strong>Adapte os olhos ao escuro.</strong> Leva de 20 a 30 minutos. Use só luz vermelha fraca e deixe o celular no modo noturno, com brilho mínimo. Uma olhada numa luz branca forte desfaz boa parte da adaptação.</li>
+        <li><strong>Comece pelo menor aumento.</strong> Ache e centralize o objeto com a ocular de maior número em mm; só depois passe para aumentos maiores.</li>
+      </ol>
+    </section>
+
+    <section id="encontrar">
+      <h2 id="s-como-encontrar-os-objetos">Como encontrar os objetos</h2>
+
+      <h3 id="s-primeiro-o-ceu-a-olho-nu">Primeiro, o céu a olho nu</h3>
+      <p>Aprenda três ou quatro figuras de referência, e o resto vem por vizinhança. No verão, Órion com as Três Marias, Sírius e Canopus. No outono e no inverno, o Cruzeiro do Sul, Alfa e Beta Centauri e o Escorpião.</p>
+
+      <h3 id="s-cartas-e-apps">Cartas e apps</h3>
+      <ul>
+        <li><strong>Stellarium:</strong> gratuito, para computador, navegador e celular. Mostra o céu da sua cidade em qualquer data e hora e, no computador, simula o campo da sua ocular.</li>
+        <li><strong>Sky Tonight, Star Walk 2 e SkySafari:</strong> apps de celular; aponte o telefone para o céu e veja o que está ali.</li>
+        <li><strong>Planisfério:</strong> um disco giratório de papel ou plástico. Escolha um feito para latitudes entre 20° e 30° S.</li>
+        <li>Ative o modo noturno (vermelho) do app antes de sair. Esta página também tem um: o botão <strong>Visão noturna</strong>, no alto.</li>
+      </ul>
+
+      <h3 id="s-saltos-de-estrela-em-estrela">Saltos de estrela em estrela</h3>
+      <p>Os observadores chamam de <em>star hopping</em>: partir de uma estrela fácil e seguir padrões até o alvo.</p>
+      <ol class="passos">
+        <li>Ache no app uma estrela brilhante perto do alvo e note a direção e a distância até ele.</li>
+        <li>Aponte a buscadora para essa estrela.</li>
+        <li>Siga pequenos padrões, como triângulos, linhas e pares, de um campo para o outro, até a posição do alvo.</li>
+        <li>Olhe pela ocular de menor aumento e procure com calma. Se não aparecer, varra devagar em volta.</li>
+      </ol>
+      <p>Para medir distâncias no céu, estique o braço: a largura do dedo mínimo cobre cerca de 1°; três dedos juntos, 5°; o punho fechado, 10°; o palmo aberto, cerca de 20°.</p>
+
+      <h3 id="s-truques-para-objetos-fracos">Truques para objetos fracos</h3>
+      <ul>
+        <li><strong>Visão periférica:</strong> olhe um pouco para o lado do objeto. A parte da retina fora do centro é mais sensível à luz fraca, e o objeto “aparece”.</li>
+        <li><strong>Um toque leve no tubo:</strong> o olho percebe melhor o que se move. Um toquinho pode revelar uma galáxia apagada.</li>
+        <li><strong>Um pano escuro sobre a cabeça</strong> bloqueia as luzes laterais.</li>
+      </ul>
+
+      <h3 id="polo">Como achar o polo sul</h3>
+      <p>Montagens equatoriais precisam ter o eixo polar apontado para o polo sul celeste. No norte do Paraná, ele fica 23° acima do horizonte, exatamente no sul geográfico.</p>
+      <ul>
+        <li><strong>Não confie só na bússola.</strong> No Paraná, a agulha aponta para um sul magnético que fica perto de 20° fora do sul verdadeiro. Use um app com correção para o norte verdadeiro, ou as estrelas.</li>
+        <li><strong>Use o Cruzeiro e os Ponteiros,</strong> como na <a href="#topo">carta do topo</a>: prolongue o eixo maior do Cruzeiro, de Gacrux para Acrux, cerca de 4,5 vezes; depois trace a perpendicular que sai do meio entre Alfa e Beta Centauri. As linhas se cruzam a poucos graus do polo.</li>
+        <li><strong>Sigma Octantis,</strong> a “estrela polar do sul”, tem magnitude 5,4 e fica a cerca de 1° do polo. Só aparece em céu escuro, e mesmo assim é difícil.</li>
+        <li>Para observar, um alinhamento aproximado basta. Apps de alinhamento polar e buscadoras polares com retículo para o hemisfério sul ajudam quando a precisão importa, como na fotografia.</li>
+        <li><strong>Cuidado com o Falso Cruzeiro.</strong> Ele é maior, mais apagado e não tem a quinta estrela, a Intrometida. O verdadeiro tem Alfa e Beta Centauri ao lado.</li>
+      </ul>
+    </section>
+
+    <section id="roteiro">
+      <h2 id="s-roteiro-do-ceu-do-sul">Roteiro do céu do sul</h2>
+      <p>As épocas indicam quando o objeto está bem posicionado no início da noite, por volta das 21h. Fora delas, ele pode estar visível mais tarde, de madrugada. Todos passam de 25° de altura em algum momento da noite, vistos do norte do Paraná.</p>
+
+      <h3 id="s-verao-dezembro-a-fevereiro">Verão (dezembro a fevereiro)</h3>
+      <div class="tabela">
+        <table class="resp estacao">
+          <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
+          <tbody>
+            <tr><td>Nebulosa de Órion (M42)</td><td data-rotulo="Tipo">Nebulosa</td><td data-rotulo="Onde">Na “espada” de Órion, entre as Três Marias e Rigel e Saiph</td><td data-rotulo="Época" class="sem-quebra">dez–mar</td><td data-rotulo="Dica">Visível até no céu da cidade. Com aumento médio, procure o Trapézio: quatro estrelas no coração da nebulosa.</td></tr>
+            <tr><td>Plêiades (M45), o Sete-Estrelo</td><td data-rotulo="Tipo">Aglomerado aberto</td><td data-rotulo="Onde">Touro</td><td data-rotulo="Época" class="sem-quebra">nov–fev</td><td data-rotulo="Dica">Tem quase 2° de diâmetro: use o menor aumento ou um binóculo.</td></tr>
+            <tr><td>Híades e Aldebarã</td><td data-rotulo="Tipo">Aglomerado aberto</td><td data-rotulo="Onde">Touro</td><td data-rotulo="Época" class="sem-quebra">dez–fev</td><td data-rotulo="Dica">O “V” do Touro. Aldebarã fica bem mais perto de nós e não faz parte do aglomerado.</td></tr>
+            <tr><td>Sírius e M41</td><td data-rotulo="Tipo">Estrela e aglomerado aberto</td><td data-rotulo="Onde">Cão Maior</td><td data-rotulo="Época" class="sem-quebra">dez–abr</td><td data-rotulo="Dica">Sírius é a estrela mais brilhante do céu noturno. M41 fica uns 4° ao sul dela.</td></tr>
+            <tr><td>Grande Nuvem de Magalhães</td><td data-rotulo="Tipo">Galáxia satélite</td><td data-rotulo="Onde">Dourado</td><td data-rotulo="Época" class="sem-quebra">nov–mar</td><td data-rotulo="Dica">Precisa de céu escuro. Varra com aumento baixo: está cheia de aglomerados e nebulosas, como a Tarântula (NGC 2070).</td></tr>
+            <tr><td>Pequena Nuvem de Magalhães e 47 Tucanae</td><td data-rotulo="Tipo">Galáxia satélite e aglomerado globular</td><td data-rotulo="Onde">Tucano</td><td data-rotulo="Época" class="sem-quebra">set–jan</td><td data-rotulo="Dica">47 Tucanae é um dos globulares mais bonitos do céu. Parece colado à Pequena Nuvem, mas está na nossa galáxia, bem mais perto.</td></tr>
+            <tr><td>NGC 2516</td><td data-rotulo="Tipo">Aglomerado aberto</td><td data-rotulo="Onde">Quilha (Carina)</td><td data-rotulo="Época" class="sem-quebra">jan–abr</td><td data-rotulo="Dica">Brilhante e espalhado; ótimo com aumento baixo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-outono-marco-a-maio">Outono (março a maio)</h3>
+      <div class="tabela">
+        <table class="resp estacao">
+          <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
+          <tbody>
+            <tr><td>Nebulosa de Eta Carinae (NGC 3372)</td><td data-rotulo="Tipo">Nebulosa</td><td data-rotulo="Onde">Quilha (Carina)</td><td data-rotulo="Época" class="sem-quebra">fev–jun</td><td data-rotulo="Dica">Maior e mais brilhante que a de Órion. Procure a Fechadura, uma mancha escura perto do centro.</td></tr>
+            <tr><td>Caixinha de Joias (NGC 4755)</td><td data-rotulo="Tipo">Aglomerado aberto</td><td data-rotulo="Onde">Cruzeiro do Sul, ao lado de Mimosa</td><td data-rotulo="Época" class="sem-quebra">mar–jul</td><td data-rotulo="Dica">Estrelas de cores variadas, com uma alaranjada no meio.</td></tr>
+            <tr><td>Saco de Carvão</td><td data-rotulo="Tipo">Nebulosa escura</td><td data-rotulo="Onde">Ao lado do Cruzeiro do Sul</td><td data-rotulo="Época" class="sem-quebra">mar–jul</td><td data-rotulo="Dica">Melhor a olho nu ou de binóculo: uma mancha sem estrelas no meio da Via Láctea.</td></tr>
+            <tr><td>Ômega Centauri (NGC 5139)</td><td data-rotulo="Tipo">Aglomerado globular</td><td data-rotulo="Onde">Centauro</td><td data-rotulo="Época" class="sem-quebra">mar–jul</td><td data-rotulo="Dica">O maior globular da Via Láctea, com milhões de estrelas. A olho nu, parece uma estrela borrada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-inverno-junho-a-agosto">Inverno (junho a agosto)</h3>
+      <div class="tabela">
+        <table class="resp estacao">
+          <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
+          <tbody>
+            <tr><td>Antares e M4</td><td data-rotulo="Tipo">Estrela e aglomerado globular</td><td data-rotulo="Onde">Escorpião</td><td data-rotulo="Época" class="sem-quebra">jun–set</td><td data-rotulo="Dica">Antares é uma supergigante vermelha. M4 fica pouco mais de 1° a oeste dela.</td></tr>
+            <tr><td>M6 e M7</td><td data-rotulo="Tipo">Aglomerados abertos</td><td data-rotulo="Onde">Cauda do Escorpião</td><td data-rotulo="Época" class="sem-quebra">jun–set</td><td data-rotulo="Dica">M7 é grande: use o menor aumento.</td></tr>
+            <tr><td>Lagoa (M8) e Trífida (M20)</td><td data-rotulo="Tipo">Nebulosas</td><td data-rotulo="Onde">Sagitário</td><td data-rotulo="Época" class="sem-quebra">jul–out</td><td data-rotulo="Dica">Um filtro UHC realça bastante. Em volta, a Via Láctea fica mais densa: é a direção do centro da galáxia.</td></tr>
+            <tr><td>M22</td><td data-rotulo="Tipo">Aglomerado globular</td><td data-rotulo="Onde">Sagitário</td><td data-rotulo="Época" class="sem-quebra">jul–out</td><td data-rotulo="Dica">Um dos globulares mais brilhantes. Com aumento médio, as estrelas se separam.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-primavera-setembro-a-novembro">Primavera (setembro a novembro)</h3>
+      <div class="tabela">
+        <table class="resp estacao">
+          <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
+          <tbody>
+            <tr><td>Nebulosa Hélice (NGC 7293)</td><td data-rotulo="Tipo">Nebulosa planetária</td><td data-rotulo="Onde">Aquário</td><td data-rotulo="Época" class="sem-quebra">set–nov</td><td data-rotulo="Dica">Grande e apagada: céu escuro, aumento baixo e, se tiver, filtro OIII.</td></tr>
+            <tr><td>Galáxia do Escultor (NGC 253)</td><td data-rotulo="Tipo">Galáxia</td><td data-rotulo="Onde">Escultor</td><td data-rotulo="Época" class="sem-quebra">out–jan</td><td data-rotulo="Dica">Passa quase pelo zênite no norte do Paraná. Uma das galáxias mais fáceis do céu do sul.</td></tr>
+            <tr><td>Galáxia de Andrômeda (M31)</td><td data-rotulo="Tipo">Galáxia</td><td data-rotulo="Onde">Andrômeda, baixa no norte</td><td data-rotulo="Época" class="sem-quebra">out–dez</td><td data-rotulo="Dica">Daqui ela sobe só uns 25°. Aparece como um oval difuso, a 2,5 milhões de anos-luz.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="duplas">
+      <h2 id="s-estrelas-duplas-e-cores">Estrelas duplas e cores</h2>
+      <p>Boa parte das estrelas vive em pares ou grupos. Separar um par é um dos melhores usos de um telescópio pequeno: funciona no céu da cidade e não se incomoda com a Lua.</p>
+      <p>A cor revela a temperatura da superfície. Para realçá-la, desfoque a estrela de leve.</p>
+      <div class="escala-cor" aria-hidden="true"></div>
+      <ul class="escala-legenda">
+        <li><strong>Azul-branca</strong><span>Rigel, Acrux, Achernar. Acima de 10.000 °C.</span></li>
+        <li><strong>Branca</strong><span>Sírius. Perto de 9.700 °C.</span></li>
+        <li><strong>Amarela</strong><span>O Sol e Alfa Centauri A. Perto de 5.500 °C.</span></li>
+        <li><strong>Alaranjada a avermelhada</strong><span>Aldebarã, Gacrux, Betelgeuse, Antares. Perto de 3.500 °C.</span></li>
+      </ul>
+
+      <div class="tabela">
+        <table class="resp">
+          <thead><tr><th scope="col">Par</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">O que ver</th><th scope="col">Dificuldade</th></tr></thead>
+          <tbody>
+            <tr><td>Alfa Centauri</td><td data-rotulo="Onde">Centauro</td><td data-rotulo="Época" class="sem-quebra">abr–ago</td><td data-rotulo="O que ver">Par amarelo e alaranjado. É o sistema estelar mais próximo do Sol, a 4,4 anos-luz.</td><td data-rotulo="Dificuldade">Fácil, com uns 100×</td></tr>
+            <tr><td>Acrux</td><td data-rotulo="Onde">Cruzeiro do Sul</td><td data-rotulo="Época" class="sem-quebra">mar–jul</td><td data-rotulo="O que ver">Duas estrelas branco-azuladas a 4″ uma da outra.</td><td data-rotulo="Dificuldade">Fácil, com uns 100×</td></tr>
+            <tr><td>Gama Velorum</td><td data-rotulo="Onde">Vela</td><td data-rotulo="Época" class="sem-quebra">jan–abr</td><td data-rotulo="O que ver">Par bem aberto (41″), branco-azulado, com companheiras fracas por perto.</td><td data-rotulo="Dificuldade">Muito fácil</td></tr>
+            <tr><td>Beta Monocerotis</td><td data-rotulo="Onde">Unicórnio</td><td data-rotulo="Época" class="sem-quebra">dez–mar</td><td data-rotulo="O que ver">Três estrelas brancas quase iguais, bem juntas (7″ e 3″).</td><td data-rotulo="Dificuldade">Média: uns 120× e ar estável</td></tr>
+            <tr><td>Acamar (Theta Eridani)</td><td data-rotulo="Onde">Erídano</td><td data-rotulo="Época" class="sem-quebra">nov–fev</td><td data-rotulo="O que ver">Par branco e equilibrado, a 8″.</td><td data-rotulo="Dificuldade">Fácil</td></tr>
+            <tr><td>Rigel</td><td data-rotulo="Onde">Órion</td><td data-rotulo="Época" class="sem-quebra">dez–mar</td><td data-rotulo="O que ver">Companheira fraca (magnitude 6,7) a 9,5″, quase escondida no brilho de Rigel.</td><td data-rotulo="Dificuldade">Média: o desafio é o contraste</td></tr>
+            <tr><td>Castor</td><td data-rotulo="Onde">Gêmeos, baixa no norte</td><td data-rotulo="Época" class="sem-quebra">jan–abr</td><td data-rotulo="O que ver">Par branco, a cerca de 5″.</td><td data-rotulo="Dificuldade">Fácil, com uns 100×</td></tr>
+            <tr><td>Antares</td><td data-rotulo="Onde">Escorpião</td><td data-rotulo="Época" class="sem-quebra">jun–set</td><td data-rotulo="O que ver">Companheira esverdeada a 2,6″, quase engolida pelo brilho da supergigante.</td><td data-rotulo="Dificuldade">Difícil: exige ar muito estável</td></tr>
+            <tr><td>Albireo</td><td data-rotulo="Onde">Cisne, baixa no norte</td><td data-rotulo="Época" class="sem-quebra">ago–out</td><td data-rotulo="O que ver">Dourada e azul, a 35″: um dos pares mais bonitos do céu.</td><td data-rotulo="Dificuldade">Muito fácil</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="registro">
+      <h2 id="s-registro-das-observacoes">Registro das observações</h2>
+      <p>Anotar o que você viu transforma passeios pelo céu em conhecimento. Você aprende a reconhecer as condições, acompanha o próprio progresso, compara o mesmo objeto em noites diferentes e descobre o que vale a pena rever. Registre logo depois de observar, com a imagem ainda fresca.</p>
+
+      <h3 id="s-o-que-anotar">O que anotar</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th scope="col">Campo</th><th scope="col">O que registrar</th></tr></thead>
+          <tbody>
+            <tr><td>Data e horário</td><td>Início e fim, em horário local e em UTC (UTC = horário de Brasília + 3 h). Se a sessão passar da meia-noite, use a data em que a noite começou e deixe isso claro: “noite de 13 para 14/12”.</td></tr>
+            <tr><td>Local</td><td>Nome, coordenadas aproximadas e a classe na escala de Bortle.</td></tr>
+            <tr><td>Condições</td><td>Seeing (escala de Antoniadi), transparência (1 a 5), magnitude limite a olho nu, fase e altura da Lua, temperatura, umidade e vento.</td></tr>
+            <tr><td>Equipamento</td><td>Telescópio, ocular, aumento e filtro usados em cada objeto.</td></tr>
+            <tr><td>Objeto</td><td>Nome e número de catálogo (M, NGC ou outro).</td></tr>
+            <tr><td>Descrição</td><td>Forma, tamanho em relação ao campo, brilho, cor, estrelas resolvidas e o que aparece com visão direta e com visão periférica.</td></tr>
+            <tr><td>Esboço</td><td>Opcional, mas treina o olho. Desenhe dentro de um círculo que representa o campo da ocular e marque para que lado o objeto “escorre” quando você não mexe no telescópio: esse lado é o oeste.</td></tr>
+            <tr><td>Notas</td><td>Dificuldades, surpresas e o que tentar na próxima vez.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-escalas-de-referencia">Escalas de referência</h3>
+      <ul>
+        <li><strong>Seeing, na escala de Antoniadi:</strong> I, perfeito, sem tremor. II, leves ondulações, com momentos de calma de vários segundos. III, moderado, com tremores frequentes. IV, ruim, com ondulação constante. V, péssimo, mal dá para observar.</li>
+        <li><strong>Transparência:</strong> de 1 (névoa ou nuvens finas, só as estrelas mais brilhantes) a 5 (céu limpíssimo).</li>
+        <li><strong>Magnitude limite a olho nu:</strong> a da estrela mais fraca que você consegue ver perto do zênite. Cerca de 6 em céu rural escuro, 4 a 5 no subúrbio, 2 a 3 no centro de uma cidade grande.</li>
+      </ul>
+
+      <h3 id="s-ficha-para-imprimir">Ficha para imprimir</h3>
+      <p class="nota">Na impressão, a ficha sai numa página A4, com espaço para três objetos.</p>
+      <div class="ficha" id="ficha">
+        <p class="ficha-titulo">Ficha de observação</p>
+        <div class="ficha-campos">
+          <div class="linha-campo">Noite de<span class="l"></span></div>
+          <div class="linha-campo">Início e fim (local e UTC)<span class="l"></span></div>
+          <div class="linha-campo">Local<span class="l"></span></div>
+          <div class="linha-campo">Bortle<span class="l"></span></div>
+          <div class="linha-campo">Seeing (I a V)<span class="l"></span></div>
+          <div class="linha-campo">Transparência (1 a 5)<span class="l"></span></div>
+          <div class="linha-campo">Magnitude limite<span class="l"></span></div>
+          <div class="linha-campo">Lua<span class="l"></span></div>
+          <div class="linha-campo">Temperatura e umidade<span class="l"></span></div>
+          <div class="linha-campo">Telescópio<span class="l"></span></div>
+        </div>
+        <div class="ficha-objeto">
+          <div>
+            <div class="linha-campo">Objeto<span class="l"></span></div>
+            <div class="linha-campo">Ocular, aumento e filtro<span class="l"></span></div>
+            <div class="linha-campo">Horário<span class="l"></span></div>
+            <div class="linhas-desc"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div><div class="esboco"></div><p class="esboco-legenda">Esboço do campo</p></div>
+        </div>
+        <div class="ficha-objeto so-impressao">
+          <div>
+            <div class="linha-campo">Objeto<span class="l"></span></div>
+            <div class="linha-campo">Ocular, aumento e filtro<span class="l"></span></div>
+            <div class="linha-campo">Horário<span class="l"></span></div>
+            <div class="linhas-desc"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div><div class="esboco"></div><p class="esboco-legenda">Esboço do campo</p></div>
+        </div>
+        <div class="ficha-objeto so-impressao">
+          <div>
+            <div class="linha-campo">Objeto<span class="l"></span></div>
+            <div class="linha-campo">Ocular, aumento e filtro<span class="l"></span></div>
+            <div class="linha-campo">Horário<span class="l"></span></div>
+            <div class="linhas-desc"><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div><div class="esboco"></div><p class="esboco-legenda">Esboço do campo</p></div>
+        </div>
+      </div>
+      <div class="acoes nao-imprimir">
+        <button class="botao" id="botao-ficha" type="button">Imprimir ficha em branco</button>
+      </div>
+
+      <details class="exemplo">
+        <summary>Ver um exemplo preenchido</summary>
+        <dl>
+          <dt>Noite</dt><dd>13 para 14/12/2026, das 22h10 às 23h40 (01h10 às 02h40 UTC)</dd>
+          <dt>Local e condições</dt><dd>Quintal de casa, bairro residencial, Bortle 6 (estimado). Seeing III, transparência 3, magnitude limite 4,5. Lua crescente baixa no oeste, perto de se pôr. 22 °C, umidade de 80%, sem vento.</dd>
+          <dt>Equipamento</dt><dd>Refletor 114/900, oculares de 25 mm (36×) e 10 mm (90×), sem filtro.</dd>
+          <dt>Objeto</dt><dd>M42, Nebulosa de Órion.</dd>
+          <dt>Descrição</dt><dd>A 36×, uma nuvem acinzentada em forma de leque, mais brilhante perto do centro, ocupando cerca de um terço do campo. A 90×, o Trapézio se separa em quatro estrelas e a parte central ganha textura. Com visão periférica, uma das “asas” se estende bem mais. Nenhuma cor perceptível.</dd>
+          <dt>Próxima vez</dt><dd>Tentar uns 60×, depois da meia-noite, com a nebulosa mais alta.</dd>
+        </dl>
+      </details>
+
+      <h3 id="s-registro-em-planilha">Registro em planilha</h3>
+      <p>Se preferir anotar no computador, estas colunas cobrem o essencial:</p>
+      <pre class="codigo" id="colunas-csv">noite,inicio_local,fim_local,inicio_utc,fim_utc,local,bortle,seeing_antoniadi,transparencia,magnitude_limite,lua,temperatura_c,umidade_pct,telescopio,ocular_mm,aumento,filtro,objeto,catalogo,descricao,esboco_arquivo,notas</pre>
+      <div class="acoes nao-imprimir">
+        <button class="botao" id="botao-copiar" type="button">Copiar colunas</button>
+        <span class="status" id="status-copia" role="status"></span>
+      </div>
+    </section>
+
+    <section id="seguranca">
+      <h2 id="s-seguranca">Segurança</h2>
+      <div class="aviso aviso-perigo">
+        <h3 id="s-nunca-aponte-para-o-sol-sem-filtro-solar">Nunca aponte para o Sol sem filtro solar</h3>
+        <p>Telescópios, buscadoras e binóculos concentram a luz do Sol. Uma olhada sem proteção lesiona a retina de forma permanente, quase na hora, e não dói no momento.</p>
+        <ul>
+          <li>Para observar o Sol, use só filtro solar de abertura total, feito para telescópio por fabricante confiável e preso firme na frente do tubo.</li>
+          <li>Nunca use filtros que rosqueiam na ocular: o calor concentrado pode trincá-los.</li>
+          <li>Óculos de eclipse servem só para olhar direto, a olho nu. Nunca olhe por um telescópio ou binóculo usando esses óculos.</li>
+          <li>Tampe ou retire a buscadora durante a observação do Sol.</li>
+          <li>Ao montar o equipamento de dia, deixe as tampas colocadas e acompanhe crianças o tempo todo.</li>
+        </ul>
+      </div>
+      <h3 id="s-voce-e-o-equipamento">Você e o equipamento</h3>
+      <ul>
+        <li>Em lugares escuros e afastados, vá acompanhado, avise alguém e conheça o local de dia.</li>
+        <li>Leve repelente (os mosquitos não perdoam no verão), agasalho (as madrugadas de inverno no Paraná esfriam bastante), água e lanche.</li>
+        <li>Cuidado com os pés do tripé e com cabos no escuro.</li>
+        <li>No fim da noite, deixe o orvalho secar antes de tampar o telescópio. Não esfregue lentes nem espelhos; limpe só quando for realmente necessário.</li>
+      </ul>
+    </section>
+
+    <section id="calendario">
+      <h2 id="s-calendario-dezembro-de-2026-a-fevereiro-de-202">Calendário: dezembro de 2026 a fevereiro de 2027</h2>
+      <p>Horários de Brasília (UTC−3). Horários de nascer e pôr são aproximados, para o norte do Paraná.</p>
+      <div class="tabela">
+        <table class="resp">
+          <thead><tr><th scope="col">Quando</th><th scope="col">O quê</th><th scope="col">Como ver</th></tr></thead>
+          <tbody>
+            <tr><td>Noite de 13 para 14/dez</td><td data-rotulo="O quê">Pico das Geminídeas, a chuva de meteoros mais forte do ano</td><td data-rotulo="Como ver">A olho nu, deitado, olhando para o céu todo. O radiante, perto de Castor, em Gêmeos, nasce no nordeste por volta das 21h30 e fica mais alto por volta das 2h30, no norte. A Lua crescente se põe por volta das 23h. Daqui, as taxas são menores que no hemisfério norte, porque o radiante sobe só uns 35°. A noite de 14 para 15 ainda vale.</td></tr>
+            <tr><td>Dezembro</td><td data-rotulo="O quê">Saturno no início da noite, em Peixes</td><td data-rotulo="Como ver">Alto no norte ao anoitecer; em meados do mês, se põe por volta da 1h. Os anéis ainda aparecem estreitos: ficaram de perfil em 2025 e estão se abrindo aos poucos.</td></tr>
+            <tr><td>Dezembro e janeiro</td><td data-rotulo="O quê">Júpiter e Marte perto de Regulus, em Leão</td><td data-rotulo="Como ver">Nascem no leste perto da meia-noite em meados de dezembro, e cada vez mais cedo. Melhores de madrugada.</td></tr>
+            <tr><td>Dezembro</td><td data-rotulo="O quê">Vênus antes do amanhecer</td><td data-rotulo="Como ver">Brilhante e baixo no leste. No telescópio, mostra fase, como a Lua.</td></tr>
+            <tr><td>21/dez, 17h50</td><td data-rotulo="O quê">Solstício</td><td data-rotulo="Como ver">Começa o verão no hemisfério sul; são as noites mais curtas do ano.</td></tr>
+            <tr><td>30/dez a 10/jan</td><td data-rotulo="O quê">Céu escuro no início da noite</td><td data-rotulo="Como ver">Do quarto minguante até três dias depois da Lua nova. Hora de Órion, Plêiades, Nuvens de Magalhães e 47 Tucanae.</td></tr>
+            <tr><td>29/jan a 9/fev</td><td data-rotulo="O quê">Céu escuro no início da noite</td><td data-rotulo="Como ver">Mesma janela, no ciclo seguinte. Carina e a Nebulosa de Eta Carinae começam a subir mais cedo.</td></tr>
+            <tr><td>6/fev (sábado)</td><td data-rotulo="O quê">Eclipse solar anular</td><td data-rotulo="Como ver">O anel completo só aparece numa faixa no sul da América do Sul: Chile, Argentina, Uruguai e um pedacinho do extremo sul do Brasil. No Paraná, o eclipse é parcial, com a fase máxima no início da tarde; confira o horário da sua cidade. Só com filtro solar adequado (veja <a href="#seguranca">Segurança</a>).</td></tr>
+            <tr><td>10/fev, à noite</td><td data-rotulo="O quê">Oposição de Júpiter, em Leão</td><td data-rotulo="Como ver">Visível a noite toda, no auge do brilho. No telescópio: faixas de nuvens e as quatro luas galileanas, que mudam de posição de uma noite para a outra.</td></tr>
+            <tr><td>19/fev</td><td data-rotulo="O quê">Oposição de Marte, em Leão</td><td data-rotulo="Como ver">O melhor momento até 2029, mas o disco é pequeno, com cerca de 14″. Em noites de ar estável, procure a calota polar e manchas escuras.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="s-fases-da-lua">Fases da Lua</h3>
+      <div class="tabela">
+        <table>
+          <thead><tr><th scope="col">Fase</th><th scope="col">Dezembro</th><th scope="col">Janeiro</th><th scope="col">Fevereiro</th></tr></thead>
+          <tbody>
+            <tr><td>Quarto crescente</td><td class="sem-quebra">17, 2h43</td><td class="sem-quebra">15, 17h34</td><td class="sem-quebra">14, 4h58</td></tr>
+            <tr><td>Lua cheia</td><td class="sem-quebra">23, 22h28</td><td class="sem-quebra">22, 9h17</td><td class="sem-quebra">20, 20h23</td></tr>
+            <tr><td>Quarto minguante</td><td class="sem-quebra">30, 15h59</td><td class="sem-quebra">29, 7h55</td><td class="sem-quebra">28, 2h16</td></tr>
+            <tr><td>Lua nova</td><td class="sem-quebra">8, 21h52</td><td class="sem-quebra">7, 17h24</td><td class="sem-quebra">6, 12h56</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checklist">
+      <h2 id="s-checklist-da-noite">Checklist da noite</h2>
+      <p class="nota">Marque conforme for fazendo. As marcações ficam salvas neste navegador.</p>
+      <form class="checklist" onsubmit="return false">
+        <fieldset>
+          <legend>Antes de sair</legend>
+          <label><input type="checkbox" value="previsao"><span>Previsão conferida: nuvens, umidade, vento e fase da Lua</span></label>
+          <label><input type="checkbox" value="alvos"><span>Lista com 3 a 5 alvos e os horários em que estarão altos</span></label>
+          <label><input type="checkbox" value="buscadora"><span>Buscadora alinhada (de dia)</span></label>
+          <label><input type="checkbox" value="equipamento"><span>Telescópio, montagem, oculares e Barlow</span></label>
+          <label><input type="checkbox" value="baterias"><span>Pilhas e baterias carregadas</span></label>
+          <label><input type="checkbox" value="luz"><span>Lanterna vermelha e apps em modo noturno</span></label>
+          <label><input type="checkbox" value="ficha"><span>Ficha de registro, prancheta e lápis</span></label>
+          <label><input type="checkbox" value="conforto"><span>Cadeira, agasalho, repelente, água e lanche</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>No local</legend>
+          <label><input type="checkbox" value="esfriar"><span>Telescópio montado e esfriando (30 a 60 min)</span></label>
+          <label><input type="checkbox" value="colimacao"><span>Colimação conferida (refletores)</span></label>
+          <label><input type="checkbox" value="adaptacao"><span>Olhos adaptados ao escuro (20 a 30 min)</span></label>
+          <label><input type="checkbox" value="primeiro"><span>Primeiro alvo achado com o menor aumento</span></label>
+        </fieldset>
+        <fieldset>
+          <legend>Ao terminar</legend>
+          <label><input type="checkbox" value="orvalho"><span>Orvalho seco antes de tampar</span></label>
+          <label><input type="checkbox" value="registro"><span>Observações registradas</span></label>
+          <label><input type="checkbox" value="nada"><span>Nada esquecido no local</span></label>
+        </fieldset>
+        <div class="acoes nao-imprimir">
+          <button class="botao" id="botao-desmarcar" type="button">Desmarcar tudo</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="glossario">
+      <h2 id="s-glossario">Glossário</h2>
+      <dl class="glossario">
+        <div><dt>Abertura</dt><dd>Diâmetro da lente ou do espelho principal. Define quanta luz o telescópio capta.</dd></div>
+        <div><dt>Aglomerado aberto</dt><dd>Grupo de dezenas a milhares de estrelas jovens, nascidas juntas.</dd></div>
+        <div><dt>Aglomerado globular</dt><dd>Bola compacta com centenas de milhares a milhões de estrelas antigas.</dd></div>
+        <div><dt>Ascensão reta e declinação</dt><dd>As “longitude e latitude” do céu. A declinação vai de +90°, no polo norte celeste, a −90°, no polo sul celeste.</dd></div>
+        <div><dt>Campo aparente</dt><dd>Largura angular da “janela” que você vê na ocular. Vem no manual ou gravada na ocular.</dd></div>
+        <div><dt>Campo real</dt><dd>Pedaço do céu que cabe na ocular: campo aparente ÷ aumento.</dd></div>
+        <div><dt>Céu profundo</dt><dd>Aglomerados, nebulosas e galáxias: o que fica além do Sistema Solar e não é uma estrela isolada.</dd></div>
+        <div><dt>Colimação</dt><dd>Alinhamento dos espelhos ou das lentes do telescópio.</dd></div>
+        <div><dt>Escala de Bortle</dt><dd>Classifica a escuridão do céu, de 1 (rural perfeito) a 9 (centro de cidade grande).</dd></div>
+        <div><dt>Estrela dupla</dt><dd>Duas estrelas que aparecem muito próximas no céu; muitas giram uma em torno da outra.</dd></div>
+        <div><dt>Magnitude</dt><dd>Medida de brilho em escala invertida: quanto menor o número, mais brilhante. A olho nu, o limite fica perto de 6 num céu escuro. Sírius tem −1,5.</dd></div>
+        <div><dt>Nebulosa</dt><dd>Nuvem de gás e poeira. Pode brilhar (emissão), refletir a luz de estrelas próximas (reflexão) ou bloquear a luz de trás (escura).</dd></div>
+        <div><dt>Oposição</dt><dd>Quando um planeta fica do lado oposto ao Sol no céu: visível a noite toda e no auge do brilho.</dd></div>
+        <div><dt>Pupila de saída</dt><dd>Diâmetro do feixe de luz que sai da ocular: abertura ÷ aumento.</dd></div>
+        <div><dt>Radiante</dt><dd>Ponto do céu de onde os meteoros de uma chuva parecem sair.</dd></div>
+        <div><dt>Razão focal (f/)</dt><dd>Distância focal ÷ abertura.</dd></div>
+        <div><dt>Seeing</dt><dd>Estabilidade do ar. Define quanto detalhe dá para ver em planetas, na Lua e em estrelas duplas.</dd></div>
+        <div><dt>Terminador</dt><dd>Linha que separa a parte iluminada da parte escura da Lua ou de um planeta.</dd></div>
+        <div><dt>Transparência</dt><dd>Limpidez do ar. Define quão fracos são os objetos que dá para ver.</dd></div>
+        <div><dt>Visão periférica</dt><dd>Olhar um pouco ao lado do objeto para usar a parte mais sensível da retina.</dd></div>
+        <div><dt>Zênite</dt><dd>O ponto do céu bem acima da sua cabeça.</dd></div>
+      </dl>
+    </section>
+  </main>
+</div>
+
+<footer class="rodape">
+  <div class="rodape-in">
+    <p>Guia montado em dezembro de 2026. Datas e horários em horário de Brasília (UTC−3). Posições e horários de nascer e pôr foram calculados para cerca de 23° S e são aproximados.</p>
+    <p>Datas do calendário conferidas em:</p>
+    <ul>
+      <li><a href="https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/" rel="noopener">NASA, guia das Geminídeas de 2026</a></li>
+      <li><a href="https://aa.usno.navy.mil/calculated/moon/phases?year=2027" rel="noopener">U.S. Naval Observatory, fases da Lua</a> e <a href="https://starwalk.space/news/full-moon-december" rel="noopener">Star Walk, fases de dezembro de 2026</a></li>
+      <li><a href="https://earthsky.org/astronomy-essentials/what-is-opposition-astronomy/" rel="noopener">EarthSky, datas de oposição</a> e <a href="https://www.skyatnightmagazine.com/news/stargazing-december-2026" rel="noopener">Sky at Night, planetas em dezembro de 2026</a></li>
+      <li><a href="https://www.space.com/stargazing/solar-eclipses/annular-solar-eclipse-2027-everything-you-need-to-know-about-the-ring-of-fire-on-feb-6" rel="noopener">Space.com, eclipse anular de 6/fev/2027</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  var porId = function (id) { return document.getElementById(id); };
+
+  /* Visão noturna */
+  var CHAVE_VISAO = 'guia-observacao:visao';
+  var botaoNoite = porId('botao-noite');
+  var corTema = document.querySelector('meta[name="theme-color"]');
+  function aplicarVisao(noturna) {
+    if (noturna) raiz.setAttribute('data-visao', 'noturna');
+    else raiz.removeAttribute('data-visao');
+    botaoNoite.setAttribute('aria-pressed', noturna ? 'true' : 'false');
+    if (corTema) corTema.setAttribute('content', noturna ? '#000000' : '#0E1530');
+  }
+  aplicarVisao(raiz.getAttribute('data-visao') === 'noturna');
+  botaoNoite.addEventListener('click', function () {
+    var nova = raiz.getAttribute('data-visao') !== 'noturna';
+    aplicarVisao(nova);
+    try { localStorage.setItem(CHAVE_VISAO, nova ? '1' : '0'); } catch (e) {}
+  });
+
+  /* Calculadora */
+  var campos = {
+    D: porId('c-abertura'), F: porId('c-focal'), oc: porId('c-ocular'),
+    afov: porId('c-afov'), barlow: porId('c-barlow'), exemplo: porId('c-exemplo')
+  };
+  function numero(el) {
+    var v = parseFloat(String(el.value).replace(',', '.'));
+    return isFinite(v) ? v : NaN;
+  }
+  function fmt(v, casas, minimo) {
+    return v.toLocaleString('pt-BR', { maximumFractionDigits: casas, minimumFractionDigits: minimo || 0 });
+  }
+  function calcular() {
+    var D = numero(campos.D), F = numero(campos.F), oc = numero(campos.oc), afov = numero(campos.afov);
+    var b = parseFloat(campos.barlow.value) || 1;
+    var saida = porId('calc-saida'), erro = porId('calc-erro');
+    if (!(D > 0 && F > 0 && oc > 0 && afov > 0)) { saida.hidden = true; erro.hidden = false; return; }
+    saida.hidden = false; erro.hidden = true;
+
+    var M = F * b / oc, pupila = D / M, campo = afov / M;
+    var maxU = 2 * D, minU = D / 7, dawes = 116 / D, luz = Math.pow(D / 7, 2);
+
+    porId('r-aumento').textContent = fmt(M, 0) + '×';
+    porId('r-campo').textContent = fmt(campo, campo < 1 ? 2 : 1) + '°';
+    porId('r-pupila').textContent = fmt(pupila, 1) + ' mm';
+    porId('r-razao').textContent = 'f/' + fmt(F / D, 1);
+    porId('r-util').textContent = fmt(minU, 0) + '× a ' + fmt(maxU, 0) + '×';
+    porId('r-dawes').textContent = fmt(dawes, 1, 1) + '″';
+    porId('r-luz').textContent = fmt(luz, 0) + '×';
+
+    var R = 64, raioLua = Math.min(R * (0.5 / campo), R * 4);
+    porId('lua-campo').setAttribute('r', raioLua.toFixed(1));
+    porId('lua-legenda').textContent = campo >= 0.5
+      ? 'O campo tem ' + fmt(campo / 0.5, 1) + ' vezes o diâmetro da Lua cheia.'
+      : 'O campo mostra só ' + fmt(campo / 0.5 * 100, 0) + '% do diâmetro da Lua cheia.';
+
+    var msgs = [];
+    if (M > maxU) msgs.push('Acima do aumento máximo útil deste telescópio (cerca de ' + fmt(maxU, 0) + '×): a imagem fica escura e sem detalhe.');
+    else if (M > 250) msgs.push('Mais de 250× só rende em noites de ar muito estável.');
+    if (pupila > 7) msgs.push('Pupila de saída acima de 7 mm: o olho não aproveita toda a luz. Use uma ocular de focal menor.');
+    else if (pupila >= 5) msgs.push('Bom para campos amplos: Plêiades, aglomerados grandes, Nuvens de Magalhães.');
+    else if (pupila >= 2) msgs.push('Bom para a maioria dos aglomerados, galáxias e nebulosas.');
+    else if (pupila >= 1) msgs.push('Bom para aglomerados globulares, nebulosas planetárias e detalhes da Lua.');
+    else if (pupila >= 0.5) msgs.push('Bom para planetas e estrelas duplas fechadas, se o ar estiver estável.');
+    else msgs.push('Pupila de saída abaixo de 0,5 mm: a imagem só fica maior e mais borrada.');
+
+    var lista = porId('r-mensagens');
+    lista.textContent = '';
+    msgs.forEach(function (m) { var li = document.createElement('li'); li.textContent = m; lista.appendChild(li); });
+  }
+  ['D', 'F', 'oc', 'afov'].forEach(function (k) { campos[k].addEventListener('input', calcular); });
+  campos.barlow.addEventListener('change', calcular);
+  campos.exemplo.addEventListener('change', function () {
+    if (!this.value) return;
+    var partes = this.value.split(',');
+    campos.D.value = partes[0];
+    campos.F.value = partes[1];
+    calcular();
+  });
+  calcular();
+
+  /* Ficha para imprimir */
+  porId('botao-ficha').addEventListener('click', function () {
+    document.querySelectorAll('.ficha-impressao').forEach(function (n) { n.remove(); });
+    var copia = porId('ficha').cloneNode(true);
+    copia.removeAttribute('id');
+    copia.classList.add('ficha-impressao');
+    document.body.appendChild(copia);
+    document.body.classList.add('imprimindo-ficha');
+    function limpar() {
+      document.body.classList.remove('imprimindo-ficha');
+      copia.remove();
+      window.removeEventListener('afterprint', limpar);
+    }
+    window.addEventListener('afterprint', limpar);
+    window.print();
+  });
+
+  /* Copiar colunas */
+  porId('botao-copiar').addEventListener('click', function () {
+    var bloco = porId('colunas-csv'), status = porId('status-copia');
+    var texto = bloco.textContent.trim();
+    function selecionar() {
+      var r = document.createRange(); r.selectNodeContents(bloco);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      status.textContent = 'Texto selecionado. Copie com Ctrl+C ou pelo menu do celular.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(texto).then(function () { status.textContent = 'Colunas copiadas.'; }, selecionar);
+    } else {
+      selecionar();
+    }
+  });
+
+  /* Checklist */
+  var CHAVE_LISTA = 'guia-observacao:checklist';
+  var caixas = Array.prototype.slice.call(document.querySelectorAll('.checklist input[type="checkbox"]'));
+  var marcados = {};
+  try { marcados = JSON.parse(localStorage.getItem(CHAVE_LISTA) || '{}') || {}; } catch (e) { marcados = {}; }
+  function salvarLista() { try { localStorage.setItem(CHAVE_LISTA, JSON.stringify(marcados)); } catch (e) {} }
+  caixas.forEach(function (c) {
+    c.checked = !!marcados[c.value];
+    c.addEventListener('change', function () { marcados[c.value] = c.checked; salvarLista(); });
+  });
+  porId('botao-desmarcar').addEventListener('click', function () {
+    caixas.forEach(function (c) { c.checked = false; });
+    marcados = {};
+    try { localStorage.removeItem(CHAVE_LISTA); } catch (e) {}
+  });
+
+  /* Sumário: destaca a seção atual */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.indice a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var porSecao = {};
+    links.forEach(function (a) { porSecao[a.getAttribute('href').slice(1)] = a; });
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var a = porSecao[e.target.id];
+        if (a) a.setAttribute('aria-current', 'location');
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    document.querySelectorAll('main > section[id]').forEach(function (s) { observador.observe(s); });
+  }
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#2e7d3a" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/escalada/" style="--c:#eee9e2;--t:#161514;--f:#d1221a"><b style="font-family:l-barc7">Escalada, do ginásio à montanha</b><span>Nós, técnica, segurança, treino, graduações e os destinos do Brasil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M4 90L38 18L54 42L66 28L96 90z"/><path class="d" d="M18 88L30 70L26 54L40 44L38 22" stroke-width="4"/><circle class="b" cx="30" cy="70" r="5.5"/><circle class="b" cx="26" cy="54" r="5.5"/><circle class="b" cx="40" cy="44" r="5.5"/><circle class="b" cx="38" cy="19" r="7"/></svg></a><a class="l" href="/biblioteca/soja/" style="--c:#4a7420;--t:#ffffff;--f:#ffe596"><b style="font-family:l-barc7">Soja, do solo ao porto</b><span>28 capítulos: plantio, pragas, doenças, colheita, mercado e calculadoras.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M26 68L74 34" stroke-width="37"/><circle class="b" cx="25" cy="69" r="11.5"/><circle class="b" cx="50" cy="51" r="11.5"/><circle class="b" cx="75" cy="33" r="11.5"/><path class="c" d="M84 20C88 14 90 10 90 4" stroke-width="5"/></svg></a><a class="l" href="/biblioteca/frangos-de-corte/" style="--c:#f2bf2e;--t:#1f2a30;--f:#a4261d"><b style="font-family:l-zils7">Frangos de corte, lote a lote</b><span>Do alojamento ao carregamento: ambiência, água, nutrição, sanidade e números.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M30 34A9 9 0 0 1 42 18A9 9 0 0 1 58 16A9 9 0 0 1 70 32L62 44H38z"/><path d="M50 26A22 22 0 0 0 28 48L18 94H82L72 48A22 22 0 0 0 50 26z"/><path class="b" d="M70 44L92 52L69 58z"/><ellipse class="b" cx="68" cy="70" rx="6.5" ry="10"/><circle class="e" cx="58" cy="45" r="3.6"/></svg></a><p><a href="/biblioteca/#natureza">Natureza, campo e céu</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><!--/fim-->
+</body>
+</html>
