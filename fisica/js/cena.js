@@ -50,6 +50,11 @@ class Cena {
     if (this.o.passo) { this.bt = el(`<button type="button" aria-label="${this.anda ? 'Pausar' : 'Continuar'}">${this.anda ? ICO.pausa : ICO.toca}</button>`); this.bt.onclick = () => this.toca(); f.append(this.bt); }
     return f;
   }
+  /* botão de som junto da pausa; muda(ligado) roda dentro do toque, como o iPhone exige */
+  som(muda, v = false, topo) {
+    let f = $('.flut', this.host); if (!f) { f = el('<div class="flut"></div>'); this.host.append(f); } if (topo) f.style.top = topo; const b = el('<button type="button" class="ov"></button>');
+    const poe = () => { b.innerHTML = v ? ICO.som : `${ICO.som}<span>Ouvir</span>`; b.setAttribute('aria-pressed', v); b.setAttribute('aria-label', v ? 'Desligar o som' : 'Ouvir'); }; b.onclick = () => { v = !v; poe(); muda(v); }; poe(); f.prepend(b);
+  }
   fim() { cancelAnimationFrame(this.pede); this.ro.disconnect(); this.io.disconnect(); this.ac.abort(); this.c = null; }
 }
 const ICO = {
@@ -109,12 +114,62 @@ function rk4(f, y, t, h) {
   const k4 = f(d, t + h), r = new Array(n); for (let i = 0; i < n; i++) r[i] = y[i] + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]); return r;
 }
 
-/* ---------- som ---------- */
+/* ---------- som ----------
+   O iPhone só libera som quando o dedo solta (touchend, click), nunca quando ele encosta. Um contexto que nasce fora disso fica
+   "interrupted" e mudo, e o mesmo acontece numa ligação ou quando o app volta do fundo. Por isso o contexto só nasce em gesto(),
+   cada toque confere se ele está vivo e troca o que travou, e ir para o fundo o encerra.
+   pede(f): um laboratório quer som; f(x) roda quando o contexto anda, e de novo se ele for trocado. Devolve quem desfaz o pedido.
+   toca(f): um som só, agora ou assim que um toque liberar; folga(): ninguém precisa mais, pode fechar.
+   Tudo sai por x.saida, que deixa passar igual até 0,72 e dobra o que vem acima, sem estourar. Alto-falante de telefone quase não toca abaixo de 400 Hz: as notas ficam acima disso. */
 const som = {
-  ctx: null,
-  liga() { try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} /* no iPhone, toca mesmo com a chave no silencioso */ try { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); if (this.ctx.state === 'suspended') this.ctx.resume(); } catch (e) { this.ctx = null; } return this.ctx; },
-  estalo(v = .25) { const x = this.ctx; if (!x) return; const b = x.createBuffer(1, 220, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < 220; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / 28); const s = x.createBufferSource(), g = x.createGain(); s.buffer = b; g.gain.value = v; s.connect(g).connect(x.destination); s.start(); }
+  ctx: null, nasceu: 0, relogio: null, pedidos: new Set(), espera: null,
+  vivo() { return !!this.ctx && this.ctx.state === 'running'; },
+  valido: () => { const e = window.event; return !!e && /^(click|change|touchend|keydown|mouseup)$/.test(e.type); },
+  pede(f) {
+    const p = {f, x: null}; this.pedidos.add(p); if (this.vivo()) this.mudou(this.ctx); else if (this.valido()) this.gesto();
+    return () => { this.pedidos.delete(p); this.folga(); };
+  },
+  folga() { this.espera = null; setTimeout(() => { if (!this.pedidos.size && !this.espera) this.fecha(); }, 600); },
+  toca(f) {
+    if (this.vivo()) { f(this.ctx); return; } const w = this.espera = [f, performance.now()]; if (this.valido()) this.gesto();
+    setTimeout(() => { if (this.espera === w) avisa('Dê um toque rápido na tela para ligar o som.'); }, 1200);
+  },
+  gesto() {
+    if (!this.pedidos.size && !this.espera) return; const A = window.AudioContext || window.webkitAudioContext, t = performance.now(); if (!A) return;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} /* toca mesmo com a chave no silencioso */
+    let x = this.ctx; if (this.vivo()) { const r = this.relogio, c = x.currentTime; this.relogio = r && r[1] === c ? r : [t, c]; if (!r || r[1] !== c || t - r[0] < 1200) return; this.fecha(); x = null; } /* diz que anda, mas o relógio parou */
+    if (x && (x.state === 'closed' || t - this.nasceu > 1500)) { this.fecha(); x = null; }
+    try {
+      if (!x) {
+        x = this.ctx = new A(); this.nasceu = t; x.onstatechange = () => this.mudou(x); const s = x.saida = x.createGain(), w = x.createWaveShaper(), c = new Float32Array(2001);
+        for (let i = 0; i < 2001; i++) { const v = i / 500 - 2, a = Math.abs(v); c[i] = a < .72 ? v : Math.sign(v) * (.72 + .25 * Math.tanh((a - .72) / .25)); } w.curve = c; s.gain.value = .5; s.connect(w); w.connect(x.destination);
+      }
+      const m = x.createBufferSource(); m.buffer = x.createBuffer(1, 1, x.sampleRate); m.connect(x.destination); m.start(); /* uma amostra muda dentro do toque abre a saída */
+      const r = x.state === 'running' ? null : x.resume(); if (r && r.then) r.then(() => this.mudou(x), () => {});
+    } catch (e) { console.error(e); this.ctx = null; return; }
+    this.mudou(x);
+  },
+  mudou(x) {
+    if (x !== this.ctx || x.state !== 'running') return; const w = this.espera; this.espera = null;
+    this.pedidos.forEach(p => { if (p.x !== x) { p.x = x; p.f(x); } }); if (w && performance.now() - w[1] < 12000) w[0](x);
+  },
+  fecha() {
+    const x = this.ctx; this.ctx = this.relogio = null; if (!x) return; x.onstatechange = null; try { const r = x.close(); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+    try { if (!this.pedidos.size && navigator.audioSession) navigator.audioSession.type = 'auto'; } catch (e) {}
+  },
+  /* quatro notas e o que aconteceu com elas, para a folha de Ajustes */
+  teste(diz) {
+    let saiu = false; diz('Tocando…'); const larga = this.pede(x => { saiu = true; [523, 659, 784, 1047].forEach((f, i) => { const o = x.createOscillator(), g = x.createGain(), z = x.currentTime + .06 + i * .17; o.type = 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(.0001, z); g.gain.exponentialRampToValueAtTime(.7, z + .012); g.gain.exponentialRampToValueAtTime(.0001, z + .5); o.connect(g); g.connect(x.saida); o.start(z); o.stop(z + .55); }); });
+    setTimeout(() => { const x = this.ctx, bom = saiu && this.vivo() && x.currentTime > .2; diz(bom ? 'O som saiu. Se você não ouviu, aumente o volume nos botões do lado com o app aberto e veja se ele não está indo para um fone.' : `O aparelho não liberou o som (${x ? x.state : 'sem contexto'}). Toque em Testar o som de novo.`); larga(); }, 1500);
+  },
+  /* estalo seco: contador Geiger; com tom mais baixo, a batida dos carrinhos */
+  estalo(v = .6, tom = 1) {
+    if (!this.vivo()) return; const x = this.ctx; if (!x.seco) { const n = 1700, b = x.seco = x.createBuffer(1, n, x.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.exp(-i / 250) * (.62 * Math.sin(TAU * 1900 * i / x.sampleRate) + .35 * Math.sin(TAU * 3300 * i / x.sampleRate) + .4 * (Math.random() * 2 - 1)); }
+    const s = x.createBufferSource(), g = x.createGain(); s.buffer = x.seco; s.playbackRate.value = tom; g.gain.value = v; s.connect(g); g.connect(x.saida); s.start();
+  }
 };
+['touchend', 'mouseup', 'click', 'keydown'].forEach(k => addEventListener(k, () => som.gesto(), {capture: true, passive: true}));
+document.addEventListener('visibilitychange', () => { if (document.hidden) som.fecha(); });
 
 /* ---------- controles ---------- */
 let ctN = 0;
