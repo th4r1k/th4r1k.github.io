@@ -132,6 +132,6 @@ export class Partes {
   poe(nome, m) { const i = this.id[nome]; if (i !== undefined) m.toArray(this.dados, i * 16) }
   /** gira em torno do pivô e desloca */
   gira(nome, eixo, ang, desl, esc) { const p = this.info[nome]; if (!p) return; const e = typeof eixo === 'string' ? EIXO[eixo] : eixo; _q.setFromAxisAngle(e, ang); this.quat(nome, _q, desl, esc) }
-  quat(nome, q, desl, esc = 1) { const p = this.info[nome]; if (!p) return; _v.copy(p.pivo); if (desl) _v.add(desl); _a.makeRotationFromQuaternion(q); if (esc !== 1) _a.scale({ x: esc, y: esc, z: esc }); _a.setPosition(_v); _b.makeTranslation(-p.pivo.x, -p.pivo.y, -p.pivo.z); _a.multiply(_b); this.poe(nome, _a) }
+  quat(nome, q, desl, esc = 1) { const p = this.info[nome]; if (!p) return; _v.copy(p.pivo); if (desl) _v.add(desl); _a.makeRotationFromQuaternion(q); if (esc !== 1) _a.scale(esc.x ? esc : { x: esc, y: esc, z: esc }); _a.setPosition(_v); _b.makeTranslation(-p.pivo.x, -p.pivo.y, -p.pivo.z); _a.multiply(_b); this.poe(nome, _a) }
   manda() { this.tex.needsUpdate = true }
 }

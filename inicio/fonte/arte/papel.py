@@ -168,6 +168,15 @@ def tria(p):
     return an, pts, t
 
 
+def quadros(p, passo):
+    """corta um polígono grande em ladrilhos: triângulo comprido, meio coberto, guarda luz errada"""
+    if not passo: return [p]
+    a, b, c, d = p.bounds; r = []
+    for i in range(math.floor(a / passo), math.ceil(c / passo)):
+        for j in range(math.floor(b / passo), math.ceil(d / passo)): r += polis(p.intersection(sbox(i * passo, j * passo, (i + 1) * passo, (j + 1) * passo)))
+    return r
+
+
 def folha(m, g, z, t, c, borda=None, baixo=True, T=None, K=0, B=0., cb=None):
     """folha recortada: polígono extrudado de z a z+t. borda = cor do corte; baixo: False para não fazer o verso"""
     borda = nucleo(c) if borda is None else borda
@@ -468,7 +477,7 @@ class Relevo:
             if p.contains(q): z = L
         return z
 
-    def faz(s, m, cores, t=.14, recuo=.34, bordas=None, K=0, espaco=None, mv=None):
+    def faz(s, m, cores, t=.14, recuo=.34, bordas=None, K=0, espaco=None, mv=None, grade=None):
         """cores: função(i, z) -> cor da folha i"""
         for i, (L, p) in enumerate(zip(s.niv, s.pol)):
             if p.is_empty: continue
@@ -476,12 +485,12 @@ class Relevo:
             ac = s.pol[i + 1] if i + 1 < len(s.pol) else Polygon()
             tapa = p if ac.is_empty else p.difference(ac.buffer(-(recuo + .12)))
             k = K(i, L) if callable(K) else K
-            folha_vao(m, p, tapa, L - t, t, c, b, recuo, L - (s.niv[i - 1] if i else L - 1.2), k, espaco, mv or m)
+            folha_vao(m, p, tapa, L - t, t, c, b, recuo, L - (s.niv[i - 1] if i else L - 1.2), k, espaco, mv or m, grade)
 
 
-def folha_vao(m, p, tapa, z, t, c, b, recuo, alt, K=0, espaco=None, mv=None):
+def folha_vao(m, p, tapa, z, t, c, b, recuo, alt, K=0, espaco=None, mv=None, grade=None):
     """uma folha do relevo: em cima só o que se vê, embaixo um anel, e um miolo recuado que a sustenta"""
-    for q in polis(tapa):
+    for q in [x for y in polis(tapa) for x in quadros(y, grade)]:
         an, pts, tr = tria(q)
         m.add(np.c_[pts, np.full(len(pts), z + t)], [tuple(a) for a in tr], c, K)
     mv = mv or m

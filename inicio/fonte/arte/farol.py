@@ -1,14 +1,15 @@
-"""O farol: uma torre de papel vazado em cima de sete livros, um para cada app."""
+"""O farol: uma torre de papel vazado em cima de oito livros, um para cada app."""
 from papel import *
 
 LIVROS = [  # de baixo para cima: título, capa, lombada, cor da letra, fonte, corpo, largura, prof, grossura, giro
-    ('Matemática', '#efb11d', None, '#1a1712', 'caslon', 2.15, 17.6, 14.6, 2.5, 5),
-    ('Física', '#16171c', None, '#f3f4f7', 'np', 1.75, 16.0, 13.6, 2.1, -8),
-    ('Japonês', '#f4f1ee', None, '#d8202a', 'piazzolla-900', 1.7, 15.2, 12.8, 1.95, 7),
-    ('Xadrez', '#1f49b6', None, '#ffffff', 'jost-700', 1.75, 14.0, 12.2, 2.05, -5),
-    ('Poker', '#741634', None, '#f7dfe0', 'piazzolla-900', 1.55, 13.0, 11.6, 1.75, 9),
-    ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.45, 12.4, 11.0, 1.7, -7),
-    ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.55, 11.4, 10.4, 1.8, 4),
+    ('Matemática', '#efb11d', None, '#1a1712', 'caslon', 2.03, 17.6, 14.6, 2.34, 5),
+    ('Física', '#16171c', None, '#f3f4f7', 'np', 1.63, 16.4, 13.8, 1.95, -8),
+    ('Química', '#e08a3a', None, '#1a1c2a', 'texturina-640', 1.72, 15.7, 13.2, 1.98, 6),
+    ('Japonês', '#f4f1ee', None, '#d8202a', 'piazzolla-900', 1.57, 14.9, 12.6, 1.8, -4),
+    ('Xadrez', '#1f49b6', None, '#ffffff', 'jost-700', 1.6, 14.0, 12.2, 1.86, 8),
+    ('Poker', '#741634', None, '#f7dfe0', 'piazzolla-900', 1.44, 13.0, 11.6, 1.62, 2),
+    ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.35, 12.4, 11.0, 1.58, -7),
+    ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.42, 11.4, 10.4, 1.65, 4),
 ]
 
 
@@ -27,20 +28,24 @@ def faz():
         a = rn.uniform(0, TAU); x, y = rn.uniform(12.4, 15.2) * math.cos(a), rn.uniform(10.8, 13.4) * math.sin(a)
         if math.hypot(x - 9.6, y + 12) < 5: continue
         pedra(v, x, y, -.5, rn.uniform(.5, 1.15), mis('#6f7ea8', '#aab4d3', rn.random()), 300 + i, .6, 1)
-    # ------------------------------------------------ sete livros
+    # ------------------------------------------------ oito livros
     z = .25
     tops = []
     for t, capa, lomb, ct, fo, corpo, w, d, h, g in LIVROS:
-        T = desl(rn.uniform(-.35, .35), rn.uniform(-.2, .2), z) @ rz(g)
-        livro(il, m, w, d, h, capa, t, fo, corpo, ct, T, 2, cs=lomb); tops.append((z + h, w, d, g)); z += h
+        dx, dy = (.12, -.08) if t == 'Química' else (rn.uniform(-.35, .35), rn.uniform(-.2, .2))      # o livro que chegou depois não muda o sorteio dos outros
+        livro(il, m, w, d, h, capa, t, fo, corpo, ct, desl(dx, dy, z) @ rz(g), 2, cs=lomb); tops.append((z + h, w, d, g, h, dx, dy)); z += h
     topo = z
-    # fitas marca-página que escorrem dos livros
-    for k, (x0, cc, idx, comp) in enumerate(((5.9, '#d8202a', 2, 4.6), (-4.9, '#ffd23c', 5, 4.9), (4.9, '#2fa37c', 4, 3.0))):
-        zt, w, d, g = tops[idx]; yb = -d / 2 - .45
-        pts = [(x0, yb + .3, zt - .9), (x0 + .05, yb - .25, zt - 1.25), (x0 + .12, yb - .42, zt - 2.2), (x0 - .05, yb - .5, zt - comp * .75), (x0 + .1, yb - .75, zt - comp)]
-        P = np.array(pts); Q = []
-        for t in np.linspace(0, 1, 15):
-            i = min(int(t * 4), 3); f = t * 4 - i; Q.append(P[i] * (1 - f) + P[i + 1] * f)
+
+    def lombada(x, z_):
+        """até onde avança, em x, a lombada do livro que está nessa altura"""
+        for zt, w, d, g, h, dx, dy in tops:
+            if z_ < zt:
+                f = min(1, max(0, (z_ - zt + h) / h)); q = -d / 2 + .1 - math.sqrt(f * (1 - f)); a = math.radians(g); return dy + (x - dx + q * math.sin(a)) * math.tan(a) + q * math.cos(a)
+    # fitas marca-página: saem do vão entre dois livros e caem por cima das lombadas de baixo
+    for k, (x0, cc, idx, comp) in enumerate(((5.7, '#d8202a', 3, 3.3), (-5.0, '#ffd23c', 6, 3.0), (4.7, '#2fa37c', 5, 2.7))):
+        zt, h = tops[idx][0], tops[idx][4]; Q = []; y = 99.
+        for q in np.linspace(0, 1, 34):
+            zz = zt - h - .03 - comp * q; xx = x0 + .07 * math.sin(q * 4 + k * 2) * q; y = min([y] + [lombada(xx + e_, max(.26, zz - d_)) - .07 for e_ in (-.42, .42) for d_ in ((0,) if not Q else (0, .07, .14, .21))]); Q.append((xx, y, zz))
         V = [(p[0] + s * .42, p[1], p[2]) for p in Q for s in (-1, 1)]; n = len(Q)
         F = [(2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1) for i in range(n - 1)]
         v.add(V, F, cc); v.add([(a, b + .03, c) for a, b, c in V], [f[::-1] for f in F], mis(cc, '#000000', .15))
@@ -77,7 +82,7 @@ def faz():
     caixa(v, .5, .15, 1.6, .06, .06, .75, '#ffd23c', T); folha(v, ret(.42, .28), 0, .04, '#ffd23c', '#ffffff', True, T @ desl(.68, .15, 2.2) @ rx(90))
     il.anc['correio'] = aplica(T, [(0, 0, 2)])[0].tolist()
     # ------------------------------------------------ jardim na capa de cima
-    zt, w, d, g = tops[-1]
+    zt, w, d, g = tops[-1][:4]
     gx = ret(w - .5, d - .5, 0, .1, .2)
     folha(m, affinity.rotate(gx, g, origin=(0, 0)), zt, .1, '#ffd84f', '#ffffff')
     zt += .1

@@ -16,6 +16,16 @@ export const VIDA = {
     const pe = m.partes.filter(p => p.osc), pl = m.partes.filter(p => p.per), ex = V(cos(58 * G), 0, -sin(58 * G));
     return t => { for (const p of pe) P.gira(p.nome, ex, .44 * cos(2 * PI * p.osc / 60 / 2.9 * t)); for (const p of pl) P.gira(p.nome, 'y', 2 * PI * t / p.per); P.gira('cupula', 'y', .30 * sin(t * .07)); P.gira('prato', 'y', .7 * sin(t * .05 + 1)) };
   },
+  quimica(P, m) {
+    const fo = m.partes.filter(p => p.fase !== undefined), e = { x: 1, y: 1, z: 1 }, cai = P.info.gota.pivo.y - m.anc.pingo[2], ex = V(.6, 0, .8), some = .001;
+    return t => {
+      P.gira('roda', 'z', -t * .14); for (const p of fo) { const f = p.fase, k = .10 * sin(t * 9.3 + f) + .06 * sin(t * 15.7 + f * 2.3); e.y = 1.02 + k; e.x = e.z = 1 - k * .45; P.gira(p.nome, ex, .07 * sin(t * 3.7 + f) + .03 * sin(t * 8.9 + f), undefined, e) }
+      // a gota incha na ponta, cai e abre um anel
+      const c = t % 3.6, u = c / 1.9, q = lim((c - 1.9) / .72), w = (c - 2.62) / .9; P.gira('gota', 'y', 0, v1.set(0, -cai * q * q, 0), w > 0 ? some : u < 1 ? .3 + .7 * sua(u) : 1);
+      if (w > 0 && w < 1) { e.x = e.z = .15 + 1.75 * (1 - (1 - w) ** 2); e.y = 1 - w; P.gira('anel', 'y', 0, v1.set(0, .02 * (1 - w), 0), e) } else P.gira('anel', 'y', 0, undefined, some);
+      for (let k = 0; k < 3; k++) { q1.setFromAxisAngle(EZ, .05 * sin(t * .9 + k * 1.3)); P.quat('agua' + k, q1, v1.set(0, .11 * sin(t * 1.15 + k * .9), 0)) }
+    };
+  },
   japones(P, m) {
     const tr = trilha(m.anc.trilho, true), d0 = m.anc.trem0, ps = m.anc.passo, ini = [0, 1, 2, 3, 4].map(k => { const a = tr.em(d0 - k * ps, V()), b = tr.em(d0 - k * ps + .3, V()), c = tr.em(d0 - k * ps - .3, V()); return { p: a, r: rumo(c, b) } }), a = V(), b = V(), c = V(), para = 4.5, anda = 15, ac = .22;
     const prog = u => { const v = 1 / (1 - ac); return u < ac ? v * u * u / (2 * ac) : u > 1 - ac ? 1 - v * (1 - u) ** 2 / (2 * ac) : v * (u - ac / 2) };

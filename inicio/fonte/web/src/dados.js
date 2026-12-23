@@ -5,18 +5,20 @@ export const APPS = [
   { id: 'calistenia', url: '/calistenia/', nome: 'Calistenia do zero', curto: 'Calistenia', txt: 'Treino guiado no seu nível, só com o peso do corpo, com exercícios animados.', cor: '#0c62ae', tinta: '#ffffff', faixa: '#ffd23c', fonte: 'ca', lado: 1 },
   { id: 'matematica', url: '/matematica/', nome: 'Compêndio de Matemática', curto: 'Matemática', txt: 'Provas que se movem, exercícios resolvidos passo a passo e um livro de 42 capítulos.', cor: '#efb11d', tinta: '#171410', faixa: '#171410', fonte: 'ma', lado: -1 },
   { id: 'fisica', url: '/fisica/', nome: 'Compêndio de Física', curto: 'Física', txt: '40 experimentos para mexer com os dedos, exercícios resolvidos e um livro de 51 capítulos.', cor: '#0d0e12', tinta: '#ffffff', faixa: '#ffffff', fonte: 'fi', lado: 1 },
-  { id: 'xadrez', url: '/xadrez/', nome: 'Xadrez', curto: 'Xadrez', txt: 'Jogue contra adversários de vários níveis, treine tática e analise suas partidas.', cor: '#1c44ad', tinta: '#ffffff', faixa: '#ffffff', fonte: 'xa', lado: -1 },
+  { id: 'quimica', url: '/quimica/', nome: 'Compêndio de Química', curto: 'Química', txt: '43 experimentos, moléculas em 3D, exercícios resolvidos e um livro de 53 capítulos.', cor: '#e08a3a', tinta: '#1a1c2a', faixa: '#123c8c', fonte: 'qu', lado: -1 },
   { id: 'japones', url: '/japones/', nome: 'Guia Completo de Japonês', curto: 'Japonês', txt: 'Do hiragana ao N1, em português: 46 estações, revisão, escrita à mão e dicionário.', cor: '#ffffff', tinta: '#17191e', faixa: '#e60012', fonte: 'ja', lado: 1 },
+  { id: 'xadrez', url: '/xadrez/', nome: 'Xadrez', curto: 'Xadrez', txt: 'Jogue contra adversários de vários níveis, treine tática e analise suas partidas.', cor: '#1c44ad', tinta: '#ffffff', faixa: '#ffffff', fonte: 'xa', lado: -1 },
   { id: 'poker', url: '/poker/', nome: 'Poker para campeões', curto: 'Poker', txt: 'Treine contra cinco adversários e veja a nota de cada decisão. Sem dinheiro.', cor: '#5c1029', tinta: '#ffffff', faixa: '#e9a7b8', fonte: 'po', lado: 0 },
 ];
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus
 export const ILHAS = [
-  { id: 'farol', x: 0, z: 0, az: 6, el: 9, alvo: 15.5, dist: 74, r: 14.5 },
+  { id: 'farol', x: 0, z: 0, az: 6, el: 9, alvo: 16.1, dist: 74, r: 14.5 },
   { id: 'ferias', x: -31, z: -72, az: 37, el: 15, alvo: 6.6, dist: 60, r: 16.5 },
   { id: 'calistenia', x: 31, z: -102, az: -37, el: 12, alvo: 7.6, dist: 60, r: 16.5 },
   { id: 'matematica', x: -33, z: -150, az: 37, el: 13, alvo: 7.8, dist: 60, r: 16.5 },
   { id: 'fisica', x: 34, z: -182, az: -37, el: 14, alvo: 5.8, dist: 60, r: 16.5 },
-  { id: 'xadrez', x: -33, z: -230, az: 36, el: 17, alvo: 5.2, dist: 58, r: 16.5 },
+  { id: 'quimica', x: -33, z: -230, az: 37, el: 14, alvo: 6.0, dist: 60, r: 16.5 },
   { id: 'japones', x: 33, z: -262, az: -37, el: 14, alvo: 5.8, dist: 60, r: 17.5 },
-  { id: 'poker', x: -10, z: -330, az: -8, el: 13, alvo: 9.6, dist: 64, r: 16.5 },
+  { id: 'xadrez', x: -33, z: -310, az: 36, el: 17, alvo: 5.2, dist: 58, r: 16.5 },
+  { id: 'poker', x: -10, z: -378, az: -8, el: 13, alvo: 9.6, dist: 64, r: 16.5 },
 ];

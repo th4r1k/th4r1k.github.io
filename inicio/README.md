@@ -1,6 +1,6 @@
 # Página principal
 
-O arquipélago de papel que abre em https://th4r1k.github.io/. Cada ilha leva a um app do site. O farol, em cima dos sete livros, traz o contato e o Pix.
+O arquipélago de papel que abre em https://th4r1k.github.io/. Cada ilha leva a um app do site. O farol, em cima dos oito livros, traz o contato e o Pix.
 
 Quem não quer navegar abre a lista. Quem está num aparelho sem WebGL 2, ou com o JavaScript desligado, vê a lista direto. A página não usa cookies, não guarda nada no aparelho e não busca nada fora deste site.
 
@@ -46,5 +46,7 @@ cd ../web && node empacota.mjs xadrez && node monta.mjs
 ```
 
 Para uma ilha nova, crie `fonte/arte/nome.py` com uma função `faz()` como as outras e acrescente o app em `dados.js`, em `APPS` e em `ILHAS`. O que se mexe na ilha fica em `fonte/web/src/vida.js`.
+
+Cada app também é um livro na pilha do farol (`LIVROS`, em `fonte/arte/farol.py`). Livro novo pede luz nova para o farol, e `python3 fonte/web/capa.py` refaz a imagem de compartilhar.
 
 `fonte/arte/estrelas.py` e `fonte/arte/letras.py` geram o céu e as fontes. `fonte/nuvem/nuvem.c` desenha as nuvens.

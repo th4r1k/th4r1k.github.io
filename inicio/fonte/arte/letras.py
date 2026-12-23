@@ -24,6 +24,7 @@ faz(g('@fontsource-variable/gabarito/files/*latin-wght-normal.woff2'),'t-fe.woff
 faz(W+'@fontsource/special-gothic-expanded-one/files/special-gothic-expanded-one-latin-400-normal.woff2','t-ca.woff2','Calistenia do zero')
 faz(W+'@fontsource/libre-caslon-display/files/libre-caslon-display-latin-400-normal.woff2','t-ma.woff2','Compêndio de Matemática')
 faz(R+'fisica/fontes/np.woff2','t-fi.woff2','Compêndio de Física',wght=800)
+faz(R+'quimica/fontes/tex.woff2','t-qu.woff2','Compêndio de Química',wght=640)
 faz(W+'@fontsource-variable/jost/files/jost-latin-wght-normal.woff2','t-xa.woff2','Xadrez',wght=700)
 faz(W+'@fontsource/hind/files/hind-latin-700-normal.woff2','t-ja.woff2','Guia Completo de Japonês')
 faz([x for x in glob.glob(W+'@fontsource-variable/archivo/files/*latin-*normal.woff2') if 'ext' not in x and ('wdth' in x or 'standard' in x or 'full' in x)][0],'t-po.woff2','Poker para campeões',wght=800,wdth=112)

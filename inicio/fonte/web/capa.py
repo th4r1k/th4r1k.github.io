@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Fotografa a própria página para fazer capa.jpg (a imagem de compartilhar) e fundo.jpg (quem não tem 3D).
+
+Refaça quando mudar o farol ou uma ilha que aparece na abertura. Precisa do Playwright, do Pillow e do Chrome.
+    python3 -m http.server 8000      # na raiz do repositório, em outro terminal
+    python3 inicio/fonte/web/capa.py
+"""
+import io, pathlib
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+INICIO = pathlib.Path(__file__).resolve().parents[2]
+ESCONDE = '*{transition:none!important;animation:none!important}#abertura p,.acoes,#topo,#pe,#rotulos{display:none!important}'
+TITULO = '.js #abertura{padding:58px 0 0 60px!important}.js #abertura h1{font-size:118px!important;max-width:none!important;line-height:.88}'
+# nome, largura, altura, pontos por pixel, hora do céu e direção do facho, ajuste da câmera, com título?, qualidade
+FOTOS = [('capa.jpg', 1200, 630, 2, 'ceu=.14&t=20&feixe=3.7', '', True, 88),
+         ('fundo.jpg', 1400, 1400, 1.5, 'ceu=.16&t=20&feixe=3.75', 'K.C.ox=0;K.C.oy=-.15;K.C.D=124;K.C.fov=44;', False, 80)]
+
+with sync_playwright() as p:
+    b = p.chromium.launch(channel='chrome', args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
+    for nome, w, h, dpr, q, camera, titulo, qual in FOTOS:
+        g = b.new_context(viewport={'width': w, 'height': h}, device_scale_factor=dpr, locale='pt-BR').new_page(); g.set_default_timeout(400000)
+        g.goto(f'http://localhost:8000/?parado&dpr={dpr}&{q}'); g.wait_for_function('window.__pronto === true')
+        g.evaluate('''([css, camera, titulo]) => {
+            const K = window.__casa; for (const s of [5, 5, .5]) K.desenha(s);
+            document.documentElement.classList.add('pronto'); document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
+            if (titulo) document.querySelector('h1').innerHTML = 'Tudo aqui<br>é de graça';
+            if (camera) new Function('K', camera)(K); K.desenha(0);
+        }''', [ESCONDE + (TITULO if titulo else '#abertura{display:none!important}'), camera, titulo]); g.wait_for_timeout(500)
+        im = Image.open(io.BytesIO(g.screenshot(timeout=400000))).convert('RGB').resize((w, h), Image.LANCZOS)
+        im.save(INICIO / nome, quality=qual, optimize=True, progressive=True); print(nome, im.size, (INICIO / nome).stat().st_size // 1024, 'KB')
+    b.close()
