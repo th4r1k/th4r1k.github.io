@@ -55,4 +55,15 @@ export const VIDA = {
       q1.setFromAxisAngle(EZ, .035 * sin(t * .55)); P.quat('balao', q1, v1.set(.25 * sin(t * .37), .40 * sin(t * .5), .2 * cos(t * .31))); q1.setFromAxisAngle(EZ, .22 * sin(t * .9)); q2.setFromAxisAngle(EY, .3 * sin(t * .6 + 1)); P.quat('pipa', q1.multiply(q2), v1.set(.9 * sin(t * .5), .6 * sin(t * .83), .5 * cos(t * .47))); P.gira('balanco', 'z', .40 * sin(t * 1.35));
       for (const p of m.partes) if (p.nome.startsWith('cata')) P.gira(p.nome, V(sin(p.giro * G), 0, cos(p.giro * G)), -t * p.vel * (1.5 + .5 * sin(t * .3 + p.vel))); q1.setFromAxisAngle(EZ, .06 * sin(t * 1.1)); q2.setFromAxisAngle(EY, .35 * sin(t * .23)); P.quat('pato', q2.multiply(q1), v1.set(0, .10 * sin(t * 1.4), 0)); P.gira('flamf', 'y', .3 * sin(t * 1.4)) };
   },
+  biblioteca(P, m) {
+    const gb = P.info.folha.giro * G, gk = P.info.gaveta.giro * G, dobra = V(-sin(gb), 0, -cos(gb)), puxa = V(sin(gk), 0, cos(gk)), polo = B(P.info.globo.eixo), voo = B(m.anc.voo), pas = m.partes.filter(p => p.k !== undefined).map(p => ({ n: p.nome, k: p.k, l: p.lado, p: B(p.pivo) })), a = V(), EX = V(1, 0, 0), e = { x: 1, y: 1, z: 1 };
+    const pula = (L, t, para, vai) => { const c = para + vai, i = floor(t / c), n = L.length; return L[i % n] + (L[(i + 1) % n] - L[i % n]) * sua5((t - i * c - para) / vai) };      // fica, vai, fica
+    return t => {
+      P.gira('escada', 'y', (pula([64, 64, 100, 131, 116, 82, 47], t, 4.2, 3.4) - 64) * G); P.gira('globo', polo, t * .16); P.gira('coruja', 'y', pula([0, .75, .75, -.6, .1, -.95], t, 2.4, .42) + .03 * sin(t * .8));
+      let u = t % 13, ab = u < 1.3 ? sua5(u / 1.3) : u < 6 ? 1 : 1 - sua5((u - 6) / 1.1); P.gira('gaveta', 'y', 0, v1.copy(puxa).multiplyScalar(-.95 * (1 - ab)));      // o fichário abre a gaveta do livro que você procura
+      u = (t + 6) % 11; const b = u < 2.2 ? sua(u / 2.2) : u < 4 ? 1 : 1 - sua((u - 4) / 1.9), th = 5 + 35 * b + b * (3.5 * sin(t * 4.1) + 2 * sin(t * 6.7)) + 1.2 * sin(t * 1.3); P.gira('folha', dobra, -(th - m.anc.inc) * G);
+      const r = sin(t * 1.55); e.y = 1 + .022 * r; e.x = e.z = 1 + .009 * r; P.gira('gato', 'y', 0, undefined, e); P.gira('rabo', 'y', .13 * sin(t * .9) + .16 * sin(t * 5.2) * sua(sin(t * .41) * 6 - 5));
+      for (const p of pas) { const w = 2 * PI * p.k / 7 + t * .13, x = 11.5 * cos(w), y = 8.5 * sin(w); a.set(voo.x + x, voo.y + 1.5 * sin(p.k * 2.3) + .7 * sin(t * .6 + p.k), voo.z - y).sub(p.p); const pl = sua(sin(t * .37 + p.k * 1.9) * 2 + .9), bt = sin(t * (5.4 + p.k * .23) + p.k * 2) * pl; q1.setFromAxisAngle(EY, atan2(11.5 * sin(w), 8.5 * cos(w))); q2.setFromAxisAngle(EX, .30 + .10 * bt); q1.multiply(q2); q2.setFromAxisAngle(EZ, -.30); q1.multiply(q2); q2.setFromAxisAngle(EZ, p.l * (.02 + .56 * bt)); P.quat(p.n, q1.multiply(q2), a) }
+    };
+  },
 };

@@ -12,9 +12,11 @@ const cod = pix(EMAIL, 'THARIK', 'BRASIL'), q = QR.create(cod, { errorCorrection
 const svg = `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR code do Pix para ${EMAIL}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#14213f" d="${d}"/></svg>`; 
 // ---------------------------------------------------------------- página
 const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Pedido, sugestão ou correção')}`, desl = [[0, 14], [10, 4], [2, 20], [14, 0], [6, 16], [4, 12], [12, 8], [0, 18]];
-const livros = APPS.map((a, i) => `<li><a href="${a.url}" style="--c:${a.cor};--t:${a.tinta};--f:${a.faixa};--e:${desl[i][0]}px;--d:${desl[i][1]}px"><b class="f-${a.fonte}">${a.nome}</b><span>${a.txt}</span></a></li>`).join('\n      ');
-const css = (await build({ stdin: { contents: fs.readFileSync('estilo.css', 'utf8'), loader: 'css' }, minify: true, write: false, target: 'safari16' })).outputFiles[0].text.trim();
-let h = fs.readFileSync('pagina.html', 'utf8').replace('/*CSS*/', () => css).replaceAll('/*PIX*/', cod).replaceAll('/*MAIL*/', mail).replaceAll('/*EMAIL*/', EMAIL).replace('<!--LIVROS-->', () => '\n      ' + livros + '\n    ').replace('<!--QR-->', () => svg); 
+const livros = APPS.filter(a => a.id !== 'biblioteca').map((a, i) => `<li><a href="${a.url}" style="--c:${a.cor};--t:${a.tinta};--f:${a.faixa};--e:${desl[i][0]}px;--d:${desl[i][1]}px"><b class="f-${a.fonte}">${a.nome}</b><span>${a.txt}</span></a></li>`).join('\n      ');
+// a biblioteca monta a própria lista (biblioteca/ferramentas/monta.py); aqui ela só é embutida
+const bib = fs.readFileSync(S + 'biblioteca/lista.html', 'utf8').trim();
+const css = (await build({ stdin: { contents: fs.readFileSync(S + 'biblioteca/estante.css', 'utf8') + fs.readFileSync('estilo.css', 'utf8'), loader: 'css' }, minify: true, write: false, target: 'safari16' })).outputFiles[0].text.trim();
+let h = fs.readFileSync('pagina.html', 'utf8').replace('/*CSS*/', () => css).replaceAll('/*PIX*/', cod).replaceAll('/*MAIL*/', mail).replaceAll('/*EMAIL*/', EMAIL).replace('<!--BIBLIOTECA-->', () => bib).replace('<!--LIVROS-->', () => '\n      ' + livros + '\n    ').replace('<!--QR-->', () => svg); 
 // ---------------------------------------------------------------- onde ficam os cais, para o barco já saber antes de a ilha carregar
 const CRU = CASA + 'saida/cru/', anc = JSON.parse(fs.readFileSync('src/ancoras.json')); for (const f of fs.existsSync(CRU) ? fs.readdirSync(CRU) : []) if (f.endsWith('.json')) { const m = JSON.parse(fs.readFileSync(CRU + f)); if (m.anc.cais) anc[m.nome] = { giro: m.giro, cais: m.anc.cais.map(x => +x.toFixed(2)) } } fs.writeFileSync('src/ancoras.json', JSON.stringify(anc));
 // ---------------------------------------------------------------- código e arquivos

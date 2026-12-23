@@ -1,16 +1,18 @@
-"""O farol: uma torre de papel vazado em cima de oito livros, um para cada app."""
+"""O farol: uma torre de papel vazado em cima de nove livros, um para cada app."""
 from papel import *
 
 LIVROS = [  # de baixo para cima: título, capa, lombada, cor da letra, fonte, corpo, largura, prof, grossura, giro
     ('Matemática', '#efb11d', None, '#1a1712', 'caslon', 2.03, 17.6, 14.6, 2.34, 5),
     ('Física', '#16171c', None, '#f3f4f7', 'np', 1.63, 16.4, 13.8, 1.95, -8),
     ('Química', '#e08a3a', None, '#1a1c2a', 'texturina-640', 1.72, 15.7, 13.2, 1.98, 6),
+    ('Biblioteca', '#1f5c46', None, '#ffe3a3', 'diplomata', 1.08, 15.3, 12.9, 1.72, 1),
     ('Japonês', '#f4f1ee', None, '#d8202a', 'piazzolla-900', 1.57, 14.9, 12.6, 1.8, -4),
     ('Xadrez', '#1f49b6', None, '#ffffff', 'jost-700', 1.6, 14.0, 12.2, 1.86, 8),
     ('Poker', '#741634', None, '#f7dfe0', 'piazzolla-900', 1.44, 13.0, 11.6, 1.62, 2),
     ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.35, 12.4, 11.0, 1.58, -7),
     ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.42, 11.4, 10.4, 1.65, 4),
 ]
+FIXO = {'Química': (.12, -.08), 'Biblioteca': (-.1, .02)}      # os livros que chegaram depois não mudam o sorteio dos outros
 
 
 def faz():
@@ -28,11 +30,11 @@ def faz():
         a = rn.uniform(0, TAU); x, y = rn.uniform(12.4, 15.2) * math.cos(a), rn.uniform(10.8, 13.4) * math.sin(a)
         if math.hypot(x - 9.6, y + 12) < 5: continue
         pedra(v, x, y, -.5, rn.uniform(.5, 1.15), mis('#6f7ea8', '#aab4d3', rn.random()), 300 + i, .6, 1)
-    # ------------------------------------------------ oito livros
+    # ------------------------------------------------ nove livros
     z = .25
     tops = []
     for t, capa, lomb, ct, fo, corpo, w, d, h, g in LIVROS:
-        dx, dy = (.12, -.08) if t == 'Química' else (rn.uniform(-.35, .35), rn.uniform(-.2, .2))      # o livro que chegou depois não muda o sorteio dos outros
+        dx, dy = FIXO.get(t) or (rn.uniform(-.35, .35), rn.uniform(-.2, .2))
         livro(il, m, w, d, h, capa, t, fo, corpo, ct, desl(dx, dy, z) @ rz(g), 2, cs=lomb); tops.append((z + h, w, d, g, h, dx, dy)); z += h
     topo = z
 
@@ -42,7 +44,7 @@ def faz():
             if z_ < zt:
                 f = min(1, max(0, (z_ - zt + h) / h)); q = -d / 2 + .1 - math.sqrt(f * (1 - f)); a = math.radians(g); return dy + (x - dx + q * math.sin(a)) * math.tan(a) + q * math.cos(a)
     # fitas marca-página: saem do vão entre dois livros e caem por cima das lombadas de baixo
-    for k, (x0, cc, idx, comp) in enumerate(((5.7, '#d8202a', 3, 3.3), (-5.0, '#ffd23c', 6, 3.0), (4.7, '#2fa37c', 5, 2.7))):
+    for k, (x0, cc, idx, comp) in enumerate(((5.7, '#d8202a', 3, 3.3), (-5.0, '#ffd23c', 7, 3.0), (4.7, '#2fa37c', 6, 2.7))):
         zt, h = tops[idx][0], tops[idx][4]; Q = []; y = 99.
         for q in np.linspace(0, 1, 34):
             zz = zt - h - .03 - comp * q; xx = x0 + .07 * math.sin(q * 4 + k * 2) * q; y = min([y] + [lombada(xx + e_, max(.26, zz - d_)) - .07 for e_ in (-.42, .42) for d_ in ((0,) if not Q else (0, .07, .14, .21))]); Q.append((xx, y, zz))

@@ -73,12 +73,6 @@ GASC = [(C_, .92, 0, 0, 0), (O_, .84, 1.16, 0, 0), (O_, .84, -1.16, 0, 0)]
 OZON = [(O_, .85, 0, 0, .4), (O_, .85, 1.08, 0, -.27), (O_, .85, -1.08, 0, -.27)]
 
 
-def vara(m, a, b, r, c, n=8, e0=0., e1=0., T=None):
-    """cilindro comprido em trechos. A luz é guardada por vértice: sem trechos, a ponta metida noutra peça escurece a vara inteira. e0, e1: quanto de cada ponta fica escondido"""
-    M, L = eixo_para(a, b); zs = [0.] + ([e0] if e0 else []) + list(np.linspace(e0 + .07, L - e1 - .07, max(2, math.ceil((L - e0 - e1) / .6) + 1))) + ([L - e1] if e1 else []) + [L]
-    torno(m, [(0, 0)] + [(r, q) for q in zs] + [(0, L)], n, c, M if T is None else T @ M)
-
-
 def cristal(m, x, y, z, h, r, c, rn, n=6, tomba=0., giro=0.):
     T = desl(x, y, z) @ rz(giro) @ ry(tomba) @ rz(rn.uniform(0, 90)); a = r * rn.uniform(.1, .35)
     pf = [(r, 0), (r * rn.uniform(.94, 1.04), h * .8), (a, h), (0, h * 1.004)]; V = []; q = rn.uniform(.86, 1.12, n)

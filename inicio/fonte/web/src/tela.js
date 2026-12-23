@@ -8,8 +8,11 @@ export class Tela {
     if (window.__tela) return window.__tela; window.__tela = this; this.aberta = false; this.atual = null; this.cb = null; this.carta = $('#cartao'); this.rot = {};
     document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) { e.preventDefault(); copia(b.dataset.copia === 'pix' ? $('#lista').dataset.pix : EMAIL, b, 'Copiado') } const l = e.target.closest('[data-lista]'); if (l) { e.preventDefault(); this.lista(true, l.dataset.lista) } if (e.target.closest('[data-fecha]')) { e.preventDefault(); this.lista(false) } });
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.aberta) this.lista(false) });
-    const h = location.hash.slice(1); if (/^(lista|contato|pix)$/.test(h)) this.lista(true, h === 'lista' ? 'topo' : h);
+    const L = $('#livros'); L.addEventListener('toggle', () => { if (L.open) this.estantes() });
+    const h = location.hash.slice(1); if (/^(lista|contato|pix|livros)$/.test(h)) this.lista(true, h === 'lista' ? 'topo' : h);
   }
+  /** a busca e as abas das estantes chegam quando a lista abre */
+  estantes() { const L = $('#livros'); return this.est ||= import('/biblioteca/estante.js?v=' + L.dataset.ver).then(m => m.liga(L)).catch(e => { this.est = null; console.warn(e) }) }
   sem3d() { raiz.classList.remove('js', 'pronto', 'dentro'); raiz.classList.add('sem3d'); $('#lista').inert = false; $('#mar').remove?.() }
   pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = 'Navegar' }
   liga(cb) {
@@ -30,7 +33,7 @@ export class Tela {
   ocupa() { if (!this.atual) return 0; if (!this.alt) this.alt = this.carta.offsetHeight / innerHeight; return Math.min(.55, this.alt) }
   lista(abre, onde) {
     const l = $('#lista'); if (abre === this.aberta) return; this.aberta = abre; raiz.classList.toggle('lista', abre); l.inert = !abre; for (const q of ['#pe', '#topo', '#rotulos']) $(q).inert = abre; if (!raiz.classList.contains('dentro')) $('#abertura').inert = abre;
-    if (abre) { this.foco = document.activeElement; l.scrollTop = 0; const a = onde && onde !== 'topo' ? l.querySelector('#' + onde) : null; (a || l.querySelector('h2')).focus({ preventScroll: true }); if (a) a.scrollIntoView({ block: 'start' }) } else this.foco?.focus?.({ preventScroll: true });
+    if (abre) { this.estantes(); if (onde === 'livros') $('#livros').open = true; this.foco = document.activeElement; l.scrollTop = 0; const a = onde && onde !== 'topo' ? l.querySelector('#' + onde) : null; (a || l.querySelector('h2')).focus({ preventScroll: true }); if (a) a.scrollIntoView({ block: 'start' }) } else this.foco?.focus?.({ preventScroll: true });
   }
   rotulos(l, cam, modo, W, H, ilha, b) {
     const v = this._v ||= new T.Vector3(), topo = W < 760 ? 118 : 96; for (const i of l) { const r = this.rot[i.id]; if (!r) continue; let a = 0; if (i.pronta && i.rot && modo !== 'abertura' && i !== ilha) { v.copy(i.rot).project(cam); const d = cam.position.distanceTo(i.rot); if (v.z < 1 && Math.abs(v.x) < 1.02 && v.y < .98 && v.y > -.6) { a = Math.min(1, Math.max(0, (d - 12) / 14)) * (d > 330 ? Math.max(0, 1 - (d - 330) / 60) : 1); if (modo === 'ilha') a *= W < H || Math.abs(r.x - W * .63) < W * .15 ? 0 : .92; if (r.tapa) a = 0; r.x = (v.x * .5 + .5) * W; r.y = (.5 - v.y * .5) * H; r.s = Math.min(1, .74 + 26 / d) } }

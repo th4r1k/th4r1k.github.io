@@ -8,11 +8,14 @@ export const APPS = [
   { id: 'quimica', url: '/quimica/', nome: 'Compêndio de Química', curto: 'Química', txt: '43 experimentos, moléculas em 3D, exercícios resolvidos e um livro de 53 capítulos.', cor: '#e08a3a', tinta: '#1a1c2a', faixa: '#123c8c', fonte: 'qu', lado: -1 },
   { id: 'japones', url: '/japones/', nome: 'Guia Completo de Japonês', curto: 'Japonês', txt: 'Do hiragana ao N1, em português: 46 estações, revisão, escrita à mão e dicionário.', cor: '#ffffff', tinta: '#17191e', faixa: '#e60012', fonte: 'ja', lado: 1 },
   { id: 'xadrez', url: '/xadrez/', nome: 'Xadrez', curto: 'Xadrez', txt: 'Jogue contra adversários de vários níveis, treine tática e analise suas partidas.', cor: '#1c44ad', tinta: '#ffffff', faixa: '#ffffff', fonte: 'xa', lado: -1 },
-  { id: 'poker', url: '/poker/', nome: 'Poker para campeões', curto: 'Poker', txt: 'Treine contra cinco adversários e veja a nota de cada decisão. Sem dinheiro.', cor: '#5c1029', tinta: '#ffffff', faixa: '#e9a7b8', fonte: 'po', lado: 0 },
+  { id: 'poker', url: '/poker/', nome: 'Poker para campeões', curto: 'Poker', txt: 'Treine contra cinco adversários e veja a nota de cada decisão. Sem dinheiro.', cor: '#5c1029', tinta: '#ffffff', faixa: '#e9a7b8', fonte: 'po', lado: 1 },
+  // na lista ela tem um bloco próprio, que abre e mostra as estantes (biblioteca/lista.html)
+  { id: 'biblioteca', url: '/biblioteca/', nome: 'Biblioteca', curto: 'Biblioteca', txt: '48 livros para ler e consultar, da arte à computação, com busca por assunto.', cor: '#1f5c46', tinta: '#fff6e0', faixa: '#e3b04b', fonte: 'bi', lado: 0 },
 ];
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus
+// meia e alto: meia largura e altura que a câmera precisa enquadrar
 export const ILHAS = [
-  { id: 'farol', x: 0, z: 0, az: 6, el: 9, alvo: 16.1, dist: 74, r: 14.5 },
+  { id: 'farol', x: 0, z: 0, az: 6, el: 9, alvo: 16.9, dist: 74, r: 14.5, meia: 10.5, alto: 46.3 },
   { id: 'ferias', x: -31, z: -72, az: 37, el: 15, alvo: 6.6, dist: 60, r: 16.5 },
   { id: 'calistenia', x: 31, z: -102, az: -37, el: 12, alvo: 7.6, dist: 60, r: 16.5 },
   { id: 'matematica', x: -33, z: -150, az: 37, el: 13, alvo: 7.8, dist: 60, r: 16.5 },
@@ -20,5 +23,6 @@ export const ILHAS = [
   { id: 'quimica', x: -33, z: -230, az: 37, el: 14, alvo: 6.0, dist: 60, r: 16.5 },
   { id: 'japones', x: 33, z: -262, az: -37, el: 14, alvo: 5.8, dist: 60, r: 17.5 },
   { id: 'xadrez', x: -33, z: -310, az: 36, el: 17, alvo: 5.2, dist: 58, r: 16.5 },
-  { id: 'poker', x: -10, z: -378, az: -8, el: 13, alvo: 9.6, dist: 64, r: 16.5 },
+  { id: 'poker', x: 33, z: -342, az: -35, el: 13, alvo: 9.6, dist: 64, r: 16.5, meia: 15.5, alto: 29 },
+  { id: 'biblioteca', x: -8, z: -414, az: -8, el: 13, alvo: 7.6, dist: 60, r: 17, meia: 17, alto: 22 },
 ];

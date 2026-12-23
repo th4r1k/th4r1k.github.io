@@ -260,6 +260,12 @@ def cil(m, p0, p1, r, c, n=8, r1=None, K=0, B=0., T=None, tampa=True):
     torno(m, pf, n, c, M if T is None else T @ M, K, B)
 
 
+def vara(m, a, b, r, c, n=8, e0=0., e1=0., T=None):
+    """cilindro comprido em trechos. A luz é guardada por vértice: sem trechos, a ponta metida noutra peça escurece a vara inteira. e0, e1: quanto de cada ponta fica escondido"""
+    M, L = eixo_para(a, b); zs = [0.] + ([e0] if e0 else []) + list(np.linspace(e0 + .07, L - e1 - .07, max(2, math.ceil((L - e0 - e1) / .6) + 1))) + ([L - e1] if e1 else []) + [L]
+    torno(m, [(0, 0)] + [(r, q) for q in zs] + [(0, L)], n, c, M if T is None else T @ M)
+
+
 def tubo(m, pts, r, c, n=6, K=0, B=0., T=None, fechado=False):
     """fio ou cano ao longo de um caminho. r pode ser lista"""
     P = np.asarray(pts, float); N = len(P)
@@ -663,7 +669,7 @@ def livro(il, m, w, d, h, capa, titulo, fonte, corpo, ct, T, faixas=2, miolo='#f
     for i in range(n): F.append((i, i + n + 1, i + n + 2, i + 1))
     m.add(V, F, lomb, 0, T)
     for k, s in ((0, 1), (n + 1, -1)):
-        q = [i + k for i in range(n + 1)]; m.add(V, [tuple(q if s < 0 else q[::-1])], esc_, 0, T)
+        q = [i + k for i in range(n + 1)]; m.add(V, [tuple(q if s > 0 else q[::-1])], esc_, 0, T)
 
     def curva(g, ele, c):
         """imprime um desenho plano sobre a lombada curva"""
