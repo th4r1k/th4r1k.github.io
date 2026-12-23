@@ -14,6 +14,8 @@ const Q = new URLSearchParams(location.search), calmo = matchMedia('(prefers-red
 
 async function liga() {
   const tela = new Tela(); const cv = document.getElementById('mar'); let r;
+  // aba que abre por trás de outra, ou dentro de um aplicativo, pode chegar com tamanho zero: espera aparecer
+  while (!innerWidth || !innerHeight) await new Promise(f => { addEventListener('resize', f, { once: true }); setTimeout(f, 300) });
   if (!window.DecompressionStream || !window.WebGL2RenderingContext) return tela.sem3d();
   try { r = new T.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance', stencil: false, depth: false }) } catch { return tela.sem3d() }
   r.autoClear = false; r.outputColorSpace = T.LinearSRGBColorSpace; r.toneMapping = T.NoToneMapping; r.info.autoReset = true; const gl = r.getContext();
@@ -102,7 +104,7 @@ async function liga() {
   // ---------------------------------------------------------------- tamanho e nitidez que se ajusta ao aparelho
   const dprDisp = Q.has('dpr') ? +Q.get('dpr') : min(devicePixelRatio || 1, 3); let nivel = min(dprDisp, 2), teto = Q.has('dpr') ? dprDisp : min(dprDisp, 2.4), amostras = [], bons = 0;
   function tam() { W = innerWidth; H = innerHeight; tela.alt = 0; dpr = nivel; const w = Math.round(W * dpr), h = Math.round(H * dpr); r.setPixelRatio(1); r.setSize(w, h, false); fx.tam(w, h); const f = lim(.5, 360 / min(w, h), 1); esp.setSize(Math.round(w * f), Math.round(h * f)); px.value = dpr; clarao.material.uniforms.uAsp.value = W / H; po.material.uniforms.uEscP.value = h / (2 * Math.tan(45 * G / 2)) }
-  let lg = larg(); addEventListener('resize', () => { tam(); const n = larg(); if (abs(n - lg) > .06) { lg = n; ilhas.posiciona(n); if (nav.lan) nav.rota(); if (ilha?.cais) { nav.b.x = ilha.cais.x; nav.b.z = ilha.cais.z } } }); tam();
+  let lg = larg(); addEventListener('resize', () => { if (!innerWidth || !innerHeight) return; tam(); const n = larg(); if (abs(n - lg) > .06) { lg = n; ilhas.posiciona(n); if (nav.lan) nav.rota(); if (ilha?.cais) { nav.b.x = ilha.cais.x; nav.b.z = ilha.cais.z } } }); tam();
   let prova = null, limite = 0; // se baixar a nitidez não ajuda, o aparelho é que está limitando os quadros (modo pouca energia)
   function mede(dtReal) {
     if (Q.has('dpr') || document.hidden) return; amostras.push(dtReal); if (amostras.length < 48) return; amostras.sort((a, b) => a - b); let ms = 0; for (let i = 4; i < 40; i++) ms += amostras[i] / 36; amostras = []; // sem os engasgos da carga
