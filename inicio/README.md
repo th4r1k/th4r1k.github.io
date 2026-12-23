@@ -38,7 +38,7 @@ As ilhas são desenhadas por código em `fonte/arte/` (um arquivo por ilha, com 
 
 ```
 cd inicio/fonte/arte
-pip install bpy==5.0.1 numpy scipy opencv-python-headless pillow shapely contourpy fonttools brotli mapbox_earcut pyoidn
+pip install bpy==5.0.1 "numpy<2" scipy opencv-python-headless pillow shapely contourpy fonttools brotli mapbox_earcut pyoidn
 python ver.py xadrez dist=62 alvo=0,0,7 el=13      # prévia rápida, sai em ../ref/
 python assa.py xadrez 2048 40 120                  # calcula a luz, uns 5 minutos
 python exporta.py xadrez

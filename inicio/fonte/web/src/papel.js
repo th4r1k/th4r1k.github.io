@@ -45,7 +45,7 @@ void main(){
 #ifdef INST
   { float co = cos(iPos.w + .15 * sin(uT * .3 + iPos.x)), si = sin(iPos.w + .15 * sin(uT * .3 + iPos.x)); float ba = .07 * sin(uT * 1.3 + iPos.x * .7 + iPos.z); p.xy = mat2(cos(ba), sin(ba), -sin(ba), cos(ba)) * p.xy; p.xz = mat2(co, -si, si, co) * p.xz; n.xz = mat2(co, -si, si, co) * n.xz; p += iPos.xyz; p.y += .09 * sin(uT * .87 + iPos.x * .4 + iPos.z * .2) + .05 * sin(uT * 1.31 - iPos.z * .5); }
 #elif !defined(BANDO) && !defined(AR_LIVRE)
-  { float r = length(p.xz) * .045; float t = clamp(uNasce * 2.0 - r, 0., 1.); float e = t >= 1. ? 1. : 1. - pow(2., -9. * t) * cos(t * 11.); p.y = p.y * e - (1. - min(e, 1.)) * 2.2; }
+  { float t = clamp(uNasce * 1.15, 0., 1.); float e = t >= 1. ? 1. : 1. - pow(2., -8.5 * t) * cos(t * 9.5) * (1. - t); p.y = p.y * e - (1. - min(e, 1.)) * 2.2; }   // abre como livro de dobraduras
 #endif
 #ifdef MAPA
   vU = d;
@@ -100,8 +100,10 @@ export function material(defs, uni) {
 
 // o mesmo número de versão do app.js vai em cada arquivo, para nunca misturar versões guardadas pelo navegador
 export const VERSAO = (() => { try { return new URL(import.meta.url).search } catch { return '' } })();
+// o que o farol precisa já vem sendo baixado desde o topo da página (window.cedo), junto com este código
+export const pega = url => { const k = url.replace('mundo/../', '').replace('inicio/', ''), p = window.cedo?.[k]; if (!p) return fetch(url + VERSAO); delete window.cedo[k]; return p.catch(() => fetch(url + VERSAO)) };
 export async function baixa(url) {
-  const r = await fetch(url + VERSAO); if (!r.ok) throw new Error(url + ' ' + r.status);
+  const r = await pega(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 export async function abre(nome, base) {
@@ -118,7 +120,7 @@ export function geometria(g, uv) {
   q.setIndex(new T.BufferAttribute(g.nv < 65536 ? new Uint16Array(g.i) : g.i, 1)); q.boundingSphere = new T.Sphere(new T.Vector3(), 1e6); return q;
 }
 export async function imagem(url, anis = 4) {
-  const r = await fetch(url + VERSAO); if (!r.ok) throw new Error(url + ' ' + r.status); const b = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
+  const r = await pega(url); if (!r.ok) throw new Error(url + ' ' + r.status); const b = await createImageBitmap(await r.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   const t = new T.Texture(b); t.flipY = false; t.colorSpace = T.NoColorSpace; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.anisotropy = anis; t.needsUpdate = true; t.onUpdate = () => { b.close?.(); t.onUpdate = null }; return t;
 }
 

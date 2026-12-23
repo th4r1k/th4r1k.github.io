@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { cu, hora, fazCeu, apontaCeu } from './ceu.js';
 import { fazMar } from './mar.js';
-import { comum, fazGrao, imagem, VERSAO } from './papel.js';
+import { comum, fazGrao, imagem, pega } from './papel.js';
 import { Ilhas } from './ilhas.js';
 import { Navega } from './navega.js';
 import { Efeitos } from './efeitos.js';
@@ -26,7 +26,7 @@ async function liga() {
 
   // ---------------------------------------------------------------- dados essenciais
   const px = { value: 1 }, forte = max(screen.width, screen.height) * (devicePixelRatio || 1) > 1500 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 8192;
-  const lerEstrelas = async () => { const a = new DataView(await (await fetch(BASE + '../ceu/estrelas.bin' + VERSAO)).arrayBuffer()), n = a.byteLength / 6, dir = new Float32Array(n * 3), info = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const ra = a.getUint16(i * 6, true) / 65535 * 2 * PI, de = a.getInt16(i * 6 + 2, true) / 32767 * PI / 2; dir[i * 3] = cos(de) * cos(ra); dir[i * 3 + 1] = cos(de) * sin(ra); dir[i * 3 + 2] = sin(de); info[i * 2] = a.getInt8(i * 6 + 4) / 18; info[i * 2 + 1] = a.getUint8(i * 6 + 5) / 100 - .4 } return { dir, info } };
+  const lerEstrelas = async () => { const a = new DataView(await (await pega(BASE + '../ceu/estrelas.bin')).arrayBuffer()), n = a.byteLength / 6, dir = new Float32Array(n * 3), info = new Float32Array(n * 2); for (let i = 0; i < n; i++) { const ra = a.getUint16(i * 6, true) / 65535 * 2 * PI, de = a.getInt16(i * 6 + 2, true) / 32767 * PI / 2; dir[i * 3] = cos(de) * cos(ra); dir[i * 3 + 1] = cos(de) * sin(ra); dir[i * 3 + 2] = sin(de); info[i * 2] = a.getInt8(i * 6 + 4) / 18; info[i * 2 + 1] = a.getUint8(i * 6 + 5) / 100 - .4 } return { dir, info } };
   const ilhas = new Ilhas(cena, BASE); const larg = () => mix(1, 2.05, suave((innerWidth / innerHeight - .62) / 1.05)); ilhas.posiciona(larg());
   const [estrelas, via] = await Promise.all([lerEstrelas(), imagem(BASE + '../ceu/via.webp')]); via.wrapS = T.RepeatWrapping;
   const ceuObj = fazCeu(cena, { estrelas, via, px, uCorte: comum.uCorte }), mar = fazMar(cena, { half: onda16, raso: ilhas.raso, rasoM: ilhas.rasoM, uFeixe: comum.uFeixe, uFarol: comum.uFarol }), nav = new Navega(cena, ilhas, mar); mar.u.uRasoM.value = ilhas.rasoM;
