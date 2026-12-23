@@ -1,0 +1,239 @@
+<div class="intro">
+<p>Matrizes são tabelas de números com uma aritmética própria. Elas codificam sistemas de equações, transformações geométricas, grafos, imagens digitais e redes neurais. Este capítulo cobre o cálculo matricial, os determinantes e a resolução de sistemas lineares; a teoria abstrata está no capítulo seguinte.</p>
+</div><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-matrizes-e-tipos-especiais"><span class="n">19.1</span><span>Matrizes e tipos especiais</span></h3>
+<p>Uma matriz <span class="m">m \times n</span> tem <span class="m">m</span> linhas e <span class="m">n</span> colunas: <span class="m">A = (a_{ij})</span>, com <span class="m">a_{ij}</span> na linha <span class="m">i</span> e coluna <span class="m">j</span>. Pode ser dada por uma <strong>lei de formação</strong>, como <span class="m">a_{ij} = i + 2j</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quadrada de ordem <span class="m">n</span></td>
+<td><span class="m">m = n</span>; diagonal principal <span class="m">a_{11}, \dots, a_{nn}</span></td>
+</tr>
+<tr>
+<td>Nula</td>
+<td>todos os elementos zero</td>
+</tr>
+<tr>
+<td>Diagonal</td>
+<td><span class="m">a_{ij} = 0</span> para <span class="m">i \ne j</span></td>
+</tr>
+<tr>
+<td>Identidade <span class="m">I_n</span></td>
+<td>diagonal com 1 na diagonal</td>
+</tr>
+<tr>
+<td>Triangular superior / inferior</td>
+<td>zeros abaixo / acima da diagonal</td>
+</tr>
+<tr>
+<td>Simétrica</td>
+<td><span class="m">A^T = A</span></td>
+</tr>
+<tr>
+<td>Antissimétrica</td>
+<td><span class="m">A^T = -A</span> (diagonal nula)</td>
+</tr>
+<tr>
+<td>Ortogonal</td>
+<td><span class="m">A^TA = I</span> (colunas ortonormais; <span class="m">A^{-1} = A^T</span>)</td>
+</tr>
+<tr>
+<td>Idempotente</td>
+<td><span class="m">A^2 = A</span> (projeções)</td>
+</tr>
+<tr>
+<td>Nilpotente</td>
+<td><span class="m">A^k = 0</span> para algum <span class="m">k</span></td>
+</tr>
+<tr>
+<td>Involutória</td>
+<td><span class="m">A^2 = I</span> (reflexões)</td>
+</tr>
+<tr>
+<td>Hermitiana (complexa)</td>
+<td><span class="m">A^* = \bar A^T = A</span></td>
+</tr>
+<tr>
+<td>Unitária (complexa)</td>
+<td><span class="m">A^*A = I</span></td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><span class="m">AA^* = A^*A</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-operacoes"><span class="n">19.2</span><span>Operações</span></h3>
+<ul>
+<li><strong>Soma</strong> (mesma ordem): <span class="m">(A + B)_{ij} = a_{ij} + b_{ij}</span>. <strong>Produto por escalar</strong>: <span class="m">(kA)_{ij} = k\,a_{ij}</span>.</li>
+<li><strong>Produto</strong>: se <span class="m">A</span> é <span class="m">m \times n</span> e <span class="m">B</span> é <span class="m">n \times p</span>, então <span class="m">AB</span> é <span class="m">m \times p</span> com
+<span class="md">(AB)_{ij} = \sum_{k=1}^{n} a_{ik}b_{kj}\qquad\text{(linha } i \text{ de } A \text{ "vezes" coluna } j \text{ de } B\text{)}.</span></li>
+<li><strong>Transposta</strong>: <span class="m">(A^T)_{ij} = a_{ji}</span>. <strong>Traço</strong>: <span class="m">\tr A = \sum a_{ii}</span>.</li>
+</ul>
+<div class="bx bx-prop"><p class="bx-t"><b>Propriedades</b></p>
+<ul>
+<li>O produto é associativo e distributivo, mas <strong>não comutativo</strong>: em geral <span class="m">AB \ne BA</span>.</li>
+<li>Pode ocorrer <span class="m">AB = 0</span> com <span class="m">A \ne 0</span> e <span class="m">B \ne 0</span>; e <span class="m">AB = AC</span> não implica <span class="m">B = C</span>.</li>
+<li><span class="m">(A + B)^2 = A^2 + AB + BA + B^2</span> (só vale <span class="m">A^2 + 2AB + B^2</span> se <span class="m">A</span> e <span class="m">B</span> comutam).</li>
+<li><span class="m">(A^T)^T = A</span>; <span class="m">\ (A + B)^T = A^T + B^T</span>; <span class="m">\ (AB)^T = B^TA^T</span> (ordem invertida).</li>
+<li><span class="m">\tr(A + B) = \tr A + \tr B</span>; <span class="m">\ \tr(AB) = \tr(BA)</span>; <span class="m">\ \tr(ABC) = \tr(BCA) = \tr(CAB)</span>.</li>
+<li>Toda matriz quadrada é soma de uma simétrica e uma antissimétrica: <span class="m">A = \frac{A + A^T}{2} + \frac{A - A^T}{2}</span>.</li>
+</ul>
+</div>
+<p>Custo: o produto ingênuo de matrizes <span class="m">n \times n</span> usa <span class="m">n^3</span> multiplicações; Strassen (1969) reduziu o expoente para <span class="m">\log_2 7 \approx 2{,}807</span>, e os melhores algoritmos teóricos atuais ficam abaixo de <span class="m">2{,}372</span>.</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-determinantes"><span class="n">19.3</span><span>Determinantes</span></h3>
+<p>O determinante associa a cada matriz quadrada um número que mede o fator de mudança de área/volume (com sinal) da transformação que ela representa.</p>
+<p><span class="md">\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc,\qquad \det\begin{pmatrix} a &amp; b &amp; c \\ d &amp; e &amp; f \\ g &amp; h &amp; i \end{pmatrix} = aei + bfg + cdh - ceg - bdi - afh\ \ \text{(Sarrus)}.</span></p>
+<p><strong>Expansão de Laplace</strong> por qualquer linha <span class="m">i</span> (ou coluna): <span class="m">\det A = \sum_j a_{ij}C_{ij}</span>, onde o <strong>cofator</strong> é <span class="m">C_{ij} = (-1)^{i+j}M_{ij}</span> e <span class="m">M_{ij}</span> é o determinante da matriz sem a linha <span class="m">i</span> e a coluna <span class="m">j</span> (menor complementar). Escolha a linha com mais zeros.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Efeito no determinante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linha ou coluna nula, ou duas linhas iguais/proporcionais</td>
+<td><span class="m">\det = 0</span></td>
+</tr>
+<tr>
+<td>Trocar duas linhas</td>
+<td>troca o sinal</td>
+</tr>
+<tr>
+<td>Multiplicar uma linha por <span class="m">k</span></td>
+<td>multiplica por <span class="m">k</span></td>
+</tr>
+<tr>
+<td>Somar a uma linha um múltiplo de outra (Jacobi)</td>
+<td>não muda</td>
+</tr>
+<tr>
+<td>Transposta</td>
+<td><span class="m">\det A^T = \det A</span></td>
+</tr>
+<tr>
+<td>Matriz triangular ou diagonal</td>
+<td>produto da diagonal</td>
+</tr>
+<tr>
+<td>Produto (Binet)</td>
+<td><span class="m">\det(AB) = \det A \cdot \det B</span></td>
+</tr>
+<tr>
+<td>Escalar</td>
+<td><span class="m">\det(kA) = k^n\det A</span> (<span class="m">A</span> de ordem <span class="m">n</span>)</td>
+</tr>
+<tr>
+<td>Inversa</td>
+<td><span class="m">\det(A^{-1}) = \dfrac{1}{\det A}</span></td>
+</tr>
+<tr>
+<td>Linearidade</td>
+<td>é linear em cada linha separadamente (não em <span class="m">A</span>: <span class="m">\det(A + B) \ne \det A + \det B</span>)</td>
+</tr>
+<tr>
+<td>Matriz em blocos triangular</td>
+<td><span class="m">\det\begin{pmatrix} A &amp; B \\ 0 &amp; D \end{pmatrix} = \det A\det D</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regra de Chió</strong>: se <span class="m">a_{11} = 1</span>, <span class="m">\det A</span> é o determinante de ordem <span class="m">n - 1</span> com elementos <span class="m">a_{ij} - a_{i1}a_{1j}</span> (<span class="m">i, j \ge 2</span>). <strong>Vandermonde</strong>:
+<span class="md">\det\begin{pmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ x_1 &amp; x_2 &amp; \cdots &amp; x_n \\ \vdots &amp; &amp; &amp; \vdots \\ x_1^{n-1} &amp; x_2^{n-1} &amp; \cdots &amp; x_n^{n-1} \end{pmatrix} = \prod_{1 \le i &lt; j \le n}(x_j - x_i).</span></p>
+<p>Interpretação geométrica: <span class="m">\abs{\det}</span> é a área (em 2D) ou o volume (em 3D) do paralelogramo ou paralelepípedo gerado pelas colunas; o sinal indica se a orientação é preservada. Na prática computacional, determinantes se calculam por escalonamento (custo <span class="m">\sim n^3</span>), nunca por Laplace (custo <span class="m">\sim n!</span>).</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-matriz-inversa"><span class="n">19.4</span><span>Matriz inversa</span></h3>
+<p><span class="m">A</span> (quadrada) é <strong>invertível</strong> se existe <span class="m">A^{-1}</span> com <span class="m">AA^{-1} = A^{-1}A = I</span>; isso ocorre se e somente se <span class="m">\det A \ne 0</span>.</p>
+<p><span class="md">\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix},\qquad A^{-1} = \frac{1}{\det A}\adj(A),\ \ \adj(A) = (\text{matriz dos cofatores})^T.</span></p>
+<p><strong>Gauss–Jordan</strong>: escalone <span class="m">[A \mid I]</span> até obter <span class="m">[I \mid A^{-1}]</span>. Propriedades: <span class="m">(AB)^{-1} = B^{-1}A^{-1}</span>; <span class="m">\ (A^T)^{-1} = (A^{-1})^T</span>; <span class="m">\ (kA)^{-1} = \frac1k A^{-1}</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema da matriz invertível</b></p>
+<p>Para <span class="m">A</span> de ordem <span class="m">n</span>, são equivalentes: <span class="m">A</span> é invertível; <span class="m">\det A \ne 0</span>; <span class="m">A\mathbf x = \mathbf 0</span> só tem a solução trivial; <span class="m">A\mathbf x = \mathbf b</span> tem solução única para todo <span class="m">\mathbf b</span>; as colunas (e as linhas) são linearmente independentes; <span class="m">\posto A = n</span>; <span class="m">0</span> não é autovalor de <span class="m">A</span>; <span class="m">A</span> é produto de matrizes elementares.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-sistemas-lineares"><span class="n">19.5</span><span>Sistemas lineares</span></h3>
+<p>Forma matricial <span class="m">A\mathbf x = \mathbf b</span>, com matriz dos coeficientes <span class="m">A</span> (<span class="m">m \times n</span>) e <strong>matriz aumentada</strong> <span class="m">[A \mid \mathbf b]</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classificação</th>
+<th>Soluções</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Possível e determinado (SPD)</td>
+<td>uma única</td>
+</tr>
+<tr>
+<td>Possível e indeterminado (SPI)</td>
+<td>infinitas (com variáveis livres)</td>
+</tr>
+<tr>
+<td>Impossível (SI)</td>
+<td>nenhuma</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Escalonamento (eliminação de Gauss)</strong>: com as operações elementares (trocar linhas, multiplicar uma linha por constante não nula, somar a uma linha múltiplo de outra), que não alteram as soluções, chega-se à <strong>forma escalonada</strong> (cada pivô à direita do pivô da linha de cima, zeros abaixo dos pivôs); depois resolve-se de baixo para cima (retrossubstituição). Na forma escalonada <strong>reduzida</strong> (Gauss–Jordan) os pivôs valem 1 e são os únicos não nulos da coluna.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Sistema 3 × 3</b></p>
+<p><span class="md">\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \xrightarrow{\substack{L_2 - 2L_1 \\ L_3 - L_1}} \begin{cases} x + y + z = 6 \\ -3y - z = -9 \\ y - 2z = -4 \end{cases} \xrightarrow{3L_3 + L_2} \begin{cases} x + y + z = 6 \\ -3y - z = -9 \\ -7z = -21 \end{cases}</span>
+Logo <span class="m">z = 3</span>, <span class="m">y = 2</span>, <span class="m">x = 1</span> (SPD; <span class="m">\det A = 7 \ne 0</span>).</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Rouché–Capelli</b></p>
+<p>O sistema <span class="m">A\mathbf x = \mathbf b</span> com <span class="m">n</span> incógnitas é possível se e só se <span class="m">\posto A = \posto[A \mid \mathbf b] = r</span>. Se <span class="m">r = n</span>, é determinado; se <span class="m">r &lt; n</span>, indeterminado com <span class="m">n - r</span> variáveis livres (grau de liberdade).</p>
+</div>
+<p><strong>Regra de Cramer</strong> (sistema <span class="m">n \times n</span> com <span class="m">D = \det A \ne 0</span>): <span class="m">x_i = \dfrac{D_i}{D}</span>, onde <span class="m">D_i</span> é o determinante de <span class="m">A</span> com a coluna <span class="m">i</span> trocada por <span class="m">\mathbf b</span>. Se <span class="m">D = 0</span>, o sistema é SPI ou SI (nunca SPD). Cramer é elegante, mas caro para <span class="m">n</span> grande.</p>
+<p><strong>Sistemas homogêneos</strong> <span class="m">A\mathbf x = \mathbf 0</span>: sempre possíveis (solução trivial <span class="m">\mathbf x = \mathbf 0</span>); têm soluções não triviais se e só se <span class="m">\posto A &lt; n</span> (para <span class="m">A</span> quadrada, <span class="m">\det A = 0</span>). As soluções formam um subespaço (o núcleo de <span class="m">A</span>); a solução geral de <span class="m">A\mathbf x = \mathbf b</span> é uma solução particular mais o núcleo.</p>
+<p><strong>Geometria</strong>: cada equação em 3 incógnitas é um plano; SPD = três planos com um único ponto comum; SPI = planos com uma reta (ou um plano) em comum; SI = sem ponto comum aos três (planos paralelos, ou interseções duas a duas paralelas, formando um "prisma").</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-aplicacoes"><span class="n">19.6</span><span>Aplicações</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Uso de matrizes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformações do plano</td>
+<td>rotação <span class="m">\begin{pmatrix}\cos\theta &amp; -\sen\theta \\ \sen\theta &amp; \cos\theta\end{pmatrix}</span>; escala <span class="m">\begin{pmatrix} k_1 &amp; 0 \\ 0 &amp; k_2 \end{pmatrix}</span>; cisalhamento <span class="m">\begin{pmatrix} 1 &amp; k \\ 0 &amp; 1 \end{pmatrix}</span>; reflexão na reta de ângulo <span class="m">\theta</span>: <span class="m">\begin{pmatrix}\cos2\theta &amp; \sen2\theta \\ \sen2\theta &amp; -\cos2\theta\end{pmatrix}</span>; projeção nela: <span class="m">\begin{pmatrix}\cos^2\theta &amp; \cos\theta\sen\theta \\ \cos\theta\sen\theta &amp; \sen^2\theta\end{pmatrix}</span></td>
+</tr>
+<tr>
+<td>Computação gráfica</td>
+<td><strong>coordenadas homogêneas</strong> <span class="m">(x, y, 1)</span> tornam a translação uma multiplicação por matriz <span class="m">3 \times 3</span>; em 3D, matrizes <span class="m">4 \times 4</span> fazem translação, rotação e projeção perspectiva</td>
+</tr>
+<tr>
+<td>Grafos</td>
+<td>a matriz de adjacência <span class="m">A</span> tem em <span class="m">(A^k)_{ij}</span> o número de caminhos de comprimento <span class="m">k</span> de <span class="m">i</span> a <span class="m">j</span></td>
+</tr>
+<tr>
+<td>Economia</td>
+<td>modelo de insumo-produto de Leontief: produção <span class="m">\mathbf x = (I - A)^{-1}\mathbf d</span></td>
+</tr>
+<tr>
+<td>Química</td>
+<td>balanceamento de equações é um sistema homogêneo</td>
+</tr>
+<tr>
+<td>Circuitos e estruturas</td>
+<td>leis de Kirchhoff e equilíbrio de treliças geram sistemas lineares</td>
+</tr>
+<tr>
+<td>Criptografia clássica</td>
+<td>cifra de Hill: blocos de letras multiplicados por uma matriz invertível módulo 26</td>
+</tr>
+<tr>
+<td>Imagens</td>
+<td>uma imagem em tons de cinza é uma matriz; filtros (desfoque, bordas) são convoluções</td>
+</tr>
+<tr>
+<td>Probabilidade</td>
+<td>matrizes de transição de cadeias de Markov</td>
+</tr>
+</tbody>
+</table></div>
+</section>

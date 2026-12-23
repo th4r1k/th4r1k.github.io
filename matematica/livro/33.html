@@ -1,0 +1,355 @@
+<div class="intro">
+<p>A matemática discreta estuda objetos contáveis: grafos, árvores, redes, recorrências, algoritmos e linguagens formais. É a matemática da computação: rotas de GPS, redes sociais, compiladores, bancos de dados e a pergunta de um milhão de dólares, P = NP?</p>
+</div><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-grafos-definicoes"><span class="n">33.1</span><span>Grafos: definições</span></h3>
+<p>Um <strong>grafo</strong> <span class="m">G = (V, E)</span> tem vértices <span class="m">V</span> e arestas <span class="m">E</span> (pares de vértices). Pode ser <strong>simples</strong> (sem laços nem arestas múltiplas), <strong>multigrafo</strong>, <strong>dirigido</strong> (arcos com sentido), <strong>ponderado</strong> (arestas com pesos). O <strong>grau</strong> <span class="m">d(v)</span> é o número de arestas incidentes em <span class="m">v</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Lema do aperto de mãos</b></p>
+<p><span class="m">\sum_{v\in V}d(v) = 2\abs E</span>. Consequência: o número de vértices de grau ímpar é par (numa festa, é par o número de pessoas que apertaram um número ímpar de mãos).</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grafo</th>
+<th>Vértices</th>
+<th>Arestas</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Completo <span class="m">K_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">\binom n2 = \frac{n(n-1)}{2}</span></td>
+<td>todos ligados a todos</td>
+</tr>
+<tr>
+<td>Bipartido completo <span class="m">K_{m,n}</span></td>
+<td><span class="m">m + n</span></td>
+<td><span class="m">mn</span></td>
+<td>duas classes, arestas só entre elas</td>
+</tr>
+<tr>
+<td>Ciclo <span class="m">C_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">n</span></td>
+<td>bipartido se e só se <span class="m">n</span> é par</td>
+</tr>
+<tr>
+<td>Caminho <span class="m">P_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">n - 1</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Árvore</td>
+<td><span class="m">n</span></td>
+<td><span class="m">n - 1</span></td>
+<td>conexa e sem ciclos</td>
+</tr>
+<tr>
+<td>Hipercubo <span class="m">Q_n</span></td>
+<td><span class="m">2^n</span></td>
+<td><span class="m">n\,2^{n-1}</span></td>
+<td>palavras binárias que diferem em 1 bit</td>
+</tr>
+<tr>
+<td>Petersen</td>
+<td>10</td>
+<td>15</td>
+<td>contraexemplo universal da teoria dos grafos</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Representações</strong>: matriz de adjacência (<span class="m">\abs V^2</span> de memória; <span class="m">(A^k)_{ij}</span> conta passeios de comprimento <span class="m">k</span>) ou listas de adjacência (<span class="m">\abs V + \abs E</span>; melhor para grafos esparsos). <strong>Isomorfismo</strong>: bijeção entre vértices que preserva adjacências; decidir se dois grafos são isomorfos é um problema famoso, resolvido em tempo quase-polinomial por Babai (2015).</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-caminhos-euler-e-hamilton"><span class="n">33.2</span><span>Caminhos, Euler e Hamilton</span></h3>
+<p>Passeio (pode repetir tudo), trilha (não repete arestas), caminho (não repete vértices), ciclo. O grafo é <strong>conexo</strong> se há caminho entre quaisquer dois vértices. <strong>Ponte</strong>: aresta cuja remoção desconecta; <strong>articulação</strong>: vértice idem.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Euler (pontes de Königsberg, 1736)</b></p>
+<p>Um grafo conexo tem um <strong>circuito euleriano</strong> (passa uma vez por cada aresta e volta ao início) se e só se todos os vértices têm grau par; tem uma <strong>trilha euleriana</strong> se e só se tem exatamente 0 ou 2 vértices de grau ímpar. As sete pontes de Königsberg ligavam quatro regiões de grau ímpar: o passeio desejado era impossível. Este foi o primeiro teorema da teoria dos grafos.</p>
+</div>
+<p>Um <strong>ciclo hamiltoniano</strong> passa uma vez por cada <strong>vértice</strong>. Não se conhece critério eficiente (o problema é NP-completo). Condições suficientes: <strong>Dirac</strong> (todo vértice com grau <span class="m">\ge n/2</span>, <span class="m">n \ge 3</span>) e <strong>Ore</strong> (<span class="m">d(u) + d(v) \ge n</span> para não adjacentes). O <strong>problema do caixeiro-viajante</strong> (menor ciclo hamiltoniano ponderado) é o problema de otimização combinatória mais estudado.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-arvores"><span class="n">33.3</span><span>Árvores</span></h3>
+<p>São equivalentes, para <span class="m">G</span> com <span class="m">n</span> vértices: <span class="m">G</span> é conexo e acíclico; conexo com <span class="m">n - 1</span> arestas; acíclico com <span class="m">n - 1</span> arestas; entre dois vértices há exatamente um caminho; conexo e toda aresta é ponte.</p>
+<ul>
+<li><strong>Fórmula de Cayley</strong>: há <span class="m">n^{n-2}</span> árvores rotuladas com <span class="m">n</span> vértices (bijeção pelo código de Prüfer).</li>
+<li><strong>Teorema matriz-árvore (Kirchhoff)</strong>: o número de árvores geradoras de <span class="m">G</span> é qualquer cofator da matriz laplaciana <span class="m">L = D - A</span>.</li>
+<li><strong>Árvores binárias</strong> com <span class="m">n</span> nós: <span class="m">C_n</span> (número de Catalan). Uma árvore binária de altura <span class="m">h</span> tem no máximo <span class="m">2^{h+1} - 1</span> nós; uma balanceada com <span class="m">n</span> nós tem altura <span class="m">\sim\log_2 n</span>, o que garante buscas em <span class="m">O(\log n)</span> (árvores AVL, rubro-negras, B-trees de bancos de dados).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-grafos-planares"><span class="n">33.4</span><span>Grafos planares</span></h3>
+<p>Um grafo é <strong>planar</strong> se pode ser desenhado no plano sem cruzamentos.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Fórmula de Euler e consequências</b></p>
+<p>Para um grafo planar conexo: <span class="m">V - E + F = 2</span> (<span class="m">F</span> conta também a face externa). Se é simples com <span class="m">V \ge 3</span>: <span class="m">E \le 3V - 6</span>; se além disso não tem triângulos: <span class="m">E \le 2V - 4</span>. Logo <span class="m">K_5</span> (<span class="m">E = 10 &gt; 9</span>) e <span class="m">K_{3{,}3}</span> (<span class="m">E = 9 &gt; 8</span>) não são planares.</p>
+</div>
+<figure class="fig duo"><div class="cell"><svg aria-label="Grafo completo K5" class="fg" role="img" viewbox="0 0 220 200"><defs><marker id="k5-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ck" x1="110" x2="35.82" y1="28" y2="81.9"></line><line class="ck" x1="110" x2="64.15" y1="28" y2="169.1"></line><line class="ck" x1="110" x2="155.85" y1="28" y2="169.1"></line><line class="ck" x1="110" x2="184.18" y1="28" y2="81.9"></line><line class="ck" x1="35.82" x2="64.15" y1="81.9" y2="169.1"></line><line class="ck" x1="35.82" x2="155.85" y1="81.9" y2="169.1"></line><line class="ck" x1="35.82" x2="184.18" y1="81.9" y2="81.9"></line><line class="ck" x1="64.15" x2="155.85" y1="169.1" y2="169.1"></line><line class="ck" x1="64.15" x2="184.18" y1="169.1" y2="81.9"></line><line class="ck" x1="155.85" x2="184.18" y1="169.1" y2="81.9"></line><circle class="fr nd" cx="110" cy="28" r="7"></circle><circle class="fr nd" cx="35.82" cy="81.9" r="7"></circle><circle class="fr nd" cx="64.15" cy="169.1" r="7"></circle><circle class="fr nd" cx="155.85" cy="169.1" r="7"></circle><circle class="fr nd" cx="184.18" cy="81.9" r="7"></circle></svg><p class="cap">Grafo completo <span class="m">K_5</span>: 5 vértices, 10 arestas</p></div><div class="cell"><svg aria-label="Grafo bipartido completo K3,3" class="fg" role="img" viewbox="0 0 220 200"><defs><marker id="k33-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ck" x1="40" x2="40" y1="40" y2="166"></line><line class="ck" x1="40" x2="110" y1="40" y2="166"></line><line class="ck" x1="40" x2="180" y1="40" y2="166"></line><line class="ck" x1="110" x2="40" y1="40" y2="166"></line><line class="ck" x1="110" x2="110" y1="40" y2="166"></line><line class="ck" x1="110" x2="180" y1="40" y2="166"></line><line class="ck" x1="180" x2="40" y1="40" y2="166"></line><line class="ck" x1="180" x2="110" y1="40" y2="166"></line><line class="ck" x1="180" x2="180" y1="40" y2="166"></line><circle class="fb nd" cx="40" cy="40" r="7"></circle><circle class="fb nd" cx="110" cy="40" r="7"></circle><circle class="fb nd" cx="180" cy="40" r="7"></circle><circle class="fy nd" cx="40" cy="166" r="7"></circle><circle class="fy nd" cx="110" cy="166" r="7"></circle><circle class="fy nd" cx="180" cy="166" r="7"></circle></svg><p class="cap">Bipartido completo <span class="m">K_{3{,}3}</span>: 6 vértices, 9 arestas</p></div><figcaption>Os dois grafos não planares mínimos. Pelo teorema de Kuratowski, um grafo é planar se e somente se não contém subdivisão de <span class="m">K_5</span> nem de <span class="m">K_{3{,}3}</span>.</figcaption></figure>
+<p><strong>Kuratowski / Wagner</strong>: <span class="m">G</span> é planar se e só se não contém subdivisão (ou menor) de <span class="m">K_5</span> nem de <span class="m">K_{3{,}3}</span>. O problema das "três casas e três serviços" (água, luz e gás sem cruzamentos) é impossível no plano, mas possível num toro.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-coloracao"><span class="n">33.5</span><span>Coloração</span></h3>
+<p>O <strong>número cromático</strong> <span class="m">\chi(G)</span> é o menor número de cores para os vértices sem que vizinhos tenham a mesma cor.</p>
+<ul>
+<li><span class="m">\chi(G) \le 2</span> se e só se <span class="m">G</span> é bipartido, se e só se não tem ciclo ímpar.</li>
+<li>Guloso: <span class="m">\chi \le \Delta + 1</span> (<span class="m">\Delta</span> = grau máximo); <strong>Brooks</strong>: <span class="m">\chi \le \Delta</span>, exceto grafos completos e ciclos ímpares.</li>
+<li><strong>Teorema das quatro cores</strong>: todo mapa plano pode ser colorido com 4 cores. Provado por Appel e Haken (1976) com auxílio de computador (cerca de 1 900 configurações) e verificado formalmente no assistente de provas Coq (Gonthier, 2005). Cinco cores têm prova curta (Heawood).</li>
+<li><strong>Arestas</strong> (Vizing): o índice cromático é <span class="m">\Delta</span> ou <span class="m">\Delta + 1</span>.</li>
+<li>Decidir se <span class="m">\chi \le 3</span> é NP-completo. Aplicações: grades de horário, alocação de registradores em compiladores, frequências de rádio, sudoku.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-emparelhamentos-e-fluxos"><span class="n">33.6</span><span>Emparelhamentos e fluxos</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema do casamento (Hall, 1935)</b></p>
+<p>Num grafo bipartido com lados <span class="m">X</span> e <span class="m">Y</span>, existe emparelhamento que cobre <span class="m">X</span> se e só se todo <span class="m">S \subseteq X</span> tem pelo menos <span class="m">\abs S</span> vizinhos. <strong>König</strong>: em bipartidos, o emparelhamento máximo tem o tamanho da cobertura mínima por vértices.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Fluxo máximo, corte mínimo (Ford–Fulkerson, 1956)</b></p>
+<p>Numa rede com capacidades, o valor do fluxo máximo da fonte ao sorvedouro é igual à capacidade mínima de um corte que os separa. Algoritmos de caminhos aumentantes (Edmonds–Karp) o calculam; o problema modela escoamento, alocação, emparelhamentos e segmentação de imagens.</p>
+</div>
+<p><strong>Casamentos estáveis</strong> (Gale–Shapley, 1962): sempre existe um emparelhamento sem par "insatisfeito"; o algoritmo de aceitação adiada o encontra e é usado em residências médicas e matrículas escolares.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-algoritmos-em-grafos"><span class="n">33.7</span><span>Algoritmos em grafos</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Algoritmo</th>
+<th>Complexidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Percurso / alcançabilidade</td>
+<td>busca em largura (BFS), em profundidade (DFS)</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Menor caminho sem pesos</td>
+<td>BFS</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Menor caminho, pesos <span class="m">\ge 0</span></td>
+<td>Dijkstra (com heap binário)</td>
+<td><span class="m">O((V + E)\log V)</span></td>
+</tr>
+<tr>
+<td>Menor caminho com pesos negativos</td>
+<td>Bellman–Ford (detecta ciclos negativos)</td>
+<td><span class="m">O(VE)</span></td>
+</tr>
+<tr>
+<td>Todos os pares</td>
+<td>Floyd–Warshall</td>
+<td><span class="m">O(V^3)</span></td>
+</tr>
+<tr>
+<td>Busca heurística</td>
+<td>A* (com heurística admissível)</td>
+<td>depende da heurística</td>
+</tr>
+<tr>
+<td>Árvore geradora mínima</td>
+<td>Kruskal (com união-busca), Prim</td>
+<td><span class="m">O(E\log V)</span></td>
+</tr>
+<tr>
+<td>Ordenação topológica (grafo acíclico dirigido)</td>
+<td>DFS ou algoritmo de Kahn</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Componentes fortemente conexas</td>
+<td>Tarjan, Kosaraju</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Fluxo máximo</td>
+<td>Edmonds–Karp; Dinic</td>
+<td><span class="m">O(VE^2)</span>; <span class="m">O(V^2E)</span></td>
+</tr>
+<tr>
+<td>Emparelhamento bipartido máximo</td>
+<td>Hopcroft–Karp</td>
+<td><span class="m">O(E\sqrt V)</span></td>
+</tr>
+<tr>
+<td>Importância de nós</td>
+<td>PageRank (iteração da potência)</td>
+<td><span class="m">O(E)</span> por iteração</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-analise-de-algoritmos-e-recorrencias"><span class="n">33.8</span><span>Análise de algoritmos e recorrências</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Nome</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">O(1)</span></td>
+<td>constante</td>
+<td>acesso a vetor, tabela hash (em média)</td>
+</tr>
+<tr>
+<td><span class="m">O(\log n)</span></td>
+<td>logarítmica</td>
+<td>busca binária</td>
+</tr>
+<tr>
+<td><span class="m">O(n)</span></td>
+<td>linear</td>
+<td>percorrer uma lista</td>
+</tr>
+<tr>
+<td><span class="m">O(n\log n)</span></td>
+<td>linearítmica</td>
+<td>mergesort, heapsort, FFT</td>
+</tr>
+<tr>
+<td><span class="m">O(n^2)</span></td>
+<td>quadrática</td>
+<td>ordenação por inserção, dois laços aninhados</td>
+</tr>
+<tr>
+<td><span class="m">O(n^3)</span></td>
+<td>cúbica</td>
+<td>multiplicação ingênua de matrizes, Floyd–Warshall</td>
+</tr>
+<tr>
+<td><span class="m">O(2^n)</span></td>
+<td>exponencial</td>
+<td>força bruta em subconjuntos</td>
+</tr>
+<tr>
+<td><span class="m">O(n!)</span></td>
+<td>fatorial</td>
+<td>todas as permutações (caixeiro-viajante ingênuo)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Limite inferior para ordenação</strong>: qualquer algoritmo baseado em comparações faz <span class="m">\Omega(n\log n)</span> comparações no pior caso, pois precisa distinguir <span class="m">n!</span> ordens e <span class="m">\log_2 n! \approx n\log_2 n</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema mestre</b></p>
+<p>Para <span class="m">T(n) = a\,T(n/b) + f(n)</span>, com <span class="m">a \ge 1</span>, <span class="m">b &gt; 1</span>, seja <span class="m">c = \log_b a</span>:</p>
+<ol>
+<li>se <span class="m">f(n) = O(n^{c - \varepsilon})</span>, então <span class="m">T(n) = \Theta(n^c)</span>;</li>
+<li>se <span class="m">f(n) = \Theta(n^c\log^kn)</span>, então <span class="m">T(n) = \Theta(n^c\log^{k+1}n)</span>;</li>
+<li>se <span class="m">f(n) = \Omega(n^{c + \varepsilon})</span> (e <span class="m">af(n/b) \le kf(n)</span> com <span class="m">k &lt; 1</span>), então <span class="m">T(n) = \Theta(f(n))</span>.</li>
+</ol>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recorrência</th>
+<th>Algoritmo</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">T(n) = T(n/2) + O(1)</span></td>
+<td>busca binária</td>
+<td><span class="m">\Theta(\log n)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 2T(n/2) + O(n)</span></td>
+<td>mergesort</td>
+<td><span class="m">\Theta(n\log n)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 3T(n/2) + O(n)</span></td>
+<td>multiplicação de Karatsuba</td>
+<td><span class="m">\Theta(n^{\log_2 3}) \approx \Theta(n^{1{,}585})</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 7T(n/2) + O(n^2)</span></td>
+<td>Strassen</td>
+<td><span class="m">\Theta(n^{\log_2 7}) \approx \Theta(n^{2{,}807})</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = T(n - 1) + O(n)</span></td>
+<td>ordenação por seleção</td>
+<td><span class="m">\Theta(n^2)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 2T(n - 1) + O(1)</span></td>
+<td>torre de Hanói</td>
+<td><span class="m">\Theta(2^n)</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-complexidade-computacional"><span class="n">33.9</span><span>Complexidade computacional</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classe</th>
+<th>Significado</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>resolvíveis em tempo polinomial</td>
+<td>ordenação, menor caminho, emparelhamento, programação linear, primalidade (AKS)</td>
+</tr>
+<tr>
+<td>NP</td>
+<td>soluções <strong>verificáveis</strong> em tempo polinomial</td>
+<td>todos os de P e os abaixo</td>
+</tr>
+<tr>
+<td>NP-completo</td>
+<td>os "mais difíceis" de NP: todo problema de NP se reduz a eles</td>
+<td>SAT, 3-SAT, clique, cobertura por vértices, ciclo hamiltoniano, 3-coloração, soma de subconjuntos, mochila (decisão), caixeiro-viajante (decisão)</td>
+</tr>
+<tr>
+<td>NP-difícil</td>
+<td>pelo menos tão difíceis quanto os NP-completos (podem estar fora de NP)</td>
+<td>caixeiro-viajante (otimização), problema da parada</td>
+</tr>
+<tr>
+<td>PSPACE, EXP</td>
+<td>memória polinomial; tempo exponencial</td>
+<td>xadrez generalizado em tabuleiro <span class="m">n \times n</span></td>
+</tr>
+<tr>
+<td>Indecidíveis</td>
+<td>nenhum algoritmo resolve</td>
+<td>problema da parada, décimo problema de Hilbert</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>P = NP?</strong> É um dos Problemas do Milênio. Se P = NP, achar soluções seria tão fácil quanto verificá-las, e a criptografia atual ruiria. A maioria dos especialistas acredita que P ≠ NP. Na prática, problemas NP-difíceis são atacados por algoritmos de aproximação (o caixeiro-viajante métrico tem aproximação de fator 1,5 por Christofides), heurísticas, programação inteira e solucionadores SAT, que resolvem instâncias industriais com milhões de variáveis.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-automatos-e-linguagens-formais"><span class="n">33.10</span><span>Autômatos e linguagens formais</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Hierarquia de Chomsky</th>
+<th>Gramática</th>
+<th>Reconhecida por</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tipo 3: regular</td>
+<td><span class="m">A \to aB</span> ou <span class="m">A \to a</span></td>
+<td>autômato finito; expressões regulares</td>
+<td>identificadores, números, <span class="m">a^*b^*</span></td>
+</tr>
+<tr>
+<td>Tipo 2: livre de contexto</td>
+<td><span class="m">A \to \gamma</span></td>
+<td>autômato de pilha</td>
+<td>parênteses balanceados, sintaxe de linguagens de programação, <span class="m">a^nb^n</span></td>
+</tr>
+<tr>
+<td>Tipo 1: sensível ao contexto</td>
+<td><span class="m">\alpha A\beta \to \alpha\gamma\beta</span></td>
+<td>autômato linearmente limitado</td>
+<td><span class="m">a^nb^nc^n</span></td>
+</tr>
+<tr>
+<td>Tipo 0: recursivamente enumerável</td>
+<td>irrestrita</td>
+<td>máquina de Turing</td>
+<td>tudo o que é computável</td>
+</tr>
+</tbody>
+</table></div>
+<p>O <strong>lema do bombeamento</strong> mostra que <span class="m">\{a^nb^n\}</span> não é regular (um autômato finito não conta sem limite); por isso expressões regulares não validam HTML aninhado. Autômatos finitos determinísticos e não determinísticos reconhecem as mesmas linguagens (construção dos subconjuntos), e todo autômato tem um equivalente mínimo único.</p>
+</section>

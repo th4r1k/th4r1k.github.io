@@ -1,0 +1,346 @@
+<div class="intro">
+<p>Quase toda a matemática moderna é escrita na linguagem dos conjuntos: números, funções, relações, espaços e estruturas são, formalmente, conjuntos com propriedades. Este capítulo cobre a teoria "ingênua" usada no dia a dia, as relações e funções, a teoria dos cardinais e ordinais de Cantor e os axiomas de Zermelo–Fraenkel que a sustentam.</p>
+</div><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-nocoes-basicas"><span class="n">2.1</span><span>Noções básicas</span></h3>
+<p>Um conjunto é determinado por seus elementos. Escreve-se <span class="m">a \in A</span> (<span class="m">a</span> pertence a <span class="m">A</span>) ou <span class="m">a \notin A</span>.</p>
+<ul>
+<li><strong>Por extensão</strong>: <span class="m">A = \{1, 2, 3\}</span>. <strong>Por compreensão</strong>: <span class="m">A = \{x \in \N \mid 1 \le x \le 3\}</span>.</li>
+<li><strong>Vazio</strong>: <span class="m">\varnothing = \{\}</span>, único conjunto sem elementos. <strong>Unitário</strong>: um só elemento. <strong>Universo</strong> <span class="m">U</span>: conjunto que contém todos os objetos em discussão.</li>
+<li><strong>Igualdade</strong> (extensionalidade): <span class="m">A = B \iff \forall x\,(x \in A \leftrightarrow x \in B)</span>. Ordem e repetição não importam: <span class="m">\{1, 2, 2\} = \{2, 1\}</span>.</li>
+<li><strong>Inclusão</strong>: <span class="m">A \subseteq B \iff \forall x\,(x \in A \to x \in B)</span>. Inclusão própria <span class="m">A \subsetneq B</span>: <span class="m">A \subseteq B</span> e <span class="m">A \ne B</span>. Para todo <span class="m">A</span>: <span class="m">\varnothing \subseteq A</span> e <span class="m">A \subseteq A</span>.</li>
+<li><span class="m">A = B \iff (A \subseteq B \text{ e } B \subseteq A)</span> (é assim que se provam igualdades).</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Pertinência × inclusão</b></p>
+<p><span class="m">\in</span> relaciona elemento e conjunto; <span class="m">\subseteq</span> relaciona dois conjuntos. Se <span class="m">A = \{1, \{2\}\}</span>, então <span class="m">1 \in A</span>, <span class="m">\{2\} \in A</span>, <span class="m">\{1\} \subseteq A</span>, <span class="m">\{\{2\}\} \subseteq A</span>, mas <span class="m">2 \notin A</span> e <span class="m">\{2\} \not\subseteq A</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-operacoes-entre-conjuntos"><span class="n">2.2</span><span>Operações entre conjuntos</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Notação</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>União</td>
+<td><span class="m">A \cup B</span></td>
+<td><span class="m">\{x \mid x \in A \vee x \in B\}</span></td>
+</tr>
+<tr>
+<td>Interseção</td>
+<td><span class="m">A \cap B</span></td>
+<td><span class="m">\{x \mid x \in A \wedge x \in B\}</span></td>
+</tr>
+<tr>
+<td>Diferença</td>
+<td><span class="m">A \setminus B</span> ou <span class="m">A - B</span></td>
+<td><span class="m">\{x \mid x \in A \wedge x \notin B\}</span></td>
+</tr>
+<tr>
+<td>Complementar</td>
+<td><span class="m">A^c</span>, <span class="m">\bar A</span> ou <span class="m">\complement_U A</span></td>
+<td><span class="m">U \setminus A</span></td>
+</tr>
+<tr>
+<td>Diferença simétrica</td>
+<td><span class="m">A \,\triangle\, B</span></td>
+<td><span class="m">(A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conjuntos <strong>disjuntos</strong>: <span class="m">A \cap B = \varnothing</span>. Uniões e interseções indexadas: <span class="m">\bigcup_{i \in I} A_i = \{x \mid \exists i,\ x \in A_i\}</span> e <span class="m">\bigcap_{i \in I} A_i = \{x \mid \forall i,\ x \in A_i\}</span>.</p>
+<div class="bx bx-prop"><p class="bx-t"><b>Leis da álgebra de conjuntos</b></p>
+<ul>
+<li>Comutativas e associativas para <span class="m">\cup</span> e <span class="m">\cap</span>.</li>
+<li>Distributivas: <span class="m">A \cap (B \cup C) = (A \cap B) \cup (A \cap C)</span> e <span class="m">A \cup (B \cap C) = (A \cup B) \cap (A \cup C)</span>.</li>
+<li>De Morgan: <span class="m">(A \cup B)^c = A^c \cap B^c</span> e <span class="m">(A \cap B)^c = A^c \cup B^c</span>; em geral, <span class="m">\big(\bigcup A_i\big)^c = \bigcap A_i^c</span>.</li>
+<li>Absorção: <span class="m">A \cup (A \cap B) = A</span>, <span class="m">A \cap (A \cup B) = A</span>.</li>
+<li><span class="m">A \setminus B = A \cap B^c</span>; <span class="m">\ (A^c)^c = A</span>; <span class="m">\ A \subseteq B \iff B^c \subseteq A^c \iff A \cap B = A \iff A \cup B = B</span>.</li>
+<li><span class="m">\triangle</span> é associativa e comutativa, com <span class="m">A \triangle \varnothing = A</span> e <span class="m">A \triangle A = \varnothing</span>; <span class="m">(\mathcal P(U), \triangle, \cap)</span> é um anel booleano.</li>
+</ul>
+</div>
+<h4>Contagem de elementos (princípio da inclusão-exclusão)</h4>
+<p><span class="md">|A \cup B| = |A| + |B| - |A \cap B|</span></p>
+<p><span class="md">|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|</span></p>
+<p><span class="md">\Big|\bigcup_{i=1}^{n} A_i\Big| = \sum_{k=1}^{n} (-1)^{k+1} \sum_{1 \le i_1 &lt; \cdots &lt; i_k \le n} |A_{i_1} \cap \cdots \cap A_{i_k}|</span></p>
+<div class="bx bx-ex"><p class="bx-t"><b>Pesquisa com dois produtos</b></p>
+<p>Em 100 pessoas, 60 usam o produto A, 50 usam B e 20 usam ambos. Usam pelo menos um: <span class="m">60 + 50 - 20 = 90</span>; nenhum: <span class="m">10</span>; somente A: <span class="m">40</span>; somente B: <span class="m">30</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-conjunto-das-partes-e-produto-cartesiano"><span class="n">2.3</span><span>Conjunto das partes e produto cartesiano</span></h3>
+<p><strong>Conjunto das partes</strong>: <span class="m">\mathcal P(A) = \{X \mid X \subseteq A\}</span>. Se <span class="m">|A| = n</span>, então <span class="m">|\mathcal P(A)| = 2^n</span> (cada elemento está ou não no subconjunto). Ex.: <span class="m">\mathcal P(\{a, b\}) = \{\varnothing, \{a\}, \{b\}, \{a, b\}\}</span>.</p>
+<p><strong>Par ordenado</strong>: <span class="m">(a, b) = (c, d) \iff a = c</span> e <span class="m">b = d</span>. Definição de Kuratowski: <span class="m">(a, b) = \{\{a\}, \{a, b\}\}</span>.</p>
+<p><strong>Produto cartesiano</strong>: <span class="m">A \times B = \{(a, b) \mid a \in A,\ b \in B\}</span>; <span class="m">|A \times B| = |A| \cdot |B|</span>. Em geral <span class="m">A \times B \ne B \times A</span>. <span class="m">A^n = A \times \cdots \times A</span> (<span class="m">n</span> vezes). Propriedades: <span class="m">A \times (B \cup C) = (A \times B) \cup (A \times C)</span>; <span class="m">A \times (B \cap C) = (A \times B) \cap (A \times C)</span>; <span class="m">A \times \varnothing = \varnothing</span>.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-relacoes"><span class="n">2.4</span><span>Relações</span></h3>
+<p>Uma <strong>relação</strong> de <span class="m">A</span> em <span class="m">B</span> é um subconjunto <span class="m">R \subseteq A \times B</span>; escreve-se <span class="m">a\,R\,b</span> para <span class="m">(a, b) \in R</span>. Domínio, imagem, <strong>inversa</strong> <span class="m">R^{-1} = \{(b, a) \mid (a, b) \in R\}</span> e <strong>composta</strong> <span class="m">S \circ R = \{(a, c) \mid \exists b,\ a R b \wedge b S c\}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade (relação em <span class="m">A</span>)</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflexiva</td>
+<td><span class="m">\forall a:\ a R a</span></td>
+</tr>
+<tr>
+<td>Irreflexiva</td>
+<td><span class="m">\forall a:\ \neg(a R a)</span></td>
+</tr>
+<tr>
+<td>Simétrica</td>
+<td><span class="m">a R b \Rightarrow b R a</span></td>
+</tr>
+<tr>
+<td>Antissimétrica</td>
+<td><span class="m">a R b \wedge b R a \Rightarrow a = b</span></td>
+</tr>
+<tr>
+<td>Assimétrica</td>
+<td><span class="m">a R b \Rightarrow \neg(b R a)</span></td>
+</tr>
+<tr>
+<td>Transitiva</td>
+<td><span class="m">a R b \wedge b R c \Rightarrow a R c</span></td>
+</tr>
+<tr>
+<td>Total (conexa)</td>
+<td><span class="m">\forall a, b:\ a R b \vee b R a</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Há <span class="m">2^{n^2}</span> relações num conjunto de <span class="m">n</span> elementos; <span class="m">2^{n(n-1)}</span> delas são reflexivas e <span class="m">2^{n(n+1)/2}</span> são simétricas.</p>
+<h4>Relações de equivalência</h4>
+<div class="bx bx-def"><p class="bx-t"><b>Equivalência, classe e quociente</b></p>
+<p>Uma relação reflexiva, simétrica e transitiva é de <strong>equivalência</strong> (notação <span class="m">\sim</span>). A <strong>classe</strong> de <span class="m">a</span> é <span class="m">[a] = \{x \mid x \sim a\}</span>; o <strong>conjunto quociente</strong> é <span class="m">A/{\sim} = \{[a] \mid a \in A\}</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Equivalências e partições</b></p>
+<p>As classes de equivalência formam uma <strong>partição</strong> de <span class="m">A</span> (subconjuntos não vazios, disjuntos dois a dois, cuja união é <span class="m">A</span>). Reciprocamente, toda partição define uma equivalência ("estar no mesmo bloco"). O número de partições de um conjunto de <span class="m">n</span> elementos é o número de Bell <span class="m">B_n</span>.</p>
+</div>
+<p>Exemplos: congruência módulo <span class="m">n</span> em <span class="m">\Z</span> (classes <span class="m">\bar 0, \dots, \overline{n-1}</span>); frações equivalentes (<span class="m">a/b \sim c/d \iff ad = bc</span>), que constroem <span class="m">\Q</span>; retas paralelas; vetores equipolentes; triângulos semelhantes.</p>
+<h4>Relações de ordem</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Propriedades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ordem parcial (<span class="m">\preceq</span>)</td>
+<td>reflexiva, antissimétrica e transitiva</td>
+</tr>
+<tr>
+<td>Ordem estrita (<span class="m">\prec</span>)</td>
+<td>irreflexiva e transitiva</td>
+</tr>
+<tr>
+<td>Ordem total (linear)</td>
+<td>parcial e total: quaisquer dois elementos são comparáveis</td>
+</tr>
+<tr>
+<td>Boa ordem</td>
+<td>total e todo subconjunto não vazio tem mínimo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Exemplos: <span class="m">\le</span> em <span class="m">\R</span> (total, não boa ordem); <span class="m">\le</span> em <span class="m">\N</span> (boa ordem); divisibilidade em <span class="m">\N^*</span> (parcial); <span class="m">\subseteq</span> em <span class="m">\mathcal P(A)</span> (parcial); ordem lexicográfica (dicionário).</p>
+<p>Num conjunto parcialmente ordenado: <strong>máximo</strong> (maior que todos) × <strong>maximal</strong> (nenhum é maior); <strong>cota superior</strong> (majorante); <strong>supremo</strong> = menor cota superior; <strong>ínfimo</strong> = maior cota inferior. Um <strong>reticulado</strong> é uma ordem parcial em que todo par tem supremo e ínfimo (ex.: divisores de <span class="m">n</span> com <span class="m">\sup = \mmc</span> e <span class="m">\inf = \mdc</span>). O <strong>diagrama de Hasse</strong> desenha a ordem ligando cada elemento aos seus sucessores imediatos.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Lema de Zorn</b></p>
+<p>Se toda cadeia (subconjunto totalmente ordenado) de um conjunto parcialmente ordenado não vazio tem cota superior, então o conjunto tem um elemento maximal. É equivalente ao axioma da escolha e garante, por exemplo, que todo espaço vetorial tem base e todo anel com unidade tem ideal maximal.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-funcoes-do-ponto-de-vista-dos-conjuntos"><span class="n">2.5</span><span>Funções do ponto de vista dos conjuntos</span></h3>
+<p>Uma <strong>função</strong> <span class="m">f\colon A \to B</span> é uma relação em que cada <span class="m">a \in A</span> está relacionado a <strong>exatamente um</strong> <span class="m">b \in B</span>, escrito <span class="m">b = f(a)</span>. <span class="m">A</span> é o domínio, <span class="m">B</span> o contradomínio, <span class="m">f(A)</span> a imagem.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Condição</th>
+<th>Equivalente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injetora</td>
+<td><span class="m">f(a_1) = f(a_2) \Rightarrow a_1 = a_2</span></td>
+<td>tem inversa à esquerda</td>
+</tr>
+<tr>
+<td>Sobrejetora</td>
+<td><span class="m">f(A) = B</span></td>
+<td>tem inversa à direita (com o axioma da escolha)</td>
+</tr>
+<tr>
+<td>Bijetora</td>
+<td>injetora e sobrejetora</td>
+<td>tem inversa <span class="m">f^{-1}\colon B \to A</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Composição <span class="m">(g \circ f)(x) = g(f(x))</span>, associativa e em geral não comutativa. Composta de injetoras é injetora, de sobrejetoras é sobrejetora; se <span class="m">g \circ f</span> é injetora, <span class="m">f</span> é injetora; se <span class="m">g \circ f</span> é sobrejetora, <span class="m">g</span> é sobrejetora. <span class="m">(g \circ f)^{-1} = f^{-1} \circ g^{-1}</span>.</p>
+<p><strong>Imagem direta e inversa</strong>: <span class="m">f(X) = \{f(x) \mid x \in X\}</span> e <span class="m">f^{-1}(Y) = \{a \mid f(a) \in Y\}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Vale sempre?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">f(X \cup Y) = f(X) \cup f(Y)</span></td>
+<td>sim</td>
+</tr>
+<tr>
+<td><span class="m">f(X \cap Y) \subseteq f(X) \cap f(Y)</span></td>
+<td>sim; igualdade se <span class="m">f</span> for injetora</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y \cup Z) = f^{-1}(Y) \cup f^{-1}(Z)</span></td>
+<td>sim</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y \cap Z) = f^{-1}(Y) \cap f^{-1}(Z)</span></td>
+<td>sim</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y^c) = (f^{-1}(Y))^c</span></td>
+<td>sim</td>
+</tr>
+<tr>
+<td><span class="m">X \subseteq f^{-1}(f(X))</span></td>
+<td>sim; igualdade se injetora</td>
+</tr>
+<tr>
+<td><span class="m">f(f^{-1}(Y)) \subseteq Y</span></td>
+<td>sim; igualdade se sobrejetora</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Quantas funções existem? (<span class="m">|A| = m</span>, <span class="m">|B| = n</span>)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo de função <span class="m">A \to B</span></th>
+<th>Quantidade</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Todas</td>
+<td><span class="m">n^m</span></td>
+</tr>
+<tr>
+<td>Injetoras (<span class="m">m \le n</span>)</td>
+<td><span class="m">\dfrac{n!}{(n-m)!}</span></td>
+</tr>
+<tr>
+<td>Bijetoras (<span class="m">m = n</span>)</td>
+<td><span class="m">n!</span></td>
+</tr>
+<tr>
+<td>Sobrejetoras</td>
+<td><span class="m">n!\,S(m, n) = \displaystyle\sum_{j=0}^{n} (-1)^j \binom{n}{j} (n-j)^m</span></td>
+</tr>
+<tr>
+<td>Funções crescentes (não estritas) de <span class="m">\{1..m\}</span> em <span class="m">\{1..n\}</span></td>
+<td><span class="m">\binom{n+m-1}{m}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Aqui <span class="m">S(m, n)</span> é o número de Stirling de segunda espécie (partições de <span class="m">m</span> objetos em <span class="m">n</span> blocos não vazios).</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-cardinalidade-e-infinito"><span class="n">2.6</span><span>Cardinalidade e infinito</span></h3>
+<p>Dois conjuntos são <strong>equipotentes</strong> (<span class="m">|A| = |B|</span>) se existe bijeção entre eles; <span class="m">|A| \le |B|</span> se existe injeção <span class="m">A \to B</span>. Um conjunto é <strong>finito</strong> se é equipotente a <span class="m">\{1, \dots, n\}</span>; <strong>infinito</strong> (segundo Dedekind) se é equipotente a uma parte própria de si mesmo, como <span class="m">\N \to 2\N</span>, <span class="m">n \mapsto 2n</span> (o "hotel de Hilbert").</p>
+<ul>
+<li><strong>Enumerável</strong>: equipotente a <span class="m">\N</span>, cardinal <span class="m">\aleph_0</span>. São enumeráveis: <span class="m">\Z</span>, <span class="m">\N \times \N</span>, <span class="m">\Q</span>, os algébricos, as palavras finitas sobre um alfabeto finito, os programas de computador, a união enumerável de conjuntos enumeráveis.</li>
+<li>Bijeção de Cantor <span class="m">\N \times \N \to \N</span>: <span class="m">\ \pi(a, b) = \dfrac{(a+b)(a+b+1)}{2} + b</span>.</li>
+<li><strong>Não enumeráveis</strong>: <span class="m">\R</span>, qualquer intervalo <span class="m">(a, b)</span>, <span class="m">\mathcal P(\N)</span>, o conjunto de Cantor, os irracionais, os transcendentes.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Argumento diagonal (Cantor, 1891)</b></p>
+<p><span class="m">(0, 1)</span> não é enumerável. Dada qualquer lista <span class="m">x_1, x_2, \dots</span> de reais em <span class="m">(0, 1)</span> escritos em decimal, construa <span class="m">y = 0{,}d_1 d_2 \ldots</span> com <span class="m">d_n</span> diferente do <span class="m">n</span>-ésimo dígito de <span class="m">x_n</span> (e diferente de 0 e 9). Então <span class="m">y</span> difere de cada <span class="m">x_n</span> e não está na lista.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Cantor</b></p>
+<p>Para todo conjunto <span class="m">A</span>, <span class="m">|A| &lt; |\mathcal P(A)|</span>. Logo não existe "maior cardinal": <span class="m">\aleph_0 &lt; 2^{\aleph_0} &lt; 2^{2^{\aleph_0}} &lt; \cdots</span></p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Cantor–Schröder–Bernstein</b></p>
+<p>Se existem injeções <span class="m">A \to B</span> e <span class="m">B \to A</span>, então existe uma bijeção <span class="m">A \to B</span>.</p>
+</div>
+<p><strong>Aritmética cardinal</strong> (<span class="m">\mathfrak c = 2^{\aleph_0} = |\R|</span>, a "potência do contínuo"): <span class="m">\aleph_0 + \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0</span>; <span class="m">\ \mathfrak c + \mathfrak c = \mathfrak c \cdot \mathfrak c = \mathfrak c^{\aleph_0} = \mathfrak c</span>; <span class="m">\ |\R^n| = |\C| = \mathfrak c</span>; o conjunto das funções <span class="m">\R \to \R</span> tem cardinal <span class="m">2^{\mathfrak c}</span>, mas as contínuas são só <span class="m">\mathfrak c</span>.</p>
+<div class="bx bx-obs"><p class="bx-t"><b>Hipótese do contínuo</b></p>
+<p>A hipótese do contínuo (HC) afirma que não há cardinal estritamente entre <span class="m">\aleph_0</span> e <span class="m">\mathfrak c</span>, isto é, <span class="m">2^{\aleph_0} = \aleph_1</span>. Gödel (1940) mostrou que HC não pode ser refutada em ZFC, e Cohen (1963), que não pode ser provada (método do <em>forcing</em>). É independente dos axiomas usuais.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-ordinais"><span class="n">2.7</span><span>Ordinais</span></h3>
+<p>Ordinais medem "posição" em boas ordens. Na construção de von Neumann, cada ordinal é o conjunto dos anteriores: <span class="m">0 = \varnothing</span>, <span class="m">1 = \{0\}</span>, <span class="m">2 = \{0, 1\}</span>, …, <span class="m">\omega = \{0, 1, 2, \dots\}</span>, <span class="m">\omega + 1 = \omega \cup \{\omega\}</span>, …, <span class="m">\omega \cdot 2</span>, …, <span class="m">\omega^2</span>, …, <span class="m">\omega^\omega</span>, …, <span class="m">\varepsilon_0 = \omega^{\omega^{\omega^{\cdots}}}</span>.</p>
+<ul>
+<li>Ordinal <strong>sucessor</strong> (<span class="m">\alpha + 1</span>) × ordinal <strong>limite</strong> (<span class="m">\omega</span>, <span class="m">\omega \cdot 2</span>, …). Vale indução e recursão transfinitas.</li>
+<li>A aritmética ordinal <strong>não é comutativa</strong>: <span class="m">1 + \omega = \omega \ne \omega + 1</span> e <span class="m">2 \cdot \omega = \omega \ne \omega \cdot 2</span>.</li>
+<li>Todo conjunto bem ordenado é isomorfo a um único ordinal. Cardinais são ordinais iniciais: <span class="m">\aleph_0 = \omega</span>, <span class="m">\aleph_1 = \omega_1</span> (o primeiro ordinal não enumerável).</li>
+<li><span class="m">\varepsilon_0</span> mede a força da aritmética de Peano: Gentzen provou a consistência de Peano usando indução até <span class="m">\varepsilon_0</span>; o teorema de Goodstein é verdadeiro mas não demonstrável em Peano.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-axiomas-de-zermelo-fraenkel-com-escolha-zfc"><span class="n">2.8</span><span>Axiomas de Zermelo–Fraenkel com escolha (ZFC)</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Axioma</th>
+<th>Enunciado informal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extensionalidade</td>
+<td>conjuntos com os mesmos elementos são iguais</td>
+</tr>
+<tr>
+<td>Vazio</td>
+<td>existe um conjunto sem elementos</td>
+</tr>
+<tr>
+<td>Par</td>
+<td>dados <span class="m">a, b</span>, existe <span class="m">\{a, b\}</span></td>
+</tr>
+<tr>
+<td>União</td>
+<td>dada uma família <span class="m">F</span>, existe <span class="m">\bigcup F</span></td>
+</tr>
+<tr>
+<td>Partes</td>
+<td>dado <span class="m">A</span>, existe <span class="m">\mathcal P(A)</span></td>
+</tr>
+<tr>
+<td>Separação (esquema)</td>
+<td>dado <span class="m">A</span> e uma propriedade <span class="m">\varphi</span>, existe <span class="m">\{x \in A \mid \varphi(x)\}</span></td>
+</tr>
+<tr>
+<td>Substituição (esquema)</td>
+<td>a imagem de um conjunto por uma "função definível" é um conjunto</td>
+</tr>
+<tr>
+<td>Infinito</td>
+<td>existe um conjunto indutivo (que contém <span class="m">\varnothing</span> e, com <span class="m">x</span>, contém <span class="m">x \cup \{x\}</span>)</td>
+</tr>
+<tr>
+<td>Regularidade (fundação)</td>
+<td>todo conjunto não vazio tem um elemento disjunto dele; não há <span class="m">x \in x</span></td>
+</tr>
+<tr>
+<td>Escolha (AC)</td>
+<td>toda família de conjuntos não vazios admite uma função escolha</td>
+</tr>
+</tbody>
+</table></div>
+<p>Formas equivalentes do axioma da escolha: lema de Zorn; teorema da boa ordenação (Zermelo: todo conjunto pode ser bem ordenado); todo produto de conjuntos não vazios é não vazio; teorema de Tychonoff (produto de compactos é compacto); todo espaço vetorial tem base. Consequências contraintuitivas: conjuntos não mensuráveis de Vitali e o <strong>paradoxo de Banach–Tarski</strong> (uma bola pode ser decomposta em finitas partes e remontada em duas bolas iguais à original).</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-paradoxos"><span class="n">2.9</span><span>Paradoxos</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Paradoxo de Russell (1901)</b></p>
+<p>Considere <span class="m">R = \{x \mid x \notin x\}</span>. Se <span class="m">R \in R</span>, então <span class="m">R \notin R</span>; se <span class="m">R \notin R</span>, então <span class="m">R \in R</span>. Contradição. Conclusão: nem toda propriedade define um conjunto. ZFC evita o paradoxo porque a separação só forma subconjuntos de um conjunto já dado.</p>
+</div>
+<ul>
+<li><strong>Barbeiro</strong>: o barbeiro que barbeia todos e só os que não se barbeiam a si mesmos (não pode existir).</li>
+<li><strong>Cantor</strong>: o "conjunto de todos os conjuntos" <span class="m">V</span> teria <span class="m">|\mathcal P(V)| \le |V|</span>, contra o teorema de Cantor.</li>
+<li><strong>Burali-Forti</strong>: o conjunto de todos os ordinais seria um ordinal maior que todos os ordinais.</li>
+<li><strong>Berry</strong>: "o menor inteiro positivo não definível em menos de vinte palavras" (paradoxo semântico; ligado à complexidade de Kolmogorov).</li>
+</ul>
+<p>Coleções "grandes demais", como a de todos os conjuntos, são tratadas como <strong>classes próprias</strong> (teoria de von Neumann–Bernays–Gödel).</p>
+</section>

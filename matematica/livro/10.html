@@ -1,0 +1,153 @@
+<div class="intro">
+<p>Os complexos nasceram como artifício para resolver cúbicas e se revelaram o ambiente natural da álgebra (todo polinômio tem raízes), da análise (funções holomorfas), da física (ondas, circuitos, mecânica quântica) e da geometria plana (rotações viram multiplicações).</p>
+</div><section class="sub"><h3 class="st" id="numeros-complexos-forma-algebrica"><span class="n">10.1</span><span>Forma algébrica</span></h3>
+<p>A <strong>unidade imaginária</strong> <span class="m">i</span> satisfaz <span class="m">i^2 = -1</span>. Um número complexo é <span class="m">z = a + bi</span>, com <span class="m">a = \operatorname{Re}(z)</span> (parte real) e <span class="m">b = \operatorname{Im}(z)</span> (parte imaginária). Se <span class="m">b = 0</span>, <span class="m">z</span> é real; se <span class="m">a = 0</span> e <span class="m">b \ne 0</span>, é <strong>imaginário puro</strong>. <span class="m">a + bi = c + di \iff a = c</span> e <span class="m">b = d</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soma</td>
+<td><span class="m">(a + bi) + (c + di) = (a + c) + (b + d)i</span></td>
+</tr>
+<tr>
+<td>Produto</td>
+<td><span class="m">(a + bi)(c + di) = (ac - bd) + (ad + bc)i</span></td>
+</tr>
+<tr>
+<td>Conjugado</td>
+<td><span class="m">\bar z = a - bi</span></td>
+</tr>
+<tr>
+<td>Divisão</td>
+<td><span class="m">\dfrac{a + bi}{c + di} = \dfrac{(a + bi)(c - di)}{c^2 + d^2}</span> (multiplique pelo conjugado do denominador)</td>
+</tr>
+<tr>
+<td>Inverso</td>
+<td><span class="m">\dfrac1z = \dfrac{\bar z}{\abs z^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Potências de <span class="m">i</span></strong> têm período 4: <span class="m">i^0 = 1</span>, <span class="m">i^1 = i</span>, <span class="m">i^2 = -1</span>, <span class="m">i^3 = -i</span>; logo <span class="m">i^n = i^{\,n \bmod 4}</span> (ex.: <span class="m">i^{2026} = i^2 = -1</span>). A soma de quatro potências consecutivas de <span class="m">i</span> é zero.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Divisão</b></p>
+<p><span class="m">\dfrac{3 + 2i}{1 - i} = \dfrac{(3 + 2i)(1 + i)}{1^2 + 1^2} = \dfrac{3 + 3i + 2i - 2}{2} = \dfrac12 + \dfrac52 i</span>.</p>
+</div>
+<p><span class="m">\C</span> é um corpo, mas <strong>não é ordenável</strong>: não faz sentido dizer <span class="m">z &lt; w</span> para complexos não reais.</p>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-plano-de-argand-gauss-modulo-e-conjugado"><span class="n">10.2</span><span>Plano de Argand–Gauss, módulo e conjugado</span></h3>
+<p><span class="m">z = a + bi</span> corresponde ao ponto <span class="m">(a, b)</span> (afixo) ou ao vetor da origem a ele. O <strong>módulo</strong> <span class="m">\abs z = \sqrt{a^2 + b^2}</span> é a distância à origem; <span class="m">\abs{z - w}</span> é a distância entre <span class="m">z</span> e <span class="m">w</span>. O <strong>argumento</strong> <span class="m">\theta = \arg z</span> é o ângulo com o semieixo real positivo (<span class="m">\cos\theta = a/\abs z</span>, <span class="m">\sen\theta = b/\abs z</span>); o <strong>argumento principal</strong> <span class="m">\operatorname{Arg} z</span> fica em <span class="m">]-\pi, \pi]</span>.</p>
+<div class="bx bx-prop"><p class="bx-t"><b>Propriedades</b></p>
+<ul>
+<li><span class="m">z + \bar z = 2\operatorname{Re} z</span>; <span class="m">\quad z - \bar z = 2i\operatorname{Im} z</span>; <span class="m">\quad z\bar z = \abs z^2</span>.</li>
+<li><span class="m">\overline{z \pm w} = \bar z \pm \bar w</span>; <span class="m">\quad \overline{zw} = \bar z\,\bar w</span>; <span class="m">\quad \overline{z/w} = \bar z/\bar w</span>; <span class="m">\quad \bar{\bar z} = z</span>; <span class="m">\ z</span> é real <span class="m">\iff z = \bar z</span>.</li>
+<li><span class="m">\abs{zw} = \abs z\abs w</span>; <span class="m">\quad \abs{z/w} = \abs z / \abs w</span>; <span class="m">\quad \abs{z^n} = \abs z^n</span>; <span class="m">\quad \abs{\bar z} = \abs z</span>.</li>
+<li><span class="m">\abs{z + w} \le \abs z + \abs w</span>; <span class="m">\quad \abs{z + w}^2 + \abs{z - w}^2 = 2\abs z^2 + 2\abs w^2</span> (lei do paralelogramo).</li>
+</ul>
+</div>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-forma-trigonometrica-polar"><span class="n">10.3</span><span>Forma trigonométrica (polar)</span></h3>
+<p>Com <span class="m">\rho = \abs z</span> e <span class="m">\theta = \arg z</span>:</p>
+<p><span class="md">z = \rho(\cos\theta + i\sen\theta) = \rho\cis\theta = \rho\,e^{i\theta}.</span></p>
+<div class="bx bx-teo"><p class="bx-t"><b>Multiplicação, divisão e fórmula de De Moivre</b></p>
+<p><span class="md">z_1 z_2 = \rho_1\rho_2\cis(\theta_1 + \theta_2),\qquad \frac{z_1}{z_2} = \frac{\rho_1}{\rho_2}\cis(\theta_1 - \theta_2),\qquad z^n = \rho^n\cis(n\theta)\ \ (n \in \Z).</span>
+Multiplicar multiplica os módulos e <strong>soma</strong> os argumentos.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b><span class="m">(1 + i)^{10}</span></b></p>
+<p><span class="m">1 + i = \sqrt2\cis\frac\pi4</span>, então <span class="m">(1 + i)^{10} = (\sqrt2)^{10}\cis\frac{10\pi}{4} = 32\cis\frac{5\pi}{2} = 32\cis\frac\pi2 = 32i</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Raízes <span class="m">n</span>-ésimas</b></p>
+<p>As <span class="m">n</span> raízes <span class="m">n</span>-ésimas de <span class="m">z = \rho\cis\theta \ne 0</span> são
+<span class="md">w_k = \sqrt[n]\rho\,\cis\!\left(\frac{\theta + 2k\pi}{n}\right),\qquad k = 0, 1, \dots, n - 1,</span>
+e formam um polígono regular de <span class="m">n</span> lados centrado na origem. Ex.: as raízes cúbicas de 8 são <span class="m">2</span> e <span class="m">-1 \pm i\sqrt3</span>. As raízes <span class="m">n</span>-ésimas da unidade <span class="m">\omega^k</span>, <span class="m">\omega = e^{2\pi i/n}</span>, somam 0 (para <span class="m">n \ge 2</span>).</p>
+</div>
+<p><strong>Raiz quadrada na forma algébrica</strong>: <span class="m">\sqrt{a + bi} = \pm\left(\sqrt{\dfrac{\abs z + a}{2}} + i\,\sgn(b)\sqrt{\dfrac{\abs z - a}{2}}\right)</span>. Ex.: <span class="m">\sqrt{3 + 4i} = \pm(2 + i)</span>.</p>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-formula-de-euler-e-funcoes-complexas"><span class="n">10.4</span><span>Fórmula de Euler e funções complexas</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Fórmula de Euler</b></p>
+<p><span class="md">e^{i\theta} = \cos\theta + i\sen\theta,\qquad\text{e em particular}\qquad e^{i\pi} + 1 = 0,</span>
+a identidade que reúne <span class="m">e</span>, <span class="m">i</span>, <span class="m">\pi</span>, <span class="m">1</span> e <span class="m">0</span>.</p>
+</div>
+<p>Daí: <span class="m">\cos\theta = \dfrac{e^{i\theta} + e^{-i\theta}}{2}</span>, <span class="m">\ \sen\theta = \dfrac{e^{i\theta} - e^{-i\theta}}{2i}</span>, <span class="m">\ \cos(ix) = \cosh x</span>, <span class="m">\ \sen(ix) = i\senh x</span>. A exponencial complexa <span class="m">e^{x + iy} = e^x(\cos y + i\sen y)</span> é periódica de período <span class="m">2\pi i</span>.</p>
+<ul>
+<li><strong>Logaritmo complexo</strong> (multivalente): <span class="m">\log z = \ln\abs z + i(\operatorname{Arg} z + 2k\pi)</span>, <span class="m">k \in \Z</span>. Valor principal: <span class="m">\operatorname{Log} z = \ln\abs z + i\operatorname{Arg} z</span>. Ex.: <span class="m">\operatorname{Log}(-1) = i\pi</span>.</li>
+<li><strong>Potências complexas</strong>: <span class="m">z^w = e^{w\log z}</span>, em geral com infinitos valores. <span class="m">i^i = e^{i\log i} = e^{-\pi/2 - 2k\pi}</span> (todos reais; principal <span class="m">\approx 0{,}2079</span>).</li>
+<li>Leis como <span class="m">\sqrt{zw} = \sqrt z\sqrt w</span> e <span class="m">\log(zw) = \log z + \log w</span> falham para os valores principais: <span class="m">1 = \sqrt{(-1)(-1)} \ne \sqrt{-1}\sqrt{-1} = -1</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-geometria-com-complexos"><span class="n">10.5</span><span>Geometria com complexos</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fato geométrico</th>
+<th>Tradução complexa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distância entre <span class="m">A</span> e <span class="m">B</span></td>
+<td><span class="m">\abs{b - a}</span></td>
+</tr>
+<tr>
+<td>Ponto médio</td>
+<td><span class="m">\frac{a + b}{2}</span>; baricentro do triângulo: <span class="m">\frac{a + b + c}{3}</span></td>
+</tr>
+<tr>
+<td>Translação por <span class="m">v</span></td>
+<td><span class="m">z \mapsto z + v</span></td>
+</tr>
+<tr>
+<td>Rotação de <span class="m">\alpha</span> em torno da origem</td>
+<td><span class="m">z \mapsto e^{i\alpha} z</span> (multiplicar por <span class="m">i</span> gira <span class="m">90°</span>)</td>
+</tr>
+<tr>
+<td>Rotação de <span class="m">\alpha</span> em torno de <span class="m">c</span></td>
+<td><span class="m">z \mapsto c + e^{i\alpha}(z - c)</span></td>
+</tr>
+<tr>
+<td>Homotetia de razão <span class="m">k</span> e centro <span class="m">c</span></td>
+<td><span class="m">z \mapsto c + k(z - c)</span></td>
+</tr>
+<tr>
+<td>Reflexão no eixo real</td>
+<td><span class="m">z \mapsto \bar z</span></td>
+</tr>
+<tr>
+<td>Ângulo <span class="m">\angle BAC</span> (orientado)</td>
+<td><span class="m">\arg\dfrac{c - a}{b - a}</span></td>
+</tr>
+<tr>
+<td><span class="m">A, B, C</span> colineares</td>
+<td><span class="m">\dfrac{c - a}{b - a} \in \R</span></td>
+</tr>
+<tr>
+<td><span class="m">AB \perp CD</span></td>
+<td><span class="m">\dfrac{d - c}{b - a}</span> é imaginário puro</td>
+</tr>
+<tr>
+<td>Circunferência de centro <span class="m">z_0</span> e raio <span class="m">r</span></td>
+<td><span class="m">\abs{z - z_0} = r</span></td>
+</tr>
+<tr>
+<td>Triângulo <span class="m">abc</span> equilátero</td>
+<td><span class="m">a^2 + b^2 + c^2 = ab + bc + ca</span></td>
+</tr>
+<tr>
+<td>Quatro pontos concíclicos ou colineares</td>
+<td>razão cruzada <span class="m">\frac{(a - c)(b - d)}{(a - d)(b - c)}</span> real</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-aplicacoes"><span class="n">10.6</span><span>Aplicações</span></h3>
+<ul>
+<li><strong>Identidades trigonométricas</strong> via De Moivre: de <span class="m">(\cos\theta + i\sen\theta)^3</span>, <span class="m">\ \cos 3\theta = 4\cos^3\theta - 3\cos\theta</span> e <span class="m">\sen 3\theta = 3\sen\theta - 4\sen^3\theta</span>. Somas: <span class="m">\displaystyle\sum_{k=0}^{n-1}\cos(k\theta) = \frac{\sen(n\theta/2)}{\sen(\theta/2)}\cos\frac{(n-1)\theta}{2}</span>.</li>
+<li><strong>Circuitos de corrente alternada</strong>: impedâncias <span class="m">Z_R = R</span>, <span class="m">Z_L = j\omega L</span>, <span class="m">Z_C = \frac{1}{j\omega C}</span> (engenheiros escrevem <span class="m">j</span> para <span class="m">i</span>); a lei de Ohm vira <span class="m">V = ZI</span> com <strong>fasores</strong>.</li>
+<li><strong>Sinais e ondas</strong>: <span class="m">A\cos(\omega t + \phi) = \operatorname{Re}(A e^{i\phi} e^{i\omega t})</span>; base da transformada de Fourier.</li>
+<li><strong>Fractais</strong>: o conjunto de Mandelbrot é formado pelos <span class="m">c</span> para os quais <span class="m">z_{n+1} = z_n^2 + c</span>, <span class="m">z_0 = 0</span>, permanece limitado.</li>
+<li><strong>Mecânica quântica</strong>: estados são vetores em espaços de Hilbert complexos; amplitudes de probabilidade são complexas.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="numeros-complexos-alem-dos-complexos-quaternios-e-octonios"><span class="n">10.7</span><span>Além dos complexos: quatérnios e octônios</span></h3>
+<p>Os <strong>quatérnios</strong> de Hamilton (1843) são <span class="m">q = a + bi + cj + dk</span> com <span class="m">i^2 = j^2 = k^2 = ijk = -1</span> (logo <span class="m">ij = k = -ji</span>): formam uma álgebra de divisão <strong>não comutativa</strong> <span class="m">\Hq</span> de dimensão 4. Quatérnios unitários representam rotações no espaço tridimensional (<span class="m">v \mapsto qvq^{-1}</span>) e são usados em computação gráfica, robótica e navegação de satélites, pois evitam o "travamento de cardã" dos ângulos de Euler. Os <strong>octônios</strong> (dimensão 8) perdem também a associatividade.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Frobenius (1877) e Hurwitz (1898)</b></p>
+<p>As únicas álgebras de divisão associativas de dimensão finita sobre <span class="m">\R</span> são <span class="m">\R</span>, <span class="m">\C</span> e <span class="m">\Hq</span>. Com norma multiplicativa (álgebras de composição normadas com divisão) existem só as de dimensão 1, 2, 4 e 8: <span class="m">\R</span>, <span class="m">\C</span>, <span class="m">\Hq</span> e os octônios.</p>
+</div>
+</section>

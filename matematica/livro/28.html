@@ -1,0 +1,308 @@
+<div class="intro">
+<p>A análise dá fundamentos rigorosos ao cálculo: o que é um número real, quando limites trocam de ordem, quais funções podem ser integradas. A análise funcional generaliza tudo a espaços de dimensão infinita, onde funções são "pontos" e operadores são "matrizes"; é a base matemática da mecânica quântica, das EDPs e da otimização moderna.</p>
+</div><section class="sub"><h3 class="st" id="analise-real-e-funcional-completude-dos-reais"><span class="n">28.1</span><span>Completude dos reais</span></h3>
+<p><span class="m">\R</span> é um corpo ordenado <strong>completo</strong>: todo subconjunto não vazio limitado superiormente tem <strong>supremo</strong> (menor cota superior). Formas equivalentes, todas falsas em <span class="m">\Q</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formulação</th>
+<th>Enunciado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supremo</td>
+<td>todo <span class="m">A \ne \varnothing</span> limitado superiormente tem <span class="m">\sup A</span></td>
+</tr>
+<tr>
+<td>Intervalos encaixados</td>
+<td><span class="m">[a_1, b_1] \supseteq [a_2, b_2] \supseteq \cdots</span> têm interseção não vazia</td>
+</tr>
+<tr>
+<td>Monótona limitada</td>
+<td>toda sequência monótona limitada converge</td>
+</tr>
+<tr>
+<td>Cauchy</td>
+<td>toda sequência de Cauchy converge</td>
+</tr>
+<tr>
+<td>Bolzano–Weierstrass</td>
+<td>toda sequência limitada tem subsequência convergente</td>
+</tr>
+<tr>
+<td>Dedekind</td>
+<td>todo corte de <span class="m">\R</span> é determinado por um número real</td>
+</tr>
+</tbody>
+</table></div>
+<p>Caracterização do supremo: <span class="m">s = \sup A</span> se e só se <span class="m">s</span> é cota superior e, para todo <span class="m">\varepsilon &gt; 0</span>, existe <span class="m">a \in A</span> com <span class="m">a &gt; s - \varepsilon</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-espacos-metricos-e-topologia"><span class="n">28.2</span><span>Espaços métricos e topologia</span></h3>
+<p>Uma <strong>métrica</strong> em <span class="m">X</span> é <span class="m">d\colon X \times X \to [0, \infty)</span> com <span class="m">d(x, y) = 0 \iff x = y</span>, simetria e desigualdade triangular. Exemplos: <span class="m">\abs{x - y}</span> em <span class="m">\R</span>; distâncias euclidiana, do táxi (<span class="m">\sum\abs{x_i - y_i}</span>) e do máximo em <span class="m">\R^n</span>; <span class="m">d(f, g) = \sup\abs{f - g}</span> em <span class="m">C[a, b]</span>; distância de Hamming entre palavras binárias; métrica discreta.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Definição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bola aberta</td>
+<td><span class="m">B(x, r) = \{y \mid d(x, y) &lt; r\}</span></td>
+</tr>
+<tr>
+<td>Conjunto aberto</td>
+<td>contém uma bola em torno de cada ponto seu</td>
+</tr>
+<tr>
+<td>Conjunto fechado</td>
+<td>complementar aberto; equivalentemente, contém os limites de suas sequências convergentes</td>
+</tr>
+<tr>
+<td>Interior, fecho, fronteira</td>
+<td>maior aberto contido; menor fechado que contém; fecho menos interior</td>
+</tr>
+<tr>
+<td>Ponto de acumulação</td>
+<td>toda bola em torno dele contém pontos do conjunto além dele</td>
+</tr>
+<tr>
+<td>Denso</td>
+<td>fecho é o espaço todo (<span class="m">\Q</span> é denso em <span class="m">\R</span>)</td>
+</tr>
+<tr>
+<td>Completo</td>
+<td>toda sequência de Cauchy converge (<span class="m">\R</span> sim, <span class="m">\Q</span> não)</td>
+</tr>
+<tr>
+<td>Compacto</td>
+<td>toda cobertura por abertos tem subcobertura finita; em métricos, equivale a toda sequência ter subsequência convergente</td>
+</tr>
+<tr>
+<td>Conexo</td>
+<td>não é união de dois abertos disjuntos não vazios</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Heine–Borel</b></p>
+<p>Em <span class="m">\R^n</span>, um conjunto é compacto se e só se é fechado e limitado. (Em dimensão infinita isso falha: a bola unitária fechada de <span class="m">\ell^2</span> não é compacta.)</p>
+</div>
+<p>Uniões quaisquer e interseções finitas de abertos são abertas. A imagem contínua de um compacto é compacta (daí Weierstrass: contínua em compacto atinge máximo); a imagem contínua de um conexo é conexa (daí o valor intermediário). Os conexos de <span class="m">\R</span> são exatamente os intervalos.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>O conjunto de Cantor</b></p>
+<p>Remova o terço central aberto de <span class="m">[0, 1]</span> e repita em cada pedaço. O que sobra, <span class="m">K</span>, é compacto, não enumerável (os números de <span class="m">[0, 1]</span> cuja expansão na base 3 usa só os dígitos 0 e 2), tem medida (comprimento) zero, não contém intervalo algum e é autossemelhante, com dimensão fractal <span class="m">\log 2/\log 3 \approx 0{,}631</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-sequencias-e-series-de-funcoes"><span class="n">28.3</span><span>Sequências e séries de funções</span></h3>
+<p><span class="m">f_n \to f</span> <strong>pontualmente</strong> se <span class="m">f_n(x) \to f(x)</span> para cada <span class="m">x</span>; <strong>uniformemente</strong> se <span class="m">\sup_x\abs{f_n(x) - f(x)} \to 0</span>. Exemplo-chave: <span class="m">f_n(x) = x^n</span> em <span class="m">[0, 1]</span> converge pontualmente para uma função <strong>descontínua</strong> (0 em <span class="m">[0, 1[</span> e 1 em <span class="m">x = 1</span>); a convergência não é uniforme.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Convergência uniforme preserva</b></p>
+<ul>
+<li><strong>Continuidade</strong>: limite uniforme de contínuas é contínuo.</li>
+<li><strong>Integral</strong>: se <span class="m">f_n \to f</span> uniformemente em <span class="m">[a, b]</span>, então <span class="m">\int_a^b f_n \to \int_a^b f</span>.</li>
+<li><strong>Derivada</strong>: se <span class="m">f_n'</span> converge uniformemente e <span class="m">f_n(x_0)</span> converge, então <span class="m">f_n \to f</span> uniformemente e <span class="m">f' = \lim f_n'</span>.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Teste M de Weierstrass</strong>: <span class="m">\abs{f_n(x)} \le M_n</span> com <span class="m">\sum M_n &lt; \infty</span> ⇒ <span class="m">\sum f_n</span> converge uniformemente.</li>
+<li><strong>Dini</strong>: em compacto, convergência pontual monótona de contínuas para contínua é uniforme.</li>
+<li><strong>Aproximação de Weierstrass</strong>: toda função contínua em <span class="m">[a, b]</span> é limite uniforme de polinômios (Bernstein deu uma prova construtiva com <span class="m">B_n(f)(x) = \sum_k f\!\left(\frac kn\right)\binom nk x^k(1 - x)^{n-k}</span>). <strong>Stone–Weierstrass</strong> generaliza para álgebras que separam pontos.</li>
+<li><strong>Arzelà–Ascoli</strong>: uma família de funções em um compacto, uniformemente limitada e equicontínua, tem subsequência uniformemente convergente.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-integral-de-riemann-e-integral-de-lebesgue"><span class="n">28.4</span><span>Integral de Riemann e integral de Lebesgue</span></h3>
+<p><strong>Riemann (Darboux)</strong>: <span class="m">f</span> limitada em <span class="m">[a, b]</span> é integrável se as somas superiores e inferiores se aproximam arbitrariamente. <strong>Critério de Lebesgue</strong>: <span class="m">f</span> limitada é Riemann-integrável se e só se o conjunto de suas descontinuidades tem medida nula. A função de Dirichlet (<span class="m">1</span> nos racionais, <span class="m">0</span> nos irracionais) não é Riemann-integrável.</p>
+<p><strong>Lebesgue</strong> (1902) particiona a <strong>imagem</strong> em vez do domínio: mede o conjunto <span class="m">\{x \mid f(x) \in [y_i, y_{i+1})\}</span>. Para isso precisa de uma <strong>medida</strong>.</p>
+<div class="bx bx-def"><p class="bx-t"><b>σ-álgebra e medida</b></p>
+<p>Uma <strong>σ-álgebra</strong> em <span class="m">X</span> é uma família de subconjuntos que contém <span class="m">X</span> e é fechada por complementos e uniões enumeráveis. Uma <strong>medida</strong> <span class="m">\mu</span> é uma função dos conjuntos mensuráveis em <span class="m">[0, \infty]</span> com <span class="m">\mu(\varnothing) = 0</span> e aditividade enumerável: <span class="m">\mu\left(\bigsqcup A_i\right) = \sum\mu(A_i)</span> para disjuntos.</p>
+</div>
+<ul>
+<li>A <strong>medida de Lebesgue</strong> em <span class="m">\R</span> estende o comprimento dos intervalos. Conjuntos enumeráveis têm medida 0 (logo <span class="m">\Q</span> tem medida 0 e "quase todo" real é irracional). Propriedades valem <strong>quase sempre</strong> (q.s.) se falham só num conjunto de medida nula.</li>
+<li>Com o axioma da escolha existem conjuntos <strong>não mensuráveis</strong> (Vitali).</li>
+<li>A integral de Lebesgue integra a função de Dirichlet (resultado 0) e tem teoremas de convergência muito mais fortes.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teorema</th>
+<th>Enunciado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convergência monótona (Beppo Levi)</td>
+<td><span class="m">0 \le f_n \uparrow f</span> ⇒ <span class="m">\int f_n \to \int f</span></td>
+</tr>
+<tr>
+<td>Lema de Fatou</td>
+<td><span class="m">f_n \ge 0</span> ⇒ <span class="m">\int\liminf f_n \le \liminf\int f_n</span></td>
+</tr>
+<tr>
+<td>Convergência dominada (Lebesgue)</td>
+<td><span class="m">f_n \to f</span> q.s. e <span class="m">\abs{f_n} \le g</span> integrável ⇒ <span class="m">\int f_n \to \int f</span></td>
+</tr>
+<tr>
+<td>Fubini–Tonelli</td>
+<td>integrais iteradas comutam se <span class="m">f \ge 0</span> (Tonelli) ou se <span class="m">\int\abs f &lt; \infty</span> (Fubini)</td>
+</tr>
+<tr>
+<td>Radon–Nikodym</td>
+<td>se <span class="m">\nu \ll \mu</span>, existe densidade <span class="m">f</span> com <span class="m">\nu(A) = \int_A f\,d\mu</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A probabilidade moderna é teoria da medida com <span class="m">\mu(\Omega) = 1</span>: eventos são conjuntos mensuráveis, variáveis aleatórias são funções mensuráveis e a esperança é a integral de Lebesgue.</p>
+<p><strong>Espaços <span class="m">L^p</span></strong>: <span class="m">\norm f_p = \left(\int\abs f^p\right)^{1/p}</span> (<span class="m">1 \le p &lt; \infty</span>) e <span class="m">\norm f_\infty</span> = supremo essencial. Valem Hölder (<span class="m">\norm{fg}_1 \le \norm f_p\norm g_q</span>, <span class="m">\frac1p + \frac1q = 1</span>) e Minkowski (desigualdade triangular); <span class="m">L^p</span> é completo (Riesz–Fischer).</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-espacos-de-banach-e-de-hilbert"><span class="n">28.5</span><span>Espaços de Banach e de Hilbert</span></h3>
+<p>Um <strong>espaço normado</strong> é um espaço vetorial com norma <span class="m">\norm{\cdot}</span>; se for completo, é <strong>de Banach</strong>. Um espaço com produto interno completo é <strong>de Hilbert</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Espaço</th>
+<th>Norma</th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\R^n</span>, <span class="m">\C^n</span></td>
+<td>qualquer (todas equivalentes)</td>
+<td>Hilbert com a euclidiana</td>
+</tr>
+<tr>
+<td><span class="m">C[a, b]</span></td>
+<td><span class="m">\norm f_\infty = \max\abs f</span></td>
+<td>Banach</td>
+</tr>
+<tr>
+<td><span class="m">\ell^p</span> (sequências com <span class="m">\sum\abs{x_n}^p &lt; \infty</span>)</td>
+<td><span class="m">\left(\sum\abs{x_n}^p\right)^{1/p}</span></td>
+<td>Banach; Hilbert para <span class="m">p = 2</span></td>
+</tr>
+<tr>
+<td><span class="m">L^p(\Omega)</span></td>
+<td><span class="m">\left(\int\abs f^p\right)^{1/p}</span></td>
+<td>Banach; Hilbert para <span class="m">p = 2</span></td>
+</tr>
+<tr>
+<td>Sobolev <span class="m">H^k</span></td>
+<td>normas <span class="m">L^2</span> da função e de suas derivadas fracas até ordem <span class="m">k</span></td>
+<td>Hilbert; base da teoria moderna de EDPs</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Ponto fixo de Banach (contração)</b></p>
+<p>Se <span class="m">X</span> é métrico completo e <span class="m">T\colon X \to X</span> satisfaz <span class="m">d(Tx, Ty) \le k\,d(x, y)</span> com <span class="m">k &lt; 1</span>, então <span class="m">T</span> tem um <strong>único</strong> ponto fixo <span class="m">x^*</span>, e as iterações <span class="m">x_{n+1} = Tx_n</span> convergem para ele a partir de qualquer <span class="m">x_0</span>, com <span class="m">d(x_n, x^*) \le \frac{k^n}{1 - k}d(x_1, x_0)</span>. Prova a existência e unicidade de soluções de EDOs (Picard) e a convergência de muitos métodos iterativos.</p>
+</div>
+<p><strong>Em espaços de Hilbert</strong>: toda base ortonormal <span class="m">\{e_n\}</span> dá <span class="m">x = \sum\langle x, e_n\rangle e_n</span> com <span class="m">\norm x^2 = \sum\abs{\langle x, e_n\rangle}^2</span> (Parseval); a desigualdade de Bessel <span class="m">\sum\abs{\langle x, e_n\rangle}^2 \le \norm x^2</span> vale para qualquer família ortonormal. <strong>Teorema da projeção</strong>: para um subespaço fechado <span class="m">M</span>, todo <span class="m">x</span> se decompõe como <span class="m">m + m^\perp</span> e <span class="m">m</span> é o ponto de <span class="m">M</span> mais próximo. <strong>Representação de Riesz</strong>: todo funcional linear contínuo é <span class="m">f(x) = \langle x, y\rangle</span> para um único <span class="m">y</span>. As séries de Fourier são a expansão em base ortonormal de <span class="m">L^2</span>.</p>
+<h4>Operadores e os grandes teoremas</h4>
+<p>Um operador linear <span class="m">T</span> entre normados é <strong>contínuo</strong> se e só se é <strong>limitado</strong> (<span class="m">\norm{Tx} \le C\norm x</span>); a norma do operador é a menor tal <span class="m">C</span>. O <strong>dual</strong> <span class="m">X^*</span> é o espaço dos funcionais lineares contínuos.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teorema</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hahn–Banach</td>
+<td>funcionais lineares limitados se estendem preservando a norma; o dual separa pontos</td>
+</tr>
+<tr>
+<td>Banach–Steinhaus (limitação uniforme)</td>
+<td>família de operadores pontualmente limitada num Banach é uniformemente limitada</td>
+</tr>
+<tr>
+<td>Aplicação aberta</td>
+<td>operador limitado sobrejetor entre Banach leva abertos em abertos; bijetor tem inversa contínua</td>
+</tr>
+<tr>
+<td>Gráfico fechado</td>
+<td>operador com gráfico fechado entre Banach é limitado</td>
+</tr>
+<tr>
+<td>Espectral (compactos autoadjuntos)</td>
+<td>têm base ortonormal de autovetores com autovalores reais tendendo a zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em dimensão infinita, operadores podem ser injetores sem serem sobrejetores (o deslocamento <span class="m">(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)</span>), e operadores diferenciais são <strong>ilimitados</strong>. <strong>Distribuições</strong> (Schwartz) tornam rigorosos objetos como a delta de Dirac, definida como o funcional <span class="m">\varphi \mapsto \varphi(0)</span>, e permitem derivar qualquer função localmente integrável.</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-teoremas-de-ponto-fixo"><span class="n">28.6</span><span>Teoremas de ponto fixo</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Teorema</th>
+<th>Enunciado</th>
+<th>Aplicação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banach</td>
+<td>contração em espaço completo: ponto fixo único</td>
+<td>EDOs, métodos iterativos</td>
+</tr>
+<tr>
+<td>Brouwer</td>
+<td>toda função contínua da bola fechada de <span class="m">\R^n</span> nela mesma tem ponto fixo</td>
+<td>existência de equilíbrios; mexer o café deixa algum ponto no lugar</td>
+</tr>
+<tr>
+<td>Schauder</td>
+<td>versão para convexos compactos em espaços de Banach</td>
+<td>EDPs não lineares</td>
+</tr>
+<tr>
+<td>Kakutani</td>
+<td>versão para correspondências</td>
+<td>equilíbrio de Nash</td>
+</tr>
+<tr>
+<td>Tarski</td>
+<td>toda função monótona num reticulado completo tem ponto fixo</td>
+<td>semântica de linguagens de programação</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-contraexemplos-classicos"><span class="n">28.7</span><span>Contraexemplos clássicos</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Objeto</th>
+<th>O que mostra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Função de Weierstrass <span class="m">\sum a^n\cos(b^n\pi x)</span> (<span class="m">0 &lt; a &lt; 1</span>, <span class="m">ab &gt; 1 + \frac{3\pi}{2}</span>, <span class="m">b</span> ímpar)</td>
+<td>contínua em toda parte e derivável em parte alguma</td>
+</tr>
+<tr>
+<td>Escada do diabo (função de Cantor)</td>
+<td>contínua, crescente de 0 a 1, com derivada zero quase sempre</td>
+</tr>
+<tr>
+<td>Curva de Peano / Hilbert</td>
+<td>uma curva contínua pode preencher um quadrado</td>
+</tr>
+<tr>
+<td><span class="m">x^2\sen\frac1x</span> (com <span class="m">f(0) = 0</span>)</td>
+<td>derivável com derivada descontínua</td>
+</tr>
+<tr>
+<td><span class="m">e^{-1/x^2}</span></td>
+<td>infinitamente derivável e não analítica</td>
+</tr>
+<tr>
+<td>Função de Dirichlet</td>
+<td>não é Riemann-integrável, mas é Lebesgue-integrável</td>
+</tr>
+<tr>
+<td>Curva seno do topólogo <span class="m">\{(x, \sen\frac1x)\} \cup (\{0\}\times[-1, 1])</span></td>
+<td>conexa mas não conexa por caminhos</td>
+</tr>
+<tr>
+<td>Hotel de Hilbert / deslocamento em <span class="m">\ell^2</span></td>
+<td>em dimensão infinita, injetor não implica sobrejetor</td>
+</tr>
+</tbody>
+</table></div>
+</section>

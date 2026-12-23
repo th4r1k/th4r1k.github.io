@@ -1,0 +1,358 @@
+<div class="intro">
+<p>Descartes e Fermat (século XVII) uniram álgebra e geometria: pontos viram pares de números, curvas viram equações. Problemas geométricos passam a ser resolvidos por cálculo, e equações ganham imagens.</p>
+</div><section class="sub"><h3 class="st" id="geometria-analitica-plana-pontos"><span class="n">14.1</span><span>Pontos</span></h3>
+<p>No plano cartesiano, <span class="m">P = (x, y)</span> (abscissa e ordenada). Para <span class="m">A = (x_1, y_1)</span> e <span class="m">B = (x_2, y_2)</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distância</td>
+<td><span class="m">d(A, B) = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}</span></td>
+</tr>
+<tr>
+<td>Ponto médio</td>
+<td><span class="m">M = \left(\frac{x_1 + x_2}{2}, \frac{y_1 + y_2}{2}\right)</span></td>
+</tr>
+<tr>
+<td>Ponto que divide <span class="m">AB</span> na razão <span class="m">\frac{AP}{PB} = k</span></td>
+<td><span class="m">P = \left(\frac{x_1 + k x_2}{1 + k}, \frac{y_1 + k y_2}{1 + k}\right)</span></td>
+</tr>
+<tr>
+<td>Baricentro de <span class="m">ABC</span></td>
+<td><span class="m">G = \left(\frac{x_1 + x_2 + x_3}{3}, \frac{y_1 + y_2 + y_3}{3}\right)</span></td>
+</tr>
+<tr>
+<td>Área do triângulo <span class="m">ABC</span></td>
+<td><span class="m">S = \frac12\abs{D}</span>, <span class="m">\ D = \begin{vmatrix} x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \\ x_3 &amp; y_3 &amp; 1 \end{vmatrix}</span></td>
+</tr>
+<tr>
+<td>Alinhamento de <span class="m">A, B, C</span></td>
+<td><span class="m">D = 0</span></td>
+</tr>
+<tr>
+<td>Área de polígono (fórmula do cadarço)</td>
+<td><span class="m">S = \frac12\left\lvert\sum_{i=1}^{n}(x_i y_{i+1} - x_{i+1} y_i)\right\rvert</span>, com <span class="m">(x_{n+1}, y_{n+1}) = (x_1, y_1)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>O sinal de <span class="m">D</span> indica a orientação: positivo se <span class="m">A \to B \to C</span> é anti-horário (teste usado em algoritmos de envoltória convexa).</p>
+</section><section class="sub"><h3 class="st" id="geometria-analitica-plana-retas"><span class="n">14.2</span><span>Retas</span></h3>
+<p>A <strong>inclinação</strong> <span class="m">\alpha \in [0°, 180°[</span> é o ângulo da reta com o eixo <span class="m">x</span>; o <strong>coeficiente angular</strong> é <span class="m">m = \tg\alpha = \dfrac{y_2 - y_1}{x_2 - x_1}</span> (retas verticais não têm <span class="m">m</span>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Forma</th>
+<th>Equação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ponto e coeficiente angular</td>
+<td><span class="m">y - y_0 = m(x - x_0)</span></td>
+</tr>
+<tr>
+<td>Reduzida</td>
+<td><span class="m">y = mx + n</span> (<span class="m">n</span> = ordenada onde corta o eixo <span class="m">y</span>)</td>
+</tr>
+<tr>
+<td>Geral</td>
+<td><span class="m">ax + by + c = 0</span>, com <span class="m">m = -\frac ab</span> (se <span class="m">b \ne 0</span>)</td>
+</tr>
+<tr>
+<td>Segmentária</td>
+<td><span class="m">\dfrac xp + \dfrac yq = 1</span> (corta os eixos em <span class="m">(p, 0)</span> e <span class="m">(0, q)</span>)</td>
+</tr>
+<tr>
+<td>Por dois pontos</td>
+<td><span class="m">\begin{vmatrix} x &amp; y &amp; 1 \\ x_1 &amp; y_1 &amp; 1 \\ x_2 &amp; y_2 &amp; 1 \end{vmatrix} = 0</span></td>
+</tr>
+<tr>
+<td>Paramétrica</td>
+<td><span class="m">x = x_0 + ut</span>, <span class="m">\ y = y_0 + vt</span> (vetor diretor <span class="m">(u, v)</span>)</td>
+</tr>
+<tr>
+<td>Normal (de Hesse)</td>
+<td><span class="m">x\cos\phi + y\sen\phi = p</span> (<span class="m">p</span> = distância à origem)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Na forma geral, <span class="m">(a, b)</span> é um vetor <strong>normal</strong> e <span class="m">(-b, a)</span> um vetor <strong>diretor</strong> da reta.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relação entre <span class="m">r_1</span> e <span class="m">r_2</span></th>
+<th>Condição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Paralelas distintas</td>
+<td><span class="m">m_1 = m_2</span> e <span class="m">n_1 \ne n_2</span></td>
+</tr>
+<tr>
+<td>Coincidentes</td>
+<td><span class="m">m_1 = m_2</span> e <span class="m">n_1 = n_2</span></td>
+</tr>
+<tr>
+<td>Concorrentes</td>
+<td><span class="m">m_1 \ne m_2</span> (ponto comum: resolver o sistema)</td>
+</tr>
+<tr>
+<td>Perpendiculares</td>
+<td><span class="m">m_1 m_2 = -1</span>; na forma geral, <span class="m">a_1 a_2 + b_1 b_2 = 0</span></td>
+</tr>
+<tr>
+<td>Ângulo agudo <span class="m">\theta</span> entre elas</td>
+<td><span class="m">\tg\theta = \left\lvert\dfrac{m_1 - m_2}{1 + m_1 m_2}\right\rvert</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-form"><p class="bx-t"><b>Distâncias</b></p>
+<p><span class="md">d(P_0, r) = \frac{\abs{a x_0 + b y_0 + c}}{\sqrt{a^2 + b^2}},\qquad d(r_1, r_2) = \frac{\abs{c_1 - c_2}}{\sqrt{a^2 + b^2}}\ \ \text{(paralelas } ax + by + c_i = 0\text{)}.</span>
+As bissetrizes dos ângulos entre <span class="m">r_1</span> e <span class="m">r_2</span> são o lugar dos pontos equidistantes: <span class="m">\dfrac{a_1x + b_1y + c_1}{\sqrt{a_1^2 + b_1^2}} = \pm\dfrac{a_2x + b_2y + c_2}{\sqrt{a_2^2 + b_2^2}}</span>.</p>
+</div>
+<p><strong>Feixes</strong>: retas por <span class="m">P_0</span>: <span class="m">y - y_0 = m(x - x_0)</span> (mais a vertical <span class="m">x = x_0</span>); retas por <span class="m">r_1 \cap r_2</span>: <span class="m">\lambda(a_1x + b_1y + c_1) + \mu(a_2x + b_2y + c_2) = 0</span>.</p>
+</section><section class="sub"><h3 class="st" id="geometria-analitica-plana-circunferencia"><span class="n">14.3</span><span>Circunferência</span></h3>
+<p><span class="md">(x - a)^2 + (y - b)^2 = r^2\qquad\text{(centro } (a, b)\text{, raio } r\text{)}.</span></p>
+<p><strong>Forma geral</strong> <span class="m">x^2 + y^2 + Dx + Ey + F = 0</span>: centro <span class="m">\left(-\frac D2, -\frac E2\right)</span>, raio <span class="m">\sqrt{\frac{D^2 + E^2}{4} - F}</span> (circunferência real se o radicando é positivo; um ponto se é zero; vazio se negativo). Uma equação <span class="m">Ax^2 + Bxy + Cy^2 + \cdots = 0</span> representa circunferência só se <span class="m">A = C \ne 0</span> e <span class="m">B = 0</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Método</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Posição de um ponto <span class="m">P</span></td>
+<td>compare <span class="m">d(P, C)</span> com <span class="m">r</span></td>
+</tr>
+<tr>
+<td>Posição de uma reta</td>
+<td>compare <span class="m">d(C, \text{reta})</span> com <span class="m">r</span> (secante, tangente, exterior)</td>
+</tr>
+<tr>
+<td>Tangente no ponto <span class="m">(x_0, y_0)</span> da circunferência</td>
+<td><span class="m">(x_0 - a)(x - a) + (y_0 - b)(y - b) = r^2</span></td>
+</tr>
+<tr>
+<td>Reta <span class="m">y = mx + n</span> tangente a <span class="m">x^2 + y^2 = r^2</span></td>
+<td><span class="m">n^2 = r^2(1 + m^2)</span></td>
+</tr>
+<tr>
+<td>Tangentes por um ponto externo</td>
+<td>feixe por <span class="m">P_0</span> com <span class="m">d(C, \text{reta}) = r</span></td>
+</tr>
+<tr>
+<td>Interseção de duas circunferências</td>
+<td>subtraia as equações (obtém-se o eixo radical) e substitua</td>
+</tr>
+<tr>
+<td>Circunferência por três pontos</td>
+<td>substitua na forma geral e resolva para <span class="m">D, E, F</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="geometria-analitica-plana-conicas"><span class="n">14.4</span><span>Cônicas</span></h3>
+<p>As cônicas são as seções de um cone duplo por um plano (Apolônio de Perga, c. 200 a.C.). Todas são lugares geométricos definidos por focos e diretrizes.</p>
+<figure class="fig tri"><div class="cell"><svg aria-label="Elipse com focos" class="fg" role="img" viewbox="0 0 240 200"><defs><marker id="elp-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="8" x2="232" y1="100" y2="100"></line><line class="gr" x1="120" x2="120" y1="8" y2="192"></line><ellipse class="ck w2" cx="120" cy="100" fill="none" rx="100" ry="60"></ellipse><line class="cb" x1="40" x2="170" y1="100" y2="48.04"></line><line class="cb" x1="200" x2="170" y1="100" y2="48.04"></line><circle class="fr" cx="40" cy="100" r="4"></circle><circle class="fr" cx="200" cy="100" r="4"></circle><circle class="fk" cx="170" cy="48.04" r="3.6"></circle><text class="it" text-anchor="middle" x="40" y="120">F₁</text><text class="it" text-anchor="middle" x="200" y="120">F₂</text><text class="it" text-anchor="start" x="176" y="40.04">P</text></svg><p class="cap">Elipse: <span class="m">PF_1 + PF_2 = 2a</span></p></div><div class="cell"><svg aria-label="Hipérbole com focos e assíntotas" class="fg" role="img" viewbox="0 0 240 200"><defs><marker id="hip-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><defs><clippath id="hip-cp"><rect height="192" width="232" x="4" y="4"></rect></clippath></defs><line class="gr" x1="8" x2="232" y1="100" y2="100"></line><line class="gr" x1="120" x2="120" y1="8" y2="192"></line><g clip-path="url(#hip-cp)"><line class="cm dash thin" x1="-12" x2="252" y1="188" y2="12"></line><line class="cm dash thin" x1="-12" x2="252" y1="12" y2="188"></line><path class="ck w2" d="M368.3,259.58L360.46,254.15L352.89,248.89L345.57,243.8L338.5,238.87L331.68,234.09L325.09,229.46L318.73,224.97L312.59,220.62L306.67,216.41L300.95,212.32L295.43,208.36L290.11,204.52L284.98,200.8L280.03,197.19L275.26,193.69L270.66,190.29L266.23,186.99L261.96,183.79L257.85,180.68L253.89,177.66L250.08,174.73L246.42,171.88L242.89,169.11L239.5,166.42L236.25,163.8L233.12,161.25L230.12,158.77L227.24,156.35L224.49,154L221.84,151.71L219.31,149.47L216.9,147.29L214.58,145.17L212.38,143.09L210.27,141.06L208.27,139.08L206.37,137.14L204.56,135.24L202.84,133.38L201.22,131.55L199.69,129.77L198.24,128.01L196.88,126.29L195.61,124.6L194.42,122.93L193.32,121.29L192.29,119.67L191.35,118.07L190.49,116.5L189.7,114.94L188.99,113.4L188.36,111.87L187.8,110.36L187.32,108.86L186.92,107.37L186.59,105.88L186.33,104.41L186.15,102.94L186.04,101.47L186,100L186.04,98.53L186.15,97.06L186.33,95.59L186.59,94.12L186.92,92.63L187.32,91.14L187.8,89.64L188.36,88.13L188.99,86.6L189.7,85.06L190.49,83.5L191.35,81.93L192.29,80.33L193.32,78.71L194.42,77.07L195.61,75.4L196.88,73.71L198.24,71.99L199.69,70.23L201.22,68.45L202.84,66.62L204.56,64.76L206.37,62.86L208.27,60.92L210.27,58.94L212.38,56.91L214.58,54.83L216.9,52.71L219.31,50.53L221.84,48.29L224.49,46L227.24,43.65L230.12,41.23L233.12,38.75L236.25,36.2L239.5,33.58L242.89,30.89L246.42,28.12L250.08,25.27L253.89,22.34L257.85,19.32L261.96,16.21L266.23,13.01L270.66,9.71L275.26,6.31L280.03,2.81L284.98,-0.8L290.11,-4.52L295.43,-8.36L300.95,-12.32L306.67,-16.41L312.59,-20.62L318.73,-24.97L325.09,-29.46L331.68,-34.09L338.5,-38.87L345.57,-43.8L352.89,-48.89L360.46,-54.15L368.3,-59.58"></path><path class="ck w2" d="M-128.3,259.58L-120.46,254.15L-112.89,248.89L-105.57,243.8L-98.5,238.87L-91.68,234.09L-85.09,229.46L-78.73,224.97L-72.59,220.62L-66.67,216.41L-60.95,212.32L-55.43,208.36L-50.11,204.52L-44.98,200.8L-40.03,197.19L-35.26,193.69L-30.66,190.29L-26.23,186.99L-21.96,183.79L-17.85,180.68L-13.89,177.66L-10.08,174.73L-6.42,171.88L-2.89,169.11L0.5,166.42L3.75,163.8L6.88,161.25L9.88,158.77L12.76,156.35L15.51,154L18.16,151.71L20.69,149.47L23.1,147.29L25.42,145.17L27.62,143.09L29.73,141.06L31.73,139.08L33.63,137.14L35.44,135.24L37.16,133.38L38.78,131.55L40.31,129.77L41.76,128.01L43.12,126.29L44.39,124.6L45.58,122.93L46.68,121.29L47.71,119.67L48.65,118.07L49.51,116.5L50.3,114.94L51.01,113.4L51.64,111.87L52.2,110.36L52.68,108.86L53.08,107.37L53.41,105.88L53.67,104.41L53.85,102.94L53.96,101.47L54,100L53.96,98.53L53.85,97.06L53.67,95.59L53.41,94.12L53.08,92.63L52.68,91.14L52.2,89.64L51.64,88.13L51.01,86.6L50.3,85.06L49.51,83.5L48.65,81.93L47.71,80.33L46.68,78.71L45.58,77.07L44.39,75.4L43.12,73.71L41.76,71.99L40.31,70.23L38.78,68.45L37.16,66.62L35.44,64.76L33.63,62.86L31.73,60.92L29.73,58.94L27.62,56.91L25.42,54.83L23.1,52.71L20.69,50.53L18.16,48.29L15.51,46L12.76,43.65L9.88,41.23L6.88,38.75L3.75,36.2L0.5,33.58L-2.89,30.89L-6.42,28.12L-10.08,25.27L-13.89,22.34L-17.85,19.32L-21.96,16.21L-26.23,13.01L-30.66,9.71L-35.26,6.31L-40.03,2.81L-44.98,-0.8L-50.11,-4.52L-55.43,-8.36L-60.95,-12.32L-66.67,-16.41L-72.59,-20.62L-78.73,-24.97L-85.09,-29.46L-91.68,-34.09L-98.5,-38.87L-105.57,-43.8L-112.89,-48.89L-120.46,-54.15L-128.3,-59.58"></path></g><line class="cb" x1="40.68" x2="208.27" y1="100" y2="60.92"></line><line class="cb" x1="199.32" x2="208.27" y1="100" y2="60.92"></line><circle class="fr" cx="40.68" cy="100" r="4"></circle><circle class="fr" cx="199.32" cy="100" r="4"></circle><circle class="fk" cx="208.27" cy="60.92" r="3.6"></circle><text class="it" text-anchor="middle" x="40.68" y="120">F₁</text><text class="it" text-anchor="middle" x="199.32" y="120">F₂</text><text class="it" text-anchor="start" x="215.27" y="54.92">P</text></svg><p class="cap">Hipérbole: <span class="m">|PF_1 - PF_2| = 2a</span></p></div><div class="cell"><svg aria-label="Parábola com foco e diretriz" class="fg" role="img" viewbox="0 0 240 200"><defs><marker id="par-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="8" x2="232" y1="150" y2="150"></line><line class="gr" x1="120" x2="120" y1="8" y2="192"></line><defs><clippath id="par-cp"><rect height="192" width="232" x="4" y="4"></rect></clippath></defs><g clip-path="url(#par-cp)"><path class="ck w2" d="M8,-6.8L9.87,-1.62L11.73,3.48L13.6,8.49L15.47,13.41L17.33,18.24L19.2,22.99L21.07,27.65L22.93,32.23L24.8,36.71L26.67,41.11L28.53,45.42L30.4,49.65L32.27,53.79L34.13,57.84L36,61.8L37.87,65.68L39.73,69.47L41.6,73.17L43.47,76.78L45.33,80.31L47.2,83.75L49.07,87.11L50.93,90.37L52.8,93.55L54.67,96.64L56.53,99.65L58.4,102.57L60.27,105.4L62.13,108.14L64,110.8L65.87,113.37L67.73,115.85L69.6,118.25L71.47,120.56L73.33,122.78L75.2,124.91L77.07,126.96L78.93,128.92L80.8,130.79L82.67,132.58L84.53,134.28L86.4,135.89L88.27,137.41L90.13,138.85L92,140.2L93.87,141.46L95.73,142.64L97.6,143.73L99.47,144.73L101.33,145.64L103.2,146.47L105.07,147.21L106.93,147.87L108.8,148.43L110.67,148.91L112.53,149.3L114.4,149.61L116.27,149.83L118.13,149.96L120,150L121.87,149.96L123.73,149.83L125.6,149.61L127.47,149.3L129.33,148.91L131.2,148.43L133.07,147.87L134.93,147.21L136.8,146.47L138.67,145.64L140.53,144.73L142.4,143.73L144.27,142.64L146.13,141.46L148,140.2L149.87,138.85L151.73,137.41L153.6,135.89L155.47,134.28L157.33,132.58L159.2,130.79L161.07,128.92L162.93,126.96L164.8,124.91L166.67,122.78L168.53,120.56L170.4,118.25L172.27,115.85L174.13,113.37L176,110.8L177.87,108.14L179.73,105.4L181.6,102.57L183.47,99.65L185.33,96.64L187.2,93.55L189.07,90.37L190.93,87.11L192.8,83.75L194.67,80.31L196.53,76.78L198.4,73.17L200.27,69.47L202.13,65.68L204,61.8L205.87,57.84L207.73,53.79L209.6,49.65L211.47,45.42L213.33,41.11L215.2,36.71L217.07,32.23L218.93,27.65L220.8,22.99L222.67,18.24L224.53,13.41L226.4,8.49L228.27,3.48L230.13,-1.62L232,-6.8"></path></g><line class="cm w2" x1="10" x2="230" y1="170" y2="170"></line><line class="cb" x1="120" x2="180" y1="130" y2="105"></line><line class="cb dash" x1="180" x2="180" y1="105" y2="170"></line><circle class="fr" cx="120" cy="130" r="4"></circle><circle class="fk" cx="180" cy="105" r="3.6"></circle><circle class="fk" cx="180" cy="170" r="2.8"></circle><text class="it" text-anchor="end" x="112" y="134">F</text><text class="it" text-anchor="start" x="187" y="107">P</text><text class="tm" text-anchor="end" x="222" y="188">diretriz</text></svg><p class="cap">Parábola: <span class="m">PF = d(P, \text{diretriz})</span></p></div><figcaption>As três cônicas não degeneradas e suas propriedades focais. Elipse com <span class="m">a = 5</span>, <span class="m">b = 3</span>, <span class="m">c = 4</span>; hipérbole com <span class="m">a = 3</span>, <span class="m">b = 2</span>; parábola <span class="m">x^2 = 4y</span>.</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Elipse</th>
+<th>Hipérbole</th>
+<th>Parábola</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Definição</td>
+<td><span class="m">PF_1 + PF_2 = 2a</span></td>
+<td><span class="m">\abs{PF_1 - PF_2} = 2a</span></td>
+<td><span class="m">PF = d(P, \text{diretriz})</span></td>
+</tr>
+<tr>
+<td>Equação canônica</td>
+<td><span class="m">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1</span> (<span class="m">a &gt; b</span>)</td>
+<td><span class="m">\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} = 1</span></td>
+<td><span class="m">y^2 = 4fx</span></td>
+</tr>
+<tr>
+<td>Relação</td>
+<td><span class="m">a^2 = b^2 + c^2</span></td>
+<td><span class="m">c^2 = a^2 + b^2</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Focos</td>
+<td><span class="m">(\pm c, 0)</span></td>
+<td><span class="m">(\pm c, 0)</span></td>
+<td><span class="m">(f, 0)</span>; diretriz <span class="m">x = -f</span></td>
+</tr>
+<tr>
+<td>Excentricidade <span class="m">e = c/a</span></td>
+<td><span class="m">0 &lt; e &lt; 1</span></td>
+<td><span class="m">e &gt; 1</span></td>
+<td><span class="m">e = 1</span></td>
+</tr>
+<tr>
+<td>Vértices</td>
+<td><span class="m">(\pm a, 0)</span>, <span class="m">(0, \pm b)</span></td>
+<td><span class="m">(\pm a, 0)</span></td>
+<td><span class="m">(0, 0)</span></td>
+</tr>
+<tr>
+<td>Assíntotas</td>
+<td>—</td>
+<td><span class="m">y = \pm\frac ba x</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Corda focal mínima (<em>latus rectum</em>)</td>
+<td><span class="m">\frac{2b^2}{a}</span></td>
+<td><span class="m">\frac{2b^2}{a}</span></td>
+<td><span class="m">4f</span></td>
+</tr>
+<tr>
+<td>Paramétrica</td>
+<td><span class="m">(a\cos t, b\sen t)</span></td>
+<td><span class="m">(\pm a\cosh t, b\senh t)</span></td>
+<td><span class="m">(ft^2, 2ft)</span></td>
+</tr>
+<tr>
+<td>Tangente em <span class="m">(x_0, y_0)</span></td>
+<td><span class="m">\frac{x x_0}{a^2} + \frac{y y_0}{b^2} = 1</span></td>
+<td><span class="m">\frac{x x_0}{a^2} - \frac{y y_0}{b^2} = 1</span></td>
+<td><span class="m">y y_0 = 2f(x + x_0)</span></td>
+</tr>
+<tr>
+<td><span class="m">y = mx + n</span> tangente se</td>
+<td><span class="m">n^2 = a^2m^2 + b^2</span></td>
+<td><span class="m">n^2 = a^2m^2 - b^2</span></td>
+<td><span class="m">n = \frac fm</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Observações:</p>
+<ul>
+<li>Com eixo maior vertical, troque <span class="m">x</span> e <span class="m">y</span> (ex.: <span class="m">\frac{x^2}{b^2} + \frac{y^2}{a^2} = 1</span>). Com centro em <span class="m">(h, k)</span>, troque <span class="m">x</span> por <span class="m">x - h</span> e <span class="m">y</span> por <span class="m">y - k</span>.</li>
+<li>A <strong>parábola</strong> <span class="m">y = ax^2 + bx + c</span> tem distância focal <span class="m">f = \frac{1}{4\abs a}</span>. Livros brasileiros costumam usar o parâmetro <span class="m">p</span> = distância do foco à diretriz, escrevendo <span class="m">y^2 = 2px</span> (logo <span class="m">p = 2f</span>).</li>
+<li><strong>Hipérbole equilátera</strong>: <span class="m">a = b</span>, assíntotas perpendiculares, <span class="m">e = \sqrt2</span>; girada de <span class="m">45°</span> fica <span class="m">xy = k</span> (gráfico de grandezas inversamente proporcionais).</li>
+<li><strong>Área</strong> da elipse <span class="m">\pi ab</span>; seu perímetro não tem fórmula elementar (é uma integral elíptica). Aproximação de Ramanujan: <span class="m">L \approx \pi\left[3(a + b) - \sqrt{(3a + b)(a + 3b)}\right]</span>.</li>
+<li><strong>Propriedades refletoras</strong>: um raio que sai de um foco da elipse reflete passando pelo outro (salas de sussurro, litotripsia); raios paralelos ao eixo de uma parábola refletem para o foco (antenas, faróis, fornos solares); na hipérbole, raios dirigidos a um foco refletem em direção ao outro (telescópios Cassegrain).</li>
+<li><strong>Definição unificada</strong>: a cônica é o lugar de <span class="m">P</span> com <span class="m">\dfrac{PF}{d(P, \text{diretriz})} = e</span>. Em coordenadas polares com foco na origem: <span class="m">r = \dfrac{ed}{1 + e\cos\theta}</span>, a forma das órbitas de Kepler.</li>
+</ul>
+<h4>Equação geral do 2º grau</h4>
+<p><span class="md">Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0.</span></p>
+<p>O <strong>discriminante</strong> <span class="m">B^2 - 4AC</span> classifica (fora dos casos degenerados: ponto, par de retas, conjunto vazio):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">B^2 - 4AC</span></th>
+<th>Tipo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">&lt; 0</span></td>
+<td>elipse (circunferência se <span class="m">A = C</span> e <span class="m">B = 0</span>)</td>
+</tr>
+<tr>
+<td><span class="m">= 0</span></td>
+<td>parábola</td>
+</tr>
+<tr>
+<td><span class="m">&gt; 0</span></td>
+<td>hipérbole (equilátera se <span class="m">A + C = 0</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Para eliminar o termo <span class="m">xy</span>, gira-se os eixos de <span class="m">\theta</span> com <span class="m">\cotg 2\theta = \dfrac{A - C}{B}</span>; os termos lineares somem com uma translação para o centro (quando existe). Matricialmente, os autovalores da matriz <span class="m">\begin{pmatrix} A &amp; B/2 \\ B/2 &amp; C \end{pmatrix}</span> dão os coeficientes da forma reduzida.</p>
+</section><section class="sub"><h3 class="st" id="geometria-analitica-plana-mudanca-de-coordenadas"><span class="n">14.5</span><span>Mudança de coordenadas</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Transformação</th>
+<th>Fórmulas (coordenadas antigas em função das novas)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translação para a origem <span class="m">O' = (h, k)</span></td>
+<td><span class="m">x = x' + h</span>, <span class="m">\ y = y' + k</span></td>
+</tr>
+<tr>
+<td>Rotação dos eixos de <span class="m">\theta</span></td>
+<td><span class="m">x = x'\cos\theta - y'\sen\theta</span>, <span class="m">\ y = x'\sen\theta + y'\cos\theta</span></td>
+</tr>
+<tr>
+<td>Polares</td>
+<td><span class="m">x = r\cos\theta</span>, <span class="m">\ y = r\sen\theta</span>; <span class="m">\ r = \sqrt{x^2 + y^2}</span>, <span class="m">\ \theta = \operatorname{atan2}(y, x)</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="geometria-analitica-plana-coordenadas-polares-e-curvas-notaveis"><span class="n">14.6</span><span>Coordenadas polares e curvas notáveis</span></h3>
+<p>Em polares, um ponto é <span class="m">(r, \theta)</span>. Retas pela origem são <span class="m">\theta =</span> constante; circunferências centradas na origem, <span class="m">r =</span> constante; a circunferência <span class="m">r = 2a\cos\theta</span> passa pela origem com centro <span class="m">(a, 0)</span>.</p>
+<figure class="fig tri"><div class="cell"><svg aria-label="Rosácea de três pétalas" class="fg" role="img" viewbox="0 0 220 220"><defs><marker id="rosa-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><circle class="gr" cx="110" cy="110" fill="none" r="24"></circle><circle class="gr" cx="110" cy="110" fill="none" r="48"></circle><circle class="gr" cx="110" cy="110" fill="none" r="72"></circle><circle class="gr" cx="110" cy="110" fill="none" r="96"></circle><line class="gr" x1="14" x2="206" y1="110" y2="110"></line><line class="gr" x1="26.86" x2="193.14" y1="158" y2="62"></line><line class="gr" x1="62" x2="158" y1="193.14" y2="26.86"></line><line class="gr" x1="110" x2="110" y1="206" y2="14"></line><line class="gr" x1="158" x2="62" y1="193.14" y2="26.86"></line><line class="gr" x1="193.14" x2="26.86" y1="158" y2="62"></line><path class="cr w25" d="M206,110L205.99,109.66L205.98,109.33L205.95,109L205.91,108.66L205.85,108.33L205.79,107.99L205.71,107.66L205.63,107.33L205.53,107L205.42,106.67L205.29,106.34L205.16,106.01L205.01,105.69L204.86,105.36L204.69,105.04L204.51,104.72L204.32,104.4L204.11,104.08L203.9,103.76L203.67,103.45L203.44,103.14L203.19,102.83L202.93,102.52L202.66,102.22L202.38,101.92L202.08,101.62L201.78,101.32L201.46,101.03L201.14,100.74L200.8,100.46L200.45,100.17L200.1,99.89L199.73,99.62L199.35,99.35L198.96,99.08L198.55,98.81L198.14,98.55L197.72,98.3L197.29,98.04L196.85,97.79L196.39,97.55L195.93,97.31L195.46,97.08L194.98,96.85L194.48,96.62L193.98,96.4L193.47,96.18L192.95,95.97L192.42,95.76L191.88,95.56L191.33,95.37L190.77,95.18L190.2,94.99L189.62,94.81L189.03,94.64L188.44,94.47L187.83,94.31L187.22,94.15L186.6,94L185.97,93.85L185.33,93.71L184.68,93.58L184.03,93.45L183.36,93.33L182.69,93.22L182.01,93.11L181.33,93.01L180.63,92.91L179.93,92.82L179.22,92.74L178.51,92.67L177.78,92.6L177.05,92.53L176.31,92.48L175.57,92.43L174.82,92.39L174.06,92.35L173.3,92.33L172.53,92.31L171.75,92.29L170.97,92.29L170.18,92.29L169.38,92.3L168.58,92.31L167.77,92.34L166.96,92.37L166.15,92.4L165.32,92.45L164.5,92.5L163.67,92.56L162.83,92.63L161.99,92.71L161.14,92.79L160.29,92.88L159.44,92.98L158.58,93.08L157.72,93.2L156.85,93.32L155.98,93.45L155.11,93.58L154.23,93.73L153.35,93.88L152.46,94.04L151.58,94.21L150.69,94.38L149.8,94.56L148.9,94.75L148,94.95L147.11,95.16L146.2,95.37L145.3,95.59L144.39,95.82L143.49,96.06L142.58,96.31L141.67,96.56L140.76,96.82L139.84,97.09L138.93,97.36L138.02,97.64L137.1,97.93L136.19,98.23L135.27,98.54L134.35,98.85L133.44,99.17L132.52,99.5L131.6,99.83L130.69,100.18L129.77,100.53L128.85,100.89L127.94,101.25L127.03,101.62L126.11,102L125.2,102.39L124.29,102.78L123.38,103.18L122.47,103.59L121.57,104L120.66,104.43L119.76,104.85L118.86,105.29L117.96,105.73L117.07,106.18L116.17,106.63L115.28,107.1L114.39,107.56L113.51,108.04L112.63,108.52L111.75,109.01L110.87,109.5L110,110L109.13,110.51L108.27,111.02L107.4,111.53L106.55,112.06L105.69,112.59L104.84,113.12L104,113.66L103.16,114.21L102.32,114.76L101.49,115.32L100.66,115.88L99.84,116.45L99.02,117.02L98.21,117.6L97.41,118.18L96.6,118.77L95.81,119.36L95.02,119.95L94.23,120.56L93.45,121.16L92.68,121.77L91.91,122.39L91.15,123L90.4,123.63L89.65,124.25L88.9,124.88L88.17,125.51L87.44,126.15L86.72,126.79L86,127.44L85.29,128.08L84.59,128.73L83.89,129.39L83.21,130.05L82.52,130.7L81.85,131.37L81.18,132.03L80.53,132.7L79.87,133.37L79.23,134.04L78.59,134.71L77.97,135.39L77.35,136.07L76.73,136.75L76.13,137.43L75.53,138.11L74.95,138.79L74.37,139.48L73.79,140.17L73.23,140.85L72.67,141.54L72.13,142.23L71.59,142.92L71.06,143.61L70.54,144.3L70.03,144.99L69.52,145.68L69.03,146.38L68.54,147.07L68.07,147.76L67.6,148.45L67.14,149.14L66.69,149.83L66.25,150.52L65.82,151.2L65.39,151.89L64.98,152.57L64.57,153.26L64.18,153.94L63.79,154.62L63.42,155.3L63.05,155.98L62.69,156.66L62.34,157.33L62,158L61.67,158.67L61.35,159.34L61.04,160L60.73,160.66L60.44,161.32L60.16,161.97L59.88,162.63L59.62,163.28L59.36,163.92L59.12,164.56L58.88,165.2L58.66,165.84L58.44,166.47L58.23,167.09L58.03,167.72L57.84,168.34L57.66,168.95L57.49,169.56L57.33,170.16L57.18,170.76L57.04,171.36L56.9,171.95L56.78,172.53L56.67,173.11L56.56,173.69L56.46,174.26L56.38,174.82L56.3,175.38L56.23,175.93L56.17,176.47L56.12,177.01L56.08,177.55L56.04,178.07L56.02,178.59L56.01,179.11L56,179.62L56,180.12L56.01,180.61L56.03,181.1L56.06,181.58L56.1,182.05L56.15,182.51L56.2,182.97L56.26,183.42L56.33,183.86L56.41,184.3L56.5,184.73L56.6,185.15L56.7,185.56L56.81,185.96L56.93,186.35L57.06,186.74L57.2,187.12L57.34,187.49L57.49,187.85L57.65,188.2L57.82,188.54L57.99,188.88L58.17,189.2L58.36,189.52L58.55,189.83L58.76,190.13L58.97,190.42L59.18,190.7L59.41,190.97L59.64,191.23L59.87,191.48L60.12,191.72L60.37,191.95L60.62,192.18L60.89,192.39L61.16,192.59L61.43,192.78L61.71,192.97L62,193.14L62.29,193.3L62.59,193.45L62.9,193.6L63.21,193.73L63.52,193.85L63.84,193.96L64.17,194.06L64.5,194.15L64.84,194.23L65.18,194.3L65.52,194.36L65.87,194.4L66.23,194.44L66.59,194.47L66.95,194.48L67.32,194.49L67.69,194.48L68.07,194.47L68.45,194.44L68.84,194.4L69.22,194.35L69.62,194.29L70.01,194.22L70.41,194.13L70.81,194.04L71.22,193.94L71.62,193.82L72.03,193.69L72.45,193.56L72.86,193.41L73.28,193.25L73.7,193.08L74.13,192.9L74.55,192.7L74.98,192.5L75.41,192.28L75.84,192.06L76.28,191.82L76.71,191.57L77.15,191.31L77.58,191.04L78.02,190.76L78.46,190.47L78.9,190.17L79.35,189.86L79.79,189.53L80.23,189.2L80.68,188.85L81.12,188.49L81.56,188.12L82.01,187.75L82.45,187.36L82.9,186.96L83.34,186.55L83.79,186.13L84.23,185.69L84.67,185.25L85.12,184.8L85.56,184.34L86,183.86L86.44,183.38L86.88,182.89L87.32,182.38L87.75,181.87L88.19,181.35L88.62,180.81L89.05,180.27L89.48,179.71L89.91,179.15L90.34,178.58L90.76,178L91.18,177.4L91.6,176.8L92.02,176.19L92.43,175.57L92.84,174.94L93.25,174.3L93.66,173.65L94.06,172.99L94.46,172.33L94.86,171.65L95.25,170.97L95.64,170.28L96.03,169.58L96.41,168.87L96.79,168.15L97.16,167.42L97.54,166.69L97.9,165.94L98.27,165.19L98.63,164.44L98.98,163.67L99.33,162.9L99.68,162.11L100.02,161.32L100.36,160.53L100.69,159.72L101.02,158.91L101.35,158.1L101.66,157.27L101.98,156.44L102.29,155.6L102.59,154.76L102.89,153.9L103.18,153.05L103.47,152.18L103.75,151.31L104.03,150.44L104.3,149.55L104.57,148.67L104.83,147.77L105.08,146.87L105.33,145.97L105.57,145.06L105.81,144.15L106.04,143.23L106.26,142.3L106.48,141.37L106.69,140.44L106.9,139.5L107.1,138.56L107.29,137.61L107.48,136.66L107.66,135.71L107.83,134.75L108,133.79L108.16,132.83L108.32,131.86L108.47,130.89L108.61,129.91L108.74,128.93L108.87,127.95L108.99,126.97L109.11,125.98L109.21,125L109.31,124.01L109.41,123.02L109.5,122.02L109.58,121.03L109.65,120.03L109.72,119.03L109.78,118.03L109.83,117.03L109.87,116.03L109.91,115.02L109.94,114.02L109.97,113.02L109.99,112.01L110,111.01L110,110L110,108.99L109.99,107.99L109.97,106.98L109.94,105.98L109.91,104.98L109.87,103.97L109.83,102.97L109.78,101.97L109.72,100.97L109.65,99.97L109.58,98.97L109.5,97.98L109.41,96.98L109.31,95.99L109.21,95L109.11,94.02L108.99,93.03L108.87,92.05L108.74,91.07L108.61,90.09L108.47,89.11L108.32,88.14L108.16,87.17L108,86.21L107.83,85.25L107.66,84.29L107.48,83.34L107.29,82.39L107.1,81.44L106.9,80.5L106.69,79.56L106.48,78.63L106.26,77.7L106.04,76.77L105.81,75.85L105.57,74.94L105.33,74.03L105.08,73.13L104.83,72.23L104.57,71.33L104.3,70.45L104.03,69.56L103.75,68.69L103.47,67.82L103.18,66.95L102.89,66.1L102.59,65.24L102.29,64.4L101.98,63.56L101.66,62.73L101.35,61.9L101.02,61.09L100.69,60.28L100.36,59.47L100.02,58.68L99.68,57.89L99.33,57.1L98.98,56.33L98.63,55.56L98.27,54.81L97.9,54.06L97.54,53.31L97.16,52.58L96.79,51.85L96.41,51.13L96.03,50.42L95.64,49.72L95.25,49.03L94.86,48.35L94.46,47.67L94.06,47.01L93.66,46.35L93.25,45.7L92.84,45.06L92.43,44.43L92.02,43.81L91.6,43.2L91.18,42.6L90.76,42L90.34,41.42L89.91,40.85L89.48,40.29L89.05,39.73L88.62,39.19L88.19,38.65L87.75,38.13L87.32,37.62L86.88,37.11L86.44,36.62L86,36.14L85.56,35.66L85.12,35.2L84.67,34.75L84.23,34.31L83.79,33.87L83.34,33.45L82.9,33.04L82.45,32.64L82.01,32.25L81.56,31.88L81.12,31.51L80.68,31.15L80.23,30.8L79.79,30.47L79.35,30.14L78.9,29.83L78.46,29.53L78.02,29.24L77.58,28.96L77.15,28.69L76.71,28.43L76.28,28.18L75.84,27.94L75.41,27.72L74.98,27.5L74.55,27.3L74.13,27.1L73.7,26.92L73.28,26.75L72.86,26.59L72.45,26.44L72.03,26.31L71.62,26.18L71.22,26.06L70.81,25.96L70.41,25.87L70.01,25.78L69.62,25.71L69.22,25.65L68.84,25.6L68.45,25.56L68.07,25.53L67.69,25.52L67.32,25.51L66.95,25.52L66.59,25.53L66.23,25.56L65.87,25.6L65.52,25.64L65.18,25.7L64.84,25.77L64.5,25.85L64.17,25.94L63.84,26.04L63.52,26.15L63.21,26.27L62.9,26.4L62.59,26.55L62.29,26.7L62,26.86L61.71,27.03L61.43,27.22L61.16,27.41L60.89,27.61L60.62,27.82L60.37,28.05L60.12,28.28L59.87,28.52L59.64,28.77L59.41,29.03L59.18,29.3L58.97,29.58L58.76,29.87L58.55,30.17L58.36,30.48L58.17,30.8L57.99,31.12L57.82,31.46L57.65,31.8L57.49,32.15L57.34,32.51L57.2,32.88L57.06,33.26L56.93,33.65L56.81,34.04L56.7,34.44L56.6,34.85L56.5,35.27L56.41,35.7L56.33,36.14L56.26,36.58L56.2,37.03L56.15,37.49L56.1,37.95L56.06,38.42L56.03,38.9L56.01,39.39L56,39.88L56,40.38L56.01,40.89L56.02,41.41L56.04,41.93L56.08,42.45L56.12,42.99L56.17,43.53L56.23,44.07L56.3,44.62L56.38,45.18L56.46,45.74L56.56,46.31L56.67,46.89L56.78,47.47L56.9,48.05L57.04,48.64L57.18,49.24L57.33,49.84L57.49,50.44L57.66,51.05L57.84,51.66L58.03,52.28L58.23,52.91L58.44,53.53L58.66,54.16L58.88,54.8L59.12,55.44L59.36,56.08L59.62,56.72L59.88,57.37L60.16,58.03L60.44,58.68L60.73,59.34L61.04,60L61.35,60.66L61.67,61.33L62,62L62.34,62.67L62.69,63.34L63.05,64.02L63.42,64.7L63.79,65.38L64.18,66.06L64.57,66.74L64.98,67.43L65.39,68.11L65.82,68.8L66.25,69.48L66.69,70.17L67.14,70.86L67.6,71.55L68.07,72.24L68.54,72.93L69.03,73.62L69.52,74.32L70.03,75.01L70.54,75.7L71.06,76.39L71.59,77.08L72.13,77.77L72.67,78.46L73.23,79.15L73.79,79.83L74.37,80.52L74.95,81.21L75.53,81.89L76.13,82.57L76.73,83.25L77.35,83.93L77.97,84.61L78.59,85.29L79.23,85.96L79.87,86.63L80.53,87.3L81.18,87.97L81.85,88.63L82.52,89.3L83.21,89.95L83.89,90.61L84.59,91.27L85.29,91.92L86,92.56L86.72,93.21L87.44,93.85L88.17,94.49L88.9,95.12L89.65,95.75L90.4,96.37L91.15,97L91.91,97.61L92.68,98.23L93.45,98.84L94.23,99.44L95.02,100.05L95.81,100.64L96.6,101.23L97.41,101.82L98.21,102.4L99.02,102.98L99.84,103.55L100.66,104.12L101.49,104.68L102.32,105.24L103.16,105.79L104,106.34L104.84,106.88L105.69,107.41L106.55,107.94L107.4,108.47L108.27,108.98L109.13,109.49L110,110L110.87,110.5L111.75,110.99L112.63,111.48L113.51,111.96L114.39,112.44L115.28,112.9L116.17,113.37L117.07,113.82L117.96,114.27L118.86,114.71L119.76,115.15L120.66,115.57L121.57,116L122.47,116.41L123.38,116.82L124.29,117.22L125.2,117.61L126.11,118L127.03,118.38L127.94,118.75L128.85,119.11L129.77,119.47L130.69,119.82L131.6,120.17L132.52,120.5L133.44,120.83L134.35,121.15L135.27,121.46L136.19,121.77L137.1,122.07L138.02,122.36L138.93,122.64L139.84,122.91L140.76,123.18L141.67,123.44L142.58,123.69L143.49,123.94L144.39,124.18L145.3,124.41L146.2,124.63L147.11,124.84L148,125.05L148.9,125.25L149.8,125.44L150.69,125.62L151.58,125.79L152.46,125.96L153.35,126.12L154.23,126.27L155.11,126.42L155.98,126.55L156.85,126.68L157.72,126.8L158.58,126.92L159.44,127.02L160.29,127.12L161.14,127.21L161.99,127.29L162.83,127.37L163.67,127.44L164.5,127.5L165.32,127.55L166.15,127.6L166.96,127.63L167.77,127.66L168.58,127.69L169.38,127.7L170.18,127.71L170.97,127.71L171.75,127.71L172.53,127.69L173.3,127.67L174.06,127.65L174.82,127.61L175.57,127.57L176.31,127.52L177.05,127.47L177.78,127.4L178.51,127.33L179.22,127.26L179.93,127.18L180.63,127.09L181.33,126.99L182.01,126.89L182.69,126.78L183.36,126.67L184.03,126.55L184.68,126.42L185.33,126.29L185.97,126.15L186.6,126L187.22,125.85L187.83,125.69L188.44,125.53L189.03,125.36L189.62,125.19L190.2,125.01L190.77,124.82L191.33,124.63L191.88,124.44L192.42,124.24L192.95,124.03L193.47,123.82L193.98,123.6L194.48,123.38L194.98,123.15L195.46,122.92L195.93,122.69L196.39,122.45L196.85,122.21L197.29,121.96L197.72,121.7L198.14,121.45L198.55,121.19L198.96,120.92L199.35,120.65L199.73,120.38L200.1,120.11L200.45,119.83L200.8,119.54L201.14,119.26L201.46,118.97L201.78,118.68L202.08,118.38L202.38,118.08L202.66,117.78L202.93,117.48L203.19,117.17L203.44,116.86L203.67,116.55L203.9,116.24L204.11,115.92L204.32,115.6L204.51,115.28L204.69,114.96L204.86,114.64L205.01,114.31L205.16,113.99L205.29,113.66L205.42,113.33L205.53,113L205.63,112.67L205.71,112.34L205.79,112.01L205.85,111.67L205.91,111.34L205.95,111L205.98,110.67L205.99,110.34L206,110"></path></svg><p class="cap">Rosácea <span class="m">r = \cos 3\theta</span></p></div><div class="cell"><svg aria-label="Cardioide" class="fg" role="img" viewbox="0 0 220 220"><defs><marker id="card-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><circle class="gr" cx="110" cy="110" fill="none" r="24"></circle><circle class="gr" cx="110" cy="110" fill="none" r="48"></circle><circle class="gr" cx="110" cy="110" fill="none" r="72"></circle><circle class="gr" cx="110" cy="110" fill="none" r="96"></circle><line class="gr" x1="14" x2="206" y1="110" y2="110"></line><line class="gr" x1="26.86" x2="193.14" y1="158" y2="62"></line><line class="gr" x1="62" x2="158" y1="193.14" y2="26.86"></line><line class="gr" x1="110" x2="110" y1="206" y2="14"></line><line class="gr" x1="158" x2="62" y1="193.14" y2="26.86"></line><line class="gr" x1="193.14" x2="26.86" y1="158" y2="62"></line><path class="cb w25" d="M206,110L206,109.33L205.99,108.66L205.97,107.99L205.94,107.32L205.91,106.65L205.87,105.98L205.83,105.31L205.78,104.65L205.72,103.98L205.65,103.31L205.58,102.65L205.5,101.98L205.41,101.32L205.31,100.65L205.21,99.99L205.1,99.33L204.99,98.67L204.87,98.02L204.74,97.36L204.6,96.7L204.46,96.05L204.31,95.4L204.16,94.75L203.99,94.1L203.82,93.46L203.65,92.81L203.46,92.17L203.27,91.53L203.08,90.89L202.88,90.26L202.67,89.63L202.45,89L202.23,88.37L202,87.74L201.76,87.12L201.52,86.5L201.28,85.88L201.02,85.27L200.76,84.66L200.49,84.05L200.22,83.45L199.94,82.85L199.66,82.25L199.36,81.65L199.07,81.06L198.76,80.47L198.45,79.89L198.14,79.31L197.82,78.73L197.49,78.16L197.16,77.59L196.82,77.02L196.47,76.46L196.12,75.9L195.77,75.35L195.41,74.8L195.04,74.25L194.67,73.71L194.29,73.17L193.91,72.64L193.52,72.11L193.13,71.59L192.73,71.07L192.33,70.56L191.92,70.05L191.5,69.54L191.09,69.04L190.66,68.54L190.23,68.05L189.8,67.57L189.36,67.09L188.92,66.61L188.48,66.14L188.02,65.68L187.57,65.22L187.11,64.76L186.65,64.31L186.18,63.87L185.7,63.43L185.23,62.99L184.75,62.56L184.26,62.14L183.77,61.72L183.28,61.31L182.78,60.91L182.28,60.51L181.78,60.11L181.27,59.72L180.76,59.34L180.25,58.96L179.73,58.59L179.21,58.22L178.69,57.86L178.16,57.51L177.63,57.16L177.1,56.82L176.56,56.48L176.02,56.15L175.48,55.83L174.94,55.51L174.39,55.2L173.84,54.89L173.29,54.59L172.74,54.3L172.18,54.01L171.62,53.73L171.06,53.46L170.5,53.19L169.93,52.93L169.37,52.67L168.8,52.42L168.23,52.18L167.65,51.94L167.08,51.71L166.51,51.49L165.93,51.27L165.35,51.06L164.77,50.85L164.19,50.65L163.61,50.46L163.03,50.27L162.44,50.09L161.86,49.92L161.27,49.75L160.69,49.59L160.1,49.44L159.51,49.29L158.92,49.15L158.33,49.02L157.75,48.89L157.16,48.77L156.57,48.65L155.98,48.54L155.39,48.44L154.8,48.34L154.21,48.25L153.62,48.17L153.03,48.09L152.44,48.02L151.85,47.95L151.26,47.9L150.67,47.84L150.09,47.8L149.5,47.76L148.92,47.72L148.33,47.7L147.75,47.67L147.16,47.66L146.58,47.65L146,47.65L145.42,47.65L144.84,47.66L144.26,47.67L143.69,47.69L143.11,47.72L142.54,47.75L141.97,47.79L141.4,47.84L140.83,47.89L140.27,47.95L139.7,48.01L139.14,48.08L138.58,48.15L138.02,48.23L137.46,48.31L136.91,48.41L136.36,48.5L135.81,48.6L135.26,48.71L134.72,48.82L134.17,48.94L133.64,49.07L133.1,49.19L132.56,49.33L132.03,49.47L131.5,49.61L130.98,49.76L130.45,49.92L129.93,50.08L129.42,50.24L128.9,50.41L128.39,50.59L127.88,50.77L127.38,50.95L126.88,51.14L126.38,51.34L125.88,51.53L125.39,51.74L124.91,51.95L124.42,52.16L123.94,52.38L123.46,52.6L122.99,52.82L122.52,53.05L122.05,53.29L121.59,53.53L121.13,53.77L120.68,54.02L120.23,54.27L119.78,54.52L119.34,54.78L118.9,55.04L118.47,55.31L118.04,55.58L117.61,55.85L117.19,56.13L116.77,56.41L116.36,56.69L115.95,56.98L115.54,57.27L115.14,57.57L114.74,57.87L114.35,58.17L113.97,58.47L113.58,58.78L113.2,59.09L112.83,59.4L112.46,59.72L112.09,60.03L111.73,60.36L111.38,60.68L111.03,61.01L110.68,61.33L110.34,61.67L110,62L109.67,62.34L109.34,62.67L109.02,63.02L108.7,63.36L108.38,63.7L108.07,64.05L107.77,64.4L107.47,64.75L107.18,65.1L106.89,65.46L106.6,65.81L106.32,66.17L106.04,66.53L105.77,66.89L105.51,67.25L105.25,67.62L104.99,67.98L104.74,68.35L104.49,68.71L104.25,69.08L104.01,69.45L103.78,69.82L103.55,70.19L103.33,70.56L103.11,70.94L102.9,71.31L102.69,71.69L102.49,72.06L102.29,72.43L102.1,72.81L101.91,73.19L101.72,73.56L101.54,73.94L101.37,74.32L101.2,74.69L101.03,75.07L100.87,75.45L100.71,75.82L100.56,76.2L100.42,76.58L100.27,76.95L100.14,77.33L100,77.71L99.87,78.08L99.75,78.46L99.63,78.83L99.52,79.2L99.41,79.58L99.3,79.95L99.2,80.32L99.1,80.69L99.01,81.06L98.92,81.43L98.83,81.8L98.75,82.17L98.68,82.53L98.61,82.9L98.54,83.26L98.48,83.62L98.42,83.99L98.36,84.35L98.31,84.7L98.26,85.06L98.22,85.42L98.18,85.77L98.15,86.12L98.12,86.47L98.09,86.82L98.06,87.17L98.04,87.52L98.03,87.86L98.02,88.2L98.01,88.54L98,88.88L98,89.22L98,89.55L98.01,89.88L98.02,90.21L98.03,90.54L98.04,90.86L98.06,91.19L98.08,91.51L98.11,91.83L98.14,92.14L98.17,92.46L98.2,92.77L98.24,93.08L98.28,93.39L98.32,93.69L98.37,93.99L98.42,94.29L98.47,94.59L98.53,94.88L98.58,95.17L98.64,95.46L98.7,95.75L98.77,96.03L98.84,96.31L98.91,96.59L98.98,96.87L99.05,97.14L99.13,97.41L99.21,97.67L99.29,97.94L99.37,98.2L99.46,98.46L99.55,98.71L99.63,98.96L99.73,99.21L99.82,99.46L99.91,99.7L100.01,99.94L100.11,100.18L100.21,100.41L100.31,100.64L100.41,100.87L100.52,101.09L100.62,101.32L100.73,101.53L100.84,101.75L100.95,101.96L101.06,102.17L101.17,102.38L101.28,102.58L101.4,102.78L101.51,102.98L101.63,103.17L101.75,103.36L101.86,103.55L101.98,103.74L102.1,103.92L102.22,104.1L102.34,104.27L102.46,104.44L102.58,104.61L102.71,104.78L102.83,104.94L102.95,105.1L103.07,105.26L103.2,105.41L103.32,105.56L103.44,105.71L103.57,105.85L103.69,106L103.81,106.13L103.94,106.27L104.06,106.4L104.18,106.53L104.31,106.66L104.43,106.78L104.55,106.91L104.68,107.02L104.8,107.14L104.92,107.25L105.04,107.36L105.16,107.47L105.28,107.57L105.4,107.68L105.52,107.77L105.63,107.87L105.75,107.96L105.87,108.05L105.98,108.14L106.1,108.23L106.21,108.31L106.32,108.39L106.43,108.47L106.54,108.55L106.65,108.62L106.76,108.69L106.87,108.76L106.97,108.83L107.08,108.89L107.18,108.95L107.28,109.01L107.38,109.07L107.48,109.12L107.58,109.17L107.67,109.23L107.77,109.27L107.86,109.32L107.95,109.37L108.04,109.41L108.13,109.45L108.21,109.49L108.3,109.52L108.38,109.56L108.46,109.59L108.54,109.62L108.62,109.66L108.69,109.68L108.77,109.71L108.84,109.74L108.91,109.76L108.97,109.78L109.04,109.8L109.1,109.82L109.16,109.84L109.22,109.86L109.28,109.87L109.34,109.89L109.39,109.9L109.44,109.91L109.49,109.92L109.54,109.93L109.58,109.94L109.62,109.95L109.66,109.96L109.7,109.97L109.74,109.97L109.77,109.98L109.8,109.98L109.83,109.99L109.86,109.99L109.88,109.99L109.91,109.99L109.93,110L109.94,110L109.96,110L109.97,110L109.98,110L109.99,110L110,110L110,110L110,110L110,110L110,110L109.99,110L109.98,110L109.97,110L109.96,110L109.94,110L109.93,110L109.91,110.01L109.88,110.01L109.86,110.01L109.83,110.01L109.8,110.02L109.77,110.02L109.74,110.03L109.7,110.03L109.66,110.04L109.62,110.05L109.58,110.06L109.54,110.07L109.49,110.08L109.44,110.09L109.39,110.1L109.34,110.11L109.28,110.13L109.22,110.14L109.16,110.16L109.1,110.18L109.04,110.2L108.97,110.22L108.91,110.24L108.84,110.26L108.77,110.29L108.69,110.32L108.62,110.34L108.54,110.38L108.46,110.41L108.38,110.44L108.3,110.48L108.21,110.51L108.13,110.55L108.04,110.59L107.95,110.63L107.86,110.68L107.77,110.73L107.67,110.77L107.58,110.83L107.48,110.88L107.38,110.93L107.28,110.99L107.18,111.05L107.08,111.11L106.97,111.17L106.87,111.24L106.76,111.31L106.65,111.38L106.54,111.45L106.43,111.53L106.32,111.61L106.21,111.69L106.1,111.77L105.98,111.86L105.87,111.95L105.75,112.04L105.63,112.13L105.52,112.23L105.4,112.32L105.28,112.43L105.16,112.53L105.04,112.64L104.92,112.75L104.8,112.86L104.68,112.98L104.55,113.09L104.43,113.22L104.31,113.34L104.18,113.47L104.06,113.6L103.94,113.73L103.81,113.87L103.69,114L103.57,114.15L103.44,114.29L103.32,114.44L103.2,114.59L103.07,114.74L102.95,114.9L102.83,115.06L102.71,115.22L102.58,115.39L102.46,115.56L102.34,115.73L102.22,115.9L102.1,116.08L101.98,116.26L101.86,116.45L101.75,116.64L101.63,116.83L101.51,117.02L101.4,117.22L101.28,117.42L101.17,117.62L101.06,117.83L100.95,118.04L100.84,118.25L100.73,118.47L100.62,118.68L100.52,118.91L100.41,119.13L100.31,119.36L100.21,119.59L100.11,119.82L100.01,120.06L99.91,120.3L99.82,120.54L99.73,120.79L99.63,121.04L99.55,121.29L99.46,121.54L99.37,121.8L99.29,122.06L99.21,122.33L99.13,122.59L99.05,122.86L98.98,123.13L98.91,123.41L98.84,123.69L98.77,123.97L98.7,124.25L98.64,124.54L98.58,124.83L98.53,125.12L98.47,125.41L98.42,125.71L98.37,126.01L98.32,126.31L98.28,126.61L98.24,126.92L98.2,127.23L98.17,127.54L98.14,127.86L98.11,128.17L98.08,128.49L98.06,128.81L98.04,129.14L98.03,129.46L98.02,129.79L98.01,130.12L98,130.45L98,130.78L98,131.12L98.01,131.46L98.02,131.8L98.03,132.14L98.04,132.48L98.06,132.83L98.09,133.18L98.12,133.53L98.15,133.88L98.18,134.23L98.22,134.58L98.26,134.94L98.31,135.3L98.36,135.65L98.42,136.01L98.48,136.38L98.54,136.74L98.61,137.1L98.68,137.47L98.75,137.83L98.83,138.2L98.92,138.57L99.01,138.94L99.1,139.31L99.2,139.68L99.3,140.05L99.41,140.42L99.52,140.8L99.63,141.17L99.75,141.54L99.87,141.92L100,142.29L100.14,142.67L100.27,143.05L100.42,143.42L100.56,143.8L100.71,144.18L100.87,144.55L101.03,144.93L101.2,145.31L101.37,145.68L101.54,146.06L101.72,146.44L101.91,146.81L102.1,147.19L102.29,147.57L102.49,147.94L102.69,148.31L102.9,148.69L103.11,149.06L103.33,149.44L103.55,149.81L103.78,150.18L104.01,150.55L104.25,150.92L104.49,151.29L104.74,151.65L104.99,152.02L105.25,152.38L105.51,152.75L105.77,153.11L106.04,153.47L106.32,153.83L106.6,154.19L106.89,154.54L107.18,154.9L107.47,155.25L107.77,155.6L108.07,155.95L108.38,156.3L108.7,156.64L109.02,156.98L109.34,157.33L109.67,157.66L110,158L110.34,158.33L110.68,158.67L111.03,158.99L111.38,159.32L111.73,159.64L112.09,159.97L112.46,160.28L112.83,160.6L113.2,160.91L113.58,161.22L113.97,161.53L114.35,161.83L114.74,162.13L115.14,162.43L115.54,162.73L115.95,163.02L116.36,163.31L116.77,163.59L117.19,163.87L117.61,164.15L118.04,164.42L118.47,164.69L118.9,164.96L119.34,165.22L119.78,165.48L120.23,165.73L120.68,165.98L121.13,166.23L121.59,166.47L122.05,166.71L122.52,166.95L122.99,167.18L123.46,167.4L123.94,167.62L124.42,167.84L124.91,168.05L125.39,168.26L125.88,168.47L126.38,168.66L126.88,168.86L127.38,169.05L127.88,169.23L128.39,169.41L128.9,169.59L129.42,169.76L129.93,169.92L130.45,170.08L130.98,170.24L131.5,170.39L132.03,170.53L132.56,170.67L133.1,170.81L133.64,170.93L134.17,171.06L134.72,171.18L135.26,171.29L135.81,171.4L136.36,171.5L136.91,171.59L137.46,171.69L138.02,171.77L138.58,171.85L139.14,171.92L139.7,171.99L140.27,172.05L140.83,172.11L141.4,172.16L141.97,172.21L142.54,172.25L143.11,172.28L143.69,172.31L144.26,172.33L144.84,172.34L145.42,172.35L146,172.35L146.58,172.35L147.16,172.34L147.75,172.33L148.33,172.3L148.92,172.28L149.5,172.24L150.09,172.2L150.67,172.16L151.26,172.1L151.85,172.05L152.44,171.98L153.03,171.91L153.62,171.83L154.21,171.75L154.8,171.66L155.39,171.56L155.98,171.46L156.57,171.35L157.16,171.23L157.75,171.11L158.33,170.98L158.92,170.85L159.51,170.71L160.1,170.56L160.69,170.41L161.27,170.25L161.86,170.08L162.44,169.91L163.03,169.73L163.61,169.54L164.19,169.35L164.77,169.15L165.35,168.94L165.93,168.73L166.51,168.51L167.08,168.29L167.65,168.06L168.23,167.82L168.8,167.58L169.37,167.33L169.93,167.07L170.5,166.81L171.06,166.54L171.62,166.27L172.18,165.99L172.74,165.7L173.29,165.41L173.84,165.11L174.39,164.8L174.94,164.49L175.48,164.17L176.02,163.85L176.56,163.52L177.1,163.18L177.63,162.84L178.16,162.49L178.69,162.14L179.21,161.78L179.73,161.41L180.25,161.04L180.76,160.66L181.27,160.28L181.78,159.89L182.28,159.49L182.78,159.09L183.28,158.69L183.77,158.28L184.26,157.86L184.75,157.44L185.23,157.01L185.7,156.57L186.18,156.13L186.65,155.69L187.11,155.24L187.57,154.78L188.02,154.32L188.48,153.86L188.92,153.39L189.36,152.91L189.8,152.43L190.23,151.95L190.66,151.46L191.09,150.96L191.5,150.46L191.92,149.95L192.33,149.44L192.73,148.93L193.13,148.41L193.52,147.89L193.91,147.36L194.29,146.83L194.67,146.29L195.04,145.75L195.41,145.2L195.77,144.65L196.12,144.1L196.47,143.54L196.82,142.98L197.16,142.41L197.49,141.84L197.82,141.27L198.14,140.69L198.45,140.11L198.76,139.53L199.07,138.94L199.36,138.35L199.66,137.75L199.94,137.15L200.22,136.55L200.49,135.95L200.76,135.34L201.02,134.73L201.28,134.12L201.52,133.5L201.76,132.88L202,132.26L202.23,131.63L202.45,131L202.67,130.37L202.88,129.74L203.08,129.11L203.27,128.47L203.46,127.83L203.65,127.19L203.82,126.54L203.99,125.9L204.16,125.25L204.31,124.6L204.46,123.95L204.6,123.3L204.74,122.64L204.87,121.98L204.99,121.33L205.1,120.67L205.21,120.01L205.31,119.35L205.41,118.68L205.5,118.02L205.58,117.35L205.65,116.69L205.72,116.02L205.78,115.35L205.83,114.69L205.87,114.02L205.91,113.35L205.94,112.68L205.97,112.01L205.99,111.34L206,110.67L206,110"></path></svg><p class="cap">Cardioide <span class="m">r = 1 + \cos\theta</span></p></div><div class="cell"><svg aria-label="Espiral de Arquimedes" class="fg" role="img" viewbox="0 0 220 220"><defs><marker id="espi-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><circle class="gr" cx="110" cy="110" fill="none" r="24"></circle><circle class="gr" cx="110" cy="110" fill="none" r="48"></circle><circle class="gr" cx="110" cy="110" fill="none" r="72"></circle><circle class="gr" cx="110" cy="110" fill="none" r="96"></circle><line class="gr" x1="14" x2="206" y1="110" y2="110"></line><line class="gr" x1="26.86" x2="193.14" y1="158" y2="62"></line><line class="gr" x1="62" x2="158" y1="193.14" y2="26.86"></line><line class="gr" x1="110" x2="110" y1="206" y2="14"></line><line class="gr" x1="158" x2="62" y1="193.14" y2="26.86"></line><line class="gr" x1="193.14" x2="26.86" y1="158" y2="62"></line><path class="ck w2" d="M110,110L110.11,110L110.21,109.99L110.32,109.99L110.43,109.98L110.53,109.96L110.64,109.95L110.74,109.93L110.85,109.9L110.95,109.88L111.06,109.85L111.16,109.82L111.26,109.79L111.36,109.75L111.46,109.71L111.57,109.67L111.66,109.62L111.76,109.57L111.86,109.52L111.96,109.47L112.05,109.41L112.14,109.35L112.24,109.29L112.33,109.23L112.42,109.16L112.51,109.09L112.59,109.02L112.68,108.94L112.76,108.86L112.84,108.78L112.92,108.7L113,108.61L113.08,108.53L113.15,108.43L113.23,108.34L113.3,108.25L113.37,108.15L113.43,108.05L113.5,107.95L113.56,107.85L113.62,107.74L113.68,107.63L113.73,107.52L113.78,107.41L113.84,107.29L113.88,107.18L113.93,107.06L113.97,106.94L114.01,106.82L114.05,106.7L114.09,106.57L114.12,106.45L114.15,106.32L114.17,106.19L114.2,106.06L114.22,105.92L114.24,105.79L114.25,105.66L114.27,105.52L114.28,105.38L114.28,105.24L114.29,105.1L114.29,104.96L114.28,104.82L114.28,104.68L114.27,104.54L114.26,104.39L114.24,104.25L114.22,104.1L114.2,103.96L114.18,103.81L114.15,103.66L114.12,103.52L114.08,103.37L114.04,103.22L114,103.07L113.95,102.92L113.91,102.78L113.85,102.63L113.8,102.48L113.74,102.33L113.68,102.18L113.61,102.03L113.54,101.89L113.47,101.74L113.4,101.59L113.32,101.45L113.23,101.3L113.15,101.16L113.06,101.01L112.97,100.87L112.87,100.73L112.77,100.59L112.67,100.45L112.56,100.31L112.45,100.17L112.34,100.03L112.22,99.89L112.1,99.76L111.98,99.63L111.85,99.5L111.72,99.37L111.59,99.24L111.45,99.11L111.31,98.98L111.17,98.86L111.02,98.74L110.88,98.62L110.72,98.5L110.57,98.39L110.41,98.27L110.25,98.16L110.08,98.05L109.92,97.95L109.75,97.84L109.57,97.74L109.4,97.64L109.22,97.54L109.03,97.45L108.85,97.36L108.66,97.27L108.47,97.18L108.28,97.1L108.08,97.02L107.89,96.94L107.68,96.87L107.48,96.8L107.28,96.73L107.07,96.67L106.86,96.6L106.65,96.55L106.43,96.49L106.21,96.44L105.99,96.39L105.77,96.35L105.55,96.3L105.32,96.27L105.1,96.23L104.87,96.2L104.64,96.18L104.41,96.15L104.17,96.14L103.94,96.12L103.7,96.11L103.46,96.1L103.22,96.1L102.98,96.1L102.74,96.1L102.49,96.11L102.25,96.13L102,96.14L101.75,96.17L101.5,96.19L101.26,96.22L101.01,96.25L100.75,96.29L100.5,96.34L100.25,96.38L100,96.43L99.75,96.49L99.49,96.55L99.24,96.62L98.99,96.69L98.73,96.76L98.48,96.84L98.22,96.92L97.97,97.01L97.72,97.1L97.46,97.2L97.21,97.3L96.96,97.4L96.7,97.51L96.45,97.63L96.2,97.75L95.95,97.87L95.7,98L95.45,98.13L95.2,98.27L94.96,98.42L94.71,98.56L94.47,98.71L94.22,98.87L93.98,99.03L93.74,99.2L93.5,99.37L93.27,99.54L93.03,99.72L92.8,99.91L92.56,100.09L92.33,100.29L92.11,100.49L91.88,100.69L91.66,100.89L91.43,101.1L91.22,101.32L91,101.54L90.78,101.76L90.57,101.99L90.36,102.23L90.16,102.46L89.95,102.7L89.75,102.95L89.55,103.2L89.36,103.45L89.17,103.71L88.98,103.97L88.8,104.24L88.61,104.51L88.44,104.78L88.26,105.06L88.09,105.34L87.92,105.63L87.76,105.92L87.6,106.21L87.44,106.51L87.29,106.81L87.14,107.11L87,107.42L86.86,107.73L86.72,108.05L86.59,108.36L86.46,108.68L86.34,109.01L86.22,109.34L86.11,109.67L86,110L85.9,110.34L85.8,110.68L85.7,111.02L85.61,111.36L85.53,111.71L85.45,112.06L85.37,112.41L85.3,112.77L85.24,113.13L85.18,113.49L85.12,113.85L85.07,114.22L85.03,114.58L84.99,114.95L84.96,115.32L84.93,115.7L84.91,116.07L84.89,116.45L84.88,116.82L84.88,117.2L84.88,117.58L84.89,117.97L84.9,118.35L84.92,118.73L84.94,119.12L84.97,119.51L85.01,119.9L85.05,120.28L85.1,120.67L85.15,121.06L85.21,121.45L85.28,121.84L85.35,122.24L85.43,122.63L85.51,123.02L85.6,123.41L85.7,123.8L85.8,124.2L85.91,124.59L86.03,124.98L86.15,125.37L86.28,125.76L86.41,126.15L86.55,126.54L86.7,126.93L86.85,127.32L87.01,127.7L87.18,128.09L87.35,128.47L87.53,128.86L87.71,129.24L87.91,129.62L88.1,130L88.31,130.37L88.52,130.75L88.73,131.12L88.95,131.49L89.18,131.86L89.42,132.23L89.66,132.59L89.91,132.95L90.16,133.31L90.42,133.67L90.68,134.02L90.96,134.38L91.23,134.72L91.52,135.07L91.81,135.41L92.1,135.75L92.4,136.09L92.71,136.42L93.03,136.75L93.34,137.07L93.67,137.4L94,137.71L94.34,138.03L94.68,138.34L95.03,138.64L95.38,138.94L95.74,139.24L96.1,139.53L96.47,139.82L96.85,140.11L97.23,140.38L97.61,140.66L98,140.93L98.4,141.19L98.8,141.45L99.21,141.71L99.62,141.96L100.03,142.2L100.45,142.44L100.88,142.67L101.31,142.9L101.74,143.12L102.18,143.34L102.62,143.55L103.07,143.75L103.52,143.95L103.98,144.14L104.44,144.33L104.9,144.51L105.37,144.68L105.84,144.85L106.32,145.01L106.8,145.16L107.28,145.31L107.77,145.45L108.26,145.58L108.75,145.71L109.25,145.83L109.75,145.95L110.25,146.05L110.76,146.15L111.27,146.24L111.78,146.33L112.29,146.41L112.81,146.48L113.33,146.54L113.85,146.6L114.37,146.65L114.9,146.69L115.42,146.72L115.95,146.75L116.48,146.77L117.02,146.78L117.55,146.78L118.09,146.77L118.62,146.76L119.16,146.74L119.7,146.71L120.24,146.68L120.78,146.63L121.32,146.58L121.87,146.52L122.41,146.45L122.95,146.38L123.5,146.29L124.04,146.2L124.58,146.1L125.13,145.99L125.67,145.87L126.22,145.75L126.76,145.61L127.3,145.47L127.84,145.32L128.38,145.16L128.92,145L129.46,144.82L130,144.64L130.54,144.45L131.07,144.25L131.6,144.04L132.14,143.83L132.67,143.6L133.19,143.37L133.72,143.13L134.24,142.88L134.76,142.63L135.28,142.36L135.8,142.09L136.31,141.81L136.82,141.52L137.33,141.22L137.84,140.91L138.34,140.6L138.84,140.28L139.33,139.95L139.82,139.61L140.31,139.27L140.79,138.92L141.27,138.55L141.75,138.19L142.22,137.81L142.68,137.43L143.15,137.03L143.6,136.63L144.06,136.23L144.51,135.81L144.95,135.39L145.39,134.96L145.82,134.53L146.25,134.08L146.67,133.63L147.09,133.18L147.5,132.71L147.9,132.24L148.3,131.76L148.7,131.27L149.09,130.78L149.47,130.28L149.84,129.78L150.21,129.27L150.57,128.75L150.93,128.22L151.28,127.69L151.62,127.15L151.95,126.61L152.28,126.06L152.6,125.5L152.91,124.94L153.22,124.38L153.52,123.8L153.81,123.23L154.09,122.64L154.37,122.05L154.63,121.46L154.89,120.86L155.14,120.26L155.39,119.65L155.62,119.03L155.85,118.41L156.07,117.79L156.28,117.16L156.48,116.53L156.67,115.9L156.85,115.26L157.03,114.61L157.19,113.96L157.35,113.31L157.5,112.66L157.64,112L157.77,111.33L157.89,110.67L158,110L158.1,109.33L158.19,108.65L158.28,107.98L158.35,107.3L158.42,106.61L158.47,105.93L158.51,105.24L158.55,104.55L158.57,103.86L158.59,103.17L158.59,102.48L158.59,101.78L158.58,101.08L158.55,100.39L158.52,99.69L158.47,98.99L158.42,98.29L158.35,97.59L158.28,96.88L158.19,96.18L158.1,95.48L157.99,94.78L157.87,94.07L157.75,93.37L157.61,92.67L157.46,91.97L157.31,91.27L157.14,90.57L156.96,89.87L156.77,89.18L156.58,88.48L156.37,87.79L156.15,87.09L155.92,86.4L155.68,85.71L155.43,85.03L155.17,84.34L154.9,83.66L154.62,82.98L154.32,82.3L154.02,81.63L153.71,80.96L153.39,80.29L153.06,79.63L152.72,78.96L152.36,78.31L152,77.65L151.63,77L151.25,76.36L150.86,75.72L150.45,75.08L150.04,74.45L149.62,73.82L149.19,73.2L148.75,72.58L148.3,71.97L147.84,71.36L147.37,70.76L146.89,70.16L146.4,69.57L145.9,68.99L145.4,68.41L144.88,67.84L144.35,67.27L143.82,66.71L143.28,66.16L142.73,65.61L142.16,65.07L141.59,64.54L141.02,64.02L140.43,63.5L139.83,62.99L139.23,62.48L138.62,61.99L138,61.5L137.37,61.02L136.74,60.55L136.09,60.09L135.44,59.63L134.78,59.19L134.12,58.75L133.44,58.32L132.76,57.9L132.07,57.49L131.38,57.09L130.68,56.7L129.97,56.31L129.25,55.94L128.53,55.57L127.8,55.22L127.06,54.87L126.32,54.54L125.58,54.21L124.82,53.9L124.06,53.59L123.3,53.3L122.53,53.01L121.75,52.74L120.97,52.48L120.19,52.22L119.4,51.98L118.6,51.75L117.8,51.53L117,51.32L116.19,51.12L115.38,50.94L114.56,50.76L113.74,50.6L112.91,50.44L112.08,50.3L111.25,50.17L110.42,50.05L109.58,49.95L108.74,49.85L107.9,49.77L107.05,49.7L106.2,49.64L105.35,49.59L104.5,49.56L103.64,49.53L102.79,49.52L101.93,49.52L101.07,49.54L100.21,49.56L99.35,49.6L98.49,49.65L97.62,49.71L96.76,49.78L95.9,49.87L95.03,49.97L94.17,50.08L93.31,50.21L92.44,50.34L91.58,50.49L90.72,50.65L89.86,50.83L89,51.01L88.14,51.21L87.28,51.43L86.42,51.65L85.57,51.89L84.72,52.13L83.87,52.4L83.02,52.67L82.18,52.96L81.34,53.26L80.5,53.57L79.66,53.89L78.83,54.23L78,54.57L77.17,54.93L76.35,55.31L75.54,55.69L74.72,56.09L73.91,56.5L73.11,56.92L72.31,57.35L71.51,57.8L70.73,58.26L69.94,58.73L69.16,59.21L68.39,59.7L67.62,60.21L66.86,60.72L66.11,61.25L65.36,61.79L64.61,62.34L63.88,62.9L63.15,63.48L62.43,64.06L61.71,64.66L61.01,65.26L60.31,65.88L59.61,66.51L58.93,67.15L58.25,67.8L57.59,68.46L56.93,69.13L56.28,69.81L55.63,70.5L55,71.2L54.38,71.91L53.76,72.64L53.16,73.37L52.56,74.11L51.97,74.86L51.4,75.62L50.83,76.39L50.27,77.16L49.72,77.95L49.19,78.75L48.66,79.55L48.15,80.36L47.64,81.19L47.15,82.02L46.67,82.85L46.19,83.7L45.73,84.56L45.29,85.42L44.85,86.29L44.42,87.16L44.01,88.05L43.61,88.94L43.22,89.84L42.84,90.74L42.47,91.65L42.12,92.57L41.78,93.5L41.45,94.43L41.14,95.36L40.84,96.31L40.55,97.25L40.27,98.21L40.01,99.16L39.76,100.13L39.52,101.1L39.3,102.07L39.09,103.05L38.89,104.03L38.71,105.01L38.54,106L38.38,107L38.24,108L38.11,109L38,110L37.9,111.01L37.81,112.02L37.74,113.03L37.69,114.04L37.64,115.06L37.61,116.08L37.6,117.1L37.6,118.12L37.62,119.14L37.64,120.17L37.69,121.19L37.75,122.22L37.82,123.25L37.91,124.27L38.01,125.3L38.12,126.33L38.26,127.36L38.4,128.38L38.56,129.41L38.74,130.43L38.93,131.46L39.13,132.48L39.35,133.5L39.59,134.52L39.84,135.54L40.1,136.55L40.38,137.57L40.67,138.58L40.98,139.58L41.3,140.59L41.64,141.59L41.99,142.59L42.36,143.58L42.74,144.57L43.13,145.55L43.54,146.54L43.96,147.51L44.4,148.49L44.86,149.45L45.32,150.42L45.8,151.37L46.3,152.32L46.81,153.27L47.33,154.21L47.87,155.14L48.42,156.07L48.98,156.99L49.56,157.9L50.15,158.81L50.76,159.71L51.38,160.6L52.01,161.49L52.66,162.36L53.32,163.23L53.99,164.09L54.67,164.94L55.37,165.79L56.08,166.62L56.8,167.45L57.54,168.26L58.29,169.07L59.05,169.87L59.82,170.65L60.61,171.43L61.4,172.2L62.21,172.96L63.03,173.7L63.86,174.44L64.71,175.17L65.56,175.88L66.43,176.58L67.31,177.28L68.19,177.96L69.09,178.63L70,179.28L70.92,179.93L71.85,180.56L72.79,181.18L73.74,181.79L74.7,182.38L75.67,182.97L76.64,183.53L77.63,184.09L78.63,184.63L79.63,185.16L80.65,185.68L81.67,186.18L82.7,186.67L83.74,187.15L84.78,187.61L85.84,188.05L86.9,188.48L87.97,188.9L89.05,189.31L90.13,189.69L91.22,190.07L92.32,190.43L93.42,190.77L94.53,191.1L95.65,191.41L96.77,191.71L97.89,191.99L99.02,192.26L100.16,192.51L101.3,192.74L102.45,192.96L103.6,193.17L104.76,193.36L105.91,193.53L107.08,193.68L108.24,193.82L109.41,193.94L110.59,194.05L111.76,194.14L112.94,194.22L114.12,194.27L115.3,194.31L116.49,194.34L117.68,194.34L118.86,194.34L120.05,194.31L121.24,194.27L122.43,194.21L123.63,194.13L124.82,194.04L126.01,193.93L127.2,193.8L128.39,193.66L129.58,193.49L130.77,193.32L131.96,193.12L133.15,192.91L134.33,192.68L135.52,192.43L136.7,192.17L137.88,191.89L139.05,191.59L140.23,191.28L141.4,190.95L142.57,190.6L143.73,190.24L144.89,189.86L146.04,189.46L147.2,189.05L148.34,188.61L149.48,188.17L150.62,187.7L151.75,187.22L152.88,186.72L154,186.21L155.11,185.68L156.22,185.13L157.32,184.57L158.42,183.99L159.51,183.4L160.59,182.79L161.66,182.16L162.73,181.52L163.79,180.86L164.83,180.19L165.88,179.5L166.91,178.79L167.93,178.07L168.95,177.34L169.95,176.59L170.95,175.82L171.94,175.04L172.91,174.25L173.88,173.44L174.84,172.61L175.78,171.77L176.72,170.92L177.64,170.05L178.55,169.17L179.45,168.28L180.34,167.37L181.22,166.45L182.09,165.52L182.94,164.57L183.78,163.61L184.61,162.63L185.43,161.65L186.23,160.65L187.02,159.63L187.79,158.61L188.56,157.58L189.31,156.53L190.04,155.47L190.76,154.4L191.47,153.32L192.16,152.22L192.84,151.12L193.5,150.01L194.14,148.88L194.78,147.75L195.39,146.6L196,145.44L196.58,144.28L197.15,143.11L197.7,141.92L198.24,140.73L198.76,139.53L199.27,138.32L199.76,137.1L200.23,135.87L200.69,134.64L201.12,133.4L201.55,132.15L201.95,130.89L202.34,129.63L202.71,128.36L203.06,127.08L203.39,125.8L203.71,124.51L204.01,123.21L204.29,121.91L204.55,120.61L204.8,119.3L205.03,117.98L205.23,116.66L205.42,115.34L205.6,114.01L205.75,112.67L205.88,111.34L206,110"></path></svg><p class="cap">Espiral <span class="m">r = \theta</span>, <span class="m">0 \le \theta \le 4\pi</span></p></div><figcaption>Três curvas em coordenadas polares <span class="m">(r, \theta)</span>, com <span class="m">x = r\cos\theta</span> e <span class="m">y = r\sen\theta</span>.</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Curva</th>
+<th>Equação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rosácea</td>
+<td><span class="m">r = a\cos(k\theta)</span>: <span class="m">k</span> pétalas se <span class="m">k</span> é ímpar, <span class="m">2k</span> se é par</td>
+</tr>
+<tr>
+<td>Cardioide</td>
+<td><span class="m">r = a(1 + \cos\theta)</span></td>
+</tr>
+<tr>
+<td>Limaçon de Pascal</td>
+<td><span class="m">r = b + a\cos\theta</span></td>
+</tr>
+<tr>
+<td>Lemniscata de Bernoulli</td>
+<td><span class="m">r^2 = a^2\cos 2\theta</span>, ou <span class="m">(x^2 + y^2)^2 = a^2(x^2 - y^2)</span></td>
+</tr>
+<tr>
+<td>Espiral de Arquimedes</td>
+<td><span class="m">r = a\theta</span></td>
+</tr>
+<tr>
+<td>Espiral logarítmica</td>
+<td><span class="m">r = a e^{b\theta}</span> (corta os raios sob ângulo constante; conchas de náutilo)</td>
+</tr>
+<tr>
+<td>Cicloide (paramétrica)</td>
+<td><span class="m">x = R(t - \sen t)</span>, <span class="m">\ y = R(1 - \cos t)</span>: um arco tem comprimento <span class="m">8R</span> e área <span class="m">3\pi R^2</span>; é a curva de descida mais rápida (braquistócrona)</td>
+</tr>
+<tr>
+<td>Astroide</td>
+<td><span class="m">x^{2/3} + y^{2/3} = a^{2/3}</span></td>
+</tr>
+<tr>
+<td>Fólio de Descartes</td>
+<td><span class="m">x^3 + y^3 = 3axy</span></td>
+</tr>
+<tr>
+<td>Catenária</td>
+<td><span class="m">y = a\cosh(x/a)</span></td>
+</tr>
+<tr>
+<td>Curva de Lissajous</td>
+<td><span class="m">x = \sen(at + \delta)</span>, <span class="m">\ y = \sen(bt)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lugares geométricos</strong> clássicos: mediatriz de <span class="m">AB</span> (equidistantes de <span class="m">A</span> e <span class="m">B</span>); bissetriz (equidistantes de duas retas); circunferência de Apolônio (<span class="m">PA/PB = k \ne 1</span> dá uma circunferência); lugar dos pontos que veem <span class="m">AB</span> sob ângulo reto (circunferência de diâmetro <span class="m">AB</span>).</p>
+</section>

@@ -1,0 +1,342 @@
+<div class="intro">
+<p>A teoria dos números estuda os inteiros: divisibilidade, primos, congruências e equações com soluções inteiras. Gauss a chamou de "rainha da matemática". Hoje ela sustenta a criptografia de chave pública, os códigos corretores de erros e boa parte da computação.</p>
+</div><section class="sub"><h3 class="st" id="teoria-dos-numeros-divisibilidade-e-algoritmo-da-divisao"><span class="n">5.1</span><span>Divisibilidade e algoritmo da divisão</span></h3>
+<p><span class="m">a</span> <strong>divide</strong> <span class="m">b</span> (<span class="m">a \mid b</span>) se existe <span class="m">k \in \Z</span> com <span class="m">b = ka</span>. Diz-se que <span class="m">b</span> é múltiplo de <span class="m">a</span> e <span class="m">a</span> é divisor de <span class="m">b</span>.</p>
+<div class="bx bx-prop"><p class="bx-t"><b>Propriedades</b></p>
+<p><span class="m">a \mid a</span>; <span class="m">\ 1 \mid a</span>; <span class="m">\ a \mid 0</span>; se <span class="m">a \mid b</span> e <span class="m">b \mid c</span>, então <span class="m">a \mid c</span>; se <span class="m">a \mid b</span> e <span class="m">a \mid c</span>, então <span class="m">a \mid (mb + nc)</span> para quaisquer inteiros <span class="m">m, n</span>; se <span class="m">a \mid b</span> e <span class="m">b \ne 0</span>, então <span class="m">|a| \le |b|</span>; se <span class="m">a \mid b</span> e <span class="m">b \mid a</span>, então <span class="m">a = \pm b</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Algoritmo da divisão (de Euclides)</b></p>
+<p>Para <span class="m">a, b \in \Z</span> com <span class="m">b \ne 0</span> existem únicos <span class="m">q, r \in \Z</span> tais que <span class="m">a = bq + r</span> e <span class="m">0 \le r &lt; |b|</span>. Ex.: <span class="m">-17 = 5 \cdot (-4) + 3</span> (o resto nunca é negativo).</p>
+</div>
+<h4>Critérios de divisibilidade (base 10)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Divisor</th>
+<th>Critério</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>último algarismo par</td>
+</tr>
+<tr>
+<td>3</td>
+<td>soma dos algarismos divisível por 3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>dois últimos algarismos formam múltiplo de 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>termina em 0 ou 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>divisível por 2 e por 3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>retire o último algarismo e subtraia o dobro dele do que sobrou; repita (343 → 34 − 6 = 28 ✓)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>três últimos algarismos formam múltiplo de 8</td>
+</tr>
+<tr>
+<td>9</td>
+<td>soma dos algarismos divisível por 9</td>
+</tr>
+<tr>
+<td>10</td>
+<td>termina em 0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>soma alternada dos algarismos (da direita para a esquerda) divisível por 11 (918 082 → 2 − 8 + 0 − 8 + 1 − 9 = −22 ✓)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>divisível por 3 e por 4</td>
+</tr>
+<tr>
+<td>13</td>
+<td>retire o último algarismo e some 4 vezes ele ao que sobrou (169 → 16 + 36 = 52 ✓)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>termina em 00, 25, 50 ou 75</td>
+</tr>
+<tr>
+<td><span class="m">2^k</span> ou <span class="m">5^k</span></td>
+<td>os <span class="m">k</span> últimos algarismos formam múltiplo de <span class="m">2^k</span> ou <span class="m">5^k</span></td>
+</tr>
+<tr>
+<td>7, 11 e 13</td>
+<td>soma alternada dos blocos de 3 algarismos (pois <span class="m">1001 = 7 \cdot 11 \cdot 13</span>)</td>
+</tr>
+<tr>
+<td>27 e 37</td>
+<td>soma dos blocos de 3 algarismos (pois <span class="m">999 = 27 \cdot 37</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O resto da divisão por 9 é o resto da soma dos algarismos ("noves fora"), o que permite conferir contas.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-numeros-primos"><span class="n">5.2</span><span>Números primos</span></h3>
+<div class="bx bx-def"><p class="bx-t"><b>Primo e composto</b></p>
+<p>Um inteiro <span class="m">p &gt; 1</span> é <strong>primo</strong> se seus únicos divisores positivos são 1 e <span class="m">p</span>. Um inteiro <span class="m">n &gt; 1</span> não primo é <strong>composto</strong>. O número 1 não é primo nem composto.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema fundamental da aritmética</b></p>
+<p>Todo inteiro <span class="m">n &gt; 1</span> se escreve como produto de primos, <span class="m">n = p_1^{a_1} p_2^{a_2} \cdots p_k^{a_k}</span>, de modo único a menos da ordem dos fatores. Ex.: <span class="m">360 = 2^3 \cdot 3^2 \cdot 5</span>.</p>
+</div>
+<p><strong>Lema de Euclides</strong>: se <span class="m">p</span> é primo e <span class="m">p \mid ab</span>, então <span class="m">p \mid a</span> ou <span class="m">p \mid b</span> (é o que garante a unicidade).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Infinitude dos primos (Euclides, c. 300 a.C.)</b></p>
+<p>Se <span class="m">p_1, \dots, p_k</span> fossem todos os primos, <span class="m">N = p_1 p_2 \cdots p_k + 1</span> deixaria resto 1 na divisão por cada <span class="m">p_i</span>; então algum primo que divide <span class="m">N</span> não estaria na lista. Contradição.</p>
+</div>
+<p><strong>Crivo de Eratóstenes</strong>: liste <span class="m">2, \dots, n</span>; para cada primo <span class="m">p \le \sqrt n</span> ainda não riscado, risque seus múltiplos a partir de <span class="m">p^2</span>; sobram os primos. Para testar se <span class="m">n</span> é primo, basta tentar divisores primos até <span class="m">\sqrt n</span>.</p>
+<p>Os 168 primos menores que 1000:</p>
+<div class="tw"><table class="num grid"><tbody><tr><td>2</td><td>3</td><td>5</td><td>7</td><td>11</td><td>13</td><td>17</td><td>19</td><td>23</td><td>29</td><td>31</td><td>37</td></tr><tr><td>41</td><td>43</td><td>47</td><td>53</td><td>59</td><td>61</td><td>67</td><td>71</td><td>73</td><td>79</td><td>83</td><td>89</td></tr><tr><td>97</td><td>101</td><td>103</td><td>107</td><td>109</td><td>113</td><td>127</td><td>131</td><td>137</td><td>139</td><td>149</td><td>151</td></tr><tr><td>157</td><td>163</td><td>167</td><td>173</td><td>179</td><td>181</td><td>191</td><td>193</td><td>197</td><td>199</td><td>211</td><td>223</td></tr><tr><td>227</td><td>229</td><td>233</td><td>239</td><td>241</td><td>251</td><td>257</td><td>263</td><td>269</td><td>271</td><td>277</td><td>281</td></tr><tr><td>283</td><td>293</td><td>307</td><td>311</td><td>313</td><td>317</td><td>331</td><td>337</td><td>347</td><td>349</td><td>353</td><td>359</td></tr><tr><td>367</td><td>373</td><td>379</td><td>383</td><td>389</td><td>397</td><td>401</td><td>409</td><td>419</td><td>421</td><td>431</td><td>433</td></tr><tr><td>439</td><td>443</td><td>449</td><td>457</td><td>461</td><td>463</td><td>467</td><td>479</td><td>487</td><td>491</td><td>499</td><td>503</td></tr><tr><td>509</td><td>521</td><td>523</td><td>541</td><td>547</td><td>557</td><td>563</td><td>569</td><td>571</td><td>577</td><td>587</td><td>593</td></tr><tr><td>599</td><td>601</td><td>607</td><td>613</td><td>617</td><td>619</td><td>631</td><td>641</td><td>643</td><td>647</td><td>653</td><td>659</td></tr><tr><td>661</td><td>673</td><td>677</td><td>683</td><td>691</td><td>701</td><td>709</td><td>719</td><td>727</td><td>733</td><td>739</td><td>743</td></tr><tr><td>751</td><td>757</td><td>761</td><td>769</td><td>773</td><td>787</td><td>797</td><td>809</td><td>811</td><td>821</td><td>823</td><td>827</td></tr><tr><td>829</td><td>839</td><td>853</td><td>857</td><td>859</td><td>863</td><td>877</td><td>881</td><td>883</td><td>887</td><td>907</td><td>911</td></tr><tr><td>919</td><td>929</td><td>937</td><td>941</td><td>947</td><td>953</td><td>967</td><td>971</td><td>977</td><td>983</td><td>991</td><td>997</td></tr></tbody></table></div><details><summary>Primos entre 1.000 e 10.000 (1061 números)</summary><p class="plist">1009 1013 1019 1021 1031 1033 1039 1049 1051 1061 1063 1069 1087 1091 1093 1097 1103 1109 1117 1123 1129 1151 1153 1163 1171 1181 1187 1193 1201 1213 1217 1223 1229 1231 1237 1249 1259 1277 1279 1283 1289 1291 1297 1301 1303 1307 1319 1321 1327 1361 1367 1373 1381 1399 1409 1423 1427 1429 1433 1439 1447 1451 1453 1459 1471 1481 1483 1487 1489 1493 1499 1511 1523 1531 1543 1549 1553 1559 1567 1571 1579 1583 1597 1601 1607 1609 1613 1619 1621 1627 1637 1657 1663 1667 1669 1693 1697 1699 1709 1721 1723 1733 1741 1747 1753 1759 1777 1783 1787 1789 1801 1811 1823 1831 1847 1861 1867 1871 1873 1877 1879 1889 1901 1907 1913 1931 1933 1949 1951 1973 1979 1987 1993 1997 1999 2003 2011 2017 2027 2029 2039 2053 2063 2069 2081 2083 2087 2089 2099 2111 2113 2129 2131 2137 2141 2143 2153 2161 2179 2203 2207 2213 2221 2237 2239 2243 2251 2267 2269 2273 2281 2287 2293 2297 2309 2311 2333 2339 2341 2347 2351 2357 2371 2377 2381 2383 2389 2393 2399 2411 2417 2423 2437 2441 2447 2459 2467 2473 2477 2503 2521 2531 2539 2543 2549 2551 2557 2579 2591 2593 2609 2617 2621 2633 2647 2657 2659 2663 2671 2677 2683 2687 2689 2693 2699 2707 2711 2713 2719 2729 2731 2741 2749 2753 2767 2777 2789 2791 2797 2801 2803 2819 2833 2837 2843 2851 2857 2861 2879 2887 2897 2903 2909 2917 2927 2939 2953 2957 2963 2969 2971 2999 3001 3011 3019 3023 3037 3041 3049 3061 3067 3079 3083 3089 3109 3119 3121 3137 3163 3167 3169 3181 3187 3191 3203 3209 3217 3221 3229 3251 3253 3257 3259 3271 3299 3301 3307 3313 3319 3323 3329 3331 3343 3347 3359 3361 3371 3373 3389 3391 3407 3413 3433 3449 3457 3461 3463 3467 3469 3491 3499 3511 3517 3527 3529 3533 3539 3541 3547 3557 3559 3571 3581 3583 3593 3607 3613 3617 3623 3631 3637 3643 3659 3671 3673 3677 3691 3697 3701 3709 3719 3727 3733 3739 3761 3767 3769 3779 3793 3797 3803 3821 3823 3833 3847 3851 3853 3863 3877 3881 3889 3907 3911 3917 3919 3923 3929 3931 3943 3947 3967 3989 4001 4003 4007 4013 4019 4021 4027 4049 4051 4057 4073 4079 4091 4093 4099 4111 4127 4129 4133 4139 4153 4157 4159 4177 4201 4211 4217 4219 4229 4231 4241 4243 4253 4259 4261 4271 4273 4283 4289 4297 4327 4337 4339 4349 4357 4363 4373 4391 4397 4409 4421 4423 4441 4447 4451 4457 4463 4481 4483 4493 4507 4513 4517 4519 4523 4547 4549 4561 4567 4583 4591 4597 4603 4621 4637 4639 4643 4649 4651 4657 4663 4673 4679 4691 4703 4721 4723 4729 4733 4751 4759 4783 4787 4789 4793 4799 4801 4813 4817 4831 4861 4871 4877 4889 4903 4909 4919 4931 4933 4937 4943 4951 4957 4967 4969 4973 4987 4993 4999 5003 5009 5011 5021 5023 5039 5051 5059 5077 5081 5087 5099 5101 5107 5113 5119 5147 5153 5167 5171 5179 5189 5197 5209 5227 5231 5233 5237 5261 5273 5279 5281 5297 5303 5309 5323 5333 5347 5351 5381 5387 5393 5399 5407 5413 5417 5419 5431 5437 5441 5443 5449 5471 5477 5479 5483 5501 5503 5507 5519 5521 5527 5531 5557 5563 5569 5573 5581 5591 5623 5639 5641 5647 5651 5653 5657 5659 5669 5683 5689 5693 5701 5711 5717 5737 5741 5743 5749 5779 5783 5791 5801 5807 5813 5821 5827 5839 5843 5849 5851 5857 5861 5867 5869 5879 5881 5897 5903 5923 5927 5939 5953 5981 5987 6007 6011 6029 6037 6043 6047 6053 6067 6073 6079 6089 6091 6101 6113 6121 6131 6133 6143 6151 6163 6173 6197 6199 6203 6211 6217 6221 6229 6247 6257 6263 6269 6271 6277 6287 6299 6301 6311 6317 6323 6329 6337 6343 6353 6359 6361 6367 6373 6379 6389 6397 6421 6427 6449 6451 6469 6473 6481 6491 6521 6529 6547 6551 6553 6563 6569 6571 6577 6581 6599 6607 6619 6637 6653 6659 6661 6673 6679 6689 6691 6701 6703 6709 6719 6733 6737 6761 6763 6779 6781 6791 6793 6803 6823 6827 6829 6833 6841 6857 6863 6869 6871 6883 6899 6907 6911 6917 6947 6949 6959 6961 6967 6971 6977 6983 6991 6997 7001 7013 7019 7027 7039 7043 7057 7069 7079 7103 7109 7121 7127 7129 7151 7159 7177 7187 7193 7207 7211 7213 7219 7229 7237 7243 7247 7253 7283 7297 7307 7309 7321 7331 7333 7349 7351 7369 7393 7411 7417 7433 7451 7457 7459 7477 7481 7487 7489 7499 7507 7517 7523 7529 7537 7541 7547 7549 7559 7561 7573 7577 7583 7589 7591 7603 7607 7621 7639 7643 7649 7669 7673 7681 7687 7691 7699 7703 7717 7723 7727 7741 7753 7757 7759 7789 7793 7817 7823 7829 7841 7853 7867 7873 7877 7879 7883 7901 7907 7919 7927 7933 7937 7949 7951 7963 7993 8009 8011 8017 8039 8053 8059 8069 8081 8087 8089 8093 8101 8111 8117 8123 8147 8161 8167 8171 8179 8191 8209 8219 8221 8231 8233 8237 8243 8263 8269 8273 8287 8291 8293 8297 8311 8317 8329 8353 8363 8369 8377 8387 8389 8419 8423 8429 8431 8443 8447 8461 8467 8501 8513 8521 8527 8537 8539 8543 8563 8573 8581 8597 8599 8609 8623 8627 8629 8641 8647 8663 8669 8677 8681 8689 8693 8699 8707 8713 8719 8731 8737 8741 8747 8753 8761 8779 8783 8803 8807 8819 8821 8831 8837 8839 8849 8861 8863 8867 8887 8893 8923 8929 8933 8941 8951 8963 8969 8971 8999 9001 9007 9011 9013 9029 9041 9043 9049 9059 9067 9091 9103 9109 9127 9133 9137 9151 9157 9161 9173 9181 9187 9199 9203 9209 9221 9227 9239 9241 9257 9277 9281 9283 9293 9311 9319 9323 9337 9341 9343 9349 9371 9377 9391 9397 9403 9413 9419 9421 9431 9433 9437 9439 9461 9463 9467 9473 9479 9491 9497 9511 9521 9533 9539 9547 9551 9587 9601 9613 9619 9623 9629 9631 9643 9649 9661 9677 9679 9689 9697 9719 9721 9733 9739 9743 9749 9767 9769 9781 9787 9791 9803 9811 9817 9829 9833 9839 9851 9857 9859 9871 9883 9887 9901 9907 9923 9929 9931 9941 9949 9967 9973</p></details>
+<h4>Divisores a partir da fatoração</h4>
+<p>Se <span class="m">n = p_1^{a_1} \cdots p_k^{a_k}</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Número de divisores positivos</td>
+<td><span class="m">\tau(n) = d(n) = (a_1 + 1)(a_2 + 1) \cdots (a_k + 1)</span></td>
+</tr>
+<tr>
+<td>Soma dos divisores</td>
+<td><span class="m">\sigma(n) = \displaystyle\prod_{i=1}^{k} \frac{p_i^{a_i + 1} - 1}{p_i - 1}</span></td>
+</tr>
+<tr>
+<td>Produto dos divisores</td>
+<td><span class="m">n^{\tau(n)/2}</span></td>
+</tr>
+<tr>
+<td><span class="m">n</span> é quadrado perfeito</td>
+<td>todos os <span class="m">a_i</span> são pares (<span class="m">\iff \tau(n)</span> é ímpar)</td>
+</tr>
+<tr>
+<td>Expoente de <span class="m">p</span> em <span class="m">n!</span> (Legendre)</td>
+<td><span class="m">\nu_p(n!) = \displaystyle\sum_{j \ge 1} \left\lfloor \frac{n}{p^j} \right\rfloor</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Zeros no fim de 100!</b></p>
+<p>O número de zeros finais é o expoente de 5: <span class="m">\lfloor 100/5 \rfloor + \lfloor 100/25 \rfloor = 20 + 4 = 24</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-mdc-mmc-e-o-algoritmo-de-euclides"><span class="n">5.3</span><span>MDC, MMC e o algoritmo de Euclides</span></h3>
+<p><span class="m">\mdc(a, b)</span> é o maior inteiro que divide <span class="m">a</span> e <span class="m">b</span>; <span class="m">\mmc(a, b)</span> é o menor positivo múltiplo de ambos. Pela fatoração, o mdc usa os primos comuns com os <strong>menores</strong> expoentes e o mmc, todos os primos com os <strong>maiores</strong> expoentes. Sempre vale</p>
+<p><span class="md">\mdc(a, b) \cdot \mmc(a, b) = |ab|.</span></p>
+<p><span class="m">a</span> e <span class="m">b</span> são <strong>primos entre si</strong> (coprimos) se <span class="m">\mdc(a, b) = 1</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Algoritmo de Euclides</b></p>
+<p><span class="m">\mdc(a, b) = \mdc(b, r)</span>, onde <span class="m">r</span> é o resto de <span class="m">a</span> por <span class="m">b</span>. Repetindo até o resto ser 0, o último resto não nulo é o mdc. O número de passos é no máximo cerca de 5 vezes o número de algarismos do menor número (Lamé); o pior caso são números de Fibonacci consecutivos.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>mdc(252, 198) e coeficientes de Bézout</b></p>
+<p><span class="m">252 = 1 \cdot 198 + 54</span>; <span class="m">\ 198 = 3 \cdot 54 + 36</span>; <span class="m">\ 54 = 1 \cdot 36 + 18</span>; <span class="m">\ 36 = 2 \cdot 18</span>. Logo <span class="m">\mdc = 18</span> e <span class="m">\mmc = 252 \cdot 198 / 18 = 2772</span>. Voltando: <span class="m">18 = 54 - 36 = 54 - (198 - 3 \cdot 54) = 4 \cdot 54 - 198 = 4(252 - 198) - 198 = 4 \cdot 252 - 5 \cdot 198</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Identidade de Bézout</b></p>
+<p>Existem inteiros <span class="m">x, y</span> com <span class="m">ax + by = \mdc(a, b)</span>; e <span class="m">\mdc(a, b)</span> é o menor inteiro positivo dessa forma. Em particular, <span class="m">\mdc(a, b) = 1 \iff</span> existem <span class="m">x, y</span> com <span class="m">ax + by = 1</span>.</p>
+</div>
+<p>Propriedades: <span class="m">\mdc(ka, kb) = |k|\,\mdc(a, b)</span>; se <span class="m">a \mid bc</span> e <span class="m">\mdc(a, b) = 1</span>, então <span class="m">a \mid c</span> (lema de Gauss); <span class="m">\mdc(F_m, F_n) = F_{\mdc(m, n)}</span> para números de Fibonacci; <span class="m">\mdc(2^m - 1, 2^n - 1) = 2^{\mdc(m, n)} - 1</span>.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-equacoes-diofantinas-lineares"><span class="n">5.4</span><span>Equações diofantinas lineares</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Solução de <span class="m">ax + by = c</span></b></p>
+<p>Seja <span class="m">d = \mdc(a, b)</span>. Há solução inteira se e somente se <span class="m">d \mid c</span>. Se <span class="m">(x_0, y_0)</span> é uma solução, todas são
+<span class="md">x = x_0 + \frac{b}{d}\,t, \qquad y = y_0 - \frac{a}{d}\,t, \qquad t \in \Z.</span></p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Exemplo</b></p>
+<p><span class="m">252x + 198y = 36</span>: como <span class="m">18 \mid 36</span>, multiplicamos Bézout por 2: <span class="m">x_0 = 8</span>, <span class="m">y_0 = -10</span>. Solução geral: <span class="m">x = 8 + 11t</span>, <span class="m">y = -10 - 14t</span>.</p>
+</div>
+<p><strong>Problema das moedas (Frobenius)</strong>: com moedas de valores coprimos <span class="m">a</span> e <span class="m">b</span>, o maior valor impossível de pagar é <span class="m">ab - a - b</span>, e exatamente <span class="m">\frac{(a-1)(b-1)}{2}</span> valores não são representáveis. Com moedas de 3 e 5, o maior impossível é 7.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-congruencias-e-aritmetica-modular"><span class="n">5.5</span><span>Congruências e aritmética modular</span></h3>
+<p><span class="m">a \equiv b \pmod n</span> significa <span class="m">n \mid (a - b)</span>, isto é, <span class="m">a</span> e <span class="m">b</span> deixam o mesmo resto na divisão por <span class="m">n</span>. É uma relação de equivalência compatível com soma e produto: se <span class="m">a \equiv b</span> e <span class="m">c \equiv d \pmod n</span>, então <span class="m">a + c \equiv b + d</span>, <span class="m">\ ac \equiv bd</span> e <span class="m">a^k \equiv b^k \pmod n</span>. As classes formam o anel <span class="m">\Z_n = \Z/n\Z = \{\bar 0, \bar 1, \dots, \overline{n-1}\}</span>.</p>
+<ul>
+<li><strong>Cancelamento</strong>: <span class="m">ac \equiv bc \pmod n \Rightarrow a \equiv b \pmod{n/\mdc(c, n)}</span>. Só se cancela livremente quando <span class="m">\mdc(c, n) = 1</span>.</li>
+<li><strong>Inverso modular</strong>: <span class="m">a</span> tem inverso módulo <span class="m">n</span> (<span class="m">a a^{-1} \equiv 1</span>) se e somente se <span class="m">\mdc(a, n) = 1</span>; obtém-se pelo algoritmo de Euclides estendido. <span class="m">\Z_n</span> é corpo se e somente se <span class="m">n</span> é primo.</li>
+<li><strong>Congruência linear</strong> <span class="m">ax \equiv b \pmod n</span>: tem solução se e só se <span class="m">d = \mdc(a, n)</span> divide <span class="m">b</span>; nesse caso há exatamente <span class="m">d</span> soluções módulo <span class="m">n</span>.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema chinês do resto</b></p>
+<p>Se <span class="m">n_1, \dots, n_k</span> são coprimos dois a dois, o sistema <span class="m">x \equiv a_i \pmod{n_i}</span> (<span class="m">i = 1, \dots, k</span>) tem solução única módulo <span class="m">N = n_1 \cdots n_k</span>:
+<span class="md">x \equiv \sum_{i=1}^{k} a_i\,N_i\,M_i \pmod N, \qquad N_i = \frac{N}{n_i},\quad M_i \equiv N_i^{-1} \pmod{n_i}.</span></p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>O problema de Sunzi (século III)</b></p>
+<p><span class="m">x \equiv 2 \pmod 3</span>, <span class="m">x \equiv 3 \pmod 5</span>, <span class="m">x \equiv 2 \pmod 7</span>. <span class="m">N = 105</span>; <span class="m">N_1 = 35</span>, <span class="m">M_1 = 2</span>; <span class="m">N_2 = 21</span>, <span class="m">M_2 = 1</span>; <span class="m">N_3 = 15</span>, <span class="m">M_3 = 1</span>. <span class="m">x \equiv 2 \cdot 35 \cdot 2 + 3 \cdot 21 \cdot 1 + 2 \cdot 15 \cdot 1 = 233 \equiv 23 \pmod{105}</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-teoremas-de-fermat-euler-e-wilson"><span class="n">5.6</span><span>Teoremas de Fermat, Euler e Wilson</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Pequeno teorema de Fermat</b></p>
+<p>Se <span class="m">p</span> é primo e <span class="m">p \nmid a</span>, então <span class="m">a^{p-1} \equiv 1 \pmod p</span>. Para todo <span class="m">a</span>: <span class="m">a^p \equiv a \pmod p</span>.</p>
+</div>
+<p><strong>Função totiente de Euler</strong>: <span class="m">\varphi(n)</span> = quantidade de inteiros em <span class="m">\{1, \dots, n\}</span> coprimos com <span class="m">n</span>.</p>
+<p><span class="md">\begin{gathered}\varphi(n) = n \prod_{p \mid n}\left(1 - \frac1p\right), \qquad \varphi(p^k) = p^k - p^{k-1}, \\ \varphi(mn) = \varphi(m)\varphi(n) \text{ se } \mdc(m, n) = 1, \qquad \sum_{d \mid n} \varphi(d) = n.\end{gathered}</span></p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Euler</b></p>
+<p>Se <span class="m">\mdc(a, n) = 1</span>, então <span class="m">a^{\varphi(n)} \equiv 1 \pmod n</span>. (Generaliza Fermat; é a base do RSA.)</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Wilson</b></p>
+<p><span class="m">p &gt; 1</span> é primo se e somente se <span class="m">(p - 1)! \equiv -1 \pmod p</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Últimos algarismos de potências</b></p>
+<p>Último algarismo de <span class="m">7^{2026}</span>: as potências de 7 módulo 10 repetem <span class="m">7, 9, 3, 1</span> (período 4); como <span class="m">2026 \equiv 2 \pmod 4</span>, termina em <strong>9</strong>. Resto de <span class="m">2^{100}</span> por 7: <span class="m">2^3 \equiv 1</span>, logo <span class="m">2^{100} = (2^3)^{33} \cdot 2 \equiv 2</span>.</p>
+</div>
+<p><strong>Exponenciação rápida</strong> (quadrados sucessivos): para calcular <span class="m">a^e \bmod n</span>, escreva <span class="m">e</span> em binário e use <span class="m">a^{2k} = (a^k)^2</span>; são cerca de <span class="m">2\log_2 e</span> multiplicações. Essencial em criptografia.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-ordem-raizes-primitivas-e-residuos-quadraticos"><span class="n">5.7</span><span>Ordem, raízes primitivas e resíduos quadráticos</span></h3>
+<p>A <strong>ordem</strong> de <span class="m">a</span> módulo <span class="m">n</span> (com <span class="m">\mdc(a, n) = 1</span>) é o menor <span class="m">k &gt; 0</span> com <span class="m">a^k \equiv 1</span>; ela divide <span class="m">\varphi(n)</span>. Se a ordem é exatamente <span class="m">\varphi(n)</span>, <span class="m">a</span> é uma <strong>raiz primitiva</strong> (gerador de <span class="m">\Z_n^*</span>). Raízes primitivas existem se e somente se <span class="m">n \in \{1, 2, 4, p^k, 2p^k\}</span> com <span class="m">p</span> primo ímpar; nesse caso há <span class="m">\varphi(\varphi(n))</span> delas. Ex.: 3 é raiz primitiva módulo 7 (<span class="m">3^1, \dots, 3^6 \equiv 3, 2, 6, 4, 5, 1</span>). O expoente <span class="m">k</span> com <span class="m">g^k \equiv a</span> é o <strong>logaritmo discreto</strong> de <span class="m">a</span>, difícil de calcular em geral (base de Diffie–Hellman).</p>
+<p><span class="m">a</span> é <strong>resíduo quadrático</strong> módulo <span class="m">p</span> se <span class="m">x^2 \equiv a \pmod p</span> tem solução. <strong>Símbolo de Legendre</strong>: <span class="m">\left(\frac ap\right) = 1</span> se <span class="m">a</span> é resíduo não nulo, <span class="m">-1</span> se não é, <span class="m">0</span> se <span class="m">p \mid a</span>. Há exatamente <span class="m">(p-1)/2</span> resíduos não nulos.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Critério de Euler e reciprocidade quadrática</b></p>
+<p><span class="m">\left(\frac ap\right) \equiv a^{(p-1)/2} \pmod p</span>. Para primos ímpares distintos <span class="m">p, q</span>:
+<span class="md">\left(\frac pq\right)\left(\frac qp\right) = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}, \qquad \left(\frac{-1}{p}\right) = (-1)^{\frac{p-1}{2}}, \qquad \left(\frac{2}{p}\right) = (-1)^{\frac{p^2-1}{8}}.</span>
+Gauss deu oito demonstrações da lei de reciprocidade, que chamava de "teorema áureo".</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-funcoes-aritmeticas"><span class="n">5.8</span><span>Funções aritméticas</span></h3>
+<p>Uma função <span class="m">f\colon \N^* \to \C</span> é <strong>multiplicativa</strong> se <span class="m">f(mn) = f(m)f(n)</span> sempre que <span class="m">\mdc(m, n) = 1</span> (e completamente multiplicativa se vale para todos <span class="m">m, n</span>). São multiplicativas <span class="m">\tau</span>, <span class="m">\sigma</span>, <span class="m">\varphi</span> e <span class="m">\mu</span>.</p>
+<p><strong>Função de Möbius</strong>: <span class="m">\mu(1) = 1</span>; <span class="m">\mu(n) = (-1)^k</span> se <span class="m">n</span> é produto de <span class="m">k</span> primos distintos; <span class="m">\mu(n) = 0</span> se <span class="m">n</span> tem fator quadrado. Vale <span class="m">\sum_{d \mid n} \mu(d) = 1</span> se <span class="m">n = 1</span> e <span class="m">0</span> caso contrário.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Inversão de Möbius</b></p>
+<p><span class="m">g(n) = \sum_{d \mid n} f(d)</span> para todo <span class="m">n</span> <span class="m">\iff</span> <span class="m">f(n) = \sum_{d \mid n} \mu(d)\,g(n/d)</span> para todo <span class="m">n</span>. Ex.: de <span class="m">\sum_{d \mid n}\varphi(d) = n</span> obtém-se <span class="m">\varphi(n) = \sum_{d \mid n} \mu(d)\,\frac nd</span>.</p>
+</div>
+<details><summary>Fatoração, divisores e funções aritméticas de 1 a 150</summary><div class="tw"><table class="num left2"><thead><tr><th><span class="m">n</span></th><th>fatoração</th><th><span class="m">\tau(n)</span></th><th><span class="m">\sigma(n)</span></th><th><span class="m">\varphi(n)</span></th><th><span class="m">\mu(n)</span></th></tr></thead><tbody><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>2</td><td>2</td><td>2</td><td>3</td><td>1</td><td>-1</td></tr><tr><td>3</td><td>3</td><td>2</td><td>4</td><td>2</td><td>-1</td></tr><tr><td>4</td><td>2<sup>2</sup></td><td>3</td><td>7</td><td>2</td><td>0</td></tr><tr><td>5</td><td>5</td><td>2</td><td>6</td><td>4</td><td>-1</td></tr><tr><td>6</td><td>2 · 3</td><td>4</td><td>12</td><td>2</td><td>1</td></tr><tr><td>7</td><td>7</td><td>2</td><td>8</td><td>6</td><td>-1</td></tr><tr><td>8</td><td>2<sup>3</sup></td><td>4</td><td>15</td><td>4</td><td>0</td></tr><tr><td>9</td><td>3<sup>2</sup></td><td>3</td><td>13</td><td>6</td><td>0</td></tr><tr><td>10</td><td>2 · 5</td><td>4</td><td>18</td><td>4</td><td>1</td></tr><tr><td>11</td><td>11</td><td>2</td><td>12</td><td>10</td><td>-1</td></tr><tr><td>12</td><td>2<sup>2</sup> · 3</td><td>6</td><td>28</td><td>4</td><td>0</td></tr><tr><td>13</td><td>13</td><td>2</td><td>14</td><td>12</td><td>-1</td></tr><tr><td>14</td><td>2 · 7</td><td>4</td><td>24</td><td>6</td><td>1</td></tr><tr><td>15</td><td>3 · 5</td><td>4</td><td>24</td><td>8</td><td>1</td></tr><tr><td>16</td><td>2<sup>4</sup></td><td>5</td><td>31</td><td>8</td><td>0</td></tr><tr><td>17</td><td>17</td><td>2</td><td>18</td><td>16</td><td>-1</td></tr><tr><td>18</td><td>2 · 3<sup>2</sup></td><td>6</td><td>39</td><td>6</td><td>0</td></tr><tr><td>19</td><td>19</td><td>2</td><td>20</td><td>18</td><td>-1</td></tr><tr><td>20</td><td>2<sup>2</sup> · 5</td><td>6</td><td>42</td><td>8</td><td>0</td></tr><tr><td>21</td><td>3 · 7</td><td>4</td><td>32</td><td>12</td><td>1</td></tr><tr><td>22</td><td>2 · 11</td><td>4</td><td>36</td><td>10</td><td>1</td></tr><tr><td>23</td><td>23</td><td>2</td><td>24</td><td>22</td><td>-1</td></tr><tr><td>24</td><td>2<sup>3</sup> · 3</td><td>8</td><td>60</td><td>8</td><td>0</td></tr><tr><td>25</td><td>5<sup>2</sup></td><td>3</td><td>31</td><td>20</td><td>0</td></tr><tr><td>26</td><td>2 · 13</td><td>4</td><td>42</td><td>12</td><td>1</td></tr><tr><td>27</td><td>3<sup>3</sup></td><td>4</td><td>40</td><td>18</td><td>0</td></tr><tr><td>28</td><td>2<sup>2</sup> · 7</td><td>6</td><td>56</td><td>12</td><td>0</td></tr><tr><td>29</td><td>29</td><td>2</td><td>30</td><td>28</td><td>-1</td></tr><tr><td>30</td><td>2 · 3 · 5</td><td>8</td><td>72</td><td>8</td><td>-1</td></tr><tr><td>31</td><td>31</td><td>2</td><td>32</td><td>30</td><td>-1</td></tr><tr><td>32</td><td>2<sup>5</sup></td><td>6</td><td>63</td><td>16</td><td>0</td></tr><tr><td>33</td><td>3 · 11</td><td>4</td><td>48</td><td>20</td><td>1</td></tr><tr><td>34</td><td>2 · 17</td><td>4</td><td>54</td><td>16</td><td>1</td></tr><tr><td>35</td><td>5 · 7</td><td>4</td><td>48</td><td>24</td><td>1</td></tr><tr><td>36</td><td>2<sup>2</sup> · 3<sup>2</sup></td><td>9</td><td>91</td><td>12</td><td>0</td></tr><tr><td>37</td><td>37</td><td>2</td><td>38</td><td>36</td><td>-1</td></tr><tr><td>38</td><td>2 · 19</td><td>4</td><td>60</td><td>18</td><td>1</td></tr><tr><td>39</td><td>3 · 13</td><td>4</td><td>56</td><td>24</td><td>1</td></tr><tr><td>40</td><td>2<sup>3</sup> · 5</td><td>8</td><td>90</td><td>16</td><td>0</td></tr><tr><td>41</td><td>41</td><td>2</td><td>42</td><td>40</td><td>-1</td></tr><tr><td>42</td><td>2 · 3 · 7</td><td>8</td><td>96</td><td>12</td><td>-1</td></tr><tr><td>43</td><td>43</td><td>2</td><td>44</td><td>42</td><td>-1</td></tr><tr><td>44</td><td>2<sup>2</sup> · 11</td><td>6</td><td>84</td><td>20</td><td>0</td></tr><tr><td>45</td><td>3<sup>2</sup> · 5</td><td>6</td><td>78</td><td>24</td><td>0</td></tr><tr><td>46</td><td>2 · 23</td><td>4</td><td>72</td><td>22</td><td>1</td></tr><tr><td>47</td><td>47</td><td>2</td><td>48</td><td>46</td><td>-1</td></tr><tr><td>48</td><td>2<sup>4</sup> · 3</td><td>10</td><td>124</td><td>16</td><td>0</td></tr><tr><td>49</td><td>7<sup>2</sup></td><td>3</td><td>57</td><td>42</td><td>0</td></tr><tr><td>50</td><td>2 · 5<sup>2</sup></td><td>6</td><td>93</td><td>20</td><td>0</td></tr><tr><td>51</td><td>3 · 17</td><td>4</td><td>72</td><td>32</td><td>1</td></tr><tr><td>52</td><td>2<sup>2</sup> · 13</td><td>6</td><td>98</td><td>24</td><td>0</td></tr><tr><td>53</td><td>53</td><td>2</td><td>54</td><td>52</td><td>-1</td></tr><tr><td>54</td><td>2 · 3<sup>3</sup></td><td>8</td><td>120</td><td>18</td><td>0</td></tr><tr><td>55</td><td>5 · 11</td><td>4</td><td>72</td><td>40</td><td>1</td></tr><tr><td>56</td><td>2<sup>3</sup> · 7</td><td>8</td><td>120</td><td>24</td><td>0</td></tr><tr><td>57</td><td>3 · 19</td><td>4</td><td>80</td><td>36</td><td>1</td></tr><tr><td>58</td><td>2 · 29</td><td>4</td><td>90</td><td>28</td><td>1</td></tr><tr><td>59</td><td>59</td><td>2</td><td>60</td><td>58</td><td>-1</td></tr><tr><td>60</td><td>2<sup>2</sup> · 3 · 5</td><td>12</td><td>168</td><td>16</td><td>0</td></tr><tr><td>61</td><td>61</td><td>2</td><td>62</td><td>60</td><td>-1</td></tr><tr><td>62</td><td>2 · 31</td><td>4</td><td>96</td><td>30</td><td>1</td></tr><tr><td>63</td><td>3<sup>2</sup> · 7</td><td>6</td><td>104</td><td>36</td><td>0</td></tr><tr><td>64</td><td>2<sup>6</sup></td><td>7</td><td>127</td><td>32</td><td>0</td></tr><tr><td>65</td><td>5 · 13</td><td>4</td><td>84</td><td>48</td><td>1</td></tr><tr><td>66</td><td>2 · 3 · 11</td><td>8</td><td>144</td><td>20</td><td>-1</td></tr><tr><td>67</td><td>67</td><td>2</td><td>68</td><td>66</td><td>-1</td></tr><tr><td>68</td><td>2<sup>2</sup> · 17</td><td>6</td><td>126</td><td>32</td><td>0</td></tr><tr><td>69</td><td>3 · 23</td><td>4</td><td>96</td><td>44</td><td>1</td></tr><tr><td>70</td><td>2 · 5 · 7</td><td>8</td><td>144</td><td>24</td><td>-1</td></tr><tr><td>71</td><td>71</td><td>2</td><td>72</td><td>70</td><td>-1</td></tr><tr><td>72</td><td>2<sup>3</sup> · 3<sup>2</sup></td><td>12</td><td>195</td><td>24</td><td>0</td></tr><tr><td>73</td><td>73</td><td>2</td><td>74</td><td>72</td><td>-1</td></tr><tr><td>74</td><td>2 · 37</td><td>4</td><td>114</td><td>36</td><td>1</td></tr><tr><td>75</td><td>3 · 5<sup>2</sup></td><td>6</td><td>124</td><td>40</td><td>0</td></tr><tr><td>76</td><td>2<sup>2</sup> · 19</td><td>6</td><td>140</td><td>36</td><td>0</td></tr><tr><td>77</td><td>7 · 11</td><td>4</td><td>96</td><td>60</td><td>1</td></tr><tr><td>78</td><td>2 · 3 · 13</td><td>8</td><td>168</td><td>24</td><td>-1</td></tr><tr><td>79</td><td>79</td><td>2</td><td>80</td><td>78</td><td>-1</td></tr><tr><td>80</td><td>2<sup>4</sup> · 5</td><td>10</td><td>186</td><td>32</td><td>0</td></tr><tr><td>81</td><td>3<sup>4</sup></td><td>5</td><td>121</td><td>54</td><td>0</td></tr><tr><td>82</td><td>2 · 41</td><td>4</td><td>126</td><td>40</td><td>1</td></tr><tr><td>83</td><td>83</td><td>2</td><td>84</td><td>82</td><td>-1</td></tr><tr><td>84</td><td>2<sup>2</sup> · 3 · 7</td><td>12</td><td>224</td><td>24</td><td>0</td></tr><tr><td>85</td><td>5 · 17</td><td>4</td><td>108</td><td>64</td><td>1</td></tr><tr><td>86</td><td>2 · 43</td><td>4</td><td>132</td><td>42</td><td>1</td></tr><tr><td>87</td><td>3 · 29</td><td>4</td><td>120</td><td>56</td><td>1</td></tr><tr><td>88</td><td>2<sup>3</sup> · 11</td><td>8</td><td>180</td><td>40</td><td>0</td></tr><tr><td>89</td><td>89</td><td>2</td><td>90</td><td>88</td><td>-1</td></tr><tr><td>90</td><td>2 · 3<sup>2</sup> · 5</td><td>12</td><td>234</td><td>24</td><td>0</td></tr><tr><td>91</td><td>7 · 13</td><td>4</td><td>112</td><td>72</td><td>1</td></tr><tr><td>92</td><td>2<sup>2</sup> · 23</td><td>6</td><td>168</td><td>44</td><td>0</td></tr><tr><td>93</td><td>3 · 31</td><td>4</td><td>128</td><td>60</td><td>1</td></tr><tr><td>94</td><td>2 · 47</td><td>4</td><td>144</td><td>46</td><td>1</td></tr><tr><td>95</td><td>5 · 19</td><td>4</td><td>120</td><td>72</td><td>1</td></tr><tr><td>96</td><td>2<sup>5</sup> · 3</td><td>12</td><td>252</td><td>32</td><td>0</td></tr><tr><td>97</td><td>97</td><td>2</td><td>98</td><td>96</td><td>-1</td></tr><tr><td>98</td><td>2 · 7<sup>2</sup></td><td>6</td><td>171</td><td>42</td><td>0</td></tr><tr><td>99</td><td>3<sup>2</sup> · 11</td><td>6</td><td>156</td><td>60</td><td>0</td></tr><tr><td>100</td><td>2<sup>2</sup> · 5<sup>2</sup></td><td>9</td><td>217</td><td>40</td><td>0</td></tr><tr><td>101</td><td>101</td><td>2</td><td>102</td><td>100</td><td>-1</td></tr><tr><td>102</td><td>2 · 3 · 17</td><td>8</td><td>216</td><td>32</td><td>-1</td></tr><tr><td>103</td><td>103</td><td>2</td><td>104</td><td>102</td><td>-1</td></tr><tr><td>104</td><td>2<sup>3</sup> · 13</td><td>8</td><td>210</td><td>48</td><td>0</td></tr><tr><td>105</td><td>3 · 5 · 7</td><td>8</td><td>192</td><td>48</td><td>-1</td></tr><tr><td>106</td><td>2 · 53</td><td>4</td><td>162</td><td>52</td><td>1</td></tr><tr><td>107</td><td>107</td><td>2</td><td>108</td><td>106</td><td>-1</td></tr><tr><td>108</td><td>2<sup>2</sup> · 3<sup>3</sup></td><td>12</td><td>280</td><td>36</td><td>0</td></tr><tr><td>109</td><td>109</td><td>2</td><td>110</td><td>108</td><td>-1</td></tr><tr><td>110</td><td>2 · 5 · 11</td><td>8</td><td>216</td><td>40</td><td>-1</td></tr><tr><td>111</td><td>3 · 37</td><td>4</td><td>152</td><td>72</td><td>1</td></tr><tr><td>112</td><td>2<sup>4</sup> · 7</td><td>10</td><td>248</td><td>48</td><td>0</td></tr><tr><td>113</td><td>113</td><td>2</td><td>114</td><td>112</td><td>-1</td></tr><tr><td>114</td><td>2 · 3 · 19</td><td>8</td><td>240</td><td>36</td><td>-1</td></tr><tr><td>115</td><td>5 · 23</td><td>4</td><td>144</td><td>88</td><td>1</td></tr><tr><td>116</td><td>2<sup>2</sup> · 29</td><td>6</td><td>210</td><td>56</td><td>0</td></tr><tr><td>117</td><td>3<sup>2</sup> · 13</td><td>6</td><td>182</td><td>72</td><td>0</td></tr><tr><td>118</td><td>2 · 59</td><td>4</td><td>180</td><td>58</td><td>1</td></tr><tr><td>119</td><td>7 · 17</td><td>4</td><td>144</td><td>96</td><td>1</td></tr><tr><td>120</td><td>2<sup>3</sup> · 3 · 5</td><td>16</td><td>360</td><td>32</td><td>0</td></tr><tr><td>121</td><td>11<sup>2</sup></td><td>3</td><td>133</td><td>110</td><td>0</td></tr><tr><td>122</td><td>2 · 61</td><td>4</td><td>186</td><td>60</td><td>1</td></tr><tr><td>123</td><td>3 · 41</td><td>4</td><td>168</td><td>80</td><td>1</td></tr><tr><td>124</td><td>2<sup>2</sup> · 31</td><td>6</td><td>224</td><td>60</td><td>0</td></tr><tr><td>125</td><td>5<sup>3</sup></td><td>4</td><td>156</td><td>100</td><td>0</td></tr><tr><td>126</td><td>2 · 3<sup>2</sup> · 7</td><td>12</td><td>312</td><td>36</td><td>0</td></tr><tr><td>127</td><td>127</td><td>2</td><td>128</td><td>126</td><td>-1</td></tr><tr><td>128</td><td>2<sup>7</sup></td><td>8</td><td>255</td><td>64</td><td>0</td></tr><tr><td>129</td><td>3 · 43</td><td>4</td><td>176</td><td>84</td><td>1</td></tr><tr><td>130</td><td>2 · 5 · 13</td><td>8</td><td>252</td><td>48</td><td>-1</td></tr><tr><td>131</td><td>131</td><td>2</td><td>132</td><td>130</td><td>-1</td></tr><tr><td>132</td><td>2<sup>2</sup> · 3 · 11</td><td>12</td><td>336</td><td>40</td><td>0</td></tr><tr><td>133</td><td>7 · 19</td><td>4</td><td>160</td><td>108</td><td>1</td></tr><tr><td>134</td><td>2 · 67</td><td>4</td><td>204</td><td>66</td><td>1</td></tr><tr><td>135</td><td>3<sup>3</sup> · 5</td><td>8</td><td>240</td><td>72</td><td>0</td></tr><tr><td>136</td><td>2<sup>3</sup> · 17</td><td>8</td><td>270</td><td>64</td><td>0</td></tr><tr><td>137</td><td>137</td><td>2</td><td>138</td><td>136</td><td>-1</td></tr><tr><td>138</td><td>2 · 3 · 23</td><td>8</td><td>288</td><td>44</td><td>-1</td></tr><tr><td>139</td><td>139</td><td>2</td><td>140</td><td>138</td><td>-1</td></tr><tr><td>140</td><td>2<sup>2</sup> · 5 · 7</td><td>12</td><td>336</td><td>48</td><td>0</td></tr><tr><td>141</td><td>3 · 47</td><td>4</td><td>192</td><td>92</td><td>1</td></tr><tr><td>142</td><td>2 · 71</td><td>4</td><td>216</td><td>70</td><td>1</td></tr><tr><td>143</td><td>11 · 13</td><td>4</td><td>168</td><td>120</td><td>1</td></tr><tr><td>144</td><td>2<sup>4</sup> · 3<sup>2</sup></td><td>15</td><td>403</td><td>48</td><td>0</td></tr><tr><td>145</td><td>5 · 29</td><td>4</td><td>180</td><td>112</td><td>1</td></tr><tr><td>146</td><td>2 · 73</td><td>4</td><td>222</td><td>72</td><td>1</td></tr><tr><td>147</td><td>3 · 7<sup>2</sup></td><td>6</td><td>228</td><td>84</td><td>0</td></tr><tr><td>148</td><td>2<sup>2</sup> · 37</td><td>6</td><td>266</td><td>72</td><td>0</td></tr><tr><td>149</td><td>149</td><td>2</td><td>150</td><td>148</td><td>-1</td></tr><tr><td>150</td><td>2 · 3 · 5<sup>2</sup></td><td>12</td><td>372</td><td>40</td><td>0</td></tr></tbody></table></div></details>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-numeros-perfeitos-mersenne-e-fermat"><span class="n">5.9</span><span>Números perfeitos, Mersenne e Fermat</span></h3>
+<p><span class="m">n</span> é <strong>perfeito</strong> se <span class="m">\sigma(n) = 2n</span> (igual à soma dos divisores próprios): 6, 28, 496, 8128. <strong>Abundante</strong> se <span class="m">\sigma(n) &gt; 2n</span> (12 é o menor), <strong>deficiente</strong> se <span class="m">\sigma(n) &lt; 2n</span>. <strong>Amigos</strong>: <span class="m">\sigma(a) - a = b</span> e <span class="m">\sigma(b) - b = a</span> (220 e 284; 1184 e 1210).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Euclides–Euler</b></p>
+<p>Um número par é perfeito se e somente se é da forma <span class="m">2^{p-1}(2^p - 1)</span> com <span class="m">2^p - 1</span> primo. Não se sabe se existe perfeito ímpar (se existir, tem mais de 1500 algarismos).</p>
+</div>
+<p><strong>Primos de Mersenne</strong>: <span class="m">M_p = 2^p - 1</span>. Se <span class="m">M_p</span> é primo, <span class="m">p</span> é primo (a recíproca é falsa: <span class="m">M_{11} = 2047 = 23 \cdot 89</span>). <strong>Teste de Lucas–Lehmer</strong>: para <span class="m">p</span> primo ímpar, <span class="m">M_p</span> é primo se e só se <span class="m">s_{p-2} \equiv 0 \pmod{M_p}</span>, onde <span class="m">s_0 = 4</span> e <span class="m">s_{k+1} = s_k^2 - 2</span>. Conhecem-se 52 primos de Mersenne; o maior, <span class="m">2^{136\,279\,841} - 1</span>, com 41 024 320 algarismos, foi achado pelo projeto GIMPS em outubro de 2024 e segue sendo o maior primo conhecido.</p>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">p</span></th><th>número perfeito <span class="m">2^{p-1}(2^p-1)</span></th></tr></thead><tbody><tr><td>2</td><td>6</td></tr><tr><td>3</td><td>28</td></tr><tr><td>5</td><td>496</td></tr><tr><td>7</td><td>8.128</td></tr><tr><td>13</td><td>33.550.336</td></tr><tr><td>17</td><td>8.589.869.056</td></tr><tr><td>19</td><td>137.438.691.328</td></tr><tr><td>31</td><td>2.305.843.008.139.952.128</td></tr></tbody></table></div>
+<details><summary>Os 52 primos de Mersenne conhecidos: expoente <span class="m">p</span> de <span class="m">2^p-1</span> e número de dígitos</summary><div class="tw"><table class="num"><thead><tr><th>#</th><th><span class="m">p</span></th><th>dígitos</th><th>#</th><th><span class="m">p</span></th><th>dígitos</th><th>#</th><th><span class="m">p</span></th><th>dígitos</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>1</td><td>19</td><td>4.253</td><td>1.281</td><td>37</td><td>3.021.377</td><td>909.526</td></tr><tr><td>2</td><td>3</td><td>1</td><td>20</td><td>4.423</td><td>1.332</td><td>38</td><td>6.972.593</td><td>2.098.960</td></tr><tr><td>3</td><td>5</td><td>2</td><td>21</td><td>9.689</td><td>2.917</td><td>39</td><td>13.466.917</td><td>4.053.946</td></tr><tr><td>4</td><td>7</td><td>3</td><td>22</td><td>9.941</td><td>2.993</td><td>40</td><td>20.996.011</td><td>6.320.430</td></tr><tr><td>5</td><td>13</td><td>4</td><td>23</td><td>11.213</td><td>3.376</td><td>41</td><td>24.036.583</td><td>7.235.733</td></tr><tr><td>6</td><td>17</td><td>6</td><td>24</td><td>19.937</td><td>6.002</td><td>42</td><td>25.964.951</td><td>7.816.230</td></tr><tr><td>7</td><td>19</td><td>6</td><td>25</td><td>21.701</td><td>6.533</td><td>43</td><td>30.402.457</td><td>9.152.052</td></tr><tr><td>8</td><td>31</td><td>10</td><td>26</td><td>23.209</td><td>6.987</td><td>44</td><td>32.582.657</td><td>9.808.358</td></tr><tr><td>9</td><td>61</td><td>19</td><td>27</td><td>44.497</td><td>13.395</td><td>45</td><td>37.156.667</td><td>11.185.272</td></tr><tr><td>10</td><td>89</td><td>27</td><td>28</td><td>86.243</td><td>25.962</td><td>46</td><td>42.643.801</td><td>12.837.064</td></tr><tr><td>11</td><td>107</td><td>33</td><td>29</td><td>110.503</td><td>33.265</td><td>47</td><td>43.112.609</td><td>12.978.189</td></tr><tr><td>12</td><td>127</td><td>39</td><td>30</td><td>132.049</td><td>39.751</td><td>48</td><td>57.885.161</td><td>17.425.170</td></tr><tr><td>13</td><td>521</td><td>157</td><td>31</td><td>216.091</td><td>65.050</td><td>49</td><td>74.207.281</td><td>22.338.618</td></tr><tr><td>14</td><td>607</td><td>183</td><td>32</td><td>756.839</td><td>227.832</td><td>50</td><td>77.232.917</td><td>23.249.425</td></tr><tr><td>15</td><td>1.279</td><td>386</td><td>33</td><td>859.433</td><td>258.716</td><td>51</td><td>82.589.933</td><td>24.862.048</td></tr><tr><td>16</td><td>2.203</td><td>664</td><td>34</td><td>1.257.787</td><td>378.632</td><td>52</td><td>136.279.841</td><td>41.024.320</td></tr><tr><td>17</td><td>2.281</td><td>687</td><td>35</td><td>1.398.269</td><td>420.921</td><td></td><td></td><td></td></tr><tr><td>18</td><td>3.217</td><td>969</td><td>36</td><td>2.976.221</td><td>895.932</td><td></td><td></td><td></td></tr></tbody></table></div></details>
+<p><strong>Números de Fermat</strong>: <span class="m">F_n = 2^{2^n} + 1</span>. <span class="m">F_0, \dots, F_4 = 3, 5, 17, 257, 65537</span> são primos; Euler mostrou que <span class="m">F_5 = 4\,294\,967\,297 = 641 \cdot 6\,700\,417</span>, e nenhum outro primo de Fermat é conhecido. <strong>Gauss–Wantzel</strong>: o polígono regular de <span class="m">n</span> lados é construtível com régua e compasso se e só se <span class="m">n = 2^k p_1 \cdots p_m</span> com <span class="m">p_i</span> primos de Fermat distintos (17-ágono: Gauss, 1796).</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-ternas-pitagoricas-e-somas-de-quadrados"><span class="n">5.10</span><span>Ternas pitagóricas e somas de quadrados</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Ternas pitagóricas primitivas</b></p>
+<p>As soluções de <span class="m">a^2 + b^2 = c^2</span> com <span class="m">\mdc(a, b, c) = 1</span> e <span class="m">b</span> par são exatamente
+<span class="md">a = m^2 - n^2,\qquad b = 2mn,\qquad c = m^2 + n^2,</span>
+com <span class="m">m &gt; n &gt; 0</span> coprimos e de paridades diferentes.</p>
+</div>
+<p>Primeiras primitivas: (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29), (12, 35, 37), (9, 40, 41), (28, 45, 53), (11, 60, 61), (33, 56, 65), (16, 63, 65). Em toda terna, um cateto é múltiplo de 3, um é múltiplo de 4 e um dos três números é múltiplo de 5.</p>
+<p><strong>Último teorema de Fermat</strong>: <span class="m">x^n + y^n = z^n</span> não tem soluções inteiras positivas para <span class="m">n \ge 3</span>. Enunciado por Fermat por volta de 1637, provado por Andrew Wiles (1994, com R. Taylor no passo final; publicado em 1995).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Somas de quadrados</b></p>
+<ul>
+<li><strong>Fermat–Euler</strong>: um primo ímpar <span class="m">p</span> é soma de dois quadrados se e só se <span class="m">p \equiv 1 \pmod 4</span> (<span class="m">13 = 4 + 9</span>). Um inteiro <span class="m">n &gt; 0</span> é soma de dois quadrados se e só se todo primo <span class="m">\equiv 3 \pmod 4</span> aparece com expoente par na sua fatoração.</li>
+<li><strong>Legendre</strong> (três quadrados): <span class="m">n</span> é soma de três quadrados se e só se não é da forma <span class="m">4^a(8b + 7)</span>.</li>
+<li><strong>Lagrange</strong> (1770): todo natural é soma de quatro quadrados.</li>
+<li><strong>Waring</strong>: todo natural é soma de <span class="m">g(k)</span> potências <span class="m">k</span>-ésimas: <span class="m">g(2) = 4</span>, <span class="m">g(3) = 9</span>, <span class="m">g(4) = 19</span>.</li>
+</ul>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-equacao-de-pell-e-fracoes-continuas"><span class="n">5.11</span><span>Equação de Pell e frações contínuas</span></h3>
+<p><strong>Equação de Pell</strong>: <span class="m">x^2 - Dy^2 = 1</span>, com <span class="m">D &gt; 0</span> não quadrado, tem infinitas soluções. Se <span class="m">(x_1, y_1)</span> é a menor (fundamental), todas são dadas por <span class="m">x_k + y_k\sqrt D = (x_1 + y_1\sqrt D)^k</span>. Para <span class="m">D = 2</span>: <span class="m">(3, 2), (17, 12), (99, 70), \dots</span>; as razões <span class="m">x/y</span> aproximam <span class="m">\sqrt2</span>. Para <span class="m">D = 61</span> a fundamental já é <span class="m">(1\,766\,319\,049,\ 226\,153\,980)</span> (desafio de Fermat de 1657).</p>
+<p><strong>Fração contínua simples</strong>: <span class="m">x = a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cdots}} = [a_0; a_1, a_2, \dots]</span>, com <span class="m">a_0 = \lfloor x \rfloor</span> e <span class="m">a_i \ge 1</span>. As <strong>reduzidas</strong> <span class="m">p_k/q_k</span> satisfazem
+<span class="md">p_k = a_k p_{k-1} + p_{k-2},\qquad q_k = a_k q_{k-1} + q_{k-2},\qquad \left|x - \frac{p_k}{q_k}\right| &lt; \frac{1}{q_k^2},</span>
+e são as melhores aproximações racionais de <span class="m">x</span>. A expansão é finita se e só se <span class="m">x</span> é racional e periódica se e só se <span class="m">x</span> é irracional quadrático (Lagrange). A fração contínua de <span class="m">\sqrt D</span> resolve a equação de Pell.</p>
+<div class="tw"><table class="cf"><thead><tr><th>número</th><th>fração contínua</th></tr></thead><tbody><tr><td><span class="m">\pi</span></td><td>[3; 7, 15, 1, 292, 1, 1, 1, 2, 1, 3, 1, 14, 2, 1, 1, 2, 2, …]</td></tr><tr><td><span class="m">e</span></td><td>[2; 1, 2, 1, 1, 4, 1, 1, 6, 1, 1, 8, 1, 1, 10, 1, 1, 12, …]</td></tr><tr><td><span class="m">\sqrt2</span></td><td>[1; 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, …]</td></tr><tr><td><span class="m">\sqrt3</span></td><td>[1; 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 1, …]</td></tr><tr><td><span class="m">\varphi</span></td><td>[1; 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, …]</td></tr><tr><td><span class="m">\ln 2</span></td><td>[0; 1, 2, 3, 1, 6, 3, 1, 1, 2, 1, 1, 1, 1, 3, 10, 1, 1, …]</td></tr><tr><td><span class="m">\gamma</span></td><td>[0; 1, 1, 2, 1, 2, 1, 4, 3, 13, 5, 1, 1, 8, 1, 2, 4, 1, …]</td></tr><tr><td><span class="m">\sqrt[3]2</span></td><td>[1; 3, 1, 5, 1, 1, 4, 1, 1, 8, 1, 14, 1, 10, 2, 1, 4, 12, …]</td></tr></tbody></table></div><p>Reduzidas (melhores aproximações racionais) de <span class="m">\pi</span>:</p><div class="tw"><table class="num"><thead><tr><th><span class="m">p/q</span></th><th>valor</th><th><span class="m">|p/q-\pi|</span></th></tr></thead><tbody><tr><td>3/1</td><td>3,0</td><td>0,142</td></tr><tr><td>22/7</td><td>3,14285714285714</td><td>0,00126</td></tr><tr><td>333/106</td><td>3,14150943396226</td><td>8,32e-5</td></tr><tr><td>355/113</td><td>3,14159292035398</td><td>2,67e-7</td></tr><tr><td>103.993/33.102</td><td>3,1415926530119</td><td>5,78e-10</td></tr><tr><td>104.348/33.215</td><td>3,14159265392142</td><td>3,32e-10</td></tr><tr><td>208.341/66.317</td><td>3,14159265346744</td><td>1,22e-10</td></tr><tr><td>312.689/99.532</td><td>3,14159265361894</td><td>2,91e-11</td></tr><tr><td>833.719/265.381</td><td>3,14159265358108</td><td>8,72e-12</td></tr></tbody></table></div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-a-distribuicao-dos-primos"><span class="n">5.12</span><span>A distribuição dos primos</span></h3>
+<p><span class="m">\pi(x)</span> denota o número de primos <span class="m">\le x</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema dos números primos (Hadamard e de la Vallée Poussin, 1896)</b></p>
+<p><span class="md">\pi(x) \sim \frac{x}{\ln x}, \quad\text{isto é,}\quad \lim_{x\to\infty}\frac{\pi(x)}{x/\ln x} = 1.</span>
+Uma aproximação muito melhor é a integral logarítmica <span class="m">\li(x) = \displaystyle\int_0^x \frac{dt}{\ln t}</span>. Equivalentemente, o <span class="m">n</span>-ésimo primo satisfaz <span class="m">p_n \sim n \ln n</span>, e a "probabilidade" de um número perto de <span class="m">x</span> ser primo é cerca de <span class="m">1/\ln x</span>.</p>
+</div>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">x</span></th><th><span class="m">\pi(x)</span></th><th><span class="m">x/\ln x</span></th><th><span class="m">\operatorname{li}(x)</span></th><th><span class="m">\operatorname{li}(x)-\pi(x)</span></th><th><span class="m">\pi(x)\big/\tfrac{x}{\ln x}</span></th></tr></thead><tbody><tr><td><span class="m">10^{1}</span></td><td>4</td><td>4</td><td>6</td><td>2</td><td>0,9210</td></tr><tr><td><span class="m">10^{2}</span></td><td>25</td><td>22</td><td>30</td><td>5</td><td>1,1513</td></tr><tr><td><span class="m">10^{3}</span></td><td>168</td><td>145</td><td>178</td><td>10</td><td>1,1605</td></tr><tr><td><span class="m">10^{4}</span></td><td>1.229</td><td>1.086</td><td>1.246</td><td>17</td><td>1,1320</td></tr><tr><td><span class="m">10^{5}</span></td><td>9.592</td><td>8.686</td><td>9.630</td><td>38</td><td>1,1043</td></tr><tr><td><span class="m">10^{6}</span></td><td>78.498</td><td>72.382</td><td>78.628</td><td>130</td><td>1,0845</td></tr><tr><td><span class="m">10^{7}</span></td><td>664.579</td><td>620.421</td><td>664.918</td><td>339</td><td>1,0712</td></tr><tr><td><span class="m">10^{8}</span></td><td>5.761.455</td><td>5.428.681</td><td>5.762.209</td><td>754</td><td>1,0613</td></tr><tr><td><span class="m">10^{9}</span></td><td>50.847.534</td><td>48.254.942</td><td>50.849.235</td><td>1.701</td><td>1,0537</td></tr><tr><td><span class="m">10^{10}</span></td><td>455.052.511</td><td>434.294.482</td><td>455.055.615</td><td>3.104</td><td>1,0478</td></tr><tr><td><span class="m">10^{11}</span></td><td>4.118.054.813</td><td>3.948.131.654</td><td>4.118.066.401</td><td>11.588</td><td>1,0430</td></tr><tr><td><span class="m">10^{12}</span></td><td>37.607.912.018</td><td>36.191.206.825</td><td>37.607.950.281</td><td>38.263</td><td>1,0391</td></tr><tr><td><span class="m">10^{13}</span></td><td>346.065.536.839</td><td>334.072.678.387</td><td>346.065.645.810</td><td>108.971</td><td>1,0359</td></tr><tr><td><span class="m">10^{14}</span></td><td>3.204.941.750.802</td><td>3.102.103.442.166</td><td>3.204.942.065.692</td><td>314.890</td><td>1,0332</td></tr><tr><td><span class="m">10^{15}</span></td><td>29.844.570.422.669</td><td>28.952.965.460.217</td><td>29.844.571.475.288</td><td>1.052.619</td><td>1,0308</td></tr><tr><td><span class="m">10^{16}</span></td><td>279.238.341.033.925</td><td>271.434.051.189.532</td><td>279.238.344.248.557</td><td>3.214.632</td><td>1,0288</td></tr><tr><td><span class="m">10^{17}</span></td><td>2.623.557.157.654.233</td><td>2.554.673.422.960.305</td><td>2.623.557.165.610.822</td><td>7.956.589</td><td>1,0270</td></tr><tr><td><span class="m">10^{18}</span></td><td>24.739.954.287.740.860</td><td>24.127.471.216.847.324</td><td>24.739.954.309.690.415</td><td>21.949.555</td><td>1,0254</td></tr><tr><td><span class="m">10^{19}</span></td><td>234.057.667.276.344.607</td><td>228.576.043.106.974.646</td><td>234.057.667.376.222.382</td><td>99.877.775</td><td>1,0240</td></tr><tr><td><span class="m">10^{20}</span></td><td>2.220.819.602.560.918.840</td><td>2.171.472.409.516.259.138</td><td>2.220.819.602.783.663.484</td><td>222.744.644</td><td>1,0227</td></tr><tr><td><span class="m">10^{21}</span></td><td>21.127.269.486.018.731.928</td><td>20.680.689.614.440.563.221</td><td>21.127.269.486.616.126.182</td><td>597.394.254</td><td>1,0216</td></tr><tr><td><span class="m">10^{22}</span></td><td>201.467.286.689.315.906.290</td><td>197.406.582.683.296.285.296</td><td>201.467.286.691.248.261.498</td><td>1.932.355.208</td><td>1,0206</td></tr><tr><td><span class="m">10^{23}</span></td><td>1.925.320.391.606.803.968.923</td><td>1.888.236.877.840.225.337.614</td><td>1.925.320.391.614.054.155.139</td><td>7.250.186.216</td><td>1,0196</td></tr><tr><td><span class="m">10^{24}</span></td><td>18.435.599.767.349.200.867.866</td><td>18.095.603.412.635.492.818.797</td><td>18.435.599.767.366.347.775.144</td><td>17.146.907.278</td><td>1,0188</td></tr></tbody></table></div>
+<ul>
+<li><strong>Postulado de Bertrand</strong> (Chebyshev, 1852): para todo <span class="m">n \ge 1</span> há um primo entre <span class="m">n</span> e <span class="m">2n</span>.</li>
+<li><strong>Dirichlet</strong> (1837): se <span class="m">\mdc(a, d) = 1</span>, a progressão <span class="m">a, a + d, a + 2d, \dots</span> contém infinitos primos.</li>
+<li><strong>Euler</strong>: <span class="m">\sum_p \frac1p</span> diverge; mais precisamente, <span class="m">\sum_{p \le x} \frac1p = \ln\ln x + M + o(1)</span> (Mertens), com <span class="m">M \approx 0{,}2615</span>.</li>
+<li><strong>Brun</strong> (1919): a soma dos inversos dos primos gêmeos converge (constante de Brun, <span class="m">\approx 1{,}902</span>).</li>
+<li><strong>Green–Tao</strong> (2004): os primos contêm progressões aritméticas arbitrariamente longas.</li>
+<li><strong>Zhang</strong> (2013): há infinitos pares de primos com diferença menor que 70 milhões; o projeto Polymath reduziu a cota para 246.</li>
+<li><strong>Produto de Euler</strong>: <span class="m">\zeta(s) = \sum_{n \ge 1} n^{-s} = \prod_p (1 - p^{-s})^{-1}</span> para <span class="m">\operatorname{Re} s &gt; 1</span>. A <strong>hipótese de Riemann</strong> (todos os zeros não triviais de <span class="m">\zeta</span> têm parte real <span class="m">\frac12</span>) equivale a <span class="m">\pi(x) = \li(x) + O(\sqrt x \ln x)</span>. Em novembro de 2026 ela foi provada com inteligência artificial, e o verificador Lean aceitou a prova (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">seção 42.7</a>).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-testes-de-primalidade-e-fatoracao"><span class="n">5.13</span><span>Testes de primalidade e fatoração</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Ideia</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Divisão por tentativa</td>
+<td>testar primos até <span class="m">\sqrt n</span></td>
+<td>inviável para <span class="m">n</span> grande</td>
+</tr>
+<tr>
+<td>Teste de Fermat</td>
+<td>se <span class="m">a^{n-1} \not\equiv 1 \pmod n</span>, <span class="m">n</span> é composto</td>
+<td>enganado pelos números de Carmichael (<span class="m">561 = 3 \cdot 11 \cdot 17</span>)</td>
+</tr>
+<tr>
+<td>Miller–Rabin</td>
+<td>refina Fermat com raízes quadradas de 1</td>
+<td>probabilístico: erro <span class="m">\le 4^{-k}</span> com <span class="m">k</span> bases</td>
+</tr>
+<tr>
+<td>AKS (2002)</td>
+<td>generaliza Fermat para polinômios</td>
+<td>primeiro teste determinístico polinomial</td>
+</tr>
+<tr>
+<td>Lucas–Lehmer</td>
+<td>específico para <span class="m">2^p - 1</span></td>
+<td>usado pelo GIMPS</td>
+</tr>
+<tr>
+<td>Fatoração: rho de Pollard</td>
+<td>ciclos em sequências módulo <span class="m">n</span></td>
+<td>bom para fatores pequenos</td>
+</tr>
+<tr>
+<td>Fatoração: crivo quadrático e crivo de corpo numérico</td>
+<td>combinam relações em busca de <span class="m">x^2 \equiv y^2 \pmod n</span></td>
+<td>o crivo de corpo numérico é o mais rápido conhecido para números grandes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Testar primalidade é "fácil" (polinomial), mas não se conhece algoritmo clássico polinomial para <strong>fatorar</strong>; a segurança do RSA repousa nisso. Em computador quântico, o algoritmo de Shor fatoraria em tempo polinomial.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-numeros-problemas-em-aberto"><span class="n">5.14</span><span>Problemas em aberto</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conjectura</th>
+<th>Enunciado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goldbach (forte)</td>
+<td>todo par maior que 2 é soma de dois primos (verificada até <span class="m">4 \cdot 10^{18}</span>; a versão fraca, para ímpares maiores que 5 como soma de três primos, foi provada por Helfgott em 2013)</td>
+</tr>
+<tr>
+<td>Primos gêmeos</td>
+<td>há infinitos primos <span class="m">p</span> com <span class="m">p + 2</span> primo</td>
+</tr>
+<tr>
+<td>Legendre</td>
+<td>sempre há primo entre <span class="m">n^2</span> e <span class="m">(n+1)^2</span></td>
+</tr>
+<tr>
+<td>Mersenne</td>
+<td>há infinitos primos de Mersenne?</td>
+</tr>
+<tr>
+<td>Perfeitos ímpares</td>
+<td>existe algum?</td>
+</tr>
+<tr>
+<td>Collatz (<span class="m">3n+1</span>)</td>
+<td>iterando <span class="m">n \mapsto n/2</span> (par) e <span class="m">n \mapsto 3n+1</span> (ímpar), sempre se chega a 1? Conferido até <span class="m">2^{71}</span> (Barina, 2025)</td>
+</tr>
+<tr>
+<td>Hipótese de Riemann</td>
+<td>zeros não triviais de <span class="m">\zeta</span> na reta <span class="m">\operatorname{Re}s = \tfrac12</span>. <strong>Provada em novembro de 2026</strong>, com verificação por computador e ainda sem a revisão usual (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">seção 42.7</a>)</td>
+</tr>
+<tr>
+<td>Conjectura <span class="m">abc</span></td>
+<td>para <span class="m">a + b = c</span> coprimos, <span class="m">c</span> raramente excede muito o radical de <span class="m">abc</span>; a prova de Mochizuki (2012) não é aceita pela comunidade; duas outras, de dezembro de 2026, passaram na conferência por computador e esperam revisão (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">seção 42.7</a>)</td>
+</tr>
+</tbody>
+</table></div>
+</section>

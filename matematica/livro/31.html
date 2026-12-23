@@ -1,0 +1,260 @@
+<div class="intro">
+<p>A álgebra abstrata estuda estruturas (conjuntos com operações e axiomas) em vez de números específicos. O que vale para todo grupo vale para inteiros módulo <span class="m">n</span>, para simetrias de um cristal e para permutações de um baralho. A teoria de Galois, nascida para explicar a impossibilidade de resolver a equação de quinto grau, é o exemplo mais célebre do poder dessa abstração.</p>
+</div><section class="sub"><h3 class="st" id="algebra-abstrata-estruturas-algebricas"><span class="n">31.1</span><span>Estruturas algébricas</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Estrutura</th>
+<th>Operações e axiomas</th>
+<th>Exemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semigrupo</td>
+<td>operação associativa</td>
+<td>strings com concatenação (sem a vazia)</td>
+</tr>
+<tr>
+<td>Monoide</td>
+<td>semigrupo com elemento neutro</td>
+<td><span class="m">(\N, +)</span>, strings com a vazia</td>
+</tr>
+<tr>
+<td>Grupo</td>
+<td>monoide em que todo elemento tem inverso</td>
+<td><span class="m">(\Z, +)</span>, <span class="m">(\Q^*, \cdot)</span>, permutações</td>
+</tr>
+<tr>
+<td>Grupo abeliano</td>
+<td>grupo comutativo</td>
+<td><span class="m">(\Z_n, +)</span>, <span class="m">(\R^n, +)</span></td>
+</tr>
+<tr>
+<td>Anel</td>
+<td><span class="m">(A, +)</span> abeliano; <span class="m">\cdot</span> associativa e distributiva sobre <span class="m">+</span></td>
+<td><span class="m">\Z</span>, <span class="m">\Z_n</span>, matrizes <span class="m">M_n</span>, polinômios</td>
+</tr>
+<tr>
+<td>Anel comutativo com unidade</td>
+<td><span class="m">\cdot</span> comutativa, com 1</td>
+<td><span class="m">\Z</span>, <span class="m">\R[x]</span></td>
+</tr>
+<tr>
+<td>Domínio de integridade</td>
+<td>comutativo, com 1, sem divisores de zero</td>
+<td><span class="m">\Z</span>, <span class="m">\Z[i]</span>, <span class="m">K[x]</span></td>
+</tr>
+<tr>
+<td>Corpo</td>
+<td>anel comutativo em que todo não nulo é invertível</td>
+<td><span class="m">\Q</span>, <span class="m">\R</span>, <span class="m">\C</span>, <span class="m">\Z_p</span> (<span class="m">p</span> primo)</td>
+</tr>
+<tr>
+<td>Módulo / espaço vetorial</td>
+<td>grupo abeliano com ação de um anel / corpo</td>
+<td><span class="m">\Z^n</span> / <span class="m">\R^n</span></td>
+</tr>
+<tr>
+<td>Álgebra</td>
+<td>espaço vetorial que também é anel, compatível</td>
+<td><span class="m">M_n(\R)</span>, quatérnios, polinômios</td>
+</tr>
+<tr>
+<td>Reticulado</td>
+<td>ordem parcial com sup e inf de pares</td>
+<td>divisores de <span class="m">n</span>, partes de um conjunto</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="algebra-abstrata-grupos"><span class="n">31.2</span><span>Grupos</span></h3>
+<div class="bx bx-def"><p class="bx-t"><b>Grupo</b></p>
+<p>Um conjunto <span class="m">G</span> com operação <span class="m">\ast</span> tal que: (i) <span class="m">(a\ast b)\ast c = a\ast(b\ast c)</span>; (ii) existe <span class="m">e</span> com <span class="m">e\ast a = a\ast e = a</span>; (iii) cada <span class="m">a</span> tem <span class="m">a^{-1}</span> com <span class="m">a\ast a^{-1} = a^{-1}\ast a = e</span>. Consequências: neutro e inversos são únicos; <span class="m">(ab)^{-1} = b^{-1}a^{-1}</span>; vale o cancelamento.</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grupo</th>
+<th>Ordem</th>
+<th>Descrição</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\Z_n = \Z/n\Z</span></td>
+<td><span class="m">n</span></td>
+<td>soma módulo <span class="m">n</span>; cíclico</td>
+</tr>
+<tr>
+<td><span class="m">\Z_n^*</span></td>
+<td><span class="m">\varphi(n)</span></td>
+<td>invertíveis módulo <span class="m">n</span> com produto</td>
+</tr>
+<tr>
+<td><span class="m">S_n</span></td>
+<td><span class="m">n!</span></td>
+<td>todas as permutações de <span class="m">n</span> objetos (simétrico)</td>
+</tr>
+<tr>
+<td><span class="m">A_n</span></td>
+<td><span class="m">n!/2</span></td>
+<td>permutações pares (alternado)</td>
+</tr>
+<tr>
+<td><span class="m">D_n</span></td>
+<td><span class="m">2n</span></td>
+<td>simetrias do <span class="m">n</span>-ágono regular (diedral): <span class="m">n</span> rotações e <span class="m">n</span> reflexões</td>
+</tr>
+<tr>
+<td><span class="m">V_4 = \Z_2 \times \Z_2</span></td>
+<td>4</td>
+<td>grupo de Klein (simetrias de um retângulo)</td>
+</tr>
+<tr>
+<td><span class="m">Q_8</span></td>
+<td>8</td>
+<td>quatérnios <span class="m">\{\pm1, \pm i, \pm j, \pm k\}</span></td>
+</tr>
+<tr>
+<td><span class="m">GL_n(\R)</span>, <span class="m">SL_n</span>, <span class="m">O(n)</span>, <span class="m">SO(n)</span>, <span class="m">U(n)</span></td>
+<td>infinita</td>
+<td>matrizes invertíveis, de determinante 1, ortogonais, rotações, unitárias</td>
+</tr>
+<tr>
+<td>Grupo do cubo mágico</td>
+<td><span class="m">43\,252\,003\,274\,489\,856\,000</span></td>
+<td>todo estado se resolve em no máximo 20 movimentos ("número de Deus", 2010)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ordem</strong> de um elemento: menor <span class="m">k &gt; 0</span> com <span class="m">a^k = e</span>. <strong>Subgrupo</strong> <span class="m">H \le G</span>: subconjunto não vazio com <span class="m">ab^{-1} \in H</span> sempre que <span class="m">a, b \in H</span>. <strong>Grupo cíclico</strong> <span class="m">\langle g\rangle</span>: gerado por um elemento; todo cíclico é isomorfo a <span class="m">\Z</span> ou a <span class="m">\Z_n</span>; subgrupos de cíclicos são cíclicos; <span class="m">\Z_n</span> tem <span class="m">\varphi(n)</span> geradores e exatamente um subgrupo de cada ordem <span class="m">d \mid n</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Lagrange</b></p>
+<p>Se <span class="m">H</span> é subgrupo de um grupo finito <span class="m">G</span>, então <span class="m">\abs H</span> divide <span class="m">\abs G</span>; o índice é <span class="m">[G:H] = \abs G/\abs H</span> (número de classes laterais <span class="m">aH</span>). Consequências: a ordem de cada elemento divide <span class="m">\abs G</span>; logo <span class="m">a^{\abs G} = e</span>, o que dá Fermat e Euler aplicados a <span class="m">\Z_p^*</span> e <span class="m">\Z_n^*</span>; todo grupo de ordem prima é cíclico.</p>
+</div>
+<p>A recíproca de Lagrange é falsa: <span class="m">A_4</span> (ordem 12) não tem subgrupo de ordem 6.</p>
+<h4>Subgrupos normais, quocientes e homomorfismos</h4>
+<ul>
+<li><span class="m">N</span> é <strong>normal</strong> (<span class="m">N \trianglelefteq G</span>) se <span class="m">gNg^{-1} = N</span> para todo <span class="m">g</span>; então as classes laterais formam o <strong>grupo quociente</strong> <span class="m">G/N</span>. Em grupos abelianos todo subgrupo é normal; subgrupos de índice 2 são sempre normais.</li>
+<li><strong>Homomorfismo</strong>: <span class="m">\phi(ab) = \phi(a)\phi(b)</span>. O <strong>núcleo</strong> <span class="m">\Ker\phi = \{g \mid \phi(g) = e\}</span> é normal; <span class="m">\phi</span> é injetor se e só se o núcleo é trivial. Isomorfismo = homomorfismo bijetor.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Teoremas de isomorfismo</b></p>
+<p>(1) <span class="m">G/\Ker\phi \cong \Img\phi</span>. (2) <span class="m">HN/N \cong H/(H \cap N)</span> para <span class="m">N</span> normal. (3) <span class="m">(G/N)/(M/N) \cong G/M</span> para <span class="m">N \le M</span> normais. Ex.: <span class="m">\det\colon GL_n \to \R^*</span> dá <span class="m">GL_n/SL_n \cong \R^*</span>; <span class="m">\ \Z/n\Z</span> é o quociente de <span class="m">\Z</span> pelo núcleo da redução módulo <span class="m">n</span>.</p>
+</div>
+<p><strong>Teorema de Cayley</strong>: todo grupo é isomorfo a um subgrupo de um grupo de permutações.</p>
+<h4>Permutações</h4>
+<p>Toda permutação se decompõe em <strong>ciclos disjuntos</strong>, de modo único: <span class="m">\begin{pmatrix} 1 &amp; 2 &amp; 3 &amp; 4 &amp; 5 \\ 3 &amp; 5 &amp; 1 &amp; 2 &amp; 4 \end{pmatrix} = (1\,3)(2\,5\,4)</span>. A ordem é o mmc dos comprimentos dos ciclos (aqui, 6). Toda permutação é produto de <strong>transposições</strong>; a paridade do número delas é bem definida, o que define o <strong>sinal</strong> <span class="m">\sgn\sigma = \pm1</span> (um ciclo de comprimento <span class="m">k</span> tem sinal <span class="m">(-1)^{k-1}</span>). Duas permutações são conjugadas em <span class="m">S_n</span> se e só se têm o mesmo <strong>tipo de ciclo</strong>. O quebra-cabeça de 15 peças com duas peças trocadas é insolúvel por paridade.</p>
+<h4>Ações de grupo e teoremas de Sylow</h4>
+<p>Uma <strong>ação</strong> de <span class="m">G</span> em <span class="m">X</span> associa a cada <span class="m">g</span> uma bijeção de <span class="m">X</span>, compatível com a operação. <strong>Órbita–estabilizador</strong>: <span class="m">\abs G = \abs{\operatorname{Orb}(x)}\cdot\abs{\operatorname{Stab}(x)}</span>. Ex.: as rotações do cubo agem nos 6 centros de faces; o estabilizador de um centro tem 4 elementos, logo o grupo de rotações do cubo tem <span class="m">6 \cdot 4 = 24</span> elementos (é isomorfo a <span class="m">S_4</span>). O lema de Burnside (Combinatória) conta órbitas.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teoremas de Sylow</b></p>
+<p>Seja <span class="m">\abs G = p^am</span> com <span class="m">p</span> primo e <span class="m">p \nmid m</span>. (1) Existem subgrupos de ordem <span class="m">p^a</span> (os <span class="m">p</span>-subgrupos de Sylow). (2) Eles são todos conjugados. (3) O número deles, <span class="m">n_p</span>, satisfaz <span class="m">n_p \equiv 1 \pmod p</span> e <span class="m">n_p \mid m</span>. Ex.: todo grupo de ordem 15 é cíclico (<span class="m">n_3 = n_5 = 1</span>).</p>
+</div>
+<p><strong>Grupos abelianos finitos</strong>: todo grupo abeliano finito é produto direto de cíclicos de ordem potência de primo, de modo essencialmente único. Ex.: os abelianos de ordem 8 são <span class="m">\Z_8</span>, <span class="m">\Z_4 \times \Z_2</span> e <span class="m">\Z_2^3</span>; <span class="m">\Z_m \times \Z_n \cong \Z_{mn}</span> se e só se <span class="m">\mdc(m, n) = 1</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ordem <span class="m">n</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+<th>11</th>
+<th>12</th>
+<th>13</th>
+<th>14</th>
+<th>15</th>
+<th>16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Grupos não isomorfos</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>14</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Grupos simples</strong> (sem subgrupos normais próprios) são os "átomos" dos grupos finitos. A <strong>classificação dos grupos simples finitos</strong> (concluída em 2004, dezenas de milhares de páginas) diz que todo grupo simples finito é cíclico de ordem prima, alternado <span class="m">A_n</span> (<span class="m">n \ge 5</span>), de tipo Lie, ou um dos <strong>26 esporádicos</strong>, o maior dos quais é o <strong>Monstro</strong>, com cerca de <span class="m">8 \times 10^{53}</span> elementos.</p>
+</section><section class="sub"><h3 class="st" id="algebra-abstrata-aneis-e-ideais"><span class="n">31.3</span><span>Anéis e ideais</span></h3>
+<p>Num anel com unidade, os <strong>invertíveis</strong> formam o grupo de unidades <span class="m">A^\times</span>; um <strong>divisor de zero</strong> é <span class="m">a \ne 0</span> com <span class="m">ab = 0</span> para algum <span class="m">b \ne 0</span> (<span class="m">\bar 2 \cdot \bar 3 = \bar 0</span> em <span class="m">\Z_6</span>). A <strong>característica</strong> é o menor <span class="m">n &gt; 0</span> com <span class="m">n \cdot 1 = 0</span> (ou 0 se não existe).</p>
+<p>Um <strong>ideal</strong> <span class="m">I</span> é um subgrupo aditivo absorvente (<span class="m">ra \in I</span> para todo <span class="m">r \in A</span>, <span class="m">a \in I</span>); permite formar o <strong>anel quociente</strong> <span class="m">A/I</span>. Num anel comutativo com unidade:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Ideal <span class="m">I</span></th>
+<th>Definição</th>
+<th>Quociente <span class="m">A/I</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Principal</td>
+<td><span class="m">I = (a) = aA</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Primo</td>
+<td><span class="m">ab \in I \Rightarrow a \in I</span> ou <span class="m">b \in I</span></td>
+<td>domínio de integridade</td>
+</tr>
+<tr>
+<td>Maximal</td>
+<td>não há ideal próprio maior</td>
+<td><strong>corpo</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Ex.: <span class="m">(p)</span> é maximal em <span class="m">\Z</span> para <span class="m">p</span> primo, logo <span class="m">\Z/(p) = \Z_p</span> é corpo; <span class="m">\R[x]/(x^2 + 1) \cong \C</span>.</p>
+<p><strong>Hierarquia dos domínios</strong>:
+corpos <span class="m">\subset</span> domínios euclidianos <span class="m">\subset</span> domínios de ideais principais <span class="m">\subset</span> domínios de fatoração única <span class="m">\subset</span> domínios de integridade.
+<span class="m">\Z</span>, <span class="m">K[x]</span> e os inteiros de Gauss <span class="m">\Z[i]</span> são euclidianos; <span class="m">\Z[x]</span> é de fatoração única mas não principal; em <span class="m">\Z[\sqrt{-5}]</span> a fatoração não é única: <span class="m">6 = 2 \cdot 3 = (1 + \sqrt{-5})(1 - \sqrt{-5})</span>. Para recuperar a unicidade, Kummer e Dedekind criaram os <strong>ideais</strong>, fatorando-os em ideais primos.</p>
+<p><strong>Teorema chinês do resto para anéis</strong>: se <span class="m">I + J = A</span>, então <span class="m">A/(I \cap J) \cong A/I \times A/J</span>.</p>
+</section><section class="sub"><h3 class="st" id="algebra-abstrata-corpos-e-extensoes"><span class="n">31.4</span><span>Corpos e extensões</span></h3>
+<p>Todo corpo contém <span class="m">\Q</span> (característica 0) ou <span class="m">\F_p = \Z_p</span> (característica <span class="m">p</span>). Uma <strong>extensão</strong> <span class="m">L/K</span> é um corpo <span class="m">L</span> que contém <span class="m">K</span>; <span class="m">L</span> é espaço vetorial sobre <span class="m">K</span>, de dimensão <span class="m">[L : K]</span> (o <strong>grau</strong>).</p>
+<ul>
+<li><strong>Lei da torre</strong>: <span class="m">[M : K] = [M : L]\,[L : K]</span>.</li>
+<li><span class="m">\alpha</span> é <strong>algébrico</strong> sobre <span class="m">K</span> se é raiz de um polinômio com coeficientes em <span class="m">K</span>; o <strong>polinômio mínimo</strong> é o mônico irredutível de menor grau que o anula, e <span class="m">[K(\alpha) : K]</span> é seu grau. Ex.: <span class="m">[\Q(\sqrt[3]2) : \Q] = 3</span> e <span class="m">[\Q(\sqrt2, \sqrt3) : \Q] = 4</span>.</li>
+<li><strong>Corpo de decomposição</strong> de um polinômio: menor extensão onde ele se fatora em fatores lineares.</li>
+<li><strong>Critério de Eisenstein</strong>: <span class="m">a_nx^n + \cdots + a_0 \in \Z[x]</span> é irredutível sobre <span class="m">\Q</span> se um primo <span class="m">p</span> divide todos os <span class="m">a_i</span> com <span class="m">i &lt; n</span>, não divide <span class="m">a_n</span> e <span class="m">p^2 \nmid a_0</span>.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Corpos finitos</b></p>
+<p>Para cada potência de primo <span class="m">q = p^n</span> existe um corpo com <span class="m">q</span> elementos, único a menos de isomorfismo: <span class="m">\F_q = GF(q)</span>. Não existe corpo finito de outra ordem. O grupo multiplicativo <span class="m">\F_q^*</span> é cíclico. Construção: <span class="m">\F_{p^n} = \F_p[x]/(f)</span> com <span class="m">f</span> irredutível de grau <span class="m">n</span>; ex.: <span class="m">\F_4 = \F_2[x]/(x^2 + x + 1) = \{0, 1, \alpha, \alpha + 1\}</span> com <span class="m">\alpha^2 = \alpha + 1</span>.</p>
+</div>
+<p>Usos: o AES faz contas em <span class="m">GF(2^8)</span>; códigos de Reed–Solomon (CDs, QR codes, transmissões espaciais) e BCH usam corpos finitos; curvas elípticas sobre <span class="m">\F_p</span> sustentam a criptografia moderna.</p>
+</section><section class="sub"><h3 class="st" id="algebra-abstrata-teoria-de-galois"><span class="n">31.5</span><span>Teoria de Galois</span></h3>
+<p>O <strong>grupo de Galois</strong> <span class="m">\Gal(L/K)</span> é o grupo dos automorfismos de <span class="m">L</span> que fixam <span class="m">K</span>. Para o corpo de decomposição de um polinômio, esses automorfismos permutam as raízes.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema fundamental da teoria de Galois</b></p>
+<p>Para uma extensão de Galois finita <span class="m">L/K</span>, há uma correspondência bijetora, que inverte inclusões, entre subgrupos <span class="m">H</span> de <span class="m">\Gal(L/K)</span> e corpos intermediários <span class="m">K \subseteq F \subseteq L</span> (com <span class="m">F</span> = corpo fixo de <span class="m">H</span>), e <span class="m">[L : F] = \abs H</span>. Subgrupos normais correspondem a extensões <span class="m">F/K</span> de Galois.</p>
+</div>
+<ul>
+<li>Um polinômio é <strong>solúvel por radicais</strong> se e só se seu grupo de Galois é <strong>solúvel</strong> (tem cadeia de subgrupos com quocientes abelianos). <span class="m">S_n</span> é solúvel para <span class="m">n \le 4</span> e não para <span class="m">n \ge 5</span>, pois <span class="m">A_5</span> (ordem 60, as rotações do icosaedro) é simples e não abeliano. O polinômio <span class="m">x^5 - 4x + 2</span> tem grupo <span class="m">S_5</span>; logo não há fórmula por radicais para suas raízes.</li>
+<li><strong>Construtibilidade</strong>: um número é construtível com régua e compasso se e só se pertence a uma torre de extensões quadráticas; em particular, seu grau sobre <span class="m">\Q</span> é potência de 2. Como <span class="m">[\Q(\sqrt[3]2) : \Q] = 3</span> e <span class="m">\cos 20°</span> tem grau 3, a duplicação do cubo e a trissecção são impossíveis.</li>
+<li><span class="m">\Gal(\F_{p^n}/\F_p)</span> é cíclico de ordem <span class="m">n</span>, gerado pelo <strong>automorfismo de Frobenius</strong> <span class="m">x \mapsto x^p</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-abstrata-outras-estruturas"><span class="n">31.6</span><span>Outras estruturas</span></h3>
+<ul>
+<li><strong>Álgebras de Lie</strong>: espaço vetorial com colchete <span class="m">[x, y]</span> bilinear, antissimétrico e com a identidade de Jacobi. Descrevem simetrias contínuas infinitesimais (grupos de Lie como <span class="m">SO(3)</span>, <span class="m">SU(2)</span>, <span class="m">SU(3)</span>). O Modelo Padrão da física de partículas tem grupo de simetria <span class="m">SU(3)\times SU(2)\times U(1)</span>.</li>
+<li><strong>Cristalografia</strong>: há 17 grupos de simetria de padrões planos e 230 grupos espaciais de cristais tridimensionais.</li>
+<li><strong>Teoria das categorias</strong> (Eilenberg e Mac Lane, 1945): objetos, morfismos e functores; estuda o que estruturas diferentes têm em comum e inspirou linguagens de programação funcionais (mônadas em Haskell).</li>
+<li><strong>Teoria de representações</strong>: estuda grupos por meio de suas ações lineares (matrizes); fundamental em química quântica e física de partículas.</li>
+</ul>
+</section>

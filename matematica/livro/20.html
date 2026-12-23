@@ -1,0 +1,227 @@
+<div class="intro">
+<p>A álgebra linear estuda espaços vetoriais e transformações lineares: a matemática do "proporcional e somável". É a ferramenta mais usada da matemática aplicada, presente em equações diferenciais, mecânica quântica, computação gráfica, estatística multivariada, otimização e aprendizado de máquina.</p>
+</div><section class="sub"><h3 class="st" id="algebra-linear-espacos-vetoriais"><span class="n">20.1</span><span>Espaços vetoriais</span></h3>
+<p>Um <strong>espaço vetorial</strong> sobre um corpo <span class="m">\K</span> (<span class="m">\R</span> ou <span class="m">\C</span>) é um conjunto <span class="m">V</span> com soma e multiplicação por escalar satisfazendo: associatividade e comutatividade da soma, vetor nulo, opostos, <span class="m">1\mathbf v = \mathbf v</span>, <span class="m">(\alpha\beta)\mathbf v = \alpha(\beta\mathbf v)</span> e as duas distributividades.</p>
+<p>Exemplos: <span class="m">\K^n</span>; matrizes <span class="m">M_{m\times n}(\K)</span>; polinômios de grau <span class="m">\le n</span>, <span class="m">P_n</span>; todas as funções <span class="m">\R \to \R</span>; funções contínuas <span class="m">C[a, b]</span>; sequências; soluções de uma EDO linear homogênea.</p>
+<p><strong>Subespaço</strong>: subconjunto não vazio fechado para soma e produto por escalar (basta testar <span class="m">\alpha\mathbf u + \beta\mathbf v \in W</span>). Exemplos: retas e planos pela origem em <span class="m">\R^3</span>; matrizes simétricas; polinômios com <span class="m">p(1) = 0</span>; o conjunto-solução de <span class="m">A\mathbf x = \mathbf 0</span>. A interseção de subespaços é subespaço; a união em geral não é.</p>
+<ul>
+<li><strong>Subespaço gerado</strong>: <span class="m">[\mathbf v_1, \dots, \mathbf v_k]</span> = todas as combinações lineares <span class="m">\alpha_1\mathbf v_1 + \cdots + \alpha_k\mathbf v_k</span>.</li>
+<li><strong>Soma</strong> <span class="m">U + W = \{\mathbf u + \mathbf w\}</span>; é <strong>direta</strong> (<span class="m">U \oplus W</span>) se <span class="m">U \cap W = \{\mathbf 0\}</span>, e então cada vetor da soma se escreve de modo único.</li>
+<li><strong>Fórmula de Grassmann</strong>: <span class="m">\dim(U + W) = \dim U + \dim W - \dim(U \cap W)</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-independencia-linear-base-e-dimensao"><span class="n">20.2</span><span>Independência linear, base e dimensão</span></h3>
+<p><span class="m">\mathbf v_1, \dots, \mathbf v_k</span> são <strong>linearmente independentes</strong> (LI) se <span class="m">\alpha_1\mathbf v_1 + \cdots + \alpha_k\mathbf v_k = \mathbf 0</span> implica todos os <span class="m">\alpha_i = 0</span>; caso contrário, <strong>dependentes</strong> (LD): algum é combinação dos outros.</p>
+<p>Uma <strong>base</strong> é um conjunto LI que gera <span class="m">V</span>. Todas as bases têm o mesmo número de elementos, a <strong>dimensão</strong> de <span class="m">V</span>. Em dimensão <span class="m">n</span>: qualquer conjunto LI tem no máximo <span class="m">n</span> vetores e pode ser completado a uma base; <span class="m">n</span> vetores LI formam base; <span class="m">n</span> vetores geradores formam base. As <strong>coordenadas</strong> de <span class="m">\mathbf v</span> numa base <span class="m">B</span>, <span class="m">[\mathbf v]_B</span>, são únicas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Espaço</th>
+<th>Base canônica</th>
+<th>Dimensão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\K^n</span></td>
+<td><span class="m">\mathbf e_1, \dots, \mathbf e_n</span></td>
+<td><span class="m">n</span></td>
+</tr>
+<tr>
+<td><span class="m">M_{m\times n}</span></td>
+<td>matrizes <span class="m">E_{ij}</span> com um único 1</td>
+<td><span class="m">mn</span></td>
+</tr>
+<tr>
+<td><span class="m">P_n</span></td>
+<td><span class="m">1, x, x^2, \dots, x^n</span></td>
+<td><span class="m">n + 1</span></td>
+</tr>
+<tr>
+<td>Matrizes simétricas <span class="m">n \times n</span></td>
+<td>—</td>
+<td><span class="m">\frac{n(n+1)}{2}</span></td>
+</tr>
+<tr>
+<td>Antissimétricas <span class="m">n \times n</span></td>
+<td>—</td>
+<td><span class="m">\frac{n(n-1)}{2}</span></td>
+</tr>
+<tr>
+<td>Soluções de EDO linear homogênea de ordem <span class="m">n</span></td>
+<td>—</td>
+<td><span class="m">n</span></td>
+</tr>
+<tr>
+<td><span class="m">C[a, b]</span>, polinômios de qualquer grau</td>
+<td>—</td>
+<td>infinita</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mudança de base</strong>: se as colunas de <span class="m">P</span> são os vetores da base <span class="m">B'</span> escritos na base <span class="m">B</span>, então <span class="m">[\mathbf v]_B = P\,[\mathbf v]_{B'}</span> e <span class="m">[\mathbf v]_{B'} = P^{-1}[\mathbf v]_B</span>.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-transformacoes-lineares"><span class="n">20.3</span><span>Transformações lineares</span></h3>
+<p><span class="m">T\colon V \to W</span> é <strong>linear</strong> se <span class="m">T(\mathbf u + \mathbf v) = T(\mathbf u) + T(\mathbf v)</span> e <span class="m">T(\alpha\mathbf u) = \alpha T(\mathbf u)</span>. Logo <span class="m">T(\mathbf 0) = \mathbf 0</span>. Fixadas bases, <span class="m">T</span> é dada por uma matriz cujas colunas são as imagens dos vetores da base: <span class="m">[T(\mathbf v)] = [T][\mathbf v]</span>. A composição corresponde ao produto de matrizes.</p>
+<p>Exemplos: rotações, reflexões, projeções, homotetias; derivação <span class="m">D\colon P_n \to P_{n-1}</span>; integração; transposição de matrizes; a transformada de Fourier.</p>
+<ul>
+<li><strong>Núcleo</strong>: <span class="m">\Ker T = \{\mathbf v \mid T(\mathbf v) = \mathbf 0\}</span>; <strong>imagem</strong>: <span class="m">\Img T = \{T(\mathbf v)\}</span>. Ambos são subespaços.</li>
+<li><span class="m">T</span> é injetora <span class="m">\iff \Ker T = \{\mathbf 0\}</span>. Um <strong>isomorfismo</strong> é linear e bijetor; espaços de mesma dimensão finita sobre <span class="m">\K</span> são isomorfos (<span class="m">V \cong \K^n</span>).</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema do núcleo e da imagem (posto–nulidade)</b></p>
+<p>Para <span class="m">T\colon V \to W</span> linear com <span class="m">\dim V</span> finita:
+<span class="md">\dim V = \dim\Ker T + \dim\Img T.</span>
+Para matrizes: <span class="m">n = \text{nulidade}(A) + \posto(A)</span>. Consequência: uma transformação linear entre espaços de mesma dimensão finita é injetora se e só se é sobrejetora.</p>
+</div>
+<p><strong>Posto</strong> = dimensão do espaço-coluna = dimensão do espaço-linha = número de pivôs no escalonamento. <strong>Matrizes semelhantes</strong> <span class="m">B = P^{-1}AP</span> representam a mesma transformação em bases diferentes; têm o mesmo determinante, traço, posto, polinômio característico e autovalores.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-autovalores-e-autovetores"><span class="n">20.4</span><span>Autovalores e autovetores</span></h3>
+<p><span class="m">\mathbf v \ne \mathbf 0</span> é <strong>autovetor</strong> de <span class="m">A</span> com <strong>autovalor</strong> <span class="m">\lambda</span> se <span class="m">A\mathbf v = \lambda\mathbf v</span>: a transformação apenas estica (ou inverte) <span class="m">\mathbf v</span>. Os autovalores são as raízes do <strong>polinômio característico</strong>
+<span class="md">p(\lambda) = \det(A - \lambda I) = 0;\qquad\text{para } 2 \times 2:\ \ \lambda^2 - (\tr A)\lambda + \det A = 0.</span></p>
+<div class="bx bx-prop"><p class="bx-t"><b>Propriedades</b></p>
+<ul>
+<li><span class="m">\sum\lambda_i = \tr A</span> e <span class="m">\prod\lambda_i = \det A</span> (contando multiplicidades, em <span class="m">\C</span>).</li>
+<li>Matriz triangular: os autovalores são os elementos da diagonal.</li>
+<li><span class="m">A^k</span> tem autovalores <span class="m">\lambda^k</span>; <span class="m">A^{-1}</span>, os <span class="m">1/\lambda</span>; <span class="m">A + cI</span>, os <span class="m">\lambda + c</span>; <span class="m">A</span> e <span class="m">A^T</span> têm os mesmos autovalores.</li>
+<li>Autovetores de autovalores distintos são LI.</li>
+<li><strong>Multiplicidade geométrica</strong> (dimensão do autoespaço <span class="m">\Ker(A - \lambda I)</span>) <span class="m">\le</span> <strong>algébrica</strong> (multiplicidade como raiz de <span class="m">p</span>).</li>
+<li>Matrizes reais podem ter autovalores complexos (em pares conjugados): uma rotação de <span class="m">\theta</span> tem <span class="m">e^{\pm i\theta}</span>.</li>
+<li><strong>Gershgorin</strong>: cada autovalor está em algum disco de centro <span class="m">a_{ii}</span> e raio <span class="m">\sum_{j \ne i}\abs{a_{ij}}</span>.</li>
+<li><strong>Perron–Frobenius</strong>: uma matriz de entradas positivas tem um autovalor real positivo dominante, com autovetor de entradas positivas (base do PageRank e de modelos populacionais).</li>
+</ul>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Diagonalização</b></p>
+<p><span class="m">A</span> (<span class="m">n \times n</span>) é diagonalizável, <span class="m">A = PDP^{-1}</span> com <span class="m">D</span> diagonal, se e só se tem <span class="m">n</span> autovetores LI (as colunas de <span class="m">P</span>; os autovalores formam <span class="m">D</span>). Basta ter <span class="m">n</span> autovalores distintos. Então <span class="m">A^k = PD^kP^{-1}</span> e <span class="m">f(A) = P f(D) P^{-1}</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Exemplo</b></p>
+<p><span class="m">A = \begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}</span>: <span class="m">\ \lambda^2 - 7\lambda + 10 = 0</span>, <span class="m">\lambda = 5</span> e <span class="m">\lambda = 2</span>, com autovetores <span class="m">(1, 1)</span> e <span class="m">(1, -2)</span>. Logo <span class="m">A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}\begin{pmatrix} 5 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}^{-1}</span>, e <span class="m">A^{k}</span> cresce como <span class="m">5^k</span> na direção <span class="m">(1, 1)</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Cayley–Hamilton</b></p>
+<p>Toda matriz quadrada anula o próprio polinômio característico: <span class="m">p(A) = 0</span>. Para <span class="m">2 \times 2</span>: <span class="m">A^2 - (\tr A)A + (\det A)I = 0</span>. Serve para calcular potências e inversas: <span class="m">A^{-1} = \frac{1}{\det A}\big((\tr A)I - A\big)</span>.</p>
+</div>
+<p>O <strong>polinômio mínimo</strong> é o mônico de menor grau que anula <span class="m">A</span>; divide o característico e tem as mesmas raízes. <span class="m">A</span> é diagonalizável se e só se o polinômio mínimo não tem raízes repetidas. Quando não é, a <strong>forma de Jordan</strong> <span class="m">A = PJP^{-1}</span> usa blocos <span class="m">\lambda I + N</span> (<span class="m">N</span> com 1s acima da diagonal) e existe sempre sobre <span class="m">\C</span>.</p>
+<p><strong>Fibonacci matricial</strong>: <span class="m">\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}^n = \begin{pmatrix} F_{n+1} &amp; F_n \\ F_n &amp; F_{n-1} \end{pmatrix}</span>; os autovalores <span class="m">\varphi</span> e <span class="m">\psi</span> dão a fórmula de Binet, e a potência rápida calcula <span class="m">F_n</span> em <span class="m">O(\log n)</span> multiplicações.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-produto-interno-ortogonalidade-e-projecoes"><span class="n">20.5</span><span>Produto interno, ortogonalidade e projeções</span></h3>
+<p>Um <strong>produto interno</strong> <span class="m">\langle\cdot, \cdot\rangle</span> é bilinear (sesquilinear em <span class="m">\C</span>), simétrico (hermitiano) e positivo definido. Exemplos: <span class="m">\mathbf u \cdot \mathbf v</span> em <span class="m">\R^n</span>; <span class="m">\langle f, g\rangle = \int_a^b f(x)g(x)\,dx</span>; <span class="m">\langle A, B\rangle = \tr(A^TB)</span>. Ele induz a norma <span class="m">\norm{\mathbf v} = \sqrt{\langle\mathbf v, \mathbf v\rangle}</span>, com Cauchy–Schwarz <span class="m">\abs{\langle\mathbf u, \mathbf v\rangle} \le \norm{\mathbf u}\norm{\mathbf v}</span> e Pitágoras (<span class="m">\mathbf u \perp \mathbf v \Rightarrow \norm{\mathbf u + \mathbf v}^2 = \norm{\mathbf u}^2 + \norm{\mathbf v}^2</span>).</p>
+<p>Numa base <strong>ortonormal</strong> <span class="m">\{\mathbf e_i\}</span>, as coordenadas são produtos internos: <span class="m">\mathbf v = \sum\langle\mathbf v, \mathbf e_i\rangle\mathbf e_i</span> (é assim que se calculam coeficientes de Fourier).</p>
+<div class="bx bx-form"><p class="bx-t"><b>Processo de Gram–Schmidt</b></p>
+<p>De uma base <span class="m">\mathbf v_1, \dots, \mathbf v_n</span> obtém-se uma base ortogonal:
+<span class="md">\mathbf u_1 = \mathbf v_1,\qquad \mathbf u_k = \mathbf v_k - \sum_{j&lt;k}\frac{\langle\mathbf v_k, \mathbf u_j\rangle}{\langle\mathbf u_j, \mathbf u_j\rangle}\,\mathbf u_j,\qquad \mathbf e_k = \frac{\mathbf u_k}{\norm{\mathbf u_k}}.</span>
+Aplicado a <span class="m">1, x, x^2, \dots</span> com <span class="m">\int_{-1}^1 fg\,dx</span>, produz os polinômios de Legendre.</p>
+</div>
+<ul>
+<li><strong>Projeção ortogonal</strong> sobre o subespaço <span class="m">W</span> com base ortonormal <span class="m">\mathbf e_1, \dots, \mathbf e_k</span>: <span class="m">\proj_W\mathbf v = \sum\langle\mathbf v, \mathbf e_i\rangle\mathbf e_i</span>; é o ponto de <span class="m">W</span> mais próximo de <span class="m">\mathbf v</span>. Se as colunas de <span class="m">A</span> formam uma base qualquer de <span class="m">W</span>: matriz de projeção <span class="m">P = A(A^TA)^{-1}A^T</span> (<span class="m">P^2 = P = P^T</span>).</li>
+<li><strong>Complemento ortogonal</strong>: <span class="m">W^\perp = \{\mathbf v \mid \mathbf v \perp W\}</span>; <span class="m">V = W \oplus W^\perp</span>. Para matrizes: <span class="m">\Ker A = (\text{espaço-linha})^\perp</span> e <span class="m">\Ker A^T = (\text{espaço-coluna})^\perp</span> (os quatro subespaços fundamentais).</li>
+<li><strong>Mínimos quadrados</strong>: se <span class="m">A\mathbf x = \mathbf b</span> não tem solução, a que minimiza <span class="m">\norm{A\mathbf x - \mathbf b}</span> resolve as <strong>equações normais</strong> <span class="m">A^TA\,\hat{\mathbf x} = A^T\mathbf b</span> (numericamente, prefira QR ou SVD). É a regressão linear.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-teorema-espectral-e-formas-quadraticas"><span class="n">20.6</span><span>Teorema espectral e formas quadráticas</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema espectral</b></p>
+<p>Toda matriz real <strong>simétrica</strong> é diagonalizável por uma matriz <strong>ortogonal</strong>: <span class="m">A = Q\Lambda Q^T</span>, com autovalores reais e autovetores ortonormais. No caso complexo, as matrizes <strong>normais</strong> (<span class="m">AA^* = A^*A</span>; incluem hermitianas e unitárias) são exatamente as unitariamente diagonalizáveis.</p>
+</div>
+<p>Matrizes <strong>ortogonais</strong> preservam comprimentos e ângulos; têm <span class="m">\det = \pm1</span> (rotações <span class="m">+1</span>, com reflexão <span class="m">-1</span>) e autovalores de módulo 1.</p>
+<p>Uma <strong>forma quadrática</strong> é <span class="m">q(\mathbf x) = \mathbf x^TA\mathbf x</span> com <span class="m">A</span> simétrica. Pelo teorema espectral, em coordenadas dos autovetores ela vira <span class="m">\sum\lambda_iy_i^2</span> (eixos principais). Classificação:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">A</span> é</th>
+<th>Autovalores</th>
+<th>Critério de Sylvester (menores principais líderes <span class="m">\Delta_k</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positiva definida</td>
+<td>todos <span class="m">&gt; 0</span></td>
+<td>todos <span class="m">\Delta_k &gt; 0</span></td>
+</tr>
+<tr>
+<td>Negativa definida</td>
+<td>todos <span class="m">&lt; 0</span></td>
+<td>sinais alternados começando por <span class="m">\Delta_1 &lt; 0</span></td>
+</tr>
+<tr>
+<td>Semidefinida</td>
+<td><span class="m">\ge 0</span> (ou <span class="m">\le 0</span>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Indefinida</td>
+<td>de ambos os sinais</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Aplicações: teste da segunda derivada (Hessiana), cônicas e quádricas, energia em mecânica, matrizes de covariância (sempre semidefinidas positivas). <strong>Quociente de Rayleigh</strong>: <span class="m">\max_{\mathbf x \ne 0}\frac{\mathbf x^TA\mathbf x}{\mathbf x^T\mathbf x} = \lambda_{\max}</span>.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-decomposicoes-de-matrizes"><span class="n">20.7</span><span>Decomposições de matrizes</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Decomposição</th>
+<th>Forma</th>
+<th>Existe quando</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LU (com pivotamento: <span class="m">PA = LU</span>)</td>
+<td><span class="m">L</span> triangular inferior, <span class="m">U</span> superior</td>
+<td>sempre (com permutação)</td>
+<td>resolver sistemas com várias <span class="m">\mathbf b</span>; determinantes</td>
+</tr>
+<tr>
+<td>Cholesky</td>
+<td><span class="m">A = LL^T</span></td>
+<td><span class="m">A</span> simétrica positiva definida</td>
+<td>sistemas e simulação de normais correlacionadas (metade do custo da LU)</td>
+</tr>
+<tr>
+<td>QR</td>
+<td><span class="m">Q</span> ortogonal, <span class="m">R</span> triangular</td>
+<td>sempre</td>
+<td>mínimos quadrados; algoritmo QR para autovalores</td>
+</tr>
+<tr>
+<td>Espectral</td>
+<td><span class="m">A = Q\Lambda Q^T</span></td>
+<td><span class="m">A</span> simétrica</td>
+<td>análise de formas quadráticas</td>
+</tr>
+<tr>
+<td>Autodecomposição</td>
+<td><span class="m">A = PDP^{-1}</span></td>
+<td><span class="m">A</span> diagonalizável</td>
+<td>potências, sistemas dinâmicos</td>
+</tr>
+<tr>
+<td>Schur</td>
+<td><span class="m">A = QTQ^*</span>, <span class="m">T</span> triangular</td>
+<td>sempre (em <span class="m">\C</span>)</td>
+<td>base de algoritmos numéricos</td>
+</tr>
+<tr>
+<td>Jordan</td>
+<td><span class="m">A = PJP^{-1}</span></td>
+<td>sempre (em <span class="m">\C</span>)</td>
+<td>teoria; instável numericamente</td>
+</tr>
+<tr>
+<td><strong>SVD</strong> (valores singulares)</td>
+<td><span class="m">A = U\Sigma V^T</span></td>
+<td><strong>sempre</strong>, para qualquer <span class="m">m \times n</span></td>
+<td>posto, pseudoinversa, compressão, PCA</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Decomposição em valores singulares (SVD)</b></p>
+<p>Toda matriz <span class="m">A</span> (<span class="m">m \times n</span>) se escreve <span class="m">A = U\Sigma V^T</span>, com <span class="m">U</span> e <span class="m">V</span> ortogonais e <span class="m">\Sigma</span> "diagonal" com os <strong>valores singulares</strong> <span class="m">\sigma_1 \ge \sigma_2 \ge \cdots \ge 0</span> (raízes dos autovalores de <span class="m">A^TA</span>). O posto é o número de <span class="m">\sigma_i &gt; 0</span>. Geometricamente: toda transformação linear é rotação, depois escala ao longo de eixos, depois outra rotação.</p>
+</div>
+<ul>
+<li><strong>Pseudoinversa</strong> de Moore–Penrose: <span class="m">A^+ = V\Sigma^+U^T</span> (<span class="m">\Sigma^+</span> inverte os <span class="m">\sigma_i</span> não nulos); <span class="m">A^+\mathbf b</span> é a solução de mínimos quadrados de menor norma.</li>
+<li><strong>Eckart–Young</strong>: a melhor aproximação de posto <span class="m">k</span> (em norma 2 ou de Frobenius) é <span class="m">A_k = \sum_{i=1}^{k}\sigma_i\mathbf u_i\mathbf v_i^T</span>. Base da compressão de imagens e de sistemas de recomendação.</li>
+<li><strong>Análise de componentes principais (PCA)</strong>: as direções de maior variância dos dados centrados são os vetores singulares à direita (autovetores da matriz de covariância).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-normas-e-condicionamento"><span class="n">20.8</span><span>Normas e condicionamento</span></h3>
+<p>Normas vetoriais: <span class="m">\norm{\mathbf x}_1 = \sum\abs{x_i}</span>, <span class="m">\ \norm{\mathbf x}_2 = \sqrt{\sum x_i^2}</span>, <span class="m">\ \norm{\mathbf x}_\infty = \max\abs{x_i}</span>. Normas matriciais: induzida <span class="m">\norm A = \max_{\mathbf x \ne 0}\frac{\norm{A\mathbf x}}{\norm{\mathbf x}}</span> (a norma 2 é <span class="m">\sigma_1</span>); de Frobenius <span class="m">\norm A_F = \sqrt{\sum a_{ij}^2} = \sqrt{\sum\sigma_i^2}</span>.</p>
+<p><strong>Número de condição</strong>: <span class="m">\kappa(A) = \norm A\,\norm{A^{-1}} = \sigma_{\max}/\sigma_{\min}</span>. Ao resolver <span class="m">A\mathbf x = \mathbf b</span>, erros relativos nos dados podem ser amplificados até <span class="m">\kappa</span> vezes; perdem-se cerca de <span class="m">\log_{10}\kappa</span> dígitos de precisão. Matrizes de Hilbert <span class="m">h_{ij} = \frac{1}{i + j - 1}</span> são o exemplo clássico de mau condicionamento (<span class="m">\kappa \approx 1{,}6 \times 10^{13}</span> já para <span class="m">n = 10</span>).</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-exponencial-de-matriz"><span class="n">20.9</span><span>Exponencial de matriz</span></h3>
+<p><span class="md">e^{A} = \sum_{k=0}^{\infty}\frac{A^k}{k!},\qquad \frac{d}{dt}e^{At} = Ae^{At},\qquad \det e^A = e^{\tr A}.</span></p>
+<p>A solução de <span class="m">\mathbf x' = A\mathbf x</span>, <span class="m">\mathbf x(0) = \mathbf x_0</span>, é <span class="m">\mathbf x(t) = e^{At}\mathbf x_0</span>; se <span class="m">A = PDP^{-1}</span>, então <span class="m">e^{At} = Pe^{Dt}P^{-1}</span>, e o comportamento é ditado pelos autovalores (estável se todos têm parte real negativa). Cuidado: <span class="m">e^{A+B} = e^Ae^B</span> só vale se <span class="m">AB = BA</span>.</p>
+</section>

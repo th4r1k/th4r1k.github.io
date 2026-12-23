@@ -1,0 +1,14 @@
+/* mede a força relativa dos adversários: node tools/torneio.js A B jogos  |  node tools/torneio.js A sf:1500 jogos */
+const { BOTS, Bots } = require('../src/js/bots.js'), R = require('../src/js/regras.js'), fs = require('fs'), cp = require('child_process');
+const livro = new Map(); for (const l of fs.readFileSync(__dirname + '/../../dados/aberturas.csv', 'utf8').split('\n').slice(1)) { const [k, c] = l.split(';'); if (k) livro.set(k, +c); }
+const chave = p => (p.h >>> 0).toString(36) + '.' + (p.l >>> 0).toString(36);
+function doLivro(p, b, n) { if (n >= (b.livro || 0)) return 0; let s = 0; const o = []; for (const m of p.legais()) { p.joga(m); const c = livro.get(chave(p)); p.volta(); if (c) { const w = Math.pow(c, .8) * ((b.fav || []).includes(p.uci(m)) ? 6 : 1); o.push([m, w]); s += w; } } let k = Math.random() * s; for (const [m, w] of o) { k -= w; if (k <= 0) return m; } return 0; }
+class SF { constructor(elo) { this.p = cp.spawn(process.env.STOCKFISH || 'stockfish'); this.b = ''; this.w = null; this.p.stdout.on('data', d => { this.b += d; const m = /bestmove (\S+)/.exec(this.b); if (m && this.w) { this.b = ''; const w = this.w; this.w = null; w(m[1]); } }); this.p.stdin.write(`uci\nsetoption name UCI_LimitStrength value true\nsetoption name UCI_Elo value ${elo}\nsetoption name Contempt value 0\n`); } lance(fen, h) { return new Promise(r => { this.w = r; this.b = ''; this.p.stdin.write(`position fen ${fen} moves ${h.join(' ')}\ngo movetime 60\n`); }); } }
+(async () => {
+  const [, , a, b, nn] = process.argv, J = [a, b].map(x => x.startsWith('sf:') ? { sf: new SF(+x.slice(3)), n: x, livro: 8 } : (([i, k]) => { const o = Object.assign({}, BOTS.find(q => q.id === i)); (k || '').split(',').filter(Boolean).forEach(z => { const [c, v] = z.split('='); o[c] = c === 'estilo' ? {} : +v; }); if (k) o.n += ' ' + k; return o; })(x.split(':'))); let pts = 0, N = +nn, w = 0, d = 0; const t = Date.now();
+  for (let g = 0; g < N; g++) {
+    const p = new R.Pos(), h = [], brancas = g % 2; let f = ''; for (let i = 0; i < 260 && !(f = p.fim()); i++) { const j = J[p.vez === 0 ? brancas : 1 - brancas]; let m = doLivro(p, j, i); if (!m) m = j.sf ? p.deUci(await j.sf.lance(R.INICIAL, h)) : Bots.lance(p, j); h.push(p.uci(m)); p.joga(m); }
+    if (f === 'mate') { const venc = p.vez === 0 ? 1 - brancas : brancas; if (venc === 0) { pts++; w++; } } else { let mt = 0; if (!f) { for (let s = 0; s < 120; s++) if (!(s & 136) && p.t[s]) mt += [0, 1, 3, 3, 5, 9, 0][p.t[s] & 7] * (p.t[s] & 8 ? -1 : 1); } if (Math.abs(mt) > 6) { const venc = mt > 0 ? brancas : 1 - brancas; if (venc === 0) { pts++; w++; } } else { pts += .5; d++; } }
+  }
+  const s = Math.min(.99, Math.max(.01, pts / N)); console.log(`${J[0].n} x ${J[1].n}: ${pts}/${N} (+${w} =${d}) dif ${(-400 * Math.log10(1 / s - 1)).toFixed(0)}  ${((Date.now() - t) / 1000).toFixed(0)}s`); process.exit();
+})();

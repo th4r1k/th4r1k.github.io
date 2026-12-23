@@ -1,0 +1,138 @@
+<div class="intro">
+<p>Polinômios são as funções mais simples depois das afins: somas de potências inteiras da variável. Resolver equações polinomiais foi o motor da álgebra por quatro mil anos, das tábuas babilônicas às fórmulas de Cardano e à teoria de Galois, que explicou por que não há fórmula geral a partir do quinto grau.</p>
+</div><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-definicoes"><span class="n">9.1</span><span>Definições</span></h3>
+<p><span class="md">P(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0,\qquad a_n \ne 0.</span></p>
+<p><span class="m">n = \deg P</span> é o <strong>grau</strong>, <span class="m">a_n</span> o <strong>coeficiente dominante</strong> (líder), <span class="m">a_0</span> o <strong>termo independente</strong>; <span class="m">P</span> é <strong>mônico</strong> se <span class="m">a_n = 1</span>. O polinômio nulo não tem grau definido (ou grau <span class="m">-\infty</span>).</p>
+<ul>
+<li><strong>Identidade de polinômios</strong>: <span class="m">P \equiv Q</span> (iguais para todo <span class="m">x</span>) se e só se têm os mesmos coeficientes. Um polinômio de grau <span class="m">\le n</span> que se anula em <span class="m">n + 1</span> pontos distintos é o polinômio nulo.</li>
+<li><span class="m">P(1)</span> é a soma dos coeficientes; <span class="m">P(0) = a_0</span>; <span class="m">P(-1)</span> é a soma alternada.</li>
+<li><span class="m">\deg(P + Q) \le \max(\deg P, \deg Q)</span>; <span class="m">\deg(PQ) = \deg P + \deg Q</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-divisao-de-polinomios"><span class="n">9.2</span><span>Divisão de polinômios</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Divisão euclidiana</b></p>
+<p>Para <span class="m">A</span> e <span class="m">B \ne 0</span> existem únicos <span class="m">Q</span> (quociente) e <span class="m">R</span> (resto) com <span class="m">A = B\,Q + R</span> e <span class="m">R = 0</span> ou <span class="m">\deg R &lt; \deg B</span>. Ainda, <span class="m">\deg Q = \deg A - \deg B</span>.</p>
+</div>
+<p>Métodos: <strong>chave</strong> (como na divisão de números, eliminando o termo de maior grau a cada passo) e <strong>Descartes</strong> (coeficientes a determinar: escreve-se <span class="m">Q</span> e <span class="m">R</span> com coeficientes incógnitos e iguala-se <span class="m">A \equiv BQ + R</span>).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema do resto e teorema de D'Alembert</b></p>
+<p>O resto da divisão de <span class="m">P(x)</span> por <span class="m">x - a</span> é <span class="m">P(a)</span>. Logo <span class="m">P</span> é divisível por <span class="m">x - a</span> se e só se <span class="m">P(a) = 0</span>. Por <span class="m">ax + b</span>, o resto é <span class="m">P(-b/a)</span>.</p>
+</div>
+<p><strong>Dispositivo de Briot–Ruffini</strong> (divisão por <span class="m">x - a</span>): abaixe o primeiro coeficiente; multiplique por <span class="m">a</span> e some ao próximo coeficiente; repita. Os números obtidos são os coeficientes de <span class="m">Q</span>, e o último é o resto.</p>
+<div class="bx bx-ex"><p class="bx-t"><b><span class="m">P(x) = 2x^3 - 3x^2 + 5</span> dividido por <span class="m">x - 2</span></b></p>
+<p>Coeficientes <span class="m">2, -3, 0, 5</span> e <span class="m">a = 2</span>: <span class="m">\ 2 \to 2 \cdot 2 - 3 = 1 \to 1 \cdot 2 + 0 = 2 \to 2 \cdot 2 + 5 = 9</span>. Quociente <span class="m">2x^2 + x + 2</span> e resto <span class="m">9 = P(2)</span>.</p>
+</div>
+<p><strong>Divisão por <span class="m">(x - a)(x - b)</span></strong>, <span class="m">a \ne b</span>: o resto é <span class="m">R(x) = \alpha x + \beta</span> com <span class="m">R(a) = P(a)</span> e <span class="m">R(b) = P(b)</span>. Se <span class="m">P</span> é divisível por <span class="m">x - a</span> e por <span class="m">x - b</span>, é divisível pelo produto.</p>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-raizes"><span class="n">9.3</span><span>Raízes</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema fundamental da álgebra (Gauss, 1799)</b></p>
+<p>Todo polinômio de grau <span class="m">n \ge 1</span> com coeficientes complexos tem pelo menos uma raiz complexa. Consequentemente, tem exatamente <span class="m">n</span> raízes contadas com multiplicidade, e se fatora como
+<span class="md">P(x) = a_n (x - r_1)(x - r_2)\cdots(x - r_n).</span></p>
+</div>
+<ul>
+<li><span class="m">r</span> é raiz de <strong>multiplicidade</strong> <span class="m">m</span> se <span class="m">(x - r)^m \mid P</span> e <span class="m">(x - r)^{m+1} \nmid P</span>; equivalentemente, <span class="m">P(r) = P'(r) = \cdots = P^{(m-1)}(r) = 0 \ne P^{(m)}(r)</span>.</li>
+<li><strong>Coeficientes reais</strong>: raízes não reais vêm em pares conjugados <span class="m">a \pm bi</span>, com mesma multiplicidade. Logo todo polinômio real de grau ímpar tem raiz real, e todo polinômio real se fatora em fatores reais de grau 1 e 2.</li>
+<li><strong>Coeficientes racionais</strong>: se <span class="m">a + b\sqrt c</span> é raiz (<span class="m">\sqrt c</span> irracional), <span class="m">a - b\sqrt c</span> também é.</li>
+<li>Gráfico de um polinômio real: em raiz de multiplicidade ímpar ele <strong>cruza</strong> o eixo <span class="m">x</span>; de multiplicidade par, <strong>tangencia</strong>.</li>
+</ul>
+<h4>Relações de Girard (Viète)</h4>
+<p>Para raízes <span class="m">r_1, \dots, r_n</span> de <span class="m">a_n x^n + \cdots + a_0</span>:</p>
+<p><span class="md">\begin{gathered}\sigma_1 = \sum r_i = -\frac{a_{n-1}}{a_n},\qquad \sigma_2 = \sum_{i&lt;j} r_i r_j = \frac{a_{n-2}}{a_n}, \\ \sigma_3 = \sum_{i&lt;j&lt;k} r_i r_j r_k = -\frac{a_{n-3}}{a_n},\qquad\dots,\qquad \sigma_n = r_1 \cdots r_n = (-1)^n\frac{a_0}{a_n}.\end{gathered}</span></p>
+<p>Para o 3º grau <span class="m">ax^3 + bx^2 + cx + d</span>: <span class="m">\ r_1 + r_2 + r_3 = -\frac ba</span>, <span class="m">\ r_1r_2 + r_1r_3 + r_2r_3 = \frac ca</span>, <span class="m">\ r_1r_2r_3 = -\frac da</span>.</p>
+<p><strong>Somas de potências</strong> <span class="m">p_k = \sum r_i^k</span> (identidades de Newton): <span class="m">p_1 = \sigma_1</span>; <span class="m">\ p_2 = \sigma_1 p_1 - 2\sigma_2</span>; <span class="m">\ p_3 = \sigma_1 p_2 - \sigma_2 p_1 + 3\sigma_3</span>; em geral <span class="m">p_k = \sigma_1 p_{k-1} - \sigma_2 p_{k-2} + \cdots + (-1)^{k-1} k\,\sigma_k</span> para <span class="m">k \le n</span>.</p>
+<h4>Localizando raízes</h4>
+<div class="bx bx-teo"><p class="bx-t"><b>Raízes racionais</b></p>
+<p>Se <span class="m">\frac pq</span> (irredutível) é raiz de um polinômio com coeficientes <strong>inteiros</strong>, então <span class="m">p \mid a_0</span> e <span class="m">q \mid a_n</span>. Em particular, raízes racionais de polinômios mônicos inteiros são inteiras e dividem <span class="m">a_0</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b><span class="m">2x^3 - 3x^2 - 11x + 6 = 0</span></b></p>
+<p>Candidatas: <span class="m">\pm 1, \pm 2, \pm 3, \pm 6, \pm\frac12, \pm\frac32</span>. Como <span class="m">P(3) = 54 - 27 - 33 + 6 = 0</span>, Briot–Ruffini dá <span class="m">2x^2 + 3x - 2 = (2x - 1)(x + 2)</span>. Raízes: <span class="m">3</span>, <span class="m">\frac12</span>, <span class="m">-2</span> (soma <span class="m">\frac32</span> e produto <span class="m">-3</span>, como prevê Girard).</p>
+</div>
+<ul>
+<li><strong>Regra de sinais de Descartes</strong>: o número de raízes reais positivas é igual ao número de trocas de sinal na sequência de coeficientes, ou menor que ele por um número par. Para raízes negativas, aplique a <span class="m">P(-x)</span>.</li>
+<li><strong>Teorema de Bolzano</strong>: se <span class="m">P(a)</span> e <span class="m">P(b)</span> têm sinais opostos, há raiz (em número ímpar, com multiplicidade) entre <span class="m">a</span> e <span class="m">b</span>.</li>
+<li><strong>Cota de Cauchy</strong>: toda raiz satisfaz <span class="m">\abs r \le 1 + \max_{i&lt;n} \abs{a_i/a_n}</span>.</li>
+<li><strong>Sequência de Sturm</strong>: conta exatamente as raízes reais distintas num intervalo.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-de-3-e-4-graus"><span class="n">9.4</span><span>Equações de 3º e 4º graus</span></h3>
+<p>Toda cúbica <span class="m">ax^3 + bx^2 + cx + d = 0</span> se reduz, com <span class="m">x = y - \frac{b}{3a}</span>, à forma <strong>deprimida</strong> <span class="m">y^3 + py + q = 0</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Fórmula de Cardano–Tartaglia (1545)</b></p>
+<p><span class="md">y = \sqrt[3]{-\frac q2 + \sqrt{\frac{q^2}{4} + \frac{p^3}{27}}} \;+\; \sqrt[3]{-\frac q2 - \sqrt{\frac{q^2}{4} + \frac{p^3}{27}}},</span>
+escolhendo as raízes cúbicas com produto <span class="m">-p/3</span>.</p>
+</div>
+<p>O <strong>discriminante</strong> da deprimida é <span class="m">\Delta = -(4p^3 + 27q^2)</span>; para a cúbica geral, <span class="m">\Delta = 18abcd - 4b^3d + b^2c^2 - 4ac^3 - 27a^2d^2</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sinal de <span class="m">\Delta</span></th>
+<th>Raízes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\Delta &gt; 0</span></td>
+<td>três reais distintas (a fórmula passa pelos complexos: <em>casus irreducibilis</em>)</td>
+</tr>
+<tr>
+<td><span class="m">\Delta = 0</span></td>
+<td>raiz múltipla, todas reais</td>
+</tr>
+<tr>
+<td><span class="m">\Delta &lt; 0</span></td>
+<td>uma real e duas complexas conjugadas</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Dois casos clássicos</b></p>
+<p><span class="m">y^3 - 6y - 9 = 0</span>: <span class="m">\frac{q^2}4 + \frac{p^3}{27} = \frac{81}{4} - 8 = \frac{49}{4}</span>, logo <span class="m">y = \sqrt[3]{8} + \sqrt[3]{1} = 3</span>. Já em <span class="m">y^3 - 15y - 4 = 0</span> (Bombelli, 1572) aparece <span class="m">\sqrt{-121}</span>: <span class="m">y = \sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i} = (2 + i) + (2 - i) = 4</span>. Foi esse caso que obrigou os matemáticos a aceitar os números complexos.</p>
+</div>
+<p><strong>Solução trigonométrica</strong> (Viète), quando há três raízes reais (<span class="m">p &lt; 0</span> e <span class="m">4p^3 + 27q^2 &lt; 0</span>):
+<span class="md">y_k = 2\sqrt{-\frac p3}\,\cos\!\left[\frac13\arccos\!\left(\frac{3q}{2p}\sqrt{-\frac3p}\right) - \frac{2\pi k}{3}\right],\qquad k = 0, 1, 2.</span></p>
+<p><strong>4º grau (Ferrari, 1545)</strong>: reduz-se a <span class="m">y^4 + py^2 + qy + r = 0</span>; introduzindo um parâmetro <span class="m">m</span>, escreve-se o lado esquerdo como diferença de quadrados; a condição para isso é uma cúbica em <span class="m">m</span> (a <strong>resolvente</strong>). Resolvida a cúbica, a quártica vira produto de duas quadráticas.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Abel–Ruffini (1824) e Galois (1832)</b></p>
+<p>Não existe fórmula geral por radicais para equações de grau <span class="m">\ge 5</span>. Galois caracterizou exatamente quais equações são solúveis por radicais: aquelas cujo grupo de Galois é solúvel. Ex.: <span class="m">x^5 - x - 1 = 0</span> não é solúvel por radicais; <span class="m">x^5 - 2 = 0</span> é.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-e-polinomios-especiais"><span class="n">9.5</span><span>Equações e polinômios especiais</span></h3>
+<p><strong>Equações recíprocas</strong>: coeficientes equidistantes dos extremos iguais (1ª espécie) ou simétricos (2ª espécie). Se <span class="m">r</span> é raiz, <span class="m">1/r</span> também é. As de grau ímpar de 1ª espécie têm raiz <span class="m">-1</span>; as de 2ª espécie têm raiz <span class="m">1</span>. Após dividir por esses fatores, as de grau par <span class="m">2m</span> se reduzem ao grau <span class="m">m</span> com <span class="m">y = x + \frac1x</span>.</p>
+<p><strong>Raízes da unidade e polinômios ciclotômicos</strong>: as raízes de <span class="m">x^n - 1</span> são <span class="m">e^{2\pi i k/n}</span>, vértices de um <span class="m">n</span>-ágono regular. <span class="m">x^n - 1 = \prod_{d \mid n} \Phi_d(x)</span>, onde <span class="m">\Phi_d</span> (de grau <span class="m">\varphi(d)</span>, coeficientes inteiros, irredutível sobre <span class="m">\Q</span>) tem como raízes as raízes primitivas <span class="m">d</span>-ésimas:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">n</span></th>
+<th><span class="m">\Phi_n(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><span class="m">x - 1</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="m">x + 1</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="m">x^2 + x + 1</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="m">x^2 + 1</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="m">x^4 + x^3 + x^2 + x + 1</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="m">x^2 - x + 1</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td><span class="m">x^4 + 1</span></td>
+</tr>
+<tr>
+<td>12</td>
+<td><span class="m">x^4 - x^2 + 1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpolação</strong>: por <span class="m">n + 1</span> pontos com abscissas distintas passa um único polinômio de grau <span class="m">\le n</span> (fórmulas de Lagrange e de Newton no capítulo de análise numérica).</p>
+<p><strong>Mmc e mdc de polinômios</strong>: calculados pelo algoritmo de Euclides (divisões sucessivas) ou pela fatoração. <span class="m">P</span> tem raiz múltipla se e só se <span class="m">\mdc(P, P') \ne 1</span>.</p>
+</section>

@@ -1,0 +1,173 @@
+<div class="intro"><p>A mecânica estatística deduz a termodinâmica das leis microscópicas, tratando de forma probabilística sistemas com ~<span class="m">10^{23}</span> partículas.</p></div>
+<section id="microestados-e-entropia-de-boltzmann"><h2 class="st np"><span class="n">21.1</span><span class="t">Microestados e entropia de Boltzmann</span></h2><p>Um <strong>macroestado</strong> (dado por <span class="m">E</span>, <span class="m">V</span>, <span class="m">N</span>) corresponde a <span class="m">\Omega</span> <strong>microestados</strong>. Postulado fundamental: num sistema isolado em equilíbrio, todos os microestados acessíveis são igualmente prováveis. Daí</p>
+<div class="eq"><span class="md">S=k_{B}\ln\,\Omega,\qquad \frac{1}{T}=\left(\frac{\partial S}{\partial E}\right)_{V,N}</span></div>
+<p>Com <span class="m">N</span> moedas, o macroestado "metade cara" tem <span class="m">(\dbinom{N}{N/2})</span> microestados, esmagadoramente mais que "todas cara" (1 microestado). A <strong>aproximação de Stirling</strong> <span class="m">\ln\,N!\approx N\,\ln\,N-N</span> é usada em todos os cálculos.</p></section>
+<section id="ensembles-estatisticos"><h2 class="st np"><span class="n">21.2</span><span class="t">Ensembles estatísticos</span></h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Ensemble</th>
+<th>Fixos</th>
+<th>Probabilidade de um estado</th>
+<th>Função de partição</th>
+<th>Ligação com a termodinâmica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcanônico</td>
+<td><span class="m">E,V,N</span></td>
+<td><span class="m">1/\Omega</span></td>
+<td><span class="m">\Omega</span></td>
+<td><span class="m">S=k_{B}\ln\,\Omega</span></td>
+</tr>
+<tr>
+<td>Canônico</td>
+<td><span class="m">T,V,N</span></td>
+<td><span class="m">e^{-\beta E_{i}}/Z</span></td>
+<td><span class="m">Z=\sum_{i}e^{-\beta E_{i}}</span></td>
+<td><span class="m">F=-k_{B}T\,\ln\,Z</span></td>
+</tr>
+<tr>
+<td>Grande canônico</td>
+<td><span class="m">T,V,\mu</span></td>
+<td><span class="m">e^{-\beta(E_{i}-\mu N_{i})}/\Xi</span></td>
+<td><span class="m">\Xi=\sum e^{-\beta(E_{i}-\mu N_{i})}</span></td>
+<td><span class="m">pV=k_{B}T\,\ln\,\Xi</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Com <span class="m">\beta=1/k_{B}T</span>: <span class="m">\langle E\rangle=-\partial\,\ln\,Z/\partial\beta</span>, <span class="m">C_{V}=\partial\langle E\rangle/\partial T</span>, <span class="m">S=-\partial F/\partial T</span>. O <strong>fator de Boltzmann</strong> <span class="m">e^{-E/k_{B}T}</span> dá a população relativa de níveis: explica a lei de Arrhenius das velocidades de reação e a atmosfera barométrica <span class="m">n(h)=n_{0}e^{-mgh/k_{B}T}</span>.</p></section>
+<section id="equiparticao-e-capacidade-termica"><h2 class="st np"><span class="n">21.3</span><span class="t">Equipartição e capacidade térmica</span></h2><p>No limite clássico, cada grau de liberdade quadrático contribui com <span class="m">\frac{1}{2}k_{B}T</span>. Mas graus de liberdade cujos quanta de energia são grandes comparados a <span class="m">k_{B}T</span> ficam "congelados": no hidrogênio, <span class="m">C_{V}</span> passa de <span class="m">\frac{3}{2}R</span> (só translação, abaixo de ~80 K) para <span class="m">\frac{5}{2}R</span> (com rotação, temperatura ambiente) e caminha para <span class="m">\frac{7}{2}R</span> quando as vibrações são excitadas, a alguns milhares de kelvins. Nos sólidos, a lei de <strong>Dulong-Petit</strong> (<span class="m">C\approx 3R\approx 25</span> J/mol·K) falha a baixas temperaturas, onde <span class="m">C\propto T^{3}</span> (Debye). Essas falhas da física clássica foram pistas decisivas para a teoria quântica.</p></section>
+<section id="estatisticas-quanticas"><h2 class="st np"><span class="n">21.4</span><span class="t">Estatísticas quânticas</span></h2><p>Partículas idênticas obedecem a estatísticas diferentes conforme o spin. Número médio de ocupação de um estado de energia <span class="m">\varepsilon</span>:</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Estatística</th>
+<th>Partículas</th>
+<th><span class="m">\bar{n}(\varepsilon)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Estatística">Maxwell-Boltzmann</td>
+<td data-l="Partículas">clássicas, distinguíveis ou diluídas</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">e^{-(\varepsilon-\mu)/k_{B}T}</span></td>
+</tr>
+<tr>
+<td data-l="Estatística">Fermi-Dirac</td>
+<td data-l="Partículas">férmions (spin semi-inteiro): elétrons, prótons, nêutrons, ³He</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">\dfrac{1}{e^{(\varepsilon-\mu)/k_{B}T}+1}</span></td>
+</tr>
+<tr>
+<td data-l="Estatística">Bose-Einstein</td>
+<td data-l="Partículas">bósons (spin inteiro): fótons, fônons, ⁴He, glúons</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">\dfrac{1}{e^{(\varepsilon-\mu)/k_{B}T}-1}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>As três coincidem quando <span class="m">\bar{n}\ll 1</span> (gás diluído e quente). O critério é comparar a distância entre partículas com o <strong>comprimento de onda térmico de de Broglie</strong> <span class="m">\lambda_{T}=h/\sqrt{2\pi mk_{B}T}</span>: efeitos quânticos aparecem quando <span class="m">n\lambda_{T}^{3}\gtrsim 1</span>.</p></section>
+<section id="radiacao-de-corpo-negro"><h2 class="st np"><span class="n">21.5</span><span class="t">Radiação de corpo negro</span></h2><p>Um gás de fótons em equilíbrio a temperatura <span class="m">T</span> tem densidade espectral de energia dada pela <strong>lei de Planck</strong> (1900):</p>
+<div class="eq"><span class="md">u(\nu,T)=\frac{8\pi h\nu^{3}}{c^{3}}\,\frac{1}{e^{h\nu/k_{B}T}-1}</span></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Consequência</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lei de deslocamento de Wien</td>
+<td><span class="m">\lambda_{\max}T=2{,}898\times 10^{-3}</span> m·K</td>
+</tr>
+<tr>
+<td>Lei de Stefan-Boltzmann (emitância)</td>
+<td><span class="m">M=\sigma T^{4}</span>, <span class="m">\sigma=\dfrac{2\pi^{5}k_{B}^{4}}{15h^{3}c^{2}}</span></td>
+</tr>
+<tr>
+<td>Densidade de energia</td>
+<td><span class="m">u=\dfrac{4\sigma}{c}T^{4}</span></td>
+</tr>
+<tr>
+<td>Pressão de radiação</td>
+<td><span class="m">p=u/3</span></td>
+</tr>
+<tr>
+<td>Número de fótons por volume</td>
+<td><span class="m">n\approx 2{,}03\times 10^{7}\,T^{3}</span> m⁻³ (T em K)</td>
+</tr>
+<tr>
+<td>Limite clássico de Rayleigh-Jeans (<span class="m">h\nu\ll k_{B}T</span>)</td>
+<td><span class="m">u=8\pi\nu^{2}k_{B}T/c^{3}</span> (diverge no ultravioleta)</td>
+</tr>
+</tbody>
+</table></div>
+<p>O Sol (5 772 K) tem pico em ~500 nm, no verde-azulado; o corpo humano (310 K), em ~9,3 μm, no infravermelho; a radiação cósmica de fundo (2,7255 K), em ~1,06 mm (micro-ondas), com cerca de 411 fótons por cm³.</p></section>
+<section id="gas-de-fermi-e-pressao-de-degenerescencia"><h2 class="st np"><span class="n">21.6</span><span class="t">Gás de Fermi e pressão de degenerescência</span></h2><p>A <span class="m">T=0</span>, férmions preenchem todos os estados até a <strong>energia de Fermi</strong>:</p>
+<div class="eq"><span class="md">E_{F}=\frac{\hbar^{2}}{2m}\left(3\pi^{2}n\right)^{2/3},\qquad T_{F}=E_{F}/k_{B}</span></div>
+<p>Nos metais, <span class="m">E_{F}\approx 2</span>–12 eV e <span class="m">T_{F}\sim 10^{4}</span>–<span class="m">10^{5}</span> K: os elétrons de condução são um gás quântico mesmo à temperatura ambiente, e só uma fração <span class="m">\sim T/T_{F}</span> deles participa de processos térmicos (por isso sua contribuição ao calor específico é pequena e <span class="m">\propto T</span>). A <strong>pressão de degenerescência</strong>, consequência do princípio de exclusão, sustenta anãs brancas (elétrons) e estrelas de nêutrons (nêutrons).</p></section>
+<section id="condensacao-de-bose-einstein"><h2 class="st np"><span class="n">21.7</span><span class="t">Condensação de Bose-Einstein</span></h2><p>Abaixo de uma temperatura crítica, uma fração macroscópica de bósons ocupa o estado de menor energia:</p>
+<div class="eq"><span class="md">T_{c}=\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n}{\zeta(3/2)}\right)^{2/3},\qquad \zeta(3/2)\approx 2{,}612</span></div>
+<p>Prevista por Bose e Einstein em 1924–25, foi obtida em gases atômicos em 1995 (rubídio-87 a ~170 nK, por Cornell e Wieman; sódio, por Ketterle; Nobel de 2001). A superfluidez do hélio-4, abaixo de 2,17 K (ponto λ), é parente próxima desse fenômeno.</p></section>
+<section id="flutuacoes-e-movimento-browniano"><h2 class="st np"><span class="n">21.8</span><span class="t">Flutuações e movimento browniano</span></h2><p>Flutuações relativas de grandezas extensivas caem como <span class="m">1/\sqrt{N}</span>, por isso a termodinâmica é determinística em escala macroscópica. Partículas em suspensão executam <strong>movimento browniano</strong> (observado por Robert Brown em 1827, explicado por Einstein em 1905 e Smoluchowski em 1906):</p>
+<div class="eq"><span class="md">\langle x^{2}\rangle=2Dt\;\;\text{(por~dimensão)},\qquad D=\frac{k_{B}T}{6\pi\eta r}\;\;\text{(relação~de~Stokes-Einstein)}</span></div>
+<p>Medindo <span class="m">D</span>, Jean Perrin determinou o número de Avogadro e confirmou a existência dos átomos (Nobel de 1926). <strong>Teorema de flutuação-dissipação</strong>: a mesma física que causa dissipação causa flutuações. Exemplo: o ruído térmico de Johnson-Nyquist num resistor, <span class="m">\langle V^{2}\rangle=4k_{B}TR\,\Delta f</span>.</p></section>
+<section id="transicoes-de-fase-e-fenomenos-criticos"><h2 class="st np"><span class="n">21.9</span><span class="t">Transições de fase e fenômenos críticos</span></h2><p>Perto de um ponto crítico, o <strong>parâmetro de ordem</strong> (magnetização, diferença de densidades) vai a zero e o comprimento de correlação diverge. As grandezas seguem leis de potência com <strong>expoentes críticos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Expoente</th>
+<th>Define</th>
+<th style="text-align:right">Campo médio (Landau)</th>
+<th style="text-align:right">Ising 2D (exato)</th>
+<th style="text-align:right">Ising 3D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\alpha</span></td>
+<td><span class="m">C\sim\left|t\right|^{-\alpha}</span></td>
+<td style="text-align:right">0 (salto)</td>
+<td style="text-align:right">0 (log)</td>
+<td style="text-align:right">0,110</td>
+</tr>
+<tr>
+<td><span class="m">\beta</span></td>
+<td><span class="m">m\sim{(-t)}^{\beta}</span></td>
+<td style="text-align:right">1/2</td>
+<td style="text-align:right">1/8</td>
+<td style="text-align:right">0,326</td>
+</tr>
+<tr>
+<td><span class="m">\gamma</span></td>
+<td><span class="m">\chi\sim\left|t\right|^{-\gamma}</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7/4</td>
+<td style="text-align:right">1,237</td>
+</tr>
+<tr>
+<td><span class="m">\delta</span></td>
+<td><span class="m">m\sim h^{1/\delta}</span> em <span class="m">T_{c}</span></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">4,79</td>
+</tr>
+<tr>
+<td><span class="m">\nu</span></td>
+<td><span class="m">\xi\sim\left|t\right|^{-\nu}</span></td>
+<td style="text-align:right">1/2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0,630</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<span class="m">t=(T-T_{c})/T_{c}</span>.) <strong>Universalidade</strong>: sistemas muito diferentes (ímãs uniaxiais, ponto crítico líquido-gás, misturas binárias) têm os mesmos expoentes se compartilham dimensão e simetria do parâmetro de ordem. A explicação veio do <strong>grupo de renormalização</strong> de Kenneth Wilson (Nobel de 1982).</p>
+<p><strong>Modelo de Ising</strong>: spins <span class="m">s_{i}=\pm 1</span> numa rede, com <span class="m">H=-J\sum_{\langle ij\rangle}s_{i}s_{j}-h\sum_{i}s_{i}</span>. Lars Onsager o resolveu exatamente em 2D em 1944; na rede quadrada, <span class="m">k_{B}T_{c}/J=2/\,\ln(1+\sqrt{2})\approx 2{,}269</span>. <strong>Teoria de Landau</strong>: perto de <span class="m">T_{c}</span>, expande-se a energia livre em potências do parâmetro de ordem, <span class="m">F=F_{0}+a(T-T_{c})m^{2}+bm^{4}</span>, o que dá os expoentes de campo médio.</p></section>
+<section id="informacao-e-termodinamica"><h2 class="st np"><span class="n">21.10</span><span class="t">Informação e termodinâmica</span></h2><p>A entropia de Gibbs <span class="m">S=-k_{B}\sum p_{i}\ln\,p_{i}</span> tem a mesma forma da entropia de informação de Shannon, <span class="m">H=-\sum p_{i}\log_{2}\,p_{i}</span> (em bits). <strong>Princípio de Landauer</strong> (1961): apagar 1 bit de informação dissipa no mínimo</p>
+<div class="eq"><span class="md">E_{\min}=k_{B}T\,\ln\,2\approx 2{,}9\times 10^{-21}\,\mathrm{J}\;\;\text{a~300~K}</span></div>
+<p>Isso resolve o paradoxo do <strong>demônio de Maxwell</strong>: o demônio que separa moléculas rápidas e lentas precisa registrar e depois apagar informação, e o custo do apagamento compensa a entropia que ele reduziria. O limite foi verificado experimentalmente em 2012.</p></section>
+<section id="fisica-fora-do-equilibrio"><h2 class="st np"><span class="n">21.11</span><span class="t">Física fora do equilíbrio</span></h2><ul>
+<li><strong>Relações recíprocas de Onsager</strong> (Nobel de Química de 1968): perto do equilíbrio, os coeficientes que acoplam fluxos e forças (calor e eletricidade nos efeitos Seebeck e Peltier, por exemplo) são simétricos.</li>
+<li><strong>Teoremas de flutuação</strong>: a igualdade de Jarzynski, <span class="m">\langle e^{-W/k_{B}T}\rangle=e^{-\Delta F/k_{B}T}</span>, e a relação de Crooks valem mesmo longe do equilíbrio e permitem medir energias livres a partir de processos irreversíveis, como o desdobramento de moléculas de RNA.</li>
+<li><strong>Estruturas dissipativas</strong> (Prigogine, Nobel de Química de 1977): sistemas abertos mantidos longe do equilíbrio podem se auto-organizar (células de convecção de Bénard, reações oscilantes de Belousov-Zhabotinsky, padrões de Turing), exportando entropia para o ambiente.</li>
+</ul></section>

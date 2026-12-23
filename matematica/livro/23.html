@@ -1,0 +1,401 @@
+<div class="intro">
+<p>A integral soma infinitas contribuições infinitesimais: áreas, volumes, comprimentos, massas, trabalho, probabilidade. O teorema fundamental do cálculo revela que integrar é o inverso de derivar, e transforma o problema de somar no de achar primitivas.</p>
+</div><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-primitivas-e-integral-indefinida"><span class="n">23.1</span><span>Primitivas e integral indefinida</span></h3>
+<p><span class="m">F</span> é <strong>primitiva</strong> (antiderivada) de <span class="m">f</span> num intervalo se <span class="m">F' = f</span>. Duas primitivas diferem por uma constante, e escreve-se <span class="m">\int f(x)\,dx = F(x) + C</span>. A integral indefinida é linear: <span class="m">\int(af + bg) = a\int f + b\int g</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">\int f(x)\,dx</span></th>
+<th>Resultado (<span class="m">+C</span>)</th>
+<th></th>
+<th><span class="m">\int f(x)\,dx</span></th>
+<th>Resultado (<span class="m">+C</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\int x^n\,dx</span> (<span class="m">n \ne -1</span>)</td>
+<td><span class="m">\dfrac{x^{n+1}}{n + 1}</span></td>
+<td></td>
+<td><span class="m">\int\dfrac{dx}{a^2 + x^2}</span></td>
+<td><span class="m">\dfrac1a\arctg\dfrac xa</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\dfrac{dx}{x}</span></td>
+<td><span class="m">\ln\abs x</span></td>
+<td></td>
+<td><span class="m">\int\dfrac{dx}{\sqrt{a^2 - x^2}}</span></td>
+<td><span class="m">\arcsen\dfrac xa</span></td>
+</tr>
+<tr>
+<td><span class="m">\int e^x\,dx</span></td>
+<td><span class="m">e^x</span></td>
+<td></td>
+<td><span class="m">\int\dfrac{dx}{x^2 - a^2}</span></td>
+<td><span class="m">\dfrac{1}{2a}\ln\left\lvert\dfrac{x - a}{x + a}\right\rvert</span></td>
+</tr>
+<tr>
+<td><span class="m">\int a^x\,dx</span></td>
+<td><span class="m">\dfrac{a^x}{\ln a}</span></td>
+<td></td>
+<td><span class="m">\int\dfrac{dx}{\sqrt{x^2 \pm a^2}}</span></td>
+<td><span class="m">\ln\left\lvert x + \sqrt{x^2 \pm a^2}\right\rvert</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\sen x\,dx</span></td>
+<td><span class="m">-\cos x</span></td>
+<td></td>
+<td><span class="m">\int\sqrt{a^2 - x^2}\,dx</span></td>
+<td><span class="m">\dfrac x2\sqrt{a^2 - x^2} + \dfrac{a^2}{2}\arcsen\dfrac xa</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\cos x\,dx</span></td>
+<td><span class="m">\sen x</span></td>
+<td></td>
+<td><span class="m">\int\sqrt{x^2 \pm a^2}\,dx</span></td>
+<td><span class="m">\dfrac x2\sqrt{x^2 \pm a^2} \pm \dfrac{a^2}{2}\ln\left\lvert x + \sqrt{x^2 \pm a^2}\right\rvert</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\tg x\,dx</span></td>
+<td><span class="m">-\ln\abs{\cos x}</span></td>
+<td></td>
+<td><span class="m">\int\ln x\,dx</span></td>
+<td><span class="m">x\ln x - x</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\cotg x\,dx</span></td>
+<td><span class="m">\ln\abs{\sen x}</span></td>
+<td></td>
+<td><span class="m">\int x e^x\,dx</span></td>
+<td><span class="m">(x - 1)e^x</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\sec x\,dx</span></td>
+<td><span class="m">\ln\abs{\sec x + \tg x}</span></td>
+<td></td>
+<td><span class="m">\int x\ln x\,dx</span></td>
+<td><span class="m">\dfrac{x^2}{2}\ln x - \dfrac{x^2}{4}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\cossec x\,dx</span></td>
+<td><span class="m">-\ln\abs{\cossec x + \cotg x}</span></td>
+<td></td>
+<td><span class="m">\int\sen^2 x\,dx</span></td>
+<td><span class="m">\dfrac x2 - \dfrac{\sen 2x}{4}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\sec^2 x\,dx</span></td>
+<td><span class="m">\tg x</span></td>
+<td></td>
+<td><span class="m">\int\cos^2 x\,dx</span></td>
+<td><span class="m">\dfrac x2 + \dfrac{\sen 2x}{4}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\cossec^2 x\,dx</span></td>
+<td><span class="m">-\cotg x</span></td>
+<td></td>
+<td><span class="m">\int\tg^2 x\,dx</span></td>
+<td><span class="m">\tg x - x</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\sec x\tg x\,dx</span></td>
+<td><span class="m">\sec x</span></td>
+<td></td>
+<td><span class="m">\int\sec^3 x\,dx</span></td>
+<td><span class="m">\frac12\left(\sec x\tg x + \ln\abs{\sec x + \tg x}\right)</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\senh x\,dx</span></td>
+<td><span class="m">\cosh x</span></td>
+<td></td>
+<td><span class="m">\int e^{ax}\sen bx\,dx</span></td>
+<td><span class="m">\dfrac{e^{ax}(a\sen bx - b\cos bx)}{a^2 + b^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\cosh x\,dx</span></td>
+<td><span class="m">\senh x</span></td>
+<td></td>
+<td><span class="m">\int e^{ax}\cos bx\,dx</span></td>
+<td><span class="m">\dfrac{e^{ax}(a\cos bx + b\sen bx)}{a^2 + b^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\dfrac{f'(x)}{f(x)}\,dx</span></td>
+<td><span class="m">\ln\abs{f(x)}</span></td>
+<td></td>
+<td><span class="m">\int\arctg x\,dx</span></td>
+<td><span class="m">x\arctg x - \frac12\ln(1 + x^2)</span></td>
+</tr>
+<tr>
+<td><span class="m">\int\dfrac{dx}{x\ln x}</span></td>
+<td><span class="m">\ln\abs{\ln x}</span></td>
+<td></td>
+<td><span class="m">\int\arcsen x\,dx</span></td>
+<td><span class="m">x\arcsen x + \sqrt{1 - x^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-alerta"><p class="bx-t"><b>Nem toda função elementar tem primitiva elementar</b></p>
+<p><span class="m">\int e^{-x^2}dx</span>, <span class="m">\int\frac{\sen x}{x}dx</span>, <span class="m">\int\frac{dx}{\ln x}</span>, <span class="m">\int\sqrt{1 - k^2\sen^2 x}\,dx</span> e <span class="m">\int x^x\,dx</span> existem, mas não se escrevem com funções elementares (teorema de Liouville). Definem novas funções: erf, Si, li, integrais elípticas.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-tecnicas-de-integracao"><span class="n">23.2</span><span>Técnicas de integração</span></h3>
+<p><strong>Substituição</strong> (<span class="m">u = g(x)</span>, <span class="m">du = g'(x)dx</span>): <span class="m">\int f(g(x))g'(x)\,dx = \int f(u)\,du</span>. Ex.: <span class="m">\int 2x\cos(x^2)\,dx = \sen(x^2) + C</span>; <span class="m">\ \int\frac{\ln x}{x}dx = \frac{(\ln x)^2}{2} + C</span>.</p>
+<p><strong>Por partes</strong>: <span class="m">\displaystyle\int u\,dv = uv - \int v\,du</span> (vem da regra do produto). Escolha de <span class="m">u</span> pela ordem <strong>LIATE</strong>: Logarítmica, Inversa trigonométrica, Algébrica, Trigonométrica, Exponencial.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Partes</b></p>
+<p><span class="m">\int x e^x dx</span>: <span class="m">u = x</span>, <span class="m">dv = e^x dx</span> ⇒ <span class="m">xe^x - \int e^x dx = (x - 1)e^x + C</span>. Caso cíclico: <span class="m">I = \int e^x\sen x\,dx</span>; integrando por partes duas vezes volta-se a <span class="m">I</span>, e <span class="m">I = \frac{e^x(\sen x - \cos x)}{2} + C</span>. Para <span class="m">\int x^n e^x</span> ou <span class="m">\int x^n\sen x</span>, o <strong>método tabular</strong> (derivar <span class="m">u</span> até zerar, integrar <span class="m">dv</span> repetidamente, sinais alternados) é rápido.</p>
+</div>
+<p><strong>Potências trigonométricas</strong>: <span class="m">\int\sen^m x\cos^n x\,dx</span>: se um expoente é ímpar, separe um fator e use <span class="m">\sen^2 + \cos^2 = 1</span> com <span class="m">u</span> = a outra função; se ambos são pares, use <span class="m">\sen^2 x = \frac{1 - \cos 2x}{2}</span> e <span class="m">\cos^2 x = \frac{1 + \cos 2x}{2}</span>. Produtos <span class="m">\sen ax\cos bx</span>: transforme em soma (fórmulas de Werner).</p>
+<p><strong>Substituição trigonométrica</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Radical</th>
+<th>Substituição</th>
+<th>Identidade usada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\sqrt{a^2 - x^2}</span></td>
+<td><span class="m">x = a\sen\theta</span></td>
+<td><span class="m">1 - \sen^2\theta = \cos^2\theta</span></td>
+</tr>
+<tr>
+<td><span class="m">\sqrt{a^2 + x^2}</span></td>
+<td><span class="m">x = a\tg\theta</span> (ou <span class="m">a\senh t</span>)</td>
+<td><span class="m">1 + \tg^2\theta = \sec^2\theta</span></td>
+</tr>
+<tr>
+<td><span class="m">\sqrt{x^2 - a^2}</span></td>
+<td><span class="m">x = a\sec\theta</span> (ou <span class="m">a\cosh t</span>)</td>
+<td><span class="m">\sec^2\theta - 1 = \tg^2\theta</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Frações parciais</strong> (funções racionais <span class="m">\frac PQ</span> com <span class="m">\deg P &lt; \deg Q</span>; se não, divida antes):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fator de <span class="m">Q(x)</span></th>
+<th>Parcelas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">(x - a)</span></td>
+<td><span class="m">\dfrac{A}{x - a}</span></td>
+</tr>
+<tr>
+<td><span class="m">(x - a)^k</span></td>
+<td><span class="m">\dfrac{A_1}{x - a} + \dfrac{A_2}{(x - a)^2} + \cdots + \dfrac{A_k}{(x - a)^k}</span></td>
+</tr>
+<tr>
+<td><span class="m">(x^2 + bx + c)</span> irredutível</td>
+<td><span class="m">\dfrac{Bx + C}{x^2 + bx + c}</span> (complete o quadrado e use <span class="m">\ln</span> e <span class="m">\arctg</span>)</td>
+</tr>
+<tr>
+<td><span class="m">(x^2 + bx + c)^k</span></td>
+<td><span class="m">\sum_{j=1}^{k}\dfrac{B_jx + C_j}{(x^2 + bx + c)^j}</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Frações parciais</b></p>
+<p><span class="m">\dfrac{3x + 5}{(x + 1)(x + 2)} = \dfrac{A}{x + 1} + \dfrac{B}{x + 2}</span>. Com <span class="m">x = -1</span>: <span class="m">A = 2</span>; com <span class="m">x = -2</span>: <span class="m">B = 1</span>. Logo <span class="m">\int\dfrac{3x + 5}{(x + 1)(x + 2)}dx = 2\ln\abs{x + 1} + \ln\abs{x + 2} + C</span>.</p>
+</div>
+<p><strong>Substituição de Weierstrass</strong> <span class="m">t = \tg\frac x2</span> (<span class="m">dx = \frac{2\,dt}{1 + t^2}</span>, <span class="m">\sen x = \frac{2t}{1 + t^2}</span>, <span class="m">\cos x = \frac{1 - t^2}{1 + t^2}</span>): transforma qualquer função racional de <span class="m">\sen x</span> e <span class="m">\cos x</span> em função racional de <span class="m">t</span>.</p>
+<p><strong>Fórmulas de redução</strong>: <span class="m">\int\sen^n x\,dx = -\frac{\sen^{n-1}x\cos x}{n} + \frac{n - 1}{n}\int\sen^{n-2}x\,dx</span>; <span class="m">\ \int x^ne^x dx = x^ne^x - n\int x^{n-1}e^x dx</span>.</p>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-integral-definida"><span class="n">23.3</span><span>Integral definida</span></h3>
+<p>Para uma partição <span class="m">a = x_0 &lt; x_1 &lt; \cdots &lt; x_n = b</span> e pontos <span class="m">c_i \in [x_{i-1}, x_i]</span>, a <strong>soma de Riemann</strong> é <span class="m">\sum f(c_i)\Delta x_i</span>. A <strong>integral definida</strong> é o limite dessas somas quando a maior largura tende a zero:</p>
+<p><span class="md">\int_a^b f(x)\,dx = \lim_{\max\Delta x_i\to0}\sum_{i=1}^{n}f(c_i)\,\Delta x_i.</span></p>
+<figure class="fig"><svg aria-label="Soma de Riemann com oito retângulos pelo ponto médio" class="fg" role="img" viewbox="0 0 380 240"><defs><marker id="rie-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ax" marker-end="url(#rie-ah)" x1="16" x2="370" y1="199.04" y2="199.04"></line><line class="ax" marker-end="url(#rie-ah)" x1="34.96" x2="34.96" y1="216" y2="10"></line><text class="tm" text-anchor="middle" x="66.57" y="216.04">a</text><text class="tm" text-anchor="middle" x="319.43" y="216.04">b</text><text class="it" text-anchor="end" x="368" y="190.04">x</text><text class="it" text-anchor="start" x="43.96" y="23">y</text><rect class="fy sk" height="67.41" width="31.61" x="66.57" y="131.63"></rect><circle class="fk" cx="82.38" cy="131.63" r="2.4"></circle><rect class="fy sk" height="55.29" width="31.61" x="98.18" y="143.75"></rect><circle class="fk" cx="113.98" cy="143.75" r="2.4"></circle><rect class="fy sk" height="49.23" width="31.6" x="129.79" y="149.81"></rect><circle class="fk" cx="145.59" cy="149.81" r="2.4"></circle><rect class="fy sk" height="49.23" width="31.61" x="161.39" y="149.81"></rect><circle class="fk" cx="177.2" cy="149.81" r="2.4"></circle><rect class="fy sk" height="55.29" width="31.61" x="193" y="143.75"></rect><circle class="fk" cx="208.8" cy="143.75" r="2.4"></circle><rect class="fy sk" height="67.41" width="31.6" x="224.61" y="131.63"></rect><circle class="fk" cx="240.41" cy="131.63" r="2.4"></circle><rect class="fy sk" height="85.59" width="31.61" x="256.21" y="113.45"></rect><circle class="fk" cx="272.02" cy="113.45" r="2.4"></circle><rect class="fy sk" height="109.82" width="31.61" x="287.82" y="89.22"></rect><circle class="fk" cx="303.63" cy="89.22" r="2.4"></circle><path class="cr w25" d="M22.32,91.92L22.99,92.48L23.66,93.04L24.33,93.6L25,94.15L25.67,94.71L26.34,95.26L27.01,95.8L27.68,96.35L28.35,96.89L29.02,97.43L29.69,97.97L30.36,98.5L31.03,99.03L31.7,99.56L32.37,100.09L33.04,100.61L33.71,101.13L34.38,101.65L35.05,102.16L35.72,102.67L36.39,103.18L37.06,103.69L37.73,104.19L38.4,104.7L39.07,105.19L39.74,105.69L40.41,106.18L41.08,106.67L41.75,107.16L42.42,107.64L43.09,108.13L43.76,108.61L44.43,109.08L45.1,109.56L45.77,110.03L46.44,110.5L47.11,110.96L47.78,111.43L48.45,111.89L49.12,112.34L49.79,112.8L50.46,113.25L51.13,113.7L51.8,114.15L52.47,114.59L53.14,115.03L53.81,115.47L54.48,115.91L55.15,116.34L55.83,116.77L56.5,117.2L57.17,117.62L57.84,118.04L58.51,118.46L59.18,118.88L59.85,119.29L60.52,119.71L61.19,120.11L61.86,120.52L62.53,120.92L63.2,121.32L63.87,121.72L64.54,122.12L65.21,122.51L65.88,122.9L66.55,123.29L67.22,123.67L67.89,124.05L68.56,124.43L69.23,124.81L69.9,125.18L70.57,125.55L71.24,125.92L71.91,126.28L72.58,126.64L73.25,127L73.92,127.36L74.59,127.71L75.26,128.07L75.93,128.41L76.6,128.76L77.27,129.1L77.94,129.44L78.61,129.78L79.28,130.12L79.95,130.45L80.62,130.78L81.29,131.11L81.96,131.43L82.63,131.75L83.3,132.07L83.97,132.39L84.64,132.7L85.31,133.01L85.98,133.32L86.65,133.62L87.32,133.93L87.99,134.23L88.66,134.52L89.33,134.82L90,135.11L90.67,135.4L91.34,135.68L92.01,135.97L92.68,136.25L93.35,136.52L94.02,136.8L94.69,137.07L95.36,137.34L96.03,137.61L96.7,137.87L97.37,138.13L98.04,138.39L98.71,138.65L99.38,138.9L100.05,139.15L100.72,139.4L101.39,139.65L102.06,139.89L102.73,140.13L103.4,140.37L104.07,140.6L104.74,140.83L105.41,141.06L106.08,141.29L106.75,141.51L107.42,141.73L108.09,141.95L108.76,142.16L109.43,142.38L110.1,142.59L110.77,142.79L111.44,143L112.11,143.2L112.78,143.4L113.45,143.59L114.12,143.79L114.79,143.98L115.46,144.17L116.13,144.35L116.8,144.54L117.47,144.71L118.14,144.89L118.81,145.07L119.48,145.24L120.15,145.41L120.82,145.57L121.49,145.74L122.16,145.9L122.83,146.06L123.5,146.21L124.17,146.36L124.84,146.51L125.51,146.66L126.18,146.81L126.85,146.95L127.52,147.09L128.19,147.22L128.86,147.36L129.53,147.49L130.2,147.61L130.87,147.74L131.54,147.86L132.21,147.98L132.88,148.1L133.55,148.21L134.22,148.33L134.89,148.44L135.56,148.54L136.23,148.65L136.9,148.75L137.57,148.84L138.24,148.94L138.91,149.03L139.58,149.12L140.25,149.21L140.92,149.29L141.59,149.38L142.26,149.46L142.93,149.53L143.6,149.61L144.27,149.68L144.94,149.74L145.61,149.81L146.28,149.87L146.95,149.93L147.62,149.99L148.29,150.04L148.96,150.1L149.64,150.15L150.31,150.19L150.98,150.24L151.65,150.28L152.32,150.31L152.99,150.35L153.66,150.38L154.33,150.41L155,150.44L155.67,150.47L156.34,150.49L157.01,150.51L157.68,150.52L158.35,150.54L159.02,150.55L159.69,150.56L160.36,150.56L161.03,150.56L161.7,150.56L162.37,150.56L163.04,150.56L163.71,150.55L164.38,150.54L165.05,150.52L165.72,150.51L166.39,150.49L167.06,150.47L167.73,150.44L168.4,150.42L169.07,150.39L169.74,150.35L170.41,150.32L171.08,150.28L171.75,150.24L172.42,150.2L173.09,150.15L173.76,150.1L174.43,150.05L175.1,150L175.77,149.94L176.44,149.88L177.11,149.82L177.78,149.75L178.45,149.68L179.12,149.61L179.79,149.54L180.46,149.46L181.13,149.38L181.8,149.3L182.47,149.22L183.14,149.13L183.81,149.04L184.48,148.95L185.15,148.85L185.82,148.76L186.49,148.65L187.16,148.55L187.83,148.45L188.5,148.34L189.17,148.23L189.84,148.11L190.51,147.99L191.18,147.87L191.85,147.75L192.52,147.63L193.19,147.5L193.86,147.37L194.53,147.23L195.2,147.1L195.87,146.96L196.54,146.82L197.21,146.67L197.88,146.53L198.55,146.38L199.22,146.23L199.89,146.07L200.56,145.91L201.23,145.75L201.9,145.59L202.57,145.42L203.24,145.25L203.91,145.08L204.58,144.91L205.25,144.73L205.92,144.55L206.59,144.37L207.26,144.18L207.93,144L208.6,143.81L209.27,143.61L209.94,143.42L210.61,143.22L211.28,143.02L211.95,142.81L212.62,142.61L213.29,142.4L213.96,142.18L214.63,141.97L215.3,141.75L215.97,141.53L216.64,141.31L217.31,141.08L217.98,140.85L218.65,140.62L219.32,140.39L219.99,140.15L220.66,139.91L221.33,139.67L222,139.42L222.67,139.18L223.34,138.93L224.01,138.67L224.68,138.42L225.35,138.16L226.02,137.9L226.69,137.63L227.36,137.37L228.03,137.1L228.7,136.83L229.37,136.55L230.04,136.27L230.71,135.99L231.38,135.71L232.05,135.42L232.72,135.14L233.39,134.84L234.06,134.55L234.73,134.25L235.4,133.95L236.07,133.65L236.74,133.35L237.41,133.04L238.08,132.73L238.75,132.42L239.42,132.1L240.09,131.78L240.76,131.46L241.43,131.14L242.1,130.81L242.77,130.48L243.45,130.15L244.12,129.81L244.79,129.48L245.46,129.14L246.13,128.79L246.8,128.45L247.47,128.1L248.14,127.75L248.81,127.39L249.48,127.04L250.15,126.68L250.82,126.32L251.49,125.95L252.16,125.58L252.83,125.21L253.5,124.84L254.17,124.47L254.84,124.09L255.51,123.71L256.18,123.32L256.85,122.94L257.52,122.55L258.19,122.15L258.86,121.76L259.53,121.36L260.2,120.96L260.87,120.56L261.54,120.15L262.21,119.74L262.88,119.33L263.55,118.92L264.22,118.5L264.89,118.08L265.56,117.66L266.23,117.24L266.9,116.81L267.57,116.38L268.24,115.95L268.91,115.51L269.58,115.07L270.25,114.63L270.92,114.19L271.59,113.74L272.26,113.29L272.93,112.84L273.6,112.39L274.27,111.93L274.94,111.47L275.61,111.01L276.28,110.54L276.95,110.07L277.62,109.6L278.29,109.13L278.96,108.65L279.63,108.17L280.3,107.69L280.97,107.21L281.64,106.72L282.31,106.23L282.98,105.74L283.65,105.24L284.32,104.74L284.99,104.24L285.66,103.74L286.33,103.23L287,102.72L287.67,102.21L288.34,101.7L289.01,101.18L289.68,100.66L290.35,100.14L291.02,99.61L291.69,99.08L292.36,98.55L293.03,98.02L293.7,97.48L294.37,96.94L295.04,96.4L295.71,95.86L296.38,95.31L297.05,94.76L297.72,94.21L298.39,93.65L299.06,93.09L299.73,92.53L300.4,91.97L301.07,91.4L301.74,90.83L302.41,90.26L303.08,89.69L303.75,89.11L304.42,88.53L305.09,87.95L305.76,87.36L306.43,86.77L307.1,86.18L307.77,85.59L308.44,84.99L309.11,84.39L309.78,83.79L310.45,83.19L311.12,82.58L311.79,81.97L312.46,81.36L313.13,80.74L313.8,80.13L314.47,79.51L315.14,78.88L315.81,78.26L316.48,77.63L317.15,76.99L317.82,76.36L318.49,75.72L319.16,75.08L319.83,74.44L320.5,73.8L321.17,73.15L321.84,72.5L322.51,71.84L323.18,71.19L323.85,70.53L324.52,69.87L325.19,69.2L325.86,68.54L326.53,67.87L327.2,67.19L327.87,66.52L328.54,65.84L329.21,65.16L329.88,64.48L330.55,63.79L331.22,63.1L331.89,62.41L332.56,61.72L333.23,61.02L333.9,60.32L334.57,59.62L335.24,58.91L335.91,58.2L336.58,57.49L337.26,56.78L337.93,56.06L338.6,55.35L339.27,54.62L339.94,53.9L340.61,53.17L341.28,52.44L341.95,51.71L342.62,50.98L343.29,50.24L343.96,49.5L344.63,48.75L345.3,48.01L345.97,47.26L346.64,46.51L347.31,45.75L347.98,45L348.65,44.24L349.32,43.47L349.99,42.71L350.66,41.94L351.33,41.17L352,40.4L352.67,39.62L353.34,38.84L354.01,38.06L354.68,37.28L355.35,36.49L356.02,35.7L356.69,34.91L357.36,34.11"></path><line class="ck thin" x1="256.21" x2="287.82" y1="207.76" y2="207.76"></line><text class="it" text-anchor="middle" x="272.02" y="229.04">Δx</text><text class="lr" text-anchor="end" x="347.88" y="47.11">y = f(x)</text></svg><figcaption>Soma de Riemann com <span class="m">n = 8</span> retângulos (regra do ponto médio). Ao refinar a partição, a soma das áreas tende a <span class="m">\int_a^b f(x)\,dx</span>.</figcaption></figure>
+<p>Toda função contínua em <span class="m">[a, b]</span> é integrável; também as limitadas com finitas descontinuidades (e, segundo Lebesgue, exatamente as limitadas cujo conjunto de descontinuidades tem medida nula).</p>
+<div class="bx bx-prop"><p class="bx-t"><b>Propriedades</b></p>
+<ul>
+<li>Linearidade; <span class="m">\int_a^a f = 0</span>; <span class="m">\int_b^a f = -\int_a^b f</span>; <span class="m">\int_a^b f = \int_a^c f + \int_c^b f</span>.</li>
+<li>Se <span class="m">f \le g</span>, então <span class="m">\int_a^b f \le \int_a^b g</span>; <span class="m">\ \left\lvert\int_a^b f\right\rvert \le \int_a^b\abs f</span>.</li>
+<li><strong>Valor médio</strong>: se <span class="m">f</span> é contínua, existe <span class="m">c</span> com <span class="m">\int_a^b f = f(c)(b - a)</span>; o <strong>valor médio</strong> de <span class="m">f</span> é <span class="m">\bar f = \frac{1}{b - a}\int_a^b f</span>.</li>
+<li>Simetria: <span class="m">\int_{-a}^{a}f = 0</span> se <span class="m">f</span> é ímpar e <span class="m">= 2\int_0^a f</span> se é par.</li>
+<li>Periodicidade: <span class="m">\int_a^{a+T}f</span> não depende de <span class="m">a</span> se <span class="m">f</span> tem período <span class="m">T</span>.</li>
+</ul>
+</div>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-teorema-fundamental-do-calculo"><span class="n">23.4</span><span>Teorema fundamental do cálculo</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema fundamental do cálculo</b></p>
+<p><strong>1ª parte</strong>: se <span class="m">f</span> é contínua em <span class="m">[a, b]</span>, então <span class="m">F(x) = \int_a^x f(t)\,dt</span> é derivável e <span class="m">F'(x) = f(x)</span>.</p>
+<p><strong>2ª parte</strong>: se <span class="m">F</span> é qualquer primitiva de <span class="m">f</span> contínua, <span class="m">\displaystyle\int_a^b f(x)\,dx = F(b) - F(a) = \Big[F(x)\Big]_a^b</span>.</p>
+</div>
+<ul>
+<li><strong>Regra de Leibniz</strong>: <span class="m">\dfrac{d}{dx}\displaystyle\int_{a(x)}^{b(x)}f(t)\,dt = f(b(x))\,b'(x) - f(a(x))\,a'(x)</span>. Com integrando dependente de <span class="m">x</span>: soma-se <span class="m">\int_{a}^{b}\frac{\partial f}{\partial x}(x, t)\,dt</span> ("derivar sob o sinal de integral", o truque favorito de Feynman).</li>
+<li><strong>Substituição na definida</strong>: <span class="m">\int_a^b f(g(x))g'(x)\,dx = \int_{g(a)}^{g(b)}f(u)\,du</span> (troque também os limites).</li>
+<li>Ex.: <span class="m">\int_0^1 x^2dx = \frac13</span>; <span class="m">\int_0^\pi\sen x\,dx = 2</span>; <span class="m">\int_1^e\frac{dx}{x} = 1</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-aplicacoes-da-integral"><span class="n">23.5</span><span>Aplicações da integral</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Grandeza</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Área entre <span class="m">f \ge g</span> em <span class="m">[a, b]</span></td>
+<td><span class="m">\int_a^b[f(x) - g(x)]\,dx</span></td>
+</tr>
+<tr>
+<td>Volume por seções de área <span class="m">A(x)</span></td>
+<td><span class="m">\int_a^b A(x)\,dx</span></td>
+</tr>
+<tr>
+<td>Sólido de revolução em torno do eixo <span class="m">x</span> (discos / arruelas)</td>
+<td><span class="m">\pi\int_a^b f(x)^2dx</span>  ou  <span class="m">\pi\int_a^b(f^2 - g^2)\,dx</span></td>
+</tr>
+<tr>
+<td>Revolução em torno do eixo <span class="m">y</span> (cascas cilíndricas)</td>
+<td><span class="m">2\pi\int_a^b x\,f(x)\,dx</span></td>
+</tr>
+<tr>
+<td>Comprimento de arco de <span class="m">y = f(x)</span></td>
+<td><span class="m">\int_a^b\sqrt{1 + f'(x)^2}\,dx</span></td>
+</tr>
+<tr>
+<td>Comprimento de arco paramétrico / polar</td>
+<td><span class="m">\int\sqrt{x'(t)^2 + y'(t)^2}\,dt</span>  ou  <span class="m">\int\sqrt{r^2 + r'(\theta)^2}\,d\theta</span></td>
+</tr>
+<tr>
+<td>Área em coordenadas polares</td>
+<td><span class="m">\frac12\int_\alpha^\beta r(\theta)^2\,d\theta</span></td>
+</tr>
+<tr>
+<td>Área de superfície de revolução (eixo <span class="m">x</span>)</td>
+<td><span class="m">2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2}\,dx</span></td>
+</tr>
+<tr>
+<td>Massa (densidade linear <span class="m">\rho</span>) e centro de massa</td>
+<td><span class="m">M = \int\rho\,dx</span>, <span class="m">\ \bar x = \frac{1}{M}\int x\rho\,dx</span></td>
+</tr>
+<tr>
+<td>Centroide de região plana</td>
+<td><span class="m">\bar x = \frac{1}{A}\int x[f - g]\,dx</span>, <span class="m">\ \bar y = \frac{1}{2A}\int(f^2 - g^2)\,dx</span></td>
+</tr>
+<tr>
+<td>Trabalho de força variável</td>
+<td><span class="m">W = \int_a^b F(x)\,dx</span> (mola: <span class="m">\int_0^x kt\,dt = \frac{kx^2}{2}</span>)</td>
+</tr>
+<tr>
+<td>Força hidrostática numa placa vertical</td>
+<td><span class="m">\int\rho g\,h(y)\,L(y)\,dy</span></td>
+</tr>
+<tr>
+<td>Probabilidade (densidade <span class="m">f</span>)</td>
+<td><span class="m">P(a \le X \le b) = \int_a^b f</span></td>
+</tr>
+<tr>
+<td>Valor presente de fluxo contínuo <span class="m">R(t)</span></td>
+<td><span class="m">\int_0^T R(t)e^{-rt}dt</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Exemplos</b></p>
+<ul>
+<li>Área entre <span class="m">y = x</span> e <span class="m">y = x^2</span> em <span class="m">[0, 1]</span>: <span class="m">\int_0^1(x - x^2)\,dx = \frac12 - \frac13 = \frac16</span>.</li>
+<li>Volume da esfera por discos: <span class="m">\pi\int_{-R}^{R}(R^2 - x^2)\,dx = \frac43\pi R^3</span>.</li>
+<li>Comprimento de <span class="m">y = \frac23 x^{3/2}</span> de 0 a 3: <span class="m">\int_0^3\sqrt{1 + x}\,dx = \frac23(8 - 1) = \frac{14}{3}</span>.</li>
+</ul>
+</div>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-integrais-improprias"><span class="n">23.6</span><span>Integrais impróprias</span></h3>
+<p>Intervalos infinitos ou integrandos ilimitados são tratados como limites: <span class="m">\int_a^\infty f = \lim_{b\to\infty}\int_a^b f</span>; se <span class="m">f</span> explode em <span class="m">a</span>, <span class="m">\int_a^b f = \lim_{t\to a^+}\int_t^b f</span>. A integral <strong>converge</strong> se o limite existe e é finito.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Integral</th>
+<th>Converge se</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\int_1^\infty\dfrac{dx}{x^p}</span></td>
+<td><span class="m">p &gt; 1</span> (vale <span class="m">\frac{1}{p - 1}</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\int_0^1\dfrac{dx}{x^p}</span></td>
+<td><span class="m">p &lt; 1</span> (vale <span class="m">\frac{1}{1 - p}</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty e^{-ax}dx</span></td>
+<td><span class="m">a &gt; 0</span> (vale <span class="m">\frac1a</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\int_2^\infty\dfrac{dx}{x(\ln x)^p}</span></td>
+<td><span class="m">p &gt; 1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Critérios</strong>: comparação (<span class="m">0 \le f \le g</span>: se <span class="m">\int g</span> converge, <span class="m">\int f</span> converge), comparação no limite (<span class="m">f/g \to L \in\ ]0, \infty[</span>: mesma natureza), convergência absoluta implica convergência. O <strong>valor principal de Cauchy</strong> simetriza limites: <span class="m">\operatorname{VP}\int_{-1}^{1}\frac{dx}{x} = 0</span>, embora a integral imprópria divirja.</p>
+</section><section class="sub"><h3 class="st" id="integrais-e-aplicacoes-integrais-definidas-notaveis"><span class="n">23.7</span><span>Integrais definidas notáveis</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Integral</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\int_{-\infty}^{\infty}e^{-x^2}dx</span> (Gauss)</td>
+<td><span class="m">\sqrt\pi</span>; em geral <span class="m">\int_{-\infty}^{\infty}e^{-ax^2}dx = \sqrt{\pi/a}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty x^{n}e^{-x}dx</span></td>
+<td><span class="m">n!</span> (= <span class="m">\Gamma(n + 1)</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\dfrac{\sen x}{x}dx</span> (Dirichlet)</td>
+<td><span class="m">\dfrac\pi2</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\dfrac{\sen^2 x}{x^2}dx</span></td>
+<td><span class="m">\dfrac\pi2</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\dfrac{dx}{1 + x^2}</span></td>
+<td><span class="m">\dfrac\pi2</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\cos(x^2)\,dx = \int_0^\infty\sen(x^2)\,dx</span> (Fresnel)</td>
+<td><span class="m">\sqrt{\dfrac\pi8}</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^1\ln x\,dx</span></td>
+<td><span class="m">-1</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\pi\ln(\sen x)\,dx</span></td>
+<td><span class="m">-\pi\ln 2</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty e^{-x}\ln x\,dx</span></td>
+<td><span class="m">-\gamma</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\dfrac{x^{s-1}}{e^x - 1}dx</span></td>
+<td><span class="m">\Gamma(s)\,\zeta(s)</span> (com <span class="m">s = 4</span>: <span class="m">\frac{\pi^4}{15}</span>, lei de Stefan–Boltzmann)</td>
+</tr>
+<tr>
+<td><span class="m">\int_0^1 x^{-x}dx</span> ("sonho do segundanista")</td>
+<td><span class="m">\sum_{n\ge1}n^{-n} \approx 1{,}2913</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^{\pi/2}\sen^n x\,dx</span> (Wallis)</td>
+<td><span class="m">\frac{(n - 1)!!}{n!!}\cdot\frac\pi2</span> se <span class="m">n</span> par; <span class="m">\frac{(n - 1)!!}{n!!}</span> se ímpar</td>
+</tr>
+<tr>
+<td><span class="m">\int_0^1\dfrac{\ln(1 + x)}{1 + x^2}dx</span></td>
+<td><span class="m">\dfrac\pi8\ln 2</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_0^\infty\dfrac{dx}{1 + x^4}</span></td>
+<td><span class="m">\dfrac{\pi}{2\sqrt2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>A <strong>função gama</strong> <span class="m">\Gamma(s) = \int_0^\infty t^{s-1}e^{-t}dt</span> estende o fatorial: <span class="m">\Gamma(n + 1) = n!</span>, <span class="m">\Gamma(\frac12) = \sqrt\pi</span> (ver Funções Especiais).</p>
+</section>

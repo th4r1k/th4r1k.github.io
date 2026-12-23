@@ -1,0 +1,585 @@
+<div class="intro">
+<p>A lógica estuda as formas válidas de raciocínio. Ela fornece a linguagem (proposições, conectivos, quantificadores) e as regras (equivalências, inferências, métodos de prova) com que toda a matemática é escrita. Este capítulo vai da lógica proposicional às demonstrações, passa pela álgebra booleana usada em circuitos e chega aos limites da própria lógica: completude, incompletude e indecidibilidade.</p>
+</div><section class="sub"><h3 class="st" id="logica-matematica-proposicoes-e-conectivos"><span class="n">1.1</span><span>Proposições e conectivos</span></h3>
+<div class="bx bx-def"><p class="bx-t"><b>Proposição</b></p>
+<p>Sentença declarativa à qual se atribui um, e apenas um, valor lógico: verdadeiro (V) ou falso (F). "7 é primo" é proposição (V); "<span class="m">x &gt; 2</span>" não é (depende de <span class="m">x</span>; é uma <em>sentença aberta</em>); "Feche a porta" não é (não é declarativa).</p>
+</div>
+<p>Princípios clássicos: <strong>identidade</strong> (toda proposição é idêntica a si mesma), <strong>não contradição</strong> (nenhuma proposição é V e F ao mesmo tempo) e <strong>terceiro excluído</strong> (toda proposição é V ou F, não há terceira opção).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conectivo</th>
+<th>Símbolo</th>
+<th>Leitura</th>
+<th>Verdadeira quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negação</td>
+<td><span class="m">\neg p</span> (ou <span class="m">\sim p</span>)</td>
+<td>não <span class="m">p</span></td>
+<td><span class="m">p</span> é F</td>
+</tr>
+<tr>
+<td>Conjunção</td>
+<td><span class="m">p \wedge q</span></td>
+<td><span class="m">p</span> e <span class="m">q</span></td>
+<td>ambas são V</td>
+</tr>
+<tr>
+<td>Disjunção inclusiva</td>
+<td><span class="m">p \vee q</span></td>
+<td><span class="m">p</span> ou <span class="m">q</span></td>
+<td>pelo menos uma é V</td>
+</tr>
+<tr>
+<td>Disjunção exclusiva</td>
+<td><span class="m">p \veebar q</span> (ou <span class="m">p \oplus q</span>)</td>
+<td>ou <span class="m">p</span> ou <span class="m">q</span></td>
+<td>exatamente uma é V</td>
+</tr>
+<tr>
+<td>Condicional</td>
+<td><span class="m">p \to q</span></td>
+<td>se <span class="m">p</span>, então <span class="m">q</span></td>
+<td>exceto quando <span class="m">p</span> é V e <span class="m">q</span> é F</td>
+</tr>
+<tr>
+<td>Bicondicional</td>
+<td><span class="m">p \leftrightarrow q</span></td>
+<td><span class="m">p</span> se e somente se <span class="m">q</span></td>
+<td>ambas têm o mesmo valor</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Tabela-verdade</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="m">p</span></th>
+<th style="text-align:center"><span class="m">q</span></th>
+<th style="text-align:center"><span class="m">\neg p</span></th>
+<th style="text-align:center"><span class="m">p\wedge q</span></th>
+<th style="text-align:center"><span class="m">p\vee q</span></th>
+<th style="text-align:center"><span class="m">p\veebar q</span></th>
+<th style="text-align:center"><span class="m">p\to q</span></th>
+<th style="text-align:center"><span class="m">p\leftrightarrow q</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+</tr>
+<tr>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+</tr>
+<tr>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+</tr>
+<tr>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">F</td>
+<td style="text-align:center">V</td>
+<td style="text-align:center">V</td>
+</tr>
+</tbody>
+</table></div>
+<p>Uma fórmula com <span class="m">n</span> proposições simples tem tabela-verdade com <span class="m">2^n</span> linhas. Há <span class="m">2^{2^n}</span> funções lógicas distintas de <span class="m">n</span> variáveis (16 para <span class="m">n = 2</span>).</p>
+<p>Ordem de precedência usual: <span class="m">\neg</span>, depois <span class="m">\wedge</span>, depois <span class="m">\vee</span> (e <span class="m">\veebar</span>), depois <span class="m">\to</span>, por fim <span class="m">\leftrightarrow</span>. Assim, <span class="m">\neg p \vee q \to r</span> significa <span class="m">((\neg p) \vee q) \to r</span>.</p>
+<div class="bx bx-def"><p class="bx-t"><b>Tautologia, contradição e contingência</b></p>
+<p><strong>Tautologia</strong>: verdadeira em todas as linhas (ex.: <span class="m">p \vee \neg p</span>). <strong>Contradição</strong>: falsa em todas (ex.: <span class="m">p \wedge \neg p</span>). <strong>Contingência</strong>: nem uma coisa nem outra (ex.: <span class="m">p \to q</span>).</p>
+</div>
+<div class="bx bx-obs"><p class="bx-t"><b>A condicional "vacuamente verdadeira"</b></p>
+<p>Se o antecedente é falso, <span class="m">p \to q</span> é verdadeira qualquer que seja <span class="m">q</span>. "Se <span class="m">2 + 2 = 5</span>, então a Lua é de queijo" é verdadeira. É isso que faz "todo elemento do conjunto vazio tem a propriedade <span class="m">P</span>" ser verdadeiro.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="logica-matematica-condicional-vocabulario-e-variantes"><span class="n">1.2</span><span>Condicional: vocabulário e variantes</span></h3>
+<p>Para <span class="m">p \to q</span> dizemos: <span class="m">p</span> é <strong>condição suficiente</strong> para <span class="m">q</span>; <span class="m">q</span> é <strong>condição necessária</strong> para <span class="m">p</span>; "<span class="m">p</span> somente se <span class="m">q</span>"; "<span class="m">q</span> se <span class="m">p</span>"; "<span class="m">q</span> sempre que <span class="m">p</span>"; "todo <span class="m">p</span> é <span class="m">q</span>".</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Nome</th>
+<th>Forma</th>
+<th>Equivalente à original?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Condicional (original)</td>
+<td><span class="m">p \to q</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Recíproca (conversa)</td>
+<td><span class="m">q \to p</span></td>
+<td>não</td>
+</tr>
+<tr>
+<td>Contrária (inversa)</td>
+<td><span class="m">\neg p \to \neg q</span></td>
+<td>não (equivale à recíproca)</td>
+</tr>
+<tr>
+<td>Contrapositiva</td>
+<td><span class="m">\neg q \to \neg p</span></td>
+<td><strong>sim</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Bicondicional: <span class="m">p \leftrightarrow q \equiv (p \to q) \wedge (q \to p)</span>; <span class="m">p</span> é condição <strong>necessária e suficiente</strong> para <span class="m">q</span>.</p>
+</section><section class="sub"><h3 class="st" id="logica-matematica-equivalencias-logicas"><span class="n">1.3</span><span>Equivalências lógicas</span></h3>
+<p>Duas fórmulas são equivalentes (<span class="m">\equiv</span>) quando têm a mesma tabela-verdade, isto é, quando <span class="m">A \leftrightarrow B</span> é tautologia.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lei</th>
+<th>Forma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Identidade</td>
+<td><span class="m">p \wedge V \equiv p</span>, <span class="m">\quad p \vee F \equiv p</span></td>
+</tr>
+<tr>
+<td>Dominação</td>
+<td><span class="m">p \vee V \equiv V</span>, <span class="m">\quad p \wedge F \equiv F</span></td>
+</tr>
+<tr>
+<td>Idempotência</td>
+<td><span class="m">p \wedge p \equiv p</span>, <span class="m">\quad p \vee p \equiv p</span></td>
+</tr>
+<tr>
+<td>Dupla negação</td>
+<td><span class="m">\neg\neg p \equiv p</span></td>
+</tr>
+<tr>
+<td>Complemento</td>
+<td><span class="m">p \vee \neg p \equiv V</span>, <span class="m">\quad p \wedge \neg p \equiv F</span></td>
+</tr>
+<tr>
+<td>Comutativa</td>
+<td><span class="m">p \wedge q \equiv q \wedge p</span>, <span class="m">\quad p \vee q \equiv q \vee p</span></td>
+</tr>
+<tr>
+<td>Associativa</td>
+<td><span class="m">(p \wedge q) \wedge r \equiv p \wedge (q \wedge r)</span>, idem para <span class="m">\vee</span></td>
+</tr>
+<tr>
+<td>Distributiva</td>
+<td><span class="m">p \wedge (q \vee r) \equiv (p \wedge q) \vee (p \wedge r)</span> <br/> <span class="m">p \vee (q \wedge r) \equiv (p \vee q) \wedge (p \vee r)</span></td>
+</tr>
+<tr>
+<td>De Morgan</td>
+<td><span class="m">\neg(p \wedge q) \equiv \neg p \vee \neg q</span>, <span class="m">\quad \neg(p \vee q) \equiv \neg p \wedge \neg q</span></td>
+</tr>
+<tr>
+<td>Absorção</td>
+<td><span class="m">p \vee (p \wedge q) \equiv p</span>, <span class="m">\quad p \wedge (p \vee q) \equiv p</span></td>
+</tr>
+<tr>
+<td>Condicional</td>
+<td><span class="m">p \to q \equiv \neg p \vee q \equiv \neg q \to \neg p</span></td>
+</tr>
+<tr>
+<td>Negação da condicional</td>
+<td><span class="m">\neg(p \to q) \equiv p \wedge \neg q</span></td>
+</tr>
+<tr>
+<td>Bicondicional</td>
+<td><span class="m">p \leftrightarrow q \equiv (p \wedge q) \vee (\neg p \wedge \neg q)</span></td>
+</tr>
+<tr>
+<td>Negação do bicondicional</td>
+<td><span class="m">\neg(p \leftrightarrow q) \equiv p \veebar q \equiv p \leftrightarrow \neg q</span></td>
+</tr>
+<tr>
+<td>Exportação</td>
+<td><span class="m">(p \wedge q) \to r \equiv p \to (q \to r)</span></td>
+</tr>
+<tr>
+<td>Prova por casos</td>
+<td><span class="m">(p \to r) \wedge (q \to r) \equiv (p \vee q) \to r</span></td>
+</tr>
+<tr>
+<td>Distribuição da condicional</td>
+<td><span class="m">(p \to q) \wedge (p \to r) \equiv p \to (q \wedge r)</span></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Negando frases do dia a dia</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Afirmação</th>
+<th>Negação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">p</span> e <span class="m">q</span></td>
+<td>não <span class="m">p</span> ou não <span class="m">q</span></td>
+</tr>
+<tr>
+<td><span class="m">p</span> ou <span class="m">q</span></td>
+<td>não <span class="m">p</span> e não <span class="m">q</span></td>
+</tr>
+<tr>
+<td>se <span class="m">p</span>, então <span class="m">q</span></td>
+<td><span class="m">p</span> e não <span class="m">q</span></td>
+</tr>
+<tr>
+<td><span class="m">p</span> se e somente se <span class="m">q</span></td>
+<td>ou <span class="m">p</span> ou <span class="m">q</span> (exatamente um)</td>
+</tr>
+<tr>
+<td>Todo A é B</td>
+<td>Algum A não é B</td>
+</tr>
+<tr>
+<td>Nenhum A é B</td>
+<td>Algum A é B</td>
+</tr>
+<tr>
+<td>Algum A é B</td>
+<td>Nenhum A é B</td>
+</tr>
+<tr>
+<td>Algum A não é B</td>
+<td>Todo A é B</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-alerta"><p class="bx-t"><b>Erro comum</b></p>
+<p>A negação de "todos os alunos passaram" <strong>não</strong> é "nenhum aluno passou", e sim "pelo menos um aluno não passou".</p>
+</div>
+</section><section class="sub"><h3 class="st" id="logica-matematica-quantificadores"><span class="n">1.4</span><span>Quantificadores</span></h3>
+<p>Uma <strong>sentença aberta</strong> <span class="m">P(x)</span> vira proposição quando <span class="m">x</span> recebe um valor ou quando é quantificada:</p>
+<ul>
+<li><span class="m">\forall x\, P(x)</span>: "para todo <span class="m">x</span>, <span class="m">P(x)</span>" (quantificador universal);</li>
+<li><span class="m">\exists x\, P(x)</span>: "existe (ao menos um) <span class="m">x</span> tal que <span class="m">P(x)</span>" (existencial);</li>
+<li><span class="m">\exists!\, x\, P(x)</span>: "existe um único <span class="m">x</span> tal que <span class="m">P(x)</span>".</li>
+</ul>
+<p>Negações (De Morgan generalizado):</p>
+<p><span class="md">\neg\,\forall x\,P(x) \equiv \exists x\,\neg P(x), \qquad \neg\,\exists x\,P(x) \equiv \forall x\,\neg P(x).</span></p>
+<p><span class="md">\exists!\,x\,P(x) \equiv \exists x\,\big[P(x) \wedge \forall y\,(P(y) \to y = x)\big].</span></p>
+<div class="bx bx-ex"><p class="bx-t"><b>A ordem dos quantificadores importa</b></p>
+<p>Em <span class="m">\N</span>: "<span class="m">\forall n\, \exists m\, (m &gt; n)</span>" é V (todo número tem um maior); "<span class="m">\exists m\, \forall n\, (m &gt; n)</span>" é F (não existe um número maior que todos). A definição de limite, <span class="m">\forall \varepsilon &gt; 0\ \exists \delta &gt; 0 \dots</span>, depende crucialmente dessa ordem.</p>
+</div>
+<h4>Proposições categóricas (Aristóteles)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Forma</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A (universal afirmativa)</td>
+<td><span class="m">\forall x\,(S(x) \to P(x))</span></td>
+<td>Todo S é P</td>
+</tr>
+<tr>
+<td>E (universal negativa)</td>
+<td><span class="m">\forall x\,(S(x) \to \neg P(x))</span></td>
+<td>Nenhum S é P</td>
+</tr>
+<tr>
+<td>I (particular afirmativa)</td>
+<td><span class="m">\exists x\,(S(x) \wedge P(x))</span></td>
+<td>Algum S é P</td>
+</tr>
+<tr>
+<td>O (particular negativa)</td>
+<td><span class="m">\exists x\,(S(x) \wedge \neg P(x))</span></td>
+<td>Algum S não é P</td>
+</tr>
+</tbody>
+</table></div>
+<p>No quadrado das oposições, A e O são contraditórias (uma é a negação da outra), assim como E e I.</p>
+</section><section class="sub"><h3 class="st" id="logica-matematica-argumentos-e-regras-de-inferencia"><span class="n">1.5</span><span>Argumentos e regras de inferência</span></h3>
+<p>Um <strong>argumento</strong> é uma sequência de premissas <span class="m">P_1, \dots, P_n</span> e uma conclusão <span class="m">C</span>. Ele é <strong>válido</strong> se <span class="m">(P_1 \wedge \cdots \wedge P_n) \to C</span> é tautologia: sempre que todas as premissas são verdadeiras, a conclusão também é. Validade diz respeito à forma, não ao conteúdo; um argumento válido com premissas verdadeiras é dito <strong>correto</strong> (ou sólido).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Premissas</th>
+<th>Conclusão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Modus ponens</em></td>
+<td><span class="m">p \to q</span>, <span class="m">\ p</span></td>
+<td><span class="m">q</span></td>
+</tr>
+<tr>
+<td><em>Modus tollens</em></td>
+<td><span class="m">p \to q</span>, <span class="m">\ \neg q</span></td>
+<td><span class="m">\neg p</span></td>
+</tr>
+<tr>
+<td>Silogismo hipotético</td>
+<td><span class="m">p \to q</span>, <span class="m">\ q \to r</span></td>
+<td><span class="m">p \to r</span></td>
+</tr>
+<tr>
+<td>Silogismo disjuntivo</td>
+<td><span class="m">p \vee q</span>, <span class="m">\ \neg p</span></td>
+<td><span class="m">q</span></td>
+</tr>
+<tr>
+<td>Adição</td>
+<td><span class="m">p</span></td>
+<td><span class="m">p \vee q</span></td>
+</tr>
+<tr>
+<td>Simplificação</td>
+<td><span class="m">p \wedge q</span></td>
+<td><span class="m">p</span></td>
+</tr>
+<tr>
+<td>Conjunção</td>
+<td><span class="m">p</span>, <span class="m">\ q</span></td>
+<td><span class="m">p \wedge q</span></td>
+</tr>
+<tr>
+<td>Dilema construtivo</td>
+<td><span class="m">p \to q</span>, <span class="m">\ r \to s</span>, <span class="m">\ p \vee r</span></td>
+<td><span class="m">q \vee s</span></td>
+</tr>
+<tr>
+<td>Dilema destrutivo</td>
+<td><span class="m">p \to q</span>, <span class="m">\ r \to s</span>, <span class="m">\ \neg q \vee \neg s</span></td>
+<td><span class="m">\neg p \vee \neg r</span></td>
+</tr>
+<tr>
+<td>Resolução</td>
+<td><span class="m">p \vee q</span>, <span class="m">\ \neg p \vee r</span></td>
+<td><span class="m">q \vee r</span></td>
+</tr>
+<tr>
+<td>Absurdo</td>
+<td><span class="m">\neg p \to (q \wedge \neg q)</span></td>
+<td><span class="m">p</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Regras para quantificadores</strong>: instanciação universal (<span class="m">\forall x\,P(x) \Rightarrow P(c)</span>), generalização universal (se <span class="m">P(c)</span> vale para <span class="m">c</span> arbitrário, então <span class="m">\forall x\,P(x)</span>), instanciação existencial (de <span class="m">\exists x\,P(x)</span>, introduz-se uma testemunha nova <span class="m">c</span> com <span class="m">P(c)</span>) e generalização existencial (<span class="m">P(c) \Rightarrow \exists x\,P(x)</span>).</p>
+<div class="bx bx-alerta"><p class="bx-t"><b>Falácias formais clássicas</b></p>
+<p><strong>Afirmação do consequente</strong>: de <span class="m">p \to q</span> e <span class="m">q</span>, concluir <span class="m">p</span> (inválido). <strong>Negação do antecedente</strong>: de <span class="m">p \to q</span> e <span class="m">\neg p</span>, concluir <span class="m">\neg q</span> (inválido). Exemplo: "se chove, a rua molha; a rua está molhada; logo choveu" (pode ter sido um caminhão-pipa).</p>
+</div>
+<p>Outras falácias (informais): ataque à pessoa (<em>ad hominem</em>), apelo à autoridade, espantalho, falso dilema, petição de princípio (raciocínio circular), generalização apressada, <em>post hoc ergo propter hoc</em> (depois disso, logo por causa disso), ladeira escorregadia.</p>
+</section><section class="sub"><h3 class="st" id="logica-matematica-metodos-de-demonstracao"><span class="n">1.6</span><span>Métodos de demonstração</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Para provar</th>
+<th>Estratégia</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Direta</td>
+<td><span class="m">p \to q</span></td>
+<td>supor <span class="m">p</span> e deduzir <span class="m">q</span></td>
+</tr>
+<tr>
+<td>Contrapositiva</td>
+<td><span class="m">p \to q</span></td>
+<td>supor <span class="m">\neg q</span> e deduzir <span class="m">\neg p</span></td>
+</tr>
+<tr>
+<td>Redução ao absurdo</td>
+<td><span class="m">p</span></td>
+<td>supor <span class="m">\neg p</span> e chegar a uma contradição</td>
+</tr>
+<tr>
+<td>Por casos</td>
+<td><span class="m">(p_1 \vee \cdots \vee p_k) \to q</span></td>
+<td>provar cada <span class="m">p_i \to q</span></td>
+</tr>
+<tr>
+<td>Bicondicional</td>
+<td><span class="m">p \leftrightarrow q</span></td>
+<td>provar ida (<span class="m">\Rightarrow</span>) e volta (<span class="m">\Leftarrow</span>)</td>
+</tr>
+<tr>
+<td>Existência construtiva</td>
+<td><span class="m">\exists x\,P(x)</span></td>
+<td>exibir um <span class="m">x</span></td>
+</tr>
+<tr>
+<td>Existência não construtiva</td>
+<td><span class="m">\exists x\,P(x)</span></td>
+<td>mostrar que a inexistência gera contradição</td>
+</tr>
+<tr>
+<td>Unicidade</td>
+<td><span class="m">\exists!\,x\,P(x)</span></td>
+<td>existência + se <span class="m">P(x)</span> e <span class="m">P(y)</span>, então <span class="m">x = y</span></td>
+</tr>
+<tr>
+<td>Contraexemplo</td>
+<td><span class="m">\neg\,\forall x\,P(x)</span></td>
+<td>exibir um <span class="m">x</span> com <span class="m">\neg P(x)</span></td>
+</tr>
+<tr>
+<td>Indução</td>
+<td><span class="m">\forall n \ge n_0\,P(n)</span></td>
+<td>base + passo indutivo</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>√2 é irracional (prova por absurdo)</b></p>
+<p>Suponha <span class="m">\sqrt2 = a/b</span> com <span class="m">a, b</span> inteiros positivos e fração irredutível. Então <span class="m">a^2 = 2b^2</span>, logo <span class="m">a^2</span> é par e, portanto, <span class="m">a</span> é par: <span class="m">a = 2k</span>. Daí <span class="m">4k^2 = 2b^2</span>, ou seja, <span class="m">b^2 = 2k^2</span>, e <span class="m">b</span> também é par. Isso contradiz a irredutibilidade de <span class="m">a/b</span>. Logo <span class="m">\sqrt2 \notin \Q</span>. <span class="m">\blacksquare</span></p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Prova não construtiva</b></p>
+<p>Existem irracionais <span class="m">a, b</span> com <span class="m">a^b</span> racional. Considere <span class="m">\sqrt2^{\sqrt2}</span>. Se for racional, tome <span class="m">a = b = \sqrt2</span>. Se for irracional, tome <span class="m">a = \sqrt2^{\sqrt2}</span> e <span class="m">b = \sqrt2</span>: então <span class="m">a^b = \sqrt2^{2} = 2</span>. Em ambos os casos a afirmação vale, embora a prova não diga qual. (Sabe-se hoje, por Gelfond–Schneider, que <span class="m">\sqrt2^{\sqrt2}</span> é transcendente.)</p>
+</div>
+<h4>Indução matemática</h4>
+<div class="bx bx-teo"><p class="bx-t"><b>Princípio da indução finita</b></p>
+<p>Seja <span class="m">P(n)</span> uma propriedade dos inteiros <span class="m">n \ge n_0</span>. Se (i) <span class="m">P(n_0)</span> é verdadeira (<strong>base</strong>) e (ii) para todo <span class="m">k \ge n_0</span>, <span class="m">P(k) \Rightarrow P(k+1)</span> (<strong>passo</strong>), então <span class="m">P(n)</span> vale para todo <span class="m">n \ge n_0</span>.</p>
+</div>
+<p><strong>Indução forte (completa)</strong>: no passo, pode-se supor <span class="m">P(n_0), P(n_0+1), \dots, P(k)</span> para provar <span class="m">P(k+1)</span>. É equivalente à indução comum e ao <strong>princípio da boa ordenação</strong> (todo subconjunto não vazio de <span class="m">\N</span> tem um menor elemento).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Soma dos <span class="m">n</span> primeiros ímpares</b></p>
+<p>Afirmação: <span class="m">1 + 3 + 5 + \cdots + (2n-1) = n^2</span>. Base: <span class="m">n = 1</span> dá <span class="m">1 = 1^2</span>. Passo: supondo verdade para <span class="m">k</span>, temos <span class="m">1 + \cdots + (2k-1) + (2k+1) = k^2 + 2k + 1 = (k+1)^2</span>. <span class="m">\blacksquare</span></p>
+</div>
+<div class="bx bx-alerta"><p class="bx-t"><b>Cuidado com a base e com o passo</b></p>
+<p>A "prova" de que todos os cavalos têm a mesma cor falha porque o passo de <span class="m">n = 1</span> para <span class="m">n = 2</span> não funciona (os dois subconjuntos de <span class="m">n</span> cavalos não se sobrepõem). Um passo correto precisa valer para <strong>todo</strong> <span class="m">k \ge n_0</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="logica-matematica-algebra-booleana-e-circuitos-logicos"><span class="n">1.7</span><span>Álgebra booleana e circuitos lógicos</span></h3>
+<p>Uma <strong>álgebra booleana</strong> é um conjunto <span class="m">B</span> com operações <span class="m">+</span> (ou), <span class="m">\cdot</span> (e), complemento <span class="m">\bar{x}</span> e elementos <span class="m">0, 1</span> satisfazendo comutatividade, associatividade, distributividade (das duas operações uma sobre a outra), identidades <span class="m">x + 0 = x</span>, <span class="m">x \cdot 1 = x</span> e complementos <span class="m">x + \bar x = 1</span>, <span class="m">x \cdot \bar x = 0</span>. Exemplos: <span class="m">\{0, 1\}</span>; o conjunto das partes de um conjunto com <span class="m">\cup</span>, <span class="m">\cap</span> e complemento; proposições módulo equivalência.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Porta</th>
+<th>Expressão</th>
+<th>Saída 1 quando</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NOT</td>
+<td><span class="m">\bar a</span></td>
+<td><span class="m">a = 0</span></td>
+</tr>
+<tr>
+<td>AND</td>
+<td><span class="m">a \cdot b</span></td>
+<td><span class="m">a = b = 1</span></td>
+</tr>
+<tr>
+<td>OR</td>
+<td><span class="m">a + b</span></td>
+<td>ao menos uma entrada é 1</td>
+</tr>
+<tr>
+<td>XOR</td>
+<td><span class="m">a \oplus b = a\bar b + \bar a b</span></td>
+<td>entradas diferentes</td>
+</tr>
+<tr>
+<td>NAND</td>
+<td><span class="m">\overline{a \cdot b}</span></td>
+<td>ao menos uma entrada é 0</td>
+</tr>
+<tr>
+<td>NOR</td>
+<td><span class="m">\overline{a + b}</span></td>
+<td><span class="m">a = b = 0</span></td>
+</tr>
+<tr>
+<td>XNOR</td>
+<td><span class="m">\overline{a \oplus b}</span></td>
+<td>entradas iguais</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Completude funcional</strong>: <span class="m">\{\neg, \wedge\}</span>, <span class="m">\{\neg, \vee\}</span>, <span class="m">\{\text{NAND}\}</span> e <span class="m">\{\text{NOR}\}</span> bastam para expressar qualquer função booleana. Com NAND: <span class="m">\bar a = a \uparrow a</span>, <span class="m">\ ab = \overline{a \uparrow b}</span>, <span class="m">\ a + b = \bar a \uparrow \bar b</span>.</p>
+<p><strong>Formas normais</strong>: toda função booleana pode ser escrita como soma de produtos (<strong>forma normal disjuntiva</strong>, FND, uma parcela por linha em que a saída é 1: os <em>mintermos</em>) e como produto de somas (<strong>forma normal conjuntiva</strong>, FNC, um fator por linha de saída 0: os <em>maxtermos</em>). A simplificação usa as leis acima ou <strong>mapas de Karnaugh</strong> (agrupando 1s adjacentes em blocos de tamanho <span class="m">2^k</span>).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Meio-somador e somador completo</b></p>
+<p>Meio-somador de bits <span class="m">a, b</span>: soma <span class="m">s = a \oplus b</span>, vai-um <span class="m">c = ab</span>. Somador completo (com vai-um de entrada <span class="m">c_{in}</span>): <span class="m">s = a \oplus b \oplus c_{in}</span>, <span class="m">\ c_{out} = ab + c_{in}(a \oplus b)</span>. Encadeando <span class="m">n</span> somadores completos soma-se números de <span class="m">n</span> bits.</p>
+</div>
+<p>O problema <strong>SAT</strong> (decidir se uma fórmula em FNC é satisfazível) foi o primeiro problema provado NP-completo (teorema de Cook–Levin, 1971). O 2-SAT é resolvido em tempo linear; o 3-SAT já é NP-completo.</p>
+</section><section class="sub"><h3 class="st" id="logica-matematica-logica-de-primeira-ordem-e-sistemas-formais"><span class="n">1.8</span><span>Lógica de primeira ordem e sistemas formais</span></h3>
+<p>A <strong>lógica de primeira ordem</strong> acrescenta variáveis, quantificadores sobre indivíduos, símbolos de função e de relação. Distinguem-se:</p>
+<ul>
+<li><strong>Sintaxe</strong>: termos, fórmulas, variáveis livres e ligadas, regras de dedução; <span class="m">\Gamma \vdash \varphi</span> significa "<span class="m">\varphi</span> é derivável de <span class="m">\Gamma</span>".</li>
+<li><strong>Semântica</strong>: estruturas (modelos) que interpretam os símbolos; <span class="m">\Gamma \models \varphi</span> significa "<span class="m">\varphi</span> é verdadeira em todo modelo de <span class="m">\Gamma</span>".</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Completude (Gödel, 1929)</b></p>
+<p>Na lógica de primeira ordem, <span class="m">\Gamma \vdash \varphi</span> se e somente se <span class="m">\Gamma \models \varphi</span>: tudo o que é consequência semântica é demonstrável, e vice-versa.</p>
+</div>
+<ul>
+<li><strong>Compacidade</strong>: um conjunto de fórmulas tem modelo se e somente se todo subconjunto finito dele tem modelo. Consequência: existem modelos não padrão da aritmética e da análise (com infinitesimais, base da análise não standard de Robinson).</li>
+<li><strong>Löwenheim–Skolem</strong>: uma teoria enumerável com modelo infinito tem modelos de todas as cardinalidades infinitas (paradoxo de Skolem: a teoria dos conjuntos tem um modelo enumerável).</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Incompletude (Gödel, 1931)</b></p>
+<p><strong>Primeiro teorema</strong>: toda teoria consistente, efetivamente axiomatizável e capaz de expressar a aritmética elementar contém sentenças que ela não prova nem refuta. <strong>Segundo teorema</strong>: uma tal teoria não prova a própria consistência.</p>
+</div>
+<p><strong>Computabilidade e decidibilidade.</strong> Pela tese de Church–Turing, "algoritmo" equivale a máquina de Turing (ou <span class="m">\lambda</span>-cálculo, ou funções recursivas). Turing (1936) provou que o <strong>problema da parada</strong> é indecidível: não existe algoritmo que, dado um programa e uma entrada, decida se o programa termina. Outros resultados: a validade na lógica de primeira ordem é indecidível (Church e Turing, 1936); o <strong>décimo problema de Hilbert</strong> (existe algoritmo para decidir se uma equação diofantina tem solução inteira?) tem resposta negativa (Matiyasevich, 1970, completando Davis, Putnam e Robinson); o problema da palavra para grupos é indecidível (Novikov, Boone). A aritmética de Presburger (só com adição) e a geometria euclidiana elementar (Tarski) são decidíveis.</p>
+<h4>Lógicas não clássicas</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Lógica</th>
+<th>Ideia central</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intuicionista</td>
+<td>rejeita o terceiro excluído; provar <span class="m">\exists x</span> exige construir <span class="m">x</span> (Brouwer, Heyting)</td>
+</tr>
+<tr>
+<td>Modal</td>
+<td>operadores "necessariamente" (<span class="m">\Box</span>) e "possivelmente" (<span class="m">\Diamond</span>); semântica de mundos possíveis (Kripke)</td>
+</tr>
+<tr>
+<td>Temporal</td>
+<td>"sempre", "algum dia", "até que"; usada em verificação de software</td>
+</tr>
+<tr>
+<td>Multivalorada e <em>fuzzy</em></td>
+<td>valores de verdade em <span class="m">\{0, \tfrac12, 1\}</span> ou em <span class="m">[0, 1]</span> (Łukasiewicz, Zadeh)</td>
+</tr>
+<tr>
+<td>Paraconsistente</td>
+<td>tolera contradições sem que tudo se torne demonstrável; pioneirismo do brasileiro Newton da Costa (1929–2024)</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>trata hipóteses como recursos consumíveis (Girard)</td>
+</tr>
+</tbody>
+</table></div>
+</section>

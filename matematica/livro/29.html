@@ -1,0 +1,214 @@
+<div class="intro">
+<p>Exigir que uma função de variável complexa seja derivável tem consequências espantosas: ela passa a ser infinitamente derivável, igual à sua série de Taylor, determinada por seus valores numa curva, e suas integrais se calculam somando resíduos. A análise complexa resolve integrais reais difíceis, descreve escoamentos e campos planos e guarda o segredo dos primos (a função zeta).</p>
+</div><section class="sub"><h3 class="st" id="analise-complexa-funcoes-complexas-elementares"><span class="n">29.1</span><span>Funções complexas elementares</span></h3>
+<p><span class="m">f(z) = u(x, y) + i\,v(x, y)</span>, com <span class="m">z = x + iy</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Definição e propriedades</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exponencial</td>
+<td><span class="m">e^z = e^x(\cos y + i\sen y)</span>; nunca se anula; período <span class="m">2\pi i</span></td>
+</tr>
+<tr>
+<td>Logaritmo</td>
+<td><span class="m">\log z = \ln\abs z + i\arg z</span> (multivalente); ramo principal <span class="m">\operatorname{Log}</span> com corte em <span class="m">]-\infty, 0]</span></td>
+</tr>
+<tr>
+<td>Potência</td>
+<td><span class="m">z^w = e^{w\log z}</span>; <span class="m">z^{1/n}</span> tem <span class="m">n</span> ramos</td>
+</tr>
+<tr>
+<td>Seno e cosseno</td>
+<td><span class="m">\sen z = \frac{e^{iz} - e^{-iz}}{2i}</span>, <span class="m">\ \cos z = \frac{e^{iz} + e^{-iz}}{2}</span>; <strong>não são limitados</strong> (<span class="m">\cos(iy) = \cosh y</span>)</td>
+</tr>
+<tr>
+<td>Hiperbólicas</td>
+<td><span class="m">\senh z = -i\sen(iz)</span>, <span class="m">\ \cosh z = \cos(iz)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Funções multivalentes (<span class="m">\log</span>, <span class="m">\sqrt z</span>, <span class="m">z^w</span>) exigem <strong>cortes</strong> (<em>branch cuts</em>) para escolher um ramo contínuo; a superfície de Riemann as torna univalentes.</p>
+</section><section class="sub"><h3 class="st" id="analise-complexa-derivada-complexa-e-funcoes-holomorfas"><span class="n">29.2</span><span>Derivada complexa e funções holomorfas</span></h3>
+<p><span class="m">f'(z_0) = \lim_{h\to0}\frac{f(z_0 + h) - f(z_0)}{h}</span>, com <span class="m">h</span> complexo tendendo a 0 <strong>por qualquer direção</strong>. <span class="m">f</span> é <strong>holomorfa</strong> (analítica) num aberto se é derivável em todos os seus pontos; <strong>inteira</strong> se é holomorfa em todo <span class="m">\C</span> (polinômios, <span class="m">e^z</span>, <span class="m">\sen z</span>).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Equações de Cauchy–Riemann</b></p>
+<p><span class="m">f = u + iv</span> é derivável em <span class="m">z_0</span> (com <span class="m">u, v</span> diferenciáveis) se e só se
+<span class="md">\frac{\partial u}{\partial x} = \frac{\partial v}{\partial y},\qquad \frac{\partial u}{\partial y} = -\frac{\partial v}{\partial x},\qquad\text{e então } f' = u_x + i\,v_x.</span>
+Em polares: <span class="m">u_r = \frac1r v_\theta</span>, <span class="m">\ v_r = -\frac1r u_\theta</span>.</p>
+</div>
+<ul>
+<li><span class="m">z^2</span> é inteira; <span class="m">\bar z</span> não é derivável em ponto algum; <span class="m">\abs z^2</span> só é derivável em <span class="m">0</span>.</li>
+<li>As partes real e imaginária de uma holomorfa são <strong>harmônicas</strong> (<span class="m">\nabla^2u = \nabla^2v = 0</span>) e suas curvas de nível se cortam ortogonalmente.</li>
+<li>Onde <span class="m">f'(z_0) \ne 0</span>, <span class="m">f</span> é <strong>conforme</strong>: preserva ângulos (e orientação) entre curvas.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-complexa-integracao-complexa-e-teorema-de-cauchy"><span class="n">29.3</span><span>Integração complexa e teorema de Cauchy</span></h3>
+<p>Ao longo de uma curva <span class="m">\gamma(t)</span>, <span class="m">a \le t \le b</span>: <span class="m">\displaystyle\int_\gamma f(z)\,dz = \int_a^b f(\gamma(t))\,\gamma'(t)\,dt</span>. Estimativa ML: <span class="m">\left\lvert\int_\gamma f\right\rvert \le M\,L</span> (<span class="m">M</span> = máximo de <span class="m">\abs f</span> na curva, <span class="m">L</span> = comprimento).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>A integral mais importante</b></p>
+<p>Na circunferência <span class="m">\abs{z - a} = r</span> percorrida uma vez no sentido anti-horário: <span class="m">\oint\frac{dz}{z - a} = 2\pi i</span>, e <span class="m">\oint(z - a)^n\,dz = 0</span> para todo inteiro <span class="m">n \ne -1</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Cauchy e fórmula integral de Cauchy</b></p>
+<p>Se <span class="m">f</span> é holomorfa num domínio simplesmente conexo, <span class="m">\oint_\gamma f(z)\,dz = 0</span> para toda curva fechada <span class="m">\gamma</span> nele. Além disso, para <span class="m">a</span> dentro de <span class="m">\gamma</span> (anti-horária):
+<span class="md">f(a) = \frac{1}{2\pi i}\oint_\gamma\frac{f(z)}{z - a}\,dz,\qquad f^{(n)}(a) = \frac{n!}{2\pi i}\oint_\gamma\frac{f(z)}{(z - a)^{n+1}}\,dz.</span></p>
+</div>
+<p>Consequências:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Resultado</th>
+<th>Enunciado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regularidade</td>
+<td>holomorfa ⇒ infinitamente derivável ⇒ igual à sua série de Taylor no maior disco contido no domínio</td>
+</tr>
+<tr>
+<td>Estimativas de Cauchy</td>
+<td><span class="m">\abs{f^{(n)}(a)} \le \frac{n!\,M}{r^n}</span></td>
+</tr>
+<tr>
+<td>Liouville</td>
+<td>toda função inteira limitada é constante</td>
+</tr>
+<tr>
+<td>Teorema fundamental da álgebra</td>
+<td>se <span class="m">p</span> não tivesse raiz, <span class="m">1/p</span> seria inteira e limitada, logo constante</td>
+</tr>
+<tr>
+<td>Módulo máximo</td>
+<td><span class="m">\abs f</span> não tem máximo local no interior (a não ser que <span class="m">f</span> seja constante)</td>
+</tr>
+<tr>
+<td>Valor médio</td>
+<td><span class="m">f(a)</span> é a média de <span class="m">f</span> em qualquer circunferência centrada em <span class="m">a</span></td>
+</tr>
+<tr>
+<td>Identidade</td>
+<td>se <span class="m">f = g</span> num conjunto com ponto de acumulação, <span class="m">f = g</span> no domínio conexo inteiro; zeros de <span class="m">f \not\equiv 0</span> são isolados</td>
+</tr>
+<tr>
+<td>Morera</td>
+<td>contínua com <span class="m">\oint f = 0</span> em todo triângulo ⇒ holomorfa</td>
+</tr>
+</tbody>
+</table></div>
+<p>A unicidade justifica a <strong>continuação analítica</strong>: uma função dada por uma série num disco se estende de modo único (quando possível) a domínios maiores. É assim que se define <span class="m">\zeta(s)</span> para todo <span class="m">s \ne 1</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-complexa-series-de-laurent-e-singularidades"><span class="n">29.4</span><span>Séries de Laurent e singularidades</span></h3>
+<p>Numa coroa <span class="m">r &lt; \abs{z - a} &lt; R</span>, toda holomorfa tem <strong>série de Laurent</strong> <span class="m">f(z) = \sum_{n=-\infty}^{\infty}c_n(z - a)^n</span>. Se <span class="m">a</span> é uma singularidade isolada:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Parte principal (<span class="m">n &lt; 0</span>)</th>
+<th>Exemplo em <span class="m">0</span></th>
+<th>Comportamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removível</td>
+<td>nula</td>
+<td><span class="m">\frac{\sen z}{z}</span></td>
+<td><span class="m">f</span> limitada perto de <span class="m">a</span></td>
+</tr>
+<tr>
+<td>Polo de ordem <span class="m">m</span></td>
+<td>termos até <span class="m">(z - a)^{-m}</span></td>
+<td><span class="m">\frac{1}{z^m}</span></td>
+<td><span class="m">\abs f \to \infty</span></td>
+</tr>
+<tr>
+<td>Essencial</td>
+<td>infinitos termos</td>
+<td><span class="m">e^{1/z} = \sum\frac{1}{n!\,z^n}</span></td>
+<td>caótico: <strong>Casorati–Weierstrass</strong> (imagem densa) e <strong>grande teorema de Picard</strong> (assume todo valor, com no máximo uma exceção, infinitas vezes)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Funções holomorfas exceto por polos são <strong>meromorfas</strong> (ex.: <span class="m">\tg z</span>, <span class="m">\Gamma(z)</span>, <span class="m">\zeta(s)</span>).</p>
+</section><section class="sub"><h3 class="st" id="analise-complexa-residuos"><span class="n">29.5</span><span>Resíduos</span></h3>
+<p>O <strong>resíduo</strong> de <span class="m">f</span> em <span class="m">a</span> é o coeficiente <span class="m">c_{-1}</span> da série de Laurent.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Resíduo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Polo simples</td>
+<td><span class="m">\lim_{z\to a}(z - a)f(z)</span></td>
+</tr>
+<tr>
+<td><span class="m">f = \frac gh</span>, com <span class="m">g(a) \ne 0</span>, <span class="m">h(a) = 0</span>, <span class="m">h'(a) \ne 0</span></td>
+<td><span class="m">\dfrac{g(a)}{h'(a)}</span></td>
+</tr>
+<tr>
+<td>Polo de ordem <span class="m">m</span></td>
+<td><span class="m">\dfrac{1}{(m - 1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\left[(z - a)^mf(z)\right]</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema dos resíduos</b></p>
+<p>Se <span class="m">f</span> é holomorfa dentro e sobre <span class="m">\gamma</span> (anti-horária) exceto em singularidades isoladas <span class="m">a_1, \dots, a_k</span> no interior:
+<span class="md">\oint_\gamma f(z)\,dz = 2\pi i\sum_{j=1}^{k}\Res(f, a_j).</span></p>
+</div>
+<p><strong>Integrais reais pelo método dos resíduos</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Técnica</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\int_0^{2\pi}R(\cos\theta, \sen\theta)\,d\theta</span></td>
+<td><span class="m">z = e^{i\theta}</span>, <span class="m">\cos\theta = \frac{z + z^{-1}}{2}</span>, <span class="m">d\theta = \frac{dz}{iz}</span>; integre na circunferência unitária</td>
+<td><span class="m">\int_0^{2\pi}\frac{d\theta}{a + b\cos\theta} = \frac{2\pi}{\sqrt{a^2 - b^2}}</span> (<span class="m">a &gt; \abs b</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\int_{-\infty}^{\infty}\frac{P(x)}{Q(x)}dx</span> (<span class="m">\deg Q \ge \deg P + 2</span>)</td>
+<td>semicírculo superior; a parte curva some</td>
+<td><span class="m">\int_{-\infty}^{\infty}\frac{dx}{1 + x^2} = 2\pi i\cdot\frac{1}{2i} = \pi</span></td>
+</tr>
+<tr>
+<td><span class="m">\int_{-\infty}^{\infty}R(x)e^{iax}dx</span></td>
+<td>lema de Jordan</td>
+<td><span class="m">\int_{-\infty}^{\infty}\frac{\cos x}{1 + x^2}dx = \frac\pi e</span></td>
+</tr>
+<tr>
+<td>Polo sobre o eixo</td>
+<td>contorno indentado (valor principal)</td>
+<td><span class="m">\int_0^\infty\frac{\sen x}{x}dx = \frac\pi2</span></td>
+</tr>
+<tr>
+<td>Somas de séries</td>
+<td><span class="m">\sum f(n)</span> = <span class="m">-</span> soma dos resíduos de <span class="m">\pi\cotg(\pi z)f(z)</span> nos polos de <span class="m">f</span></td>
+<td><span class="m">\sum_{n\ge1}\frac{1}{n^2} = \frac{\pi^2}{6}</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="analise-complexa-contagem-de-zeros"><span class="n">29.6</span><span>Contagem de zeros</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Princípio do argumento e teorema de Rouché</b></p>
+<p>Se <span class="m">f</span> é meromorfa dentro de <span class="m">\gamma</span>, sem zeros nem polos sobre ela: <span class="m">\dfrac{1}{2\pi i}\oint_\gamma\dfrac{f'(z)}{f(z)}\,dz = Z - P</span> (zeros menos polos, com multiplicidade), que é o número de voltas da curva <span class="m">f(\gamma)</span> em torno da origem. <strong>Rouché</strong>: se <span class="m">\abs{g} &lt; \abs f</span> sobre <span class="m">\gamma</span>, então <span class="m">f</span> e <span class="m">f + g</span> têm o mesmo número de zeros dentro de <span class="m">\gamma</span>. Ex.: <span class="m">z^5 + 3z + 1</span> tem exatamente um zero em <span class="m">\abs z &lt; 1</span> (compare com <span class="m">3z</span>).</p>
+</div>
+<p>Na engenharia de controle, o <strong>critério de Nyquist</strong> aplica o princípio do argumento para decidir a estabilidade de sistemas com realimentação.</p>
+</section><section class="sub"><h3 class="st" id="analise-complexa-transformacoes-conformes"><span class="n">29.7</span><span>Transformações conformes</span></h3>
+<p><strong>Transformações de Möbius</strong> <span class="m">w = \dfrac{az + b}{cz + d}</span> (<span class="m">ad - bc \ne 0</span>): bijeções da esfera de Riemann <span class="m">\C \cup \{\infty\}</span> que levam circunferências e retas em circunferências e retas e preservam a razão cruzada. Ficam determinadas pela imagem de três pontos. Ex.: <span class="m">w = \frac{z - i}{z + i}</span> leva o semiplano superior no disco unitário.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema da aplicação de Riemann</b></p>
+<p>Todo domínio simplesmente conexo do plano, diferente de <span class="m">\C</span>, pode ser levado bijetora e conformemente no disco unitário.</p>
+</div>
+<p>Aplicações: escoamentos ideais e o perfil de asa de <strong>Joukowski</strong> (<span class="m">w = z + \frac1z</span> leva circunferências em perfis aerodinâmicos), eletrostática e condução de calor em regiões planas (resolve-se num disco ou semiplano e transporta-se a solução).</p>
+</section><section class="sub"><h3 class="st" id="analise-complexa-a-funcao-zeta-de-riemann"><span class="n">29.8</span><span>A função zeta de Riemann</span></h3>
+<p><span class="m">\zeta(s) = \sum_{n\ge1}n^{-s}</span> para <span class="m">\operatorname{Re}s &gt; 1</span> se estende a uma função meromorfa em <span class="m">\C</span> com um único polo (simples, resíduo 1) em <span class="m">s = 1</span>, e satisfaz a <strong>equação funcional</strong>
+<span class="md">\zeta(s) = 2^s\pi^{s-1}\sen\!\left(\frac{\pi s}{2}\right)\Gamma(1 - s)\,\zeta(1 - s).</span>
+Tem <strong>zeros triviais</strong> em <span class="m">-2, -4, -6, \dots</span> e infinitos <strong>zeros não triviais</strong> na faixa crítica <span class="m">0 &lt; \operatorname{Re}s &lt; 1</span>; os primeiros estão em <span class="m">\frac12 \pm 14{,}1347\,i</span>, <span class="m">\frac12 \pm 21{,}0220\,i</span>, <span class="m">\frac12 \pm 25{,}0109\,i</span>. A <strong>hipótese de Riemann</strong> (1859) afirma que todos têm parte real <span class="m">\frac12</span>; trilhões de zeros foram conferidos um a um, e em novembro de 2026 o verificador Lean aceitou uma prova geral, feita com inteligência artificial (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">seção 42.7</a>). Valores: <span class="m">\zeta(0) = -\frac12</span>, <span class="m">\zeta(-1) = -\frac{1}{12}</span>, <span class="m">\zeta(2) = \frac{\pi^2}{6}</span>.</p>
+</section>

@@ -1,0 +1,62 @@
+/* Só na versão instalável: fontes próprias, bordas do iPhone, convite para instalar, ajustes e aviso de versão nova. */
+@font-face{font-family:"Hind";font-weight:400;font-style:normal;font-display:swap;src:url(../fontes/hind-400.woff2) format("woff2");unicode-range:U+20-FF,U+2013-2026,U+20AC,U+2212}
+@font-face{font-family:"Hind";font-weight:400;font-style:normal;font-display:swap;src:url(../fontes/hind-400-macron.woff2) format("woff2");unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B}
+@font-face{font-family:"Hind";font-weight:500;font-style:normal;font-display:swap;src:url(../fontes/hind-500.woff2) format("woff2");unicode-range:U+20-FF,U+2013-2026,U+20AC,U+2212}
+@font-face{font-family:"Hind";font-weight:500;font-style:normal;font-display:swap;src:url(../fontes/hind-500-macron.woff2) format("woff2");unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B}
+@font-face{font-family:"Hind";font-weight:600;font-style:normal;font-display:swap;src:url(../fontes/hind-600.woff2) format("woff2");unicode-range:U+20-FF,U+2013-2026,U+20AC,U+2212}
+@font-face{font-family:"Hind";font-weight:600;font-style:normal;font-display:swap;src:url(../fontes/hind-600-macron.woff2) format("woff2");unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B}
+@font-face{font-family:"Hind";font-weight:700;font-style:normal;font-display:swap;src:url(../fontes/hind-700.woff2) format("woff2");unicode-range:U+20-FF,U+2013-2026,U+20AC,U+2212}
+@font-face{font-family:"Hind";font-weight:700;font-style:normal;font-display:swap;src:url(../fontes/hind-700-macron.woff2) format("woff2");unicode-range:U+100-101,U+112-113,U+12A-12B,U+14C-14D,U+16A-16B}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;font-style:normal;font-display:swap;src:url(../fontes/zen-500.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-style:normal;font-display:swap;src:url(../fontes/zen-700.woff2) format("woff2")}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-style:normal;font-display:swap;src:url(../fontes/zen-900.woff2) format("woff2")}
+@font-face{font-family:"Klee One";font-weight:400;font-style:normal;font-display:swap;src:url(../fontes/klee-400.woff2) format("woff2")}
+@font-face{font-family:"DotGothic16";font-weight:400;font-style:normal;font-display:swap;src:url(../fontes/dot-400.woff2) format("woff2")}
+:root{--st:0px;--sb:env(safe-area-inset-bottom,0px);--lado:max(16px,4vw,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))}
+
+/* .app entra quando o guia abre pela Tela de Início, sem o navegador em volta */
+#cabeceira{display:none}
+.app{--st:env(safe-area-inset-top,0px);background:var(--papel);scroll-padding-top:calc(74px + var(--st));overscroll-behavior-y:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+ /* o iOS 26 abre a página uma barra de status mais curta que a tela (WebKit 301108); com esta altura ele acerta */
+ min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}
+.app body{padding-top:var(--st);-webkit-touch-callout:none}
+.app #cabeceira{display:block;position:fixed;inset:0 0 auto;height:var(--st);z-index:45;background:#c4000f;transition:background .25s}
+.app[data-linha=E] #cabeceira{background:#985800}.app[data-linha=G] #cabeceira{background:#00648f}.app[data-linha=V] #cabeceira{background:#006d38}.app[data-linha=C] #cabeceira{background:#754420}.app[data-linha=R] #cabeceira{background:#5b41a6}
+.app #topo{top:var(--st)}
+.app :is(.fixo,.busca){top:calc(58px + var(--st))}
+.app .lateral ul{top:calc(84px + var(--st))}
+.app #busca{inset:var(--st) 0 0;height:calc(100dvh - var(--st))}.app #busca::backdrop{background:#17191d}
+.app #folha{max-height:min(90dvh,calc(100dvh - var(--st) - 12px))}
+.app :is(#topo,#abas,.bt,.pilula,.ops button,.notas button,.peca,.kc,.treinos a,.fechar){-webkit-user-select:none;user-select:none}
+.app :is(.bt,.bt-topo,.pilula,.ouvir,.peca,.kc,.fechar,.ops button,.notas button,.treinos a,.proxima,#abas a):active:not(:disabled){opacity:.7}
+
+/* barra de baixo do iPhone */
+@media(max-width:899px){body{padding-bottom:calc(72px + max(5px,calc(var(--sb) - 10px)))}}
+#abas{padding-bottom:max(5px,calc(var(--sb) - 10px))}
+/* durante um treino, a barra sai e sobra tela; o X volta */
+@media(max-width:899px){body:has(#v-praticar:not([hidden]) .sessao){padding-bottom:var(--sb)}body:has(#v-praticar:not([hidden]) .sessao) #abas{display:none}}
+#aviso{bottom:calc(96px + var(--sb))}
+.retorno .bt{scroll-margin-bottom:calc(92px + var(--sb))}
+.fl-topo,.fl-corpo{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.fl-corpo{padding-bottom:calc(30px + var(--sb))}
+
+/* convite, no navegador */
+#convite{background:var(--campo);border-bottom:1px solid var(--regua);padding:20px var(--lado) 22px}
+.cv{display:grid;grid-template-columns:60px minmax(0,1fr);gap:0 16px;align-items:center;max-width:620px;margin:0 auto}
+.cv img{display:block;border-radius:14px;box-shadow:0 1px 5px #0004}
+.cv h2{font:700 22px/1.15 var(--f);text-wrap:balance}.cv h2+p{font:700 15px/1.9 var(--f-placa);color:var(--cinza)}
+.cv>:is(ol,p,.cv-b){grid-column:1/-1}
+.cv ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:n}
+.cv li{counter-increment:n;display:block;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--regua);line-height:1.4}
+.cv li::before{content:counter(n);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:4px solid var(--F);background:#fff;color:#111;font:700 14px/18px var(--f);text-align:center}
+.cv svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:var(--foco);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cv>.nota{margin-top:4px}.cv-b{display:flex;gap:8px;margin-top:14px}
+
+/* ajustes */
+.aj{border-top:1px solid var(--regua);margin-top:22px;padding-top:18px;scroll-margin-top:60px}
+.aj h3{font:700 19.9px/1.25 var(--f);margin:0 0 5px}.aj .nota+.pilulas,.aj .pilulas+.nota{margin-top:10px}
+.oculta{-webkit-text-security:disc}
+#nova{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(78px + max(5px,calc(var(--sb) - 10px)));max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:14px;background:var(--tinta);color:var(--papel);font-weight:600;line-height:1.3;box-shadow:0 6px 20px #0004}
+#nova:not([hidden])~#aviso,body:has(#nova:not([hidden]))>#aviso{bottom:calc(160px + var(--sb))}
+#nova .bt{flex:none;background:var(--papel);color:var(--tinta)}
+@media(min-width:900px){#nova{bottom:20px}#aviso{bottom:28px}}

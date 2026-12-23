@@ -1,0 +1,228 @@
+<div class="intro">
+<p>Otimizar é escolher o melhor entre muitas alternativas: menor custo, maior lucro, menor erro. A pesquisa operacional transformou isso em métodos (programação linear, inteira, dinâmica) usados em logística, finanças e aprendizado de máquina. A teoria dos jogos estuda o que acontece quando vários agentes otimizam ao mesmo tempo, cada um considerando a reação dos outros.</p>
+</div><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-formulacao-e-convexidade"><span class="n">35.1</span><span>Formulação e convexidade</span></h3>
+<p>Um problema de otimização: <span class="m">\min f(\mathbf x)</span> sujeito a <span class="m">g_i(\mathbf x) \le 0</span> e <span class="m">h_j(\mathbf x) = 0</span>. O conjunto que satisfaz as restrições é a <strong>região viável</strong>. Mínimo <strong>local</strong> (melhor que os vizinhos) × <strong>global</strong> (melhor de todos).</p>
+<div class="bx bx-def"><p class="bx-t"><b>Convexidade</b></p>
+<p>Um conjunto <span class="m">C</span> é <strong>convexo</strong> se contém o segmento entre quaisquer dois de seus pontos. Uma função <span class="m">f</span> é <strong>convexa</strong> se <span class="m">f(\lambda\mathbf x + (1 - \lambda)\mathbf y) \le \lambda f(\mathbf x) + (1 - \lambda)f(\mathbf y)</span> para <span class="m">\lambda \in [0, 1]</span>; para <span class="m">f</span> duas vezes derivável, equivale a <span class="m">f'' \ge 0</span> (hessiana semidefinida positiva).</p>
+</div>
+<p><strong>Por que convexidade importa</strong>: num problema convexo (função objetivo convexa, região viável convexa), <strong>todo mínimo local é global</strong>, e há algoritmos eficientes e confiáveis. Somas com pesos positivos, máximos e composições com funções afins preservam convexidade. Exemplos: normas, <span class="m">e^x</span>, <span class="m">x^2</span>, <span class="m">-\ln x</span>, <span class="m">\max(0, 1 - x)</span> (perda <em>hinge</em>), a log-verossimilhança negativa da regressão logística.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-otimizacao-sem-restricoes"><span class="n">35.2</span><span>Otimização sem restrições</span></h3>
+<p>Condições: <span class="m">\nabla f(\mathbf x^*) = \mathbf 0</span> (1ª ordem); hessiana semidefinida positiva (2ª ordem, necessária) ou definida positiva (suficiente para mínimo local estrito).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Atualização</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Descida de gradiente</td>
+<td><span class="m">\mathbf x_{k+1} = \mathbf x_k - \alpha\nabla f(\mathbf x_k)</span></td>
+<td>taxa <span class="m">O(1/k)</span> para convexa suave com passo <span class="m">1/L</span>; linear para fortemente convexa</td>
+</tr>
+<tr>
+<td>Busca linear (Armijo)</td>
+<td>reduz <span class="m">\alpha</span> até <span class="m">f</span> diminuir o suficiente</td>
+<td>evita passos grandes demais</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td><span class="m">\mathbf x_{k+1} = \mathbf x_k - H^{-1}\nabla f</span></td>
+<td>convergência quadrática perto do ótimo; caro em dimensão alta</td>
+</tr>
+<tr>
+<td>Quase-Newton (BFGS, L-BFGS)</td>
+<td>aproxima <span class="m">H^{-1}</span> com gradientes</td>
+<td>padrão para problemas suaves de porte médio</td>
+</tr>
+<tr>
+<td>Gradiente estocástico (SGD)</td>
+<td>usa o gradiente de um lote aleatório de dados</td>
+<td>base do treinamento de redes neurais</td>
+</tr>
+<tr>
+<td>Momento, Nesterov</td>
+<td>acumula a direção anterior</td>
+<td>acelera em vales estreitos</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td><span class="m">\mathbf m \leftarrow \beta_1\mathbf m + (1 - \beta_1)\mathbf g</span>, <span class="m">\ \mathbf v \leftarrow \beta_2\mathbf v + (1 - \beta_2)\mathbf g^2</span>, <span class="m">\ \mathbf x \leftarrow \mathbf x - \alpha\frac{\hat{\mathbf m}}{\sqrt{\hat{\mathbf v}} + \varepsilon}</span></td>
+<td>passo adaptativo por coordenada</td>
+</tr>
+<tr>
+<td>Sem derivadas (Nelder–Mead, busca padrão)</td>
+<td>compara valores de <span class="m">f</span></td>
+<td>para funções ruidosas ou caixa-preta</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-otimizacao-com-restricoes"><span class="n">35.3</span><span>Otimização com restrições</span></h3>
+<p>Igualdades: multiplicadores de Lagrange (Cálculo de Várias Variáveis). Desigualdades:</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Condições de Karush–Kuhn–Tucker (KKT)</b></p>
+<p>Num mínimo local <span class="m">\mathbf x^*</span> (sob uma condição de regularidade), existem <span class="m">\mu_i \ge 0</span> e <span class="m">\lambda_j</span> tais que:
+<span class="md">\nabla f + \sum\mu_i\nabla g_i + \sum\lambda_j\nabla h_j = \mathbf 0,\qquad g_i \le 0,\quad h_j = 0,\qquad \mu_i\,g_i = 0\ \ (\text{folga complementar}).</span>
+Em problemas convexos, as condições KKT também são suficientes.</p>
+</div>
+<p><strong>Dualidade</strong>: a função dual <span class="m">q(\boldsymbol\mu, \boldsymbol\lambda) = \inf_{\mathbf x}L(\mathbf x, \boldsymbol\mu, \boldsymbol\lambda)</span> dá cotas inferiores para o ótimo (<strong>dualidade fraca</strong>); em problemas convexos com ponto estritamente viável (condição de Slater) há <strong>dualidade forte</strong> (ótimos iguais). Métodos práticos: penalidades, barreiras logarítmicas (pontos interiores), lagrangiano aumentado, gradiente projetado.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-programacao-linear"><span class="n">35.4</span><span>Programação linear</span></h3>
+<p><span class="md">\max\ \mathbf c^T\mathbf x\quad\text{sujeito a}\quad A\mathbf x \le \mathbf b,\ \ \mathbf x \ge \mathbf 0.</span></p>
+<p>A região viável é um poliedro convexo e, se há ótimo, <strong>algum vértice é ótimo</strong>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Mix de produção</b></p>
+<p>Uma fábrica produz <span class="m">x</span> unidades de A (lucro R$ 40) e <span class="m">y</span> de B (lucro R$ 30). Mão de obra: <span class="m">x + y \le 40</span> horas; matéria-prima: <span class="m">2x + y \le 60</span> kg. Vértices da região viável: <span class="m">(0, 0)</span>, <span class="m">(30, 0)</span>, <span class="m">(20, 20)</span>, <span class="m">(0, 40)</span>, com lucros 0, 1 200, <strong>1 400</strong> e 1 200. Ótimo: 20 de cada, lucro R$ 1 400.</p>
+<p>O <strong>problema dual</strong> (<span class="m">\min 40u + 60v</span> com <span class="m">u + 2v \ge 40</span>, <span class="m">u + v \ge 30</span>, <span class="m">u, v \ge 0</span>) tem solução <span class="m">u = 20</span>, <span class="m">v = 10</span> e o mesmo valor, 1 400. Os valores duais são <strong>preços-sombra</strong>: uma hora a mais de mão de obra vale R$ 20, um quilo a mais de matéria-prima, R$ 10.</p>
+</div>
+<ul>
+<li><strong>Simplex</strong> (Dantzig, 1947): caminha de vértice em vértice melhorando o objetivo. Exponencial no pior caso (cubo de Klee–Minty), mas muito rápido na prática.</li>
+<li><strong>Pontos interiores</strong> (Karmarkar, 1984): atravessam o interior; tempo polinomial garantido (Khachiyan, 1979, provou que PL está em P com o método do elipsoide).</li>
+<li><strong>Teorema da dualidade</strong>: se o primal tem ótimo finito, o dual também, com o mesmo valor; e vale a folga complementar.</li>
+<li>Aplicações: dieta de custo mínimo, transporte, fluxos em redes, escalas, carteiras, mistura de combustíveis.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-programacao-inteira-combinatoria-e-dinamica"><span class="n">35.5</span><span>Programação inteira, combinatória e dinâmica</span></h3>
+<p>Exigir variáveis inteiras torna o problema NP-difícil em geral. Técnicas: <strong>branch and bound</strong> (dividir e limitar com relaxações lineares), <strong>planos de corte</strong>, heurísticas. Casos com estrutura especial são fáceis: o <strong>problema de designação</strong> (alocar <span class="m">n</span> tarefas a <span class="m">n</span> pessoas) é resolvido pelo algoritmo húngaro em <span class="m">O(n^3)</span>; transporte e fluxos têm soluções inteiras automaticamente (matrizes totalmente unimodulares).</p>
+<p><strong>Programação dinâmica</strong> (Bellman, 1950): um problema com <strong>subestrutura ótima</strong> e subproblemas repetidos é resolvido guardando as soluções dos subproblemas. <strong>Princípio da otimalidade</strong>: toda subpolítica de uma política ótima é ótima.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Recorrência</th>
+<th>Custo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mochila 0/1 (capacidade <span class="m">W</span>)</td>
+<td><span class="m">V(i, w) = \max\{V(i - 1, w),\ v_i + V(i - 1, w - w_i)\}</span></td>
+<td><span class="m">O(nW)</span> (pseudopolinomial)</td>
+</tr>
+<tr>
+<td>Distância de edição (Levenshtein)</td>
+<td><span class="m">D(i, j) = \min\{D(i - 1, j) + 1,\ D(i, j - 1) + 1,\ D(i - 1, j - 1) + [a_i \ne b_j]\}</span></td>
+<td><span class="m">O(mn)</span></td>
+</tr>
+<tr>
+<td>Maior subsequência comum</td>
+<td><span class="m">L(i, j) = L(i - 1, j - 1) + 1</span> se <span class="m">a_i = b_j</span>; senão <span class="m">\max\{L(i - 1, j), L(i, j - 1)\}</span></td>
+<td><span class="m">O(mn)</span> (base do <code>diff</code>)</td>
+</tr>
+<tr>
+<td>Menores caminhos</td>
+<td>Bellman–Ford, Floyd–Warshall</td>
+<td><span class="m">O(VE)</span>, <span class="m">O(V^3)</span></td>
+</tr>
+<tr>
+<td>Multiplicação de cadeia de matrizes</td>
+<td>melhor parentetização</td>
+<td><span class="m">O(n^3)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Meta-heurísticas</strong> para problemas difíceis: recozimento simulado (aceita pioras com probabilidade <span class="m">e^{-\Delta/T}</span>, com <span class="m">T</span> decrescente), algoritmos genéticos, busca tabu, colônia de formigas, enxame de partículas.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-calculo-das-variacoes"><span class="n">35.6</span><span>Cálculo das variações</span></h3>
+<p>Procura funções (não números) que tornam extrema uma integral <span class="m">J[y] = \int_a^b L(x, y, y')\,dx</span>. A condição necessária é a <strong>equação de Euler–Lagrange</strong>:
+<span class="md">\frac{\partial L}{\partial y} - \frac{d}{dx}\frac{\partial L}{\partial y'} = 0.</span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Solução</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menor caminho entre dois pontos do plano</td>
+<td>segmento de reta</td>
+</tr>
+<tr>
+<td>Braquistócrona (descida mais rápida sob gravidade, Johann Bernoulli, 1696)</td>
+<td>arco de cicloide</td>
+</tr>
+<tr>
+<td>Corrente suspensa (energia potencial mínima)</td>
+<td>catenária</td>
+</tr>
+<tr>
+<td>Superfície de revolução de área mínima</td>
+<td>catenoide</td>
+</tr>
+<tr>
+<td>Isoperimétrico (área máxima com perímetro dado)</td>
+<td>círculo</td>
+</tr>
+<tr>
+<td>Mecânica: princípio de Hamilton <span class="m">\delta\int(T - V)\,dt = 0</span></td>
+<td>equações de Newton–Lagrange</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-teoria-dos-jogos"><span class="n">35.7</span><span>Teoria dos jogos</span></h3>
+<p>Um jogo tem <strong>jogadores</strong>, <strong>estratégias</strong> e <strong>ganhos</strong> (<em>payoffs</em>). Uma estratégia é <strong>dominante</strong> se é a melhor qualquer que seja a escolha dos outros.</p>
+<div class="bx bx-def"><p class="bx-t"><b>Equilíbrio de Nash</b></p>
+<p>Um perfil de estratégias em que nenhum jogador ganha ao mudar sozinho de estratégia. <strong>Teorema de Nash (1950)</strong>: todo jogo finito tem pelo menos um equilíbrio, possivelmente em <strong>estratégias mistas</strong> (sorteadas com certas probabilidades).</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Dilema do prisioneiro (anos de prisão: menos é melhor)</b></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>B fica calado</th>
+<th>B confessa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A fica calado</strong></td>
+<td>1 ano, 1 ano</td>
+<td>10 anos, 0</td>
+</tr>
+<tr>
+<td><strong>A confessa</strong></td>
+<td>0, 10 anos</td>
+<td>5 anos, 5 anos</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confessar é dominante para cada um, e o equilíbrio de Nash é (confessa, confessa), com 5 anos para cada, embora ambos calados ficassem melhor (1 ano). O interesse individual leva a um resultado coletivamente pior; é o modelo de corridas armamentistas, cartéis e problemas ambientais.</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Jogo</th>
+<th>Estrutura</th>
+<th>Equilíbrios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Par ou ímpar / moedas</td>
+<td>soma zero, sem equilíbrio puro</td>
+<td>misto: cada opção com probabilidade <span class="m">\frac12</span></td>
+</tr>
+<tr>
+<td>Batalha dos sexos</td>
+<td>coordenação com preferências opostas</td>
+<td>dois puros e um misto</td>
+</tr>
+<tr>
+<td>Caça ao veado</td>
+<td>coordenação com risco</td>
+<td>dois puros (seguro × ambicioso)</td>
+</tr>
+<tr>
+<td>Galinha (<em>chicken</em>)</td>
+<td>anticoordenação</td>
+<td>dois puros e um misto</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Jogos de soma zero e teorema minimax</strong> (von Neumann, 1928): <span class="m">\max_x\min_y x^TAy = \min_y\max_x x^TAy</span>; existe valor do jogo e estratégias ótimas, calculáveis por programação linear.</li>
+<li><strong>Jogos repetidos</strong>: cooperar pode ser equilíbrio; nos torneios de Axelrod (1980), a estratégia "olho por olho" (<em>tit for tat</em>: começa cooperando e repete o último lance do adversário) teve ótimo desempenho.</li>
+<li><strong>Jogos sequenciais</strong>: resolvidos por indução retroativa (equilíbrio perfeito em subjogos). <strong>Teorema de Zermelo</strong>: no xadrez, ou as brancas forçam vitória, ou as pretas forçam vitória, ou ambos forçam empate (não se sabe qual).</li>
+<li><strong>Leilões</strong>: no leilão de segundo preço (Vickrey), dar o lance igual ao próprio valor é estratégia dominante; sob hipóteses padrão, os formatos usuais rendem a mesma receita esperada (equivalência de receita). Leilões de anúncios na internet e de espectro de telefonia usam variantes desses desenhos.</li>
+<li><strong>Jogos cooperativos</strong>: o <strong>valor de Shapley</strong> reparte o ganho de uma coalizão pela contribuição marginal média: <span class="m">\phi_i = \sum_{S\subseteq N\setminus\{i\}}\frac{\abs S!\,(n - \abs S - 1)!}{n!}\left[v(S \cup \{i\}) - v(S)\right]</span>. É usado até para explicar previsões de modelos de aprendizado de máquina (SHAP).</li>
+<li><strong>Escolha social</strong>: o <strong>paradoxo de Condorcet</strong> mostra que preferências coletivas por maioria podem ser cíclicas (A vence B, B vence C, C vence A); o <strong>teorema de Arrow</strong> (1951) mostra que nenhum sistema de votação por ordenações com três ou mais candidatos satisfaz simultaneamente um pequeno conjunto de critérios razoáveis (unanimidade, independência de alternativas irrelevantes e ausência de ditador).</li>
+</ul>
+</section>

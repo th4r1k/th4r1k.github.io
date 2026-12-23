@@ -1,0 +1,229 @@
+<div class="intro">
+<p>O mundo tem mais de uma dimensão: temperatura depende de posição e tempo, lucro de vários preços, campos elétricos de três coordenadas. Este capítulo estende derivadas e integrais a funções de várias variáveis e a campos vetoriais, culminando nos teoremas de Green, Stokes e Gauss, que sustentam o eletromagnetismo e a mecânica dos fluidos.</p>
+</div><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-funcoes-de-varias-variaveis"><span class="n">25.1</span><span>Funções de várias variáveis</span></h3>
+<p><span class="m">f\colon D \subseteq \R^n \to \R</span>. Para <span class="m">z = f(x, y)</span>, o <strong>gráfico</strong> é uma superfície em <span class="m">\R^3</span> e as <strong>curvas de nível</strong> <span class="m">f(x, y) = k</span> formam um "mapa topográfico" (isotermas, isóbaras). Para <span class="m">w = f(x, y, z)</span> há <strong>superfícies de nível</strong>.</p>
+<p><strong>Limites</strong>: <span class="m">\lim_{(x,y)\to(a,b)}f = L</span> exige que <span class="m">f</span> se aproxime de <span class="m">L</span> por <strong>todos</strong> os caminhos. Se dois caminhos dão valores diferentes, o limite não existe.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Limite que não existe</b></p>
+<p><span class="m">f(x, y) = \dfrac{xy}{x^2 + y^2}</span>: ao longo de <span class="m">y = mx</span>, <span class="m">f = \dfrac{m}{1 + m^2}</span>, que depende de <span class="m">m</span>. Logo não há limite em <span class="m">(0, 0)</span>. Já <span class="m">\dfrac{x^2y}{x^2 + y^2} \to 0</span>, pois <span class="m">\left\lvert\dfrac{x^2y}{x^2 + y^2}\right\rvert \le \abs y</span> (use polares ou confronto).</p>
+</div>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-derivadas-parciais-gradiente-e-diferenciabilidade"><span class="n">25.2</span><span>Derivadas parciais, gradiente e diferenciabilidade</span></h3>
+<p><span class="md">f_x = \frac{\partial f}{\partial x} = \lim_{h\to0}\frac{f(x + h, y) - f(x, y)}{h}\quad(\text{derive em } x \text{ tratando } y \text{ como constante}).</span></p>
+<p><strong>Teorema de Schwarz (Clairaut)</strong>: se as derivadas mistas são contínuas, <span class="m">f_{xy} = f_{yx}</span>.</p>
+<p><span class="m">f</span> é <strong>diferenciável</strong> em <span class="m">\mathbf a</span> se <span class="m">f(\mathbf a + \mathbf h) = f(\mathbf a) + \nabla f(\mathbf a)\cdot\mathbf h + o(\norm{\mathbf h})</span>. Parciais contínuas garantem diferenciabilidade; só a existência das parciais <strong>não</strong> garante (nem continuidade).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Conceito</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradiente</td>
+<td><span class="m">\nabla f = \left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z}\right)</span></td>
+</tr>
+<tr>
+<td>Diferencial total</td>
+<td><span class="m">df = f_x\,dx + f_y\,dy + f_z\,dz</span></td>
+</tr>
+<tr>
+<td>Plano tangente a <span class="m">z = f(x, y)</span> em <span class="m">(x_0, y_0)</span></td>
+<td><span class="m">z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)</span></td>
+</tr>
+<tr>
+<td>Plano tangente à superfície <span class="m">F(x, y, z) = 0</span></td>
+<td><span class="m">\nabla F(P_0)\cdot(P - P_0) = 0</span></td>
+</tr>
+<tr>
+<td>Derivada direcional (direção unitária <span class="m">\mathbf u</span>)</td>
+<td><span class="m">D_{\mathbf u}f = \nabla f\cdot\mathbf u</span></td>
+</tr>
+<tr>
+<td>Taxa máxima de crescimento</td>
+<td><span class="m">\norm{\nabla f}</span>, na direção de <span class="m">\nabla f</span></td>
+</tr>
+<tr>
+<td>Derivação implícita (<span class="m">F(x, y) = 0</span>)</td>
+<td><span class="m">\dfrac{dy}{dx} = -\dfrac{F_x}{F_y}</span>; com <span class="m">F(x, y, z) = 0</span>: <span class="m">\dfrac{\partial z}{\partial x} = -\dfrac{F_x}{F_z}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>O gradiente é <strong>perpendicular às curvas (superfícies) de nível</strong> e aponta para onde <span class="m">f</span> cresce mais depressa; por isso a descida de gradiente anda na direção <span class="m">-\nabla f</span>.</p>
+<p><strong>Regra da cadeia</strong>: se <span class="m">z = f(x, y)</span> com <span class="m">x = x(s, t)</span> e <span class="m">y = y(s, t)</span>:
+<span class="md">\frac{\partial z}{\partial s} = \frac{\partial z}{\partial x}\frac{\partial x}{\partial s} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial s}.</span>
+Em geral, a matriz jacobiana da composta é o produto das jacobianas: <span class="m">J_{g\circ f}(\mathbf a) = J_g(f(\mathbf a))\,J_f(\mathbf a)</span>. A <strong>matriz jacobiana</strong> de <span class="m">F\colon\R^n \to \R^m</span> tem entradas <span class="m">\frac{\partial F_i}{\partial x_j}</span>; o <strong>jacobiano</strong> (determinante, quando <span class="m">m = n</span>) mede a dilatação local de volume.</p>
+<p><strong>Taylor de 2ª ordem</strong>: <span class="m">f(\mathbf a + \mathbf h) \approx f(\mathbf a) + \nabla f(\mathbf a)\cdot\mathbf h + \frac12\mathbf h^TH(\mathbf a)\mathbf h</span>, onde <span class="m">H = \left(\frac{\partial^2 f}{\partial x_i\partial x_j}\right)</span> é a <strong>matriz hessiana</strong>.</p>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-maximos-minimos-e-multiplicadores-de-lagrange"><span class="n">25.3</span><span>Máximos, mínimos e multiplicadores de Lagrange</span></h3>
+<p>Pontos críticos: <span class="m">\nabla f = \mathbf 0</span> (ou gradiente inexistente). <strong>Teste da segunda derivada</strong> (duas variáveis), com <span class="m">D = f_{xx}f_{yy} - f_{xy}^2</span> no ponto crítico:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condição</th>
+<th>Conclusão</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">D &gt; 0</span> e <span class="m">f_{xx} &gt; 0</span></td>
+<td>mínimo local</td>
+</tr>
+<tr>
+<td><span class="m">D &gt; 0</span> e <span class="m">f_{xx} &lt; 0</span></td>
+<td>máximo local</td>
+</tr>
+<tr>
+<td><span class="m">D &lt; 0</span></td>
+<td>ponto de sela</td>
+</tr>
+<tr>
+<td><span class="m">D = 0</span></td>
+<td>inconclusivo</td>
+</tr>
+</tbody>
+</table></div>
+<p>Em <span class="m">n</span> variáveis: hessiana positiva definida ⇒ mínimo; negativa definida ⇒ máximo; indefinida ⇒ sela. Numa região <strong>fechada e limitada</strong>, <span class="m">f</span> contínua atinge máximo e mínimo absolutos: compare os pontos críticos interiores com os extremos na fronteira.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Multiplicadores de Lagrange</b></p>
+<p>Os extremos de <span class="m">f</span> sujeitos a <span class="m">g = c</span> (com <span class="m">\nabla g \ne \mathbf 0</span>) ocorrem onde
+<span class="md">\nabla f = \lambda\,\nabla g,\qquad g = c.</span>
+Com dois vínculos: <span class="m">\nabla f = \lambda\nabla g + \mu\nabla h</span>. Geometricamente, a curva de nível de <span class="m">f</span> tangencia o vínculo. O multiplicador <span class="m">\lambda</span> é a taxa de variação do valor ótimo em relação a <span class="m">c</span> (o "preço sombra").</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Exemplo</b></p>
+<p>Maximizar <span class="m">xy</span> com <span class="m">x + y = 10</span>: <span class="m">(y, x) = \lambda(1, 1)</span> dá <span class="m">x = y = 5</span> e máximo <span class="m">25</span>. Entre as caixas de área total fixa, a de volume máximo é o cubo; entre os retângulos inscritos numa elipse, o de maior área tem lados <span class="m">a\sqrt2</span> e <span class="m">b\sqrt2</span> (área <span class="m">2ab</span>).</p>
+</div>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-integrais-multiplas"><span class="n">25.4</span><span>Integrais múltiplas</span></h3>
+<p><strong>Fubini</strong>: em um retângulo, <span class="m">\iint_R f\,dA = \int_a^b\!\int_c^d f(x, y)\,dy\,dx = \int_c^d\!\int_a^b f(x, y)\,dx\,dy</span>. Em regiões gerais, descreva-a como <span class="m">a \le x \le b</span>, <span class="m">g_1(x) \le y \le g_2(x)</span> (ou o contrário); trocar a ordem de integração pode transformar uma integral impossível em fácil.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Coordenadas</th>
+<th>Elemento de área / volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cartesianas</td>
+<td><span class="m">dA = dx\,dy</span>; <span class="m">\ dV = dx\,dy\,dz</span></td>
+</tr>
+<tr>
+<td>Polares</td>
+<td><span class="m">dA = r\,dr\,d\theta</span></td>
+</tr>
+<tr>
+<td>Cilíndricas</td>
+<td><span class="m">dV = r\,dr\,d\theta\,dz</span></td>
+</tr>
+<tr>
+<td>Esféricas (<span class="m">\varphi</span> a partir do eixo <span class="m">z</span>)</td>
+<td><span class="m">dV = \rho^2\sen\varphi\,d\rho\,d\varphi\,d\theta</span></td>
+</tr>
+<tr>
+<td>Mudança geral <span class="m">(u, v) \mapsto (x, y)</span></td>
+<td><span class="m">dA = \left\lvert\dfrac{\partial(x, y)}{\partial(u, v)}\right\rvert du\,dv</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>A integral de Gauss em polares</b></p>
+<p><span class="m">\left(\int_{-\infty}^{\infty}e^{-x^2}dx\right)^2 = \iint_{\R^2}e^{-(x^2 + y^2)}dA = \int_0^{2\pi}\!\!\int_0^\infty e^{-r^2}r\,dr\,d\theta = 2\pi\cdot\frac12 = \pi</span>, logo <span class="m">\int_{-\infty}^{\infty}e^{-x^2}dx = \sqrt\pi</span>.</p>
+</div>
+<p>Aplicações: área <span class="m">\iint_D dA</span>; volume sob <span class="m">z = f</span>: <span class="m">\iint f\,dA</span>; massa <span class="m">\iint\rho\,dA</span>; centro de massa <span class="m">\bar x = \frac1M\iint x\rho\,dA</span>; momento de inércia <span class="m">I_z = \iint(x^2 + y^2)\rho\,dA</span>; probabilidade conjunta; valor médio <span class="m">\frac{1}{\text{área}}\iint f\,dA</span>. Volume da bola em esféricas: <span class="m">\int_0^{2\pi}\!\int_0^\pi\!\int_0^R\rho^2\sen\varphi\,d\rho\,d\varphi\,d\theta = \frac43\pi R^3</span>.</p>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-campos-vetoriais-e-operadores-diferenciais"><span class="n">25.5</span><span>Campos vetoriais e operadores diferenciais</span></h3>
+<p>Um <strong>campo vetorial</strong> associa um vetor a cada ponto: <span class="m">\mathbf F = (P, Q, R)</span>. Com o operador "nabla" <span class="m">\nabla = \left(\frac{\partial}{\partial x}, \frac{\partial}{\partial y}, \frac{\partial}{\partial z}\right)</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operador</th>
+<th>Definição</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradiente</td>
+<td><span class="m">\nabla f</span></td>
+<td>direção de maior crescimento de um escalar</td>
+</tr>
+<tr>
+<td>Divergente</td>
+<td><span class="m">\Div\mathbf F = \nabla\cdot\mathbf F = P_x + Q_y + R_z</span></td>
+<td>fonte (<span class="m">&gt; 0</span>) ou sumidouro (<span class="m">&lt; 0</span>) por unidade de volume</td>
+</tr>
+<tr>
+<td>Rotacional</td>
+<td><span class="m">\rot\mathbf F = \nabla\times\mathbf F = (R_y - Q_z,\ P_z - R_x,\ Q_x - P_y)</span></td>
+<td>rotação local (circulação por unidade de área)</td>
+</tr>
+<tr>
+<td>Laplaciano</td>
+<td><span class="m">\nabla^2 f = \Delta f = f_{xx} + f_{yy} + f_{zz}</span></td>
+<td>desvio do valor médio na vizinhança; <span class="m">\Delta f = 0</span>: função harmônica</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-prop"><p class="bx-t"><b>Identidades vetoriais</b></p>
+<ul>
+<li><span class="m">\nabla\times(\nabla f) = \mathbf 0</span> (gradientes não giram) e <span class="m">\nabla\cdot(\nabla\times\mathbf F) = 0</span> (rotacionais não têm fonte).</li>
+<li><span class="m">\nabla\cdot(f\mathbf F) = f\,\nabla\cdot\mathbf F + \mathbf F\cdot\nabla f</span>; <span class="m">\quad \nabla\times(f\mathbf F) = f\,\nabla\times\mathbf F + \nabla f\times\mathbf F</span>.</li>
+<li><span class="m">\nabla\cdot(\mathbf F\times\mathbf G) = \mathbf G\cdot(\nabla\times\mathbf F) - \mathbf F\cdot(\nabla\times\mathbf G)</span>.</li>
+<li><span class="m">\nabla\times(\nabla\times\mathbf F) = \nabla(\nabla\cdot\mathbf F) - \nabla^2\mathbf F</span>.</li>
+<li><span class="m">\nabla(fg) = f\nabla g + g\nabla f</span>; <span class="m">\quad \nabla^2(fg) = f\nabla^2 g + 2\nabla f\cdot\nabla g + g\nabla^2 f</span>.</li>
+</ul>
+</div>
+<p><strong>Em coordenadas curvilíneas</strong> (cilíndricas <span class="m">(r, \theta, z)</span>; esféricas <span class="m">(\rho, \varphi, \theta)</span> com <span class="m">\varphi</span> polar):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Cilíndricas</th>
+<th>Esféricas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\nabla f</span></td>
+<td><span class="m">f_r\,\hat{\mathbf r} + \frac1r f_\theta\,\hat{\boldsymbol\theta} + f_z\,\hat{\mathbf z}</span></td>
+<td><span class="m">f_\rho\,\hat{\boldsymbol\rho} + \frac1\rho f_\varphi\,\hat{\boldsymbol\varphi} + \frac{1}{\rho\sen\varphi}f_\theta\,\hat{\boldsymbol\theta}</span></td>
+</tr>
+<tr>
+<td><span class="m">\nabla\cdot\mathbf F</span></td>
+<td><span class="m">\frac1r\partial_r(rF_r) + \frac1r\partial_\theta F_\theta + \partial_z F_z</span></td>
+<td><span class="m">\frac{1}{\rho^2}\partial_\rho(\rho^2F_\rho) + \frac{1}{\rho\sen\varphi}\partial_\varphi(\sen\varphi\,F_\varphi) + \frac{1}{\rho\sen\varphi}\partial_\theta F_\theta</span></td>
+</tr>
+<tr>
+<td><span class="m">\nabla^2 f</span></td>
+<td><span class="m">\frac1r\partial_r(rf_r) + \frac{1}{r^2}f_{\theta\theta} + f_{zz}</span></td>
+<td><span class="m">\frac{1}{\rho^2}\partial_\rho(\rho^2f_\rho) + \frac{1}{\rho^2\sen\varphi}\partial_\varphi(\sen\varphi\,f_\varphi) + \frac{1}{\rho^2\sen^2\varphi}f_{\theta\theta}</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-integrais-de-linha-e-campos-conservativos"><span class="n">25.6</span><span>Integrais de linha e campos conservativos</span></h3>
+<p>Para uma curva <span class="m">C</span> parametrizada por <span class="m">\mathbf r(t)</span>, <span class="m">a \le t \le b</span>:</p>
+<p><span class="md">\int_C f\,ds = \int_a^b f(\mathbf r(t))\,\norm{\mathbf r'(t)}\,dt,\qquad \int_C\mathbf F\cdot d\mathbf r = \int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt = \int_C P\,dx + Q\,dy + R\,dz.</span></p>
+<p>A segunda é o <strong>trabalho</strong> de <span class="m">\mathbf F</span> ao longo de <span class="m">C</span> (depende da orientação; a primeira não).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Campos conservativos</b></p>
+<p>São equivalentes, num domínio conexo: (i) <span class="m">\mathbf F = \nabla\varphi</span> para algum potencial <span class="m">\varphi</span>; (ii) <span class="m">\int_C\mathbf F\cdot d\mathbf r</span> só depende das extremidades; (iii) <span class="m">\oint_C\mathbf F\cdot d\mathbf r = 0</span> em toda curva fechada. Nesse caso, <span class="m">\int_C\nabla\varphi\cdot d\mathbf r = \varphi(B) - \varphi(A)</span> (teorema fundamental das integrais de linha). Se o domínio é <strong>simplesmente conexo</strong>, basta testar <span class="m">\rot\mathbf F = \mathbf 0</span> (no plano: <span class="m">Q_x = P_y</span>).</p>
+</div>
+<p>Contraexemplo clássico: <span class="m">\mathbf F = \left(\frac{-y}{x^2 + y^2}, \frac{x}{x^2 + y^2}\right)</span> tem rotacional nulo em <span class="m">\R^2\setminus\{0\}</span>, mas <span class="m">\oint = 2\pi</span> em torno da origem: o domínio tem um "buraco".</p>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-integrais-de-superficie"><span class="n">25.7</span><span>Integrais de superfície</span></h3>
+<p>Superfície parametrizada <span class="m">\mathbf r(u, v)</span>: elemento de área <span class="m">dS = \norm{\mathbf r_u\times\mathbf r_v}\,du\,dv</span> e normal <span class="m">\mathbf n = \frac{\mathbf r_u\times\mathbf r_v}{\norm{\mathbf r_u\times\mathbf r_v}}</span>. Para o gráfico <span class="m">z = g(x, y)</span>: <span class="m">dS = \sqrt{1 + g_x^2 + g_y^2}\,dA</span>.</p>
+<p><span class="md">\text{Área} = \iint_S dS,\qquad \text{Fluxo} = \iint_S\mathbf F\cdot\mathbf n\,dS\quad(\text{quanto de } \mathbf F \text{ atravessa } S).</span></p>
+</section><section class="sub"><h3 class="st" id="calculo-de-varias-variaveis-e-calculo-vetorial-teoremas-de-green-stokes-e-gauss"><span class="n">25.8</span><span>Teoremas de Green, Stokes e Gauss</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Green (no plano)</b></p>
+<p>Para uma região <span class="m">D</span> com fronteira <span class="m">C</span> percorrida no sentido anti-horário:
+<span class="md">\oint_C P\,dx + Q\,dy = \iint_D\left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dA.</span>
+Consequência: área de <span class="m">D = \frac12\oint_C(x\,dy - y\,dx)</span> (princípio do planímetro e da fórmula do cadarço).</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Stokes</b></p>
+<p>Para uma superfície orientada <span class="m">S</span> com bordo <span class="m">C</span> (orientado pela regra da mão direita):
+<span class="md">\oint_C\mathbf F\cdot d\mathbf r = \iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS.</span>
+A circulação ao longo do bordo é o fluxo do rotacional.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema da divergência (Gauss–Ostrogradsky)</b></p>
+<p>Para uma região sólida <span class="m">E</span> com fronteira fechada <span class="m">S</span> e normal exterior:
+<span class="md">\oiint_S\mathbf F\cdot\mathbf n\,dS = \iiint_E\nabla\cdot\mathbf F\,dV.</span>
+O fluxo que sai é a soma das fontes internas.</p>
+</div>
+<p>Os três (e o teorema fundamental do cálculo) são casos do <strong>teorema de Stokes generalizado</strong> para formas diferenciais: <span class="m">\int_{\partial M}\omega = \int_M d\omega</span>.</p>
+<p><strong>Equações de Maxwell</strong> (forma diferencial; no vácuo com cargas <span class="m">\rho</span> e correntes <span class="m">\mathbf J</span>):
+<span class="md">\nabla\cdot\mathbf E = \frac{\rho}{\varepsilon_0},\qquad \nabla\cdot\mathbf B = 0,\qquad \nabla\times\mathbf E = -\frac{\partial\mathbf B}{\partial t},\qquad \nabla\times\mathbf B = \mu_0\mathbf J + \mu_0\varepsilon_0\frac{\partial\mathbf E}{\partial t}.</span>
+Pelos teoremas de Gauss e Stokes, cada uma equivale a uma lei integral (lei de Gauss, ausência de monopolos magnéticos, lei de Faraday, lei de Ampère–Maxwell). A <strong>equação de continuidade</strong> <span class="m">\frac{\partial\rho}{\partial t} + \nabla\cdot\mathbf J = 0</span> expressa a conservação de carga (ou de massa, em fluidos).</p>
+</section>

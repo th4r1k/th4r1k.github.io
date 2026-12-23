@@ -1,0 +1,42 @@
+/* Só na versão instalável: fontes próprias, bordas do iPhone, convite para instalar, ajustes e aviso de versão nova. */
+@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/libre-caslon-display-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Libre Caslon Display";font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/libre-caslon-display-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-greek-opsz-normal.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-greek-opsz-italic.woff2) format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-latin-ext-opsz-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Source Serif 4";font-style:italic;font-weight:200 900;font-display:swap;src:url(../fontes/source-serif-4-latin-opsz-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+/* .app entra quando o Compêndio abre pela Tela de Início, sem o navegador em volta */
+#cabeceira{display:none}
+.app{background:var(--papel);overscroll-behavior-y:none;touch-action:manipulation;
+ /* o iOS 26 abre a página uma barra de status mais curta que a tela (WebKit 301108); com esta altura ele acerta */
+ min-height:min(100lvh,calc(100% + var(--st)))}
+.app body{-webkit-touch-callout:none}
+/* o relógio do iPhone é branco: a faixa preta fica atrás dele nos dois temas */
+.app #cabeceira{display:block;position:fixed;inset:0 0 auto;height:var(--st);z-index:45;background:light-dark(#161514,#131417)}
+.app :is(#topo,#abas,.bt,.pi,.modo,.hab,.cartao,.tec button,.pontos button,.ferr a){-webkit-user-select:none;user-select:none}
+.app :is(.bt,.pi,.modo,.ic,.cartao,#abas a,.ferr a,.cartaz):active:not(:disabled){opacity:.72}
+.app dialog.folha{max-height:min(88dvh,calc(100dvh - var(--st) - 12px))}
+@media(max-width:999px){.app #abas{padding-bottom:max(0px,calc(env(safe-area-inset-bottom,0px) - 12px))}}
+
+/* convite, no navegador */
+#convite{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 16px;align-items:center;margin-block:8px 0;padding:20px var(--g) 22px;background:var(--suave)}
+#convite img{display:block;border-radius:15px;box-shadow:0 1px 5px #0004}
+#convite h2{font-size:27px}
+#convite>:is(ol,p,.cvb){grid-column:1/-1}
+#convite ol{list-style:none;margin:14px 0 0;padding:0;counter-reset:n}
+#convite li{counter-increment:n;position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--fio);line-height:1.4}
+#convite li::before{content:counter(n);position:absolute;left:0;top:10px;width:26px;height:26px;background:var(--cb);color:#fff;font:650 15px/26px var(--ser);text-align:center}
+#convite li:nth-child(2)::before{background:var(--cr)}#convite li:nth-child(3)::before{background:var(--cy);color:#161514}
+#convite li svg{width:21px;height:21px;vertical-align:-4px;fill:none;stroke:var(--blu);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#convite>p{margin-top:12px}.cvb,.linhab{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+/* ajustes e versão nova */
+.linhab+.nota{margin-top:10px}
+#nova{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(var(--barra) + 14px + env(safe-area-inset-bottom,0px));max-width:460px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 8px 8px 16px;border-radius:3px;background:var(--tinta);color:var(--papel);font-weight:600;line-height:1.3;box-shadow:0 6px 20px #0004}
+#nova .bt{flex:none;background:var(--papel);color:var(--tinta);border-color:var(--papel)}
+body:has(#nova:not([hidden]))>#aviso{bottom:calc(var(--barra) + 92px + env(safe-area-inset-bottom,0px))}
+/* no meio de um exercício o aviso cobriria o teclado: espera sair dele */
+body.foco #nova{display:none}

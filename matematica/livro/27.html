@@ -1,0 +1,246 @@
+<div class="intro">
+<p>Fourier (1807) afirmou que qualquer função periódica é soma de senos e cossenos. A ideia revolucionou a matemática (forçou a definição rigorosa de função, de integral e de convergência) e a engenharia: áudio, imagem, telecomunicações, ressonância magnética e compressão de dados vivem no "domínio da frequência". Ela também resolve as equações diferenciais parciais clássicas da física.</p>
+</div><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-series-de-fourier"><span class="n">27.1</span><span>Séries de Fourier</span></h3>
+<p>Para <span class="m">f</span> de período <span class="m">2L</span>:
+<span class="md">f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L}\right),</span>
+<span class="md">a_n = \frac1L\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,dx,\qquad b_n = \frac1L\int_{-L}^{L}f(x)\sen\frac{n\pi x}{L}\,dx.</span></p>
+<p>Os coeficientes saem da <strong>ortogonalidade</strong>: <span class="m">\int_{-L}^{L}\cos\frac{m\pi x}{L}\cos\frac{n\pi x}{L}dx = 0</span> para <span class="m">m \ne n</span>, e assim por diante. <strong>Forma complexa</strong>: <span class="m">f(x) \sim \sum_{n\in\Z}c_ne^{in\pi x/L}</span>, com <span class="m">c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx</span>.</p>
+<ul>
+<li><span class="m">f</span> <strong>par</strong> ⇒ só cossenos (<span class="m">b_n = 0</span>); <span class="m">f</span> <strong>ímpar</strong> ⇒ só senos (<span class="m">a_n = 0</span>). Uma função em <span class="m">[0, L]</span> pode ser estendida como par (série de cossenos) ou ímpar (série de senos).</li>
+<li><strong>Convergência (Dirichlet)</strong>: se <span class="m">f</span> é seccionalmente suave, a série converge para <span class="m">f(x)</span> onde <span class="m">f</span> é contínua e para a <strong>média</strong> <span class="m">\frac{f(x^-) + f(x^+)}{2}</span> nos saltos.</li>
+<li><strong>Fenômeno de Gibbs</strong>: perto de um salto, as somas parciais ultrapassam o valor em cerca de 9 % do salto, por mais termos que se usem.</li>
+<li>Quanto mais suave <span class="m">f</span>, mais rápido os coeficientes decaem (<span class="m">f</span> com saltos: <span class="m">\sim 1/n</span>; contínua com derivada com saltos: <span class="m">\sim 1/n^2</span>).</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Identidade de Parseval</b></p>
+<p>Para período <span class="m">2\pi</span>: <span class="m">\displaystyle\frac1\pi\int_{-\pi}^{\pi}f(x)^2dx = \frac{a_0^2}{2} + \sum_{n\ge1}(a_n^2 + b_n^2)</span>. A energia do sinal é a soma das energias das harmônicas.</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função em <span class="m">(-\pi, \pi)</span>, estendida com período <span class="m">2\pi</span></th>
+<th>Série de Fourier</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Onda quadrada (<span class="m">-1</span> em <span class="m">(-\pi, 0)</span>, <span class="m">1</span> em <span class="m">(0, \pi)</span>)</td>
+<td><span class="m">\dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\sen(2k - 1)x}{2k - 1}</span></td>
+</tr>
+<tr>
+<td>Dente de serra <span class="m">f(x) = x</span></td>
+<td><span class="m">2\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}\sen nx}{n}</span></td>
+</tr>
+<tr>
+<td>Onda triangular <span class="m">f(x) = \abs x</span></td>
+<td><span class="m">\dfrac\pi2 - \dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\cos(2k - 1)x}{(2k - 1)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">f(x) = x^2</span></td>
+<td><span class="m">\dfrac{\pi^2}{3} + 4\displaystyle\sum_{n\ge1}\frac{(-1)^n\cos nx}{n^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Em <span class="m">x = \pi</span>, a última dá <span class="m">\pi^2 = \frac{\pi^2}{3} + 4\sum\frac{1}{n^2}</span>, isto é, <span class="m">\sum\frac1{n^2} = \frac{\pi^2}{6}</span>; Parseval aplicado a <span class="m">f(x) = x</span> dá <span class="m">\sum\frac{1}{n^2}</span> de novo, e aplicado a <span class="m">x^2</span>, <span class="m">\sum\frac{1}{n^4} = \frac{\pi^4}{90}</span>. Em <span class="m">x = \frac\pi2</span>, a onda quadrada dá a série de Leibniz <span class="m">1 - \frac13 + \frac15 - \cdots = \frac\pi4</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-transformada-de-fourier"><span class="n">27.2</span><span>Transformada de Fourier</span></h3>
+<p>Para funções não periódicas em <span class="m">\R</span> (convenção com frequência ordinária <span class="m">\xi</span>):
+<span class="md">\hat f(\xi) = \int_{-\infty}^{\infty}f(x)\,e^{-2\pi ix\xi}\,dx,\qquad f(x) = \int_{-\infty}^{\infty}\hat f(\xi)\,e^{2\pi ix\xi}\,d\xi.</span></p>
+<p>(Outra convenção comum, com frequência angular <span class="m">\omega</span>: <span class="m">\hat f(\omega) = \int f(x)e^{-i\omega x}dx</span> e <span class="m">f(x) = \frac{1}{2\pi}\int\hat f(\omega)e^{i\omega x}d\omega</span>.)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th><span class="m">f(x)</span></th>
+<th><span class="m">\hat f(\xi)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearidade</td>
+<td><span class="m">af + bg</span></td>
+<td><span class="m">a\hat f + b\hat g</span></td>
+</tr>
+<tr>
+<td>Translação</td>
+<td><span class="m">f(x - x_0)</span></td>
+<td><span class="m">e^{-2\pi ix_0\xi}\hat f(\xi)</span></td>
+</tr>
+<tr>
+<td>Modulação</td>
+<td><span class="m">e^{2\pi i\xi_0x}f(x)</span></td>
+<td><span class="m">\hat f(\xi - \xi_0)</span></td>
+</tr>
+<tr>
+<td>Escala</td>
+<td><span class="m">f(ax)</span></td>
+<td><span class="m">\frac{1}{\abs a}\hat f\!\left(\frac\xi a\right)</span></td>
+</tr>
+<tr>
+<td>Derivada</td>
+<td><span class="m">f'(x)</span></td>
+<td><span class="m">2\pi i\xi\,\hat f(\xi)</span></td>
+</tr>
+<tr>
+<td>Multiplicação por <span class="m">x</span></td>
+<td><span class="m">x\,f(x)</span></td>
+<td><span class="m">\frac{i}{2\pi}\hat f'(\xi)</span></td>
+</tr>
+<tr>
+<td>Convolução</td>
+<td><span class="m">(f * g)(x) = \int f(y)g(x - y)\,dy</span></td>
+<td><span class="m">\hat f(\xi)\,\hat g(\xi)</span></td>
+</tr>
+<tr>
+<td>Produto</td>
+<td><span class="m">f\,g</span></td>
+<td><span class="m">\hat f * \hat g</span></td>
+</tr>
+<tr>
+<td>Plancherel</td>
+<td><span class="m">\int\abs f^2</span></td>
+<td><span class="m">= \int\abs{\hat f}^2</span></td>
+</tr>
+<tr>
+<td>Gaussiana</td>
+<td><span class="m">e^{-\pi x^2}</span></td>
+<td><span class="m">e^{-\pi\xi^2}</span> (é sua própria transformada)</td>
+</tr>
+<tr>
+<td>Retângulo <span class="m">\mathbf 1_{\abs x &lt; 1/2}</span></td>
+<td></td>
+<td><span class="m">\operatorname{sinc}\xi = \dfrac{\sen\pi\xi}{\pi\xi}</span></td>
+</tr>
+<tr>
+<td>Exponencial bilateral</td>
+<td><span class="m">e^{-a\abs x}</span></td>
+<td><span class="m">\dfrac{2a}{a^2 + 4\pi^2\xi^2}</span></td>
+</tr>
+<tr>
+<td>Impulso</td>
+<td><span class="m">\delta(x)</span></td>
+<td><span class="m">1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Princípio da incerteza</strong>: uma função e sua transformada não podem ser ambas muito concentradas: <span class="m">\sigma_x\,\sigma_\xi \ge \frac{1}{4\pi}</span> (igualdade para gaussianas). Em mecânica quântica, é a desigualdade de Heisenberg <span class="m">\Delta x\,\Delta p \ge \frac\hbar2</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-transformada-discreta-e-fft"><span class="n">27.3</span><span>Transformada discreta e FFT</span></h3>
+<p>Para <span class="m">N</span> amostras <span class="m">x_0, \dots, x_{N-1}</span>:
+<span class="md">X_k = \sum_{n=0}^{N-1}x_n\,e^{-2\pi ikn/N},\qquad x_n = \frac1N\sum_{k=0}^{N-1}X_k\,e^{2\pi ikn/N}.</span></p>
+<p>O cálculo direto custa <span class="m">O(N^2)</span>; a <strong>transformada rápida de Fourier</strong> (FFT, Cooley–Tukey, 1965, com raízes em Gauss) custa <span class="m">O(N\log N)</span>, explorando a fatoração de <span class="m">N</span>. Usos: espectros de áudio, filtros, convoluções e multiplicação de inteiros enormes (algoritmo de Schönhage–Strassen), resolução de EDPs, processamento de imagens. A compressão JPEG usa a transformada discreta de cossenos (DCT) em blocos <span class="m">8 \times 8</span>; MP3 usa uma DCT modificada.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema da amostragem (Nyquist–Shannon)</b></p>
+<p>Um sinal sem componentes acima da frequência <span class="m">f_{\max}</span> é reconstruído exatamente a partir de amostras tomadas a uma taxa maior que <span class="m">2f_{\max}</span>. Abaixo disso ocorre <em>aliasing</em> (frequências altas se disfarçam de baixas). Por isso o CD de áudio usa 44,1 kHz para cobrir a audição humana até cerca de 20 kHz.</p>
+</div>
+<p><strong>Ondaletas</strong> (<em>wavelets</em>) localizam ao mesmo tempo no tempo e na frequência; são usadas no JPEG 2000 e na análise de sinais não estacionários.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-equacoes-diferenciais-parciais"><span class="n">27.4</span><span>Equações diferenciais parciais</span></h3>
+<p>Uma EDP de 2ª ordem linear em duas variáveis <span class="m">Au_{xx} + Bu_{xy} + Cu_{yy} + \cdots = 0</span> é classificada pelo discriminante:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">B^2 - 4AC</span></th>
+<th>Tipo</th>
+<th>Protótipo</th>
+<th>Fenômeno</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">&lt; 0</span></td>
+<td>elíptica</td>
+<td>Laplace <span class="m">u_{xx} + u_{yy} = 0</span></td>
+<td>equilíbrio, potencial</td>
+</tr>
+<tr>
+<td><span class="m">= 0</span></td>
+<td>parabólica</td>
+<td>calor <span class="m">u_t = k\,u_{xx}</span></td>
+<td>difusão</td>
+</tr>
+<tr>
+<td><span class="m">&gt; 0</span></td>
+<td>hiperbólica</td>
+<td>onda <span class="m">u_{tt} = c^2u_{xx}</span></td>
+<td>propagação</td>
+</tr>
+</tbody>
+</table></div>
+<p>Condições de contorno: <strong>Dirichlet</strong> (valor de <span class="m">u</span> na fronteira), <strong>Neumann</strong> (derivada normal), <strong>Robin</strong> (combinação). Um problema é <strong>bem posto</strong> (Hadamard) se tem solução, ela é única e depende continuamente dos dados.</p>
+<h4>Separação de variáveis</h4>
+<p>Procura-se <span class="m">u(x, t) = X(x)T(t)</span>; a EDP se separa em duas EDOs ligadas por uma constante, e as condições de contorno escolhem os autovalores. A solução geral é uma série de Fourier.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Equação do calor numa barra</b></p>
+<p><span class="m">u_t = k\,u_{xx}</span>, <span class="m">0 &lt; x &lt; L</span>, extremidades a zero grau (<span class="m">u(0, t) = u(L, t) = 0</span>), temperatura inicial <span class="m">u(x, 0) = f(x)</span>:
+<span class="md">u(x, t) = \sum_{n\ge1}b_n\,e^{-k(n\pi/L)^2t}\sen\frac{n\pi x}{L},\qquad b_n = \frac2L\int_0^L f(x)\sen\frac{n\pi x}{L}\,dx.</span>
+As harmônicas altas decaem muito mais depressa: o calor "suaviza" o perfil.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Corda vibrante</b></p>
+<p><span class="m">u_{tt} = c^2u_{xx}</span> com extremidades fixas: <span class="m">u = \sum_{n\ge1}\left(A_n\cos\frac{n\pi ct}{L} + B_n\sen\frac{n\pi ct}{L}\right)\sen\frac{n\pi x}{L}</span>. As frequências <span class="m">f_n = \frac{nc}{2L}</span> são os harmônicos da corda (a série harmônica da música).</p>
+</div>
+<p><strong>Solução de d'Alembert</strong> (corda infinita, <span class="m">u(x, 0) = f</span>, <span class="m">u_t(x, 0) = g</span>):
+<span class="md">u(x, t) = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,ds:</span>
+duas ondas viajando em sentidos opostos com velocidade <span class="m">c</span>.</p>
+<p><strong>Calor na reta</strong>: a solução é a convolução do dado inicial com o <strong>núcleo do calor</strong> <span class="m">\Phi(x, t) = \frac{1}{\sqrt{4\pi kt}}e^{-x^2/(4kt)}</span> (uma gaussiana que se alarga), e o calor se propaga com velocidade infinita.</p>
+<p><strong>Laplace no disco</strong> de raio <span class="m">R</span> com <span class="m">u = f</span> na borda (fórmula integral de Poisson):
+<span class="md">u(r, \theta) = \frac{1}{2\pi}\int_0^{2\pi}\frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta - \phi) + r^2}\,f(\phi)\,d\phi.</span></p>
+<p><strong>Funções harmônicas</strong> (<span class="m">\nabla^2u = 0</span>) têm a <strong>propriedade do valor médio</strong> (o valor no centro é a média numa esfera), satisfazem o <strong>princípio do máximo</strong> (máximo e mínimo na fronteira) e, se limitadas em todo <span class="m">\R^n</span>, são constantes (Liouville).</p>
+<h4>Outras EDPs importantes</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Equação</th>
+<th>Forma</th>
+<th>Onde aparece</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transporte</td>
+<td><span class="m">u_t + c\,u_x = 0</span>, solução <span class="m">f(x - ct)</span></td>
+<td>advecção</td>
+</tr>
+<tr>
+<td>Poisson</td>
+<td><span class="m">\nabla^2u = f</span></td>
+<td>gravitação, eletrostática</td>
+</tr>
+<tr>
+<td>Helmholtz</td>
+<td><span class="m">\nabla^2u + k^2u = 0</span></td>
+<td>ondas em frequência fixa, acústica</td>
+</tr>
+<tr>
+<td>Schrödinger</td>
+<td><span class="m">i\hbar\,\psi_t = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi</span></td>
+<td>mecânica quântica</td>
+</tr>
+<tr>
+<td>Burgers</td>
+<td><span class="m">u_t + u\,u_x = \nu\,u_{xx}</span></td>
+<td>ondas de choque, tráfego</td>
+</tr>
+<tr>
+<td>Korteweg–de Vries</td>
+<td><span class="m">u_t + 6u\,u_x + u_{xxx} = 0</span></td>
+<td>sólitons</td>
+</tr>
+<tr>
+<td>Navier–Stokes</td>
+<td><span class="m">\rho(\mathbf u_t + \mathbf u\cdot\nabla\mathbf u) = -\nabla p + \mu\nabla^2\mathbf u + \mathbf f</span>, <span class="m">\ \nabla\cdot\mathbf u = 0</span></td>
+<td>fluidos; a regularidade global em 3D, sem força externa, é um Problema do Milênio em aberto (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">seção 42.7</a>)</td>
+</tr>
+<tr>
+<td>Black–Scholes</td>
+<td><span class="m">V_t + \frac12\sigma^2S^2V_{SS} + rSV_S - rV = 0</span></td>
+<td>preço de opções</td>
+</tr>
+<tr>
+<td>Eikonal</td>
+<td><span class="m">\abs{\nabla u} = 1</span></td>
+<td>óptica geométrica, distâncias</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Métodos numéricos para EDPs</h4>
+<ul>
+<li><strong>Diferenças finitas</strong>: troca derivadas por quocientes, como <span class="m">u_{xx} \approx \frac{u_{i+1} - 2u_i + u_{i-1}}{\Delta x^2}</span>. O esquema explícito para o calor é estável se <span class="m">\frac{k\,\Delta t}{\Delta x^2} \le \frac12</span>; para a onda, vale a condição CFL <span class="m">\frac{c\,\Delta t}{\Delta x} \le 1</span>.</li>
+<li><strong>Elementos finitos</strong>: formulação fraca (variacional) e malhas adaptadas à geometria; padrão em engenharia estrutural.</li>
+<li><strong>Volumes finitos</strong> (conservação, fluidos) e <strong>métodos espectrais</strong> (alta precisão com Fourier ou Chebyshev).</li>
+</ul>
+</section>

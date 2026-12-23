@@ -1,0 +1,262 @@
+<div class="intro">
+<p>A análise numérica cria e estuda algoritmos que produzem respostas aproximadas, com erro controlado, para problemas que não têm solução fechada ou que são grandes demais para resolver à mão: raízes de equações, integrais, sistemas com milhões de incógnitas, equações diferenciais. Sua preocupação central é o erro: de onde vem, como se propaga e como mantê-lo pequeno.</p>
+</div><section class="sub"><h3 class="st" id="analise-numerica-erros-e-aritmetica-de-ponto-flutuante"><span class="n">34.1</span><span>Erros e aritmética de ponto flutuante</span></h3>
+<p>Erro <strong>absoluto</strong> <span class="m">\abs{x - \tilde x}</span> e <strong>relativo</strong> <span class="m">\frac{\abs{x - \tilde x}}{\abs x}</span>. Fontes: modelagem, dados medidos, <strong>truncamento</strong> (cortar uma série ou um processo infinito) e <strong>arredondamento</strong> (representação finita).</p>
+<p><strong>IEEE 754</strong> representa <span class="m">x = (-1)^s \cdot 1{,}f \cdot 2^{e - \text{viés}}</span> em binário:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formato</th>
+<th>Bits (sinal / expoente / fração)</th>
+<th>Épsilon de máquina</th>
+<th>Maior valor</th>
+<th>Dígitos decimais</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float32</code> (precisão simples)</td>
+<td>1 / 8 / 23</td>
+<td><span class="m">2^{-23} \approx 1{,}19 \times 10^{-7}</span></td>
+<td><span class="m">\approx 3{,}40 \times 10^{38}</span></td>
+<td><span class="m">\approx 7</span></td>
+</tr>
+<tr>
+<td><code>float64</code> (dupla)</td>
+<td>1 / 11 / 52</td>
+<td><span class="m">2^{-52} \approx 2{,}22 \times 10^{-16}</span></td>
+<td><span class="m">\approx 1{,}80 \times 10^{308}</span></td>
+<td><span class="m">\approx 15</span> a <span class="m">17</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Valores especiais: <span class="m">\pm0</span>, <span class="m">\pm\infty</span>, NaN ("não é número", diferente de si mesmo) e subnormais (perto de zero).</li>
+<li>Inteiros são exatos em <code>float64</code> até <span class="m">2^{53} = 9\,007\,199\,254\,740\,992</span> (por isso <code>Number.MAX_SAFE_INTEGER</code> em JavaScript é <span class="m">2^{53} - 1</span>); para dinheiro, use inteiros em centavos ou decimais exatos.</li>
+<li><span class="m">0{,}1 + 0{,}2 = 0{,}300\,000\,000\,000\,000\,04</span> em <code>float64</code>: compare números reais com tolerância, nunca com <code>==</code>.</li>
+<li>A soma de ponto flutuante não é associativa; a ordem das parcelas muda o resultado. A <strong>soma compensada de Kahan</strong> reduz o erro acumulado.</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Cancelamento catastrófico</b></p>
+<p>Subtrair números quase iguais destrói dígitos significativos. Ex.: <span class="m">\sqrt{x + 1} - \sqrt x</span> para <span class="m">x = 10^{12}</span> perde quase tudo; reescreva como <span class="m">\frac{1}{\sqrt{x + 1} + \sqrt x}</span>. Do mesmo modo, <span class="m">1 - \cos x</span> para <span class="m">x</span> pequeno deve ser calculado como <span class="m">2\sen^2\frac x2</span>, e <span class="m">e^x - 1</span> com a função <code>expm1</code>.</p>
+</div>
+<p><strong>Condicionamento</strong> é a sensibilidade do <strong>problema</strong> aos dados (número de condição); <strong>estabilidade</strong> é a do <strong>algoritmo</strong> aos arredondamentos. Um algoritmo estável num problema mal condicionado ainda dá resultado ruim; o polinômio de Wilkinson <span class="m">\prod_{k=1}^{20}(x - k)</span> tem raízes que mudam drasticamente com perturbações de <span class="m">10^{-10}</span> num coeficiente.</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-raizes-de-equacoes"><span class="n">34.2</span><span>Raízes de equações <span class="m">f(x) = 0</span></span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Iteração</th>
+<th>Convergência</th>
+<th>Observações</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bissecção</td>
+<td>ponto médio do intervalo com troca de sinal</td>
+<td>linear (erro <span class="m">\le \frac{b - a}{2^{n+1}}</span>)</td>
+<td>sempre converge; lento e seguro</td>
+</tr>
+<tr>
+<td>Falsa posição</td>
+<td>interseção da secante com o eixo, mantendo a troca de sinal</td>
+<td>linear (superlinear em variantes)</td>
+<td></td>
+</tr>
+<tr>
+<td>Ponto fixo</td>
+<td><span class="m">x_{n+1} = g(x_n)</span></td>
+<td>linear se <span class="m">\abs{g'(r)} &lt; 1</span></td>
+<td>converge se <span class="m">g</span> é contração</td>
+</tr>
+<tr>
+<td>Newton–Raphson</td>
+<td><span class="m">x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}</span></td>
+<td>quadrática (raiz simples)</td>
+<td>precisa de <span class="m">f'</span> e bom chute inicial; linear em raízes múltiplas</td>
+</tr>
+<tr>
+<td>Secante</td>
+<td><span class="m">x_{n+1} = x_n - f(x_n)\dfrac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}</span></td>
+<td>ordem <span class="m">\varphi \approx 1{,}618</span></td>
+<td>não precisa de derivada</td>
+</tr>
+<tr>
+<td>Brent</td>
+<td>combina bissecção, secante e interpolação quadrática inversa</td>
+<td>robusta e rápida</td>
+<td>padrão em bibliotecas (<code>brentq</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Raízes de polinômios: autovalores da <strong>matriz companheira</strong> (é o que <code>numpy.roots</code> faz). Sistemas não lineares <span class="m">\mathbf F(\mathbf x) = \mathbf 0</span>: Newton multidimensional <span class="m">\mathbf x_{n+1} = \mathbf x_n - J(\mathbf x_n)^{-1}\mathbf F(\mathbf x_n)</span> (resolvendo um sistema linear a cada passo, sem inverter <span class="m">J</span>).</p>
+<pre><code class="language-python">def newton(f, df, x, tol=1e-12, maxit=50):
+for _ in range(maxit):
+dx = f(x) / df(x)
+x -= dx
+if abs(dx) &lt; tol * max(1.0, abs(x)):
+return x
+raise RuntimeError("não convergiu")
+def bisseccao(f, a, b, tol=1e-12):
+fa = f(a)
+while b - a &gt; tol:
+m = (a + b) / 2
+if fa * f(m) &lt;= 0:
+b = m
+else:
+a, fa = m, f(m)
+return (a + b) / 2
+# raiz de x^3 - 2x - 5 (o exemplo histórico de Newton): 2,0945514815...
+print(newton(lambda x: x**3 - 2*x - 5, lambda x: 3*x**2 - 2, 2.0))
+</code></pre>
+</section><section class="sub"><h3 class="st" id="analise-numerica-interpolacao"><span class="n">34.3</span><span>Interpolação</span></h3>
+<p>Por <span class="m">n + 1</span> pontos <span class="m">(x_i, y_i)</span> com abscissas distintas passa um único polinômio de grau <span class="m">\le n</span>.</p>
+<ul>
+<li><strong>Lagrange</strong>: <span class="m">p(x) = \sum_{i=0}^{n}y_i\,\ell_i(x)</span>, com <span class="m">\ell_i(x) = \prod_{j\ne i}\dfrac{x - x_j}{x_i - x_j}</span>.</li>
+<li><strong>Newton</strong> (diferenças divididas): <span class="m">p(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \cdots</span>, com <span class="m">f[x_i, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}</span>. Acrescentar um ponto só acrescenta um termo.</li>
+<li><strong>Erro</strong>: <span class="m">f(x) - p(x) = \dfrac{f^{(n+1)}(\xi)}{(n + 1)!}\prod_{i=0}^{n}(x - x_i)</span>.</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Fenômeno de Runge</b></p>
+<p>Interpolar <span class="m">\frac{1}{1 + 25x^2}</span> em pontos igualmente espaçados de <span class="m">[-1, 1]</span> com grau alto produz oscilações enormes nas bordas. Soluções: usar os <strong>nós de Chebyshev</strong> <span class="m">x_k = \cos\frac{(2k + 1)\pi}{2(n + 1)}</span> ou interpolar por partes.</p>
+</div>
+<p><strong>Splines cúbicos</strong>: polinômios cúbicos por trecho com primeira e segunda derivadas contínuas nos nós (natural: <span class="m">s'' = 0</span> nas pontas). São a "régua flexível" dos desenhistas e a base das curvas de Bézier e B-splines em design e fontes tipográficas.</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-derivacao-numerica"><span class="n">34.4</span><span>Derivação numérica</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Fórmula</th>
+<th>Erro de truncamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Progressiva: <span class="m">\dfrac{f(x + h) - f(x)}{h}</span></td>
+<td><span class="m">O(h)</span></td>
+</tr>
+<tr>
+<td>Centrada: <span class="m">\dfrac{f(x + h) - f(x - h)}{2h}</span></td>
+<td><span class="m">O(h^2)</span></td>
+</tr>
+<tr>
+<td>Segunda derivada: <span class="m">\dfrac{f(x + h) - 2f(x) + f(x - h)}{h^2}</span></td>
+<td><span class="m">O(h^2)</span></td>
+</tr>
+<tr>
+<td>Cinco pontos: <span class="m">\dfrac{-f(x + 2h) + 8f(x + h) - 8f(x - h) + f(x - 2h)}{12h}</span></td>
+<td><span class="m">O(h^4)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Diminuir <span class="m">h</span> reduz o truncamento mas aumenta o arredondamento: em <code>float64</code>, o melhor <span class="m">h</span> é cerca de <span class="m">\sqrt\varepsilon \approx 10^{-8}</span> (progressiva) ou <span class="m">\varepsilon^{1/3} \approx 10^{-5}</span> (centrada). A <strong>extrapolação de Richardson</strong> combina passos <span class="m">h</span> e <span class="m">h/2</span> para cancelar o termo dominante do erro. A <strong>diferenciação automática</strong> (regra da cadeia aplicada ao código) dá derivadas exatas até o arredondamento, e é o motor do treinamento de redes neurais (<em>backpropagation</em>).</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-integracao-numerica-quadratura"><span class="n">34.5</span><span>Integração numérica (quadratura)</span></h3>
+<p>Com <span class="m">n</span> subintervalos de largura <span class="m">h = \frac{b - a}{n}</span> e <span class="m">f_i = f(a + ih)</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Fórmula</th>
+<th>Erro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ponto médio</td>
+<td><span class="m">h\sum f\!\left(a + (i - \tfrac12)h\right)</span></td>
+<td><span class="m">\frac{(b - a)h^2}{24}f''(\xi)</span></td>
+</tr>
+<tr>
+<td>Trapézios</td>
+<td><span class="m">\frac h2\left[f_0 + 2f_1 + 2f_2 + \cdots + 2f_{n-1} + f_n\right]</span></td>
+<td><span class="m">-\frac{(b - a)h^2}{12}f''(\xi)</span></td>
+</tr>
+<tr>
+<td>Simpson 1/3 (<span class="m">n</span> par)</td>
+<td><span class="m">\frac h3\left[f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots + 4f_{n-1} + f_n\right]</span></td>
+<td><span class="m">-\frac{(b - a)h^4}{180}f^{(4)}(\xi)</span></td>
+</tr>
+<tr>
+<td>Simpson 3/8 (cada 3 subintervalos)</td>
+<td><span class="m">\frac{3h}{8}\left[f_0 + 3f_1 + 3f_2 + f_3\right]</span></td>
+<td><span class="m">O(h^4)</span></td>
+</tr>
+<tr>
+<td>Gauss–Legendre, 2 pontos em <span class="m">[-1, 1]</span></td>
+<td><span class="m">f\!\left(-\tfrac{1}{\sqrt3}\right) + f\!\left(\tfrac{1}{\sqrt3}\right)</span></td>
+<td>exata até grau 3</td>
+</tr>
+<tr>
+<td>Gauss–Legendre, 3 pontos</td>
+<td><span class="m">\frac59f\!\left(-\sqrt{\tfrac35}\right) + \frac89f(0) + \frac59f\!\left(\sqrt{\tfrac35}\right)</span></td>
+<td>exata até grau 5</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>A quadratura de Gauss com <span class="m">n</span> pontos é exata para polinômios de grau até <span class="m">2n - 1</span> (o máximo possível). Mude de intervalo com <span class="m">x = \frac{a + b}{2} + \frac{b - a}{2}t</span>.</li>
+<li><strong>Romberg</strong>: trapézios com Richardson sucessivo. <strong>Adaptativa</strong>: refina só onde o integrando varia muito.</li>
+<li><strong>Monte Carlo</strong>: média de <span class="m">f</span> em pontos aleatórios, com erro <span class="m">\sim\sigma/\sqrt N</span> <strong>independente da dimensão</strong>; é o método para integrais em muitas dimensões (finanças, física estatística, renderização de imagens). Quase-Monte Carlo (sequências de baixa discrepância, como Sobol) converge mais rápido.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-numerica-sistemas-lineares"><span class="n">34.6</span><span>Sistemas lineares</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Método</th>
+<th>Tipo</th>
+<th>Custo (matriz <span class="m">n \times n</span> densa)</th>
+<th>Quando usar</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eliminação de Gauss com pivotamento parcial (LU)</td>
+<td>direto</td>
+<td><span class="m">\approx\frac23n^3</span></td>
+<td>sistemas gerais de porte moderado</td>
+</tr>
+<tr>
+<td>Cholesky</td>
+<td>direto</td>
+<td><span class="m">\approx\frac13n^3</span></td>
+<td>simétricas positivas definidas</td>
+</tr>
+<tr>
+<td>QR</td>
+<td>direto</td>
+<td><span class="m">\approx\frac43n^3</span></td>
+<td>mínimos quadrados</td>
+</tr>
+<tr>
+<td>Jacobi, Gauss–Seidel, SOR</td>
+<td>iterativo</td>
+<td><span class="m">O(n^2)</span> por iteração (menos se esparsa)</td>
+<td>grandes e esparsas, diagonal dominante</td>
+</tr>
+<tr>
+<td>Gradientes conjugados</td>
+<td>iterativo (Krylov)</td>
+<td><span class="m">O(\text{não nulos})</span> por iteração</td>
+<td>simétricas positivas definidas grandes</td>
+</tr>
+<tr>
+<td>GMRES, BiCGSTAB</td>
+<td>iterativo (Krylov)</td>
+<td>idem</td>
+<td>não simétricas grandes</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Pivotamento parcial</strong> (trocar para usar o maior pivô da coluna) é indispensável para estabilidade.</li>
+<li>Nunca calcule <span class="m">A^{-1}</span> para resolver <span class="m">A\mathbf x = \mathbf b</span>: fatorar e resolver é mais barato e mais preciso.</li>
+<li>Jacobi: <span class="m">x_i^{(k+1)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j\ne i}a_{ij}x_j^{(k)}\right)</span>; Gauss–Seidel usa os valores novos assim que disponíveis. Convergem se <span class="m">A</span> é <strong>estritamente diagonal dominante</strong>.</li>
+<li><strong>Precondicionamento</strong> (resolver <span class="m">M^{-1}A\mathbf x = M^{-1}\mathbf b</span> com <span class="m">M \approx A</span> fácil de inverter) acelera os métodos iterativos.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-numerica-autovalores-numericos"><span class="n">34.7</span><span>Autovalores numéricos</span></h3>
+<ul>
+<li><strong>Método da potência</strong>: <span class="m">\mathbf x_{k+1} = \frac{A\mathbf x_k}{\norm{A\mathbf x_k}}</span> converge para o autovetor do autovalor dominante, à taxa <span class="m">\abs{\lambda_2/\lambda_1}</span>; o <strong>quociente de Rayleigh</strong> <span class="m">\frac{\mathbf x^TA\mathbf x}{\mathbf x^T\mathbf x}</span> estima o autovalor. É o algoritmo original do PageRank.</li>
+<li><strong>Potência inversa com deslocamento</strong>: aplicar a potência a <span class="m">(A - \mu I)^{-1}</span> acha o autovalor mais próximo de <span class="m">\mu</span>.</li>
+<li><strong>Algoritmo QR</strong> (Francis, 1961): <span class="m">A_k = Q_kR_k</span>, <span class="m">A_{k+1} = R_kQ_k</span>, com redução prévia a Hessenberg e deslocamentos; é o método padrão para matrizes densas (LAPACK).</li>
+<li><strong>Lanczos e Arnoldi</strong>: poucos autovalores de matrizes enormes e esparsas.</li>
+</ul>
+<p>Bibliotecas de referência: BLAS e LAPACK (álgebra linear), FFTW (Fourier), e seus invólucros em NumPy/SciPy, MATLAB, Julia e R. Para EDOs numéricas, veja o capítulo de equações diferenciais.</p>
+</section>

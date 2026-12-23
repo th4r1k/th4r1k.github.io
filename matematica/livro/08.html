@@ -1,0 +1,365 @@
+<div class="intro">
+<p>Sequências organizam valores em ordem; progressões aritméticas e geométricas são os dois modelos mais simples de crescimento (somar sempre o mesmo valor, multiplicar sempre pelo mesmo fator). A matemática financeira é, em grande parte, a aplicação das progressões geométricas ao dinheiro no tempo.</p>
+</div><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-sequencias"><span class="n">8.1</span><span>Sequências</span></h3>
+<p>Uma <strong>sequência</strong> (sucessão) é uma função <span class="m">a\colon \N^* \to \R</span>, escrita <span class="m">(a_1, a_2, a_3, \dots)</span> ou <span class="m">(a_n)</span>. Pode ser dada por <strong>termo geral</strong> (<span class="m">a_n = n^2</span>) ou por <strong>recorrência</strong> (<span class="m">a_1 = 1</span>, <span class="m">a_{n+1} = 2a_n + 1</span>, que dá <span class="m">a_n = 2^n - 1</span>). Ela é <strong>crescente</strong> se <span class="m">a_{n+1} &gt; a_n</span>, <strong>decrescente</strong> se <span class="m">a_{n+1} &lt; a_n</span>, <strong>limitada</strong> se <span class="m">\abs{a_n} \le M</span> para todo <span class="m">n</span>. Convergência e limites estão no capítulo de séries.</p>
+<p><strong>Diferenças finitas</strong>: <span class="m">\Delta a_n = a_{n+1} - a_n</span>. Se as diferenças de ordem <span class="m">k</span> são constantes, o termo geral é polinômio de grau <span class="m">k</span> em <span class="m">n</span> (uma PA tem <span class="m">\Delta</span> constante; uma "PA de 2ª ordem", como <span class="m">1, 3, 6, 10, 15</span>, tem <span class="m">\Delta^2</span> constante e termo geral quadrático).</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-progressao-aritmetica-pa"><span class="n">8.2</span><span>Progressão aritmética (PA)</span></h3>
+<p>Cada termo é o anterior mais uma constante <span class="m">r</span> (a <strong>razão</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termo geral</td>
+<td><span class="m">a_n = a_1 + (n - 1)r = a_k + (n - k)r</span></td>
+</tr>
+<tr>
+<td>Soma dos <span class="m">n</span> primeiros</td>
+<td><span class="m">S_n = \dfrac{(a_1 + a_n)\,n}{2} = n a_1 + \dfrac{n(n-1)}{2}r</span></td>
+</tr>
+<tr>
+<td>Termo médio</td>
+<td><span class="m">a_k = \dfrac{a_{k-1} + a_{k+1}}{2}</span> (média aritmética dos vizinhos)</td>
+</tr>
+<tr>
+<td>Termos equidistantes dos extremos</td>
+<td><span class="m">a_1 + a_n = a_2 + a_{n-1} = \cdots</span></td>
+</tr>
+<tr>
+<td>Três termos em PA</td>
+<td><span class="m">x - r,\ x,\ x + r</span></td>
+</tr>
+<tr>
+<td>Interpolar <span class="m">k</span> meios entre <span class="m">a</span> e <span class="m">b</span></td>
+<td><span class="m">r = \dfrac{b - a}{k + 1}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="m">r &gt; 0</span>: crescente; <span class="m">r &lt; 0</span>: decrescente; <span class="m">r = 0</span>: constante. A soma de Gauss: <span class="m">1 + 2 + \cdots + 100 = \frac{101 \cdot 100}{2} = 5050</span>.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-progressao-geometrica-pg"><span class="n">8.3</span><span>Progressão geométrica (PG)</span></h3>
+<p>Cada termo é o anterior vezes uma constante <span class="m">q</span> (a <strong>razão</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Termo geral</td>
+<td><span class="m">a_n = a_1\,q^{n-1} = a_k\,q^{n-k}</span></td>
+</tr>
+<tr>
+<td>Soma dos <span class="m">n</span> primeiros (<span class="m">q \ne 1</span>)</td>
+<td><span class="m">S_n = a_1\,\dfrac{q^n - 1}{q - 1} = \dfrac{a_n q - a_1}{q - 1}</span></td>
+</tr>
+<tr>
+<td>Soma infinita (<span class="m">\abs q &lt; 1</span>)</td>
+<td><span class="m">S_\infty = \dfrac{a_1}{1 - q}</span></td>
+</tr>
+<tr>
+<td>Produto dos <span class="m">n</span> primeiros</td>
+<td><span class="m">P_n = a_1^n\, q^{n(n-1)/2}</span>, <span class="m">\quad \abs{P_n} = \sqrt{(a_1 a_n)^n}</span></td>
+</tr>
+<tr>
+<td>Termo médio</td>
+<td><span class="m">a_k^2 = a_{k-1}\,a_{k+1}</span> (média geométrica dos vizinhos)</td>
+</tr>
+<tr>
+<td>Três termos em PG</td>
+<td><span class="m">\dfrac xq,\ x,\ xq</span></td>
+</tr>
+<tr>
+<td>Interpolar <span class="m">k</span> meios entre <span class="m">a</span> e <span class="m">b</span></td>
+<td><span class="m">q = \sqrt[k+1]{b/a}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Classificação: crescente (<span class="m">a_1 &gt; 0</span> e <span class="m">q &gt; 1</span>, ou <span class="m">a_1 &lt; 0</span> e <span class="m">0 &lt; q &lt; 1</span>), decrescente, constante (<span class="m">q = 1</span>), alternante (<span class="m">q &lt; 0</span>), estacionária (<span class="m">q = 0</span>).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Soma infinita e dízima</b></p>
+<p><span class="m">0{,}\overline{6} = \frac{6}{10} + \frac{6}{100} + \cdots = \dfrac{6/10}{1 - 1/10} = \dfrac23</span>. E o paradoxo de Zenão: <span class="m">\frac12 + \frac14 + \frac18 + \cdots = 1</span>.</p>
+</div>
+<p><strong>PA × PG</strong>: os logaritmos dos termos de uma PG positiva formam uma PA; aplicando <span class="m">2^x</span> aos termos de uma PA obtém-se uma PG.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-somatorios-e-produtorios"><span class="n">8.4</span><span>Somatórios e produtórios</span></h3>
+<p><span class="m">\displaystyle\sum_{k=1}^{n} a_k = a_1 + \cdots + a_n</span> e <span class="m">\displaystyle\prod_{k=1}^{n} a_k = a_1 \cdots a_n</span>. Propriedades: <span class="m">\sum (a_k + b_k) = \sum a_k + \sum b_k</span>; <span class="m">\ \sum c\,a_k = c\sum a_k</span>; <span class="m">\ \sum_{k=1}^n c = nc</span>; mudança de índice <span class="m">\sum_{k=1}^{n} a_k = \sum_{j=0}^{n-1} a_{j+1}</span>; <strong>telescópica</strong> <span class="m">\sum_{k=1}^{n} (b_{k+1} - b_k) = b_{n+1} - b_1</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Soma</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k</span></td>
+<td><span class="m">\dfrac{n(n+1)}{2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^2</span></td>
+<td><span class="m">\dfrac{n(n+1)(2n+1)}{6}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^3</span></td>
+<td><span class="m">\left(\dfrac{n(n+1)}{2}\right)^2</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^4</span></td>
+<td><span class="m">\dfrac{n(n+1)(2n+1)(3n^2 + 3n - 1)}{30}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} (2k - 1)</span></td>
+<td><span class="m">n^2</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k(k+1)</span></td>
+<td><span class="m">\dfrac{n(n+1)(n+2)}{3}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} \dfrac{1}{k(k+1)}</span></td>
+<td><span class="m">1 - \dfrac{1}{n+1} = \dfrac{n}{n+1}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=0}^{n} x^k</span></td>
+<td><span class="m">\dfrac{x^{n+1} - 1}{x - 1}</span> (<span class="m">x \ne 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k\,x^{k}</span></td>
+<td><span class="m">\dfrac{x - (n+1)x^{n+1} + n x^{n+2}}{(1 - x)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{\infty} k\,x^{k}</span></td>
+<td><span class="m">\dfrac{x}{(1-x)^2}</span> (<span class="m">\abs x &lt; 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=0}^{n} \binom nk</span></td>
+<td><span class="m">2^n</span></td>
+</tr>
+<tr>
+<td><span class="m">H_n = \sum_{k=1}^{n} \dfrac1k</span></td>
+<td><span class="m">\approx \ln n + \gamma + \dfrac{1}{2n}</span>, <span class="m">\ \gamma \approx 0{,}5772</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fórmula de Faulhaber</strong>: <span class="m">\displaystyle\sum_{k=1}^{n} k^p = \frac{1}{p+1}\sum_{j=0}^{p} \binom{p+1}{j} B_j\, n^{p+1-j}</span>, com os números de Bernoulli na convenção <span class="m">B_1 = +\frac12</span> (a tabela de <span class="m">B_n</span> está no capítulo de funções especiais).</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-juros-simples-e-compostos"><span class="n">8.5</span><span>Juros simples e compostos</span></h3>
+<p>Notação: <span class="m">C</span> (capital ou valor presente), <span class="m">i</span> (taxa por período, em decimal), <span class="m">t</span> ou <span class="m">n</span> (número de períodos), <span class="m">J</span> (juros), <span class="m">M</span> (montante ou valor futuro). Taxa e prazo devem estar na <strong>mesma unidade de tempo</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Juros</th>
+<th>Montante</th>
+<th>Crescimento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simples</td>
+<td><span class="m">J = C\,i\,t</span></td>
+<td><span class="m">M = C(1 + it)</span></td>
+<td>linear (PA)</td>
+</tr>
+<tr>
+<td>Composto</td>
+<td><span class="m">J = M - C</span></td>
+<td><span class="m">M = C(1 + i)^t</span></td>
+<td>exponencial (PG)</td>
+</tr>
+<tr>
+<td>Contínuo</td>
+<td>—</td>
+<td><span class="m">M = C\,e^{rt}</span></td>
+<td>limite da capitalização cada vez mais frequente</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Juros compostos</b></p>
+<p>R$ 1.000,00 a 2 % ao mês por 12 meses: <span class="m">M = 1000 \cdot 1{,}02^{12} \approx</span> R$ 1.268,24 (juros de R$ 268,24; em juros simples seriam R$ 240,00).</p>
+</div>
+<p><strong>Tempo necessário</strong>: <span class="m">t = \dfrac{\ln(M/C)}{\ln(1 + i)}</span>. Para dobrar o capital: <span class="m">t = \dfrac{\ln 2}{\ln(1 + i)} \approx \dfrac{72}{100\,i}</span> (<strong>regra do 72</strong>; a 1 % ao mês, 69,7 meses).</p>
+<h4>Taxas</h4>
+<ul>
+<li><strong>Proporcionais</strong> (regime simples): <span class="m">i_{\text{ano}} = 12\,i_{\text{mês}}</span>.</li>
+<li><strong>Equivalentes</strong> (regime composto): produzem o mesmo montante. <span class="m">(1 + i_{\text{ano}}) = (1 + i_{\text{mês}})^{12} = (1 + i_{\text{dia}})^{360}</span> (ano comercial) ou <span class="m">^{252}</span> (dias úteis, usado no mercado brasileiro). Ex.: 1 % a.m. equivale a 12,68 % a.a.; 12 % a.a. equivale a 0,9489 % a.m.</li>
+<li><strong>Nominal × efetiva</strong>: "12 % ao ano capitalizados mensalmente" é taxa nominal; a efetiva mensal é 1 % e a efetiva anual é <span class="m">1{,}01^{12} - 1 \approx 12{,}68\,\%</span>. Com capitalização contínua a taxa nominal <span class="m">r</span> vira efetiva <span class="m">e^r - 1</span>.</li>
+<li><strong>Taxa real (equação de Fisher)</strong>: <span class="m">(1 + i_{\text{aparente}}) = (1 + i_{\text{real}})(1 + i_{\text{inflação}})</span>. Render 10 % com inflação de 4 % dá ganho real de <span class="m">\frac{1{,}10}{1{,}04} - 1 \approx 5{,}77\,\%</span>, e não 6 %.</li>
+<li><strong>Inflação acumulada</strong>: <span class="m">(1 + i_1)(1 + i_2)\cdots(1 + i_n) - 1</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-descontos-e-valor-do-dinheiro-no-tempo"><span class="n">8.6</span><span>Descontos e valor do dinheiro no tempo</span></h3>
+<p>Antecipar um pagamento de valor nominal <span class="m">N</span> por <span class="m">t</span> períodos dá valor atual <span class="m">A</span> e desconto <span class="m">D = N - A</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>Valor atual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Comercial simples ("por fora", taxa <span class="m">d</span> sobre <span class="m">N</span>)</td>
+<td><span class="m">A = N(1 - dt)</span></td>
+</tr>
+<tr>
+<td>Racional simples ("por dentro")</td>
+<td><span class="m">A = \dfrac{N}{1 + it}</span></td>
+</tr>
+<tr>
+<td>Composto racional</td>
+<td><span class="m">A = \dfrac{N}{(1 + i)^t}</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Título de R$ 5.000 antecipado 3 meses a 2 % a.m.</b></p>
+<p>Comercial simples: <span class="m">D = 5000 \cdot 0{,}02 \cdot 3 = 300</span>, <span class="m">A = 4700</span>. Racional simples: <span class="m">A = 5000/1{,}06 \approx 4716{,}98</span>. Composto: <span class="m">A = 5000/1{,}02^3 \approx 4711{,}61</span>. O desconto comercial simples equivale a uma taxa efetiva maior que <span class="m">d</span>: aqui, <span class="m">\frac{300}{4700} \approx 6{,}38\,\%</span> no trimestre.</p>
+</div>
+<p><strong>Equivalência de capitais</strong>: na data focal <span class="m">0</span>, um valor <span class="m">V</span> na data <span class="m">t</span> vale <span class="m">V/(1 + i)^t</span>; fluxos são comparados (somados) sempre na mesma data.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-series-uniformes-de-pagamentos-rendas"><span class="n">8.7</span><span>Séries uniformes de pagamentos (rendas)</span></h3>
+<p>Pagamentos iguais <span class="m">P</span> (parcela, PMT) em <span class="m">n</span> períodos consecutivos, taxa <span class="m">i</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Valor presente, postecipada (1ª parcela no fim do 1º período)</td>
+<td><span class="m">PV = P\,\dfrac{1 - (1 + i)^{-n}}{i}</span></td>
+</tr>
+<tr>
+<td>Parcela a partir do valor presente</td>
+<td><span class="m">P = PV\,\dfrac{i}{1 - (1 + i)^{-n}} = PV\,\dfrac{i(1+i)^n}{(1+i)^n - 1}</span></td>
+</tr>
+<tr>
+<td>Valor futuro (montante dos depósitos)</td>
+<td><span class="m">FV = P\,\dfrac{(1 + i)^n - 1}{i}</span></td>
+</tr>
+<tr>
+<td>Antecipada (1ª parcela no ato)</td>
+<td>multiplique <span class="m">PV</span> ou <span class="m">FV</span> postecipados por <span class="m">(1 + i)</span></td>
+</tr>
+<tr>
+<td>Diferida de <span class="m">k</span> períodos de carência</td>
+<td>divida o <span class="m">PV</span> por <span class="m">(1 + i)^k</span></td>
+</tr>
+<tr>
+<td>Perpetuidade</td>
+<td><span class="m">PV = \dfrac{P}{i}</span></td>
+</tr>
+<tr>
+<td>Perpetuidade crescente (taxa <span class="m">g &lt; i</span>)</td>
+<td><span class="m">PV = \dfrac{P_1}{i - g}</span> (modelo de Gordon)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Poupança mensal</b></p>
+<p>Depositar R$ 500 por mês durante 10 anos a 0,8 % a.m.: <span class="m">FV = 500\,\frac{1{,}008^{120} - 1}{0{,}008} \approx</span> R$ 100.109, para R$ 60.000 depositados.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-sistemas-de-amortizacao"><span class="n">8.8</span><span>Sistemas de amortização</span></h3>
+<p>Saldo devedor inicial <span class="m">PV</span>, taxa <span class="m">i</span>, <span class="m">n</span> parcelas. Em cada período, <strong>juros</strong> <span class="m">J_k = i \cdot SD_{k-1}</span> e <strong>amortização</strong> <span class="m">A_k = P_k - J_k</span>; o saldo cai para <span class="m">SD_k = SD_{k-1} - A_k</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sistema</th>
+<th>Parcela</th>
+<th>Amortização</th>
+<th>Juros</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (francês)</td>
+<td>constante: <span class="m">P = PV\frac{i}{1-(1+i)^{-n}}</span></td>
+<td>crescente em PG: <span class="m">A_k = A_1(1 + i)^{k-1}</span></td>
+<td>decrescentes</td>
+</tr>
+<tr>
+<td>SAC (constante)</td>
+<td>decrescente em PA: <span class="m">P_k = \frac{PV}{n}\,[1 + i(n - k + 1)]</span></td>
+<td>constante: <span class="m">A = PV/n</span></td>
+<td>decrescentes em PA</td>
+</tr>
+<tr>
+<td>Americano</td>
+<td>só juros <span class="m">PV \cdot i</span>; na última, <span class="m">PV(1 + i)</span></td>
+<td>tudo no fim</td>
+<td>constantes</td>
+</tr>
+<tr>
+<td>SACRE / misto</td>
+<td>combinações usadas em financiamento habitacional</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>R$ 10.000 em 5 parcelas mensais a 1 % a.m.</b></p>
+<p><strong>Price</strong>: parcela <span class="m">\approx</span> R$ 2.060,40.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="m">k</span></th>
+<th style="text-align:right">Juros</th>
+<th style="text-align:right">Amortização</th>
+<th style="text-align:right">Parcela</th>
+<th style="text-align:right">Saldo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:right">100,00</td>
+<td style="text-align:right">1.960,40</td>
+<td style="text-align:right">2.060,40</td>
+<td style="text-align:right">8.039,60</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:right">80,40</td>
+<td style="text-align:right">1.980,00</td>
+<td style="text-align:right">2.060,40</td>
+<td style="text-align:right">6.059,60</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:right">60,60</td>
+<td style="text-align:right">1.999,80</td>
+<td style="text-align:right">2.060,40</td>
+<td style="text-align:right">4.059,80</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:right">40,60</td>
+<td style="text-align:right">2.019,80</td>
+<td style="text-align:right">2.060,40</td>
+<td style="text-align:right">2.040,00</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:right">20,40</td>
+<td style="text-align:right">2.040,00</td>
+<td style="text-align:right">2.060,40</td>
+<td style="text-align:right">0,00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total de juros: R$ 301,99. <strong>SAC</strong>: amortização de R$ 2.000; parcelas de 2.100, 2.080, 2.060, 2.040 e 2.020; total de juros R$ 300,00. No SAC a primeira parcela é maior, mas paga-se menos juros no total, porque o saldo cai mais depressa.</p>
+</div>
+<p>Num financiamento imobiliário de R$ 200.000 em 360 meses a 0,9 % a.m., a parcela Price é cerca de R$ 1.874 (total pago ≈ R$ 674.800); no SAC a primeira parcela é de cerca de R$ 2.356 e a última, R$ 561.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-analise-de-investimentos"><span class="n">8.9</span><span>Análise de investimentos</span></h3>
+<ul>
+<li><strong>Valor presente líquido</strong>: <span class="m">VPL = \displaystyle\sum_{t=0}^{n} \frac{FC_t}{(1 + i)^t}</span>, com <span class="m">FC_0</span> normalmente negativo (investimento) e <span class="m">i</span> a taxa mínima de atratividade (TMA). Aceita-se o projeto se <span class="m">VPL &gt; 0</span>.</li>
+<li><strong>Taxa interna de retorno (TIR)</strong>: a taxa que zera o VPL; calculada numericamente. Em fluxos não convencionais (várias trocas de sinal) pode haver mais de uma TIR.</li>
+<li><strong>Payback</strong>: tempo até recuperar o investimento (simples ou descontado).</li>
+<li><strong>Custo efetivo total (CET)</strong>: a TIR do fluxo do empréstimo incluindo tarifas, seguros e impostos; é o que permite comparar ofertas de crédito.</li>
+</ul>
+<div class="bx bx-ex"><p class="bx-t"><b>VPL e TIR</b></p>
+<p>Investir R$ 1.000 hoje para receber R$ 400 ao fim de cada um dos próximos 3 anos. Com TMA de 10 % a.a., <span class="m">VPL = -1000 + \frac{400}{1{,}1} + \frac{400}{1{,}1^2} + \frac{400}{1{,}1^3} \approx -5{,}26</span> (rejeitar). A TIR é cerca de 9,70 % a.a., pouco abaixo da TMA.</p>
+</div>
+</section>

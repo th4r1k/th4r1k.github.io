@@ -1,0 +1,178 @@
+<div class="intro">
+<p>Algumas funções aparecem tantas vezes (como soluções de EDOs da física, como integrais que não se resolvem com funções elementares ou como generalizações de sequências) que ganharam nome, tabelas e teoria próprias. Este capítulo é um formulário das principais.</p>
+</div><section class="sub"><h3 class="st" id="funcoes-especiais-funcao-gama"><span class="n">30.1</span><span>Função gama</span></h3>
+<p><span class="md">\Gamma(z) = \int_0^\infty t^{z-1}e^{-t}\,dt\qquad(\operatorname{Re}z &gt; 0),</span>
+estendida a todo <span class="m">\C</span> como função meromorfa com polos simples em <span class="m">0, -1, -2, \dots</span> (resíduo <span class="m">\frac{(-1)^n}{n!}</span> em <span class="m">-n</span>). Ela nunca se anula, e <span class="m">1/\Gamma</span> é inteira.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Propriedade</th>
+<th>Fórmula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recorrência</td>
+<td><span class="m">\Gamma(z + 1) = z\,\Gamma(z)</span>, logo <span class="m">\Gamma(n + 1) = n!</span></td>
+</tr>
+<tr>
+<td>Reflexão (Euler)</td>
+<td><span class="m">\Gamma(z)\,\Gamma(1 - z) = \dfrac{\pi}{\sen\pi z}</span></td>
+</tr>
+<tr>
+<td>Duplicação (Legendre)</td>
+<td><span class="m">\Gamma(z)\,\Gamma\!\left(z + \frac12\right) = 2^{1-2z}\sqrt\pi\,\Gamma(2z)</span></td>
+</tr>
+<tr>
+<td>Semi-inteiros</td>
+<td><span class="m">\Gamma\!\left(\frac12\right) = \sqrt\pi</span>, <span class="m">\ \Gamma\!\left(\frac32\right) = \frac{\sqrt\pi}{2}</span>, <span class="m">\ \Gamma\!\left(n + \frac12\right) = \dfrac{(2n)!}{4^n n!}\sqrt\pi</span></td>
+</tr>
+<tr>
+<td>Produto de Weierstrass</td>
+<td><span class="m">\dfrac{1}{\Gamma(z)} = ze^{\gamma z}\prod_{n\ge1}\left(1 + \frac zn\right)e^{-z/n}</span></td>
+</tr>
+<tr>
+<td>Stirling</td>
+<td><span class="m">\Gamma(z) \sim \sqrt{\dfrac{2\pi}{z}}\left(\dfrac ze\right)^z</span> para <span class="m">\abs z \to \infty</span> fora do semieixo negativo</td>
+</tr>
+<tr>
+<td>Digama</td>
+<td><span class="m">\psi(z) = \dfrac{\Gamma'(z)}{\Gamma(z)}</span>, <span class="m">\ \psi(1) = -\gamma</span>, <span class="m">\ \psi(n + 1) = H_n - \gamma</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bohr–Mollerup</strong>: <span class="m">\Gamma</span> é a única função positiva em <span class="m">]0, \infty[</span> com <span class="m">f(1) = 1</span>, <span class="m">f(x + 1) = xf(x)</span> e <span class="m">\ln f</span> convexa. O mínimo de <span class="m">\Gamma</span> em <span class="m">]0, \infty[</span> ocorre em <span class="m">x \approx 1{,}4616</span>, com valor <span class="m">\approx 0{,}8856</span>. <strong>Fatorial duplo</strong>: <span class="m">n!! = n(n - 2)(n - 4)\cdots</span>; <span class="m">(2n)!! = 2^nn!</span> e <span class="m">(2n - 1)!! = \frac{(2n)!}{2^nn!}</span>.</p>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-funcao-beta"><span class="n">30.2</span><span>Função beta</span></h3>
+<p><span class="md">B(x, y) = \int_0^1 t^{x-1}(1 - t)^{y-1}\,dt = \frac{\Gamma(x)\,\Gamma(y)}{\Gamma(x + y)} = 2\int_0^{\pi/2}\sen^{2x-1}\theta\,\cos^{2y-1}\theta\,d\theta.</span></p>
+<p>Simétrica, <span class="m">B(x, y) = B(y, x)</span>; para inteiros, <span class="m">B(m, n) = \frac{(m - 1)!\,(n - 1)!}{(m + n - 1)!}</span>. Normaliza a distribuição Beta e resolve integrais como <span class="m">\int_0^{\pi/2}\sen^5\theta\cos^3\theta\,d\theta = \frac12B(3, 2) = \frac{1}{24}</span>.</p>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-zeta-de-riemann-e-numeros-de-bernoulli"><span class="n">30.3</span><span>Zeta de Riemann e números de Bernoulli</span></h3>
+<p><span class="m">\zeta(s) = \sum_{n\ge1}n^{-s}</span> (ver Análise Complexa). Nos pares positivos:
+<span class="md">\zeta(2n) = \frac{(-1)^{n+1}B_{2n}(2\pi)^{2n}}{2\,(2n)!},\qquad \zeta(-n) = -\frac{B_{n+1}}{n + 1}\ \ (n \ge 1).</span></p>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">n</span></th><th><span class="m">\zeta(n)</span></th><th>forma fechada</th></tr></thead><tbody><tr><td>2</td><td>1,6449340668482264365</td><td><span class="m">\pi^2/6</span></td></tr><tr><td>3</td><td>1,2020569031595942854</td><td>— (forma fechada desconhecida)</td></tr><tr><td>4</td><td>1,0823232337111381915</td><td><span class="m">\pi^4/90</span></td></tr><tr><td>5</td><td>1,0369277551433699263</td><td>— (forma fechada desconhecida)</td></tr><tr><td>6</td><td>1,0173430619844491397</td><td><span class="m">\pi^6/945</span></td></tr><tr><td>7</td><td>1,0083492773819228268</td><td>— (forma fechada desconhecida)</td></tr><tr><td>8</td><td>1,0040773561979443394</td><td><span class="m">\pi^8/9450</span></td></tr><tr><td>9</td><td>1,0020083928260822144</td><td>— (forma fechada desconhecida)</td></tr><tr><td>10</td><td>1,0009945751278180853</td><td><span class="m">\pi^{10}/93555</span></td></tr><tr><td>11</td><td>1,0004941886041194646</td><td>— (forma fechada desconhecida)</td></tr><tr><td>12</td><td>1,0002460865533080483</td><td><span class="m">691\pi^{12}/638512875</span></td></tr></tbody></table></div>
+<p>Os <strong>números de Bernoulli</strong> são definidos por <span class="m">\dfrac{x}{e^x - 1} = \sum_{n\ge0}B_n\dfrac{x^n}{n!}</span> (convenção <span class="m">B_1 = -\frac12</span>); todos os de índice ímpar maior que 1 são nulos. Aparecem nas somas de potências (Faulhaber), em Euler–Maclaurin, nas séries de <span class="m">\tg x</span> e <span class="m">\cotg x</span> e no teorema de Kummer sobre o último teorema de Fermat.</p>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">n</span></th><th>valor exato</th><th>decimal</th></tr></thead><tbody><tr><td><span class="m">B_{0}</span></td><td>1</td><td>1,0</td></tr><tr><td><span class="m">B_{1}</span></td><td>−1/2</td><td>-0,5</td></tr><tr><td><span class="m">B_{2}</span></td><td>1/6</td><td>0,1666666667</td></tr><tr><td><span class="m">B_{4}</span></td><td>−1/30</td><td>-0,03333333333</td></tr><tr><td><span class="m">B_{6}</span></td><td>1/42</td><td>0,02380952381</td></tr><tr><td><span class="m">B_{8}</span></td><td>−1/30</td><td>-0,03333333333</td></tr><tr><td><span class="m">B_{10}</span></td><td>5/66</td><td>0,07575757576</td></tr><tr><td><span class="m">B_{12}</span></td><td>−691/2730</td><td>-0,2531135531</td></tr><tr><td><span class="m">B_{14}</span></td><td>7/6</td><td>1,166666667</td></tr><tr><td><span class="m">B_{16}</span></td><td>−3617/510</td><td>-7,092156863</td></tr><tr><td><span class="m">B_{18}</span></td><td>43867/798</td><td>54,97117794</td></tr><tr><td><span class="m">B_{20}</span></td><td>−174611/330</td><td>-529,1242424</td></tr><tr><td><span class="m">B_{22}</span></td><td>854513/138</td><td>6192,123188</td></tr><tr><td><span class="m">B_{24}</span></td><td>−236364091/2730</td><td>-86580,25311</td></tr><tr><td><span class="m">B_{26}</span></td><td>8553103/6</td><td>1425517,167</td></tr><tr><td><span class="m">B_{28}</span></td><td>−23749461029/870</td><td>-27298231,07</td></tr><tr><td><span class="m">B_{30}</span></td><td>8615841276005/14322</td><td>601580873,9</td></tr></tbody></table></div>
+<p>Parentes: <strong>eta de Dirichlet</strong> <span class="m">\eta(s) = \sum\frac{(-1)^{n+1}}{n^s} = (1 - 2^{1-s})\zeta(s)</span>; <strong>polilogaritmo</strong> <span class="m">\operatorname{Li}_s(z) = \sum_{k\ge1}\frac{z^k}{k^s}</span> (<span class="m">\operatorname{Li}_1(z) = -\ln(1 - z)</span>, <span class="m">\operatorname{Li}_2(1) = \frac{\pi^2}{6}</span>); <strong>funções <span class="m">L</span> de Dirichlet</strong> <span class="m">L(s, \chi) = \sum\frac{\chi(n)}{n^s}</span>, usadas por Dirichlet para os primos em progressões.</p>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-funcao-erro-e-integrais-nao-elementares"><span class="n">30.4</span><span>Função erro e integrais "não elementares"</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Definição</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Erro</td>
+<td><span class="m">\erf x = \dfrac{2}{\sqrt\pi}\displaystyle\int_0^x e^{-t^2}dt</span></td>
+<td><span class="m">\erf(\infty) = 1</span>; <span class="m">\ \Phi(x) = \frac12\left[1 + \erf\frac{x}{\sqrt2}\right]</span> (normal padrão)</td>
+</tr>
+<tr>
+<td>Erro complementar</td>
+<td><span class="m">\erfc x = 1 - \erf x</span></td>
+<td><span class="m">\erfc x \sim \frac{e^{-x^2}}{x\sqrt\pi}</span> para <span class="m">x</span> grande</td>
+</tr>
+<tr>
+<td>Integral exponencial</td>
+<td><span class="m">\Ei(x) = \displaystyle\int_{-\infty}^{x}\frac{e^t}{t}dt</span> (valor principal)</td>
+<td><span class="m">\li(x) = \Ei(\ln x)</span></td>
+</tr>
+<tr>
+<td>Integral logarítmica</td>
+<td><span class="m">\li(x) = \displaystyle\int_0^x\frac{dt}{\ln t}</span></td>
+<td>aproxima <span class="m">\pi(x)</span> (contagem de primos)</td>
+</tr>
+<tr>
+<td>Seno integral</td>
+<td><span class="m">\Si(x) = \displaystyle\int_0^x\frac{\sen t}{t}dt</span></td>
+<td><span class="m">\Si(\infty) = \frac\pi2</span>; ligado ao fenômeno de Gibbs</td>
+</tr>
+<tr>
+<td>Cosseno integral</td>
+<td><span class="m">\Ci(x) = -\displaystyle\int_x^\infty\frac{\cos t}{t}dt</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Fresnel</td>
+<td><span class="m">S(x) = \int_0^x\sen\frac{\pi t^2}{2}dt</span>, <span class="m">\ C(x) = \int_0^x\cos\frac{\pi t^2}{2}dt</span></td>
+<td>espiral de Cornu; curvas de transição em estradas e ferrovias</td>
+</tr>
+</tbody>
+</table></div>
+<p>Série útil: <span class="m">\erf x = \dfrac{2}{\sqrt\pi}\displaystyle\sum_{n\ge0}\frac{(-1)^nx^{2n+1}}{n!\,(2n + 1)}</span>.</p>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-integrais-elipticas"><span class="n">30.5</span><span>Integrais elípticas</span></h3>
+<p><span class="md">K(k) = \int_0^{\pi/2}\frac{d\theta}{\sqrt{1 - k^2\sen^2\theta}},\qquad E(k) = \int_0^{\pi/2}\sqrt{1 - k^2\sen^2\theta}\,d\theta\qquad(0 \le k &lt; 1).</span></p>
+<ul>
+<li><strong>Perímetro da elipse</strong> de semieixo maior <span class="m">a</span> e excentricidade <span class="m">e</span>: <span class="m">L = 4a\,E(e)</span>.</li>
+<li><strong>Período do pêndulo</strong> de amplitude <span class="m">\theta_0</span>: <span class="m">T = 4\sqrt{L/g}\;K\!\left(\sen\frac{\theta_0}{2}\right)</span> (para <span class="m">\theta_0 = 90°</span>, cerca de 18 % maior que <span class="m">2\pi\sqrt{L/g}</span>).</li>
+<li><strong>Média aritmético-geométrica</strong>: <span class="m">K(k) = \dfrac{\pi}{2\operatorname{agm}\!\left(1, \sqrt{1 - k^2}\right)}</span>, que converge quadraticamente (base dos algoritmos de Gauss–Legendre e Salamin–Brent para <span class="m">\pi</span>).</li>
+<li>As inversas das integrais elípticas são as <strong>funções elípticas</strong> (Jacobi, Weierstrass <span class="m">\wp</span>): duplamente periódicas no plano complexo, ligadas às curvas elípticas da teoria dos números e da criptografia.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-funcao-w-de-lambert"><span class="n">30.6</span><span>Função W de Lambert</span></h3>
+<p><span class="m">W(x)</span> é a inversa de <span class="m">w \mapsto we^w</span>: <span class="m">W(x)\,e^{W(x)} = x</span>. Real para <span class="m">x \ge -\frac1e</span>, com dois ramos em <span class="m">\left[-\frac1e, 0\right[</span> (<span class="m">W_0</span> e <span class="m">W_{-1}</span>). Resolve equações mistas de exponencial e polinômio:</p>
+<ul>
+<li><span class="m">xe^x = a \Rightarrow x = W(a)</span>; <span class="m">\ W(1) = \Omega \approx 0{,}567\,14</span>.</li>
+<li><span class="m">a^x = bx \Rightarrow x = -\dfrac{W\!\left(-\frac{\ln a}{b}\right)}{\ln a}</span>.</li>
+<li><span class="m">x^x = a \Rightarrow x = \dfrac{\ln a}{W(\ln a)}</span>.</li>
+<li>Aparece em cinética enzimática, diodos, tempos de execução de algoritmos e na torre infinita <span class="m">x^{x^{x^{\cdots}}} = \dfrac{W(-\ln x)}{-\ln x}</span> (converge para <span class="m">e^{-e} \le x \le e^{1/e}</span>).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-polinomios-ortogonais-classicos"><span class="n">30.7</span><span>Polinômios ortogonais clássicos</span></h3>
+<p>Ortogonais em relação a um peso <span class="m">w(x)</span> num intervalo: <span class="m">\int p_m\,p_n\,w\,dx = 0</span> para <span class="m">m \ne n</span>. Todos satisfazem recorrências de três termos, fórmulas de Rodrigues e EDOs de 2ª ordem; seus zeros são os nós das quadraturas de Gauss.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Família</th>
+<th>Intervalo e peso</th>
+<th>Primeiros polinômios</th>
+<th>Recorrência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legendre <span class="m">P_n</span></td>
+<td><span class="m">[-1, 1]</span>, <span class="m">1</span></td>
+<td><span class="m">1</span>, <span class="m">\ x</span>, <span class="m">\ \frac{3x^2 - 1}{2}</span>, <span class="m">\ \frac{5x^3 - 3x}{2}</span></td>
+<td><span class="m">(n + 1)P_{n+1} = (2n + 1)xP_n - nP_{n-1}</span></td>
+</tr>
+<tr>
+<td>Chebyshev <span class="m">T_n</span></td>
+<td><span class="m">[-1, 1]</span>, <span class="m">\frac{1}{\sqrt{1 - x^2}}</span></td>
+<td><span class="m">1</span>, <span class="m">\ x</span>, <span class="m">\ 2x^2 - 1</span>, <span class="m">\ 4x^3 - 3x</span></td>
+<td><span class="m">T_{n+1} = 2xT_n - T_{n-1}</span></td>
+</tr>
+<tr>
+<td>Hermite <span class="m">H_n</span> (dos físicos)</td>
+<td><span class="m">\R</span>, <span class="m">e^{-x^2}</span></td>
+<td><span class="m">1</span>, <span class="m">\ 2x</span>, <span class="m">\ 4x^2 - 2</span>, <span class="m">\ 8x^3 - 12x</span></td>
+<td><span class="m">H_{n+1} = 2xH_n - 2nH_{n-1}</span></td>
+</tr>
+<tr>
+<td>Laguerre <span class="m">L_n</span></td>
+<td><span class="m">[0, \infty)</span>, <span class="m">e^{-x}</span></td>
+<td><span class="m">1</span>, <span class="m">\ 1 - x</span>, <span class="m">\ \frac{x^2 - 4x + 2}{2}</span></td>
+<td><span class="m">(n + 1)L_{n+1} = (2n + 1 - x)L_n - nL_{n-1}</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Legendre</strong>: Rodrigues <span class="m">P_n(x) = \frac{1}{2^nn!}\frac{d^n}{dx^n}(x^2 - 1)^n</span>; resolvem <span class="m">(1 - x^2)y'' - 2xy' + n(n + 1)y = 0</span>; geradora <span class="m">\frac{1}{\sqrt{1 - 2xt + t^2}} = \sum P_n(x)t^n</span> (expansão multipolar do potencial). Com eles se formam os <strong>harmônicos esféricos</strong> <span class="m">Y_\ell^m</span>, base das funções na esfera (orbitais atômicos, gravimetria, radiação cósmica de fundo).</li>
+<li><strong>Chebyshev</strong>: <span class="m">T_n(\cos\theta) = \cos n\theta</span>; oscilam entre <span class="m">-1</span> e <span class="m">1</span> com <span class="m">n + 1</span> extremos. Entre os polinômios mônicos de grau <span class="m">n</span>, <span class="m">2^{1-n}T_n</span> tem o menor máximo em <span class="m">[-1, 1]</span> (propriedade minimax): por isso os nós de Chebyshev evitam o fenômeno de Runge na interpolação.</li>
+<li><strong>Hermite</strong>: autofunções do oscilador harmônico quântico (<span class="m">\psi_n \propto H_n(x)e^{-x^2/2}</span>); a versão "dos probabilistas" usa o peso <span class="m">e^{-x^2/2}</span>.</li>
+<li><strong>Laguerre</strong>: aparecem na parte radial do átomo de hidrogênio.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-funcoes-de-bessel"><span class="n">30.8</span><span>Funções de Bessel</span></h3>
+<p>Soluções da <strong>equação de Bessel</strong> <span class="m">x^2y'' + xy' + (x^2 - \nu^2)y = 0</span>, que surge ao separar variáveis em coordenadas cilíndricas (tambor circular, guias de onda, fibras ópticas, condução de calor em cilindros).</p>
+<p><span class="md">J_\nu(x) = \sum_{m\ge0}\frac{(-1)^m}{m!\,\Gamma(m + \nu + 1)}\left(\frac x2\right)^{2m+\nu},\qquad J_n(x) = \frac1\pi\int_0^\pi\cos(n\tau - x\sen\tau)\,d\tau.</span></p>
+<ul>
+<li>Função geradora: <span class="m">e^{\frac x2\left(t - \frac1t\right)} = \sum_{n\in\Z}J_n(x)\,t^n</span>.</li>
+<li>Segunda solução <span class="m">Y_\nu</span> (Neumann), singular em 0. Modificadas <span class="m">I_\nu</span>, <span class="m">K_\nu</span> resolvem a equação com <span class="m">-x^2</span>.</li>
+<li>Assintótica: <span class="m">J_\nu(x) \approx \sqrt{\frac{2}{\pi x}}\cos\!\left(x - \frac{\nu\pi}{2} - \frac\pi4\right)</span> para <span class="m">x</span> grande.</li>
+<li>Zeros de <span class="m">J_0</span>: <span class="m">2{,}4048</span>; <span class="m">5{,}5201</span>; <span class="m">8{,}6537</span>; <span class="m">11{,}7915</span> (frequências naturais de uma membrana circular).</li>
+<li>Esféricas: <span class="m">j_0(x) = \frac{\sen x}{x}</span>, <span class="m">\ j_1(x) = \frac{\sen x}{x^2} - \frac{\cos x}{x}</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-funcao-hipergeometrica"><span class="n">30.9</span><span>Função hipergeométrica</span></h3>
+<p><span class="md">{}_2F_1(a, b; c; z) = \sum_{n\ge0}\frac{(a)_n(b)_n}{(c)_n}\frac{z^n}{n!},\qquad (a)_n = a(a + 1)\cdots(a + n - 1)\ \ (\text{símbolo de Pochhammer}),</span>
+convergente para <span class="m">\abs z &lt; 1</span>, solução da equação de Gauss <span class="m">z(1 - z)y'' + [c - (a + b + 1)z]y' - ab\,y = 0</span>. Muitas funções são casos particulares: <span class="m">(1 - z)^{-a} = {}_2F_1(a, b; b; z)</span>; <span class="m">\ \ln(1 + z) = z\,{}_2F_1(1, 1; 2; -z)</span>; <span class="m">\ \arcsen z = z\,{}_2F_1\!\left(\frac12, \frac12; \frac32; z^2\right)</span>; <span class="m">\ K(k) = \frac\pi2\,{}_2F_1\!\left(\frac12, \frac12; 1; k^2\right)</span>; polinômios de Legendre, Chebyshev e Jacobi. A generalização <span class="m">{}_pF_q</span> engloba quase todas as funções especiais.</p>
+</section><section class="sub"><h3 class="st" id="funcoes-especiais-delta-de-dirac-e-funcao-degrau"><span class="n">30.10</span><span>Delta de Dirac e função degrau</span></h3>
+<p>A <strong>delta de Dirac</strong> não é função, mas distribuição: <span class="m">\int\delta(x - a)f(x)\,dx = f(a)</span>. Pode ser vista como limite de picos de área 1, por exemplo gaussianas <span class="m">\frac{1}{\sigma\sqrt{2\pi}}e^{-x^2/2\sigma^2}</span> com <span class="m">\sigma \to 0</span>. Propriedades: <span class="m">\delta(ax) = \frac{\delta(x)}{\abs a}</span>; <span class="m">\ x\,\delta(x) = 0</span>; <span class="m">\ \delta(g(x)) = \sum\frac{\delta(x - x_i)}{\abs{g'(x_i)}}</span> nos zeros simples de <span class="m">g</span>; a derivada do <strong>degrau de Heaviside</strong> <span class="m">H</span> é <span class="m">\delta</span>; <span class="m">\ \hat\delta = 1</span>. Modela impulsos, cargas pontuais e amostragem de sinais.</p>
+</section>

@@ -1,0 +1,230 @@
+<div class="intro">
+<p>O limite é o conceito que funda o cálculo: descreve para onde uma função "tende" quando a variável se aproxima de um valor, sem exigir que ela chegue lá. Com ele se definem continuidade, derivada, integral e soma de séries. A formulação rigorosa com <span class="m">\varepsilon</span> e <span class="m">\delta</span> é de Cauchy e Weierstrass (século XIX).</p>
+</div><section class="sub"><h3 class="st" id="limites-e-continuidade-definicao-de-limite"><span class="n">21.1</span><span>Definição de limite</span></h3>
+<p>Intuitivamente, <span class="m">\displaystyle\lim_{x \to a} f(x) = L</span> significa que <span class="m">f(x)</span> fica tão perto de <span class="m">L</span> quanto se queira, desde que <span class="m">x</span> esteja suficientemente perto de <span class="m">a</span> (com <span class="m">x \ne a</span>; o valor <span class="m">f(a)</span>, se existir, não importa).</p>
+<div class="bx bx-def"><p class="bx-t"><b>Definição de Cauchy–Weierstrass</b></p>
+<p><span class="m">\displaystyle\lim_{x \to a} f(x) = L</span> se, para todo <span class="m">\varepsilon &gt; 0</span>, existe <span class="m">\delta &gt; 0</span> tal que <span class="m">0 &lt; \abs{x - a} &lt; \delta \Rightarrow \abs{f(x) - L} &lt; \varepsilon</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Prova com <span class="m">\varepsilon</span>–<span class="m">\delta</span></b></p>
+<p><span class="m">\lim_{x\to3}(2x + 1) = 7</span>: dado <span class="m">\varepsilon &gt; 0</span>, tome <span class="m">\delta = \varepsilon/2</span>. Se <span class="m">\abs{x - 3} &lt; \delta</span>, então <span class="m">\abs{(2x + 1) - 7} = 2\abs{x - 3} &lt; \varepsilon</span>.</p>
+</div>
+<ul>
+<li><strong>Limites laterais</strong>: <span class="m">\lim_{x\to a^-}</span> (pela esquerda) e <span class="m">\lim_{x\to a^+}</span> (pela direita). O limite existe se e só se os laterais existem e são iguais. Ex.: <span class="m">\lim_{x\to0}\frac{\abs x}{x}</span> não existe (<span class="m">-1</span> e <span class="m">1</span>).</li>
+<li>O limite, quando existe, é <strong>único</strong>.</li>
+<li><strong>Critério com sequências</strong> (Heine): <span class="m">\lim_{x\to a}f(x) = L</span> se e só se <span class="m">f(x_n) \to L</span> para toda sequência <span class="m">x_n \to a</span> com <span class="m">x_n \ne a</span>. Útil para provar que um limite não existe (<span class="m">\sen\frac1x</span> em 0).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-propriedades-e-teorema-do-confronto"><span class="n">21.2</span><span>Propriedades e teorema do confronto</span></h3>
+<p>Se <span class="m">\lim f = L</span> e <span class="m">\lim g = M</span>: <span class="m">\lim(f \pm g) = L \pm M</span>; <span class="m">\lim(fg) = LM</span>; <span class="m">\lim\frac fg = \frac LM</span> (<span class="m">M \ne 0</span>); <span class="m">\lim f^n = L^n</span>; <span class="m">\lim\sqrt[n]f = \sqrt[n]L</span>; e para <span class="m">g</span> contínua em <span class="m">L</span>, <span class="m">\lim g(f(x)) = g(L)</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema do confronto (do sanduíche)</b></p>
+<p>Se <span class="m">g(x) \le f(x) \le h(x)</span> perto de <span class="m">a</span> e <span class="m">\lim g = \lim h = L</span>, então <span class="m">\lim f = L</span>. Consequência: se <span class="m">f \to 0</span> e <span class="m">g</span> é limitada, então <span class="m">fg \to 0</span>. Ex.: <span class="m">\lim_{x\to0}x\sen\frac1x = 0</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-limites-infinitos-e-no-infinito"><span class="n">21.3</span><span>Limites infinitos e no infinito</span></h3>
+<ul>
+<li><span class="m">\lim_{x\to a}f(x) = +\infty</span>: <span class="m">f</span> supera qualquer valor perto de <span class="m">a</span> (assíntota vertical <span class="m">x = a</span>). Ex.: <span class="m">\lim_{x\to0}\frac{1}{x^2} = +\infty</span>.</li>
+<li><span class="m">\lim_{x\to+\infty}f(x) = L</span>: assíntota horizontal <span class="m">y = L</span>. Assíntota oblíqua <span class="m">y = mx + n</span>: <span class="m">m = \lim\frac{f(x)}{x}</span>, <span class="m">n = \lim(f(x) - mx)</span>.</li>
+<li><strong>Funções racionais no infinito</strong>: só importam os termos de maior grau. <span class="m">\lim_{x\to\infty}\frac{3x^2 + 1}{2x^2 - x} = \frac32</span>.</li>
+<li><strong>Hierarquia de crescimento</strong> (<span class="m">x \to +\infty</span>, <span class="m">a &gt; 0</span>, <span class="m">b &gt; 1</span>):
+<span class="md">\ln x \ll x^a \ll b^x \ll x! \ll x^x,\qquad\text{isto é,}\quad \lim\frac{\ln x}{x^a} = \lim\frac{x^a}{b^x} = 0.</span></li>
+</ul>
+<p>Aritmética no infinito (para limites, não para números): <span class="m">\infty + \infty = \infty</span>; <span class="m">\infty \cdot \infty = \infty</span>; <span class="m">c \cdot \infty = \pm\infty</span> (<span class="m">c \ne 0</span>); <span class="m">\frac{c}{\pm\infty} = 0</span>; <span class="m">\frac{c}{0^+} = +\infty</span> (<span class="m">c &gt; 0</span>).</p>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-indeterminacoes-e-tecnicas"><span class="n">21.4</span><span>Indeterminações e técnicas</span></h3>
+<p>As formas <span class="m">\dfrac00</span>, <span class="m">\dfrac\infty\infty</span>, <span class="m">\infty - \infty</span>, <span class="m">0 \cdot \infty</span>, <span class="m">1^\infty</span>, <span class="m">0^0</span>, <span class="m">\infty^0</span> não têm valor fixo: dependem da função.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Exemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fatorar e simplificar</td>
+<td><span class="m">\lim_{x\to2}\frac{x^2 - 4}{x - 2} = \lim_{x\to2}(x + 2) = 4</span></td>
+</tr>
+<tr>
+<td>Racionalizar</td>
+<td><span class="m">\lim_{x\to0}\frac{\sqrt{x + 1} - 1}{x} = \lim_{x\to0}\frac{1}{\sqrt{x + 1} + 1} = \frac12</span></td>
+</tr>
+<tr>
+<td>Dividir pela maior potência</td>
+<td><span class="m">\lim_{x\to\infty}\frac{5x^3 - x}{2x^3 + 7} = \frac52</span></td>
+</tr>
+<tr>
+<td>Conjugado em <span class="m">\infty - \infty</span></td>
+<td><span class="m">\lim_{x\to\infty}\left(\sqrt{x^2 + x} - x\right) = \lim\frac{x}{\sqrt{x^2 + x} + x} = \frac12</span></td>
+</tr>
+<tr>
+<td>Limites fundamentais</td>
+<td><span class="m">\lim_{x\to0}\frac{\sen 5x}{3x} = \frac53</span></td>
+</tr>
+<tr>
+<td>Regra de L'Hôpital</td>
+<td><span class="m">\lim_{x\to0}\frac{e^x - 1 - x}{x^2} = \lim\frac{e^x - 1}{2x} = \lim\frac{e^x}{2} = \frac12</span></td>
+</tr>
+<tr>
+<td>Exponencial e logaritmo (<span class="m">1^\infty</span>, <span class="m">0^0</span>, <span class="m">\infty^0</span>)</td>
+<td>escreva <span class="m">f^g = e^{g\ln f}</span>; para <span class="m">1^\infty</span>: <span class="m">\lim f^g = e^{\lim g\,(f - 1)}</span></td>
+</tr>
+<tr>
+<td>Expansões de Taylor</td>
+<td><span class="m">\lim_{x\to0}\frac{\sen x - x}{x^3} = \lim\frac{-x^3/6 + \cdots}{x^3} = -\frac16</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-limites-fundamentais"><span class="n">21.5</span><span>Limites fundamentais</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Limite</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\sen x}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\tg x}{x}</span>, <span class="m">\ \lim_{x\to0}\dfrac{\arcsen x}{x}</span>, <span class="m">\ \lim_{x\to0}\dfrac{\arctg x}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{1 - \cos x}{x^2}</span></td>
+<td><span class="m">\dfrac12</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to\pm\infty}\left(1 + \dfrac1x\right)^x</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to\infty}\left(1 + \dfrac ax\right)^{bx}</span></td>
+<td><span class="m">e^{ab}</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}(1 + x)^{1/x}</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{a^x - 1}{x}</span></td>
+<td><span class="m">\ln a</span> (em particular <span class="m">\frac{e^x - 1}{x} \to 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\ln(1 + x)}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{(1 + x)^r - 1}{x}</span></td>
+<td><span class="m">r</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0^+}x\ln x</span></td>
+<td><span class="m">0</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0^+}x^x</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\sqrt[n]{n}</span> e <span class="m">\lim_{n\to\infty}\sqrt[n]{a}</span> (<span class="m">a &gt; 0</span>)</td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\dfrac{n}{\sqrt[n]{n!}}</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\left(1 + \dfrac12 + \cdots + \dfrac1n - \ln n\right)</span></td>
+<td><span class="m">\gamma \approx 0{,}5772</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-dem"><p class="bx-t"><b>Por que <span class="m">\frac{\sen x}{x} \to 1</span></b></p>
+<p>Para <span class="m">0 &lt; x &lt; \frac\pi2</span>, comparando áreas no ciclo trigonométrico (triângulo inscrito, setor, triângulo com a tangente): <span class="m">\sen x &lt; x &lt; \tg x</span>. Dividindo por <span class="m">\sen x</span>: <span class="m">1 &lt; \frac{x}{\sen x} &lt; \frac{1}{\cos x}</span>; como <span class="m">\cos x \to 1</span>, o confronto dá o resultado (e a paridade cuida de <span class="m">x &lt; 0</span>).</p>
+</div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-continuidade"><span class="n">21.6</span><span>Continuidade</span></h3>
+<p><span class="m">f</span> é <strong>contínua em <span class="m">a</span></strong> se (i) <span class="m">f(a)</span> existe, (ii) <span class="m">\lim_{x\to a}f(x)</span> existe e (iii) são iguais. É contínua num intervalo se é contínua em cada ponto (com limites laterais nas extremidades). São contínuas em seus domínios: polinômios, racionais, raízes, exponenciais, logaritmos, trigonométricas e suas inversas, e as somas, produtos, quocientes e composições delas.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Descontinuidade</th>
+<th>Exemplo</th>
+<th>Característica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removível</td>
+<td><span class="m">\frac{\sen x}{x}</span> em 0</td>
+<td>o limite existe mas difere de <span class="m">f(a)</span> ou <span class="m">f(a)</span> não existe; redefinir <span class="m">f(a)</span> resolve</td>
+</tr>
+<tr>
+<td>De salto</td>
+<td><span class="m">\lfloor x \rfloor</span> nos inteiros</td>
+<td>limites laterais finitos e diferentes</td>
+</tr>
+<tr>
+<td>Infinita</td>
+<td><span class="m">\frac1x</span> em 0</td>
+<td>algum limite lateral é infinito</td>
+</tr>
+<tr>
+<td>Oscilante (essencial)</td>
+<td><span class="m">\sen\frac1x</span> em 0</td>
+<td>não há limite lateral</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-teoremas-sobre-funcoes-continuas"><span class="n">21.7</span><span>Teoremas sobre funções contínuas</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema do valor intermediário (Bolzano)</b></p>
+<p>Se <span class="m">f</span> é contínua em <span class="m">[a, b]</span> e <span class="m">k</span> está entre <span class="m">f(a)</span> e <span class="m">f(b)</span>, existe <span class="m">c \in [a, b]</span> com <span class="m">f(c) = k</span>. Em particular, se <span class="m">f(a)</span> e <span class="m">f(b)</span> têm sinais opostos, <span class="m">f</span> tem raiz em <span class="m">]a, b[</span> (é o que justifica o <strong>método da bissecção</strong>).</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Consequências curiosas</b></p>
+<ul>
+<li>Todo polinômio real de grau ímpar tem raiz real.</li>
+<li>Em qualquer instante, há dois pontos antípodas do equador com a mesma temperatura (aplique o TVI a <span class="m">T(\theta) - T(\theta + \pi)</span>).</li>
+<li>Uma mesa de quatro pés iguais em chão contínuo pode ser girada até ficar firme.</li>
+</ul>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Teorema de Weierstrass (valores extremos)</b></p>
+<p>Toda função contínua num intervalo <strong>fechado e limitado</strong> <span class="m">[a, b]</span> é limitada e atinge máximo e mínimo absolutos. (Falha em intervalos abertos: <span class="m">\frac1x</span> em <span class="m">]0, 1]</span>.)</p>
+</div>
+<ul>
+<li>A inversa de uma função contínua e estritamente monótona num intervalo é contínua.</li>
+<li><strong>Continuidade uniforme</strong>: <span class="m">\forall\varepsilon\ \exists\delta</span> que serve para todos os pontos ao mesmo tempo. <strong>Heine–Cantor</strong>: contínua em <span class="m">[a, b]</span> implica uniformemente contínua. (<span class="m">x^2</span> em <span class="m">\R</span> e <span class="m">\frac1x</span> em <span class="m">]0, 1]</span> são contínuas mas não uniformemente.)</li>
+<li><strong>Lipschitz</strong>: <span class="m">\abs{f(x) - f(y)} \le K\abs{x - y}</span>; implica continuidade uniforme.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-notacao-assintotica"><span class="n">21.8</span><span>Notação assintótica</span></h3>
+<p>Quando <span class="m">x \to a</span> (ou <span class="m">\infty</span>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Notação</th>
+<th>Significado</th>
+<th>Exemplo (<span class="m">x \to 0</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">f = o(g)</span></td>
+<td><span class="m">f/g \to 0</span> (<span class="m">f</span> é desprezível diante de <span class="m">g</span>)</td>
+<td><span class="m">x^2 = o(x)</span></td>
+</tr>
+<tr>
+<td><span class="m">f = O(g)</span></td>
+<td><span class="m">\abs{f/g}</span> limitada</td>
+<td><span class="m">\sen x = O(x)</span></td>
+</tr>
+<tr>
+<td><span class="m">f \sim g</span></td>
+<td><span class="m">f/g \to 1</span> (equivalentes)</td>
+<td><span class="m">\sen x \sim x</span>, <span class="m">\ \ln(1 + x) \sim x</span>, <span class="m">\ 1 - \cos x \sim \frac{x^2}{2}</span></td>
+</tr>
+<tr>
+<td><span class="m">f = \Theta(g)</span></td>
+<td><span class="m">f = O(g)</span> e <span class="m">g = O(f)</span></td>
+<td><span class="m">2x + x^2 = \Theta(x)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Em produtos e quocientes pode-se trocar uma função por outra equivalente; em somas, não sem cuidado (<span class="m">\sen x - x \not\sim x - x</span>). Em computação, <span class="m">O(n\log n)</span> descreve o crescimento do custo de algoritmos quando <span class="m">n \to \infty</span>.</p>
+</section>
