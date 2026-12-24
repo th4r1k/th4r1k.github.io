@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>try{var i=localStorage.idioma,e=/^\/en\//.test(location.pathname);if(i==='en'&&!e)location.replace('/en'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Biblioteca: 53 livros de graça para ler e consultar</title>
 <meta name="description" content="53 livros gratuitos em oito estantes: arte, ideias, natureza, saúde, computação, aprender, mente e família. Com busca por assunto no texto inteiro.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://th4r1k.github.io/biblioteca/">
+<link rel="canonical" href="https://th4r1k.github.io/biblioteca/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://th4r1k.github.io/biblioteca/">
@@ -51,6 +52,7 @@
 .bib [data-l] b{grid-column:1;display:block;font-weight:400;font-size:1.24rem;line-height:1.1;text-wrap:balance}.bib [data-l] span{grid-column:1;display:block;margin-top:3px;font-size:.9375rem;line-height:1.32;text-wrap:pretty}
 .bib [data-l] .des{grid-column:2;grid-row:1/3;width:42px;height:42px;justify-self:center}.bib [data-l] small{grid-column:2;grid-row:3;justify-self:center;font-size:.8125rem;line-height:1;white-space:nowrap;margin-top:5px;opacity:.92}
 @media(hover:hover){.bib-pilha>li>a:hover,.bib-achados>li>[data-l]:hover{translate:8px 0}}
+.bib-pilha small i,.bib-achados small i{display:none}.bib-pilha [hreflang=pt] span::after,.bib-achados [hreflang=pt] span::after{content:" (in Portuguese)";opacity:.85}
 /* o que a busca achou */
 .bib-achados{display:grid;gap:16px}.bib-achados:not(:empty){margin-top:14px!important}.bib-caps{margin:4px 0 0 10px!important;border-left:2px solid var(--ouro)}.bib-caps a{display:block;color:var(--creme);padding:8px 6px 8px 14px;line-height:1.3;text-decoration:underline!important;text-decoration-color:#fbf2dc66!important;text-underline-offset:4px;text-decoration-thickness:1px}@media(hover:hover){.bib-caps a:hover{text-decoration-color:var(--ouro)!important}}
 .bib mark{background:none;color:var(--ouro);font-weight:700}.bib-nada{line-height:1.45}.bib-nada a{color:var(--ouro);text-decoration:underline;text-underline-offset:4px}
@@ -76,7 +78,7 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 .capas [data-l]::after{content:"";grid-area:3/1;height:var(--b);margin:0 calc(var(--g)/-2);background:linear-gradient(#c68f58,#9a683a 40%,#7b4f2a);box-shadow:0 7px 9px -4px #0009}
 .capas [data-l] b{grid-area:1/1;z-index:1;color:var(--t);font-size:clamp(1.2rem,5.6vw,1.42rem);line-height:1.07;padding:15px 10px 0 22px;overflow-wrap:break-word}
 .capas [data-l] .des{grid-area:2/1;z-index:1;color:var(--t);width:64%;height:auto;place-self:end;margin:8px 12px 13px 0}
-.capas [data-l] span{grid-area:4/1;font-size:.9375rem;line-height:1.36;margin-top:15px}.capas [data-l] small{grid-area:5/1;justify-self:start;margin-top:7px;font-size:.875rem;font-weight:700;color:var(--ouro);opacity:1}.capas small::after{content:" de leitura"}
+.capas [data-l] span{grid-area:4/1;font-size:.9375rem;line-height:1.36;margin-top:15px}.capas [data-l] small{grid-area:5/1;justify-self:start;margin-top:7px;font-size:.875rem;font-weight:700;color:var(--ouro);opacity:1}.capas small::after{content:" de leitura"}small i{font-style:normal}
 .capas [data-l]::before,.capas [data-l] b,.capas [data-l] .des{transition:translate .24s cubic-bezier(.2,.8,.3,1)}
 @media(hover:hover){.capas [data-l]:hover::before,.capas [data-l]:hover b,.capas [data-l]:hover .des{translate:0 -9px}}
 .bib.buscando .estantes,.bib.buscando .ilha,.bib.buscando .lendo{display:none}
@@ -97,7 +99,7 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 </style>
 </head>
 <body>
-<header class="topo"><a href="/">Tudo aqui é de graça</a><a href="/#biblioteca">Ver a ilha</a></header>
+<header class="topo"><a href="/">Tudo aqui é de graça</a><a class="i" href="/en/biblioteca/" lang="en" hreflang="en" onclick="try{localStorage.idioma='en'}catch(e){}">English</a></header>
 <main class="bib" id="bib">
 <section class="entrada">
 <div class="ilha" aria-hidden="true"></div>
@@ -118,14 +120,14 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 <section class="bib-painel estante" id="familia" data-e="familia" style="--c:#c43a70;--t:#ffffff;--n:4"><h2>Família e vínculos</h2><ul class="capas"><li><a data-l="relacoes" data-b="relacionamento amigos solidão conflito limites amor amizade timidez família casamento namoro" href="/biblioteca/relacoes/" style="--c:#a92c64;--t:#ffffff;--f:#ffd3e4;--h:3.5"><b class="l-brig7">Amizades e vínculos</b><span>Fazer amigos, manter quem importa, reparar mágoas e pôr limites.</span><svg class="des" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="35" cy="50" r="25" stroke-width="10"/><path class="d" d="M45.3 34.6A25 25 0 1 1 47 67.4" stroke-width="10"/><path class="d" d="M41.5 58.6A25 25 0 0 1 42.5 39" stroke-width="10"/></svg><small>35 min</small></a></li><li><a data-l="terapia-de-casal" data-b="casamento relacionamento briga separação comunicação Gottman psicólogo namoro divórcio casal" href="/biblioteca/terapia-de-casal/" style="--c:#2b55a6;--t:#ffffff;--f:#f0c27a;--h:3.1"><b class="l-ale8">Terapia de casal</b><span>Quando procurar, como funciona, quanto custa e práticas para o dia a dia.</span><svg class="des" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 10A40 40 0 0 0 44 90z"/><path class="b" d="M56 10A40 40 0 0 1 56 90z"/><path class="c" d="M44 40H56M44 60H56" stroke-width="5"/></svg><small>27 min</small></a></li><li><a data-l="desfralde" data-b="desfralde penico xixi cocô banheiro criança bebê desfraldar filho filhos" href="/biblioteca/desfralde/" style="--c:#ffd146;--t:#1d1a15;--f:#2a3fc4;--h:2.0"><b class="l-bal28">Adeus, fralda</b><span>O desfralde em dez passos: os sinais da criança, os escapes e a noite.</span><svg class="des" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M66 40V20A9 9 0 0 1 84 20V40z"/><rect x="10" y="38" width="80" height="11" rx="5.5"/><path d="M18 52H82C81 68 74 78 66 82V92H34V82C26 78 19 68 18 52z"/></svg><small>12 min</small></a></li><li><a data-l="tchau-chupeta" data-b="bico criança bebê dentes mordida pediatra chupeta filho filhos" href="/biblioteca/tchau-chupeta/" style="--c:#ffb59c;--t:#2a1b24;--f:#d8402a;--h:2.0"><b class="l-sni8">Tchau, chupeta</b><span>Como tirar aos poucos, com carinho, e ideias para o dia da despedida.</span><svg class="des" viewBox="0 0 100 100" aria-hidden="true"><circle class="d" cx="50" cy="77" r="16" stroke-width="7"/><path class="b" d="M39 40V18A11 11 0 0 1 61 18V40z"/><path d="M14 38C26 34 38 40 50 40S74 34 86 38C94 42 94 56 86 60C74 64 62 60 50 60S26 64 14 60C6 56 6 42 14 38z"/></svg><small>11 min</small></a></li></ul></section>
 </div>
 </main>
-<footer class="pe"><p>Todo o conteúdo é gratuito, para divulgar e compartilhar conhecimento.</p><nav aria-label="Mais"><a href="/#contato">Pedir um assunto ou avisar de um erro</a><a href="/#pix">Ajudar a continuar</a><a href="/#lista">Cursos, jogos e treinos</a></nav></footer>
+<footer class="pe"><p>Todo o conteúdo é gratuito, para divulgar e compartilhar conhecimento.</p><nav aria-label="Mais"><a href="/#biblioteca">Ver a ilha</a><a href="/#contato">Pedir um assunto ou avisar de um erro</a><a href="/#pix">Ajudar a continuar</a><a href="/#lista">Cursos, jogos e treinos</a></nav></footer>
 <script type="module">
-import { liga } from './estante.js?v=dd291bba';
+import { liga } from './estante.js?v=dccdd174';
 const b = liga(document.getElementById('bib')), q = new URLSearchParams(location.search);
 // continuar lendo: o que leitor.js guardou neste aparelho
 const quadro = document.getElementById('lendo'), pilha = quadro.querySelector('ul'), le = () => { try { return JSON.parse(localStorage.getItem('bib-leitura')) || {} } catch { return {} } };
 const lendo = () => { pilha.replaceChildren(...Object.entries(le()).filter(([, v]) => v && v.c && v.p < 100).sort((a, b) => b[1].d - a[1].d).slice(0, 3).flatMap(([id, v]) => {
-  const o = document.querySelector(`.estantes [data-l="${CSS.escape(id)}"]`); if (!o) return []; const li = document.createElement('li'), a = o.cloneNode(true), g = document.createElement('progress'), x = document.createElement('button'); a.href = `/biblioteca/${id}/?continuar`;
+  const o = document.querySelector(`.estantes [data-l="${CSS.escape(id)}"]`); if (!o) return []; const li = document.createElement('li'), a = o.cloneNode(true), g = document.createElement('progress'), x = document.createElement('button'); a.href = o.getAttribute('href') + '?continuar';
   a.querySelector('span').textContent = `Parou em ${v.c}.${v.p ? ` ${v.p}% lido.` : ''}`; g.max = 100; g.value = v.p; g.setAttribute('aria-label', 'Progresso'); a.append(g); x.type = 'button'; x.setAttribute('aria-label', 'Tirar da lista e apagar o progresso: ' + a.querySelector('b').textContent); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   x.onclick = () => { try { const o = le(); delete o[id]; localStorage.setItem('bib-leitura', JSON.stringify(o)) } catch { } lendo() }; li.append(a, x); return [li] })); quadro.hidden = !pilha.children.length }; lendo(); addEventListener('pageshow', e => { if (e.persisted) lendo() });
 if (q.has('buscar')) b.campo.focus(); if (q.get('q')) b.busca(q.get('q'));

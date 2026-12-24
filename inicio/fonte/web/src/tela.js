@@ -1,12 +1,13 @@
 // Tudo que é texto e botão por cima do mar
 import * as T from 'three';
-import { APPS, EMAIL, ILHAS } from './dados.js';
+import { APPS as TODOS, EMAIL, ILHAS, no } from './dados.js';
+const LING = document.documentElement.lang, APPS = TODOS.map(a => no(a, LING)), t_ = (pt, en) => LING === 'en' ? en : pt;
 const $ = s => document.querySelector(s), raiz = document.documentElement, ROTA = ILHAS.map(i => i.id), app = id => APPS.find(a => a.id === id);
-async function copia(texto, b, feito) { let ok = false; try { await navigator.clipboard.writeText(texto); ok = true } catch { const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(t); t.select(); t.setSelectionRange(0, 999); try { ok = document.execCommand('copy') } catch { } t.remove() } const a = b.dataset.txt ||= b.textContent; b.textContent = ok ? feito : 'Não deu para copiar'; $('#aviso').textContent = b.textContent; clearTimeout(b._t); b._t = setTimeout(() => b.textContent = a, 2600) }
+async function copia(texto, b, feito) { let ok = false; try { await navigator.clipboard.writeText(texto); ok = true } catch { const t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.append(t); t.select(); t.setSelectionRange(0, 999); try { ok = document.execCommand('copy') } catch { } t.remove() } const a = b.dataset.txt ||= b.textContent; b.textContent = ok ? feito : t_('Não deu para copiar', 'Could not copy'); $('#aviso').textContent = b.textContent; clearTimeout(b._t); b._t = setTimeout(() => b.textContent = a, 2600) }
 export class Tela {
   constructor() {
     if (window.__tela) return window.__tela; window.__tela = this; this.aberta = false; this.atual = null; this.cb = null; this.carta = $('#cartao'); this.rot = {};
-    document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) { e.preventDefault(); copia(b.dataset.copia === 'pix' ? $('#lista').dataset.pix : EMAIL, b, 'Copiado') } const l = e.target.closest('[data-lista]'); if (l) { e.preventDefault(); this.lista(true, l.dataset.lista) } if (e.target.closest('[data-fecha]')) { e.preventDefault(); this.lista(false) } });
+    document.addEventListener('click', e => { const b = e.target.closest('[data-copia]'); if (b) { e.preventDefault(); copia(b.dataset.copia === 'pix' ? $('#lista').dataset.pix : EMAIL, b, t_('Copiado', 'Copied')) } const l = e.target.closest('[data-lista]'); if (l) { e.preventDefault(); this.lista(true, l.dataset.lista) } if (e.target.closest('[data-fecha]')) { e.preventDefault(); this.lista(false) } });
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.aberta) this.lista(false) });
     const L = $('#livros'); L.addEventListener('toggle', () => { if (L.open) this.estantes() });
     const h = location.hash.slice(1); if (/^(lista|contato|pix|livros)$/.test(h)) this.lista(true, h === 'lista' ? 'topo' : h);
@@ -14,21 +15,21 @@ export class Tela {
   /** a busca e as abas das estantes chegam quando a lista abre */
   estantes() { const L = $('#livros'); return this.est ||= import('/biblioteca/estante.js?v=' + L.dataset.ver).then(m => m.liga(L)).catch(e => { this.est = null; console.warn(e) }) }
   sem3d() { raiz.classList.remove('js', 'pronto', 'dentro'); raiz.classList.add('sem3d'); $('#lista').inert = false; $('#mar').remove?.() }
-  pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = 'Navegar' }
+  pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = t_('Navegar', 'Set sail') }
   liga(cb) {
     this.cb = cb; $('#navegar').addEventListener('click', () => cb.comeca()); $('#marca').addEventListener('click', () => cb.vai('farol')); $('#ant').addEventListener('click', () => this.passo(-1)); $('#prox').addEventListener('click', () => this.passo(1));
-    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : 'Contato'; b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
+    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : t_('Contato', 'Contact'); b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
   }
   passo(d) { const de = this.alvo || this.atual || (d > 0 ? null : 'farol'); let i; if (!de) { const p = this.cb.perto(); i = p === 'farol' ? 1 : ROTA.indexOf(p) } else i = (ROTA.indexOf(de) + d + ROTA.length) % ROTA.length; this.cb.vai(ROTA[i]) }
   comeca() { raiz.classList.add('dentro'); $('#abertura').inert = true; this.fina('') }
   fina(txt) { const c = this.carta; c.className = 'fina'; c.style.cssText = ''; $('#miolo').innerHTML = `<p class="dica">${txt}</p>`; this.alt = 0 }
-  dica() { this.fina(matchMedia('(pointer: coarse)').matches ? 'Toque no mar ou em uma ilha' : 'Clique no mar ou em uma ilha. As setas do teclado também servem') }
-  rumo(id) { this.alvo = id; this.atual = null; const a = app(id); this.fina(a ? `Indo para ${a.curto}` : 'Indo para o farol') }
+  dica() { this.fina(matchMedia('(pointer: coarse)').matches ? t_('Toque no mar ou em uma ilha', 'Tap the sea or an island') : t_('Clique no mar ou em uma ilha. As setas do teclado também servem', 'Click the sea or an island. The arrow keys work too')) }
+  rumo(id) { this.alvo = id; this.atual = null; const a = app(id); this.fina(a ? t_(`Indo para ${a.curto}`, `Heading to ${a.curto}`) : t_('Indo para o farol', 'Heading to the lighthouse')) }
   ilha(id) {
     if (!id) { if (this.atual) { this.atual = null; this.alvo = null; this.dica() } return } this.alvo = null; this.atual = id; const a = app(id), c = this.carta, m = $('#miolo'); 
-    if (a) { c.className = 'cheia'; c.style.cssText = `--c:${a.cor};--t:${a.tinta};--f:${a.faixa}`; c.dataset.id = id; m.innerHTML = `<h2 class="f-${a.fonte}">${a.nome}</h2><p>${a.txt}</p><div class="bts"><a class="bt" href="${a.url}">Abrir</a></div>` }
-    else { c.className = 'cheia farol'; c.style.cssText = '--c:#ffffff;--t:#14213f;--f:#d8402f'; c.dataset.id = id; m.innerHTML = `<h2>Contato</h2><p>Tudo aqui é gratuito, para divulgar e compartilhar conhecimento. Pedidos, sugestões e correções: <b>${EMAIL}</b></p><p>Gostou e quer ajudar a continuar? Doe pelo Pix. A chave é o mesmo e-mail.</p><div class="bts"><a class="bt" href="${$('#lista').dataset.mail}">Escrever e-mail</a><button class="bt" type="button" data-copia="chave">Copiar chave Pix</button><button class="bt leve" type="button" data-lista="pix">QR code</button></div>` }
-    const p = ROTA.indexOf(id), nm = i => { const q = ROTA[(i + ROTA.length) % ROTA.length]; return app(q)?.curto || 'Contato' }; $('#ant').setAttribute('aria-label', 'Ir para ' + nm(p - 1)); $('#prox').setAttribute('aria-label', 'Ir para ' + nm(p + 1)); this.alt = 0;
+    if (a) { c.className = 'cheia'; c.style.cssText = `--c:${a.cor};--t:${a.tinta};--f:${a.faixa}`; c.dataset.id = id; m.innerHTML = `<h2 class="f-${a.fonte}">${a.nome}</h2><p>${a.txt}</p><div class="bts"><a class="bt" href="${a.url}">${t_('Abrir', 'Open')}</a></div>` }
+    else { c.className = 'cheia farol'; c.style.cssText = '--c:#ffffff;--t:#14213f;--f:#d8402f'; c.dataset.id = id; m.innerHTML = `<h2>${t_('Contato', 'Contact')}</h2><p>${t_('Tudo aqui é gratuito, para divulgar e compartilhar conhecimento. Pedidos, sugestões e correções:', 'Everything here is free, to spread and share knowledge. Requests, suggestions and corrections:')} <b>${EMAIL}</b></p><p>${t_('Gostou e quer ajudar a continuar? Doe pelo Pix. A chave é o mesmo e-mail.', 'Did you like it and want to help keep it going? Donate through Pix, the Brazilian instant payment system. The key is the same e-mail.')}</p><div class="bts"><a class="bt" href="${$('#lista').dataset.mail}">${t_('Escrever e-mail', 'Write an e-mail')}</a><button class="bt" type="button" data-copia="chave">${t_('Copiar chave Pix', 'Copy Pix key')}</button><button class="bt leve" type="button" data-lista="pix">QR code</button></div>` }
+    const p = ROTA.indexOf(id), nm = i => { const q = ROTA[(i + ROTA.length) % ROTA.length]; return app(q)?.curto || t_('Contato', 'Contact') }; $('#ant').setAttribute('aria-label', t_('Ir para ', 'Go to ') + nm(p - 1)); $('#prox').setAttribute('aria-label', t_('Ir para ', 'Go to ') + nm(p + 1)); this.alt = 0;
   }
   ocupa() { if (!this.atual) return 0; if (!this.alt) this.alt = this.carta.offsetHeight / innerHeight; return Math.min(.55, this.alt) }
   lista(abre, onde) {

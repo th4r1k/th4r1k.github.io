@@ -101,7 +101,7 @@ export function material(defs, uni) {
 // o mesmo número de versão do app.js vai em cada arquivo, para nunca misturar versões guardadas pelo navegador
 export const VERSAO = (() => { try { return new URL(import.meta.url).search } catch { return '' } })();
 // o que o farol precisa já vem sendo baixado desde o topo da página (window.cedo), junto com este código
-export const pega = url => { const k = url.replace('mundo/../', '').replace('inicio/', ''), p = window.cedo?.[k]; if (!p) return fetch(url + VERSAO); delete window.cedo[k]; return p.catch(() => fetch(url + VERSAO)) };
+export const pega = url => { const k = url.replace('mundo/../', '').replace(/^\/?inicio\//, ''), p = window.cedo?.[k]; if (!p) return fetch(url + VERSAO); delete window.cedo[k]; return p.catch(() => fetch(url + VERSAO)) };
 export async function baixa(url) {
   const r = await pega(url); if (!r.ok) throw new Error(url + ' ' + r.status);
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();

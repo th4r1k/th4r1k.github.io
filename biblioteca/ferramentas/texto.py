@@ -6,6 +6,13 @@ from bs4 import BeautifulSoup, Comment, NavigableString
 PARADAS = set('''a ao aos aquela aquelas aquele aqueles aquilo as ate cada com como da das de dela delas dele deles depois do dos e ela elas ele eles em entre era essa essas esse esses esta estas este estes eu foi for foram ha isso isto ja la lhe lhes mais mas me mesmo meu minha muito na nao nas nem no nos nossa nosso num numa o os ou para pela pelas pelo pelos por porque qual quando que quem se seja sem ser seu seus sua suas so sao tambem tao te tem tinha um uma umas uns voce voces'''.split())
 
 
+PARADAS_PT = PARADAS; PARADAS_EN = set('a about above after again all also am an and any are as at be because been before being below between both but by can could did do does down each few for from further had has have he her here hers him his how i if in into is it its just me more most my no nor not now of off on once only or other our out over own same she should so some such than that the their them then there these they this those through to too under until up very was we were what when where which while who whom why will with would you your'.split()); LINGUA = 'pt'
+
+
+def idioma(l):
+    global LINGUA, PARADAS; LINGUA = l; PARADAS = PARADAS_EN if l == 'en' else PARADAS_PT
+
+
 def simples(t):
     """minúsculas e sem acento"""
     return ''.join(c for c in unicodedata.normalize('NFD', t.lower()) if not unicodedata.combining(c))
@@ -13,6 +20,7 @@ def simples(t):
 
 def raiz(p):
     """singular aproximado. A mesma regra existe em estante.js: mudou aqui, mude lá"""
+    if LINGUA == 'en': return p if len(p) < 4 or not p.endswith('s') or p[-2] in 'sui' else p[:-3] + 'y' if p.endswith('ies') and len(p) > 4 else p[:-1]
     r = _um(p); return r[:-1] if len(r) > 4 and r.endswith('re') else r      # árvore e árvores
 
 

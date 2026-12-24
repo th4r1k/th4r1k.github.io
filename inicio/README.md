@@ -21,6 +21,7 @@ Endereços que abrem num lugar certo: `/#fisica` (ou o nome de qualquer ilha), `
 - Nomes, frases e cores dos apps, e o e-mail: `fonte/web/src/dados.js`. O QR code do Pix sai desse mesmo e-mail.
 - Abertura, contato e Pix da lista: `fonte/web/pagina.html`.
 - Cartão do farol e avisos: `fonte/web/src/tela.js`.
+- Inglês (`/en/`): `fonte/web/en.js` traduz a página; os apps têm nome e frase em `EN`, em `dados.js`; quando um app ganhar versão em inglês, entre em `TRADUZIDOS`.
 - Livros e estantes da Biblioteca: `../biblioteca/acervo.json`. Rode antes `python3 biblioteca/ferramentas/monta.py`, que escreve o trecho da lista (detalhes em [../biblioteca/README.md](../biblioteca/README.md)).
 
 Depois, monte de novo:

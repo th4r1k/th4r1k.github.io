@@ -1,0 +1,23 @@
+// A página principal em inglês: [português, inglês], trocados em pagina.html por monta.mjs, que para se algum trecho sumir
+export default [
+  ['<html lang="pt-BR">', '<html lang="en">'],
+  ['<title>Tudo aqui é de graça: matemática, física, química, biologia, japonês, xadrez, biblioteca e mais</title>', '<title>Everything here is free: math, physics, chemistry, biology, Japanese, chess, a library and more</title>'],
+  ['Cursos, jogos, treinos e livros gratuitos para divulgar e compartilhar conhecimento: matemática, física, química, biologia, japonês, xadrez, poker, calistenia, férias com criança pequena e uma biblioteca com busca por assunto.', 'Free courses, games, training and books to spread and share knowledge: math, physics, chemistry, biology, Japanese, chess, poker, calisthenics, holidays with a small child and a library with search by topic.'],
+  ['<link rel="canonical" href="https://th4r1k.github.io/">', '<link rel="canonical" href="https://th4r1k.github.io/en/">'],
+  ['content="pt_BR"', 'content="en_US"'], ['<meta property="og:url" content="https://th4r1k.github.io/">', '<meta property="og:url" content="https://th4r1k.github.io/en/">'],
+  ['content="Tudo aqui é de graça"', 'content="Everything here is free"'],
+  ['Matemática, física, química, biologia, japonês, xadrez, poker, calistenia, férias com criança pequena e uma biblioteca. Cursos, jogos, treinos e livros gratuitos.', 'Math, physics, chemistry, biology, Japanese, chess, poker, calisthenics, holidays with a small child and a library. Free courses, games, training and books.'],
+  ['Um farol de papel sobre dez livros, no mar ao anoitecer, com ilhas de papel acesas em volta', 'A paper lighthouse on ten books, at sea at dusk, with lit paper islands around it'],
+  ['type="button">Tudo aqui é de graça</button>', 'type="button">Everything here is free</button>'], ['data-lista="topo">Lista</button>', 'data-lista="topo">List</button>'],
+  ['<h1>Tudo aqui é de&nbsp;graça</h1>', '<h1>Everything here is&nbsp;free</h1>'],
+  ['Cursos, jogos, treinos e livros para divulgar e compartilhar conhecimento.<span class="i"> Cada ilha é um deles.</span>', 'Courses, games, training and books to spread and share knowledge.<span class="i"> Each island is one of them.</span>'],
+  ['disabled>Carregando<', 'disabled>Loading<'], ['>Ver a lista<', '>See the list<'], ['aria-label="Ilha anterior"', 'aria-label="Previous island"'], ['aria-label="Próxima ilha"', 'aria-label="Next island"'],
+  ['aria-label="Fechar a lista"', 'aria-label="Close the list"'], ['>O que tem aqui<', '>What is here<'], ['Todo o conteúdo é gratuito. A ideia é divulgar e compartilhar conhecimento.', 'All content is free. The idea is to spread and share knowledge. The translation into English is under way.'],
+  ['<h2>Pedidos, sugestões e correções</h2>', '<h2>Requests, suggestions and corrections</h2>'],
+  ['Quer pedir um assunto, sugerir uma melhoria ou avisar de um erro? Escreva para', 'Want to request a topic, suggest an improvement or report an error? Write to'],
+  ['>Escrever e-mail<', '>Write an e-mail<'], ['>Copiar endereço<', '>Copy address<'], ['<h2>Quer ajudar a continuar?</h2>', '<h2>Want to help keep this going?</h2>'],
+  ['Se você gostou de algo, pode doar qualquer valor pelo Pix. A chave é o mesmo e-mail:', 'If you liked something, you can donate any amount through Pix, the Brazilian instant payment system. The key is the same e-mail:'],
+  ['No computador, aponte o app do seu banco para o código. No celular, copie a chave e cole no app.', 'On a computer, point your Brazilian bank app at the code. On a phone, copy the key and paste it into the app.'],
+  ['>Copiar chave Pix<', '>Copy Pix key<'], ['>Copiar código Pix<', '>Copy Pix code<'],
+  ['href="/en/" lang="en" hreflang="en" data-lingua="en">English<', 'href="/" lang="pt" hreflang="pt" data-lingua="pt">Português<'], ['href="/en/#lista" lang="en" hreflang="en" data-lingua="en">English<', 'href="/#lista" lang="pt" hreflang="pt" data-lingua="pt">Português<'],
+];

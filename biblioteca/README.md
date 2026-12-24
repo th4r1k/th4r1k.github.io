@@ -40,3 +40,15 @@ Se a página usar fontes do Google Fonts ou do Fontsource no jsDelivr, `monta.py
 Tudo acontece no aparelho de quem procura. `busca/indice.json` traz os capítulos de todos os livros, e há um arquivo por letra com as palavras do texto, baixado só quando alguém digita uma palavra com aquela letra. A busca ignora acentos, junta singular e plural e abre o livro no capítulo.
 
 A regra que reduz as palavras está em dois lugares, `raiz()` em `estante.js` e em `ferramentas/texto.py`. Mudou uma, mude a outra.
+
+## Outros idiomas
+
+O português é a origem. O inglês fica em `/en/biblioteca/`, gerado por `monta.py` a partir da página em português: não edite nada lá à mão.
+
+- `ferramentas/idiomas/en.json`: nome, frase e palavras de busca dos 53 livros, e as estantes.
+- `ferramentas/idiomas/en/<livro>.json`: os trechos de um livro, português → inglês. Se o arquivo existe, o livro está em inglês; se não, a biblioteca em inglês abre o português e avisa.
+- `ferramentas/idiomas/en/_pagina.json`: as frases da página da biblioteca. As dos scripts estão neles mesmos, em `t_('português', 'inglês')`.
+
+Para traduzir um livro: `python3 idiomas.py en <livro> x` lista os trechos numerados; o mesmo comando, recebendo linhas `número<tab>tradução`, guarda. Depois, `python3 monta.py`. Quando o português muda, a montagem diz quais trechos ficaram sem tradução. O progresso de leitura é o mesmo nos dois idiomas.
+
+A escolha do idioma fica em `localStorage.idioma`; com `en`, a página principal e a biblioteca abrem direto em inglês.

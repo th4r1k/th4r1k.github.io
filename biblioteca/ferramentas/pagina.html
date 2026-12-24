@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>try{var i=localStorage.idioma,e=/^\/en\//.test(location.pathname);if(i==='en'&&!e)location.replace('/en'+location.pathname+location.search+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Biblioteca: /*N*/ livros de graça para ler e consultar</title>
 <meta name="description" content="/*N*/ livros gratuitos em oito estantes: arte, ideias, natureza, saúde, computação, aprender, mente e família. Com busca por assunto no texto inteiro.">
 <meta name="robots" content="noindex">
-<link rel="canonical" href="https://th4r1k.github.io/biblioteca/">
+<link rel="canonical" href="https://th4r1k.github.io/biblioteca/"><!--ALT-->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="https://th4r1k.github.io/biblioteca/">
@@ -45,7 +46,7 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 .capas [data-l]::after{content:"";grid-area:3/1;height:var(--b);margin:0 calc(var(--g)/-2);background:linear-gradient(#c68f58,#9a683a 40%,#7b4f2a);box-shadow:0 7px 9px -4px #0009}
 .capas [data-l] b{grid-area:1/1;z-index:1;color:var(--t);font-size:clamp(1.2rem,5.6vw,1.42rem);line-height:1.07;padding:15px 10px 0 22px;overflow-wrap:break-word}
 .capas [data-l] .des{grid-area:2/1;z-index:1;color:var(--t);width:64%;height:auto;place-self:end;margin:8px 12px 13px 0}
-.capas [data-l] span{grid-area:4/1;font-size:.9375rem;line-height:1.36;margin-top:15px}.capas [data-l] small{grid-area:5/1;justify-self:start;margin-top:7px;font-size:.875rem;font-weight:700;color:var(--ouro);opacity:1}.capas small::after{content:" de leitura"}
+.capas [data-l] span{grid-area:4/1;font-size:.9375rem;line-height:1.36;margin-top:15px}.capas [data-l] small{grid-area:5/1;justify-self:start;margin-top:7px;font-size:.875rem;font-weight:700;color:var(--ouro);opacity:1}.capas small::after{content:" de leitura"}small i{font-style:normal}
 .capas [data-l]::before,.capas [data-l] b,.capas [data-l] .des{transition:translate .24s cubic-bezier(.2,.8,.3,1)}
 @media(hover:hover){.capas [data-l]:hover::before,.capas [data-l]:hover b,.capas [data-l]:hover .des{translate:0 -9px}}
 .bib.buscando .estantes,.bib.buscando .ilha,.bib.buscando .lendo{display:none}
@@ -66,7 +67,7 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 </style>
 </head>
 <body>
-<header class="topo"><a href="/">Tudo aqui é de graça</a><a href="/#biblioteca">Ver a ilha</a></header>
+<header class="topo"><a href="/">Tudo aqui é de graça</a><!--IDIOMA--></header>
 <main class="bib" id="bib">
 <section class="entrada">
 <div class="ilha" aria-hidden="true"></div>
@@ -80,14 +81,14 @@ h1,h2,p{margin:0}h1,h2{text-wrap:balance}p{text-wrap:pretty}a{color:inherit}a,bu
 <!--ESTANTES-->
 </div>
 </main>
-<footer class="pe"><p>Todo o conteúdo é gratuito, para divulgar e compartilhar conhecimento.</p><nav aria-label="Mais"><a href="/#contato">Pedir um assunto ou avisar de um erro</a><a href="/#pix">Ajudar a continuar</a><a href="/#lista">Cursos, jogos e treinos</a></nav></footer>
+<footer class="pe"><p>Todo o conteúdo é gratuito, para divulgar e compartilhar conhecimento.</p><nav aria-label="Mais"><a href="/#biblioteca">Ver a ilha</a><a href="/#contato">Pedir um assunto ou avisar de um erro</a><a href="/#pix">Ajudar a continuar</a><a href="/#lista">Cursos, jogos e treinos</a></nav></footer>
 <script type="module">
 import { liga } from './estante.js?v=/*VER*/';
 const b = liga(document.getElementById('bib')), q = new URLSearchParams(location.search);
 // continuar lendo: o que leitor.js guardou neste aparelho
 const quadro = document.getElementById('lendo'), pilha = quadro.querySelector('ul'), le = () => { try { return JSON.parse(localStorage.getItem('bib-leitura')) || {} } catch { return {} } };
 const lendo = () => { pilha.replaceChildren(...Object.entries(le()).filter(([, v]) => v && v.c && v.p < 100).sort((a, b) => b[1].d - a[1].d).slice(0, 3).flatMap(([id, v]) => {
-  const o = document.querySelector(`.estantes [data-l="${CSS.escape(id)}"]`); if (!o) return []; const li = document.createElement('li'), a = o.cloneNode(true), g = document.createElement('progress'), x = document.createElement('button'); a.href = `/biblioteca/${id}/?continuar`;
+  const o = document.querySelector(`.estantes [data-l="${CSS.escape(id)}"]`); if (!o) return []; const li = document.createElement('li'), a = o.cloneNode(true), g = document.createElement('progress'), x = document.createElement('button'); a.href = o.getAttribute('href') + '?continuar';
   a.querySelector('span').textContent = `Parou em ${v.c}.${v.p ? ` ${v.p}% lido.` : ''}`; g.max = 100; g.value = v.p; g.setAttribute('aria-label', 'Progresso'); a.append(g); x.type = 'button'; x.setAttribute('aria-label', 'Tirar da lista e apagar o progresso: ' + a.querySelector('b').textContent); x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   x.onclick = () => { try { const o = le(); delete o[id]; localStorage.setItem('bib-leitura', JSON.stringify(o)) } catch { } lendo() }; li.append(a, x); return [li] })); quadro.hidden = !pilha.children.length }; lendo(); addEventListener('pageshow', e => { if (e.persisted) lendo() });
 if (q.has('buscar')) b.campo.focus(); if (q.get('q')) b.busca(q.get('q'));

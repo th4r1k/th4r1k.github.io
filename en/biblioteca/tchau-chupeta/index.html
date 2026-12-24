@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&amp;family=Sniglet:wght@800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Nunito';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Nunito';font-style:normal;font-weight:800;font-display:swap;src:url(/biblioteca/fontes/nunito-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Sniglet';font-style:normal;font-weight:800;font-display:swap;src:url(/biblioteca/fontes/sniglet-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Bye-bye, pacifier</title>
+<style>
+/* VOICE everyday and tender: warm, calm, plenty of air, never alarming
+   IDEA the growth ruler on a bedroom door frame, plus the sticker chart on the fridge
+   PICTURE an age ruler: drag the pacifier along the months and the phase card answers
+   COLOUR white ground (plum night in dark), coral from the pacifier shield, sun-yellow stars, plum for getting help
+   TYPE Sniglet 800, bubbly like a pacifier, with Nunito for reading
+   LAYOUT laptop: title and readout on top, ruler full width, card beside phase list; phone: title, ruler, card, list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1320);--ink:light-dark(#2a1b24,#f6ece8);--soft:light-dark(#6b5560,#c9b5bd);--tint:light-dark(#fff1ea,#251a28);--card:light-dark(#ffffff,#2c2030);--line:light-dark(#f1d8cd,#433141);--coral:light-dark(#e8553f,#ff7a63);--link:light-dark(#b23a26,#ff9a87);--sun:light-dark(#ffbf2f,#ffc94d);--plum:light-dark(#7a3355,#e08aae);--p1:light-dark(#ffe6dc,#3b2a33);--p2:light-dark(#ffc4ad,#6a3b3d);--p3:light-dark(#ff9478,#9a4234);--p4:light-dark(#e8553f,#e8553f);--p5:light-dark(#7a3355,#b4527e);--r:26px;--f1:"Sniglet","Nunito",ui-rounded,system-ui,sans-serif;--f2:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f2);overflow-x:clip}
+h1,h2,h3{font-family:var(--f1);font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,52px);letter-spacing:-.02em}
+h2{font-size:clamp(24px,3.4vw,28px);letter-spacing:-.01em}
+h3{font-size:20px}
+p,ul,ol,dl,dd{margin:0}
+a{color:var(--link);font-weight:700;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.band{--panel:var(--tint);padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.tint{--panel:var(--card);background:var(--tint)}
+.wrap{max-width:1240px;margin-inline:auto}
+.intro{color:var(--soft);max-width:62ch;margin-top:10px}
+.hero{padding-bottom:clamp(24px,3vw,40px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;align-items:end}
+.lede{max-width:60ch;margin-top:14px}
+.readout{text-align:end}
+.readout label{display:block;font-size:14px;font-weight:800;color:var(--soft)}
+.readout output{display:block;font:800 clamp(24px,3.4vw,28px)/1.15 var(--f1);color:var(--link);white-space:nowrap}
+.readout small{display:block;font-size:14px;color:var(--soft)}
+.ruler{margin-top:24px}
+input[type=range]{--track:linear-gradient(90deg,var(--p1) 0 calc(var(--r) + (100% - 2*var(--r))*.125),var(--p2) 0 calc(var(--r) + (100% - 2*var(--r))*.25),var(--p3) 0 calc(var(--r) + (100% - 2*var(--r))*.5),var(--p4) 0 calc(var(--r) + (100% - 2*var(--r))*.75),var(--p5) 0);-webkit-appearance:none;appearance:none;display:block;width:100%;height:56px;margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:40px;border-radius:20px;background:var(--track);box-shadow:inset 0 0 0 1px var(--line)}
+input[type=range]::-moz-range-track{height:40px;border-radius:20px;background:var(--track);box-shadow:inset 0 0 0 1px var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;box-sizing:border-box;width:52px;height:52px;margin-top:-6px;border-radius:50%;border:4px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='9' r='6' fill='none' stroke='%23e8553f' stroke-width='3'/%3E%3Cellipse cx='16' cy='19' rx='14' ry='9' fill='%23e8553f'/%3E%3Cellipse cx='8' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Cellipse cx='24' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='19' r='4.5' fill='%23ffbf2f'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+input[type=range]::-moz-range-thumb{box-sizing:border-box;width:52px;height:52px;border-radius:50%;border:4px solid var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='9' r='6' fill='none' stroke='%23e8553f' stroke-width='3'/%3E%3Cellipse cx='16' cy='19' rx='14' ry='9' fill='%23e8553f'/%3E%3Cellipse cx='8' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Cellipse cx='24' cy='19' rx='2.4' ry='2' fill='%23fff'/%3E%3Ccircle cx='16' cy='19' r='4.5' fill='%23ffbf2f'/%3E%3C/svg%3E") center/32px no-repeat;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--link);outline-offset:3px}
+input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--link);outline-offset:3px}
+.ticks{position:relative;height:34px;margin:6px var(--r) 0;background:repeating-linear-gradient(90deg,var(--soft) 0 1px,transparent 1px calc(100%/48)) top/100% 6px no-repeat,repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px calc(100%/4)) top/100% 12px no-repeat}
+.ticks::after{content:"";position:absolute;right:-1px;top:0;width:2px;height:12px;background:var(--ink)}
+.ticks span{position:absolute;top:14px;left:calc(var(--x)*100%);transform:translateX(-50%);font-size:14px;font-weight:700;color:var(--soft);white-space:nowrap}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.hero-bottom{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;margin-top:20px}
+.res{background:var(--panel);border-radius:24px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.res .tag{font-size:14px;font-weight:800;padding:3px 12px;border-radius:99px;background:var(--pc,var(--p3));color:var(--ink)}
+.res[data-p="1"]{--pc:var(--p1)}
+.res[data-p="2"]{--pc:var(--p2)}
+.res[data-p="3"]{--pc:var(--p3)}
+.res[data-p="4"]{--pc:var(--p4)}
+.res[data-p="5"]{--pc:var(--p5)}
+.res[data-p="4"] .tag{color:light-dark(#2a1b24,#1b1320)}
+.res[data-p="5"] .tag{color:light-dark(#ffffff,#1b1320)}
+.goal{font-weight:800}
+.go{margin-top:auto}
+.phases{list-style:none;padding:0;display:grid;gap:4px;align-content:start}
+.phases button{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:8px 14px;border:0;border-radius:16px;background:transparent;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.phases button:hover{background:var(--tint)}
+.phases button[aria-current=true]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--coral)}
+.phases span{display:grid;line-height:1.3}
+.phases b{font-weight:800}
+.phases small{font-size:14px;color:var(--soft)}
+.sw{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px var(--line)}
+.secnav{position:relative;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-inline:max(5vw,16px)}
+.scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px}
+.scroll::-webkit-scrollbar{display:none}
+.scroll a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;color:var(--ink);font-size:14px;text-decoration:none}
+.scroll a:hover{background:var(--tint)}
+.why{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.why>div{background:var(--panel);border-radius:22px;padding:22px}
+.why p{margin-top:8px}
+.steps-grid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:start}
+.side{position:sticky;top:96px}
+.meter{margin-top:20px}
+.meter p{font-weight:800;margin-bottom:8px}
+.bar{height:12px;border-radius:6px;background:var(--tint);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:6px;transition:width .3s}
+.toc{list-style:none;padding:0;margin-top:18px;display:grid;gap:2px}
+.toc a{display:flex;align-items:center;gap:10px;min-height:40px;padding:6px 10px;border-radius:12px;color:var(--ink);font-size:14px;text-decoration:none}
+.toc a::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--coral)}
+.toc a.is-done::before{background:var(--coral)}
+.toc a:hover{background:var(--tint)}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding-block:26px;border-top:1px solid var(--line)}
+.step:first-child{padding-top:0;border-top:0}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 28px/1 var(--f1);color:var(--coral);box-shadow:inset 0 0 0 3px var(--coral);transition:background .2s}
+.step.is-done .num{background:var(--coral);color:light-dark(#ffffff,#1b1320)}
+.step h3{padding-top:12px}
+.step p{margin-top:8px}
+.step ul{margin-top:10px;padding-left:1.15em}
+.step li+li{margin-top:4px}
+.step li::marker{color:var(--coral)}
+.say{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.say>div{background:var(--panel);border-radius:18px;padding:14px 16px}
+.say b{font-size:14px}
+.say p{margin-top:6px}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;padding:0 18px 0 12px;border-radius:99px;box-shadow:inset 0 0 0 2px var(--line);font-weight:800;cursor:pointer;user-select:none}
+.done input{width:22px;height:22px;margin:0;accent-color:var(--coral)}
+.step.is-done .done{box-shadow:inset 0 0 0 2px var(--coral)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:800 14px/1 var(--f2);cursor:pointer}
+.btn:hover{background:var(--panel)}
+.list>.btn{margin-top:8px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px}
+.method{background:var(--panel);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:14px}
+.who{font-size:14px;font-weight:800;color:var(--link);margin-top:-8px}
+.method dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.method dt{font-weight:800}
+.mini{font-size:14px;font-weight:800;color:var(--soft);margin-top:auto;padding-top:6px}
+.stages{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stages li{font-size:14px;line-height:1.35}
+.stages li::before{content:"";display:block;height:14px;border-radius:7px;background:var(--c);margin-bottom:8px}
+.stages b{display:block}
+.rituals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.ritual{background:var(--panel);border-radius:24px;padding:22px}
+.ic{display:block;width:64px;height:64px;margin-bottom:14px}
+.ic .c{fill:var(--coral)}
+.ic .s{fill:var(--sun)}
+.ic .t{fill:var(--p2)}
+.ic .k{fill:var(--ink)}
+.ritual p{margin-top:8px}
+.note{margin-top:20px;font-weight:700;max-width:70ch}
+.avoid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 32px;margin-top:24px}
+.avoid li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--coral);position:relative}
+.x::before,.x::after{content:"";position:absolute;left:9px;right:9px;top:16.5px;height:3px;border-radius:2px;background:light-dark(#ffffff,#1b1320);transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+.avoid p{margin-top:6px}
+.safe{margin-top:36px;background:var(--panel);border-radius:24px;padding:24px 26px}
+.safe ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 36px;margin-top:12px;padding-left:1.15em}
+.safe li::marker{color:var(--coral)}
+.stars-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:48px;align-items:start}
+.field{display:grid;gap:6px;max-width:360px;margin-top:20px}
+.field label{font-size:14px;font-weight:800}
+.field input{font:inherit;font-size:17px;min-height:48px;padding:10px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.count{margin-top:22px;font-weight:800}
+.count b{font:800 28px/1 var(--f1);color:var(--link);margin-right:4px}
+#starNote{margin-top:6px;color:var(--soft);max-width:48ch}
+#resetStars{margin-top:16px}
+.chart{background:var(--panel);border-radius:26px;padding:22px 24px}
+.chart h3{margin-bottom:10px;overflow-wrap:anywhere}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px;align-items:center;gap:8px;min-height:60px;border-top:1px dashed var(--line)}
+.row>span:first-child{font-weight:800}
+.row.head{min-height:36px;border-top:0;font-size:14px;font-weight:800;color:var(--soft)}
+.row.head span{text-align:center;white-space:nowrap}
+.row.head span:first-child{text-align:start}
+.mi{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;margin-right:4px}
+.star{justify-self:center;width:56px;height:56px;display:grid;place-items:center;border:0;border-radius:16px;background:transparent;cursor:pointer;padding:0}
+.star:hover{background:var(--bg)}
+.star svg{width:42px;height:42px;fill:transparent;stroke:var(--soft);stroke-width:1.5;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:var(--sun);stroke:light-dark(#c98a00,#ffc94d)}
+@keyframes pop{0%{transform:scale(.5)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.faq-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+.faq{margin-top:20px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{position:relative;list-style:none;cursor:pointer;font-weight:800;padding:14px 40px 14px 0;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:8px;top:10px;font:800 26px/1 var(--f1);color:var(--coral)}
+details[open]>summary::after{content:"−"}
+details p{padding-bottom:16px}
+.help{background:var(--panel);border-radius:26px;padding:26px;box-shadow:inset 0 0 0 2px var(--plum)}
+.help p{margin-top:12px}
+.help ul{margin-top:10px;padding-left:1.15em}
+.help li+li{margin-top:6px}
+.help li::marker{color:var(--plum)}
+.src{columns:2 320px;column-gap:48px;margin-top:18px;padding-left:1.4em;font-size:14px}
+.src li{break-inside:avoid;margin-bottom:8px}
+.foot{margin-top:28px;font-size:14px;color:var(--soft);max-width:72ch}
+@media(prefers-reduced-motion:no-preference){.star[aria-pressed=true] svg{animation:pop .35s ease-out}}
+@media(prefers-reduced-motion:reduce){.bar i,.num{transition:none}}
+@media(min-width:900px){.secnav{position:sticky;top:0}html{scroll-padding-top:84px}}
+@media(max-width:1000px){.why,.rituals,.avoid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.steps-grid{display:block}.side{display:contents}.toc{display:none}.meter{position:sticky;top:0;z-index:4;background:var(--bg);margin:16px 0 8px;padding:10px 0}.faq-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(max-width:860px){.hero-bottom,.stars-grid{grid-template-columns:minmax(0,1fr)}.stars-grid{gap:28px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.safe ul{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero-top,.why,.avoid,.say{grid-template-columns:minmax(0,1fr)}.readout{text-align:start}.step{grid-template-columns:44px minmax(0,1fr);gap:14px}.num{width:44px;height:44px;font-size:22px}.step h3{padding-top:8px}}
+@media(max-width:560px){.rituals{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){.ticks .t6{display:none}}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="How to phase it out, with kindness, and ideas for the goodbye day."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/tchau-chupeta/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/tchau-chupeta/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/tchau-chupeta/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/tchau-chupeta/"><meta property="og:title" content="Bye-bye, pacifier"><meta property="og:description" content="How to phase it out, with kindness, and ideas for the goodbye day."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/tchau-chupeta.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-ale8;src:url(/biblioteca/fontes/titulos/l-ale8.woff2);font-display:swap}@font-face{font-family:l-bal28;src:url(/biblioteca/fontes/titulos/l-bal28.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}nav.secnav{position:relative!important;top:0!important}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#c43a70"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#familia">Family</a><a class="i" href="/biblioteca/tchau-chupeta/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="star" viewBox="0 0 24 24"><path d="M12 2.5 14.47 9.1 21.51 9.41 15.99 13.8 17.88 20.59 12 16.7 6.12 20.59 8.01 13.8 2.49 9.41 9.53 9.1Z"/></symbol></svg>
+
+<header class="band hero" id="idade">
+<div class="wrap">
+<div class="hero-top">
+<div>
+<h1>Bye-bye, pacifier</h1>
+<p class="lede">A step-by-step guide to help your child give up the pacifier with kindness and without punishment. In short: start cutting back in the first year, phase it out by age 2 and don't go past 3. Already past that? That's fine: the best time is now.</p>
+</div>
+<div class="readout">
+<label for="idade-r">Child's age</label>
+<output id="ageOut" for="idade-r">1 year and 8 months</output>
+<small>Drag the pacifier along the ruler</small>
+</div>
+</div>
+<div class="ruler">
+<input type="range" id="idade-r" min="0" max="48" step="1" value="20" aria-valuetext="1 year and 8 months">
+<div class="ticks" aria-hidden="true"><span style="--x:0">0</span><span class="t6" style="--x:.125">6 mo</span><span style="--x:.25">1 year</span><span style="--x:.5">2 years</span><span style="--x:.75">3 years</span><span style="--x:1">4+</span></div>
+</div>
+<div class="hero-bottom">
+<div class="res" id="res" data-p="3" aria-live="polite">
+<h2 id="resTitle">Time to phase it out</h2>
+<p class="tag" id="resTag">1 to 2 years</p>
+<p id="resText">After 12 months the risks go up, and around 18 months, when the canines come in, the pacifier can already affect the bite. ABOPED (the Brazilian pediatric dentistry association) and Brazil's Ministry of Health consider it ideal to phase it out by age 2.</p>
+<p class="goal" id="resGoal">Goal: pacifier-free by age 2. 4 months left.</p>
+<a class="go" href="#passos">See the step-by-step</a>
+</div>
+<ol class="phases" aria-label="Stages by age">
+<li><button type="button" data-m="3" aria-current="false"><i class="sw" style="--c:var(--p1)"></i><span><b>If you use one, only for soothing and sleep</b><small>0 to 6 months</small></span></button></li>
+<li><button type="button" data-m="9" aria-current="false"><i class="sw" style="--c:var(--p2)"></i><span><b>Start cutting back</b><small>6 to 12 months</small></span></button></li>
+<li><button type="button" data-m="18" aria-current="true"><i class="sw" style="--c:var(--p3)"></i><span><b>Phase it out</b><small>1 to 2 years</small></span></button></li>
+<li><button type="button" data-m="30" aria-current="false"><i class="sw" style="--c:var(--p4)"></i><span><b>Final deadline: age 3</b><small>2 to 3 years</small></span></button></li>
+<li><button type="button" data-m="40" aria-current="false"><i class="sw" style="--c:var(--p5)"></i><span><b>Get it checked</b><small>3 years or older</small></span></button></li>
+</ol>
+</div>
+</div>
+</header>
+
+<nav class="secnav" aria-label="Guide sections"><div class="wrap scroll">
+<a href="#idade">Age</a><a href="#porque">Why stop</a><a href="#passos">Step by step</a><a href="#metodos">Two ways</a><a href="#despedida">The goodbye</a><a href="#evite">What to avoid</a><a href="#estrelas">Star chart</a><a href="#duvidas">Questions</a><a href="#fontes">Sources</a>
+</div></nav>
+
+<main>
+<!--abre--><section id="comece" class="band tint"><div class="wrap"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Ideally, phase it out by age 2.</strong></span></li><li><span><strong>Every adult follows the same plan.</strong> That matters most.</span></li><li><span><strong>Offer another comfort</strong> before taking it away: a cuddle, music, a small blanket.</span></li><li><span><strong>The first days are the hardest.</strong> Comfort the crying and stick to the plan.</span></li><li><span><strong>Never cut the nipple, use pepper or shame the child.</strong></span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#passos"><b>Let's get started</b>Eight steps to tick off</a></li><li><a href="#metodos"><b>Gradually or all at once?</b>Two ways</a></li><li><a href="#despedida"><b>I want to make it a ritual</b>Ideas for the day</a></li><li><a href="#estrelas"><b>I want to motivate my child</b>Star chart</a></li><li><a href="#evite"><b>What shouldn't I do?</b>Mistakes that get in the way</a></li><li><a href="#duvidas"><b>I still have questions</b>Short answers</a></li></ul></div></div></section><!--/abre-->
+<section class="band tint" id="porque"><div class="wrap">
+<h2 id="s-por-que-tirar-no-tempo-certo">Why stop at the right time</h2>
+<p class="intro">Pacifiers soothe, and many families use them. The concern is prolonged use.</p>
+<div class="why">
+<div><h3 id="s-dentes-e-mordida">Teeth and bite</h3><p>Using a pacifier at age 3 or older raises the chance of an open bite, when the front teeth don't meet. Constant use can also lead to a crossbite.</p></div>
+<div><h3 id="s-ouvidos">Ears</h3><p>Ear infections are more common in pacifier users: sucking doesn't properly stimulate the tube that connects the ear to the throat. Pacifiers are one of the avoidable risk factors for repeated ear infections.</p></div>
+<div><h3 id="s-fala-mastigacao-e-respiracao">Speech, chewing and breathing</h3><p>Sucking a pacifier uses different muscles from breastfeeding, which can cause problems with chewing, speech, tooth alignment and breathing.</p></div>
+<div><h3 id="s-infeccoes-na-boca">Mouth infections</h3><p>Canker sores and oral thrush are common in children who use pacifiers.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="passos"><div class="wrap steps-grid">
+<div class="side">
+<h2 id="s-passo-a-passo">Step by step</h2>
+<p class="intro">Eight steps, in order. Tick each one when you finish it.</p>
+<div class="meter"><p><span id="stepCount">0</span> of 8 steps done</p><div class="bar" id="stepMeter" role="progressbar" aria-label="Steps done" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="stepBar"></i></div></div>
+<ol class="toc">
+<li><a href="#passo-1">Agree with everyone</a></li>
+<li><a href="#passo-2">Choose the moment</a></li>
+<li><a href="#passo-3">Talk and prepare</a></li>
+<li><a href="#passo-4">Cut back times and places</a></li>
+<li><a href="#passo-5">Offer other comforts</a></li>
+<li><a href="#passo-6">Set the goodbye date</a></li>
+<li><a href="#passo-7">Get through the first days</a></li>
+<li><a href="#passo-8">Celebrate and follow up</a></li>
+</ol>
+</div>
+<div class="list">
+<article class="step" id="passo-1"><div class="num" aria-hidden="true">1</div><div>
+<h3 id="s-combine-com-todos-os-adultos">Get all the adults on board</h3>
+<p>Parents, grandparents, babysitter and school need to follow the same plan. If someone gives the pacifier back “just this once”, the child learns that insisting works.</p>
+<ul>
+<li>Decide together on the method (gradual or all at once) and the date.</li>
+<li>Let the daycare or school know: they need to take part.</li>
+<li>Agree on what to do when the crying starts: comfort, without giving it back.</li>
+<li>Send this guide to everyone who looks after the child.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-1"> Done</label>
+</div></article>
+
+<article class="step" id="passo-2"><div class="num" aria-hidden="true">2</div><div>
+<h3 id="s-escolha-um-momento-tranquilo">Choose a calm moment</h3>
+<p>Avoid starting alongside another big change: settling in at school, a new sibling, a move, potty training, a loss, an illness or a trip.</p>
+<ul>
+<li>Prefer weeks with a predictable routine.</li>
+<li>For the goodbye day, choose a Friday or the eve of a holiday: the first nights are usually the most tiring.</li>
+<li>If the child gets sick along the way, stay at your current stage and move on only when they are better.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-2"> Done</label>
+</div></article>
+
+<article class="step" id="passo-3"><div class="num" aria-hidden="true">3</div><div>
+<h3 id="s-converse-e-prepare">Talk and prepare</h3>
+<p>From about age 2, children understand agreements better. Explain a few days ahead, in simple words and a cheerful tone. With babies, the preparation is up to the adults: a steady sleep routine and other ways to soothe.</p>
+<div class="say">
+<div><b>Say this</b><p>“You're growing up, and you'll be able to sleep without your pacifier.”</p><p>“On Friday the pacifier goes to the fairy, and you'll get a surprise.”</p><p>“I'm right here with you.”</p></div>
+<div><b>Avoid saying</b><p>“Pacifiers are for babies.”</p><p>“Your teeth will turn out crooked.”</p><p>“If you cry, no present.”</p></div>
+</div>
+<p>Children's books about saying goodbye to the pacifier help the child imagine what is going to happen.</p>
+<label class="done"><input type="checkbox" id="feito-3"> Done</label>
+</div></article>
+
+<article class="step" id="passo-4"><div class="num" aria-hidden="true">4</div><div>
+<h3 id="s-diminua-os-horarios-e-os-lugares">Cut back the times and the places</h3>
+<p>First take the pacifier out of waking moments: playtime, outings, the car, television. It stays in bed, only for sleep. Then it leaves naps and, last of all, nighttime.</p>
+<ul>
+<li>Example schedule: two weeks only for sleep (naps and nighttime), two more only at night and then none.</li>
+<li>Don't carry a pacifier in your bag or leave one in sight around the house.</li>
+<li>When the child falls asleep, gently take the pacifier out of their mouth and don't put it back.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-4"> Done</label>
+</div></article>
+
+<article class="step" id="passo-5"><div class="num" aria-hidden="true">5</div><div>
+<h3 id="s-ofereca-outros-confortos">Offer other comforts</h3>
+<p>A pacifier means security. Before offering anything, try to understand the crying: a pacifier can soothe without solving what the child needs, whether that is hunger, sleep, pain or boredom.</p>
+<ul>
+<li>Cuddles, music, conversation, a story and a warm bath before bed.</li>
+<li>Busy hands and games when the request comes from boredom.</li>
+<li>A favorite stuffed animal or small blanket. For sleep, only after age 1: before that, the crib must be kept free of soft objects, including comfort blankets.</li>
+<li>A sleep routine that is always the same: bath, pajamas, teeth brushed, story, dim light.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-5"> Done</label>
+</div></article>
+
+<article class="step" id="passo-6"><div class="num" aria-hidden="true">6</div><div>
+<h3 id="s-marque-o-dia-da-despedida">Set the goodbye date</h3>
+<p>Choose the date and a <a href="#despedida">goodbye ritual</a>. With older children, decide together. On the day, gather up every pacifier: home, car, bag, grandparents' house and school.</p>
+<ul>
+<li>Tell the story of the ritual with enthusiasm and keep your promises.</li>
+<li>Let the child take part: wrapping, handing over, drawing a little letter.</li>
+<li>Have the comfort object and the sleep routine ready for the first night.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-6"> Done</label>
+</div></article>
+
+<article class="step" id="passo-7"><div class="num" aria-hidden="true">7</div><div>
+<h3 id="s-atravesse-os-primeiros-dias">Get through the first days</h3>
+<p>The first days, and especially the first nights, are usually the hardest. Stay close, comfort the crying and keep to the routine. Praise every win and mark it on the <a href="#estrelas">star chart</a>.</p>
+<ul>
+<li>Crying and protest are to be expected: comfort the child and stick to the plan.</li>
+<li>Give more cuddles and attention during these days. The child is saying goodbye to a comfort.</li>
+<li>If you see fear, strong tension or weeks of poor sleep, stop and talk to the pediatrician before trying again.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-7"> Done</label>
+</div></article>
+
+<article class="step" id="passo-8"><div class="num" aria-hidden="true">8</div><div>
+<h3 id="s-comemore-e-acompanhe">Celebrate and follow up</h3>
+<p>After a week without the pacifier, celebrate: an outing, the present you agreed on, a video call to tell the grandparents the news. Over the next weeks, watch whether the child starts sucking a finger, a bottle or their clothes.</p>
+<ul>
+<li>If they switch to a finger, see what to do in the <a href="#duvidas">common questions</a>.</li>
+<li>Setbacks on sick or tired days happen. Comfort the child, without bringing the pacifier back.</li>
+<li>Take the child to a pediatric dentist to keep an eye on teeth and bite.</li>
+</ul>
+<label class="done"><input type="checkbox" id="feito-8"> Done</label>
+</div></article>
+<button class="btn" type="button" id="resetSteps">Untick all the steps</button>
+</div>
+</div></section>
+
+<section class="band tint" id="metodos"><div class="wrap">
+<h2 id="s-dois-jeitos-de-fazer">Two ways to do it</h2>
+<p class="intro">Both work. What matters most is that the family sticks to the plan until the end.</p>
+<div class="two">
+<article class="method">
+<h3 id="s-aos-poucos">Gradually</h3>
+<p class="who">Recommended by ABOPED and Brazil's Ministry of Health</p>
+<dl>
+<dt>Who it's for</dt><dd>Babies and young children, or families who prefer to go in stages.</dd>
+<dt>How</dt><dd>The pacifier first leaves waking moments, then naps and finally nighttime.</dd>
+<dt>Watch out</dt><dd>It takes firmness not to give it back outside the agreed times.</dd>
+</dl>
+<p class="mini">Example schedule used by pediatricians</p>
+<ol class="stages">
+<li style="--c:var(--p2)"><b>Weeks 1&nbsp;and&nbsp;2</b>Only for sleep</li>
+<li style="--c:var(--p3)"><b>Weeks 3&nbsp;and&nbsp;4</b>Only at night</li>
+<li style="--c:var(--p4)"><b>After that</b>No pacifier</li>
+</ol>
+</article>
+<article class="method">
+<h3 id="s-de-uma-vez-com-ritual">All at once, with a ritual</h3>
+<p class="who">For children who already understand agreements</p>
+<dl>
+<dt>Who it's for</dt><dd>Children who already understand agreements, usually from age 2 or 3.</dd>
+<dt>How</dt><dd>Prepare for a few days, set the date, hold the ritual and gather up every pacifier.</dd>
+<dt>Watch out</dt><dd>The first nights are usually harder, and all the adults need to be on the same page.</dd>
+</dl>
+<p class="mini">Example schedule</p>
+<ol class="stages">
+<li style="--c:var(--p2)"><b>3 to 5 days before</b>Talks and stories</li>
+<li style="--c:var(--p4)"><b>Goodbye day</b>Ritual and bye-bye</li>
+<li style="--c:var(--sun)"><b>First week</b>Star chart</li>
+</ol>
+</article>
+</div>
+</div></section>
+
+<section class="band" id="despedida"><div class="wrap">
+<h2 id="s-ideias-para-o-dia-da-despedida">Ideas for the goodbye day</h2>
+<p class="intro">A ritual gives the story a beginning, a middle and an end. Choose one that suits your family and that you can follow through on.</p>
+<div class="rituals">
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><path class="k" d="M11 55.5 34.5 32l3 3L14 58.5z"/><use href="#star" class="s" width="24" height="24" transform="translate(26 4) scale(1.45)"/><circle class="c" cx="12" cy="24" r="3"/><circle class="c" cx="52" cy="50" r="3.5"/><circle class="c" cx="22" cy="10" r="2"/></svg>
+<h3 id="s-fada-da-chupeta">Pacifier fairy</h3>
+<p>At night, the child leaves the pacifiers in an agreed spot. In the morning, there is a present left by the fairy.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="12" y="28" width="40" height="28" rx="4"/><rect class="c" x="8" y="20" width="48" height="10" rx="3"/><rect class="s" x="29" y="20" width="6" height="36"/><ellipse class="s" cx="25" cy="15" rx="8" ry="5" transform="rotate(-25 25 15)"/><ellipse class="s" cx="39" cy="15" rx="8" ry="5" transform="rotate(25 39 15)"/></svg>
+<h3 id="s-troca-por-um-brinquedo">Trade for a toy</h3>
+<p>Go to a shop together and let the child “pay” for a special toy with the pacifiers. Works well with older children.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="k" x="8" y="49" width="44" height="3" rx="1.5" opacity=".15"/><rect class="t" x="12" y="40" width="9" height="10" rx="4"/><rect class="t" x="35" y="40" width="9" height="10" rx="4"/><circle class="t" cx="54" cy="38" r="6.5"/><path class="c" d="M6 44a22 19 0 0 1 44 0z"/><circle class="t" cx="20" cy="37" r="4"/><circle class="t" cx="29" cy="30" r="4"/><circle class="t" cx="38" cy="38" r="4"/><circle class="k" cx="56" cy="36.5" r="1.5"/></svg>
+<h3 id="s-presente-para-um-bichinho">A gift for an animal</h3>
+<p>A symbolic handover to an animal, such as turtles or a horse, tends to work from age 2.</p>
+</article>
+<article class="ritual">
+<svg class="ic" viewBox="0 0 64 64" aria-hidden="true"><rect class="t" x="8" y="18" width="48" height="34" rx="4"/><path class="c" d="M10 20h44L32 37z"/><path class="s" d="M32 50c-6.5-4.2-9.5-7.4-9.5-10.6a4.7 4.7 0 0 1 9.5-1.2 4.7 4.7 0 0 1 9.5 1.2c0 3.2-3 6.4-9.5 10.6z"/></svg>
+<h3 id="s-cartinha-de-tchau">Goodbye letter</h3>
+<p>The child draws or dictates a goodbye letter and puts it in an envelope along with the pacifiers. It goes well with any of the other rituals.</p>
+</article>
+</div>
+<p class="note">Whatever the ritual, the pacifier really does leave the house: no keeping a hidden spare.</p>
+</div></section>
+
+<section class="band tint" id="evite"><div class="wrap">
+<h2 id="s-o-que-evitar">What to avoid</h2>
+<ul class="avoid">
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-cortar-ou-furar-o-bico">Cutting or piercing the nipple</h3><p>Pieces can come loose and cause choking. Most pediatricians advise against it.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-passar-doce-pimenta-ou-amargo">Using sweets, pepper or bitter products</h3><p>Sugar and honey cause cavities, and honey before age 1 carries a risk of botulism. Pepper and bitter products turn the goodbye into a punishment.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-brigar-ameacar-ou-ridicularizar">Scolding, threatening or ridiculing</h3><p>Harsh words, teasing and punishment can upset the child. Praise what went well.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-voltar-atras-depois-da-despedida">Going back after the goodbye</h3><p>Once the pacifier is gone, bringing it back makes the process start from zero.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-usar-a-chupeta-como-premio">Using the pacifier as a prize</h3><p>“If you eat it all, you get your pacifier” makes it worth even more. The reward is for going without.</p></div></li>
+<li><span class="x" aria-hidden="true"></span><div><h3 id="s-trocar-por-doce-ou-tela">Swapping it for sweets or screens</h3><p>Giving sweets or a phone at every cry just trades one habit for another. Choose cuddles and attention.</p></div></li>
+</ul>
+<div class="safe">
+<h3 id="s-enquanto-a-chupeta-ainda-existe">While the pacifier is still around</h3>
+<ul>
+<li>Choose a one-piece pacifier and check it often: if it is torn or changing color, throw it away.</li>
+<li>Never tie the pacifier to the crib, neck or hand. Cords and clips can cause suffocation or strangulation, and a hanging pacifier is available all the time.</li>
+<li>Don't use a bottle nipple as a pacifier: it can come off the ring and choke the child.</li>
+<li>Don't “clean” the pacifier in your mouth: that passes germs to the child.</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="estrelas"><div class="wrap stars-grid">
+<div>
+<h2 id="s-quadro-de-estrelinhas">Star chart</h2>
+<p class="intro">Praise and small rewards help. In the first week, mark a star for each day and each night without the pacifier, and agree with the child on a simple prize for the end.</p>
+<div class="field"><label for="nome">Child's name</label><input id="nome" type="text" autocomplete="off" maxlength="30" placeholder="E.g. Anna"></div>
+<p class="count"><b id="starCount">3</b> of 14 stars</p>
+<p id="starNote">Example: this is how the chart looks after a day and a half. Tap any star to start your own.</p>
+<button class="btn" type="button" id="resetStars">Reset the chart</button>
+</div>
+<div class="chart">
+<h3 id="chartTitle">This week's wins</h3>
+<div class="row head" aria-hidden="true"><span></span><span><svg class="mi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Daytime</span><span><svg class="mi" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Night</span></div>
+<div class="row"><span>Day 1</span><button class="star" type="button" aria-pressed="true" aria-label="Day 1, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="true" aria-label="Day 1, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 2</span><button class="star" type="button" aria-pressed="true" aria-label="Day 2, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 2, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 3</span><button class="star" type="button" aria-pressed="false" aria-label="Day 3, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 3, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 4</span><button class="star" type="button" aria-pressed="false" aria-label="Day 4, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 4, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 5</span><button class="star" type="button" aria-pressed="false" aria-label="Day 5, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 5, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 6</span><button class="star" type="button" aria-pressed="false" aria-label="Day 6, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 6, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+<div class="row"><span>Day 7</span><button class="star" type="button" aria-pressed="false" aria-label="Day 7, daytime"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button><button class="star" type="button" aria-pressed="false" aria-label="Day 7, night"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg></button></div>
+</div>
+</div></section>
+
+<section class="band tint" id="duvidas"><div class="wrap faq-grid">
+<div>
+<h2 id="s-duvidas-comuns">Common questions</h2>
+<div class="faq">
+<details><summary>Are orthodontic pacifiers better?</summary><p>There is no evidence that they are. A systematic review found no difference between orthodontic and conventional nipples, and the SBP (Brazilian Society of Pediatrics) states that there is no such thing as an orthodontic nipple: any of them can affect mouth function and the bite. What matters most is how long, how often and how hard the child sucks.</p></details>
+<details><summary>The pacifier has already affected the teeth. Can it be undone?</summary><p>Often, yes. An open bite caused by a pacifier tends to improve when the pacifier goes before age 3 and, if the habit stops before the permanent front teeth come in, the bite often corrects itself. Ask a pediatric dentist to take a look.</p></details>
+<details><summary>Can I keep it just for sleep?</summary><p>Yes, as a stage of the “gradual” way (step 4). Just don't let that stage become permanent: agree on the date of the next one.</p></details>
+<details><summary>The school or grandma keeps giving the pacifier. What now?</summary><p>Go back to step 1: talk before starting, explain the plan and send this guide. When each adult does something different, the process drags on.</p></details>
+<details><summary>A sibling is on the way. Should I do it before or after?</summary><p>Avoid doing both at the same time. If you can, finish well before the baby arrives; if not, wait until the household routine settles.</p></details>
+<details><summary>What if the child starts sucking a finger?</summary><p>No scolding. A finger is always at hand, so this habit is usually harder to control, and it is more closely linked to some bite problems than the pacifier. Praise the moments without it, keep their hands busy with games and talk to a pediatric dentist if it continues.</p></details>
+</div>
+</div>
+<aside class="help" aria-labelledby="ajuda-t">
+<h2 id="ajuda-t">When to seek help</h2>
+<p>If the habit is well established, the SBP suggests getting professional support to stop. Seek help especially if:</p>
+<ul>
+<li>the pacifier continues past age 3;</li>
+<li>you notice changes in the roof of the mouth or in how the teeth line up;</li>
+<li>ear infections keep coming back;</li>
+<li>the child breathes mostly through the mouth or has trouble speaking;</li>
+<li>stopping causes fear, intense distress or weeks of poor sleep;</li>
+<li>the child already speaks well, is 7 or older and still depends on the pacifier. For the SBP this is a warning sign, and it is worth looking at the emotional side too.</li>
+</ul>
+<p>Who to see: a pediatrician, a pediatric dentist and a speech therapist. If there is emotional distress, a child psychologist can help.</p>
+</aside>
+</div></section>
+
+<!--treino--><section id="fixar" class="band"><div class="wrap"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>5 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"By when is it ideal to stop the pacifier?","o":["By age 2, gradually","By age 5, all at once","As soon as the first tooth comes in"],"r":"That is the guidance from ABOPED and Brazil's Ministry of Health.","i":"#porque"},{"p":"Does an orthodontic pacifier protect the bite?","o":["There is no evidence of that","Yes, if it is silicone","Yes, up to age 4"],"r":"How long, how often and how hard the child sucks matter more than the shape.","i":"#duvidas"},{"p":"Why not cut the nipple?","o":["A piece can come loose and cause choking","The child notices and gets sad","The material loses its color"],"r":"Most pediatricians advise against it.","i":"#evite"},{"p":"Where do you start with the gradual method?","o":["With the moments when the child is awake","With the whole night","With the afternoon nap"],"r":"Next come naps and, finally, nighttime.","i":"#metodos"},{"p":"Grandma gives the pacifier back when the child cries. What is the problem?","o":["The plan changes, and the process starts over","None, if it is just once a day","Grandma loses authority"],"r":"Everyone needs to follow the same plan.","i":"#passos"}]</script></div></div></section><!--/treino-->
+<section class="band" id="fontes"><div class="wrap">
+<h2 id="s-fontes">Sources</h2>
+<ol class="src">
+<li><a href="https://www.sbp.com.br/pediatria-para-familias/primeira-infancia/uso-de-chupeta-os-pros-e-os-contras/">SBP: Pacifier use, pros and cons (2023, in Portuguese)</a></li>
+<li><a href="https://www.sbp.com.br/uso-da-chupeta-pode-atrapalhar-a-amamentacao-materna-e-causar-outros-problemas-para-o-bebe-alerta-a-sociedade-brasileira-de-pediatria/">SBP: scientific paper on pacifiers in breastfed children (in Portuguese)</a></li>
+<li><a href="https://www.sbp.com.br/?p=67232">SBP: oral health guidance on bottles and pacifiers (2026, in Portuguese)</a></li>
+<li><a href="https://www.sbp.com.br/imprensa/detalhe/nid/bebe-deve-dormir-de-barriga-para-cima-ou-de-lado-pediatras-reforcam-recomendacoes-para-o-sono-seguro/">SBP: recommendations for safe sleep (2023, in Portuguese)</a></li>
+<li><a href="https://edisciplinas.usp.br/mod/resource/view.php?id=2949293">ABOPED and Brazil's Ministry of Health, in material from USP: until what age to use a pacifier (in Portuguese)</a></li>
+<li><a href="https://www.scielo.br/j/jped/a/MCHGMn3mmnTbsPvq8DTxZGh/?lang=en">Jornal de Pediatria: risk factors for recurrent acute otitis media (2006)</a></li>
+<li><a href="https://www.scielo.br/j/codas/a/ZNLHLwCZkzgpVnkZjBfBdLQ/?lang=pt">CoDAS: orthodontic and conventional nipples, a systematic review (in Portuguese)</a></li>
+<li><a href="https://www.aapd.org/research/oral-health-policies--recommendations/p_pacifiers.pdf/">American Academy of Pediatric Dentistry: Policy on Pacifiers (2024)</a></li>
+<li><a href="https://www.aafp.org/afp/2025/0300/pacifiers">American Family Physician: Pacifiers, Common Questions and Answers (2025)</a></li>
+<li><a href="https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Pacifiers-and-Thumb-Sucking.aspx">American Academy of Pediatrics: Pacifiers and Thumb Sucking</a></li>
+<li><a href="https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/art-20048140">Mayo Clinic: Pacifiers, are they good for your baby?</a></li>
+<li><a href="https://childrenswi.org/newshub/stories/pacifier-weaning">Children’s Wisconsin: Pacifier weaning</a></li>
+<li><a href="https://healthcare.utah.edu/healthfeed/2024/09/pacifier-dilemma-when-start-when-stop-and-how-transition">University of Utah Health: The Pacifier Dilemma (2024)</a></li>
+<li><a href="https://www.bannerhealth.com/healthcareblog/advise-me/bye-bye-pacifier-when-and-how-to-stop">Banner Health: Bye-bye pacifier</a></li>
+<li><a href="https://www.deltadental.com/protect-my-smile/life-stages/infants-toddlers/pacifiers-oral-health/">Delta Dental: Pacifiers and oral health</a></li>
+<li><a href="https://www.agazeta.com.br/revista-ag/vida/como-fazer-a-crianca-largar-a-chupeta-sem-traumas-1119">A Gazeta: how to help a child give up the pacifier without trauma (2019, in Portuguese)</a></li>
+<li><a href="https://www.folhavitoria.com.br/geral/a-hora-certa-de-dar-adeus-a-chupeta/">Folha Vitória: the right time to say goodbye to the pacifier (in Portuguese)</a></li>
+<li><a href="https://www.folhavitoria.com.br/saude/qual-e-a-hora-certa-de-tirar-a-chupeta/">Folha Vitória: when is the right time to stop the pacifier? (in Portuguese)</a></li>
+<li><a href="https://blog.segurosunimed.com.br/chupar-o-dedo">Seguros Unimed: thumb sucking (in Portuguese)</a></li>
+</ol>
+<p class="foot">An informational guide based on the sources above. It does not replace a visit to the pediatrician or pediatric dentist, who know your child. Reviewed in November 2026.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>Array.from(document.querySelectorAll(s));
+const KEY='tchau-chupeta:';
+const load=(k,d)=>{try{const v=localStorage.getItem(KEY+k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const falta=n=>pl(n,'month','months')+' left';
+const fmt=m=>m===0?'Newborn':m>=48?'4 years or older':m<12?pl(m,'month','months'):pl(Math.floor(m/12),'year','years')+(m%12?' and '+pl(m%12,'month','months'):'');
+const phases=[
+{max:5,tag:'0 a 6 meses',title:'Not time for a plan yet',text:'If the family chooses to use a pacifier, offer it only for sleep or during strong crying, and never before breastfeeding is well established. In Brazil, the SBP discourages pacifiers for breastfed babies, as does the WHO; the American Academy of Pediatrics accepts use at bedtime from 3 to 4 weeks of age.',goal:m=>falta(6-m).replace(' left','')+' until the start of the cutting-back stage.'},
+{max:11,tag:'6 a 12 meses',title:'A good time to start cutting back',text:'The American Academy of Pediatrics recommends cutting back or stopping the pacifier in the second half of the first year, to lower the risk of ear infections, and the SBP suggests limiting use to age 1. Start by taking the pacifier out of the times when the baby is awake.',goal:m=>'Goal: limit use to age 1. '+falta(12-m)+'.'},
+{max:23,tag:'1 a 2 anos',title:'Time to phase it out',text:'After 12 months the risks go up, and around 18 months, when the canines come in, the pacifier can already affect the bite. ABOPED (the Brazilian pediatric dentistry association) and Brazil\'s Ministry of Health consider it ideal to phase it out by age 2.',goal:m=>'Goal: pacifier-free by age 2. '+falta(24-m)+'.'},
+{max:35,tag:'2 a 3 anos',title:'Final stretch: until age 3',text:'The limit given by ABOPED, Brazil\'s Ministry of Health and the American Academy of Pediatric Dentistry is age 3. At this age children already understand agreements: talk, involve them in the decision and choose a goodbye ritual.',goal:m=>'Goal: pacifier-free before age 3. '+falta(36-m)+'.'},
+{max:48,tag:'3 anos ou mais',title:'Worth a professional checkup',text:'If the pacifier continues past age 3, the American Academy of Pediatric Dentistry recommends a professional assessment. The good news: when the habit stops before the permanent front teeth come in, the bite often corrects itself.',goal:()=>'Next step: book a visit with a pediatric dentist and follow the step-by-step with their support.'}
+];
+const age=$('#idade-r');
+const phaseBtns=$$('.phases button');
+const showAge=()=>{
+const m=Math.max(0,Math.min(48,parseInt(age.value,10)||0));
+const i=phases.findIndex(p=>m<=p.max);
+const p=phases[i];
+$('#ageOut').textContent=fmt(m);
+age.setAttribute('aria-valuetext',fmt(m));
+$('#resTag').textContent=p.tag;
+$('#resTitle').textContent=p.title;
+$('#resText').textContent=p.text;
+$('#resGoal').textContent=p.goal(m);
+$('#res').dataset.p=String(i+1);
+phaseBtns.forEach((b,j)=>b.setAttribute('aria-current',String(j===i)));
+save('idade',m);
+};
+const savedAge=Number(load('idade',20));
+age.value=String(Number.isFinite(savedAge)?savedAge:20);
+age.addEventListener('input',showAge);
+phaseBtns.forEach(b=>b.addEventListener('click',()=>{age.value=b.dataset.m;showAge()}));
+showAge();
+
+const boxes=$$('.step input[type=checkbox]');
+const tocLinks=$$('.toc a');
+const saved=load('passos',[]);
+const showSteps=()=>{
+const n=boxes.filter(c=>c.checked).length;
+$('#stepCount').textContent=String(n);
+$('#stepBar').style.width=(n/boxes.length*100)+'%';
+$('#stepMeter').setAttribute('aria-valuenow',String(n));
+boxes.forEach((c,i)=>{c.closest('.step').classList.toggle('is-done',c.checked);if(tocLinks[i])tocLinks[i].classList.toggle('is-done',c.checked)});
+};
+boxes.forEach((c,i)=>{c.checked=Array.isArray(saved)&&saved[i]===true;c.addEventListener('change',()=>{save('passos',boxes.map(b=>b.checked));showSteps()})});
+$('#resetSteps').addEventListener('click',()=>{boxes.forEach(b=>{b.checked=false});save('passos',[]);showSteps()});
+showSteps();
+
+const stars=$$('.star');
+let st=load('estrelas',null);
+let demo=false;
+if(!Array.isArray(st)||st.length!==stars.length){st=stars.map((_,i)=>i<3);demo=true}
+const nome=$('#nome');
+const showName=()=>{const v=nome.value.trim();$('#chartTitle').textContent=v?v+'’s wins':'This week\'s wins'};
+const showStars=()=>{
+stars.forEach((b,i)=>b.setAttribute('aria-pressed',String(st[i]===true)));
+const n=st.filter(x=>x===true).length;
+$('#starCount').textContent=String(n);
+$('#starNote').textContent=demo?'Example: this is how the chart looks after a day and a half. Tap any star to start your own.':n===stars.length?'Full week! Time for the celebration you agreed on.':'One star for each day and each night without the pacifier.';
+};
+stars.forEach((b,i)=>b.addEventListener('click',()=>{if(demo){st=stars.map(()=>false);demo=false}st[i]=!st[i];save('estrelas',st);showStars()}));
+$('#resetStars').addEventListener('click',()=>{st=stars.map(()=>false);demo=false;save('estrelas',st);showStars()});
+nome.value=String(load('nome','')).slice(0,30);
+nome.addEventListener('input',()=>{save('nome',nome.value);showName()});
+showName();
+showStars();
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#c43a70" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/biblioteca/relacoes/" style="--c:#a92c64;--t:#ffffff;--f:#ffd3e4"><b style="font-family:l-brig7">Friendships and bonds</b><span>Making friends, keeping those who matter, mending hurt and setting limits. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="35" cy="50" r="25" stroke-width="10"/><path class="d" d="M45.3 34.6A25 25 0 1 1 47 67.4" stroke-width="10"/><path class="d" d="M41.5 58.6A25 25 0 0 1 42.5 39" stroke-width="10"/></svg></a><a class="l" href="/biblioteca/terapia-de-casal/" style="--c:#2b55a6;--t:#ffffff;--f:#f0c27a"><b style="font-family:l-ale8">Couples therapy</b><span>When to go, how it works, what it costs in Brazil and everyday practices. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 10A40 40 0 0 0 44 90z"/><path class="b" d="M56 10A40 40 0 0 1 56 90z"/><path class="c" d="M44 40H56M44 60H56" stroke-width="5"/></svg></a><a class="l" href="/biblioteca/desfralde/" style="--c:#ffd146;--t:#1d1a15;--f:#2a3fc4"><b style="font-family:l-bal28">Goodbye, diapers</b><span>Potty training in ten steps: the child&#x27;s signs, accidents and nighttime. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M66 40V20A9 9 0 0 1 84 20V40z"/><rect x="10" y="38" width="80" height="11" rx="5.5"/><path d="M18 52H82C81 68 74 78 66 82V92H34V82C26 78 19 68 18 52z"/></svg></a><p><a href="/en/biblioteca/#familia">Family and bonds</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
