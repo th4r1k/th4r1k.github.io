@@ -1,0 +1,1849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/source-sans-3-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Source Sans 3';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/source-sans-3-latin-wght-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Creating MCP servers</title>
+<meta name="description" content="Guia prático para criar servidores MCP (Model Context Protocol) com TypeScript, Python e Java, na especificação 2026-07-28.">
+<style>
+:root {
+  /* Layout: manual técnico. Índice fixo à esquerda no desktop, coluna de leitura de ~70ch,
+     código em blocos escuros; o âmbar marca o que trafega no fio (JSON-RPC, cabeçalhos). */
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --ink: #16202c;
+  --muted: #566273;
+  --line: #d8dee6;
+  --accent: #1f5bd6;
+  --signal: #a15f00;
+  --code-bg: #0f1823;
+  --code-ink: #dce4ee;
+  --code-dim: #8a99ab;
+  --note-bg: #eaf1fd;
+  --warn-bg: #fbf1de;
+  --bad: #b42318;
+  --bad-bg: #fcebea;
+  --ok: #1d7a4b;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 10px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1218;
+    --surface: #141b24;
+    --ink: #e3e9f0;
+    --muted: #9ba8b7;
+    --line: #273241;
+    --accent: #82adff;
+    --signal: #f0b450;
+    --code-bg: #0a1017;
+    --code-ink: #dce4ee;
+    --code-dim: #8a99ab;
+    --note-bg: #15233b;
+    --warn-bg: #2a2111;
+    --bad: #f28b80;
+    --bad-bg: #2d1717;
+    --ok: #5fcb93;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1218;
+  --surface: #141b24;
+  --ink: #e3e9f0;
+  --muted: #9ba8b7;
+  --line: #273241;
+  --accent: #82adff;
+  --signal: #f0b450;
+  --code-bg: #0a1017;
+  --code-ink: #dce4ee;
+  --code-dim: #8a99ab;
+  --note-bg: #15233b;
+  --warn-bg: #2a2111;
+  --bad: #f28b80;
+  --bad-bg: #2d1717;
+  --ok: #5fcb93;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.0625rem/1.62 var(--font-body);
+}
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.18; text-wrap: balance; margin: 0; }
+h2 { font-size: 1.65rem; font-weight: 700; margin: 0 0 1rem; display: flex; gap: .7rem; align-items: baseline; }
+h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 .6rem; }
+h4 { font-size: 1rem; margin: 1.4rem 0 .4rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.3rem; }
+li { margin: .25rem 0; }
+li > ul, li > ol { margin: .25rem 0 .25rem; }
+strong { font-weight: 700; }
+code { font-family: var(--font-mono); font-size: .86em; background: color-mix(in srgb, var(--accent) 9%, transparent); padding: .08em .35em; border-radius: 5px; overflow-wrap: anywhere; }
+kbd { font-family: var(--font-mono); font-size: .82em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 .35em; background: var(--surface); }
+.num { font-family: var(--font-mono); font-size: .9rem; font-weight: 600; color: var(--signal); letter-spacing: .02em; flex: none; }
+
+/* Cabeçalho */
+.masthead { border-bottom: 1px solid var(--line); background: var(--surface); }
+.masthead-inner { max-width: 1200px; margin: 0 auto; padding: 2.2rem 16px 1.8rem; display: grid; gap: .9rem; }
+.kicker { margin: 0; font: 600 .8rem/1.2 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+h1 { font-size: clamp(2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -.01em; }
+.lede { max-width: 44rem; margin: 0; font-size: 1.15rem; color: var(--muted); }
+.chips { list-style: none; margin: .2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.chips li { margin: 0; font: 500 .78rem/1 var(--font-mono); padding: .42rem .6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); white-space: nowrap; }
+.chips li b { color: var(--accent); font-weight: 600; }
+
+/* Layout */
+.layout { max-width: 1200px; margin: 0 auto; padding: 1.5rem 16px 4rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+main { min-width: 0; max-width: 47rem; }
+.toc-side { display: none; }
+.toc-mobile { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.toc-mobile summary { cursor: pointer; padding: .75rem 1rem; font-weight: 700; list-style-position: inside; }
+.toc-mobile ol { margin: 0; padding: 0 1rem 1rem 2.2rem; columns: 1; }
+.toc ol { font-size: .95rem; }
+.toc li { margin: .15rem 0; }
+.toc a { color: var(--ink); text-decoration: none; display: block; padding: .18rem .5rem; border-radius: 6px; }
+.toc a:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.toc a[aria-current="true"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }
+@media (min-width: 1000px) {
+  .layout { grid-template-columns: 236px minmax(0, 1fr); gap: 3rem; padding: 2rem 32px 5rem; }
+  .masthead-inner { padding: 3rem 32px 2.2rem; }
+  .toc-side { display: block; position: sticky; top: 1.25rem; align-self: start; max-height: calc(100vh - 2.5rem); overflow-y: auto; padding-right: .5rem; }
+  .toc-side p { margin: 0 0 .5rem; font: 600 .75rem/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .toc-side ol { list-style: none; margin: 0; padding: 0; }
+  .toc-mobile { display: none; }
+}
+
+section { padding-top: 2.6rem; }
+section + section { border-top: 1px solid var(--line); margin-top: 2.6rem; }
+.summary { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.25rem .4rem; }
+.summary h2 { font-size: 1.2rem; margin-bottom: .6rem; }
+
+/* Avisos */
+.callout { border-radius: var(--radius); padding: .85rem 1rem; margin: 1.2rem 0; border-left: 4px solid; }
+.callout > :last-child { margin-bottom: 0; }
+.callout .label { display: block; font: 600 .75rem/1.2 var(--font-mono); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .35rem; }
+.callout.note { background: var(--note-bg); border-color: var(--accent); }
+.callout.note .label { color: var(--accent); }
+.callout.warn { background: var(--warn-bg); border-color: var(--signal); }
+.callout.warn .label { color: var(--signal); }
+.callout.bad { background: var(--bad-bg); border-color: var(--bad); }
+.callout.bad .label { color: var(--bad); }
+
+/* Tabelas */
+.table-wrap { overflow-x: auto; margin: 1rem 0 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; line-height: 1.45; }
+th, td { text-align: left; vertical-align: top; padding: .6rem .75rem; border-bottom: 1px solid var(--line); }
+th { font-weight: 700; background: color-mix(in srgb, var(--accent) 6%, var(--surface)); white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+td code { white-space: nowrap; overflow-wrap: normal; }
+.table-wrap.wide table { min-width: 640px; }
+
+/* Código */
+.code { margin: 1rem 0 1.25rem; border-radius: var(--radius); background: var(--code-bg); overflow: hidden; border: 1px solid color-mix(in srgb, var(--code-bg) 70%, var(--line)); }
+.code-head { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .38rem .5rem .38rem .9rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.code-title { font: 500 .78rem/1.3 var(--font-mono); color: var(--code-dim); overflow-wrap: anywhere; }
+.copy { flex: none; font: 600 .75rem/1 var(--font-body); color: var(--code-ink); background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.16); border-radius: 6px; padding: .4rem .65rem; cursor: pointer; min-height: 30px; }
+.copy:hover { background: rgba(255,255,255,.14); }
+.code pre { margin: 0; padding: .9rem 1rem 1rem; overflow-x: auto; font: 400 .84rem/1.58 var(--font-mono); color: var(--code-ink); tab-size: 2; }
+.code pre code { background: none; padding: 0; font-size: inherit; color: inherit; overflow-wrap: normal; white-space: pre; }
+.hljs-keyword, .hljs-built_in, .hljs-selector-tag, .hljs-tag .hljs-name { color: #8db4ff; }
+.hljs-string, .hljs-regexp, .hljs-addition { color: #9fd5a2; }
+.hljs-number, .hljs-literal, .hljs-symbol { color: #f2bd5e; }
+.hljs-comment, .hljs-quote { color: #7f8fa3; font-style: italic; }
+.hljs-title, .hljs-title.function_, .hljs-title.class_ { color: #e7cd8a; }
+.hljs-attr, .hljs-attribute, .hljs-property, .hljs-section { color: #92d0dc; }
+.hljs-meta, .hljs-meta .hljs-keyword, .hljs-doctag { color: #c9a8ff; }
+.hljs-type { color: #8db4ff; }
+.hljs-deletion { color: #f2a29a; }
+
+/* Abas de linguagem */
+.tabs { margin: 1.25rem 0 1.5rem; }
+.tablist { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .4rem; }
+.tablist [role="tab"] { font: 600 .9rem/1 var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: .55rem .95rem; cursor: pointer; min-height: 38px; }
+.tablist [role="tab"]:hover { color: var(--ink); border-color: var(--muted); }
+.tablist [role="tab"][aria-selected="true"] { color: #fff; background: var(--accent); border-color: var(--accent); }
+:root[data-theme="dark"] .tablist [role="tab"][aria-selected="true"] { color: #0d1218; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tablist [role="tab"][aria-selected="true"] { color: #0d1218; } }
+.tabpanel { padding-top: .25rem; }
+.tabpanel > :first-child { margin-top: .5rem; }
+
+/* Diagramas */
+figure { margin: 1.4rem 0 1.6rem; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: .9rem; }
+.diagram .scroll { overflow-x: auto; }
+.diagram svg { display: block; width: 100%; height: auto; min-width: 620px; color: var(--ink); font-family: var(--font-body); }
+figcaption { margin-top: .6rem; font-size: .9rem; color: var(--muted); }
+.pair-row { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; }
+.diagram.pair svg { flex: 1 1 280px; min-width: 0; max-width: 460px; margin: 0 auto; }
+.scroll-hint { display: none; margin: .4rem 0 0; font-size: .82rem; color: var(--muted); }
+@media (max-width: 700px) { .scroll-hint { display: block; } }
+.d-accent { stroke: var(--accent); }
+.d-accent-fill { fill: var(--accent); }
+.d-wire { stroke: var(--signal); }
+.d-wire-fill { fill: var(--signal); }
+.d-muted { fill: var(--muted); }
+.d-faint { stroke: var(--line); }
+.d-box { fill: var(--surface); }
+
+/* Passos e listas */
+.steps { counter-reset: s; list-style: none; padding: 0; }
+.steps > li { counter-increment: s; position: relative; padding-left: 2.4rem; margin: .7rem 0; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.65rem; height: 1.65rem; border-radius: 50%; display: grid; place-items: center; font: 600 .8rem/1 var(--font-mono); color: var(--accent); border: 1.5px solid var(--accent); }
+.checklist { list-style: none; padding: 0; }
+.checklist li { margin: .35rem 0; }
+.checklist label { display: flex; gap: .65rem; align-items: flex-start; cursor: pointer; }
+.checklist input { width: 1.1rem; height: 1.1rem; margin-top: .25rem; accent-color: var(--accent); flex: none; }
+.refs li { margin: .45rem 0; }
+.muted { color: var(--muted); }
+.small { font-size: .9rem; }
+footer { border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1.2rem; color: var(--muted); font-size: .9rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (max-width: 480px) {
+  body { font-size: 1rem; }
+  h2 { font-size: 1.4rem; }
+  .code pre { font-size: .8rem; }
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/servidores-mcp/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/servidores-mcp/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/servidores-mcp/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/servidores-mcp/"><meta property="og:title" content="MCP servers in practice"><meta property="og:description" content="Connect tools and data to AI models with TypeScript, Python and Java."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/servidores-mcp.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-arc8-116;src:url(/biblioteca/fontes/titulos/l-arc8-116.woff2);font-display:swap}@font-face{font-family:l-schg8;src:url(/biblioteca/fontes/titulos/l-schg8.woff2);font-display:swap}@font-face{font-family:l-spag7;src:url(/biblioteca/fontes/titulos/l-spag7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.toc{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#2264cf"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#computacao">Computing</a><a class="i" href="/biblioteca/servidores-mcp/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <p class="kicker">Practical guide · Model Context Protocol</p>
+    <h1>Creating MCP servers</h1>
+    <p class="lede">How to expose tools, data and prompts to AI models with the Model Context Protocol: concepts, the current protocol, code in TypeScript, Python and Java, tests, HTTP deployment, authorization and security.</p>
+    <ul class="chips" aria-label="Versions used in this guide">
+      <li>MCP-Protocol-Version: <b>2026-07-28</b></li>
+      <li>TS SDK <b>2.4.0</b></li>
+      <li>Python SDK <b>2.3.0</b></li>
+      <li>Java SDK <b>2.2.0</b></li>
+      <li>Inspector <b>2.16.0</b></li>
+    </ul>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc toc-side" aria-label="Contents">
+    <p>Contents</p>
+    <ol>
+      <li><a href="#resumo">Summary</a></li>
+      <li><a href="#como-funciona">1. How it works</a></li>
+      <li><a href="#primitivas">2. Tools, resources and prompts</a></li>
+      <li><a href="#protocolo">3. The 2026-07-28 protocol</a></li>
+      <li><a href="#sdks">4. Choose the SDK</a></li>
+      <li><a href="#primeiro-servidor">5. First server</a></li>
+      <li><a href="#testes">6. Testing</a></li>
+      <li><a href="#hosts">7. Connecting to a host</a></li>
+      <li><a href="#tools">8. Tools in detail</a></li>
+      <li><a href="#resources-prompts">9. Resources and prompts</a></li>
+      <li><a href="#elicitacao">10. Asking for confirmation</a></li>
+      <li><a href="#http">11. Remote server (HTTP)</a></li>
+      <li><a href="#autorizacao">12. Authorization (OAuth)</a></li>
+      <li><a href="#seguranca">13. Security</a></li>
+      <li><a href="#publicacao">14. Packaging and distributing</a></li>
+      <li><a href="#problemas">15. Common problems</a></li>
+      <li><a href="#checklist">16. Checklist</a></li>
+      <li><a href="#referencias">17. References</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <details class="toc toc-mobile">
+      <summary>Contents</summary>
+      <ol>
+        <li><a href="#resumo">Summary</a></li>
+        <li><a href="#como-funciona">How it works</a></li>
+        <li><a href="#primitivas">Tools, resources and prompts</a></li>
+        <li><a href="#protocolo">The 2026-07-28 protocol</a></li>
+        <li><a href="#sdks">Choose the SDK</a></li>
+        <li><a href="#primeiro-servidor">First server</a></li>
+        <li><a href="#testes">Testing</a></li>
+        <li><a href="#hosts">Connecting to a host</a></li>
+        <li><a href="#tools">Tools in detail</a></li>
+        <li><a href="#resources-prompts">Resources and prompts</a></li>
+        <li><a href="#elicitacao">Asking for confirmation</a></li>
+        <li><a href="#http">Remote server (HTTP)</a></li>
+        <li><a href="#autorizacao">Authorization (OAuth)</a></li>
+        <li><a href="#seguranca">Security</a></li>
+        <li><a href="#publicacao">Packaging and distributing</a></li>
+        <li><a href="#problemas">Common problems</a></li>
+        <li><a href="#checklist">Checklist</a></li>
+        <li><a href="#referencias">References</a></li>
+      </ol>
+    </details>
+
+    <section id="resumo" class="summary" style="margin-top:1.25rem">
+      <h2 id="s-resumo">Summary</h2>
+      <ul>
+        <li>An <strong>MCP server</strong> is a program that exposes <em>tools</em> (actions), <em>resources</em> (data) and <em>prompts</em> (message templates) to any compatible application: Claude, IDEs, agents.</li>
+        <li>The conversation is <strong>JSON-RPC 2.0</strong>, over <strong>stdio</strong> (a local process started by the host) or <strong>Streamable HTTP</strong> (a remote service).</li>
+        <li>In the current specification, <strong>2026-07-28</strong>, the protocol is <strong>stateless</strong>: the <code>initialize</code> handshake and the HTTP session are gone. Each request carries version and capabilities in <code>_meta</code>.</li>
+        <li>The TypeScript and Python SDKs serve new and old clients with the same code. In Java, the 2026-07-28 server is a separate package.</li>
+        <li>Golden rule for stdio: <strong>stdout belongs to the protocol only</strong>. Logs go to stderr.</li>
+      </ul>
+    </section>
+
+    <!--abre--><section id="comece"><div class="pc"><h2 id="va-direto">Go straight to what you need</h2><ul class="pc-rumo"><li><a href="#primeiro-servidor"><b>I want to see it working</b>Postal code server, step by step</a></li><li><a href="#problemas"><b>The host doesn't list my tools</b>Causes and fixes</a></li><li><a href="#tools"><b>I'm going to design a tool</b>Name, description and schema</a></li><li><a href="#http"><b>I'm going to publish for the team</b>Streamable HTTP</a></li><li><a href="#autorizacao"><b>I need a login</b>OAuth 2.1</a></li><li><a href="#seguranca"><b>It's going to production</b>Best practices</a></li></ul></div></section><!--/abre-->
+<section id="como-funciona" aria-labelledby="h-como-funciona">
+      <h2 id="h-como-funciona"><span class="num">01</span>How an MCP server works</h2>
+      <p>MCP defines three roles. The <strong>host</strong> is the application that holds the model (Claude Desktop, Claude Code, VS Code, an agent of yours). Inside it, each <strong>MCP client</strong> maintains the connection with one <strong>MCP server</strong>, which is the program you write. The server, in turn, accesses whatever it needs: APIs, databases, files.</p>
+      <figure class="diagram">
+        <div class="scroll">
+        <svg viewBox="0 0 780 320" role="img" aria-label="The host contains the model and one MCP client per server. Each client exchanges JSON-RPC with its server: over stdio with the local server, which is a child process of the host, or over HTTPS with the remote server. The servers access the ViaCEP API, databases and internal APIs." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="m1-wire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-wire-fill"/></marker>
+          </defs>
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="12" y="24" width="320" height="282" rx="12" stroke-dasharray="6 4" class="d-faint" stroke-width="2"/>
+            <rect x="32" y="128" width="112" height="72" rx="8" class="d-box"/>
+            <rect x="190" y="72" width="122" height="60" rx="8" class="d-box"/>
+            <rect x="190" y="200" width="122" height="60" rx="8" class="d-box"/>
+            <rect x="430" y="72" width="170" height="60" rx="8" class="d-accent d-box" stroke-width="2"/>
+            <rect x="430" y="200" width="170" height="60" rx="8" class="d-accent d-box" stroke-width="2"/>
+            <rect x="650" y="72" width="118" height="60" rx="8" stroke-dasharray="4 3"/>
+            <rect x="650" y="200" width="118" height="60" rx="8" stroke-dasharray="4 3"/>
+            <path d="M144 152 L188 104" marker-end="url(#m1-ink)"/>
+            <path d="M144 176 L188 226" marker-end="url(#m1-ink)"/>
+            <path d="M314 102 L428 102" class="d-wire" stroke-width="2" marker-start="url(#m1-wire)" marker-end="url(#m1-wire)"/>
+            <path d="M314 230 L428 230" class="d-wire" stroke-width="2" marker-start="url(#m1-wire)" marker-end="url(#m1-wire)"/>
+            <path d="M600 102 L648 102" marker-end="url(#m1-ink)"/>
+            <path d="M600 230 L648 230" marker-end="url(#m1-ink)"/>
+          </g>
+          <g fill="currentColor" font-size="13" text-anchor="middle">
+            <text x="30" y="50" text-anchor="start" font-weight="700">Host</text>
+            <text x="68" y="50" text-anchor="start" font-size="12" class="d-muted">Claude, IDE, agent</text>
+            <text x="88" y="160" font-weight="600">Model</text>
+            <text x="88" y="178" font-size="12" class="d-muted">(LLM)</text>
+            <text x="251" y="99" font-weight="600">MCP client</text>
+            <text x="251" y="117" font-size="12" class="d-muted">1 per server</text>
+            <text x="251" y="227" font-weight="600">MCP client</text>
+            <text x="251" y="245" font-size="12" class="d-muted">1 per server</text>
+            <text x="515" y="99" font-weight="600">Local server</text>
+            <text x="515" y="117" font-size="12" class="d-muted">consulta-cep</text>
+            <text x="515" y="227" font-weight="600">Remote server</text>
+            <text x="515" y="245" font-size="12" class="d-muted">any replica</text>
+            <text x="709" y="99" font-weight="600">ViaCEP API</text>
+            <text x="709" y="117" font-size="12" class="d-muted">Public HTTP</text>
+            <text x="709" y="227" font-weight="600">Database, APIs</text>
+            <text x="709" y="245" font-size="12" class="d-muted">internal</text>
+            <text x="371" y="92" font-size="12" class="d-wire-fill" font-weight="600">stdio</text>
+            <text x="371" y="122" font-size="11" class="d-muted">child process</text>
+            <text x="371" y="220" font-size="12" class="d-wire-fill" font-weight="600">HTTPS POST /mcp</text>
+            <text x="371" y="250" font-size="11" class="d-muted">OAuth 2.1</text>
+          </g>
+        </svg>
+        </div>
+        <p class="scroll-hint">Drag the diagram sideways to see all of it.</p>
+        <figcaption>The model never talks to the server. It chooses the tool; the host (normally after the user's approval) tells the client to execute <code>tools/call</code> and returns the result to the model.</figcaption>
+      </figure>
+      <p>A typical cycle, from your server's point of view:</p>
+      <ol class="steps">
+        <li>The host lists what the server offers (<code>tools/list</code>) and passes the name, description and JSON Schema of each tool on to the model.</li>
+        <li>The model decides to call a tool and generates the arguments from the schema.</li>
+        <li>The client sends <code>tools/call</code>. The SDK validates the arguments against the schema and calls your function.</li>
+        <li>You return content (text, image, structured JSON) or an error the model can read and correct.</li>
+      </ol>
+      <p>That is why names, descriptions and schemas are the interface with the model. They matter as much as the code.</p>
+    </section>
+
+    <section id="primitivas" aria-labelledby="h-primitivas">
+      <h2 id="h-primitivas"><span class="num">02</span>Tools, resources and prompts</h2>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Primitive</th><th>Who controls it</th><th>What for</th><th>Methods</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Tools</strong></td><td>The model</td><td>Actions and queries: calling an API, writing to the database, calculating.</td><td><code>tools/list</code>, <code>tools/call</code></td></tr>
+            <tr><td><strong>Resources</strong></td><td>The application</td><td>Read-only data the host attaches to the context: files, records, reports. Addressed by URI.</td><td><code>resources/list</code>, <code>resources/read</code>, <code>resources/templates/list</code></td></tr>
+            <tr><td><strong>Prompts</strong></td><td>The user</td><td>Message templates the user triggers, for example as a slash command.</td><td><code>prompts/list</code>, <code>prompts/get</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Start with tools: they are what every host uses. Resources and prompts come in when you want to offer ready-made context or shortcuts to the user.</p>
+      <p>In the opposite direction, the server may need something from the client during a call. The main case is <strong>elicitation</strong>: asking the user for a confirmation or a piece of data (section <a href="#elicitacao">10</a>). <strong>Sampling</strong> (asking the host's model for a generation), <strong>Roots</strong> (the user's folders) and <strong>Logging</strong> through the protocol were deprecated in 2026-07-28. They keep working for at least 12 months, but should not go into new projects: pass paths as parameters, call the LLM provider's API directly and log to stderr or OpenTelemetry.</p>
+    </section>
+
+    <section id="protocolo" aria-labelledby="h-protocolo">
+      <h2 id="h-protocolo"><span class="num">03</span>The protocol in version 2026-07-28</h2>
+      <p>The revision published on July 28, 2026 is the biggest change since MCP was launched. The protocol no longer holds state: each request is self-contained and can land on any instance of the server, behind an ordinary load balancer.</p>
+      <figure class="diagram pair">
+        <div class="pair-row">
+        <svg viewBox="0 0 380 312" role="img" aria-label="In 2025-11-25 the client opens with initialize, receives version and capabilities, sends notifications/initialized and only then calls tools/call with the Mcp-Session-Id header." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m2a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="m2a-wire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-wire-fill"/></marker>
+            <marker id="m2a-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-accent-fill"/></marker>
+          </defs>
+          <g fill="currentColor" text-anchor="middle">
+            <text x="190" y="22" font-size="14" font-weight="700">2025-11-25 · with a session</text>
+            <text x="60" y="52" font-size="13" font-weight="600">Client</text>
+            <text x="320" y="52" font-size="13" font-weight="600">Server</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" class="d-faint">
+            <line x1="60" y1="62" x2="60" y2="280"/>
+            <line x1="320" y1="62" x2="320" y2="280"/>
+          </g>
+          <g fill="none" stroke-width="1.75">
+            <line x1="62" y1="90" x2="316" y2="90" class="d-wire" marker-end="url(#m2a-wire)"/>
+            <line x1="318" y1="126" x2="64" y2="126" class="d-wire" marker-end="url(#m2a-wire)"/>
+            <line x1="62" y1="162" x2="316" y2="162" class="d-wire" marker-end="url(#m2a-wire)"/>
+            <line x1="62" y1="222" x2="316" y2="222" stroke="currentColor" marker-end="url(#m2a-ink)"/>
+            <line x1="318" y1="258" x2="64" y2="258" stroke="currentColor" marker-end="url(#m2a-ink)"/>
+          </g>
+          <g fill="currentColor" font-size="12" text-anchor="middle">
+            <text x="190" y="82" class="d-wire-fill">initialize</text>
+            <text x="190" y="118" class="d-wire-fill">version + capabilities</text>
+            <text x="190" y="154" class="d-wire-fill">notifications/initialized</text>
+            <text x="190" y="190" font-size="11.5" class="d-wire-fill" font-style="italic">handshake removed in 2026-07-28</text>
+            <text x="190" y="214">tools/call + Mcp-Session-Id</text>
+            <text x="190" y="250">result</text>
+            <text x="190" y="302" font-size="11.5" class="d-muted">the session ties the client to one instance</text>
+          </g>
+        </svg>
+        <svg viewBox="0 0 380 312" role="img" aria-label="In 2026-07-28 the client can call server/discover, which is optional, and calls tools/call directly, with version and capabilities in _meta." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m2b-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="m2b-wire" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-wire-fill"/></marker>
+            <marker id="m2b-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-accent-fill"/></marker>
+          </defs>
+          <g fill="currentColor" text-anchor="middle">
+            <text x="190" y="22" font-size="14" font-weight="700">2026-07-28 · stateless</text>
+            <text x="60" y="52" font-size="13" font-weight="600">Client</text>
+            <text x="320" y="52" font-size="13" font-weight="600">Server</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" class="d-faint">
+            <line x1="60" y1="62" x2="60" y2="280"/>
+            <line x1="320" y1="62" x2="320" y2="280"/>
+          </g>
+          <g fill="none" stroke-width="1.75">
+            <line x1="62" y1="90" x2="316" y2="90" stroke="currentColor" marker-end="url(#m2b-ink)" stroke-dasharray="5 4"/>
+            <line x1="318" y1="126" x2="64" y2="126" stroke="currentColor" marker-end="url(#m2b-ink)" stroke-dasharray="5 4"/>
+            <line x1="62" y1="222" x2="316" y2="222" class="d-accent" stroke-width="2" marker-end="url(#m2b-acc)"/>
+            <line x1="318" y1="258" x2="64" y2="258" class="d-accent" stroke-width="2" marker-end="url(#m2b-acc)"/>
+          </g>
+          <g fill="currentColor" font-size="12" text-anchor="middle">
+            <text x="190" y="82">server/discover (optional)</text>
+            <text x="190" y="118">versions + capabilities</text>
+            <text x="190" y="214" class="d-accent-fill" font-weight="600">tools/call + _meta</text>
+            <text x="190" y="250" class="d-accent-fill">result + resultType</text>
+            <text x="190" y="302" font-size="11.5" class="d-muted">any replica answers any request</text>
+          </g>
+        </svg>
+        </div>
+        <figcaption>In amber, the handshake that no longer exists. In 2026-07-28 the protocol version, the client identification and the capabilities go in the <code>_meta</code> of each request; <code>server/discover</code> only serves to find out versions and capabilities in advance.</figcaption>
+      </figure>
+
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Topic</th><th>2025-11-25</th><th>2026-07-28</th></tr></thead>
+          <tbody>
+            <tr><td>Start of the conversation</td><td><code>initialize</code> + <code>notifications/initialized</code></td><td>None. <code>server/discover</code> is optional for the client and mandatory for the server to implement.</td></tr>
+            <tr><td>Version and capabilities</td><td>Negotiated once</td><td>In the <code>_meta</code> of every request</td></tr>
+            <tr><td>HTTP session</td><td><code>Mcp-Session-Id</code>, GET for a stream, DELETE to close</td><td>Doesn't exist. The endpoint accepts only POST.</td></tr>
+            <tr><td>Server asking the client for something</td><td>Requests from the server: <code>elicitation/create</code>, <code>sampling/createMessage</code>, <code>roots/list</code></td><td>The server returns <code>resultType: "input_required"</code> and the client repeats the call with <code>inputResponses</code></td></tr>
+            <tr><td>Change notices</td><td>Stream via GET and <code>resources/subscribe</code></td><td><code>subscriptions/listen</code></td></tr>
+            <tr><td>HTTP headers</td><td><code>MCP-Protocol-Version</code></td><td>+ mandatory <code>Mcp-Method</code> and <code>Mcp-Name</code></td></tr>
+            <tr><td>List caching</td><td>There was none</td><td><code>ttlMs</code> and <code>cacheScope</code> in list and read results</td></tr>
+            <tr><td>Removed</td><td></td><td><code>ping</code>, <code>logging/setLevel</code>, SSE stream resumption (<code>Last-Event-ID</code>)</td></tr>
+            <tr><td>Deprecated</td><td></td><td>Sampling, Roots, Logging, HTTP+SSE transport, dynamic client registration (DCR)</td></tr>
+            <tr><td>Tasks</td><td>Experimental in the core</td><td>Official extension <code>io.modelcontextprotocol/tasks</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s-como-fica-uma-chamada-no-fio">What a call looks like on the wire</h3>
+      <p>This exchange was captured from the sample server in section 5, running over stdio. Over stdio each message is one line of JSON; here it is shown formatted.</p>
+      <div class="code"><div class="code-head"><span class="code-title">→ tools/call request</span><button class="copy" type="button" aria-label="Copy code: → tools/call request">Copy</button></div><pre><code class="language-json">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "consultar_cep",
+    "arguments": { "cep": "01001-000" },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientInfo": { "name": "meu-host", "version": "1.0" },
+      "io.modelcontextprotocol/clientCapabilities": {}
+    }
+  }
+}</code></pre></div>
+      <div class="code"><div class="code-head"><span class="code-title">← response</span><button class="copy" type="button" aria-label="Copy code: ← response">Copy</button></div><pre><code class="language-json">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"cep\":\"01001-000\",\"logradouro\":\"Praça da Sé\",\"bairro\":\"Sé\",\"cidade\":\"São Paulo\",\"uf\":\"SP\",\"ddd\":\"11\"}"
+      }
+    ],
+    "structuredContent": {
+      "cep": "01001-000",
+      "logradouro": "Praça da Sé",
+      "bairro": "Sé",
+      "cidade": "São Paulo",
+      "uf": "SP",
+      "ddd": "11"
+    },
+    "resultType": "complete",
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": { "name": "consulta-cep", "version": "1.0.0" }
+    }
+  }
+}</code></pre></div>
+      <p>New error codes, all in the range reserved for the specification:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Code</th><th>Name</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><code>-32020</code></td><td>HeaderMismatch</td><td>HTTP header missing or different from the body (HTTP 400)</td></tr>
+            <tr><td><code>-32021</code></td><td>MissingRequiredClientCapability</td><td>The server needs a capability the client didn't declare</td></tr>
+            <tr><td><code>-32022</code></td><td>UnsupportedProtocolVersion</td><td>Requested version not supported; the error lists the supported ones</td></tr>
+            <tr><td><code>-32602</code></td><td>Invalid params</td><td>Now also for a nonexistent resource (it used to be <code>-32002</code>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout note">
+        <span class="label">Compatibility</span>
+        <p>Hosts that still speak 2025-11-25 remain in use. The TypeScript and Python SDKs serve both eras with the same code: the new client probes the server with <code>server/discover</code>, the old one opens with <code>initialize</code>, and the SDK answers each in its own format. In Java, the “modern” server (package <code>io.modelcontextprotocol.modern</code>) accepts only 2026-07-28; for 2025 clients use the classic server, as in this guide's example.</p>
+      </div>
+    </section>
+
+    <section id="sdks" aria-labelledby="h-sdks">
+      <h2 id="h-sdks"><span class="num">04</span>Choose the SDK</h2>
+      <p>You can implement the protocol by hand (it's JSON-RPC), but the official SDKs take care of transport, schema validation, version negotiation and compatibility between eras.</p>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Language</th><th>Package</th><th>Version used here</th><th>Requirements</th><th>Tier</th></tr></thead>
+          <tbody>
+            <tr><td>TypeScript</td><td><code>@modelcontextprotocol/server</code></td><td>2.4.0</td><td>Node.js 20+, ESM, Zod 4</td><td>1</td></tr>
+            <tr><td>Python</td><td><code>mcp</code></td><td>2.3.0</td><td>Python 3.10+</td><td>1</td></tr>
+            <tr><td>Java</td><td><code>io.modelcontextprotocol.sdk:mcp</code></td><td>2.2.0</td><td>Java 17+</td><td>2</td></tr>
+            <tr><td>C#, Go, Rust, Ruby</td><td colspan="3">Official SDKs, see the <a href="https://modelcontextprotocol.io/docs/sdk">list of SDKs</a></td><td>1</td></tr>
+            <tr><td>Kotlin, Swift, PHP</td><td colspan="3">Official SDKs</td><td>3</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">The tier indicates completeness and commitment to maintenance (details in <a href="https://modelcontextprotocol.io/community/sdk-tiers">SDK tiers</a>). TypeScript, Python, Go and C# spoke 2026-07-28 on the day the version was published.</p>
+      <div class="callout warn">
+        <span class="label">Watch out when migrating old code</span>
+        <ul>
+          <li><strong>TypeScript v2</strong> replaced the single package <code>@modelcontextprotocol/sdk</code> with <code>@modelcontextprotocol/server</code> and <code>@modelcontextprotocol/client</code>. <code>registerTool</code> replaces <code>tool()</code>, and <code>serveStdio</code>/<code>createMcpHandler</code> replace <code>server.connect(transport)</code>.</li>
+          <li><strong>Python v2</strong> renamed <code>FastMCP</code> to <code>MCPServer</code> (<code>from mcp.server import MCPServer</code>). The old import was removed.</li>
+          <li>The 2025 tutorials you may find around use the old API.</li>
+        </ul>
+      </div>
+      <h3 id="s-frameworks-na-jvm">Frameworks on the JVM</h3>
+      <p>If the project already uses a framework, it probably has a ready-made integration, with annotations instead of the low-level API:</p>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Framework</th><th>Dependency</th><th>Annotations</th><th>Transport</th></tr></thead>
+          <tbody>
+            <tr><td>Spring AI 2.x</td><td><code>spring-ai-starter-mcp-server</code> (stdio), <code>-webmvc</code> or <code>-webflux</code> (HTTP)</td><td><code>@McpTool</code>, <code>@McpToolParam</code>, <code>@McpResource</code>, <code>@McpPrompt</code></td><td><code>spring.ai.mcp.server.stdio=true</code>, <code>protocol=STREAMABLE</code> or <code>MODERN</code> (2.1+)</td></tr>
+            <tr><td>Quarkus</td><td><code>io.quarkiverse.mcp:quarkus-mcp-server-stdio</code> or <code>-http</code></td><td><code>@Tool</code>, <code>@ToolArg</code> (<code>io.quarkiverse.mcp.server</code>)</td><td>Defined by the chosen extension</td></tr>
+            <tr><td>Micronaut</td><td><code>io.micronaut.mcp:micronaut-mcp-server-java-sdk</code></td><td><code>@Tool</code>, <code>@ToolArg</code> (<code>io.micronaut.mcp.annotations</code>)</td><td><code>micronaut.mcp.server.transport=STDIO</code> or <code>HTTP</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout note">
+        <span class="label">Systems on an old JVM</span>
+        <p>The Java SDK requires Java 17 or newer. If the main application runs on an old JVM, don't try to embed the server in it: run the MCP server as a separate process or service (Java 17+, with or without a framework) and have it talk to the existing system over HTTP or through the database.</p>
+      </div>
+    </section>
+
+    <section id="primeiro-servidor" aria-labelledby="h-primeiro-servidor">
+      <h2 id="h-primeiro-servidor"><span class="num">05</span>First server: postal code lookup</h2>
+      <p>The example exposes a tool called <code>consultar_cep</code> (“look up CEP”; CEP is the Brazilian postal code), which uses the public <a href="https://viacep.com.br/">ViaCEP</a> API, a resource with the list of UFs (Brazil's states) and a prompt to build a shipping label. It runs over stdio, the transport that Claude Desktop, Claude Code, VS Code and Cursor use for local servers. The tabs apply to the whole page and your choice is saved in this browser. The names in the code stay in Portuguese, like the fields the API returns.</p>
+
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Example language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">mkdir consulta-cep &amp;&amp; cd consulta-cep
+npm init -y
+npm pkg set type=module
+npm install @modelcontextprotocol/server zod
+npm install -D typescript tsx @types/node
+mkdir src</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">tsconfig.json</span><button class="copy" type="button" aria-label="Copy code: tsconfig.json">Copy</button></div><pre><code class="language-json">{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "types": ["node"],
+    "outDir": "./build",
+    "rootDir": "./src",
+    "strict": true,
+    "skipLibCheck": true
+  },
+  "include": ["src/**/*"]
+}</code></pre></div>
+          <p>Separate the server <strong>factory</strong> from the entry point. The same <code>createServer()</code> serves stdio, HTTP and tests.</p>
+          <div class="code"><div class="code-head"><span class="code-title">src/server.ts</span><button class="copy" type="button" aria-label="Copy code: src/server.ts">Copy</button></div><pre><code class="language-typescript">import { McpServer } from '@modelcontextprotocol/server';
+import * as z from 'zod/v4';
+
+const VIACEP = 'https://viacep.com.br/ws';
+
+const UFS = {
+  AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia',
+  CE: 'Ceará', DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás',
+  MA: 'Maranhão', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais',
+  PA: 'Pará', PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí',
+  RJ: 'Rio de Janeiro', RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul',
+  RO: 'Rondônia', RR: 'Roraima', SC: 'Santa Catarina', SP: 'São Paulo',
+  SE: 'Sergipe', TO: 'Tocantins',
+};
+
+const Endereco = z.object({
+  cep: z.string(),
+  logradouro: z.string(),
+  bairro: z.string(),
+  cidade: z.string(),
+  uf: z.string(),
+  ddd: z.string(),
+});
+
+// Factory: the SDK calls createServer() whenever it needs an instance.
+export function createServer(): McpServer {
+  const server = new McpServer({ name: 'consulta-cep', version: '1.0.0' });
+
+  // 1) Tool: an action the model can call
+  server.registerTool(
+    'consultar_cep',
+    {
+      title: 'Look up CEP',
+      description: 'Finds the street, neighborhood, city, state (UF) and area code (DDD) for a Brazilian postal code (CEP).',
+      inputSchema: z.object({
+        cep: z.string().describe('CEP with 8 digits, with or without the hyphen. E.g.: 01001-000'),
+      }),
+      outputSchema: Endereco,
+      annotations: { readOnlyHint: true, openWorldHint: true },
+    },
+    async ({ cep }) =&gt; {
+      const digitos = cep.replace(/\D/g, '');
+      if (digitos.length !== 8) {
+        return {
+          content: [{ type: 'text', text: `Invalid CEP: "${cep}". Use 8 digits, e.g.: 01001-000.` }],
+          isError: true,
+        };
+      }
+      const resp = await fetch(`${VIACEP}/${digitos}/json/`, { signal: AbortSignal.timeout(10_000) });
+      if (!resp.ok) {
+        return { content: [{ type: 'text', text: `ViaCEP responded HTTP ${resp.status}.` }], isError: true };
+      }
+      const dados = (await resp.json()) as Record&lt;string, string&gt;;
+      if ('erro' in dados) {
+        return { content: [{ type: 'text', text: `CEP ${digitos} not found.` }], isError: true };
+      }
+      const endereco = {
+        cep: dados.cep, logradouro: dados.logradouro, bairro: dados.bairro,
+        cidade: dados.localidade, uf: dados.uf, ddd: dados.ddd,
+      };
+      return {
+        content: [{ type: 'text', text: JSON.stringify(endereco) }],
+        structuredContent: endereco,
+      };
+    },
+  );
+
+  // 2) Resource: read-only data the client can attach to the context
+  server.registerResource(
+    'ufs',
+    'cep://ufs',
+    { title: 'Brazilian states', description: 'Abbreviations and names of the 27 federative units', mimeType: 'application/json' },
+    async (uri) =&gt; ({ contents: [{ uri: uri.href, text: JSON.stringify(UFS) }] }),
+  );
+
+  // 3) Prompt: a message template the user picks (e.g.: a / command)
+  server.registerPrompt(
+    'etiqueta_envio',
+    {
+      title: 'Shipping label',
+      description: 'Builds a shipping label from the CEP and the street number',
+      argsSchema: z.object({
+        cep: z.string().describe('CEP of the recipient'),
+        numero: z.string().describe('Street number'),
+      }),
+    },
+    ({ cep, numero }) =&gt; ({
+      messages: [{
+        role: 'user' as const,
+        content: {
+          type: 'text' as const,
+          text: `Look up CEP ${cep} with the consultar_cep tool and write a shipping label for number ${numero}.`,
+        },
+      }],
+    }),
+  );
+
+  return server;
+}</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">src/index.ts</span><button class="copy" type="button" aria-label="Copy code: src/index.ts">Copy</button></div><pre><code class="language-typescript">import { serveStdio } from '@modelcontextprotocol/server/stdio';
+import { createServer } from './server.js';
+
+serveStdio(createServer);
+console.error('consulta-cep: MCP server on stdio'); // stderr, never stdout</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">Run</span><button class="copy" type="button" aria-label="Copy code: Run">Copy</button></div><pre><code class="language-bash">npx tsx src/index.ts             # development, no build
+npx tsc &amp;&amp; node build/index.js   # production build</code></pre></div>
+          <p class="small muted"><code>serveStdio</code> calls the factory whenever it needs an instance (including to answer the <code>server/discover</code> probe), so it returns a new <code>McpServer</code> on each call. Connecting by hand with <code>server.connect(new StdioServerTransport())</code> still compiles, but serves only 2025 clients.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">uv init consulta-cep &amp;&amp; cd consulta-cep
+uv add "mcp[cli]"</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">server.py</span><button class="copy" type="button" aria-label="Copy code: server.py">Copy</button></div><pre><code class="language-python">from typing import Annotated
+
+import httpx2
+from pydantic import BaseModel, Field
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from mcp.types import ToolAnnotations
+
+VIACEP = "https://viacep.com.br/ws"
+
+UFS = {
+    "AC": "Acre", "AL": "Alagoas", "AP": "Amapá", "AM": "Amazonas", "BA": "Bahia",
+    "CE": "Ceará", "DF": "Distrito Federal", "ES": "Espírito Santo", "GO": "Goiás",
+    "MA": "Maranhão", "MT": "Mato Grosso", "MS": "Mato Grosso do Sul", "MG": "Minas Gerais",
+    "PA": "Pará", "PB": "Paraíba", "PR": "Paraná", "PE": "Pernambuco", "PI": "Piauí",
+    "RJ": "Rio de Janeiro", "RN": "Rio Grande do Norte", "RS": "Rio Grande do Sul",
+    "RO": "Rondônia", "RR": "Roraima", "SC": "Santa Catarina", "SP": "São Paulo",
+    "SE": "Sergipe", "TO": "Tocantins",
+}
+
+mcp = MCPServer("consulta-cep", version="1.0.0")
+
+
+class Endereco(BaseModel):
+    cep: str
+    logradouro: str
+    bairro: str
+    cidade: str
+    uf: str
+    ddd: str
+
+
+@mcp.tool(
+    title="Look up CEP",
+    annotations=ToolAnnotations(read_only_hint=True, open_world_hint=True),
+)
+async def consultar_cep(
+    cep: Annotated[str, Field(description="CEP with 8 digits, with or without the hyphen. E.g.: 01001-000")],
+) -&gt; Endereco:
+    """Finds the street, neighborhood, city, state (UF) and area code (DDD) for a Brazilian postal code (CEP)."""
+    digitos = "".join(c for c in cep if c.isdigit())
+    if len(digitos) != 8:
+        raise ToolError(f'Invalid CEP: "{cep}". Use 8 digits, e.g.: 01001-000.')
+    async with httpx2.AsyncClient(timeout=10) as http:
+        resp = await http.get(f"{VIACEP}/{digitos}/json/")
+    if resp.status_code != 200:
+        raise ToolError(f"ViaCEP responded HTTP {resp.status_code}.")
+    dados = resp.json()
+    if "erro" in dados:
+        raise ToolError(f"CEP {digitos} not found.")
+    return Endereco(
+        cep=dados["cep"], logradouro=dados["logradouro"], bairro=dados["bairro"],
+        cidade=dados["localidade"], uf=dados["uf"], ddd=dados["ddd"],
+    )
+
+
+@mcp.resource("cep://ufs", title="Brazilian states", mime_type="application/json")
+def ufs() -&gt; dict[str, str]:
+    """Abbreviations and names of Brazil's 27 federative units."""
+    return UFS
+
+
+@mcp.prompt(title="Shipping label")
+def etiqueta_envio(cep: str, numero: str) -&gt; str:
+    """Builds a shipping label from the CEP and the street number."""
+    return (
+        f"Look up CEP {cep} with the consultar_cep tool and write "
+        f"a shipping label for number {numero}."
+    )
+
+
+if __name__ == "__main__":
+    mcp.run()  # stdio is the default</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">Run</span><button class="copy" type="button" aria-label="Copy code: Run">Copy</button></div><pre><code class="language-bash">uv run server.py</code></pre></div>
+          <p class="small muted">The tool's name comes from the function, the description comes from the docstring and the schema comes from the type annotations. The return type (<code>Endereco</code>) becomes the <code>outputSchema</code>. <code>httpx2</code> already comes as a dependency of the SDK. If you prefer pip: <code>pip install "mcp[cli]"</code>.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <p>With the plain SDK, no framework. This is the SDK's classic server (protocol 2025-11-25): old hosts talk to it directly, and new clients fall back to the <code>initialize</code> handshake when the server doesn't answer the <code>server/discover</code> probe.</p>
+          <div class="code"><div class="code-head"><span class="code-title">pom.xml (excerpt)</span><button class="copy" type="button" aria-label="Copy code: pom.xml (excerpt)">Copy</button></div><pre><code class="language-xml">&lt;dependencyManagement&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;io.modelcontextprotocol.sdk&lt;/groupId&gt;
+      &lt;artifactId&gt;mcp-bom&lt;/artifactId&gt;
+      &lt;version&gt;2.2.0&lt;/version&gt;
+      &lt;type&gt;pom&lt;/type&gt;
+      &lt;scope&gt;import&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+&lt;/dependencyManagement&gt;
+
+&lt;dependencies&gt;
+  &lt;!-- core + Jackson 3; stdio and Servlet transports included --&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;io.modelcontextprotocol.sdk&lt;/groupId&gt;
+    &lt;artifactId&gt;mcp&lt;/artifactId&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">src/main/java/exemplo/ConsultaCepServer.java</span><button class="copy" type="button" aria-label="Copy code: src/main/java/exemplo/ConsultaCepServer.java">Copy</button></div><pre><code class="language-java">package exemplo;
+
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.Map;
+
+import io.modelcontextprotocol.json.McpJsonDefaults;
+import io.modelcontextprotocol.json.McpJsonMapper;
+import io.modelcontextprotocol.json.TypeRef;
+import io.modelcontextprotocol.server.McpServer;
+import io.modelcontextprotocol.server.McpServerFeatures.SyncToolSpecification;
+import io.modelcontextprotocol.server.transport.StdioServerTransportProvider;
+import io.modelcontextprotocol.spec.McpSchema.CallToolResult;
+import io.modelcontextprotocol.spec.McpSchema.ServerCapabilities;
+import io.modelcontextprotocol.spec.McpSchema.Tool;
+import io.modelcontextprotocol.spec.McpSchema.ToolAnnotations;
+
+public class ConsultaCepServer {
+
+    public record Endereco(String cep, String logradouro, String bairro, String cidade, String uf, String ddd) {}
+
+    private static final McpJsonMapper JSON = McpJsonDefaults.getMapper();
+    private static final HttpClient HTTP = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
+
+    private static final String INPUT_SCHEMA = """
+            {
+              "type": "object",
+              "properties": {
+                "cep": {
+                  "type": "string",
+                  "description": "CEP with 8 digits, with or without the hyphen. E.g.: 01001-000"
+                }
+              },
+              "required": ["cep"]
+            }
+            """;
+
+    public static void main(String[] args) {
+        var consultarCep = SyncToolSpecification.builder()
+                .tool(Tool.builder("consultar_cep", JSON, INPUT_SCHEMA)
+                        .title("Look up CEP")
+                        .description("Finds the street, neighborhood, city, state (UF) and area code (DDD) for a Brazilian postal code (CEP).")
+                        .annotations(ToolAnnotations.builder().readOnlyHint(true).openWorldHint(true).build())
+                        .build())
+                .callHandler((exchange, request) -&gt; consultar(String.valueOf(request.arguments().get("cep"))))
+                .build();
+
+        McpServer.sync(new StdioServerTransportProvider(JSON))
+                .serverInfo("consulta-cep", "1.0.0")
+                .capabilities(ServerCapabilities.builder().tools(true).build())
+                .tools(consultarCep)
+                .build();
+        // The stdio transport threads keep the JVM alive as long as the host keeps stdin open.
+    }
+
+    static CallToolResult consultar(String cep) {
+        String digitos = cep.replaceAll("\\D", "");
+        if (digitos.length() != 8) {
+            return erro("Invalid CEP: \"" + cep + "\". Use 8 digits, e.g.: 01001-000.");
+        }
+        try {
+            var req = HttpRequest.newBuilder(URI.create("https://viacep.com.br/ws/" + digitos + "/json/"))
+                    .timeout(Duration.ofSeconds(10))
+                    .build();
+            var resp = HTTP.send(req, HttpResponse.BodyHandlers.ofString());
+            if (resp.statusCode() != 200) {
+                return erro("ViaCEP responded HTTP " + resp.statusCode() + ".");
+            }
+            Map&lt;String, Object&gt; d = JSON.readValue(resp.body(), new TypeRef&lt;Map&lt;String, Object&gt;&gt;() {});
+            if (d.containsKey("erro")) {
+                return erro("CEP " + digitos + " not found.");
+            }
+            var endereco = new Endereco(texto(d, "cep"), texto(d, "logradouro"), texto(d, "bairro"),
+                    texto(d, "localidade"), texto(d, "uf"), texto(d, "ddd"));
+            return CallToolResult.builder()
+                    .addTextContent(JSON.writeValueAsString(endereco))
+                    .structuredContent(endereco)
+                    .build();
+        }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return erro("Lookup interrupted.");
+        }
+        catch (IOException e) {
+            return erro("Failed to query ViaCEP: " + e.getMessage());
+        }
+    }
+
+    static String texto(Map&lt;String, Object&gt; d, String campo) {
+        Object valor = d.get(campo);
+        return valor == null ? "" : valor.toString();
+    }
+
+    static CallToolResult erro(String mensagem) {
+        return CallToolResult.builder().addTextContent(mensagem).isError(true).build();
+    }
+}</code></pre></div>
+          <p>Build an executable jar with the dependencies (for example with the <code>maven-shade-plugin</code>) and run it with <code>java -jar target/consulta-cep.jar</code>. If you use Logback, point the console appender to <code>System.err</code>; the default writes to stdout and corrupts the protocol.</p>
+          <h4>Alternative with Spring AI</h4>
+          <div class="code"><div class="code-head"><span class="code-title">CepTools.java</span><button class="copy" type="button" aria-label="Copy code: CepTools.java">Copy</button></div><pre><code class="language-java">package exemplo;
+
+import java.util.Map;
+
+import org.springframework.ai.mcp.annotation.McpTool;
+import org.springframework.ai.mcp.annotation.McpToolParam;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class CepTools {
+
+    public record Endereco(String cep, String logradouro, String bairro, String cidade, String uf, String ddd) {}
+
+    private final RestClient viaCep = RestClient.create("https://viacep.com.br/ws");
+
+    @McpTool(name = "consultar_cep",
+             title = "Look up CEP",
+             description = "Finds the street, neighborhood, city, state (UF) and area code (DDD) for a Brazilian postal code (CEP).",
+             generateOutputSchema = true,
+             annotations = @McpTool.McpAnnotations(readOnlyHint = true, openWorldHint = true))
+    public Endereco consultarCep(
+            @McpToolParam(description = "CEP with 8 digits, with or without the hyphen. E.g.: 01001-000") String cep) {
+        String digitos = cep.replaceAll("\\D", "");
+        if (digitos.length() != 8) {
+            // RuntimeException becomes a result with isError=true, which the model reads and corrects
+            throw new IllegalArgumentException("Invalid CEP: \"" + cep + "\". Use 8 digits.");
+        }
+        Map&lt;String, Object&gt; d = viaCep.get().uri("/{cep}/json/", digitos)
+                .retrieve()
+                .body(new ParameterizedTypeReference&lt;Map&lt;String, Object&gt;&gt;() {});
+        if (d == null || d.containsKey("erro")) {
+            throw new IllegalArgumentException("CEP " + digitos + " not found.");
+        }
+        return new Endereco((String) d.get("cep"), (String) d.get("logradouro"), (String) d.get("bairro"),
+                (String) d.get("localidade"), (String) d.get("uf"), (String) d.get("ddd"));
+    }
+}</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">application.properties</span><button class="copy" type="button" aria-label="Copy code: application.properties">Copy</button></div><pre><code class="language-ini">spring.ai.mcp.server.name=consulta-cep
+spring.ai.mcp.server.version=1.0.0
+spring.ai.mcp.server.stdio=true
+# stdout belongs to the protocol: no banner and no console log
+spring.main.banner-mode=off
+logging.pattern.console=</code></pre></div>
+          <p class="small muted">Dependencies: <code>org.springframework.ai:spring-ai-starter-mcp-server</code> (version from the <code>spring-ai-bom</code>) and <code>org.springframework:spring-web</code> for the <code>RestClient</code>. A <code>RuntimeException</code> thrown by the tool becomes a result with <code>isError: true</code>; a checked exception brings the call down.</p>
+        </div>
+      </div>
+
+      <h3 id="s-o-que-observar-no-exemplo">What to notice in the example</h3>
+      <ul>
+        <li><strong>The schema is born from the code</strong>: Zod in TypeScript, type annotations with <code>Field</code> in Python, explicit JSON Schema in the Java SDK, annotations in Spring. The description of each field is the only documentation the model gets about it.</li>
+        <li><strong>Errors the model can correct</strong> (a postal code in the wrong format, a nonexistent one) come back as a result with <code>isError: true</code> and a message that says how to get it right.</li>
+        <li><strong>Structured output</strong>: the server returns <code>structuredContent</code> (typed JSON for the application) and the same JSON as text, for the model and for clients that ignore the structured field.</li>
+        <li><strong>Timeout</strong> on every external call. A slow API can't freeze the host.</li>
+        <li><strong>Nothing on stdout</strong>: no <code>console.log</code>, <code>print</code> or <code>System.out</code>.</li>
+      </ul>
+    </section>
+
+    <section id="testes" aria-labelledby="h-testes">
+      <h2 id="h-testes"><span class="num">06</span>Testing</h2>
+      <h3 id="s-mcp-inspector-interface-web">MCP Inspector (web interface)</h3>
+      <p>The Inspector starts your server the way a host would and offers tabs to list and call tools, read resources and test prompts.</p>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">npx @modelcontextprotocol/inspector node build/index.js            # TypeScript
+npx @modelcontextprotocol/inspector uv run server.py               # Python
+uv run mcp dev server.py                                           # Python SDK shortcut
+npx @modelcontextprotocol/inspector java -jar target/consulta-cep.jar</code></pre></div>
+      <h3 id="s-inspector-em-modo-cli-scripts-e-ci">Inspector in CLI mode (scripts and CI)</h3>
+      <p>The <code>--cli</code> mode makes one call and prints the result as JSON. Use <code>--protocol-era</code> to test both eras: <code>modern</code> speaks 2026-07-28 and <code>legacy</code> opens with <code>initialize</code> (it is the default). The Inspector's options come before the server command.</p>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash"># list the tools as a 2026-07-28 client
+npx @modelcontextprotocol/inspector --cli --protocol-era modern \
+  --method tools/list node build/index.js
+
+# repeat as a 2025 client
+npx @modelcontextprotocol/inspector --cli --protocol-era legacy \
+  --method tools/list node build/index.js
+
+# call the tool (numeric values become numbers: use 'cep="01001000"' to force text)
+npx @modelcontextprotocol/inspector --cli --protocol-era modern \
+  --method tools/call --tool-name consultar_cep --tool-arg cep=01001-000 node build/index.js</code></pre></div>
+      <p>Sending <code>cep=123</code> without quotes is a good validation test: the value arrives as a number and the SDK refuses it before calling your function.</p>
+      <div class="code"><div class="code-head"><span class="code-title">Output: argument outside the schema</span><button class="copy" type="button" aria-label="Copy code: Output: argument outside the schema">Copy</button></div><pre><code class="language-json">{
+  "content": [
+    {
+      "type": "text",
+      "text": "Input validation error: Invalid arguments for tool consultar_cep: cep: Invalid input: expected string, received number"
+    }
+  ],
+  "isError": true
+}</code></pre></div>
+      <h3 id="s-testes-automatizados">Automated tests</h3>
+      <p>The SDKs connect a real client to the server inside the same process, with no port and no host.</p>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Test language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">npm install -D @modelcontextprotocol/client
+npx tsx test/cep.test.ts</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">test/cep.test.ts</span><button class="copy" type="button" aria-label="Copy code: test/cep.test.ts">Copy</button></div><pre><code class="language-typescript">import assert from 'node:assert/strict';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import { createMcpHandler } from '@modelcontextprotocol/server';
+import { createServer } from '../src/server.js';
+
+// The server runs in the same process: no port, no network.
+const handler = createMcpHandler(createServer);
+const transport = new StreamableHTTPClientTransport(new URL('http://teste.local/mcp'), {
+  fetch: (url, init) =&gt; handler.fetch(new Request(url, init)),
+});
+const client = new Client({ name: 'teste', version: '1.0.0' }, { versionNegotiation: { mode: 'auto' } });
+await client.connect(transport);
+
+const { tools } = await client.listTools();
+assert.deepEqual(tools.map((t) =&gt; t.name), ['consultar_cep']);
+
+const invalido = await client.callTool({ name: 'consultar_cep', arguments: { cep: '123' } });
+assert.equal(invalido.isError, true);
+
+await client.close();
+console.log('ok');</code></pre></div>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">uv add --dev pytest
+uv run pytest</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">test_cep.py</span><button class="copy" type="button" aria-label="Copy code: test_cep.py">Copy</button></div><pre><code class="language-python">import pytest
+
+from mcp import Client
+from server import mcp
+
+
+@pytest.mark.anyio
+async def test_lista_a_tool():
+    async with Client(mcp, raise_exceptions=True) as client:
+        resultado = await client.list_tools()
+        assert [t.name for t in resultado.tools] == ["consultar_cep"]
+
+
+@pytest.mark.anyio
+async def test_cep_invalido_vira_erro_de_tool():
+    async with Client(mcp, raise_exceptions=True) as client:
+        resultado = await client.call_tool("consultar_cep", {"cep": "123"})
+        assert resultado.is_error</code></pre></div>
+          <p class="small muted"><code>Client(mcp)</code> connects in memory and picks the era by itself; <code>mode="legacy"</code> forces the 2025 behavior. <code>raise_exceptions=True</code> shows the real exception in the test instead of the generic message.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">src/test/java/exemplo/ConsultaCepServerIT.java</span><button class="copy" type="button" aria-label="Copy code: src/test/java/exemplo/ConsultaCepServerIT.java">Copy</button></div><pre><code class="language-java">package exemplo;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.Map;
+
+import org.junit.jupiter.api.Test;
+
+import io.modelcontextprotocol.client.McpClient;
+import io.modelcontextprotocol.client.transport.ServerParameters;
+import io.modelcontextprotocol.client.transport.StdioClientTransport;
+import io.modelcontextprotocol.json.McpJsonDefaults;
+import io.modelcontextprotocol.spec.McpSchema.CallToolRequest;
+
+// Integration test: starts the packaged jar and talks to it over stdio.
+class ConsultaCepServerIT {
+
+    @Test
+    void listaEChamaATool() {
+        var params = ServerParameters.builder("java")
+                .args("-jar", "target/consulta-cep.jar")
+                .build();
+        var transport = new StdioClientTransport(params, McpJsonDefaults.getMapper());
+
+        try (var client = McpClient.sync(transport).build()) {
+            client.initialize();
+            assertEquals("consultar_cep", client.listTools().tools().get(0).name());
+
+            var resultado = client.callTool(new CallToolRequest("consultar_cep", Map.of("cep", "123")));
+            assertTrue(resultado.isError());
+        }
+    }
+}</code></pre></div>
+          <p class="small muted">Run it as an integration test, after <code>package</code> (for example with the <code>maven-failsafe-plugin</code>). For a unit test, call the <code>consultar</code> method directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hosts" aria-labelledby="h-hosts">
+      <h2 id="h-hosts"><span class="num">07</span>Connecting to a host</h2>
+      <p>For a stdio server, the host only needs a command it can execute. Always use <strong>absolute paths</strong>: the host doesn't run in your project's folder.</p>
+      <h3 id="s-claude-desktop">Claude Desktop</h3>
+      <p>Edit <code>claude_desktop_config.json</code> and restart the app (really quit it, not just the window):</p>
+      <ul>
+        <li>macOS: <code>~/Library/Application Support/Claude/claude_desktop_config.json</code></li>
+        <li>Windows: <code>%APPDATA%\Claude\claude_desktop_config.json</code></li>
+        <li>Linux: <code>~/.config/Claude/claude_desktop_config.json</code></li>
+      </ul>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Configuration language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">claude_desktop_config.json</span><button class="copy" type="button" aria-label="Copy code: claude_desktop_config.json">Copy</button></div><pre><code class="language-json">{
+  "mcpServers": {
+    "consulta-cep": {
+      "command": "node",
+      "args": ["/absolute/path/consulta-cep/build/index.js"]
+    }
+  }
+}</code></pre></div>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">claude_desktop_config.json</span><button class="copy" type="button" aria-label="Copy code: claude_desktop_config.json">Copy</button></div><pre><code class="language-json">{
+  "mcpServers": {
+    "consulta-cep": {
+      "command": "uv",
+      "args": ["--directory", "/absolute/path/consulta-cep", "run", "server.py"]
+    }
+  }
+}</code></pre></div>
+          <p class="small muted">If the app can't find <code>uv</code>, put the full path (see it with <code>which uv</code> or <code>where uv</code>). There is also the shortcut <code>uv run mcp install server.py --name "Consulta CEP"</code>.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">claude_desktop_config.json</span><button class="copy" type="button" aria-label="Copy code: claude_desktop_config.json">Copy</button></div><pre><code class="language-json">{
+  "mcpServers": {
+    "consulta-cep": {
+      "command": "java",
+      "args": ["-jar", "/absolute/path/consulta-cep.jar"]
+    }
+  }
+}</code></pre></div>
+        </div>
+      </div>
+      <p>Secrets (API tokens, database passwords) go in the entry's <code>"env"</code> key, for example <code>"env": { "API_TOKEN": "..." }</code>, and the server reads them with <code>process.env</code>, <code>os.environ</code> or <code>System.getenv</code>. The host doesn't pass on your terminal's variables.</p>
+      <p>Claude Desktop logs: <code>~/Library/Logs/Claude</code> (macOS) or <code>~/.config/Claude/logs</code> (Linux). The file <code>mcp-server-consulta-cep.log</code> keeps your server's stderr.</p>
+
+      <h3 id="s-claude-code">Claude Code</h3>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash"># stdio: everything after -- is the server command
+claude mcp add consulta-cep -- node /absolute/path/consulta-cep/build/index.js
+claude mcp add consulta-cep -e API_TOKEN=xyz -- uv --directory /path/consulta-cep run server.py
+
+# remote (Streamable HTTP)
+claude mcp add --transport http consulta-cep https://mcp.exemplo.com.br/mcp
+
+# scope: local (default), user (all projects) or project (.mcp.json in the repository)
+claude mcp add -s project consulta-cep -- node build/index.js</code></pre></div>
+      <p>Inside a session, <code>/mcp</code> shows the connected servers and each one's tools.</p>
+
+      <h3 id="s-vs-code-e-cursor">VS Code and Cursor</h3>
+      <div class="code"><div class="code-head"><span class="code-title">.vscode/mcp.json</span><button class="copy" type="button" aria-label="Copy code: .vscode/mcp.json">Copy</button></div><pre><code class="language-json">{
+  "servers": {
+    "consulta-cep": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["build/index.js"]
+    }
+  }
+}</code></pre></div>
+      <div class="code"><div class="code-head"><span class="code-title">.cursor/mcp.json</span><button class="copy" type="button" aria-label="Copy code: .cursor/mcp.json">Copy</button></div><pre><code class="language-json">{
+  "mcpServers": {
+    "consulta-cep": {
+      "command": "node",
+      "args": ["build/index.js"]
+    }
+  }
+}</code></pre></div>
+      <p>In VS Code the tools appear in the chat in agent mode. In both editors the command runs from the workspace root.</p>
+      <p>Remote servers go into the Claude apps as custom connectors, by providing the URL of the <code>/mcp</code> endpoint.</p>
+    </section>
+
+    <section id="tools" aria-labelledby="h-tools">
+      <h2 id="h-tools"><span class="num">08</span>Tools in detail</h2>
+      <h3 id="s-nome-e-descricao">Name and description</h3>
+      <ul>
+        <li>A name with 1 to 128 characters, only <code>A-Z a-z 0-9 _ - .</code>, no spaces, unique in the server and case-sensitive. Verb + object works well: <code>consultar_cep</code>, <code>criar_pedido</code> (create order), <code>listar_faturas</code> (list invoices).</li>
+        <li>Write the description for the model: what the tool does, when to use it, argument format and limits. “Finds the customer's orders from the last 90 days; use the CPF (Brazilian taxpayer number) without punctuation” guides far better than “Finds orders”.</li>
+        <li>Hosts put tools from several servers in the same list. Generic names such as <code>search</code> collide; prefer names from the domain.</li>
+      </ul>
+      <h3 id="s-schemas">Schemas</h3>
+      <ul>
+        <li><code>inputSchema</code> is JSON Schema; without <code>$schema</code>, the 2020-12 dialect applies. For a tool with no parameters, use <code>{"type": "object", "additionalProperties": false}</code>.</li>
+        <li>Prefer closed types: <code>enum</code> (or <code>Literal</code> in Python), minimum and maximum limits, formats. Each constraint is one fewer error from the model.</li>
+        <li>If you declare <code>outputSchema</code>, the server <strong>must</strong> return <code>structuredContent</code> compatible with it. The TypeScript and Python SDKs validate this before responding. For compatibility, also return the serialized JSON in a text block.</li>
+      </ul>
+      <h3 id="s-dois-tipos-de-erro">Two types of error</h3>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th></th><th>Tool execution error</th><th>Protocol error</th></tr></thead>
+          <tbody>
+            <tr><td>Examples</td><td>An external API failed, the postal code doesn't exist, the date is in the past</td><td>Unknown tool, malformed request, internal failure</td></tr>
+            <tr><td>Format</td><td>Normal result with <code>isError: true</code></td><td>JSON-RPC error (<code>error.code</code>)</td></tr>
+            <tr><td>Who sees it</td><td>The model, which can correct it and try again</td><td>The host; the model usually doesn't see it</td></tr>
+            <tr><td>TypeScript</td><td><code>return { content, isError: true }</code> or <code>throw new Error()</code> inside the tool</td><td><code>throw new ProtocolError(code, msg)</code> (resources, prompts)</td></tr>
+            <tr><td>Python</td><td><code>raise ToolError("...")</code></td><td><code>raise MCPError(code, msg)</code></td></tr>
+            <tr><td>Java</td><td><code>CallToolResult...isError(true)</code>; in Spring, <code>RuntimeException</code></td><td><code>McpError</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The deciding question: would a smarter model have avoided this error? If so, it's a tool error, with a message that says how to get it right. In Python, never return the error message as a normal return value: without <code>is_error</code>, the model takes it as a success. Unexpected exceptions become a generic error in both SDKs, without leaking a stack trace to the client.</p>
+      <h3 id="s-annotations">Annotations</h3>
+      <p>Behavior hints so that the host can decide, for example, when to ask for confirmation. Clients must treat them as untrusted, so never use annotations as a security control.</p>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Field</th><th>Default</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>readOnlyHint</code></td><td><code>false</code></td><td>Changes nothing.</td></tr>
+            <tr><td><code>destructiveHint</code></td><td><code>true</code></td><td>May delete or overwrite. It only makes sense if <code>readOnlyHint</code> is <code>false</code>.</td></tr>
+            <tr><td><code>idempotentHint</code></td><td><code>false</code></td><td>Repeating with the same arguments has no additional effect.</td></tr>
+            <tr><td><code>openWorldHint</code></td><td><code>true</code></td><td>Interacts with the outside world (web, third-party APIs), not only with a closed set.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 id="s-o-que-uma-tool-pode-devolver">What a tool can return</h3>
+      <p>In <code>content</code>: <code>text</code>; <code>image</code> and <code>audio</code> (base64 + <code>mimeType</code>); <code>resource_link</code> (points to a resource by URI); <code>resource</code> (embeds the content). A result can mix several blocks.</p>
+      <h3 id="s-tools-com-estado">Tools with state</h3>
+      <p>Since there is no session, state between calls becomes an <strong>explicit handle</strong>: one tool creates it (<code>criar_carrinho</code>, create cart, returns <code>carrinho_id</code>) and the following ones receive the handle as an argument. Use opaque identifiers (UUID), validate the caller's authorization on every call, say in the description when the handle expires and return a clear tool error when it no longer exists.</p>
+      <h3 id="s-respostas-enxutas">Lean responses</h3>
+      <p>Everything the tool returns takes up the model's context. Return only the useful fields, paginate (<code>limite</code>, <code>cursor</code>) and summarize large lists. In TypeScript, <code>new McpServer(info, { maxToolInputElements: 10_000 })</code> limits the size of the arguments accepted.</p>
+    </section>
+
+    <section id="resources-prompts" aria-labelledby="h-resources-prompts">
+      <h2 id="h-resources-prompts"><span class="num">09</span>Resources and prompts in detail</h2>
+      <p>A resource has a fixed URI (such as <code>cep://ufs</code> in the example) or comes from a <strong>template</strong> with variables, which covers a family of URIs. A nonexistent resource answers with protocol error <code>-32602</code>, carrying the URI in <code>data</code>.</p>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Resource language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">src/extras.ts</span><button class="copy" type="button" aria-label="Copy code: src/extras.ts">Copy</button></div><pre><code class="language-typescript">import { McpServer, ResourceNotFoundError, ResourceTemplate } from '@modelcontextprotocol/server';
+
+const CLIENTES = new Map([['42', { id: '42', nome: 'Ana Souza', cidade: 'Recife' }]]);
+
+export function registrarCliente(server: McpServer): void {
+  server.registerResource(
+    'cliente',
+    new ResourceTemplate('clientes://{id}', { list: undefined }),
+    { title: 'Customer', description: 'Customer record by id', mimeType: 'application/json' },
+    async (uri, { id }) =&gt; {
+      const cliente = CLIENTES.get(String(id));
+      if (!cliente) throw new ResourceNotFoundError(uri.href);
+      return { contents: [{ uri: uri.href, text: JSON.stringify(cliente) }] };
+    },
+  );
+}</code></pre></div>
+          <p class="small muted">Call <code>registrarCliente(server)</code> inside <code>createServer()</code>. <code>list: undefined</code> indicates that the instances can't be enumerated; pass a <code>list</code> function to make them appear in <code>resources/list</code>.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">excerpt from cadastro.py</span><button class="copy" type="button" aria-label="Copy code: excerpt from cadastro.py">Copy</button></div><pre><code class="language-python">from mcp.server.mcpserver.exceptions import ResourceNotFoundError
+
+CLIENTES = {"42": {"id": "42", "nome": "Ana Souza", "cidade": "Recife"}}
+
+
+@mcp.resource("clientes://{cliente_id}", mime_type="application/json")
+def cliente(cliente_id: str) -&gt; dict:
+    """A customer's record by id."""
+    if cliente_id not in CLIENTES:
+        raise ResourceNotFoundError(f"Customer {cliente_id} does not exist.")
+    return CLIENTES[cliente_id]</code></pre></div>
+          <p class="small muted">The variable name in the template must match the function parameter. Dictionaries and Pydantic models are serialized as JSON. By default the SDK rejects values with <code>../</code>, absolute paths and null bytes in the variables.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <p>In the Java SDK, resources and prompts follow the same pattern as tools: <code>SyncResourceSpecification</code>, <code>SyncResourceTemplateSpecification</code> and <code>SyncPromptSpecification</code>, registered with <code>.resources(...)</code>, <code>.resourceTemplates(...)</code> and <code>.prompts(...)</code> on the builder, along with the capabilities <code>resources(...)</code> and <code>prompts(...)</code>. In Spring AI, use <code>@McpResource(uri = "clientes://{id}")</code> and <code>@McpPrompt</code>.</p>
+        </div>
+      </div>
+      <p>Prompts receive arguments (with schema and description) and return messages with <code>role</code> <code>user</code> or <code>assistant</code>. In the section 5 example, <code>etiqueta_envio</code> (shipping label) generates a user message asking the model to call <code>consultar_cep</code>. Invalid arguments in prompts come back as protocol error <code>-32602</code>, unlike tools.</p>
+    </section>
+
+    <section id="elicitacao" aria-labelledby="h-elicitacao">
+      <h2 id="h-elicitacao"><span class="num">10</span>Asking the user for confirmation</h2>
+      <p>Before an irreversible action, the server can ask the user to confirm or to fill in a piece of data. In 2026-07-28 this is done with <strong>Multi Round-Trip Requests (MRTR)</strong>: instead of the server sending a request to the client, it <em>responds</em> saying what is missing, and the client repeats the call with the answers.</p>
+      <figure class="diagram">
+        <div class="scroll">
+        <svg viewBox="0 0 780 320" role="img" aria-label="MRTR flow: the host calls tools/call; the server responds input_required with the request for confirmation; the host asks the user; the user confirms; the host repeats tools/call with inputResponses; the server returns the result." xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="m3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="m3-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="d-accent-fill"/></marker>
+          </defs>
+          <g fill="currentColor" text-anchor="middle" font-size="13" font-weight="600">
+            <text x="90" y="30">User</text>
+            <text x="360" y="30">Host (MCP client)</text>
+            <text x="670" y="30">Server</text>
+          </g>
+          <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" class="d-faint">
+            <line x1="90" y1="42" x2="90" y2="304"/>
+            <line x1="360" y1="42" x2="360" y2="304"/>
+            <line x1="670" y1="42" x2="670" y2="304"/>
+          </g>
+          <g fill="none" stroke-width="1.75">
+            <line x1="362" y1="80" x2="666" y2="80" stroke="currentColor" marker-end="url(#m3-ink)"/>
+            <line x1="668" y1="122" x2="364" y2="122" class="d-accent" stroke-width="2" marker-end="url(#m3-acc)"/>
+            <line x1="358" y1="164" x2="94" y2="164" stroke="currentColor" marker-end="url(#m3-ink)"/>
+            <line x1="92" y1="202" x2="356" y2="202" stroke="currentColor" marker-end="url(#m3-ink)"/>
+            <line x1="362" y1="246" x2="666" y2="246" class="d-accent" stroke-width="2" marker-end="url(#m3-acc)"/>
+            <line x1="668" y1="288" x2="364" y2="288" stroke="currentColor" marker-end="url(#m3-ink)"/>
+          </g>
+          <g fill="currentColor" font-size="12" text-anchor="middle">
+            <text x="515" y="72">tools/call excluir_cliente · id 1</text>
+            <text x="515" y="114" class="d-accent-fill" font-weight="600">input_required + inputRequests</text>
+            <text x="225" y="156">“Delete customer 42?”</text>
+            <text x="225" y="194">confirms</text>
+            <text x="515" y="238" class="d-accent-fill" font-weight="600">tools/call · id 2 + inputResponses</text>
+            <text x="515" y="280">result: Customer 42 deleted.</text>
+          </g>
+        </svg>
+        </div>
+        <p class="scroll-hint">Drag the diagram sideways to see all of it.</p>
+        <figcaption>The second call uses a new id and repeats name and arguments. If the server returns <code>requestState</code>, the client sends it back intact; that is how the server keeps context between rounds without a session.</figcaption>
+      </figure>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Elicitation language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">src/cadastro.ts</span><button class="copy" type="button" aria-label="Copy code: src/cadastro.ts">Copy</button></div><pre><code class="language-typescript">import {
+  acceptedContent, inputRequired, inputResponse, McpServer,
+  type CallToolResult, type InputRequiredResult,
+} from '@modelcontextprotocol/server';
+import * as z from 'zod/v4';
+
+const Confirmacao = z.object({ confirmar: z.boolean().meta({ title: 'Confirm deletion' }) });
+
+export function createServer(): McpServer {
+  const server = new McpServer({ name: 'cadastro', version: '1.0.0' });
+
+  server.registerTool(
+    'excluir_cliente',
+    {
+      description: 'Deletes a customer after the user confirms',
+      inputSchema: z.object({ id: z.string() }),
+      annotations: { readOnlyHint: false, destructiveHint: true },
+    },
+    async ({ id }, ctx): Promise&lt;CallToolResult | InputRequiredResult&gt; =&gt; {
+      // 1) Did the user decline or cancel? Stop.
+      const visao = inputResponse(ctx.mcpReq.inputResponses, 'confirmacao');
+      if (visao.kind === 'elicit' &amp;&amp; visao.action !== 'accept') {
+        return { content: [{ type: 'text', text: 'Deletion canceled by the user.' }], isError: true };
+      }
+      // 2) No confirmation yet? Return input_required.
+      const resposta = acceptedContent(ctx.mcpReq.inputResponses, 'confirmacao', Confirmacao);
+      if (resposta?.confirmar !== true) {
+        return inputRequired({
+          inputRequests: {
+            confirmacao: inputRequired.elicit({ message: `Delete customer ${id}?`, requestedSchema: Confirmacao }),
+          },
+        });
+      }
+      // 3) Confirmed: execute.
+      // ...actual deletion here
+      return { content: [{ type: 'text', text: `Customer ${id} deleted.` }] };
+    },
+  );
+
+  return server;
+}</code></pre></div>
+          <p class="small muted">The handler runs on every round: it first reads what has already arrived, then asks only for what is missing. <code>inputRequired</code> is the 2026-07-28 way. On 2025 connections the equivalent is <code>ctx.mcpReq.elicitInput(...)</code>, and over old-era sessionless HTTP there is no return channel for asking.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">cadastro.py</span><button class="copy" type="button" aria-label="Copy code: cadastro.py">Copy</button></div><pre><code class="language-python">from typing import Annotated
+
+from pydantic import BaseModel, Field
+
+from mcp.server import MCPServer
+from mcp.server.mcpserver import Elicit, Resolve
+from mcp.server.mcpserver.exceptions import ResourceNotFoundError
+from mcp.types import ToolAnnotations
+
+mcp = MCPServer("cadastro", version="1.0.0")
+
+CLIENTES = {"42": {"id": "42", "nome": "Ana Souza", "cidade": "Recife"}}
+
+
+@mcp.resource("clientes://{cliente_id}", mime_type="application/json")
+def cliente(cliente_id: str) -&gt; dict:
+    """A customer's record by id."""
+    if cliente_id not in CLIENTES:
+        raise ResourceNotFoundError(f"Customer {cliente_id} does not exist.")
+    return CLIENTES[cliente_id]
+
+
+class Confirmacao(BaseModel):
+    confirmar: bool = Field(description="Confirm the deletion?")
+
+
+def pedir_confirmacao(cliente_id: str) -&gt; Elicit[Confirmacao]:
+    return Elicit(f"Delete customer {cliente_id}?", Confirmacao)
+
+
+@mcp.tool(annotations=ToolAnnotations(read_only_hint=False, destructive_hint=True))
+async def excluir_cliente(
+    cliente_id: str,
+    confirmacao: Annotated[Confirmacao, Resolve(pedir_confirmacao)],
+) -&gt; str:
+    """Deletes a customer after the user confirms."""
+    if not confirmacao.confirmar:
+        return "Deletion canceled."
+    # ...actual deletion here
+    return f"Customer {cliente_id} deleted."</code></pre></div>
+          <p class="small muted"><code>Resolve</code> + <code>Elicit</code> works in both eras: in 2026-07-28 the SDK returns <code>input_required</code>, in 2025 it sends <code>elicitation/create</code>. If the user declines, the call ends with a tool error; use <code>ElicitationResult[Confirmacao]</code> in the parameter to handle the refusal yourself.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <p>In the classic server (2025-11-25), the tool calls <code>exchange.createElicitation(...)</code> during execution. In the SDK's 2026-07-28 server (<code>io.modelcontextprotocol.modern</code>) and in Spring AI with <code>protocol=MODERN</code>, the handler returns an <code>InputRequiredResult</code> and reads the answers in the new call. This API may still change in minor versions until SDK 3.0.</p>
+        </div>
+      </div>
+      <div class="callout bad">
+        <span class="label">Forbidden by the specification</span>
+        <p>Don't use the elicitation form to ask for passwords, API keys, tokens or payment data. That is what URL mode is for: the server sends the user to an HTTPS page of its own, and the data never passes through the client or the model.</p>
+      </div>
+      <p>The <code>requestState</code> comes back through the client's hands, so treat it as untrusted input: it needs integrity protection. The Python SDK seals the state automatically with a key generated when the process starts; with several replicas, configure a shared key with <code>MCPServer(..., request_state_security=RequestStateSecurity(keys=[chave]))</code>.</p>
+    </section>
+
+    <section id="http" aria-labelledby="h-http">
+      <h2 id="h-http"><span class="num">11</span>Remote server with Streamable HTTP</h2>
+      <p>Use HTTP when the server is shared by several people, needs centralized authentication or runs close to the data. There is a single endpoint (by convention <code>/mcp</code>), which accepts POST and responds with <code>application/json</code> or with a short SSE stream when there are notifications (progress, for example) before the result.</p>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="HTTP server language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">npm install @modelcontextprotocol/express @modelcontextprotocol/node express
+npm install -D @types/express</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">src/http.ts</span><button class="copy" type="button" aria-label="Copy code: src/http.ts">Copy</button></div><pre><code class="language-typescript">import { createMcpExpressApp } from '@modelcontextprotocol/express';
+import { toNodeHandler } from '@modelcontextprotocol/node';
+import { createMcpHandler } from '@modelcontextprotocol/server';
+import { createServer } from './server.js';
+
+const handler = createMcpHandler(createServer);   // a new instance per request
+const node = toNodeHandler(handler);
+
+const app = createMcpExpressApp();                // express.json() + Host/Origin validation
+app.all('/mcp', (req, res) =&gt; void node(req, res, req.body));
+
+app.listen(3000, '127.0.0.1', () =&gt; console.error('MCP at http://127.0.0.1:3000/mcp'));</code></pre></div>
+          <p class="small muted"><code>createMcpHandler</code> creates a new instance per request and serves 2025 clients without a session. There are also adapters for Hono and Fastify, and <code>export default handler</code> is enough on Cloudflare Workers, Deno and Bun.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">server.py (end of the file)</span><button class="copy" type="button" aria-label="Copy code: server.py (end of the file)">Copy</button></div><pre><code class="language-python">if __name__ == "__main__":
+    mcp.run(transport="streamable-http", port=8000)  # http://127.0.0.1:8000/mcp</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">or, without changing the file</span><button class="copy" type="button" aria-label="Copy code: or, without changing the file">Copy</button></div><pre><code class="language-bash">uv run mcp run server.py --transport streamable-http</code></pre></div>
+          <p class="small muted">Transport options (<code>host</code>, <code>port</code>, <code>streamable_http_path</code>, <code>stateless_http</code>, <code>transport_security</code>) go in <code>run()</code>, never in the constructor. To mount it inside a Starlette or FastAPI application, use <code>mcp.streamable_http_app()</code>. 2025 clients receive <code>Mcp-Session-Id</code>; with several replicas, use <code>stateless_http=True</code> or sticky sessions on the load balancer.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <p>The shortest path is Spring AI with WebMVC (dependency <code>spring-ai-starter-mcp-server-webmvc</code>). The same classes with <code>@McpTool</code> work in both modes:</p>
+          <div class="code"><div class="code-head"><span class="code-title">application.properties</span><button class="copy" type="button" aria-label="Copy code: application.properties">Copy</button></div><pre><code class="language-ini"># 2025-11-25: accepted by all current hosts
+spring.ai.mcp.server.protocol=STREAMABLE
+# 2026-07-28 (Spring AI 2.1+), new clients only:
+# spring.ai.mcp.server.protocol=MODERN</code></pre></div>
+          <p class="small muted">Default endpoint: <code>/mcp</code>. With the plain SDK, register in a Servlet container the <code>HttpServletStreamableServerTransportProvider</code> (classic) or the <code>HttpServletMcpTransport</code> (2026-07-28), with async support enabled.</p>
+        </div>
+      </div>
+      <h3 id="s-testando-com-curl">Testing with curl</h3>
+      <p>In 2026-07-28, besides the body, the POST carries headers that mirror the method and the target. Load balancers, gateways and WAFs can route by them without opening the body.</p>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">curl -s http://127.0.0.1:3000/mcp \
+  -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
+  -H 'MCP-Protocol-Version: 2026-07-28' \
+  -H 'Mcp-Method: tools/call' \
+  -H 'Mcp-Name: consultar_cep' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"consultar_cep","arguments":{"cep":"01001000"},"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}'</code></pre></div>
+      <p>Without <code>Mcp-Name</code>, the same request comes back with <code>400 Bad Request</code>:</p>
+      <div class="code"><div class="code-head"><span class="code-title">Response</span><button class="copy" type="button" aria-label="Copy code: Response">Copy</button></div><pre><code class="language-json">{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32020,
+    "message": "Bad Request: the request headers and body disagree: the body carries params.name=\"consultar_cep\" but the required Mcp-Name header is absent"
+  }
+}</code></pre></div>
+      <h3 id="s-regras-do-transporte">Transport rules</h3>
+      <ul>
+        <li><strong>Validate the <code>Origin</code> header</strong> and respond 403 if it is invalid. This blocks DNS rebinding, in which a malicious page makes the browser talk to your local server. The SDK factories do this by default on <code>127.0.0.1</code>; when exposing on <code>0.0.0.0</code>, list the allowed hosts (<code>allowedHosts</code> in TypeScript, <code>transport_security</code> in Python).</li>
+        <li>When running locally, listen only on <code>127.0.0.1</code>.</li>
+        <li><code>MCP-Protocol-Version</code>, <code>Mcp-Method</code> and <code>Mcp-Name</code> (in <code>tools/call</code>, <code>resources/read</code> and <code>prompts/get</code>) must match the body. A mismatch is rejected with <code>-32020</code>.</li>
+        <li>Behind nginx, return <code>X-Accel-Buffering: no</code> on SSE streams so the proxy doesn't hold the messages back.</li>
+        <li>To scale, keep no in-memory state between requests: use explicit handles in tools and a <code>requestState</code> sealed with a shared key in confirmations.</li>
+      </ul>
+    </section>
+
+    <section id="autorizacao" aria-labelledby="h-autorizacao">
+      <h2 id="h-autorizacao"><span class="num">12</span>Authorization with OAuth 2.1</h2>
+      <p>Over <strong>stdio</strong> there is no OAuth: the process runs on the user's machine and receives credentials through environment variables. Over <strong>HTTP</strong>, the MCP server is an OAuth 2.1 <em>resource server</em>. It validates tokens and never issues them; the issuer is your identity provider (Keycloak, Auth0, Entra ID, Cognito or another).</p>
+      <h3 id="s-o-fluxo-que-o-cliente-segue">The flow the client follows</h3>
+      <ol class="steps">
+        <li>It calls <code>/mcp</code> without a token and receives <code>401</code> with <code>WWW-Authenticate: Bearer resource_metadata="https://mcp.exemplo.com.br/.well-known/oauth-protected-resource/mcp"</code>.</li>
+        <li>It reads that document (<em>Protected Resource Metadata</em>, RFC 9728) and discovers the authorization server in <code>authorization_servers</code>.</li>
+        <li>It fetches the authorization server's metadata (RFC 8414 or OpenID Connect Discovery).</li>
+        <li>It identifies itself, preferably with a <em>Client ID Metadata Document</em> (an HTTPS URL as the <code>client_id</code>). Prior registration also works; dynamic registration (DCR) has been deprecated.</li>
+        <li>It runs the authorization code flow with PKCE, sending the <code>resource</code> parameter with your server's URL (RFC 8707), and checks the <code>iss</code> of the response (RFC 9207).</li>
+        <li>It repeats the call with <code>Authorization: Bearer &lt;token&gt;</code> on every request.</li>
+      </ol>
+      <h3 id="s-o-que-o-seu-servidor-precisa-fazer">What your server needs to do</h3>
+      <ul>
+        <li>Publish the Protected Resource Metadata and point to it in the <code>401</code>.</li>
+        <li>Validate the token (signature, expiration) and the <strong>audience</strong>: the token must have been issued for this server. A token from another service is rejected.</li>
+        <li><strong>Never pass the client's token on</strong> to APIs the server calls (token passthrough is forbidden). To access another API, the server obtains its own credentials.</li>
+        <li>Respond <code>401</code> to a missing or invalid token and <code>403</code> with <code>error="insufficient_scope"</code> and the <code>scope</code> parameter when permission is lacking.</li>
+        <li>Not accept a token in the query string.</li>
+      </ul>
+      <div class="tabs">
+        <div class="tablist" role="tablist" aria-label="Authorization language">
+          <button type="button" role="tab" data-lang="ts" aria-selected="true">TypeScript</button>
+          <button type="button" role="tab" data-lang="py" aria-selected="false" tabindex="-1">Python</button>
+          <button type="button" role="tab" data-lang="java" aria-selected="false" tabindex="-1">Java</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="ts">
+          <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">npm install jose</code></pre></div>
+          <div class="code"><div class="code-head"><span class="code-title">src/http-auth.ts</span><button class="copy" type="button" aria-label="Copy code: src/http-auth.ts">Copy</button></div><pre><code class="language-typescript">import {
+  createMcpExpressApp, getOAuthProtectedResourceMetadataUrl,
+  mcpAuthMetadataRouter, requireBearerAuth,
+} from '@modelcontextprotocol/express';
+import { toNodeHandler } from '@modelcontextprotocol/node';
+import {
+  createMcpHandler, OAuthError, OAuthErrorCode,
+  type AuthInfo, type OAuthMetadata,
+} from '@modelcontextprotocol/server';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
+import { createServer } from './server.js';
+
+const ISSUER = 'https://auth.exemplo.com.br';            // your identity provider
+const mcpUrl = new URL('https://mcp.exemplo.com.br/mcp'); // this server's public URL
+
+// Authorization server metadata (RFC 8414) and public keys to validate the JWT
+const oauthMetadata = (await (await fetch(`${ISSUER}/.well-known/oauth-authorization-server`)).json()) as OAuthMetadata;
+const jwks = createRemoteJWKSet(new URL(String(oauthMetadata.jwks_uri)));
+
+async function verifyAccessToken(token: string): Promise&lt;AuthInfo&gt; {
+  try {
+    // signature, expiration, issuer and audience (the token must be for THIS server)
+    const { payload } = await jwtVerify(token, jwks, { issuer: oauthMetadata.issuer, audience: mcpUrl.href });
+    return {
+      token,
+      clientId: String(payload.client_id ?? payload.sub),
+      scopes: String(payload.scope ?? '').split(' ').filter(Boolean),
+      expiresAt: payload.exp,
+      resource: mcpUrl,
+    };
+  } catch {
+    // the message goes in the WWW-Authenticate header: use ASCII only
+    throw new OAuthError(OAuthErrorCode.InvalidToken, 'Invalid or expired token'); // becomes 401
+  }
+}
+
+const auth = requireBearerAuth({
+  verifier: { verifyAccessToken },
+  requiredScopes: ['mcp'],                                       // without the scope: 403
+  resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(mcpUrl),
+  expectedResource: mcpUrl,
+});
+
+const node = toNodeHandler(createMcpHandler(createServer));
+const app = createMcpExpressApp({ host: '0.0.0.0', allowedHosts: ['mcp.exemplo.com.br'] });
+app.use(mcpAuthMetadataRouter({ oauthMetadata, resourceServerUrl: mcpUrl })); // /.well-known/...
+app.all('/mcp', auth, (req, res) =&gt; void node(req, res, req.body));
+app.listen(3000, '0.0.0.0'); // TLS lives in the proxy/load balancer in front</code></pre></div>
+          <p class="small muted">Tested against a simulated provider: with no token it responds 401 with <code>resource_metadata</code>, a token from another service gets 401, a token without the <code>mcp</code> scope gets 403 <code>insufficient_scope</code>. In the tools, the caller appears in <code>ctx.http.authInfo</code>. To require a scope for a specific tool, use <code>scopeChallenge: requireScopes('pedidos:escrita')</code> in <code>registerTool</code>.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="py" hidden>
+          <div class="code"><div class="code-head"><span class="code-title">server.py (with authorization)</span><button class="copy" type="button" aria-label="Copy code: server.py (with authorization)">Copy</button></div><pre><code class="language-python">from pydantic import AnyHttpUrl
+
+from mcp.server import MCPServer
+from mcp.server.auth.provider import AccessToken, TokenVerifier
+from mcp.server.auth.settings import AuthSettings
+
+
+class MeuVerificador(TokenVerifier):
+    async def verify_token(self, token: str) -&gt; AccessToken | None:
+        # Validate the JWT's signature, expiration and audience, or call
+        # your provider's introspection (RFC 7662). Return None if it is invalid.
+        ...
+
+
+mcp = MCPServer(
+    "consulta-cep",
+    token_verifier=MeuVerificador(),
+    auth=AuthSettings(
+        issuer_url=AnyHttpUrl("https://auth.exemplo.com.br"),
+        resource_server_url=AnyHttpUrl("https://mcp.exemplo.com.br/mcp"),
+        required_scopes=["mcp"],
+        validate_token_resource=True,
+    ),
+)</code></pre></div>
+          <p class="small muted">The SDK publishes <code>/.well-known/oauth-protected-resource/mcp</code> by itself and responds 401 with the correct challenge. <code>validate_token_resource=True</code> refuses a token whose <code>resource</code> isn't this server.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" data-lang="java" hidden>
+          <p>In Spring, Spring AI's <strong>MCP Security</strong> module integrates the server with Spring Security as an OAuth 2.0 resource server (and also supports API keys). With the plain SDK, validate the token in a Servlet filter before the transport and pass the identity on with the transport's <code>contextExtractor</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="seguranca" aria-labelledby="h-seguranca">
+      <h2 id="h-seguranca"><span class="num">13</span>Security and best practices</h2>
+      <p>The specification requires servers to validate all inputs, control access, rate-limit calls and sanitize outputs. In practice:</p>
+      <h3 id="s-entradas-e-saidas">Inputs and outputs</h3>
+      <ul>
+        <li>Validate beyond the schema: business rules, sizes, paths. Never build SQL, shell commands or file paths by concatenating arguments.</li>
+        <li>Short, useful error messages, with no stack trace, SQL or internal paths.</li>
+        <li>External content (web pages, tickets, emails) can carry hidden instructions for the model. Return it as data, identify the source and don't let a tool's result trigger another dangerous action by itself.</li>
+      </ul>
+      <h3 id="s-permissoes">Permissions</h3>
+      <ul>
+        <li>Least privilege: credentials with minimal scope, a read-only database user for query tools.</li>
+        <li>Separate reading from writing into different tools and mark the destructive ones (<code>readOnlyHint: false</code>, <code>destructiveHint: true</code>).</li>
+        <li>Ask for confirmation (section <a href="#elicitacao">10</a>) before irreversible actions, even if the host asks too.</li>
+      </ul>
+      <h3 id="s-operacao">Operation</h3>
+      <ul>
+        <li>A timeout on every external call and a rate limit per user or per client.</li>
+        <li>Secrets only in environment variables or a vault. Never in tool descriptions, results or logs.</li>
+        <li>Record each call (tool, user, duration, success) to stderr or OpenTelemetry, without sensitive data. The specification defines the keys <code>traceparent</code> and <code>tracestate</code> in <code>_meta</code> to propagate the trace.</li>
+      </ul>
+      <h3 id="s-receita-expor-um-banco-postgresql">Recipe: exposing a PostgreSQL database</h3>
+      <p>Prefer specific tools (<code>buscar_pedido(id)</code>, find order; <code>vendas_por_mes(ano)</code>, sales by month) to a free-form SQL tool. If you need free-form SQL, have the database enforce the limits, because the model will get it wrong at some point:</p>
+      <div class="code"><div class="code-head"><span class="code-title">Read-only user for the MCP server</span><button class="copy" type="button" aria-label="Copy code: Read-only user for the MCP server">Copy</button></div><pre><code class="language-sql">CREATE ROLE mcp_leitura LOGIN PASSWORD 'set-a-strong-password';
+GRANT CONNECT ON DATABASE app TO mcp_leitura;
+GRANT USAGE ON SCHEMA public TO mcp_leitura;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO mcp_leitura;
+
+-- defenses in the database itself, valid for any connection by this user
+ALTER ROLE mcp_leitura SET default_transaction_read_only = on;
+ALTER ROLE mcp_leitura SET statement_timeout = '5s';</code></pre></div>
+      <p>In the code: a row limit (<code>LIMIT</code> applied by the server, not by the model), a list of allowed schemas and results truncated with a notice when they exceed the limit. If there are several databases, take the database as an <code>enum</code> in the schema instead of free text.</p>
+    </section>
+
+    <section id="publicacao" aria-labelledby="h-publicacao">
+      <h2 id="h-publicacao"><span class="num">14</span>Packaging and distributing</h2>
+      <h3 id="s-como-pacote">As a package</h3>
+      <ul>
+        <li><strong>npm</strong>: declare <code>"bin"</code> in <code>package.json</code> and publish. The host runs it with <code>npx -y seu-pacote</code>.</li>
+        <li><strong>PyPI</strong>: declare a script entry point and publish. The host runs it with <code>uvx seu-pacote</code>.</li>
+        <li><strong>Java</strong>: an executable jar or a container image.</li>
+        <li><strong>HTTP server</strong>: a container image behind TLS, like any API.</li>
+      </ul>
+      <h3 id="s-mcp-bundle-mcpb">MCP Bundle (.mcpb)</h3>
+      <p>A <code>.mcpb</code> file packages server and manifest for one-click installation in Claude Desktop, including configuration fields the user fills in during installation.</p>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">npx @anthropic-ai/mcpb init    # creates manifest.json with interactive questions
+npx @anthropic-ai/mcpb pack    # generates the .mcpb</code></pre></div>
+      <h3 id="s-mcp-registry">MCP Registry</h3>
+      <p>The official registry (<code>registry.modelcontextprotocol.io</code>) keeps metadata about public servers in a <code>server.json</code>, with a reverse-DNS name tied to a verified GitHub account or domain, such as <code>io.github.seu-usuario/consulta-cep</code>. The package has to prove the link: <code>"mcpName"</code> in <code>package.json</code> (npm) or an <code>mcp-name:</code> line in the README (PyPI).</p>
+      <div class="code"><div class="code-head"><span class="code-title">Terminal</span><button class="copy" type="button" aria-label="Copy code: Terminal">Copy</button></div><pre><code class="language-bash">mcp-publisher init           # generates server.json from the project
+mcp-publisher login github
+mcp-publisher publish</code></pre></div>
+    </section>
+
+    <section id="problemas" aria-labelledby="h-problemas">
+      <h2 id="h-problemas"><span class="num">15</span>Common problems</h2>
+      <div class="table-wrap wide">
+        <table>
+          <thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+          <tbody>
+            <tr><td>The host doesn't list the tools, or the connection drops right after starting</td><td>Something written to stdout: <code>print</code>, <code>console.log</code>, the Spring banner, Logback on the console</td><td>Logs to stderr; <code>spring.main.banner-mode=off</code>; run the command by hand and check that only JSON-RPC comes out on stdout</td></tr>
+            <tr><td><code>spawn ... ENOENT</code> or “command not found”</td><td>The host can't find <code>node</code>, <code>uv</code> or <code>java</code> (PATH different from the terminal's)</td><td>Absolute path in <code>command</code></td></tr>
+            <tr><td>A code change doesn't show up</td><td>Host not restarted or an old build</td><td>Rebuild and full restart of the host; in Claude Code, <code>/mcp</code></td></tr>
+            <tr><td>The model calls the tool with wrong arguments</td><td>Vague description or schema</td><td>Describe each field with an example; use <code>enum</code> and limits</td></tr>
+            <tr><td>HTTP 400 with <code>-32020</code></td><td><code>Mcp-Method</code>/<code>Mcp-Name</code> headers missing or different from the body</td><td>Use an SDK as the client; with curl, send the headers</td></tr>
+            <tr><td>HTTP 400 with <code>-32022</code></td><td>Protocol version not supported</td><td>See the versions listed in the error or in <code>server/discover</code></td></tr>
+            <tr><td>HTTP 403 on every call</td><td>Host or Origin outside the allowed list</td><td>Configure <code>allowedHosts</code>/<code>allowedOrigins</code> (TS) or <code>transport_security</code> (Python)</td></tr>
+            <tr><td>401 in a loop</td><td>Wrong token audience or incorrect .well-known metadata</td><td>Check <code>resource</code>/<code>aud</code> and the Protected Resource Metadata document</td></tr>
+            <tr><td>A 2025 client doesn't connect to the Java server</td><td>The “modern” server accepts only 2026-07-28</td><td>Classic server, or <code>protocol=STREAMABLE</code> in Spring AI</td></tr>
+            <tr><td>Python: <code>unexpected keyword argument 'port'</code></td><td>Transport option in the constructor</td><td>Pass it in <code>mcp.run(...)</code></td></tr>
+            <tr><td>Python: <code>cannot import name 'FastMCP'</code></td><td>Code written for SDK v1</td><td><code>from mcp.server import MCPServer</code></td></tr>
+            <tr><td>TypeScript: imports from <code>@modelcontextprotocol/sdk/...</code></td><td>Code written for SDK v1</td><td>Migrate to <code>@modelcontextprotocol/server</code> following the migration guide</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="checklist" aria-labelledby="h-checklist">
+      <h2 id="h-checklist"><span class="num">16</span>Checklist before publishing</h2>
+      <p class="small muted">Ticks are saved in this browser only.</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" id="ck-1"> Clear tool names and descriptions, with argument examples</label></li>
+        <li><label><input type="checkbox" id="ck-2"> Schemas with types, limits, <code>enum</code> and a description on each field</label></li>
+        <li><label><input type="checkbox" id="ck-3"> <code>outputSchema</code> and <code>structuredContent</code> where the result is structured data</label></li>
+        <li><label><input type="checkbox" id="ck-4"> Recoverable errors with <code>isError</code> and a message that says how to fix them</label></li>
+        <li><label><input type="checkbox" id="ck-5"> Correct annotations (read-only, destructive, idempotent)</label></li>
+        <li><label><input type="checkbox" id="ck-6"> User confirmation before irreversible actions</label></li>
+        <li><label><input type="checkbox" id="ck-7"> Nothing on stdout over stdio; logs to stderr</label></li>
+        <li><label><input type="checkbox" id="ck-8"> Timeouts and rate limits on external calls</label></li>
+        <li><label><input type="checkbox" id="ck-9"> Secrets in environment variables; nothing sensitive in logs or results</label></li>
+        <li><label><input type="checkbox" id="ck-10"> Tested in the Inspector in the <code>modern</code> and <code>legacy</code> eras</label></li>
+        <li><label><input type="checkbox" id="ck-11"> HTTP: Origin/Host validated, TLS, OAuth with the audience checked</label></li>
+        <li><label><input type="checkbox" id="ck-12"> Lean, paginated responses</label></li>
+      </ul>
+    </section>
+
+    <!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>5 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Who decides to call a tool?","o":["The model","The user, by command","The server"],"r":"Resources belong to the application; tools, to the model.","i":"#primitivas"},{"p":"A stdio server crashes right at startup. What is the most common cause?","o":["Something wrote to stdout","Not enough memory","Port in use"],"r":"Stdout is the protocol's channel. Send the log to stderr.","i":"#problemas"},{"p":"Read-only data the host can attach is…","o":["Resources","Tools","Prompts"],"r":"They have a URI of their own.","i":"#resources-prompts"},{"p":"When should you choose HTTP instead of stdio?","o":["When several people use the same server","When the server runs only on your machine","When there is no network"],"r":"Over stdio, each host starts its own process.","i":"#http"},{"p":"Why use an absolute path in the host's configuration?","o":["It doesn't run in your project's folder","The protocol requires a slash at the beginning","It makes the server faster"],"r":"The relative path points somewhere else.","i":"#hosts"}]</script></div></section><!--/treino-->
+<section id="referencias" aria-labelledby="h-referencias">
+      <h2 id="h-referencias"><span class="num">17</span>References</h2>
+      <ul class="refs">
+        <li><a href="https://modelcontextprotocol.io/specification/2026-07-28">MCP specification 2026-07-28</a> and the <a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog">version's changelog</a></li>
+        <li><a href="https://blog.modelcontextprotocol.io/posts/2026-07-28/">Announcement of the 2026-07-28 specification</a></li>
+        <li><a href="https://modelcontextprotocol.io/docs/develop/build-server">Official tutorial: Build an MCP server</a></li>
+        <li><a href="https://modelcontextprotocol.io/docs/sdk">List of official SDKs and tiers</a></li>
+        <li><a href="https://ts.sdk.modelcontextprotocol.io/v2/">TypeScript SDK v2 documentation</a></li>
+        <li><a href="https://py.sdk.modelcontextprotocol.io/">Python SDK v2 documentation</a></li>
+        <li><a href="https://java.sdk.modelcontextprotocol.io/latest/">Java SDK documentation</a></li>
+        <li><a href="https://docs.spring.io/spring-ai/reference/2.1/api/mcp/mcp-overview.html">Spring AI: MCP integration</a></li>
+        <li><a href="https://docs.quarkiverse.io/quarkus-mcp-server/dev/index.html">Quarkus MCP Server</a> and <a href="https://micronaut-projects.github.io/micronaut-mcp/latest/guide">Micronaut MCP</a></li>
+        <li><a href="https://github.com/modelcontextprotocol/inspector">MCP Inspector</a></li>
+        <li><a href="https://modelcontextprotocol.io/registry/about">MCP Registry</a></li>
+        <li><a href="https://viacep.com.br/">ViaCEP</a>, the API used in the example (in Portuguese)</li>
+      </ul>
+      <footer>
+        <p>TypeScript and Python examples run with SDKs 2.4.0 and 2.3.0 in both eras of the protocol. Java examples written for SDK 2.2.0 and Spring AI 2.1. Versions and rules checked in November 2026.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+
+<script src="/biblioteca/fontes/highlight-11.9.0.min.js"></script>
+<script>
+(function () {
+  var store = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* sem armazenamento */ } }
+  };
+
+  /* Abas de linguagem, sincronizadas em toda a página */
+  var LANG_KEY = 'mcp-guia-linguagem';
+  function selectLang(lang) {
+    document.querySelectorAll('.tabs').forEach(function (group) {
+      if (!group.querySelector('.tablist [data-lang="' + lang + '"]')) return;
+      group.querySelectorAll('.tablist [role="tab"]').forEach(function (b) {
+        var on = b.getAttribute('data-lang') === lang;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      Array.prototype.forEach.call(group.children, function (p) {
+        if (p.classList.contains('tabpanel')) p.hidden = p.getAttribute('data-lang') !== lang;
+      });
+    });
+  }
+  document.querySelectorAll('.tabs').forEach(function (group, gi) {
+    var tabs = Array.prototype.slice.call(group.querySelectorAll('.tablist [role="tab"]'));
+    var panels = Array.prototype.filter.call(group.children, function (p) { return p.classList.contains('tabpanel'); });
+    tabs.forEach(function (b, i) {
+      var tid = 'tab-' + gi + '-' + b.getAttribute('data-lang');
+      var pid = 'panel-' + gi + '-' + b.getAttribute('data-lang');
+      b.id = tid;
+      var panel = panels.filter(function (p) { return p.getAttribute('data-lang') === b.getAttribute('data-lang'); })[0];
+      if (panel) { panel.id = pid; panel.setAttribute('aria-labelledby', tid); b.setAttribute('aria-controls', pid); }
+      b.addEventListener('click', function () {
+        var lang = b.getAttribute('data-lang');
+        var top = b.getBoundingClientRect().top;
+        selectLang(lang);
+        store.set(LANG_KEY, lang);
+        var delta = b.getBoundingClientRect().top - top;
+        if (delta) window.scrollBy(0, delta);
+      });
+      b.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        var next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        next.focus();
+        next.click();
+      });
+    });
+  });
+  var saved = store.get(LANG_KEY);
+  if (saved === 'ts' || saved === 'py' || saved === 'java') selectLang(saved);
+
+  /* Destaque de sintaxe */
+  if (window.hljs) {
+    document.querySelectorAll('pre code[class*="language-"]').forEach(function (el) {
+      try { window.hljs.highlightElement(el); } catch (e) { /* fica sem cor */ }
+    });
+  }
+
+  /* Botões Copiar */
+  document.querySelectorAll('.code .copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pre = btn.closest('.code').querySelector('pre');
+      var text = pre.textContent;
+      function done(label) { btn.textContent = label; setTimeout(function () { btn.textContent = 'Copy'; }, 1600); }
+      function selectFallback() {
+        try {
+          var range = document.createRange();
+          range.selectNodeContents(pre);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          done('Selected');
+        } catch (e) { done('Copy'); }
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () { done('Copied'); }, selectFallback);
+      } catch (e) { selectFallback(); }
+    });
+  });
+
+  /* Índice: seção atual */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc-side a'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section[id]'));
+  var pending = false;
+  function spy() {
+    pending = false;
+    var limit = window.innerHeight * 0.3;
+    var current = sections[0];
+    sections.forEach(function (sec) { if (sec.getBoundingClientRect().top <= limit) current = sec; });
+    links.forEach(function (a) {
+      if (a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () { if (!pending) { pending = true; window.requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+
+  /* Índice móvel fecha ao escolher um item */
+  document.querySelectorAll('.toc-mobile a').forEach(function (a) {
+    a.addEventListener('click', function () { a.closest('details').open = false; });
+  });
+
+  /* Checklist */
+  var CK_KEY = 'mcp-guia-checklist';
+  var marks = {};
+  try { marks = JSON.parse(store.get(CK_KEY) || '{}') || {}; } catch (e) { marks = {}; }
+  document.querySelectorAll('.checklist input[type="checkbox"]').forEach(function (cb) {
+    cb.checked = !!marks[cb.id];
+    cb.addEventListener('change', function () {
+      marks[cb.id] = cb.checked;
+      store.set(CK_KEY, JSON.stringify(marks));
+    });
+  });
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#2264cf" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/programar-com-ia/" style="--c:#0d6b5b;--t:#ffffff;--f:#ffd27a"><b style="font-family:l-arc8-116">Programming with AI</b><span>At senior level: workflow, ready-made prompts, review, tests and security.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M32 12C16 12 26 46 10 50C26 54 16 88 32 88M68 12C84 12 74 46 90 50C74 54 84 88 68 88" stroke-width="7"/><rect x="34" y="32" width="24" height="6" rx="3"/><rect x="34" y="47" width="14" height="6" rx="3"/><rect x="34" y="62" width="30" height="6" rx="3"/><rect class="b" x="52" y="43" width="7" height="14" rx="1"/></svg></a><a class="l" href="/biblioteca/programacao-competitiva/" style="--c:#e7e4df;--t:#121110;--f:#c8371e"><b style="font-family:l-schg8">150 problems in Groovy</b><span>From ad hoc to max flow: each one explained, with code ready to submit. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M29 56C30 72 46 78 50 96M58 47C58 66 52 78 50 96M76 70C72 82 56 84 50 96" stroke-width="2.6"/><ellipse class="b" cx="29" cy="33" rx="18" ry="22"/><path d="M29 53.9l-4.5 6.5h9z" style="fill:var(--f)"/><ellipse style="fill:#2f6fd6" cx="58" cy="25" rx="17" ry="20.7"/><path d="M58 44.7l-4.5 6.5h9z" style="fill:#2f6fd6"/><ellipse style="fill:#e8a317" cx="76" cy="50" rx="15.5" ry="18.9"/><path d="M76 68l-4.5 6.5h9z" style="fill:#e8a317"/></svg></a><a class="l" href="/biblioteca/postgresql/" style="--c:#fff1a8;--t:#1240e0;--f:#d8402a"><b style="font-family:l-spag7">PostgreSQL inside out</b><span>Processes, pages, MVCC, VACUUM, WAL and the planner, down to the bytes. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="12" y="7" width="76" height="86" rx="5" stroke-width="6"/><rect x="23" y="18" width="54" height="8" rx="1.5"/><rect class="b" x="23" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="34.6" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="46.2" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="57.8" y="32" width="7.6" height="7.6" rx="1.2"/><rect x="59" y="47" width="18" height="9" rx="1.5" opacity=".45"/><rect x="41" y="60" width="36" height="9" rx="1.5" opacity=".70"/><rect x="23" y="73" width="54" height="9" rx="1.5"/></svg></a><p><a href="/en/biblioteca/#computacao">Computing and AI</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
