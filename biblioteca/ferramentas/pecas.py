@@ -3,6 +3,9 @@
     abre: id-do-capítulo      a abertura entra antes dele
     fim: id-do-capítulo       o “Veja o que ficou” entra antes dele
 
+    classe: band              se a vizinha não servir de molde, a classe da seção
+    caixa: wrap               e a da caixa de dentro
+
     # essencial               cinco frases, com **negrito**
     - **Ideia.** Explicação.
     # atalhos                 #âncora | título | o que há lá
@@ -44,12 +47,12 @@ def le(ident):
     return o
 
 
-def secao(p, ident):
+def secao(p, ident, o={}):
     """posição da seção com esse id e a moldura (abre, fecha) para uma vizinha igual"""
     m = re.search(rf'<(section|article|div|footer|header)\b[^>]*\bid="{re.escape(ident)}"[^>]*>', p)
     if not m: raise SystemExit(f'não achei a seção #{ident}')
     c = re.search(r'class="([^"]*)"', m[0]); c = c[1] if c else ''; tag = m[1] if m[1] in ('section', 'article') else 'section'
-    resto = p[m.end():m.end() + 900]; d = re.search(r'<div class="([^"]*)"', resto); dentro = d[1] if d and CAIXA & set(d[1].split()) else ''
+    resto = p[m.end():m.end() + 900]; d = re.search(r'<div class="([^"]*)"', resto); dentro = d[1] if d and CAIXA & set(d[1].split()) else ''; c = o.get('classe', c); dentro = o.get('caixa', dentro)
     return m.start(), lambda i, h: f'<{tag} id="{i}"' + (f' class="{c}"' if c else '') + '>' + (f'<div class="{dentro}">' if dentro else '') + f'<div class="pc">{h}</div>' + ('</div>' if dentro else '') + f'</{tag}>'
 
 
@@ -67,7 +70,7 @@ def poe(p, ident, bloco):
     for n in ('abre', 'treino', *(f'extra{k}' for k in range(9))): p = re.sub(rf'<!--{n}-->.*?<!--/{n}-->\n?', '', p, flags=re.S)
     if not o: return p
     if o.get('essencial') or o.get('atalhos'):
-        i, mold = secao(p, o['abre']); h = ''
+        i, mold = secao(p, o['abre'], o); h = ''
         if o.get('essencial'): h += '<h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min">' + ''.join(f'<li><span>{rico(x)}</span></li>' for x in o['essencial']) + '</ol>'
         if o.get('atalhos'): h += ('<h3' if o.get('essencial') else '<h2') + ' id="va-direto">Vá direto ao que você precisa' + ('</h3>' if o.get('essencial') else '</h2>') + '<ul class="pc-rumo">' + ''.join(f'<li><a href="{a}"><b>{rico(b)}</b>{rico(c)}</a></li>' for a, b, c in o['atalhos']) + '</ul>'
         p = bloco(p, 'abre', mold('comece', h), lambda p: i)
@@ -77,7 +80,7 @@ def poe(p, ident, bloco):
             i, mold = secao(p, alvo); i = i if onde == 'antes' else fecha(p, i); nome = re.search(r'<!--\s*id:\s*(\S+)\s*-->', h); c = mold(nome[1] if nome else f'mais-{k + 1}', re.sub(r'<!--.*?-->\s*', '', h).strip())
         p = bloco(p, f'extra{k}', c, lambda p: i)
     if o.get('perguntas'):
-        i, mold = secao(p, o['fim']); n = len(o['perguntas'])
+        i, mold = secao(p, o['fim'], o); n = len(o['perguntas'])
         for q in o['perguntas']: assert len(q['o']) > 1 and 'r' in q, (ident, q['p'])
         h = f'<h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>{n} perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">{json.dumps(o["perguntas"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
         p = bloco(p, 'treino', mold('treino', h), lambda p: i)

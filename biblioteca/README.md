@@ -11,6 +11,7 @@ As mesmas estantes aparecem em três lugares: na página da biblioteca, dentro d
 - `index.html`, `lista.html` (o trecho que entra na página principal), `estante.css`, `busca/`, `fontes/` e `LICENCAS.txt`: gerados. Não edite.
 - `estante.js`: as abas e a busca.
 - `leitor.js`: o índice preso no alto, avançar e voltar e o lugar onde a pessoa parou. Vale para todos; `"leitor": false` no `acervo.json` desliga. Se o livro tem barra ou índice próprio preso na tela, a tabela `LEITURA` em `monta.py` diz o que fazer com ele. Tudo fica no aparelho de quem lê (`localStorage`, chave `bib-leitura`).
+- `ferramentas/pecas/<nome>.txt`: resumo, atalhos, perguntas e partes extras de cada livro, que `monta.py` põe na página com as cores dela. O formato está no começo de `ferramentas/pecas.py`. `pecas.js` e `pecas.css` fazem funcionar.
 - `capas/`: a imagem que aparece ao compartilhar cada livro. `capa.jpg` e `ilha.webp` são fotos da ilha.
 - `ferramentas/`: tudo que gera o resto.
 
