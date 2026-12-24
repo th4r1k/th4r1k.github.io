@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>A guide to Alzheimer’s disease</title>
+<meta name="description" content="Documentação de referência sobre a doença de Alzheimer: o que é, sinais de alerta, estágios, diagnóstico, tratamento, cuidados e direitos no Brasil.">
+<style>
+:root {
+  /* Plano: documentação de referência para famílias, cuidadores e estudantes.
+     Layout: sumário fixo à esquerda no desktop; no celular, coluna única com o sumário no topo.
+     Acento violeta, a cor da causa do Alzheimer; texto em Atkinson Hyperlegible, fonte criada para leitura com baixa visão. */
+  --bg: #f6f5f9;
+  --surface: #ffffff;
+  --ink: #1e1a29;
+  --muted: #5d5770;
+  --line: #e2deea;
+  --accent: #5a3d95;
+  --accent-ink: #ffffff;
+  --accent-soft: #eee8f8;
+  --warn: #8a5300;
+  --warn-soft: #fff4e2;
+  --warn-line: #efd2a0;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #131118;
+    --surface: #1b1822;
+    --ink: #ece8f4;
+    --muted: #aba4ba;
+    --line: #302b3b;
+    --accent: #b9a3ee;
+    --accent-ink: #1a1424;
+    --accent-soft: #272040;
+    --warn: #f2bd63;
+    --warn-soft: #2d2414;
+    --warn-line: #5a4522;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #131118;
+  --surface: #1b1822;
+  --ink: #ece8f4;
+  --muted: #aba4ba;
+  --line: #302b3b;
+  --accent: #b9a3ee;
+  --accent-ink: #1a1424;
+  --accent-soft: #272040;
+  --warn: #f2bd63;
+  --warn-soft: #2d2414;
+  --warn-line: #5a4522;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+@media (max-width: 420px) { body { font-size: 1.0625rem; } }
+p, ul, ol, dl, figure { margin: 0 0 1rem; }
+p, li, dd { max-width: 68ch; }
+a { color: var(--accent); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+strong { font-weight: 700; }
+h1, h2, h3 { text-wrap: balance; }
+ul, ol { padding-left: 1.25em; }
+li { margin-bottom: 0.45rem; }
+
+.skip { position: absolute; left: -9999px; top: 0; }
+.skip:focus { left: 16px; top: 16px; z-index: 10; background: var(--surface); color: var(--ink); padding: 8px 12px; border: 2px solid var(--accent); border-radius: 6px; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+/* Cabeçalho */
+.masthead { padding: 36px 0 30px; display: grid; gap: 14px; }
+.eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; font-size: 0.875rem; color: var(--muted); margin: 0; }
+.eyebrow strong { color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8125rem; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.4rem, 1.7rem + 3.4vw, 3.75rem); line-height: 1.04; letter-spacing: -0.01em; margin: 0; }
+.lede { font-size: 1.25rem; line-height: 1.5; max-width: 44ch; margin: 0; }
+.disclaimer { font-size: 0.9375rem; color: var(--muted); margin: 0; max-width: 70ch; }
+
+/* Grade principal */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-bottom: 48px; }
+@media (min-width: 980px) {
+  .layout { grid-template-columns: 240px minmax(0, 1fr); gap: 56px; }
+  .toc { position: sticky; top: 20px; align-self: start; max-height: calc(100vh - 40px); overflow-y: auto; }
+}
+main { min-width: 0; max-width: 760px; }
+
+/* Sumário */
+.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 12px 12px; }
+.toc-title { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; margin: 0 8px 8px; }
+.toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.toc li { margin: 0; }
+.toc a { display: grid; grid-template-columns: 2.1em minmax(0, 1fr); gap: 4px; padding: 7px 8px; border-radius: 8px; color: var(--ink); text-decoration: none; font-size: 1rem; line-height: 1.35; }
+.toc a:hover { background: var(--accent-soft); }
+.toc .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) and (max-width: 979px) { .toc ol { grid-template-columns: 1fr 1fr; column-gap: 8px; } }
+
+/* Seções */
+section { padding: 44px 0 12px; border-top: 1px solid var(--line); scroll-margin-top: 12px; }
+@media (min-width: 980px) { main > section:first-child { border-top: 0; padding-top: 8px; } }
+.sec-num { font-family: var(--font-display); font-weight: 600; color: var(--accent); font-size: 1rem; letter-spacing: 0.1em; font-variant-numeric: tabular-nums; margin: 0 0 2px; }
+h2 { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.25rem); line-height: 1.12; margin: 0 0 18px; }
+h3 { font-size: 1.1875rem; line-height: 1.3; margin: 28px 0 8px; }
+.note { font-size: 0.9375rem; color: var(--muted); }
+
+/* Lista com divisórias */
+.ruled { list-style: none; padding: 0; margin: 8px 0 20px; border-top: 1px solid var(--line); }
+.ruled > li { padding: 14px 0; border-bottom: 1px solid var(--line); margin: 0; max-width: none; }
+.ruled h3 { margin: 0 0 4px; }
+.ruled p { margin: 0 0 6px; }
+.ruled p:last-child { margin-bottom: 0; }
+
+/* Destaques */
+.callout { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin: 20px 0; }
+.callout .label { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
+.callout ul { margin-top: 4px; }
+.callout.warn { background: var(--warn-soft); border-color: var(--warn-line); border-left-color: var(--warn); }
+.callout.warn .label { color: var(--warn); }
+
+/* Números */
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin: 0 0 22px; }
+.stats .stat { grid-column: span 2; }
+.stats .stat:nth-child(n+4) { grid-column: span 3; }
+@media (max-width: 700px) {
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats .stat, .stats .stat:nth-child(n+4) { grid-column: auto; }
+  .stats .stat:last-child { grid-column: 1 / -1; }
+}
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; }
+.stat .v { font-family: var(--font-display); font-weight: 600; font-size: 2.1rem; line-height: 1; color: var(--accent); font-variant-numeric: tabular-nums; margin: 0 0 10px; }
+.stat .k { font-size: 1rem; line-height: 1.4; margin: 0 0 10px; }
+.stat .s { font-size: 0.8125rem; color: var(--muted); margin: auto 0 0; }
+
+/* Sequência A-T-N */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 8px 0 22px; }
+.flow-step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+.flow-step p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.flow .tag { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 700; margin-bottom: 10px; }
+.flow figcaption { grid-column: 1 / -1; font-size: 0.9375rem; color: var(--muted); }
+@media (max-width: 560px) { .flow { grid-template-columns: minmax(0, 1fr); } }
+
+/* Gráfico dos fatores de risco */
+.risk { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin: 8px 0 22px; }
+.total-bar { display: flex; height: 2.25rem; border-radius: 8px; overflow: hidden; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 0.9375rem; }
+.total-bar .seg { display: flex; align-items: center; padding: 0 10px; }
+.total-bar .mod { background: var(--accent); color: var(--accent-ink); }
+.total-bar .rest { background: var(--accent-soft); color: var(--ink); justify-content: flex-end; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.875rem; color: var(--muted); margin: 10px 0 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+.sw.mod { background: var(--accent); }
+.sw.rest { background: var(--accent-soft); border: 1px solid var(--line); }
+.risk-group { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 20px 0 4px; }
+.bar-row { display: grid; grid-template-columns: 14rem minmax(0, 1fr) 2.75rem; align-items: center; gap: 12px; padding: 5px 0; }
+.bl { font-size: 1rem; line-height: 1.3; }
+.bt { height: 12px; background: var(--accent-soft); border-radius: 6px; overflow: hidden; }
+.bf { display: block; height: 100%; width: calc(var(--v) / 7 * 100%); background: var(--accent); border-radius: 6px; }
+.bv { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.new { display: inline-block; font-size: 0.75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 1px 8px; margin-left: 6px; vertical-align: 1px; white-space: nowrap; }
+.risk figcaption { font-size: 0.875rem; color: var(--muted); margin-top: 16px; }
+@media (max-width: 600px) {
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; padding: 6px 0; }
+  .bt { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Lista de verificação */
+.checks { list-style: none; padding: 0; }
+.checks li { position: relative; padding-left: 1.8rem; }
+.checks li::before { content: ""; position: absolute; left: 0.2rem; top: 0.42em; width: 0.8rem; height: 0.45rem; border-left: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(-45deg); }
+
+/* Sinais de alerta */
+.signs { counter-reset: sinal; }
+.signs > li { counter-increment: sinal; display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 8px; }
+.signs > li::before { content: counter(sinal); grid-row: 1 / span 3; font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; }
+.signs > li > * { grid-column: 2; }
+.signs .normal { color: var(--muted); font-size: 0.9375rem; }
+.signs .normal span { font-weight: 700; }
+
+/* Estágios */
+.stages { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.stage { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 14px 14px; margin: 0; overflow: hidden; max-width: none; display: flex; flex-direction: column; }
+.stage::before { content: ""; display: block; height: 8px; margin: 0 -14px 12px; background: var(--accent); }
+.s1::before { opacity: 0.2; }
+.s2::before { opacity: 0.38; }
+.s3::before { opacity: 0.58; }
+.s4::before { opacity: 0.8; }
+.s5::before { opacity: 1; }
+.stage h3 { font-size: 1.0625rem; margin: 0 0 6px; }
+.stage p { font-size: 0.9375rem; line-height: 1.45; margin: 0 0 12px; }
+.chip { display: inline-block; align-self: flex-start; margin-top: auto; font-size: 0.8125rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.bands { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px 8px; margin: 0 0 18px; }
+.band { border-radius: 8px; padding: 8px 12px; font-size: 0.9375rem; line-height: 1.35; display: flex; flex-direction: column; gap: 2px; }
+.band span { font-size: 0.8125rem; color: var(--muted); }
+.b-amy { grid-column: 2 / 4; background: var(--accent); color: var(--accent-ink); }
+.b-amy span { color: inherit; opacity: 0.88; }
+.b-sym { grid-column: 3 / 6; background: var(--accent-soft); }
+.b-care { grid-column: 1 / 6; background: var(--surface); border: 1px dashed var(--accent); }
+@media (max-width: 860px) {
+  .stages { grid-template-columns: minmax(0, 1fr); }
+  .stage { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 14px; padding: 14px 14px 14px 0; }
+  .stage::before { grid-column: 1; grid-row: 1 / span 3; height: auto; margin: -14px 0; }
+  .stage > * { grid-column: 2; }
+  .chip { margin-top: 0; justify-self: start; }
+  .bands { grid-template-columns: minmax(0, 1fr); }
+  .b-amy, .b-sym, .b-care { grid-column: 1; }
+}
+
+/* Etapas do diagnóstico */
+.steps { list-style: none; padding: 0; counter-reset: etapa; margin: 8px 0 20px; }
+.steps > li { counter-increment: etapa; position: relative; padding: 0 0 20px 3.25rem; margin: 0; max-width: none; }
+.steps > li::before { content: counter(etapa); position: absolute; left: 0; top: 0; width: 2.25rem; height: 2.25rem; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.steps > li::after { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.6rem; bottom: 6px; width: 2px; background: var(--line); }
+.steps > li:last-child::after { display: none; }
+.steps h3 { margin: 4px 0 4px; }
+.steps p { margin: 0; }
+
+/* Tabelas */
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; margin: 8px 0 20px; }
+table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+caption { caption-side: bottom; text-align: left; padding: 10px 14px 12px; font-size: 0.875rem; color: var(--muted); border-top: 1px solid var(--line); }
+th, td { text-align: left; vertical-align: top; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+thead th { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+tbody th { font-weight: 700; }
+.cmp tbody th { width: 9.5rem; }
+@media (max-width: 640px) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .stack, .stack tbody, .stack tr, .stack th, .stack td { display: block; width: 100%; }
+  .cmp tbody th { width: 100%; }
+  .stack caption { display: block; }
+  .stack tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .stack tbody tr:last-child { border-bottom: 0; }
+  .stack th, .stack td { border: 0; padding: 3px 16px; }
+  .stack th { font-size: 1.0625rem; padding-bottom: 6px; }
+  .stack td { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 10px; }
+  .stack td::before { content: attr(data-label); font-size: 0.8125rem; font-weight: 700; color: var(--muted); padding-top: 2px; }
+}
+
+/* Mitos e fatos */
+.tagm { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 4px; padding: 1px 7px; margin-right: 8px; vertical-align: 2px; }
+.tagm.m { background: var(--warn-soft); color: var(--warn); border: 1px solid var(--warn-line); }
+.tagm.f { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); }
+.myths .mt { font-weight: 700; }
+
+/* Glossário */
+.gloss { margin: 8px 0 20px; border-top: 1px solid var(--line); }
+.gloss div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 2px 0 0; }
+@media (min-width: 720px) {
+  .gloss div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 16px; }
+  .gloss dd { margin: 0; }
+}
+
+/* Fontes */
+.sources { font-size: 0.9375rem; padding-left: 1.6em; }
+.sources li { margin-bottom: 0.6rem; }
+.sources a { overflow-wrap: anywhere; }
+.sources .src { color: var(--muted); }
+
+/* Rodapé */
+.foot { border-top: 1px solid var(--line); padding: 24px 0 96px; font-size: 0.9375rem; color: var(--muted); }
+.foot p { max-width: 80ch; }
+
+.to-top { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 700; font-size: 1.25rem; line-height: 1; box-shadow: 0 4px 14px rgba(20, 10, 40, 0.25); }
+@media (min-width: 980px) { .to-top { display: none; } }
+
+@media print {
+  body { border-top: 0; background: #fff; color: #000; font-size: 11pt; }
+  .toc, .to-top, .skip { display: none; }
+  .layout { display: block; }
+  .stat, .risk, .callout, .stage, .flow-step, .ruled > li, .steps > li { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/alzheimer/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/alzheimer/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/alzheimer/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/alzheimer/"><meta property="og:title" content="Living with Alzheimer&#x27;s"><meta property="og:description" content="Stages, diagnosis, treatment, care and family rights."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/alzheimer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-arc8;src:url(/biblioteca/fontes/titulos/l-arc8.woff2);font-display:swap}@font-face{font-family:l-lit6;src:url(/biblioteca/fontes/titulos/l-lit6.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(/biblioteca/fontes/titulos/l-lit7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){#sumario{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#0b7a72"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#saude">Health</a><a class="i" href="/biblioteca/alzheimer/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<a class="skip" href="#conteudo">Skip to the content</a>
+<div class="wrap">
+
+<header class="masthead">
+  <p class="eyebrow"><strong>Reference documentation</strong><span>Updated November 22, 2026</span></p>
+  <h1>Alzheimer’s disease</h1>
+  <p class="lede">What it is, how it starts and progresses, how it is diagnosed and treated, how to provide day-to-day care and what rights exist in Brazil.</p>
+  <p class="disclaimer">Informational content, gathered from the official and scientific sources listed at the end. It does not replace an assessment by a health professional.</p>
+</header>
+
+<div class="layout">
+
+<nav class="toc" id="sumario" aria-labelledby="toc-title">
+  <p class="toc-title" id="toc-title">Contents</p>
+  <ol>
+    <li><a href="#o-que-e"><span class="n">01</span><span>What it is</span></a></li>
+    <li><a href="#numeros"><span class="n">02</span><span>In numbers</span></a></li>
+    <li><a href="#cerebro"><span class="n">03</span><span>What happens in the brain</span></a></li>
+    <li><a href="#causas"><span class="n">04</span><span>Causes and genetics</span></a></li>
+    <li><a href="#risco"><span class="n">05</span><span>Risk factors and prevention</span></a></li>
+    <li><a href="#sinais"><span class="n">06</span><span>Warning signs</span></a></li>
+    <li><a href="#estagios"><span class="n">07</span><span>Stages</span></a></li>
+    <li><a href="#diagnostico"><span class="n">08</span><span>Diagnosis</span></a></li>
+    <li><a href="#tratamento"><span class="n">09</span><span>Treatment</span></a></li>
+    <li><a href="#cuidados"><span class="n">10</span><span>Day-to-day care</span></a></li>
+    <li><a href="#direitos"><span class="n">11</span><span>Rights and services in Brazil</span></a></li>
+    <li><a href="#pesquisa"><span class="n">12</span><span>What’s new in research</span></a></li>
+    <li><a href="#mitos"><span class="n">13</span><span>Myths and facts</span></a></li>
+    <li><a href="#glossario"><span class="n">14</span><span>Glossary</span></a></li>
+    <li><a href="#fontes"><span class="n">15</span><span>Sources</span></a></li>
+  </ol>
+</nav>
+
+<main id="conteudo">
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Alzheimer’s is the most common cause of dementia,</strong> not a normal part of aging.</span></li><li><span><strong>The worrying kind of forgetfulness disrupts the routine,</strong> is new and frequent, and gets worse.</span></li><li><span><strong>Early diagnosis helps:</strong> it makes it possible to treat what is reversible and to plan with the person.</span></li><li><span><strong>SUS, Brazil’s free public health system, has medicines</strong> that relieve symptoms, and non-drug care is worthwhile at every stage.</span></li><li><span><strong>Caregivers need care too.</strong> Sharing the task is part of the treatment.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#sinais"><b>I’m worried about someone</b>Signs that deserve an appointment</a></li><li><a href="#diagnostico"><b>How it is confirmed</b>Tests and steps</a></li><li><a href="#estagios"><b>What lies ahead</b>The stages of the disease</a></li><li><a href="#cuidados"><b>I need help day to day</b>Communication and routine</a></li><li><a href="#direitos"><b>What the rights are</b>Benefits and services</a></li><li><a href="#pesquisa"><b>What’s new</b>Blood tests and medicines</a></li></ul></div></section><!--/abre-->
+<section id="o-que-e" aria-labelledby="t01">
+  <p class="sec-num">01</p>
+  <h2 id="t01">What Alzheimer’s disease is</h2>
+  <p>Alzheimer’s disease is a neurodegenerative disease: neurons are damaged and die little by little, progressively and irreversibly. It is the most common cause of dementia and accounts for 60% to 70% of cases, according to the World Health Organization (WHO).</p>
+  <div class="callout">
+    <p class="label">Dementia or Alzheimer’s?</p>
+    <p>Dementia is the name of a condition, a syndrome: loss of memory, reasoning and other mental abilities to the point of disrupting daily life. Alzheimer’s is one of the diseases that cause it. Other causes are vascular dementia, dementia with Lewy bodies and frontotemporal dementia. It is common for a person to have more than one at the same time, known as mixed dementia.</p>
+  </div>
+  <p>The disease was named after the German psychiatrist Alois Alzheimer, who in 1906 described the changes found in the brain of a patient, Auguste Deter, who had memory loss, confusion and changes in behavior.</p>
+  <p>Age is the greatest risk factor, but dementia is not an inevitable part of aging. There is still no cure. There are medicines that relieve symptoms, new medicines that slow the disease in the early stage and many kinds of care that preserve autonomy and quality of life for longer.</p>
+</section>
+
+<section id="numeros" aria-labelledby="t02">
+  <p class="sec-num">02</p>
+  <h2 id="t02">In numbers</h2>
+  <div class="stats">
+    <div class="stat"><p class="v">57 m</p><p class="k">people with dementia worldwide</p><p class="s">WHO, 2021 figure</p></div>
+    <div class="stat"><p class="v">~10 m</p><p class="k">new cases of dementia a year worldwide</p><p class="s">WHO</p></div>
+    <div class="stat"><p class="v">2.71 m</p><p class="k">Brazilians with dementia, or 8.5% of people aged 60 or over</p><p class="s">Ministry of Health, estimate for 2019</p></div>
+    <div class="stat"><p class="v">8 in 10</p><p class="k">Brazilians with dementia have no diagnosis</p><p class="s">National Report on Dementia</p></div>
+    <div class="stat"><p class="v">5.6 m</p><p class="k">cases projected in Brazil in 2050</p><p class="s">Ministry of Health</p></div>
+  </div>
+  <p>The dementia figures include all causes. Alzheimer’s accounts for most of them.</p>
+  <ul>
+    <li>In Brazil, dementia is more common among women (9.1%) than among men (7.7%) and varies by region, from about 7.3% in the South to more than 10% in the Northeast.</li>
+    <li>Up to 9% of dementias begin before age 65, known as young onset.</li>
+    <li>More than 60% of people with dementia live in low- and middle-income countries.</li>
+    <li>In 2019, the global cost of dementia was US$1.3 trillion, and about half of that corresponds to the work of informal caregivers. Women provide 70% of the hours of care.</li>
+    <li>In Brazil, at least 73% of the costs of care fall on families, reaching 81.3% depending on the stage. Caring for and supervising the person takes, on average, 10 hours and 12 minutes a day.</li>
+  </ul>
+</section>
+
+<section id="cerebro" aria-labelledby="t03">
+  <p class="sec-num">03</p>
+  <h2 id="t03">What happens in the brain</h2>
+  <p>Two changes define the disease:</p>
+  <ul class="ruled">
+    <li><h3 id="s-placas-de-beta-amiloide">Beta-amyloid plaques</h3><p>Fragments of a protein called beta-amyloid build up between the neurons and form plaques that disrupt communication between cells.</p></li>
+    <li><h3 id="s-emaranhados-de-tau">Tau tangles</h3><p>Inside the neurons, the tau protein, which helps maintain the cell’s transport structure, undergoes chemical changes and forms tangles. The neuron stops working and dies.</p></li>
+  </ul>
+  <p>Along with this come inflammation, with the brain’s defense cells (the microglia) on constant alert, loss of connections between neurons, a drop in acetylcholine, a chemical messenger important for memory, and, over time, a reduction in brain volume (atrophy).</p>
+  <p>The damage usually starts in the hippocampus and the entorhinal cortex, regions that form new memories. That is why the first symptom is generally forgetting recent events. Later it reaches areas for language, spatial orientation, planning and behavior.</p>
+  <figure class="flow">
+    <div class="flow-step"><span class="tag" aria-hidden="true">A</span><p><strong>Amyloid</strong> builds up in plaques.</p></div>
+    <div class="flow-step"><span class="tag" aria-hidden="true">T</span><p><strong>Tau</strong> forms tangles and spreads through the brain.</p></div>
+    <div class="flow-step"><span class="tag" aria-hidden="true">N</span><p><strong>Neurons</strong> are lost, the brain atrophies and symptoms appear.</p></div>
+    <figcaption>Researchers use the letters A, T and N to classify the biomarkers of the disease. Amyloid may start building up 15 to 20 years or more before the first symptoms.</figcaption>
+  </figure>
+  <p>In 2024, a working group of the Alzheimer’s Association, in the United States, proposed defining the disease by the presence of these biomarkers, even before symptoms. The proposal is debated. Another international group of experts argues that the diagnosis should be given only to people who already have symptoms and that people without symptoms but with abnormal biomarkers should be considered at risk.</p>
+</section>
+
+<section id="causas" aria-labelledby="t04">
+  <p class="sec-num">04</p>
+  <h2 id="t04">Causes and genetics</h2>
+  <p>There is no single cause. The disease arises from a combination of age, genetics, heart and blood vessel health, lifestyle and environment. Age is the strongest risk factor.</p>
+  <ul class="ruled">
+    <li><h3 id="s-inicio-tardio-a-forma-mais-comum">Late onset, the most common form</h3><p>The vast majority of cases begin after age 65 and do not follow a simple pattern of inheritance. Several genes raise or lower the risk without determining the disease. Having a father, mother or sibling with Alzheimer’s raises the risk but does not make the disease inevitable.</p></li>
+    <li><h3 id="s-gene-apoe-4">The APOE ε4 gene</h3><p>Everyone inherits two copies of the APOE gene, one from each parent. The ε4 variant is the main genetic risk factor: commonly cited estimates point to a risk 2 to 3 times higher with one copy and 8 to 12 times higher with two. Even so, some carriers never develop the disease and many people with Alzheimer’s do not have ε4.</p></li>
+    <li><h3 id="s-duas-copias-do-4">Two copies of ε4</h3><p>In 2024, researchers proposed treating the presence of two copies of ε4 as a genetic form of the disease, because almost all of these people develop the biological changes with age, and earlier. This group is also at higher risk of adverse effects from anti-amyloid medicines.</p></li>
+    <li><h3 id="s-alzheimer-familiar-raro">Familial Alzheimer’s, rare</h3><p>It accounts for less than 1% of cases. Mutations in the APP, PSEN1 or PSEN2 genes pass from father or mother to child with a 50% chance and usually cause symptoms between ages 30 and 60. In these families, genetic counseling is indicated.</p></li>
+    <li><h3 id="s-sindrome-de-down">Down syndrome</h3><p>The extra copy of chromosome 21 includes the APP gene, linked to amyloid production. That is why the risk of Alzheimer’s is very high and symptoms appear earlier.</p></li>
+  </ul>
+  <p>The APOE test is not recommended for people without symptoms who just want to know their own risk, because the result does not define the future and can cause distress. It is now required before using anti-amyloid medicines.</p>
+</section>
+
+<section id="risco" aria-labelledby="t05">
+  <p class="sec-num">05</p>
+  <h2 id="t05">Risk factors and prevention</h2>
+  <p>According to the Lancet Commission on dementia (2024), about 45% of cases worldwide could be prevented or delayed if 14 modifiable risk factors were controlled throughout life. The second edition of the WHO guidelines on risk reduction, published in July 2026, adopts the same estimate.</p>
+
+  <figure class="risk" aria-labelledby="risk-cap">
+    <div class="total-bar" role="img" aria-label="45% of cases attributed to the 14 modifiable factors and 55% to other factors">
+      <span class="seg mod" style="width:45%">45%</span><span class="seg rest" style="width:55%">55%</span>
+    </div>
+    <div class="legend">
+      <span><i class="sw mod"></i>Attributable to the 14 modifiable factors</span>
+      <span><i class="sw rest"></i>Age, genetics and factors still unknown</span>
+    </div>
+
+    <p class="risk-group">Early life</p>
+    <div class="bar-row" style="--v:5"><span class="bl">Low schooling</span><span class="bt"><span class="bf"></span></span><span class="bv">5%</span></div>
+
+    <p class="risk-group">Midlife</p>
+    <div class="bar-row" style="--v:7"><span class="bl">Hearing loss</span><span class="bt"><span class="bf"></span></span><span class="bv">7%</span></div>
+    <div class="bar-row" style="--v:7"><span class="bl">High LDL cholesterol <span class="new">new in 2024</span></span><span class="bt"><span class="bf"></span></span><span class="bv">7%</span></div>
+    <div class="bar-row" style="--v:3"><span class="bl">Depression</span><span class="bt"><span class="bf"></span></span><span class="bv">3%</span></div>
+    <div class="bar-row" style="--v:3"><span class="bl">Traumatic brain injury</span><span class="bt"><span class="bf"></span></span><span class="bv">3%</span></div>
+    <div class="bar-row" style="--v:2"><span class="bl">Physical inactivity</span><span class="bt"><span class="bf"></span></span><span class="bv">2%</span></div>
+    <div class="bar-row" style="--v:2"><span class="bl">Diabetes</span><span class="bt"><span class="bf"></span></span><span class="bv">2%</span></div>
+    <div class="bar-row" style="--v:2"><span class="bl">Smoking</span><span class="bt"><span class="bf"></span></span><span class="bv">2%</span></div>
+    <div class="bar-row" style="--v:2"><span class="bl">Hypertension</span><span class="bt"><span class="bf"></span></span><span class="bv">2%</span></div>
+    <div class="bar-row" style="--v:1"><span class="bl">Obesity</span><span class="bt"><span class="bf"></span></span><span class="bv">1%</span></div>
+    <div class="bar-row" style="--v:1"><span class="bl">Excessive alcohol</span><span class="bt"><span class="bf"></span></span><span class="bv">1%</span></div>
+
+    <p class="risk-group">Later life</p>
+    <div class="bar-row" style="--v:5"><span class="bl">Social isolation</span><span class="bt"><span class="bf"></span></span><span class="bv">5%</span></div>
+    <div class="bar-row" style="--v:3"><span class="bl">Air pollution</span><span class="bt"><span class="bf"></span></span><span class="bv">3%</span></div>
+    <div class="bar-row" style="--v:2"><span class="bl">Untreated vision loss <span class="new">new in 2024</span></span><span class="bt"><span class="bf"></span></span><span class="bv">2%</span></div>
+
+    <figcaption id="risk-cap">Percentage of dementia cases worldwide that could be prevented if each factor were eliminated. The bars are on the same scale, and the 14 values add up to 45%. Source: Lancet Commission, 2024.</figcaption>
+  </figure>
+
+  <h3 id="s-o-que-cada-pessoa-pode-fazer">What each person can do</h3>
+  <ul class="checks">
+    <li><strong>Protect your hearing.</strong> Use hearing aids when indicated and avoid exposure to loud noise.</li>
+    <li><strong>Control blood pressure, cholesterol and glucose.</strong> The Lancet Commission recommends keeping systolic pressure at 130 mmHg or below from age 40 and treating high LDL from midlife.</li>
+    <li><strong>Move.</strong> Do regular physical activity, at any age, adapted to your condition.</li>
+    <li><strong>Don’t smoke, and avoid excessive alcohol.</strong></li>
+    <li><strong>Protect your head.</strong> Wear a helmet on bicycles and motorcycles, wear a seat belt in the car and prevent falls.</li>
+    <li><strong>Look after your vision.</strong> Wear the right glasses and treat cataracts and other eye diseases.</li>
+    <li><strong>Treat depression</strong> and seek help when your mood changes.</li>
+    <li><strong>Keep your mind and social life active.</strong> Studying, reading, learning new things and spending time with other people strengthen cognitive reserve.</li>
+    <li><strong>Keep a healthy weight</strong> and, when possible, reduce exposure to air pollution, which the WHO added to its recommendations in 2026.</li>
+  </ul>
+  <div class="callout">
+    <p class="label">Combined programs</p>
+    <p>The US POINTER study, published in 2025 with more than 2,000 older adults at risk, showed that a structured program of exercise, diet, mental stimulation and health monitoring improved cognition more than a self-guided version of the same program. The WHO guidelines also highlight interventions that combine several fronts.</p>
+  </div>
+  <p class="note">These percentages estimate the potential for the population. For each person, reducing the risks lowers the chance of dementia but does not guarantee protection.</p>
+</section>
+
+<section id="sinais" aria-labelledby="t06">
+  <p class="sec-num">06</p>
+  <h2 id="t06">Warning signs</h2>
+  <p>The signs below, adapted from the Alzheimer’s Association’s list, deserve a medical assessment when they are new, frequent and get worse over time.</p>
+  <ol class="ruled signs">
+    <li><h3 id="s-esquecimento-que-atrapalha-a-rotina">Forgetfulness that disrupts the routine</h3><p>Forgetting recent events and conversations, repeating the same questions, depending more and more on notes and on relatives.</p><p class="normal"><span>Common with age:</span> forgetting a name or an appointment and remembering it later.</p></li>
+    <li><h3 id="s-dificuldade-para-planejar-e-resolver-problemas">Trouble planning and solving problems</h3><p>Following a familiar recipe, keeping track of monthly bills, dealing with numbers.</p><p class="normal"><span>Common with age:</span> making a mistake in a sum now and then.</p></li>
+    <li><h3 id="s-dificuldade-em-tarefas-conhecidas">Trouble with familiar tasks</h3><p>Getting lost on a usual route, forgetting the rules of a favorite game, being unable to use a device they used before.</p><p class="normal"><span>Common with age:</span> needing help with a new feature on the phone.</p></li>
+    <li><h3 id="s-confusao-com-tempo-e-lugar">Confusion about time and place</h3><p>Losing track of dates and seasons, not knowing where they are or how they got there.</p><p class="normal"><span>Common with age:</span> mixing up the day of the week and remembering soon after.</p></li>
+    <li><h3 id="s-problemas-para-entender-imagens-e-espaco">Trouble understanding images and space</h3><p>Difficulty reading, judging distances, noticing steps or telling colors apart, which raises the risk of falls and when driving.</p><p class="normal"><span>Common with age:</span> changes in vision from cataracts.</p></li>
+    <li><h3 id="s-problemas-novos-com-as-palavras">New problems with words</h3><p>Stopping mid-sentence, having trouble following conversations, replacing names of objects with descriptions, such as “that thing for writing” instead of pen.</p><p class="normal"><span>Common with age:</span> sometimes not finding the right word.</p></li>
+    <li><h3 id="s-guardar-coisas-em-lugares-estranhos">Putting things in odd places</h3><p>Placing objects in unusual places, such as the keys in the fridge, without being able to retrace their steps, and sometimes accusing others of stealing.</p><p class="normal"><span>Common with age:</span> losing one’s glasses and finding them by retracing one’s steps.</p></li>
+    <li><h3 id="s-julgamento-prejudicado">Impaired judgment</h3><p>Falling for scams, spending in unusual ways, neglecting hygiene or appearance.</p><p class="normal"><span>Common with age:</span> making a bad decision now and then.</p></li>
+    <li><h3 id="s-afastamento-do-trabalho-e-do-convivio">Withdrawal from work and social life</h3><p>Giving up hobbies, social activities and projects, often from noticing their own difficulties.</p><p class="normal"><span>Common with age:</span> sometimes not feeling up to social commitments.</p></li>
+    <li><h3 id="s-mudancas-de-humor-e-personalidade">Changes in mood and personality</h3><p>Becoming confused, suspicious, depressed, fearful or anxious, and getting easily irritated away from home or out of the routine.</p><p class="normal"><span>Common with age:</span> getting irritated when the routine is broken.</p></li>
+  </ol>
+  <div class="callout">
+    <p class="label">When to seek an assessment</p>
+    <p>If the signs are new, persistent and getting worse, go to a UBS (a neighborhood primary care clinic in SUS) or see a general practitioner, geriatrician, neurologist or psychiatrist. Bring someone who spends time with the person. The account of someone who sees daily life helps a lot in the assessment.</p>
+  </div>
+  <div class="callout warn">
+    <p class="label">Sudden worsening is an emergency</p>
+    <p>Confusion that appears within hours or a few days, drowsiness or sudden agitation are not part of the normal course of Alzheimer’s. It may be <em>delirium</em>, caused by a urinary or lung infection, dehydration, pain or the effect of a medicine. Get medical care the same day.</p>
+  </div>
+</section>
+
+<section id="estagios" aria-labelledby="t07">
+  <p class="sec-num">07</p>
+  <h2 id="t07">Stages</h2>
+  <p>The disease advances continuously but is usually described in stages. The pace varies a lot: on average, a person lives 4 to 8 years after diagnosis, and some live up to 20 years.</p>
+  <ol class="stages">
+    <li class="stage s1"><h3 id="s-pre-clinica">Preclinical</h3><p>Changes in the brain have already begun, but there are no symptoms yet. It can last 15 to 20 years or more.</p><span class="chip">No symptoms</span></li>
+    <li class="stage s2"><h3 id="s-comprometimento-cognitivo-leve">Mild cognitive impairment</h3><p>Forgetfulness and difficulties that the person and the family notice and tests confirm, without loss of independence in daily life.</p><span class="chip">Independent</span></li>
+    <li class="stage s3"><h3 id="s-demencia-leve">Mild dementia</h3><p>Forgets recent events, repeats questions, has trouble with money, planning and new routes. Still does many things alone.</p><span class="chip">Needs supervision</span></li>
+    <li class="stage s4"><h3 id="s-demencia-moderada">Moderate dementia</h3><p>Needs help to dress, bathe and organize the routine. Agitation, suspicion, hallucinations, wandering and swapping day for night may appear. Usually the longest stage.</p><span class="chip">Daily help</span></li>
+    <li class="stage s5"><h3 id="s-demencia-grave">Severe dementia</h3><p>Loses speech and the ability to walk and to swallow safely. Infections, such as pneumonia, are frequent complications.</p><span class="chip">Total dependence</span></li>
+  </ol>
+  <div class="bands" aria-label="Treatments indicated at each stage">
+    <div class="band b-amy"><strong>Anti-amyloid medicines</strong><span>mild cognitive impairment and mild dementia</span></div>
+    <div class="band b-sym"><strong>Medicines for symptoms, in SUS</strong><span>from mild to severe dementia</span></div>
+    <div class="band b-care"><strong>Care, rehabilitation, risk control and support for the family</strong><span>all stages</span></div>
+  </div>
+  <p class="note">The labels show the degree of autonomy at each stage. Scales such as the CDR (Clinical Dementia Rating) and the Mini-Mental State Examination help the doctor classify the stage.</p>
+</section>
+
+<section id="diagnostico" aria-labelledby="t08">
+  <p class="sec-num">08</p>
+  <h2 id="t08">Diagnosis</h2>
+  <p>There is no single test. Diagnosis combines the clinical interview, memory tests, exams to rule out other causes and, in some cases, biomarkers. An early diagnosis makes it possible to treat reversible causes, start treatment when it works best and plan the future with the person taking part.</p>
+  <ol class="steps">
+    <li><h3 id="s-consulta-e-historia">Appointment and history</h3><p>The doctor talks to the person and to someone close about when the symptoms began, how they have progressed and how they affect the routine. The doctor also reviews the medicines in use, because some tranquilizers, sleeping pills and allergy medicines worsen memory.</p></li>
+    <li><h3 id="s-testes-cognitivos">Cognitive tests</h3><p>Quick tests, such as the Mini-Mental State Examination (MMSE), the MoCA, the clock-drawing test and verbal fluency. In case of doubt, a full neuropsychological assessment.</p></li>
+    <li><h3 id="s-exames-de-sangue-de-rotina">Routine blood tests</h3><p>These serve to rule out treatable causes that mimic dementia: vitamin B12 deficiency, thyroid disorders, uncontrolled diabetes, kidney or liver problems, changes in sodium and calcium and, when indicated, infections such as syphilis and HIV. Depression, sleep apnea and hearing loss also need to be assessed.</p></li>
+    <li><h3 id="s-imagem-do-cerebro">Brain imaging</h3><p>CT or MRI shows atrophy, such as that of the hippocampus, and rules out stroke, tumors, hydrocephalus and hematomas.</p></li>
+    <li><h3 id="s-biomarcadores-quando-indicados">Biomarkers, when indicated</h3><p>They confirm the presence of amyloid and tau through analysis of cerebrospinal fluid, collected by lumbar puncture, through PET, an imaging test with a tracer, and, more recently, through blood tests for p-tau217. They are needed, for example, before anti-amyloid medicines.</p></li>
+    <li><h3 id="s-teste-genetico-em-casos-especificos">Genetic testing, in specific cases</h3><p>APOE genotyping is required before anti-amyloid medicines. Testing for rare mutations (APP, PSEN1, PSEN2) is done with genetic counseling, in families with several young-onset cases.</p></li>
+  </ol>
+  <div class="callout">
+    <p class="label">The blood test in Brazil</p>
+    <p>In October 2026, Anvisa, Brazil’s drug regulator, registered the country’s first blood test for Alzheimer’s, which measures the protein p-tau217. It was first offered at Hospital Moinhos de Vento, in Porto Alegre, for about R$3,000 (Brazilian reais). Private laboratories offer similar tests developed in-house, starting at R$1,800. The test is not available in SUS.</p>
+    <p>It is indicated for people who already have cognitive complaints and is not meant to screen people without symptoms or under age 50. Between 15% and 20% of results fall in an intermediate range and call for reassessment, PET or a cerebrospinal fluid test. In the United States, the FDA cleared the first test of this kind in May 2025.</p>
+  </div>
+  <p>In SUS, the way in is the UBS, which refers to a specialist when needed. In 2024, the Ministry of Health presented a flowchart for identifying dementia in primary care. In medical reports, the disease appears under ICD-10 codes G30 (Alzheimer’s disease) and F00 (dementia in Alzheimer’s disease).</p>
+<!--extra0--><div class="pc"><h3 id="s-para-levar-a-consulta">What to bring to the appointment</h3>
+<p>Those who live with the person see what the appointment doesn’t show.</p>
+<ul class="pc-lista" data-nome="consulta"><li>Three examples of what has changed, with approximate dates.</li><li>What the person used to do alone and no longer does.</li><li>A list of all medicines, including those for sleep and allergies.</li><li>Similar cases in the family.</li><li>Someone who spends time with the person.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="tratamento" aria-labelledby="t09">
+  <p class="sec-num">09</p>
+  <h2 id="t09">Treatment</h2>
+  <p>Treatment has three fronts: medicines that relieve symptoms, medicines that slow the disease in the early stage and non-drug care, which is worthwhile at every stage.</p>
+
+  <h3 id="s-remedios-para-os-sintomas-disponiveis-no-sus">Medicines for symptoms, available in SUS</h3>
+  <div class="table-wrap">
+    <table class="stack">
+      <caption>Medicines in the Clinical Protocol and Therapeutic Guidelines (PCDT) for Alzheimer’s Disease. The dose is increased gradually to reduce side effects.</caption>
+      <thead><tr><th scope="col">Medicine</th><th scope="col">How it works</th><th scope="col">Stage</th><th scope="col">Most common side effects</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Donepezil</th><td data-label="How it works">Inhibits the enzyme that breaks down acetylcholine</td><td data-label="Stage">Mild, moderate and severe</td><td data-label="Side effects">Nausea, diarrhea, loss of appetite, insomnia or vivid dreams, slow pulse</td></tr>
+        <tr><th scope="row">Rivastigmine</th><td data-label="How it works">Inhibits the enzyme that breaks down acetylcholine</td><td data-label="Stage">Mild and moderate</td><td data-label="Side effects">Nausea, vomiting, loss of appetite and weight</td></tr>
+        <tr><th scope="row">Galantamine</th><td data-label="How it works">Inhibits the enzyme that breaks down acetylcholine</td><td data-label="Stage">Mild and moderate</td><td data-label="Side effects">Nausea, dizziness, loss of appetite</td></tr>
+        <tr><th scope="row">Memantine</th><td data-label="How it works">Regulates glutamate, another chemical messenger, through the NMDA receptor</td><td data-label="Stage">Moderate and severe, alone or with one of the above</td><td data-label="Side effects">Dizziness, headache, constipation, drowsiness</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>These medicines improve or stabilize memory, attention and behavior for a period, but they do not stop the disease. The benefit is modest and varies from person to person.</p>
+  <p>The SUS protocol was updated by Joint Ordinance SAES/SCTIE No. 27, of November 27, 2025. Among the changes, donepezil can now also be used in the severe stage, alone or combined with memantine.</p>
+  <h3 id="s-como-conseguir-os-remedios-pelo-sus">How to get the medicines through SUS</h3>
+  <ol>
+    <li>A medical appointment, at the UBS or with a specialist, with a diagnosis that follows the protocol.</li>
+    <li>The doctor fills in the request form for medicines of the Specialized Component (LME) and the prescription, and indicates the required tests.</li>
+    <li>Hand in the documents at your state’s specialty-drug pharmacy, also called the high-cost pharmacy, with photo ID, CPF (the Brazilian taxpayer number), SUS card and proof of address.</li>
+    <li>Renew the form within the deadlines set by the state and keep up the follow-up appointments.</li>
+  </ol>
+
+  <h3 id="s-remedios-que-retardam-a-doenca-anti-amiloide">Medicines that slow the disease (anti-amyloid)</h3>
+  <p>These are monoclonal antibodies given into a vein that bind to amyloid and help remove it from the brain. In the main studies, decline was 22% to 35% slower over 18 months, depending on the medicine and the patient group. They do not recover what has already been lost and do not stop the disease.</p>
+  <div class="table-wrap">
+    <table class="stack cmp">
+      <caption>Data from the Anvisa registration, from Brazil’s drug price regulator (CMED) and from news reports on the market launch. Prices are maximum reference values and vary with each state’s sales tax (ICMS).</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Donanemab (Kisunla)</th><th scope="col">Lecanemab (Leqembi)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Manufacturer</th><td data-label="Kisunla">Eli Lilly</td><td data-label="Leqembi">Eisai and Biogen</td></tr>
+        <tr><th scope="row">Anvisa registration</th><td data-label="Kisunla">April 2025</td><td data-label="Leqembi">December 2025</td></tr>
+        <tr><th scope="row">On sale in Brazil</th><td data-label="Kisunla">Since September 2025, in private care</td><td data-label="Leqembi">Since June 2026, in private care</td></tr>
+        <tr><th scope="row">For whom</th><td data-label="Kisunla">Adults with mild cognitive impairment or mild dementia due to Alzheimer’s, with amyloid confirmed by testing, who do not have two copies of APOE ε4</td><td data-label="Leqembi">Same indication: early stage, confirmed amyloid and absence of two copies of APOE ε4</td></tr>
+        <tr><th scope="row">How it is given</th><td data-label="Kisunla">Intravenous infusion once a month, at a clinic or hospital</td><td data-label="Leqembi">Intravenous infusion of about 1 hour, every 2 weeks</td></tr>
+        <tr><th scope="row">Duration</th><td data-label="Kisunla">Can be stopped when PET shows that the plaques have been removed</td><td data-label="Leqembi">Continuous use, with periodic reassessment</td></tr>
+        <tr><th scope="row">Main study</th><td data-label="Kisunla">TRAILBLAZER-ALZ 2, with 1,736 people: decline 22% slower overall and 35% slower in the earliest cases</td><td data-label="Leqembi">Clarity AD, with 1,795 people: decline 27% slower</td></tr>
+        <tr><th scope="row">Reference price</th><td data-label="Kisunla">Up to about R$5,500 per 350 mg vial; adding up doses and administration, it can exceed R$30,000 a month</td><td data-label="Leqembi">From about R$8,100 to R$11,100 a month for a person weighing 70 kg (154 lb), not counting administration</td></tr>
+        <tr><th scope="row">In SUS</th><td data-label="Kisunla">No</td><td data-label="Leqembi">No</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout warn">
+    <p class="label">Risks and requirements</p>
+    <p>The main adverse effect is ARIA, short for amyloid-related imaging abnormalities: swelling or small bleeds in the brain. Most of the time it causes no symptoms and appears only on MRI, but it can cause headache, confusion and changes in vision and, rarely, be serious.</p>
+    <p>That is why treatment requires MRI scans before and during use, APOE genetic testing and follow-up by an experienced team. The risk of ARIA is higher in people with APOE ε4. People who take anticoagulants or have cerebral amyloid angiopathy need special assessment, and Anvisa does not recommend donanemab in these cases.</p>
+  </div>
+  <p>These medicines suit a portion of patients: those in the early stage who meet the criteria. The decision should be made with the specialist, weighing the modest benefit, the risks, the cost and the routine of infusions and tests.</p>
+  <p class="note">Health insurance in Brazil: coverage has been debated case by case. Ask for authorization in writing, with a detailed medical report. If it is denied, contact ANS (the health insurance regulator) or seek legal advice.</p>
+
+  <h3 id="s-sintomas-de-comportamento-e-humor">Behavior and mood symptoms</h3>
+  <p>Agitation, anxiety, apathy, depression, suspicion, hallucinations and sleep changes are common over the course of the disease.</p>
+  <ul>
+    <li><strong>First, look for the cause.</strong> Pain, constipation, urinary infection, hunger, thirst, tiredness, noise, unfamiliar surroundings or a change in routine can trigger these symptoms. Often, solving the cause and adjusting the environment is enough.</li>
+    <li><strong>Medicines in selected cases.</strong> Antidepressants can help with depression and anxiety. Antipsychotics, such as risperidone and haloperidol, should be used only when clearly necessary, at the lowest dose, for a short time and under supervision, because they raise the risk of stroke and death in older people with dementia.</li>
+    <li><strong>Avoid tranquilizers on your own.</strong> Benzodiazepines, such as clonazepam and diazepam, and some sleep and allergy medicines worsen confusion and raise the risk of falls.</li>
+  </ul>
+
+  <h3 id="s-cuidados-sem-remedio">Non-drug care</h3>
+  <ul>
+    <li>Cognitive stimulation, in a group or individually, with conversation, games and memory activities.</li>
+    <li>Regular physical activity, adapted to the stage of the disease.</li>
+    <li>Physical therapy, occupational therapy, speech-language pathology and nutritional follow-up.</li>
+    <li>Music, activities with personal meaning and social contact.</li>
+    <li>Treatment of vision, hearing and sleep problems and of other diseases, such as high blood pressure and diabetes.</li>
+  </ul>
+</section>
+
+<section id="cuidados" aria-labelledby="t10">
+  <p class="sec-num">10</p>
+  <h2 id="t10">Day-to-day care</h2>
+  <p>Each stage brings different challenges. The guidance below holds for most families and should be adapted to the person and the stage of the disease.</p>
+  <h3 id="s-comunicacao">Communication</h3>
+  <ul>
+    <li>Speak face to face, calmly, in short sentences and with one idea at a time.</li>
+    <li>Prefer yes-or-no questions, or ones with two options, such as “Do you want the blue shirt or the green one?”.</li>
+    <li>Avoid arguing or correcting all the time. Acknowledge the feeling behind the words and gently change the subject.</li>
+    <li>Give time for the answer and don’t talk about the person as if they weren’t there.</li>
+    <li>Gestures, touch and facial expression keep communicating when words fail.</li>
+  </ul>
+  <h3 id="s-rotina-e-ambiente">Routine and environment</h3>
+  <ul>
+    <li>Keep regular times for meals, bathing, activities and sleep.</li>
+    <li>Keep a clock and calendar in sight and the house well lit, including at night.</li>
+    <li>Use signs or photos on doors, such as those of the bathroom and bedroom.</li>
+    <li>Offer simple activities the person enjoys: folding clothes, watering plants, looking at old photos, listening to the music of their youth.</li>
+    <li>Daylight and activity during the day help regulate sleep.</li>
+  </ul>
+  <h3 id="s-seguranca-em-casa">Safety at home</h3>
+  <ul class="checks">
+    <li>Remove loose rugs and cords from walkways and install grab bars in the bathroom.</li>
+    <li>Keep medicines, cleaning products, knives, tools and weapons locked away.</li>
+    <li>Use a gas shutoff valve or stove lock and control the temperature of the shower water.</li>
+    <li>Organize medicines in weekly pill boxes and supervise the doses.</li>
+    <li>Get a bracelet or card with name, diagnosis and contact number, and have a recent photo at hand in case the person gets lost.</li>
+    <li>Talk to the doctor about when to stop driving.</li>
+    <li>Watch out for scams by phone, online and in purchases.</li>
+  </ul>
+  <h3 id="s-alimentacao-e-saude-geral">Food and general health</h3>
+  <ul>
+    <li>Offer water often, because the sense of thirst decreases.</li>
+    <li>Coughing or choking while eating calls for an assessment by a speech-language pathologist.</li>
+    <li>Look for signs of pain the person can’t report, such as moaning, agitation or refusing to move.</li>
+    <li>Keep up to date with checks on blood pressure, diabetes, vision, hearing and teeth, as well as vaccines.</li>
+  </ul>
+  <h3 id="s-planejamento">Planning</h3>
+  <ul>
+    <li>While the person can still decide, talk about their wishes for the future and record them in a power of attorney, a will and advance directives, recognized by Brazil’s Federal Council of Medicine since 2012.</li>
+    <li>Gather documents, accounts, passwords and health information in one place.</li>
+    <li>See the section <a href="#direitos">Rights and services in Brazil</a> for guardianship, benefits and exemptions.</li>
+  </ul>
+  <h3 id="s-quem-cuida-tambem-precisa-de-cuidado">Caregivers need care too</h3>
+  <ul>
+    <li>Share the tasks with the family and accept help. Regular breaks are part of care.</li>
+    <li>Support groups, such as those of ABRAz (the Brazilian Alzheimer’s Association), help people exchange experiences and learn techniques.</li>
+    <li>Constant tiredness, irritability, insomnia, sadness and isolation are signs of overload. Seek professional help for yourself too.</li>
+  </ul>
+  <h3 id="s-fase-avancada">Advanced stage</h3>
+  <ul>
+    <li>Palliative care prioritizes comfort and dignity, with pain control, changes of position to prevent sores, mouth hygiene and safe eating.</li>
+    <li>Decisions about hospital stays, feeding tubes and other procedures should take the person’s values into account and be discussed with the health team.</li>
+  </ul>
+  <div class="callout warn">
+    <p class="label">Seek urgent care if there is</p>
+    <ul>
+      <li>confusion or drowsiness that comes on suddenly;</li>
+      <li>fever, shortness of breath or chest pain;</li>
+      <li>a fall with a blow to the head;</li>
+      <li>a seizure;</li>
+      <li>refusal of water and food for more than a day.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="direitos" aria-labelledby="t11">
+  <p class="sec-num">11</p>
+  <h2 id="t11">Rights and services in Brazil</h2>
+  <div class="callout warn">
+    <p class="label">Before making a request</p>
+    <p>Rules and amounts change. Confirm the requirements with INSS (Brazil’s social security agency), the federal tax authority (Receita Federal) or the Health Department. This guide is not legal advice.</p>
+  </div>
+  <ul class="ruled">
+    <li><h3 id="s-politica-nacional-de-cuidado-integral">National Policy for Comprehensive Care</h3><p>Law 14.878, of June 4, 2024, created the National Policy for Comprehensive Care for People with Alzheimer’s Disease and Other Dementias. It provides for joint action by health, social security, social assistance, human rights, education and innovation, through an action plan built with research institutions and civil society, with support for families. The law also amended the Organic Law of Social Assistance to provide for government support for the health of older people in need who live in long-term care facilities.</p></li>
+    <li><h3 id="s-atendimento-e-remedios-pelo-sus">Care and medicines through SUS</h3><p>Appointments at the UBS and with specialists, referral centers with multidisciplinary teams and the medicines in the clinical protocol through the state specialty-drug pharmacy. When indicated, the Melhor em Casa program offers home care.</p></li>
+    <li><h3 id="s-isencao-do-imposto-de-renda">Income tax exemption</h3><p>Retirement, survivor and military pensions of people with “mental alienation” are exempt from income tax (Law 7.713/1988, art. 6, XIV). Brazil’s Superior Court of Justice has ruled that Alzheimer’s gives the right to the exemption when the disease causes mental alienation. The request is made to the paying body, such as INSS, with a medical report. If it is denied, it is possible to go to court.</p></li>
+    <li><h3 id="s-acrescimo-de-25-na-aposentadoria">25% increase in retirement pension</h3><p>People who receive a permanent disability pension, formerly called disability retirement, and need permanent assistance from another person can request a 25% increase in the amount, even if it exceeds the INSS ceiling (Law 8.213/1991, art. 45). A medical examination by INSS is required. The increase ends on death and does not pass to the survivor pension.</p></li>
+    <li><h3 id="s-beneficios-por-incapacidade">Disability benefits</h3><p>Working-age people who become unable to work, as in young-onset cases, may be entitled to temporary disability benefit or permanent disability pension, after a medical examination by INSS.</p></li>
+    <li><h3 id="s-beneficio-de-prestacao-continuada-bpc">Continuous Cash Benefit (BPC)</h3><p>People aged 65 or over or with a disability, from low-income families, can receive one minimum wage a month without having contributed to INSS. They must be enrolled in Cadastro Único, the federal registry of low-income families.</p></li>
+    <li><h3 id="s-curatela-e-tomada-de-decisao-apoiada">Guardianship and supported decision-making</h3><p>When the person can no longer look after property and contracts, the family can ask a court for guardianship. Since the Statute of Persons with Disabilities (Law 13.146/2015), it covers only property and business matters. In the early stage there is supported decision-making, in which the person chooses trusted supporters. Those who cannot afford a lawyer can go to the Public Defender’s Office.</p></li>
+    <li><h3 id="s-protecao-contra-violencia-e-golpes">Protection against violence and scams</h3><p>Violence, abandonment, neglect or financial exploitation of older people can be reported in Brazil by calling 100, free of charge. The Statute of the Older Person (Law 10.741/2003) guarantees priority in service and other rights.</p></li>
+    <li><h3 id="s-associacoes-de-apoio">Support associations</h3><p>The Brazilian Alzheimer’s Association (ABRAz), founded in 1991, brings together relatives, caregivers and professionals and runs support groups in several states. It is part of the Brazilian Federation of Alzheimer’s Associations (Febraz), alongside APAZ, Instituto Alzheimer Brasil and Instituto Não Me Esqueças.</p></li>
+  </ul>
+  <div class="callout">
+    <p class="label">Documents that help</p>
+    <p>Up-to-date medical reports with the diagnosis and the disease code (ICD-10 G30 or F00), a description of the limitations in daily activities, test results and prescriptions. Keep copies of everything.</p>
+  </div>
+</section>
+
+<section id="pesquisa" aria-labelledby="t12">
+  <p class="sec-num">12</p>
+  <h2 id="t12">What’s new in research</h2>
+  <ul class="ruled">
+    <li><h3 id="s-diagnostico-pelo-sangue">Diagnosis from blood</h3><p>Tests that measure p-tau217 in blood are already approaching the accuracy of PET and cerebrospinal fluid in people with symptoms. At the Alzheimer’s Association’s 2026 international conference, in London, a study done in Sweden showed that family doctors, with the test result in hand, diagnosed the disease with almost the same accuracy as specialists. The trend is for diagnosis to become simpler and reach primary care sooner.</p></li>
+    <li><h3 id="s-anti-amiloides-de-nova-geracao">Next-generation anti-amyloid medicines</h3><p>Roche’s trontinemab was modified to cross more easily the barrier that protects the brain. It is in two phase 3 studies (TRONTIER 1 and 2) with people in the early stage, and in 2026 PrevenTRON was presented, which will test it in about 1,600 people aged 55 to 80 without symptoms but with biomarkers of the disease. In the United States, a version of lecanemab given under the skin was approved in 2025 for the maintenance phase.</p></li>
+    <li><h3 id="s-remedios-para-diabetes-e-obesidade">Diabetes and obesity medicines</h3><p>Semaglutide in tablet form was tested in 3,808 people in the early stage of the disease, in the evoke and evoke+ studies. The results, released in November 2025, showed no slowing of Alzheimer’s, despite improvement in some biomarkers, and the manufacturer ended the studies for this indication.</p></li>
+    <li><h3 id="s-prevencao">Prevention</h3><p>In July 2026, the WHO published the second edition of its guidelines for reducing the risk of cognitive decline and dementia. The document reinforces that up to 45% of the risk is linked to modifiable factors, recommends for the first time reducing exposure to air pollution and notes that hearing aids may help reduce the risk in some people.</p></li>
+    <li><h3 id="s-novas-frentes">New fronts</h3><p>Research is investigating medicines against tau and the role of the brain’s defense cells, sleep, blood vessels and the APOE ε4 gene. Many of these findings are still in laboratory or animal tests and take years to become treatments.</p></li>
+  </ul>
+  <div class="callout warn">
+    <p class="label">Beware of promises</p>
+    <p>Be wary of ads for cures, miracle supplements and treatments sold outside clinical studies. Results in mice do not automatically apply to people. To take part in research, talk to the specialist or consult the Brazilian Clinical Trials Registry (ReBEC) and ClinicalTrials.gov.</p>
+  </div>
+</section>
+
+<section id="mitos" aria-labelledby="t13">
+  <p class="sec-num">13</p>
+  <h2 id="t13">Myths and facts</h2>
+  <ul class="ruled myths">
+    <li><p class="mt"><span class="tagm m">Myth</span>Losing your memory is normal in old age.</p><p><span class="tagm f">Fact</span>Occasional forgetfulness is common, but memory loss that disrupts daily life is not part of normal aging.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>Alzheimer’s affects only memory.</p><p><span class="tagm f">Fact</span>The disease affects language, orientation, judgment, mood and behavior and, in the advanced stages, bodily functions such as walking and swallowing.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>It only happens to older people.</p><p><span class="tagm f">Fact</span>It is more common after age 65, but up to 9% of dementias begin before that age.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>If my father or mother had it, I will have it too.</p><p><span class="tagm f">Fact</span>Forms passed directly from parents to children are rare, less than 1% of cases. Most of the time, genetics raises the risk without determining the disease.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>Aluminum pans cause Alzheimer’s.</p><p><span class="tagm f">Fact</span>There is no consistent scientific evidence of this link.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>Supplements and vitamins prevent the disease.</p><p><span class="tagm f">Fact</span>No supplement has been proven effective to prevent or treat Alzheimer’s. Correcting a deficiency, such as vitamin B12 deficiency, is another matter and should be done with medical guidance.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>After the diagnosis, there is nothing to be done.</p><p><span class="tagm f">Fact</span>There is treatment for the symptoms, medicines that slow the early stage, support for the family and many kinds of care that improve quality of life.</p></li>
+    <li><p class="mt"><span class="tagm m">Myth</span>The blood test shows whether I will have Alzheimer’s in the future.</p><p><span class="tagm f">Fact</span>The test is indicated for people who already have symptoms and needs to be interpreted by a doctor together with the clinical assessment.</p></li>
+  </ul>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which two changes define the disease?","o":["Beta-amyloid plaques and tau tangles","Lack of blood and inflammation","Loss of calcium and iron"],"r":"The plaques sit between the neurons; the tangles, inside them.","i":"#cerebro"},{"p":"What is the strongest risk factor?","o":["Age","Sugar","Stress"],"r":"But close to 45% of cases are linked to factors that can be changed.","i":"#risco"},{"p":"Is there a single test that confirms it?","o":["No: it takes the interview, cognitive tests and exams together","Yes: the CT scan","Yes: the genetic test"],"r":"Tests also serve to rule out reversible causes.","i":"#diagnostico"},{"p":"What do the medicines available in SUS do?","o":["Relieve symptoms for a time","Cure if used early","Prevent the disease from starting"],"r":"Others slow the disease, only in the early stage.","i":"#tratamento"},{"p":"How should you ask a question of someone who has the disease?","o":["“Would you like coffee?”","“What would you like to drink: coffee, tea, juice or milk?”","“Don’t you remember you already had coffee?”"],"r":"Yes-or-no questions avoid frustration.","i":"#cuidados"},{"p":"Does having the APOE ε4 gene mean a person will have Alzheimer’s?","o":["No: it raises the risk without determining it","Yes: the disease is certain","No: the gene is unrelated"],"r":"Most cases combine genes, age and lifestyle.","i":"#causas"}]</script></div></section><!--/treino-->
+<section id="glossario" aria-labelledby="t14">
+  <p class="sec-num">14</p>
+  <h2 id="t14">Glossary</h2>
+  <dl class="gloss">
+    <div><dt>Acetylcholine</dt><dd>A chemical messenger linked to memory and attention, which decreases in Alzheimer’s.</dd></div>
+    <div><dt>Monoclonal antibody</dt><dd>A protein made in the laboratory to recognize a specific target, such as amyloid.</dd></div>
+    <div><dt>APOE ε4</dt><dd>A gene variant that raises the risk of Alzheimer’s and of adverse effects from anti-amyloid medicines.</dd></div>
+    <div><dt>ARIA</dt><dd>Changes seen on MRI, such as swelling or small bleeds, that can occur with anti-amyloid medicines.</dd></div>
+    <div><dt>Beta-amyloid</dt><dd>A protein fragment that builds up in plaques between the neurons.</dd></div>
+    <div><dt>Biomarker</dt><dd>A biological measure, in blood, cerebrospinal fluid or imaging, that indicates the presence of a disease.</dd></div>
+    <div><dt>MCI</dt><dd>Mild cognitive impairment: noticeable and measurable decline, without loss of independence.</dd></div>
+    <div><dt>Delirium</dt><dd>Confusion with sudden onset, usually caused by infection, medicine or dehydration. It is an emergency.</dd></div>
+    <div><dt>Dementia</dt><dd>A syndrome of decline in mental abilities that compromises daily life. Alzheimer’s is the most common cause.</dd></div>
+    <div><dt>Hippocampus</dt><dd>A brain structure essential for forming new memories and one of the first affected.</dd></div>
+    <div><dt>LME</dt><dd>The form used to request medicines from the Specialized Component of Pharmaceutical Services in SUS.</dd></div>
+    <div><dt>Cerebrospinal fluid</dt><dd>The fluid that surrounds the brain and spinal cord. It can be analyzed after a lumbar puncture.</dd></div>
+    <div><dt>PCDT</dt><dd>Clinical Protocol and Therapeutic Guidelines, the Ministry of Health document that defines diagnosis and treatment in SUS.</dd></div>
+    <div><dt>PET</dt><dd>An imaging test that uses a tracer to show amyloid or tau in the brain.</dd></div>
+    <div><dt>p-tau217</dt><dd>A modified form of the tau protein. In blood, it indicates the presence of amyloid plaques in the brain.</dd></div>
+    <div><dt>Cognitive reserve</dt><dd>The brain’s ability to compensate for damage, built through study, mental activity and social contact.</dd></div>
+    <div><dt>Tau</dt><dd>A protein that supports the internal structure of neurons and that, in Alzheimer’s, forms tangles.</dd></div>
+  </dl>
+</section>
+
+<section id="fontes" aria-labelledby="t15">
+  <p class="sec-num">15</p>
+  <h2 id="t15">Sources</h2>
+  <ol class="sources">
+    <li><a href="https://www.who.int/news-room/fact-sheets/detail/dementia">Dementia: key facts</a> <span class="src">World Health Organization</span></li>
+    <li><a href="https://www.paho.org/en/news/16-7-2026-new-who-guidelines-45-dementia-risk-could-be-prevented-or-delayed">New WHO guidelines: up to 45% of dementia risk could be prevented or delayed</a> <span class="src">PAHO/WHO, July 2026</span></li>
+    <li><a href="https://doi.org/10.1016/S0140-6736(24)01296-0">Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission</a> <span class="src">The Lancet, 2024</span></li>
+    <li><a href="https://legismap.com.br/conteudos/artigos-e-noticias/relatorio-nacional-sobre-a-demencia-estima-que-cerca-de-8-5-da-populacao-idosa-convive-com-a-doenca">Relatório Nacional sobre a Demência estima que cerca de 8,5% da população idosa convive com a doença</a> <span class="src">Ministry of Health, September 2024</span></li>
+    <li><a href="https://www12.senado.leg.br/noticias/arquivos/2024/06/07/pesquisa-cuidados-demencia.pdf">Relatório Nacional sobre a Demência no Brasil (ReNaDe): necessidades de cuidado e custos, sumário executivo</a> <span class="src">Ministry of Health</span></li>
+    <li><a href="https://www.gov.br/conitec/pt-br/midias/protocolos/pcdt-da-doenca-de-alzheimer">Protocolo Clínico e Diretrizes Terapêuticas da Doença de Alzheimer (Portaria Conjunta SAES/SCTIE nº 27/2025)</a> <span class="src">Conitec/Ministry of Health</span></li>
+    <li><a href="https://agenciabrasil.ebc.com.br/saude/noticia/2025-05/saude-amplia-tratamento-para-casos-graves-de-alzheimer-no-sus">Saúde amplia tratamento para casos graves de Alzheimer no SUS</a> <span class="src">Agência Brasil, May 2025</span></li>
+    <li><a href="https://agenciabrasil.ebc.com.br/saude/noticia/2025-04/anvisa-aprova-medicamento-para-retardar-avanco-do-alzheimer">Anvisa aprova medicamento para retardar avanço do Alzheimer</a> <span class="src">Agência Brasil, April 2025</span></li>
+    <li><a href="https://diariodopara.com.br/dr-responde/alzheimer-novo-medicamento-de-mais-de-r-5-mil-chega-ao-brasil/">Alzheimer: novo medicamento de mais de R$ 5 mil chega ao Brasil</a> <span class="src">Diário do Pará, 2025</span></li>
+    <li><a href="https://site.cff.org.br/noticia/Noticias-gerais/09/01/2026/anvisa-aprova-medicamento-inedito-para-tratamento-da-doenca-de-alzheimer">Anvisa aprova medicamento inédito para tratamento da doença de Alzheimer</a> <span class="src">Federal Council of Pharmacy, January 2026</span></li>
+    <li><a href="https://site.cff.org.br/noticia/Noticias-gerais/27/04/2026/medicamento-para-alzheimer-chega-ao-brasil-em-junho-com-foco-nas-fases-iniciais-da-doenca">Medicamento para Alzheimer chega ao Brasil em junho com foco nas fases iniciais da doença</a> <span class="src">Federal Council of Pharmacy, April 2026</span></li>
+    <li><a href="https://www.acessa.com/noticias/2026/06/332030-medicamento-para-alzheimer-inicial-comeca-a-ser-vendido-no-brasil.html">Medicamento para Alzheimer inicial começa a ser vendido no Brasil</a> <span class="src">Folhapress, June 2026</span></li>
+    <li><a href="https://www.fda.gov/news-events/press-announcements/fda-clears-first-blood-test-used-diagnosing-alzheimers-disease">FDA Clears First Blood Test Used in Diagnosing Alzheimer’s Disease</a> <span class="src">FDA, May 2025</span></li>
+    <li><a href="https://forbes.com.br/forbes-saude/2026/10/anvisa-registra-primeiro-exame-de-sangue-para-alzheimer-no-brasil/">Anvisa registra primeiro exame de sangue para Alzheimer no Brasil</a> <span class="src">Forbes Brasil, October 2026</span></li>
+    <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/L14878.htm">Lei nº 14.878, de 4 de junho de 2024</a> <span class="src">Presidency of the Republic of Brazil</span></li>
+    <li><a href="https://www.dizerodireito.com.br/2024/06/o-portador-de-alzheimer-possui-direito.html">O portador de Alzheimer possui direito à isenção do IRPF quando a doença resultar em alienação mental</a> <span class="src">Dizer o Direito, June 2024</span></li>
+    <li><a href="https://previdenciarista.com/blog/quais-doencas-dao-direito-ao-adicional-de-25-na-aposentadoria/">Quais doenças dão direito ao adicional de 25% na aposentadoria?</a> <span class="src">Previdenciarista</span></li>
+    <li><a href="https://www.alz.org/alzheimers-dementia/10_signs">10 Early Signs and Symptoms of Alzheimer’s and Dementia</a> <span class="src">Alzheimer’s Association</span></li>
+    <li><a href="https://aaic.alz.org/releases-2026/overview.asp">Research Advances from the 2026 Alzheimer’s Association International Conference</a> <span class="src">AAIC, July 2026</span></li>
+    <li><a href="https://www.alzheimer-europe.org/news/long-term-phase-ib/iia-data-and-prevention-trial-design-trontinemab-presented-aaic">Long-term Phase Ib/IIa data and prevention trial design for trontinemab</a> <span class="src">Alzheimer Europe, July 2026</span></li>
+    <li><a href="https://www.alzheimer-europe.org/news/results-evoke-and-evoke-trials-show-no-effect-oral-semaglutide-ad-progression">Results of EVOKE and EVOKE+ trials show no effect of oral semaglutide on AD progression</a> <span class="src">Alzheimer Europe, December 2025</span></li>
+    <li><a href="https://www.alzint.org/?p=1836">Brazilian Federation of Alzheimer’s Associations (Febraz)</a> <span class="src">Alzheimer’s Disease International</span></li>
+  </ol>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  <p>This guide is informational and does not replace a consultation with a health professional. Medicines, prices, benefit rules and deadlines change often. Always confirm with the doctor and the responsible agency.</p>
+  <p>Purple is the color used worldwide for Alzheimer’s awareness, and September 21 is World Alzheimer’s Day.</p>
+  <p>Updated November 22, 2026.</p>
+</footer>
+
+</div>
+<a class="to-top" href="#sumario" aria-label="Back to contents" title="Back to contents">↑</a>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/parar-de-fumar/" style="--c:#0b6c99;--t:#ffffff;--f:#bfe3f3"><b style="font-family:l-arc8">Quitting smoking</b><span>What to do when a craving hits and how to get free treatment in Brazil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="42" stroke-width="7"/><rect x="22" y="44" width="38" height="12"/><rect class="b" x="63" y="44" width="13" height="12"/><path class="c" d="M20.5 79.5L79.5 20.5" stroke-width="7"/></svg></a><a class="l" href="/biblioteca/hipnoterapia/" style="--c:#1b6f58;--t:#ffffff;--f:#d8d3f7"><b style="font-family:l-lit6">Hypnosis against cigarettes</b><span>What the research shows, how to choose a professional and a guided script. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M53 50L53.6 51L53.8 52.4L53.5 53.9L52.6 55.3L51.1 56.6L49.2 57.4L46.9 57.5L44.5 57L42.2 55.6L40.3 53.5L39 50.7L38.5 47.4L39 44L40.6 40.7L43.1 37.8L46.6 35.7L50.7 34.5L55.2 34.7L59.7 36.1L63.7 38.8L66.9 42.8L69 47.6L69.6 53.1L68.7 58.7L66.1 64L62 68.5L56.6 71.8L50.3 73.5L43.6 73.4L37 71.4L31.1 67.4L26.3 61.9L23.3 55L22.2 47.3L23.3 39.5L26.7 32.1L32.1 25.7L39.3 21.1L47.6 18.5L56.6 18.3L65.4 20.7L73.4 25.6L79.9 32.6L84.2 41.4L86 51.2L85 61.3L81.1 71L74.5 79.3L65.8 85.6L55.4 89.3L44.2 90L33.1 87.5L22.9 82" stroke-width="6"/><circle class="b" cx="50" cy="50" r="5"/></svg></a><a class="l" href="/biblioteca/corpo-humano/" style="--c:#f7c8d6;--t:#2b2340;--f:#c2255c"><b style="font-family:l-lit7">The human body</b><span>Each system, from cell to organ, with reference values and a glossary. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="44" stroke-width="3"/><circle cx="50" cy="20" r="8.5"/><path class="c" d="M12 42L42 34H58L88 42M50 36V60M46 58L28 88M54 58L72 88" stroke-width="8.5"/><rect x="41" y="32" width="18" height="30" rx="5"/><path class="b" d="M55 48C50 43 50 39 53 39C55 39 55 41 55 41C55 41 56 39 58 39C61 39 61 43 55 48z"/></svg></a><p><a href="/en/biblioteca/#saude">Body and health</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

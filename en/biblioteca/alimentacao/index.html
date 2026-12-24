@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Eating well</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+.fib{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha)}
+.fib label{font-size:15px;color:var(--tinta);display:block}
+.fib input{width:100%}
+.treino label.chk{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--tinta);padding:8px 0;border-bottom:1px solid var(--linha)}
+.treino label.chk input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.treino #f-lista,.treino #m-lista{margin-bottom:12px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Build your plate, read labels, cook, and handle hunger, haste and cravings."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/alimentacao/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/alimentacao/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/alimentacao/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/alimentacao/"><meta property="og:title" content="Eating well, without fad diets"><meta property="og:description" content="Build your plate, read labels, cook, and handle hunger, haste and cravings."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/alimentacao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-new6;src:url(/biblioteca/fontes/titulos/l-new6.woff2);font-display:swap}@font-face{font-family:l-schg8;src:url(/biblioteca/fontes/titulos/l-schg8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#0b7a72"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#saude">Health</a><a class="i" href="/biblioteca/alimentacao/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and practice</p>
+  <h1>Eating well</h1>
+  <p class="lead">How to eat well for the rest of your life without fad diets: what the evidence supports, how to build a plate, read labels, shop, cook and deal with hunger, rush and cravings.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How the body uses food</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#padrao"><span>03</span>The pattern the evidence supports</a></li>
+    <li><a href="#ultra"><span>04</span>Ultra-processed foods</a></li>
+    <li><a href="#prato"><span>05</span>Building the plate</a></li>
+    <li><a href="#proteina"><span>06</span>Protein</a></li>
+    <li><a href="#carbo"><span>07</span>Carbohydrates and fiber</a></li>
+    <li><a href="#gordura"><span>08</span>Fats</a></li>
+    <li><a href="#sal"><span>09</span>Salt, sugar and alcohol</a></li>
+    <li><a href="#bebidas"><span>10</span>Water, coffee and other drinks</a></li>
+    <li><a href="#rotulo"><span>11</span>Reading labels</a></li>
+    <li><a href="#cozinha"><span>12</span>Shopping, planning and cooking</a></li>
+    <li><a href="#fora"><span>13</span>Eating out and ordering in</a></li>
+    <li><a href="#fome"><span>14</span>Hunger, fullness and cravings</a></li>
+    <li><a href="#peso"><span>15</span>Body weight</a></li>
+    <li><a href="#horarios"><span>16</span>Meal times and fasting</a></li>
+    <li><a href="#suplementos"><span>17</span>Supplements</a></li>
+    <li><a href="#fases"><span>18</span>Stages of life and food choices</a></li>
+    <li><a href="#exercicios"><span>19</span>Exercises</a></li>
+    <li><a href="#ferramentas"><span>20</span>Three interactive tools</a></li>
+    <li><a href="#plano"><span>21</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>22</span>Levels</a></li>
+    <li><a href="#situacoes"><span>23</span>Real situations</a></li>
+    <li><a href="#erros"><span>24</span>Mistakes and myths</a></li>
+    <li><a href="#kit"><span>25</span>Pocket protocol</a></li>
+    <li><a href="#fontes"><span>26</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Real food is the foundation.</strong> Most of the plate should be food that still looks like what it was.</span></li><li><span><strong>The pattern matters more than the food.</strong> No single food saves or ruins a diet.</span></li><li><span><strong>Half the plate of vegetables,</strong> a quarter of protein, a quarter of rice, root vegetables or pasta.</span></li><li><span><strong>Swap the drink first.</strong> Liquid sugar is the worst form of sugar; water is the default drink.</span></li><li><span><strong>On the label, read the ingredients.</strong> They come in order of quantity, and in Brazil a magnifying-glass seal warns when there is excess.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#prato"><b>I want to build a good plate</b>The four-part method</a></li><li><a href="#rotulo"><b>I want to understand labels</b>Twenty seconds per product</a></li><li><a href="#cozinha"><b>I don’t know where to start cooking</b>Planning, shopping and batch cooking</a></li><li><a href="#fome"><b>I eat when I’m not hungry</b>Three kinds of urge and what solves each one</a></li><li><a href="#situacoes"><b>I don’t have time</b>Ways out for real life</a></li><li><a href="#erros"><b>I heard carbs make you fat</b>Common mistakes and myths</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Nutrition is a difficult science: it is almost impossible to control what thousands of people eat for decades, and most of the data come from observational studies. Even so, some conclusions show up so many times, by so many methods, that they can be trusted. They are few and not very exciting.</p>
+<ul>
+  <li><strong>What is missing weighs as much as what is in excess.</strong> An analysis of 195 countries attributed 11 million deaths in 2017 to dietary factors. The three biggest were excess sodium, too few whole grains and too little fruit, ahead of red meat, sugary drinks and trans fat.</li>
+  <li><strong>Ultra-processed foods make people eat more.</strong> In an experiment with 20 adults living in a research ward, who ate as much as they wanted, the ultra-processed diet led to 508 kcal more per day than the real-food diet, with the meals offered matched for calories, sugar, fat, salt and fiber. In two weeks, they gained about 0.9 kg (2 lb) on one and lost the same on the other.</li>
+  <li><strong>A whole eating pattern has been tested in a clinical trial.</strong> In the Spanish PREDIMED study, with 7,447 high-risk people, the Mediterranean diet with extra-virgin olive oil or nuts reduced heart attacks, strokes and cardiovascular deaths by about 30% compared with advice to cut down on fat.</li>
+  <li><strong>Fiber is the most underrated nutrient.</strong> A synthesis of 185 cohort studies and 58 trials found 15 to 30% lower mortality and heart disease in those who ate the most fiber, with the greatest benefit between 25 and 29 g per day.</li>
+  <li><strong>The war between low fat and low carb ended in a draw.</strong> In 609 adults followed for a year, the loss was 5.3 kg in one group and 6.0 kg in the other, with no significant difference. Both groups were advised to eat quality food.</li>
+</ul>
+<div class="nota"><strong>How to read these numbers.</strong> The experiment with ultra-processed foods lasted a month and had 20 people. PREDIMED had randomization flaws and was reanalyzed in 2018, with a similar result. The fiber data and the global estimates are observational. The direction is solid; the exact sizes are not.</div>
+<div class="nota"><strong>What this manual delivers:</strong> a way of eating, not a diet. It gives no calorie targets or prescribed menus, and it does not replace a dietitian or doctor. People with diabetes, kidney disease, celiac disease or allergies, or who are pregnant, breastfeeding or under treatment, need individual guidance. If your relationship with food involves intense guilt, rigid restriction, bingeing or compensation, the way forward is specialized professional help, not more rules.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-corpo-usa-a-comida"><span class="n">01</span>How the body uses food</h2>
+<h3 id="s-os-tres-macronutrientes">The three macronutrients</h3>
+<div class="rolar"><table>
+<tr><th>Nutrient</th><th>Main role</th><th>Energy</th><th>Good-quality sources</th></tr>
+<tr><td>Carbohydrate</td><td>Fast fuel, especially for the brain and intense effort</td><td>4 kcal per gram</td><td>Beans, rice, oats, root vegetables, fruit, whole-grain breads</td></tr>
+<tr><td>Protein</td><td>Building and repair: muscle, enzymes, antibodies</td><td>4 kcal per gram</td><td>Beans, lentils, eggs, fish, poultry, meat, dairy, tofu</td></tr>
+<tr><td>Fat</td><td>Storage, hormones, membranes, vitamin absorption</td><td>9 kcal per gram</td><td>Olive oil, nuts, avocado, fish, seeds</td></tr>
+</table></div>
+<p>Alcohol provides 7 kcal per gram and no useful function. Fiber is a carbohydrate the body does not digest; the gut bacteria are the ones that use it.</p>
+<h3 id="s-micronutrientes">Micronutrients</h3>
+<p>Vitamins and minerals are needed in small amounts and come in different packages: dark leafy greens, colorful vegetables, fruit, beans, nuts, dairy, eggs, fish. Variety solves almost everything. The most common shortfalls in adults are iron (especially in women of childbearing age), vitamin B12 (in people who don’t eat animal foods and in older people), vitamin D (little sun exposure) and calcium.</p>
+<h3 id="s-o-que-faz-um-alimento-saciar">What makes a food filling</h3>
+<ul>
+  <li><strong>Protein.</strong> It is the most filling macronutrient per calorie.</li>
+  <li><strong>Fiber and water.</strong> They add volume and slow the emptying of the stomach.</li>
+  <li><strong>Energy density.</strong> A plate of beans, rice, vegetables and chicken takes up a lot of space with moderate energy. A package of sandwich cookies packs the same energy into a few bites.</li>
+  <li><strong>Texture and speed.</strong> Food that requires chewing is eaten more slowly, and fullness signals take about 15 to 20 minutes to arrive. In the ultra-processed experiment, people ate faster.</li>
+  <li><strong>Liquids with calories are not very filling.</strong> Juice and soda go in without hunger dropping in the same proportion.</li>
+</ul>
+<h3 id="s-alimento-nao-e-a-soma-dos-nutrientes">Food is not the sum of its nutrients</h3>
+<p>The same amount of sugar, fat and fiber has different effects in a whole fruit and in a product assembled from the same components. The structure of the food matters. That is why this manual talks about food and patterns, and little about isolated nutrients.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Real food as the foundation.</strong> Most of what you eat should be food that still looks like what it was: grain, vegetable, fruit, egg, meat, milk.</li>
+  <li><strong>Plants on most of the plate.</strong> Beans, greens, vegetables, fruit, grains and nuts every day.</li>
+  <li><strong>Protein at every meal.</strong> It fills you up, preserves muscle and steadies hunger.</li>
+  <li><strong>Pattern beats single foods.</strong> No food saves or destroys a diet. What counts is what you eat at most meals.</li>
+  <li><strong>Environment beats willpower.</strong> What is in the house gets eaten. Decide at the store, on a full stomach.</li>
+  <li><strong>Regularity with flexibility.</strong> A predictable routine on most days, with room for parties, travel and pleasure without guilt.</li>
+  <li><strong>A change you would keep for ten years.</strong> If you can’t keep it up, the result disappears along with the diet.</li>
+</ol>
+</section>
+
+<section id="padrao">
+<h2 id="s-03-o-padrao-que-a-evidencia-apoia"><span class="n">03</span>The pattern the evidence supports</h2>
+<p>Diets with different names (Mediterranean, DASH, traditional Japanese, Brazil’s official food guide) arrive at the same design when compared by what they have in common.</p>
+<div class="rolar"><table>
+<tr><th>Eat more</th><th>Eat in moderation</th><th>Eat little</th></tr>
+<tr><td>Varied greens and vegetables</td><td>Eggs, poultry, dairy</td><td>Cold cuts and processed meats</td></tr>
+<tr><td>Whole fruit</td><td>Red meat</td><td>Sugary drinks</td></tr>
+<tr><td>Beans, lentils, chickpeas</td><td>White rice, refined breads and pasta</td><td>Cookies, salty snacks, industrial sweets</td></tr>
+<tr><td>Whole grains and root vegetables</td><td>Cheeses</td><td>Frequent fried food</td></tr>
+<tr><td>Nuts and seeds</td><td>Added salt and sugar</td><td>Alcohol</td></tr>
+<tr><td>Olive oil and vegetable oils; fish</td><td></td><td></td></tr>
+</table></div>
+<h3 id="s-a-regra-de-ouro-do-guia-alimentar-brasileiro">The golden rule of Brazil’s food guide</h3>
+<p>Always prefer natural or minimally processed foods and home-style cooking to ultra-processed foods. The Ministry of Health’s Dietary Guidelines, from 2014, are an international reference and organize the recommendations by degree of processing, not by nutrients.</p>
+<h3 id="s-o-prato-brasileiro-ja-e-um-bom-padrao">The Brazilian plate is already a good pattern</h3>
+<p>Rice, beans, a piece of meat or an egg, salad and a fruit make a complete meal: good-quality protein from combining a grain and a legume, fiber, iron, few ultra-processed foods and low cost. The recent Brazilian problem is swapping that meal for ready-made products.</p>
+<h3 id="s-o-que-o-padrao-mediterraneo-acrescenta">What the Mediterranean pattern adds</h3>
+<ul>
+  <li>Extra-virgin olive oil as the main fat.</li>
+  <li>A handful of nuts a day (in PREDIMED, about 30 g).</li>
+  <li>Fish two or more times a week.</li>
+  <li>Legumes several times a week; in Brazil, this is already daily.</li>
+  <li>Meals at the table, with other people.</li>
+</ul>
+</section>
+
+<section id="ultra">
+<h2 id="s-04-ultraprocessados"><span class="n">04</span>Ultra-processed foods</h2>
+<h3 id="s-a-classificacao-nova">The NOVA classification</h3>
+<div class="rolar"><table>
+<tr><th>Group</th><th>What it is</th><th>Examples</th></tr>
+<tr><td>1 · Natural or minimally processed</td><td>Food that is cleaned, dried, ground, frozen or pasteurized, with nothing added</td><td>Fruit, vegetables, rice, beans, eggs, fresh meat, milk, nuts, coffee</td></tr>
+<tr><td>2 · Culinary ingredients</td><td>Extracted from foods, used for cooking</td><td>Oil, olive oil, butter, salt, sugar</td></tr>
+<tr><td>3 · Processed</td><td>Group 1 with salt, sugar or oil; few ingredients</td><td>Bakery bread, cheeses, preserves, canned sardines</td></tr>
+<tr><td>4 · Ultra-processed</td><td>Industrial formulations with substances not used at home</td><td>Soda, sandwich cookies, salty snacks, cold cuts and sausages, instant noodles, nuggets, sugary cereal, sweetened dairy drinks</td></tr>
+</table></div>
+<h3 id="s-como-reconhecer-no-mercado">How to recognize them at the store</h3>
+<ul>
+  <li>A long ingredient list.</li>
+  <li>Names you don’t have in your kitchen: glucose syrup, hydrogenated vegetable fat, protein isolate, maltodextrin, modified starch.</li>
+  <li>Cosmetic additives: flavoring, coloring, emulsifier, flavor enhancer, sweetener.</li>
+  <li>Promises on the front of the package: “fit”, “zero”, “rich in”, “source of”.</li>
+</ul>
+<h3 id="s-o-que-a-evidencia-diz">What the evidence says</h3>
+<p>A review of 45 meta-analyses, with about 10 million participants, found an association between higher consumption of ultra-processed foods and 32 bad outcomes, among them cardiovascular death, type 2 diabetes, obesity, anxiety and depression. Almost all of it is observational, and the quality of the evidence was rated low for several outcomes. The inpatient clinical trial shows a plausible mechanism: people eat more, and faster.</p>
+<h3 id="s-postura-pratica">A practical stance</h3>
+<ul>
+  <li><strong>They are not all the same.</strong> Packaged whole-grain bread and sweetened yogurt don’t compare to soda and salty snacks. First cut the ones that come in every day in large amounts.</li>
+  <li><strong>Swap, don’t ban.</strong> For each frequent ultra-processed food, find the equivalent in group 1 or 3.</li>
+  <li><strong>This guide’s reference:</strong> ultra-processed foods on at most one occasion a day to start with; later, a few a week.</li>
+</ul>
+<div class="rolar"><table>
+<tr><th>Instead of</th><th>Use</th></tr>
+<tr><td>Sugary cereal</td><td>Oats with fruit and nuts</td></tr>
+<tr><td>Flavored yogurt</td><td>Plain yogurt with chopped fruit</td></tr>
+<tr><td>Boxed juice or soda</td><td>Water, sparkling water with lime, whole fruit</td></tr>
+<tr><td>Sandwich cookies</td><td>Fruit with peanut butter, bread with cheese</td></tr>
+<tr><td>Instant noodles</td><td>Regular pasta with egg and vegetables, ready in ten minutes</td></tr>
+<tr><td>Ham, turkey breast slices</td><td>Shredded chicken, egg, tuna, cheese</td></tr>
+<tr><td>Bouillon cubes or seasoning packets</td><td>Garlic, onion, herbs, lime, pepper</td></tr>
+<tr><td>Cereal bar</td><td>Banana, nuts, boiled egg</td></tr>
+</table></div>
+</section>
+
+<section id="prato">
+<h2 id="s-05-montar-o-prato"><span class="n">05</span>Building the plate</h2>
+<h3 id="s-o-metodo-das-quatro-partes">The four-part method</h3>
+<ul>
+  <li><strong>Half the plate:</strong> greens and vegetables, raw and cooked, of at least two colors.</li>
+  <li><strong>One quarter:</strong> protein (beans count here and also in the next quarter).</li>
+  <li><strong>One quarter:</strong> quality carbohydrate (rice, preferably with beans; potato, cassava, pasta, corn).</li>
+  <li><strong>A drizzle of good fat:</strong> olive oil on the salad or in the cooking.</li>
+</ul>
+<p>Fruit for dessert and water to drink. People who train hard or do physical work increase the carbohydrate quarter; the vegetable half stays.</p>
+<h3 id="s-medidas-com-a-mao">Measuring with your hand</h3>
+<div class="rolar"><table>
+<tr><th>Group</th><th>One serving</th></tr>
+<tr><td>Protein</td><td>The palm of the hand, without the fingers</td></tr>
+<tr><td>Cooked carbohydrate</td><td>A closed fist or one cupped hand</td></tr>
+<tr><td>Vegetables</td><td>Two fists or more</td></tr>
+<tr><td>Fat (oil, butter, nut butter)</td><td>The tip of the thumb</td></tr>
+<tr><td>Nuts</td><td>A small handful</td></tr>
+</table></div>
+<p>The hand matches the size of the body and does away with the scale. It is an estimate, not an exact measure.</p>
+<h3 id="s-as-refeicoes-do-dia">The meals of the day</h3>
+<div class="rolar"><table>
+<tr><th>Meal</th><th>Structure</th><th>Examples</th></tr>
+<tr><td>Breakfast</td><td>Protein + carbohydrate with fiber + fruit</td><td>Scrambled eggs, whole-grain bread and papaya; plain yogurt, oats and banana; Brazilian corn couscous with egg; tapioca crepe with cheese and fruit</td></tr>
+<tr><td>Lunch and dinner</td><td>Four-part method</td><td>Rice, beans, chicken and salad; fish, potato and vegetables; vegetable omelet with rice; pasta with tomato sauce, ground beef and salad</td></tr>
+<tr><td>Snack (if you are hungry)</td><td>Fruit + protein or good fat</td><td>Apple with nuts; plain yogurt; bread with egg; banana with peanut butter</td></tr>
+</table></div>
+<p>These are examples of structure, not a menu. The number of meals depends on your hunger and your routine.</p>
+</section>
+
+<section id="proteina">
+<h2 id="s-06-proteinas"><span class="n">06</span>Protein</h2>
+<ul>
+  <li><strong>How much.</strong> The minimum recommendation for adults is 0.8 g per kilogram of body weight per day. Older people and those who do strength training benefit from more, generally between 1.0 and 1.6 g per kilogram. In strength training trials, going beyond about 1.6 g brought no additional gain.</li>
+  <li><strong>How.</strong> A palm-sized portion at each main meal is enough for most people. Spreading it through the day works better than concentrating it at dinner.</li>
+  <li><strong>Breakfast</strong> tends to be the meal poorest in protein. Egg, plain yogurt, cheese or milk fixes that.</li>
+</ul>
+<h3 id="s-fontes-e-o-que-vem-junto">Sources and what comes with them</h3>
+<div class="rolar"><table>
+<tr><th>Source</th><th>Advantages</th><th>Watch for</th></tr>
+<tr><td>Beans, lentils, chickpeas</td><td>Fiber, iron, cheap; associated with lower cardiovascular risk</td><td>Combining with a grain over the day completes the amino acids</td></tr>
+<tr><td>Eggs</td><td>Complete, cheap, versatile</td><td>One a day fits the diet of most healthy people</td></tr>
+<tr><td>Fish</td><td>Omega-3 fats in oily fish (sardines, mackerel, salmon)</td><td>Canned sardines are a cheap, good option</td></tr>
+<tr><td>Poultry</td><td>Lean</td><td>Industrial breaded products are ultra-processed</td></tr>
+<tr><td>Red meat</td><td>Well-absorbed iron and B12</td><td>High consumption is associated with a higher risk of bowel cancer; a few times a week, not every day</td></tr>
+<tr><td>Processed meats (hot dogs, sausage, ham, bacon)</td><td>Convenient</td><td>Classified by the WHO’s cancer agency as a cause of colorectal cancer; keep for occasions</td></tr>
+<tr><td>Dairy</td><td>Calcium and protein</td><td>Prefer those without added sugar</td></tr>
+<tr><td>Tofu, tempeh, soy</td><td>Complete plant protein</td><td>Safe in usual food amounts</td></tr>
+</table></div>
+</section>
+
+<section id="carbo">
+<h2 id="s-07-carboidratos-e-fibras"><span class="n">07</span>Carbohydrates and fiber</h2>
+<p>What matters in carbohydrates is quality. Lentils and soda are both “carbs” and do opposite things in the body.</p>
+<h3 id="s-tres-perguntas-para-avaliar-um-carboidrato">Three questions to judge a carbohydrate</h3>
+<ol>
+  <li><strong>Did it come with fiber?</strong> Whole-grain, with skin, legume.</li>
+  <li><strong>Is it whole or ground?</strong> Whole grains and whole fruit are digested more slowly than flour and juice.</li>
+  <li><strong>Is it liquid?</strong> Sugar in drinks is the worst form.</li>
+</ol>
+<h3 id="s-fibra-a-meta-que-quase-ninguem-atinge">Fiber: the target almost no one reaches</h3>
+<p>The reference is 25 to 30 g per day. The WHO recommends at least 25 g for adults, plus 400 g of fruit and vegetables.</p>
+<div class="rolar"><table>
+<tr><th>Food</th><th>Serving</th><th>Approximate fiber</th></tr>
+<tr><td>Cooked beans</td><td>1 full ladle</td><td>7 to 8 g</td></tr>
+<tr><td>Cooked lentils or chickpeas</td><td>1 ladle</td><td>6 to 8 g</td></tr>
+<tr><td>Rolled oats</td><td>3 tablespoons</td><td>3 g</td></tr>
+<tr><td>True whole-grain bread</td><td>2 slices</td><td>4 g</td></tr>
+<tr><td>Cooked brown rice</td><td>4 tablespoons</td><td>2 to 3 g</td></tr>
+<tr><td>Cooked white rice</td><td>4 tablespoons</td><td>1 to 2 g</td></tr>
+<tr><td>Apple or pear with skin</td><td>1 piece</td><td>3 to 4 g</td></tr>
+<tr><td>Banana, orange</td><td>1 piece</td><td>2 to 3 g</td></tr>
+<tr><td>Papaya, mango</td><td>1 large slice</td><td>2 to 3 g</td></tr>
+<tr><td>Cooked broccoli, carrot, pumpkin</td><td>1 saucer</td><td>3 g</td></tr>
+<tr><td>Leafy salad</td><td>1 dessert plate</td><td>1 to 2 g</td></tr>
+<tr><td>Avocado</td><td>half a small one</td><td>5 to 6 g</td></tr>
+<tr><td>Chia or flaxseed</td><td>1 tablespoon</td><td>3 to 4 g</td></tr>
+<tr><td>Nuts, peanuts</td><td>1 handful</td><td>2 to 3 g</td></tr>
+</table></div>
+<p>Approximate values from food composition tables; they vary with variety and preparation.</p>
+<ul>
+  <li><strong>The shortest path:</strong> beans twice a day, three pieces of fruit, vegetables at lunch and dinner. That already gets close to 25 g.</li>
+  <li><strong>Increase gradually</strong> and drink water. Going up all at once causes gas and discomfort.</li>
+  <li><strong>“Whole grain” on the label:</strong> check whether whole-grain flour is the first ingredient.</li>
+</ul>
+<h3 id="s-baixo-carboidrato-funciona">Does low carb work?</h3>
+<p>It works for some people, as well as other strategies do. One-year trials show no consistent advantage in weight. People who cut carbs need to keep greens, vegetables, nuts and some legumes so as not to go without fiber, and should monitor cholesterol, which rises in some people. People who take medicine for diabetes or blood pressure should do it only with medical supervision.</p>
+</section>
+
+<section id="gordura">
+<h2 id="s-08-gorduras"><span class="n">08</span>Fats</h2>
+<p>Type matters more than amount. PREDIMED tested a diet rich in fat from olive oil and nuts, and it did better than the advice to eat little fat.</p>
+<div class="rolar"><table>
+<tr><th>Type</th><th>Where it is</th><th>Effect</th><th>What to do</th></tr>
+<tr><td>Unsaturated</td><td>Olive oil, vegetable oils, avocado, nuts, seeds, fish</td><td>Lower LDL cholesterol when they replace saturated fats</td><td>Main everyday fat</td></tr>
+<tr><td>Omega-3</td><td>Sardines, mackerel, salmon, flaxseed, chia, walnuts</td><td>Cardiovascular benefit associated with eating fish</td><td>Oily fish twice a week</td></tr>
+<tr><td>Saturated</td><td>Fatty meats, butter, cheeses, cream, coconut oil, palm oil</td><td>Raise LDL</td><td>Moderate; the WHO suggests less than 10% of the day’s energy</td></tr>
+<tr><td>Industrial trans fats</td><td>Partially hydrogenated fat</td><td>Raise cardiovascular risk with no benefit</td><td>Avoid; their use has been restricted in Brazil</td></tr>
+</table></div>
+<h3 id="s-duvidas-frequentes">Frequent questions</h3>
+<ul>
+  <li><strong>Coconut oil.</strong> It is saturated fat and raises LDL. There is no evidence that it causes weight loss or protects the heart. Use it for the flavor, if you like it, not as a health food.</li>
+  <li><strong>Butter or margarine.</strong> Butter is saturated; today’s margarines have no trans fat but are ultra-processed. For everyday use, olive oil. On bread, a small amount of either.</li>
+  <li><strong>Soybean, canola and sunflower oils.</strong> They are sources of unsaturated fat, and trials that replaced saturated fat with them show fewer cardiac events. The popular alarm about “seed oils” has no support in human studies.</li>
+  <li><strong>Frying.</strong> The problem is frequency and oil reused many times. Bake, grill, sauté and boil day to day; fry now and then.</li>
+  <li><strong>Eggs and cholesterol.</strong> For most people, cholesterol in food has little effect on blood cholesterol. Saturated fat weighs more.</li>
+</ul>
+</section>
+
+<section id="sal">
+<h2 id="s-09-sal-acucar-e-alcool"><span class="n">09</span>Salt, sugar and alcohol</h2>
+<h3 id="s-sal">Salt</h3>
+<ul>
+  <li>The WHO recommends less than 5 g of salt per day, which equals less than 2 g of sodium: one level teaspoon, counting what already comes in food.</li>
+  <li>A national survey with urine testing estimated average Brazilian intake at 9.34 g per day; only 2.4% were below 5 g.</li>
+  <li><strong>Conversion:</strong> sodium in milligrams × 2.5 ÷ 1,000 = salt in grams.</li>
+  <li><strong>Where it is:</strong> in salt used in the pan and on the plate, in ready-made seasonings, cold cuts, cheeses, breads, sauces, canned foods, salty snacks and instant noodles.</li>
+  <li><strong>How to cut down:</strong> take the salt shaker off the table, swap ready-made seasoning for garlic, onion, herbs and lime, drain and rinse canned foods, compare sodium per 100 g between brands. Your taste adjusts in a few weeks.</li>
+  <li><strong>Potassium helps:</strong> fruit, greens, beans and potatoes. Reduced-sodium salt is an option for many people, but not for those with kidney disease or taking certain blood pressure medicines; ask the doctor.</li>
+</ul>
+<h3 id="s-acucar">Sugar</h3>
+<ul>
+  <li>The WHO recommends keeping free sugars below 10% of the day’s energy, with additional benefit below 5%. For a reference adult, 10% equals about 50 g.</li>
+  <li><strong>Free sugar</strong> is added sugar plus the sugar in honey, syrups and juices. The sugar in whole fruit and milk does not count.</li>
+  <li><strong>A can of soda</strong> has about 35 g, almost the day’s limit.</li>
+  <li><strong>Fruit juice</strong>, even natural, concentrates the sugar and loses the structure of the fruit. Treat it as an occasional dessert and eat the fruit.</li>
+  <li><strong>Honey, brown sugar, demerara and coconut sugar</strong> are sugar. The nutritional difference is irrelevant in the amounts used.</li>
+  <li><strong>Sweeteners.</strong> They help people get off regular soda in the short term. In 2023, the WHO advised against using them for weight control, for lack of long-term benefit. The final goal is to get your taste used to less sweetness.</li>
+</ul>
+<h3 id="s-alcool">Alcohol</h3>
+<ul>
+  <li>The WHO’s current position is that there is no level of consumption proven to be safe: the risk of several types of cancer starts to rise with the first drinks.</li>
+  <li>The idea that a glass of wine protects the heart has lost strength: the studies behind it mixed healthy abstainers with sick ex-drinkers.</li>
+  <li>Less is better. For those who drink: alcohol-free days during the week, a limit set before going out, water in between, never on an empty stomach.</li>
+  <li>Alcohol worsens sleep, reduces recovery from training and loosens the brakes on eating.</li>
+</ul>
+</section>
+
+<section id="bebidas">
+<h2 id="s-10-agua-cafe-e-outras-bebidas"><span class="n">10</span>Water, coffee and other drinks</h2>
+<ul>
+  <li><strong>Water is the default drink.</strong> There is no magic number of liters. Go by thirst and by the color of your urine: light yellow indicates good hydration. Heat, exercise, fever and breastfeeding increase the need.</li>
+  <li><strong>Older people</strong> feel less thirst and need reminders.</li>
+  <li><strong>Coffee.</strong> In observational studies, three to four cups a day are associated with a lower risk of several diseases. For healthy adults, up to about 400 mg of caffeine a day is considered safe; pregnant women should stay well below that. Avoid it after early afternoon so it doesn’t disturb your sleep, and phase out the sugar gradually.</li>
+  <li><strong>Unsweetened teas</strong> count as hydration.</li>
+  <li><strong>Milk</strong> is a food, not a drink to quench thirst.</li>
+  <li><strong>Sodas, sweetened juices and energy drinks:</strong> this is the cut with the biggest payoff in the whole diet.</li>
+  <li><strong>Coconut water and sports drinks</strong> are useful in long efforts with a lot of sweat. In everyday life, they are liquid sugar.</li>
+</ul>
+</section>
+
+<section id="rotulo">
+<h2 id="s-11-ler-rotulos"><span class="n">11</span>Reading labels</h2>
+<h3 id="s-em-20-segundos">In 20 seconds</h3>
+<ol>
+  <li><strong>Ingredient list first.</strong> It comes in descending order of quantity. If sugar, refined flour or fat appears in the first three places, you already know what the product is.</li>
+  <li><strong>Magnifying glass on the front.</strong> Since 2022, Anvisa, Brazil’s health regulator, has required the “high in” seal, with a magnifying glass, when the product goes over the limits in the table below.</li>
+  <li><strong>The 100 g or 100 ml column.</strong> It is the only one that lets you compare brands. The declared serving is usually smaller than what people eat.</li>
+  <li><strong>Ignore the front of the package.</strong> It is advertising.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>“High in” seal</th><th>Solids, per 100 g</th><th>Liquids, per 100 ml</th></tr>
+<tr><td>Added sugar</td><td>15 g or more</td><td>7.5 g or more</td></tr>
+<tr><td>Saturated fat</td><td>6 g or more</td><td>3 g or more</td></tr>
+<tr><td>Sodium</td><td>600 mg or more</td><td>300 mg or more</td></tr>
+</table></div>
+<div class="nota"><strong>What the magnifying glass doesn’t say.</strong> A product without the seal can be ultra-processed and full of sweeteners and additives. A cheese or an olive oil can have high numbers and be part of a good diet. The seal is a concentration alert, not a verdict.</div>
+<h3 id="s-nomes-do-acucar">Names for sugar</h3>
+<p>Sucrose, glucose, fructose, dextrose, maltose, maltodextrin, glucose syrup, corn syrup, invert sugar, molasses, nectar, concentrated fruit juice.</p>
+<h3 id="s-alegacoes-comuns">Common claims</h3>
+<div class="rolar"><table>
+<tr><th>It says</th><th>It means</th></tr>
+<tr><td>“Zero sugar”</td><td>No added sugar; generally has sweetener</td></tr>
+<tr><td>“Light”</td><td>At least 25% less of some component than the original; it may have more of another</td></tr>
+<tr><td>“Whole grain”</td><td>Check where whole-grain flour is on the list</td></tr>
+<tr><td>“Gluten-free”, “lactose-free”</td><td>Relevant for people with celiac disease or intolerance; it doesn’t make the product healthier</td></tr>
+<tr><td>“Rich in protein”</td><td>Often a sweet with added protein isolate</td></tr>
+<tr><td>“Natural”, “homemade”, “artisanal”</td><td>No strict legal definition</td></tr>
+</table></div>
+</section>
+
+<section id="cozinha">
+<h2 id="s-12-comprar-planejar-e-cozinhar"><span class="n">12</span>Shopping, planning and cooking</h2>
+<p>People who don’t cook depend on what industry and delivery apps offer. Cooking the basics is the skill that changes a diet the most.</p>
+<h3 id="s-planejamento-de-15-minutos-por-semana">15 minutes of planning a week</h3>
+<ol>
+  <li>Choose two or three proteins, two grains or root vegetables and four to six vegetables for the week.</li>
+  <li>Make the list from that and from what is missing in the pantry.</li>
+  <li>Go to the store fed, with the list.</li>
+</ol>
+<h3 id="s-despensa-de-base">Basic pantry</h3>
+<ul>
+  <li><strong>Dry goods:</strong> rice, beans, lentils, oats, pasta, cassava or corn flour, nuts, peanuts.</li>
+  <li><strong>Simple canned goods:</strong> sardines, tuna, peeled tomatoes, chickpeas, corn.</li>
+  <li><strong>Fridge:</strong> eggs, plain yogurt, cheese, greens, vegetables, fruit.</li>
+  <li><strong>Freezer:</strong> frozen vegetables without seasoning, portioned chicken and fish, cooked beans in containers, sliced bread.</li>
+  <li><strong>Seasonings:</strong> garlic, onion, lime, vinegar, olive oil, herbs, pepper, cumin, paprika.</li>
+</ul>
+<p>Frozen vegetables and canned legumes are minimally processed and solve the lack of time.</p>
+<h3 id="s-preparo-em-lote">Batch cooking</h3>
+<p>One to two hours a week cover most meals.</p>
+<ol>
+  <li>Cook a big pot of beans and freeze it in portions.</li>
+  <li>Roast one tray of vegetables and one of chicken or another protein.</li>
+  <li>Cook rice for three days.</li>
+  <li>Wash and dry the greens; store in a container with paper.</li>
+  <li>Boil half a dozen eggs.</li>
+</ol>
+<h3 id="s-dez-preparacoes-que-resolvem-a-vida">Ten dishes that solve daily life</h3>
+<p>Rice; pressure-cooked beans; eggs three ways; grilled or roasted chicken; sautéed ground beef; roasted vegetables; greens sautéed with garlic; tomato sauce; vegetable soup with legumes; salad with olive oil and lime dressing. With these you can put together dozens of combinations.</p>
+<h3 id="s-refeicoes-de-dez-minutos">Ten-minute meals</h3>
+<ul>
+  <li>Vegetable omelet with bread.</li>
+  <li>Rice and beans already cooked, fried egg and tomato.</li>
+  <li>Pasta with sardines, garlic and tomato.</li>
+  <li>Brazilian corn couscous with egg and cheese.</li>
+  <li>Shredded chicken sandwich with salad.</li>
+  <li>Frozen vegetables sautéed with egg or tofu and rice.</li>
+</ul>
+<h3 id="s-custo">Cost</h3>
+<p>Rice, beans, eggs, seasonal fruit and vegetables, sardines and chicken cost less per meal than most ultra-processed foods and app orders. Street markets near closing time and discount produce stores bring it down even more.</p>
+<h3 id="s-seguranca-dos-alimentos">Food safety</h3>
+<ul>
+  <li>Leftovers in the fridge within two hours; eat within three to four days.</li>
+  <li>Thaw in the fridge, not in the sink.</li>
+  <li>Separate cutting boards and utensils for raw meat and ready-to-eat foods.</li>
+  <li>Poultry and ground meat always cooked through.</li>
+</ul>
+</section>
+
+<section id="fora">
+<h2 id="s-13-comer-fora-e-pedir-comida"><span class="n">13</span>Eating out and ordering in</h2>
+<ul>
+  <li><strong>Pay-by-weight buffet.</strong> Common in Brazil, it is the best format for eating well outside the home. Start with salad and vegetables, then protein, and rice and beans last. Fried foods and pasta with white sauce at the end, if there’s room.</li>
+  <li><strong>Set plate (prato feito).</strong> Ask for salad instead of the fried item and swap the soda for water.</li>
+  <li><strong>Delivery app.</strong> Decide before opening it and have three standard orders saved, with protein and vegetables. Ordering hungry and without a plan is like going to the store hungry.</li>
+  <li><strong>Fast food.</strong> A plain sandwich, no combo; the fries and soda double the meal.</li>
+  <li><strong>Travel and road trips.</strong> Take fruit, nuts, a sandwich and water. At stops, prefer a meal to fried or baked snacks.</li>
+  <li><strong>Parties and gatherings.</strong> Don’t arrive on an empty stomach. Serve yourself once, eat slowly, enjoy it. One meal changes nothing; the week’s pattern is what counts.</li>
+  <li><strong>Work.</strong> A packed lunch three days a week already changes the pattern. Keep fruit and nuts in the drawer for the afternoon.</li>
+</ul>
+</section>
+
+<section id="fome">
+<h2 id="s-14-fome-saciedade-e-vontade"><span class="n">14</span>Hunger, fullness and cravings</h2>
+<h3 id="s-tres-coisas-diferentes">Three different things</h3>
+<div class="rolar"><table>
+<tr><th></th><th>Physical hunger</th><th>Craving</th><th>Emotional hunger</th></tr>
+<tr><td>How it arises</td><td>Gradually, hours after eating</td><td>Suddenly, faced with a cue</td><td>Along with boredom, anxiety, tiredness, sadness</td></tr>
+<tr><td>What it asks for</td><td>Any food will do</td><td>One specific food</td><td>Something comforting, generally sweet or fatty</td></tr>
+<tr><td>What solves it</td><td>Eating a meal</td><td>Waiting, or a small portion with attention</td><td>Meeting the real need: a break, sleep, conversation, movement</td></tr>
+</table></div>
+<h3 id="s-escala-de-fome">Hunger scale</h3>
+<p>From 1 (starving, irritable) to 10 (stuffed). Start eating around 3 or 4 and stop around 6 or 7, when hunger is gone and there would still be room for a little more. Reaching 1 almost guarantees overeating at the next meal.</p>
+<h3 id="s-comer-com-atencao">Eating with attention</h3>
+<ul>
+  <li>Seated, at the table, without a screen, for at least one meal a day.</li>
+  <li>Put your cutlery down between bites. A meal should last at least 15 to 20 minutes.</li>
+  <li>Serve the plate and put the pots away. Having seconds means getting up.</li>
+  <li>Halfway through, stop and ask: am I still hungry?</li>
+</ul>
+<h3 id="s-projetar-o-ambiente">Designing the environment</h3>
+<ul>
+  <li>A fruit bowl in sight; sweets and salty snacks out of the house or somewhere high and closed.</li>
+  <li>Don’t eat straight from the package: put a portion on a plate.</li>
+  <li>Medium-sized plates and glasses.</li>
+  <li>Water always at hand.</li>
+</ul>
+<h3 id="s-vontade-de-doce-depois-da-refeicao">Craving something sweet after a meal</h3>
+<p>It is usually habit, not hunger. Options: fruit, a square of dark chocolate savored slowly, coffee, brushing your teeth. After two weeks of swapping, the habit weakens.</p>
+<h3 id="s-ataques-a-noite">Nighttime raids on the fridge</h3>
+<p>They are almost always the result of eating too little during the day, too little protein, poor sleep or stress. Fix the cause: a complete breakfast and lunch and an afternoon snack with protein.</p>
+<h3 id="s-sono-estresse-e-apetite">Sleep, stress and appetite</h3>
+<p>Short nights increase hunger and the preference for high-calorie foods the next day. Chronic stress does the same. Sleeping well is a dietary intervention.</p>
+</section>
+
+<section id="peso">
+<h2 id="s-15-peso-corporal"><span class="n">15</span>Body weight</h2>
+<p>Weight results from many factors: genetics, environment, sleep, medicines, income, life history. Diet is one of them. This manual does not prescribe calories or targets on the scale; it describes what the evidence shows about the process.</p>
+<h3 id="s-o-que-se-sabe">What is known</h3>
+<ul>
+  <li><strong>No diet is superior for everyone.</strong> In one-year comparisons, the differences between strategies are small and the variation between people on the same diet is huge.</li>
+  <li><strong>Adherence explains the result.</strong> What works is the one the person can keep up.</li>
+  <li><strong>Quality makes quantity easier.</strong> Food with protein, fiber and low energy density lets you eat until satisfied with less energy. That is what happened in the ultra-processed experiment, with no one counting anything.</li>
+  <li><strong>The body resists.</strong> After weight loss, hunger increases and energy expenditure drops a little. That is why maintenance is harder than loss, and very restrictive diets usually end in regain.</li>
+  <li><strong>Exercise</strong> helps little with loss and a lot with maintenance, health and preserving muscle.</li>
+  <li><strong>Health improves before the scale does.</strong> Blood pressure, glucose, energy and sleep respond to eating better and moving even with little change in weight.</li>
+</ul>
+<h3 id="s-habitos-que-acompanham-quem-mantem">Habits of people who maintain</h3>
+<ul>
+  <li>A similar eating routine on most days.</li>
+  <li>Breakfast with protein.</li>
+  <li>Regular physical activity.</li>
+  <li>Few drinks with calories.</li>
+  <li>Quick return after slips, without compensating.</li>
+</ul>
+<h3 id="s-quando-procurar-ajuda">When to seek help</h3>
+<ul>
+  <li><strong>Obesity is a health condition</strong>, with treatment that can include nutritional and psychological support, medicines and surgery. Seeking treatment is not a lack of willpower.</li>
+  <li><strong>Unexplained weight loss or gain</strong> deserves an appointment.</li>
+  <li><strong>Signs of an eating disorder:</strong> intense fear of gaining weight, rigid rules, skipping meals to compensate, episodes of eating a lot with a feeling of losing control, vomiting or laxatives, exercise as punishment, constant thoughts about food and body. In these cases, diets make things worse. Seek a mental health service or a specialized professional.</li>
+</ul>
+<div class="nota"><strong>A safety rule.</strong> Be wary of any plan that eliminates whole food groups without a medical reason, promises fast results, depends on products sold by whoever is advising you or makes you feel guilty for eating.</div>
+</section>
+
+<section id="horarios">
+<h2 id="s-16-horarios-e-jejum"><span class="n">16</span>Meal times and fasting</h2>
+<ul>
+  <li><strong>Number of meals.</strong> Three, four or five: there is no strong evidence that any one option is superior. The best is the one that controls your hunger and fits your routine.</li>
+  <li><strong>Breakfast.</strong> It is not mandatory for everyone. For people who reach lunch starving or nibble all morning, a breakfast with protein helps.</li>
+  <li><strong>Late dinner.</strong> A big meal close to bedtime worsens sleep and reflux. Try to finish two to three hours before going to sleep.</li>
+  <li><strong>Regularity.</strong> Similar times every day help appetite and sleep.</li>
+</ul>
+<h3 id="s-jejum-intermitente">Intermittent fasting</h3>
+<p>A meta-analysis of 99 clinical trials, with 6,582 adults, concluded that the various forms of intermittent fasting produce weight loss similar to continuous calorie restriction. Alternate-day fasting had an advantage of about 1.3 kg, below what the authors considered clinically relevant. The studies are short, most under six months.</p>
+<ul>
+  <li>It is an organizing tool for those who adapt to it.</li>
+  <li>It is not advised without supervision for people who use insulin or diabetes medicines, pregnant or breastfeeding women, teenagers, frail older people and people with a history of eating disorders.</li>
+  <li>If the eating window turns into bingeing, the tool is not for you.</li>
+</ul>
+<h3 id="s-comer-em-torno-do-treino">Eating around training</h3>
+<p>A normal meal two to three hours before, or a light snack with carbohydrate up to one hour before. Afterward, the next meal with protein. The day’s total matters more than the exact minute.</p>
+</section>
+
+<section id="suplementos">
+<h2 id="s-17-suplementos"><span class="n">17</span>Supplements</h2>
+<p>For healthy adults who eat a varied diet, supplements add little. In 2022, the US Preventive Services Task Force concluded that the evidence is insufficient to recommend multivitamins for preventing cardiovascular disease and cancer, and recommended against using beta-carotene and vitamin E for that purpose.</p>
+<h3 id="s-quando-fazem-sentido">When they make sense</h3>
+<div class="rolar"><table>
+<tr><th>Supplement</th><th>For whom</th><th>Note</th></tr>
+<tr><td>Folic acid</td><td>Women who are planning or may become pregnant, and pregnant women</td><td>Well-established recommendation; follow prenatal care guidance</td></tr>
+<tr><td>Vitamina B12</td><td>Vegans, strict vegetarians, older people, users of certain medicines</td><td>For vegans, it is mandatory</td></tr>
+<tr><td>Vitamin D</td><td>Confirmed deficiency, little sun exposure, older people</td><td>Dose set by testing and a professional</td></tr>
+<tr><td>Iron</td><td>Confirmed deficiency; pregnant women</td><td>Don’t take without testing: excess is harmful</td></tr>
+<tr><td>Calcium</td><td>Low intake that can’t be corrected with food</td><td>Prefer food</td></tr>
+<tr><td>Omega-3</td><td>High triglycerides, by medical indication</td><td>For general prevention, eating fish is the best-supported route</td></tr>
+<tr><td>Creatine and protein powder</td><td>People who do strength training</td><td>Covered in the physical fitness manual</td></tr>
+</table></div>
+<h3 id="s-o-que-evitar">What to avoid</h3>
+<ul>
+  <li>“Detox”, slimming teas, fat burners and compounded weight-loss formulas. They don’t work, and some damage the liver and heart.</li>
+  <li>Megadoses of vitamins. More is not better.</li>
+  <li>Products sold by the professional who prescribes them.</li>
+</ul>
+<p>Supplements interact with medicines. Tell the doctor everything you take.</p>
+</section>
+
+<section id="fases">
+<h2 id="s-18-fases-da-vida-e-escolhas-alimentares"><span class="n">18</span>Stages of life and food choices</h2>
+<h3 id="s-vegetarianos-e-veganos">Vegetarians and vegans</h3>
+<p>Well-planned plant-based diets are adequate at all stages of life. Points to watch: B12 from a supplement for vegans; iron (beans and dark leafy greens with a source of vitamin C at the same meal); protein (legumes every day, soy, combination with grains); calcium, omega-3, zinc and iodine. An industrial veggie burger is as ultra-processed as a meat one.</p>
+<h3 id="s-depois-dos-60">After 60</h3>
+<p>Protein needs rise and appetite falls. Protein at every meal, attention to hydration, B12 and vitamin D, and strength training. Losing weight without trying is a warning sign.</p>
+<h3 id="s-gestacao-e-amamentacao">Pregnancy and breastfeeding</h3>
+<p>They require professional follow-up. In general terms: folic acid, iron as prescribed, no alcohol, limited caffeine, avoid raw meat, eggs and fish and unpasteurized milk.</p>
+<h3 id="s-criancas-em-casa">Children at home</h3>
+<ul>
+  <li>Adults decide what, when and where to eat. The child decides how much.</li>
+  <li>Offering the same food many times, without pressure, works better than insisting.</li>
+  <li>Don’t use sweets as a reward or food as punishment.</li>
+  <li>Eating together and cooking together teach more than lectures.</li>
+  <li>The Dietary Guidelines for Brazilian Children Under 2 Years of Age advise not offering sugar or ultra-processed foods at this age.</li>
+</ul>
+<h3 id="s-condicoes-de-saude">Health conditions</h3>
+<p>Diabetes, hypertension, high cholesterol, kidney disease, gout, celiac disease, irritable bowel and allergies change the recommendations. See a dietitian; in Brazil, SUS, the public health system, offers appointments at primary care clinics.</p>
+</section>
+
+<section id="exercicios">
+<h2 id="s-19-exercicios"><span class="n">19</span>Exercises</h2>
+<p>One at a time, in order. The goals are this guide’s practical references.</p>
+<div class="ex"><span class="rot">Exercise 1 · Three days of records</span>
+<p>Write down or photograph everything you eat and drink for three days, including one weekend day. No judging and no counting calories.</p>
+<p class="meta">Goal: see the real pattern. Mark the ultra-processed foods and count fruit, vegetables and beans.</p></div>
+<div class="ex"><span class="rot">Exercise 2 · Drinks</span>
+<p>Swap soda, juice and sweetened drinks for water, sparkling water or unsweetened coffee and tea.</p>
+<p class="meta">Goal: seven days without sugary drinks.</p></div>
+<div class="ex"><span class="rot">Exercise 3 · Half the plate</span>
+<p>At lunch and dinner, half the plate with greens and vegetables of two colors.</p>
+<p class="meta">Goal: 10 of the 14 main meals of the week.</p></div>
+<div class="ex"><span class="rot">Exercise 4 · Three fruits</span>
+<p>One fruit at breakfast, one for dessert at lunch, one as a snack.</p>
+<p class="meta">Goal: three whole fruits a day for a week.</p></div>
+<div class="ex"><span class="rot">Exercise 5 · Beans every day</span>
+<p>A ladle of beans, lentils or chickpeas at one meal or more.</p>
+<p class="meta">Goal: seven days in a row. Then, twice a day.</p></div>
+<div class="ex"><span class="rot">Exercise 6 · Protein at breakfast</span>
+<p>Include egg, plain yogurt, cheese or milk at breakfast.</p>
+<p class="meta">Goal: five days in the week. Notice your hunger up to lunch.</p></div>
+<div class="ex"><span class="rot">Exercise 7 · Pantry inventory</span>
+<p>Open cupboards and fridge. Set aside what is ultra-processed and choose a substitute for each item you eat every week.</p>
+<p class="meta">Goal: three swaps made in the next shopping trip.</p></div>
+<div class="ex"><span class="rot">Exercise 8 · Labels</span>
+<p>At the store, compare three brands of the same product by the ingredient list and the 100 g column.</p>
+<p class="meta">Goal: choose the one with the least sodium or sugar for five products on your list.</p></div>
+<div class="ex"><span class="rot">Exercise 9 · Batch cooking</span>
+<p>Set aside two hours on the weekend for beans, a protein, roasted vegetables and washed greens.</p>
+<p class="meta">Goal: four of the week’s lunches coming out of your kitchen.</p></div>
+<div class="ex"><span class="rot">Exercise 10 · One meal with attention</span>
+<p>One meal a day at the table, without a screen, for at least 15 minutes.</p>
+<p class="meta">Goal: seven days. Note your hunger level before and after.</p></div>
+<div class="ex"><span class="rot">Exercise 11 · Salt shaker and seasoning</span>
+<p>Take the salt shaker off the table and replace ready-made seasonings with garlic, onion, herbs and lime.</p>
+<p class="meta">Goal: three weeks, the average time for your taste to adjust.</p></div>
+<div class="ex"><span class="rot">Exercise 12 · Eight weeks of the pattern</span>
+<p>Keep up the habits from exercises 2 to 6 for eight weeks, with planned room for exceptions.</p>
+<p class="meta">Goal: a score of 7 or more in the “My day” tool on five days of each week.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-20-tres-ferramentas-interativas"><span class="n">20</span>Three interactive tools</h2>
+<p>Everything is calculated on your device; nothing is sent or saved.</p>
+<h3 id="s-leitor-de-rotulo">Label reader</h3>
+<p>Enter the values from the 100 g or 100 ml column. The tool applies the limits of Anvisa’s “high in” seal (Brazil) and, using the portion you actually eat, shows how much it represents of the WHO’s daily references.</p>
+<div class="treino">
+  <div class="linha"><label for="l-tipo">Product type<select id="l-tipo"><option value="s">Solid or semi-solid (per 100 g)</option><option value="l">Liquid (per 100 ml)</option></select></label></div>
+  <div class="linha"><label for="l-acu">Added sugars (g)<input id="l-acu" type="number" inputmode="decimal" min="0" step="0.1" placeholder="12"></label></div>
+  <div class="linha"><label for="l-sat">Saturated fat (g)<input id="l-sat" type="number" inputmode="decimal" min="0" step="0.1" placeholder="4"></label></div>
+  <div class="linha"><label for="l-sod">Sodium (mg)<input id="l-sod" type="number" inputmode="decimal" min="0" placeholder="450"></label></div>
+  <div class="linha"><label for="l-por">How much you have at a time (g or ml), optional<input id="l-por" type="number" inputmode="decimal" min="0" placeholder="80"></label></div>
+  <div class="linha"><button id="l-calc" type="button">Analyze</button></div>
+  <div id="l-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-fibra-do-dia">Today’s fiber</h3>
+<p>Enter how many servings of each food you ate today. The values are approximate averages.</p>
+<div class="treino">
+  <div id="f-lista"></div>
+  <div class="linha"><button id="f-calc" type="button">Add up fiber</button><button id="f-limpar" class="sec" type="button">Clear</button></div>
+  <div id="f-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-meu-dia">My day</h3>
+<p>Tick what happened today. It is a simple index created for this guide, without scientific validation; it serves to track your own progress.</p>
+<div class="treino">
+  <div id="m-lista"></div>
+  <div class="linha"><button id="m-calc" type="button">See score</button><button id="m-limpar" class="sec" type="button">Clear</button></div>
+  <div id="m-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-21-plano-de-6-semanas"><span class="n">21</span>6-week plan</h2>
+<p>One change a week, added to the previous ones. If a week doesn’t settle in, repeat it before moving on.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>Change</th><th>Support</th><th>Deliverable</th></tr>
+<tr><td>1</td><td>Observe and swap the drinks</td><td>Exercises 1 and 2; water bottle at hand</td><td>Three-day record; a week without sugary drinks</td></tr>
+<tr><td>2</td><td>Vegetables and fruit</td><td>Exercises 3 and 4; fruit bowl in sight</td><td>Half the plate at 10 meals; three fruits a day</td></tr>
+<tr><td>3</td><td>Beans and protein</td><td>Exercises 5 and 6; beans frozen in portions</td><td>Legumes daily; protein at breakfast five days</td></tr>
+<tr><td>4</td><td>Pantry and labels</td><td>Exercises 7 and 8</td><td>Three ultra-processed swaps; shopping with a list</td></tr>
+<tr><td>5</td><td>Kitchen</td><td>Exercise 9; list of the ten dishes</td><td>Four homemade lunches in the week</td></tr>
+<tr><td>6</td><td>Attention and salt</td><td>Exercises 10 and 11</td><td>One screen-free meal a day; salt shaker off the table</td></tr>
+</table></div>
+<p><strong>Afterward:</strong> exercise 12. Review each month with a new three-day record and compare it with the first.</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Swap one sugary drink for water each day.</li><li>Leave a fruit bowl in sight in the kitchen.</li><li>Build one meal using the four-part method.</li><li>Read the ingredients of three products I always buy.</li><li>Cook a pot of beans and freeze it in portions.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-22-niveis"><span class="n">22</span>Levels</h2>
+<p>This guide’s practical references, to point to the next step.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>What eating is like</th><th>Next step</th></tr>
+<tr><td>0 · On autopilot</td><td>Ultra-processed foods and sugary drinks every day; almost no fruit and vegetables; irregular meals</td><td>Swap the drinks; one fruit a day</td></tr>
+<tr><td>1 · Aware</td><td>Water as the main drink; some fruit and vegetables daily; can recognize ultra-processed food</td><td>Half the plate; beans daily</td></tr>
+<tr><td>2 · Structured</td><td>A well-built plate at most meals; protein at all of them; ultra-processed foods on one occasion a day or less</td><td>Batch cook; read labels</td></tr>
+<tr><td>3 · Independent</td><td>Cooks most of what they eat; 25 g of fiber or more; ultra-processed foods a few times a week; eats out without losing the pattern</td><td>Refine: fish, nuts, less salt</td></tr>
+<tr><td>4 · Off the charts</td><td>Pattern kept for years without effort or guilt; plans, cooks and adapts on trips and at parties; relaxed relationship with food and body</td><td>Teach at home; keep checkups up to date</td></tr>
+</table></div>
+<div class="nota"><strong>What defines level 4.</strong> Ease. Someone who eats very well but lives in fear of stepping out of line isn’t there yet. The goal is health with pleasure and freedom.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-23-situacoes-reais"><span class="n">23</span>Real situations</h2>
+<h3 id="s-nao-tenho-tempo-de-cozinhar">I don’t have time to cook</h3>
+<p>Two hours on the weekend for batch cooking, plus the list of ten-minute meals. Frozen vegetables, eggs, sardines and ready beans in containers are the base. On other days, a pay-by-weight buffet.</p>
+<h3 id="s-moro-sozinho">I live alone</h3>
+<p>Cook for four and freeze three. Buy vegetables that last (carrot, cabbage, pumpkin, chayote) and frozen ones. A plate put together for one person takes as long as waiting for the delivery driver.</p>
+<h3 id="s-orcamento-apertado">Tight budget</h3>
+<p>Rice, beans, eggs, chicken, sardines, seasonal fruit and vegetables, oats, cassava, corn couscous. Cutting soda, cookies and app orders frees up money for food.</p>
+<h3 id="s-trabalho-em-turno-ou-a-noite">Shift or night work</h3>
+<p>Keep a main meal before the shift, take a snack with protein and fruit, avoid a heavy meal in the small hours and a lot of caffeine in the second half of the shift.</p>
+<h3 id="s-familia-que-nao-acompanha">A family that doesn’t go along</h3>
+<p>Don’t make two menus. Add instead of taking away: salad and vegetables on the table, fruit for dessert, water in the pitcher. Change the shopping gradually and let the swaps speak for themselves.</p>
+<h3 id="s-nao-gosto-de-vegetais">I don’t like vegetables</h3>
+<p>Start with the sweeter ones, roasted: carrot, pumpkin, sweet potato, tomato, corn. Roasting with olive oil and salt changes the flavor. Hide them in sauce, omelets and soup. Taste is trained by repeated exposure.</p>
+<h3 id="s-semana-de-festas-ou-viagem">A week of parties or travel</h3>
+<p>Keep two fixed points: water and one meal a day in the pattern. Enjoy the rest. When you get back, resume at the first meal, without compensating.</p>
+<h3 id="s-exagerei">I overdid it</h3>
+<p>Nothing to fix. The next meal is a normal one, at the normal time. Fasting, punishing workouts and restriction the next day feed the cycle of overeating.</p>
+<h3 id="s-exame-alterado-colesterol-glicose-pressao">Abnormal test results (cholesterol, glucose, blood pressure)</h3>
+<p>Take them to the doctor and ask for a referral to a dietitian. The best-supported changes: more fiber and legumes, less saturated fat and ultra-processed food for cholesterol; less salt and more fruit and vegetables for blood pressure; less liquid sugar and refined flour, more fiber and movement for glucose.</p>
+<h3 id="s-intestino-preso">Constipation</h3>
+<p>Fiber increased gradually, water, daily movement and a regular time. Papaya, prunes, oats, beans and leafy greens help. If there is blood, severe pain, weight loss or a recent, persistent change, seek medical care.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-24-erros-e-mitos"><span class="n">24</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Mistake or myth</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>“Carbs make you fat”</td><td>Excess energy causes weight gain; beans, fruit and whole grains are protective</td><td>Look after quality</td></tr>
+<tr><td>“Fat is bad for you”</td><td>It depends on the type; olive oil, nuts and fish are good for you</td><td>Swap saturated for unsaturated</td></tr>
+<tr><td>“Fruit has a lot of sugar”</td><td>Whole fruit comes with fiber and water; eating it is associated with lower risk</td><td>Three a day; limit juice</td></tr>
+<tr><td>“I need a detox”</td><td>The liver and kidneys do that; detox juices are sugar</td><td>Eat food and drink water</td></tr>
+<tr><td>“Gluten and lactose are bad for everyone”</td><td>Only for people with celiac disease, allergy or intolerance</td><td>Don’t cut them out without a diagnosis</td></tr>
+<tr><td>“Eating every three hours speeds up metabolism”</td><td>No relevant effect on energy expenditure</td><td>Follow your hunger and routine</td></tr>
+<tr><td>“Fasting is superior”</td><td>Results equivalent to other strategies</td><td>Use it if it helps you get organized</td></tr>
+<tr><td>“Eggs raise cholesterol”</td><td>Small effect in most people</td><td>One a day fits</td></tr>
+<tr><td>“Brown sugar and honey are healthy”</td><td>They are free sugar</td><td>Cut down on all of them</td></tr>
+<tr><td>“Fit, zero or protein products are healthy”</td><td>Generally ultra-processed with a claim</td><td>Read the ingredients</td></tr>
+<tr><td>“Supplements make up for a bad diet”</td><td>No benefit shown in people without a deficiency</td><td>Food first</td></tr>
+<tr><td>I’ll start on Monday</td><td>All or nothing leads to nothing</td><td>One small change today</td></tr>
+<tr><td>Skipping a meal to compensate</td><td>Extreme hunger and overeating later</td><td>A normal next meal</td></tr>
+<tr><td>Eating well only at home</td><td>Half of the meals are left out</td><td>A strategy for eating out, work and apps</td></tr>
+<tr><td>Following an influencer’s advice</td><td>Commercial interest and an individual case</td><td>Official guidelines and a dietitian</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-25-protocolo-de-bolso"><span class="n">25</span>Pocket protocol</h2>
+<h3 id="s-o-dia-em-seis-linhas">The day in six lines</h3>
+<ol>
+  <li>Water as the drink.</li>
+  <li>Half the plate of vegetables at lunch and dinner.</li>
+  <li>Three whole fruits.</li>
+  <li>Beans or another legume at least once.</li>
+  <li>Protein at every meal.</li>
+  <li>Ultra-processed food on at most one occasion.</li>
+</ol>
+<h3 id="s-no-mercado">At the store</h3>
+<ul>
+  <li>List made; full stomach.</li>
+  <li>Most of the cart without a label or with few ingredients.</li>
+  <li>Ingredients first; magnifying-glass seal; 100 g column.</li>
+</ul>
+<h3 id="s-antes-de-comer">Before eating</h3>
+<ul>
+  <li>How hungry am I, from 1 to 10?</li>
+  <li>Is it hunger, a craving or emotion?</li>
+  <li>Where are the protein and the vegetable in this meal?</li>
+</ul>
+<h3 id="s-semana">Week</h3>
+<ul>
+  <li>Fifteen minutes of planning.</li>
+  <li>Two hours of cooking.</li>
+  <li>Fish twice; nuts on most days.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">A sentence to remember</h3>
+<p>Real food, mostly plants, in an amount that satisfies, with pleasure and without guilt.</p>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"In the four-part method, what takes up half the plate?","o":["Greens and vegetables, of at least two colors","Rice and beans, in equal parts","Protein, such as meat, egg or fish"],"r":"Half is greens and vegetables, raw and cooked. Protein and carbohydrate get a quarter each.","i":"#prato"},{"p":"Sugar is the second item on the ingredient list. What does that tell you?","o":["It is one of the ingredients present in the largest amounts","It was added at the end of the recipe","It appears in a small amount in the product"],"r":"The list comes in descending order of quantity.","i":"#rotulo"},{"p":"To compare two brands, which label column should you use?","o":["The 100 g or 100 ml column","The declared serving column","The daily percentage column"],"r":"Each brand chooses its own serving. Only the 100 g or 100 ml column puts both on the same measure.","i":"#rotulo"},{"p":"Which sign fits physical hunger?","o":["It comes gradually, and any food will do","It comes suddenly, asking for one food only","It comes along with boredom or sadness"],"r":"A craving appears suddenly and asks for something specific. Physical hunger grows hours after eating.","i":"#fome"},{"p":"According to the book, what is the worst way to consume sugar?","o":["Liquid, in drinks","In whole fruit","In whole-grain bread"],"r":"A sugary drink goes down fast and comes without fiber. In whole fruit, the fiber and water change everything.","i":"#carbo"},{"p":"When does a supplement make sense?","o":["In defined situations, such as folic acid in pregnancy","Always, as insurance for people who eat well","When the person wants to prevent cancer"],"r":"For healthy adults who eat a varied diet, they add little. There are well-defined exceptions.","i":"#suplementos"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-26-fontes-e-recursos"><span class="n">26</span>Sources and resources</h2>
+<h3 id="s-estudos-e-diretrizes-citados">Studies and guidelines cited</h3>
+<ul>
+  <li>GBD 2017 Diet Collaborators (2019). <em>Health effects of dietary risks in 195 countries, 1990–2017.</em> The Lancet.</li>
+  <li>Hall et al. (2019). <em>Ultra-processed diets cause excess calorie intake and weight gain.</em> Cell Metabolism. Twenty adults admitted for four weeks.</li>
+  <li>Estruch et al. (2018). <em>Primary prevention of cardiovascular disease with a Mediterranean diet supplemented with extra-virgin olive oil or nuts.</em> New England Journal of Medicine. Corrected republication of the PREDIMED study.</li>
+  <li>Reynolds et al. (2019). <em>Carbohydrate quality and human health.</em> The Lancet.</li>
+  <li>Gardner et al. (2018). DIETFITS trial. JAMA.</li>
+  <li>Lane et al. (2024). <em>Ultra-processed food exposure and adverse health outcomes: umbrella review.</em> BMJ.</li>
+  <li>Semnani-Azad et al. (2025). <em>Intermittent fasting strategies and their effects on body weight.</em> BMJ.</li>
+  <li>US Preventive Services Task Force (2022). Recommendation on vitamins, minerals and multivitamins. JAMA.</li>
+  <li>Morton et al. (2018). Protein and strength training. British Journal of Sports Medicine.</li>
+  <li>World Health Organization. Guidelines on sodium, free sugars, carbohydrates and fiber, fats, non-sugar sweeteners (2023) and the statement on alcohol (2023).</li>
+  <li>Anvisa. RDC 429 and Normative Instruction 75, from 2020, on nutrition labeling.</li>
+</ul>
+<h3 id="s-materiais-gratuitos-e-confiaveis">Free, reliable materials</h3>
+<ul>
+  <li><em>Dietary Guidelines for the Brazilian Population</em>, Ministry of Health (2014), and the pocket version.</li>
+  <li><em>Dietary Guidelines for Brazilian Children Under 2 Years of Age</em> (2019).</li>
+  <li>Brazilian Food Composition Table (TBCA, USP), to look up nutrients.</li>
+  <li><em>Desrotulando</em> and materials from Idec (a Brazilian consumer protection institute) on reading labels.</li>
+</ul>
+<h3 id="s-profissionais">Professionals</h3>
+<p>A dietitian, registered with the regional council, for individual plans; a doctor for symptoms and abnormal test results; a psychologist or psychiatrist when the relationship with food causes suffering.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Study manual. The levels, the exercise goals, the six-week plan, the hand measures, the “My day” index and the approximate fiber values are practical references by the author of this guide. Most of the evidence in nutrition is observational. It does not replace a dietitian, doctor or treatment, and does not apply without adaptation to pregnant women, children, frail older people and people with chronic diseases or eating disorders.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(",",".");if(s===""){return null;}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function f1(n){return (Math.round(n*10)/10).toString();}
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+
+  /* Rótulo */
+  function rotulo(tipo,acu,sat,sod,por){
+    var lim = tipo==="l" ? {acu:7.5,sat:3,sod:300} : {acu:15,sat:6,sod:600};
+    var un = tipo==="l" ? "ml" : "g", selos=[], itens=[];
+    if(acu!==null){ if(acu>=lim.acu){selos.push("added sugar");} itens.push("Added sugar: "+f1(acu)+" g per 100 "+un+" (seal limit: "+f1(lim.acu)+" g)."+(acu>=lim.acu?" High.":"")); }
+    if(sat!==null){ if(sat>=lim.sat){selos.push("saturated fat");} itens.push("Saturated fat: "+f1(sat)+" g per 100 "+un+" (seal limit: "+f1(lim.sat)+" g)."+(sat>=lim.sat?" High.":"")); }
+    if(sod!==null){ if(sod>=lim.sod){selos.push("sodium");} itens.push("Sodium: "+Math.round(sod)+" mg per 100 "+un+" (seal limit: "+lim.sod+" mg)."+(sod>=lim.sod?" High.":"")); }
+    var porcao=[];
+    if(por!==null&&por>0){
+      if(sod!==null){var s=sod*por/100; porcao.push("Sodium in your portion: "+Math.round(s)+" mg, equivalent to "+f1(s*2.5/1000)+" g of salt, or "+Math.round(s/2000*100)+"% of the daily limit of 2,000 mg.");}
+      if(acu!==null){var a=acu*por/100; porcao.push("Added sugar in your portion: "+f1(a)+" g, about "+f1(a/4)+" teaspoon(s), or "+Math.round(a/50*100)+"% of the reference of 50 g per day.");}
+      if(sat!==null){var g=sat*por/100; porcao.push("Saturated fat in your portion: "+f1(g)+" g, or "+Math.round(g/22*100)+"% of a reference of 22 g per day.");}
+    }
+    return {selos:selos, itens:itens, porcao:porcao};
+  }
+  var ls=el("l-saida");
+  el("l-calc").addEventListener("click",function(){
+    var acu=num("l-acu"), sat=num("l-sat"), sod=num("l-sod"), por=num("l-por"), tipo=el("l-tipo").value;
+    limpa(ls);
+    if(acu===null&&sat===null&&sod===null){ls.appendChild(cria("p","Enter at least one of the three values from the nutrition facts table."));return;}
+    if((acu!==null&&(acu<0||acu>100))||(sat!==null&&(sat<0||sat>100))||(sod!==null&&(sod<0||sod>40000))||(por!==null&&(por<0||por>3000))){ls.appendChild(cria("p","Check the values: grams between 0 and 100 per 100 g, sodium in milligrams."));return;}
+    var r=rotulo(tipo,acu,sat,sod,por);
+    ls.appendChild(cria("p", r.selos.length ? "In Brazil, this product would carry the “high in” seal: "+r.selos.join(", ")+"." : "Based on the values entered, the product is below the limits of the “high in” seal."));
+    ls.appendChild(lista(r.itens));
+    if(r.porcao.length){ls.appendChild(lista(r.porcao));}
+    ls.appendChild(cria("p","Seal limits according to Anvisa’s 2020 rule. Daily references: less than 2,000 mg of sodium, and free sugars and saturated fat each below 10% of energy (WHO), calculated for a reference adult of 2,000 kcal. Being below the limits doesn’t say whether the product is ultra-processed: read the ingredients.","aviso"));
+  });
+
+  /* Fibra */
+  var FIB=[["Cooked beans (ladle)",7.5],["Lentils or chickpeas (ladle)",7],["Oats (3 tablespoons)",3],["Whole-grain bread (2 slices)",4],["Brown rice (4 tablespoons)",2.5],["White rice (4 tablespoons)",1.5],["Fruit with skin: apple, pear (piece)",3.5],["Other fruit: banana, orange, papaya (serving)",2.5],["Cooked vegetables (saucer)",3],["Leafy salad (dessert plate)",1.5],["Avocado (half a small one)",5.5],["Chia or flaxseed (tablespoon)",3.5],["Nuts or peanuts (handful)",2.5]];
+  var fl=el("f-lista");
+  FIB.forEach(function(x,i){
+    var d=cria("div",null,"fib"), lb=cria("label",x[0]); lb.setAttribute("for","f-"+i);
+    var inp=cria("input"); inp.type="number"; inp.id="f-"+i; inp.min="0"; inp.max="20"; inp.step="0.5"; inp.setAttribute("inputmode","decimal"); inp.placeholder="0";
+    d.appendChild(lb); d.appendChild(inp); fl.appendChild(d);
+  });
+  function fibra(qts){
+    var total=0, partes=[];
+    qts.forEach(function(q,i){ if(q>0){ var g=q*FIB[i][1]; total+=g; partes.push([FIB[i][0],g]); } });
+    partes.sort(function(a,b){return b[1]-a[1];});
+    return {total:total, partes:partes};
+  }
+  var fs=el("f-saida");
+  el("f-calc").addEventListener("click",function(){
+    var qts=FIB.map(function(x,i){var n=num("f-"+i); return (n===null||n<0)?0:Math.min(n,20);});
+    var r=fibra(qts); limpa(fs);
+    if(r.total===0){fs.appendChild(cria("p","Enter the servings of at least one food."));return;}
+    var msg;
+    if(r.total<15){msg="Low range. You are about "+Math.round(25-r.total)+" g short of 25 g. The quickest fix is one more ladle of beans and two fruits.";}
+    else if(r.total<25){msg="On the way. You are about "+Math.round(25-r.total)+" g short of 25 g. A ladle of legumes or oats with fruit closes the gap.";}
+    else if(r.total<=35){msg="Within the 25 to 30 g range or slightly above, where studies see the greatest benefit.";}
+    else{msg="Above 35 g. This is no problem for most people, as long as there is enough water and no discomfort.";}
+    fs.appendChild(cria("p","Estimated total: "+Math.round(r.total)+" g of fiber. "+msg));
+    fs.appendChild(lista(r.partes.slice(0,4).map(function(p){return p[0]+": "+f1(p[1])+" g";})));
+    fs.appendChild(cria("p","Estimate based on approximate averages; other foods in the day also contribute. Increase fiber gradually.","aviso"));
+  });
+  el("f-limpar").addEventListener("click",function(){FIB.forEach(function(x,i){el("f-"+i).value="";}); limpa(fs);});
+
+  /* Meu dia */
+  var DIA=[["Water was the main drink","agua"],["No sugary drinks","beb"],["Vegetables on half the plate at lunch","alm"],["Vegetables on half the plate at dinner","jan"],["Three whole fruits or more","fru"],["Beans or another legume","fei"],["Protein at every meal","pro"],["Ultra-processed food on at most one occasion","ult"],["At least one meal at the table, without a screen","ate"],["I ate when I was hungry and stopped when satisfied","fom"]];
+  var ml=el("m-lista");
+  DIA.forEach(function(x){
+    var lb=cria("label",null,"chk"), c=cria("input"); c.type="checkbox"; c.id="m-"+x[1];
+    lb.appendChild(c); lb.appendChild(cria("span",x[0])); ml.appendChild(lb);
+  });
+  function dia(marc){
+    var pts=marc.filter(function(v){return v;}).length, falt=[];
+    marc.forEach(function(v,i){if(!v){falt.push(DIA[i][0]);}});
+    var txt = pts>=9?"Excellent day.":(pts>=7?"Good day: the pattern is holding.":(pts>=4?"In-between day. Choose one item for tomorrow.":"Hard day. It happens. Tomorrow, start with water and one fruit."));
+    return {pts:pts, txt:txt, falt:falt};
+  }
+  var ms=el("m-saida");
+  el("m-calc").addEventListener("click",function(){
+    var r=dia(DIA.map(function(x){return el("m-"+x[1]).checked;})); limpa(ms);
+    ms.appendChild(cria("p","Score: "+r.pts+" out of 10. "+r.txt));
+    if(r.falt.length&&r.pts<10){ms.appendChild(cria("p","Suggested next item: "+r.falt[0].charAt(0).toLowerCase()+r.falt[0].slice(1)+"."));}
+    ms.appendChild(cria("p","Index created for this guide, without scientific validation. It is not a target of perfection: seven or more on most days already describes a good pattern.","aviso"));
+  });
+  el("m-limpar").addEventListener("click",function(){DIA.forEach(function(x){el("m-"+x[1]).checked=false;}); limpa(ms);});
+
+  if(typeof module!=="undefined"){module.exports={rotulo:rotulo,fibra:fibra,dia:dia};}
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/biblioteca/condicao-fisica/" style="--c:#ffd23c;--t:#1a1c2a;--f:#c8321f"><b style="font-family:l-brig7">Stamina, strength and mobility</b><span>The smallest dose of training that works, for people who sit all day. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M31 46C20 8 80 8 69 46" stroke-width="12"/><circle cx="50" cy="63" r="31"/><path class="d" d="M27 65H39L45 50L55 80L61 65H73" stroke-width="5"/></svg></a><a class="l" href="/biblioteca/plantas-medicinais/" style="--c:#143826;--t:#ffffff;--f:#d4921a"><b style="font-family:l-new6">Medicinal plants</b><span>The plants in the Brazilian official formulary: uses, doses and who should avoid them. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C88 24 90 66 50 96C10 66 12 24 50 4z"/><path class="e" d="M50 20V96" style="fill:none;stroke:var(--c);stroke-width:3"/><circle class="e" cx="50" cy="52" r="19"/><path class="b" d="M45 40h10v7h7v10h-7v7h-10v-7h-7v-10h7z"/></svg></a><a class="l" href="/en/biblioteca/rinite/" style="--c:#ffd9d3;--t:#22151a;--f:#d8463c"><b style="font-family:l-schg8">Rhinitis: breathing better</b><span>Triggers, nasal rinsing, medicines and the right way to use the spray.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M6 38H56A13 13 0 1 0 43 25" stroke-width="7"/><path class="c" d="M6 56H76A14 14 0 1 1 62 70" stroke-width="7"/><path class="c" d="M6 74H38" stroke-width="7"/><circle class="b" cx="74" cy="14" r="6"/><circle class="b" cx="88" cy="34" r="4.5"/><circle class="b" cx="20" cy="20" r="5"/><circle class="b" cx="42" cy="88" r="6"/><circle class="b" cx="84" cy="90" r="4"/><circle class="b" cx="18" cy="91" r="3.5"/></svg></a><p><a href="/en/biblioteca/#saude">Body and health</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

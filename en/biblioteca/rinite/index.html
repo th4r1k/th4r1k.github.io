@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Schibsted+Grotesk:wght@700;800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Schibsted Grotesk';font-style:normal;font-weight:800;font-display:swap;src:url(/biblioteca/fontes/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Rhinitis documentation</title>
+<style>
+/* VOICE   clínico e calmo: uma bula bem-feita, precisa e fácil de ler
+   IDEA    folheto de farmácia recortado em caixas, como a embalagem de um remédio
+   PICTURE corte frontal do nariz: metade saudável, metade com rinite (conchas inchadas, ar bloqueado, muco)
+   COLOUR  fundo branco; rosa da mucosa lidera, azul do ar apoia, amarelo do pólen marca alertas
+   TYPE    Schibsted Grotesk 800 nos títulos, Atkinson Hyperlegible no texto
+   LAYOUT  título no topo, figura do nariz embaixo com legenda ao lado; no celular, tudo empilhado */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#140d10);--ink:light-dark(#22151a,#f6edef);--muted:light-dark(#5b474e,#cdbcc1);
+--field:light-dark(#ffe6e2,#2a161c);--panel:light-dark(#fff5f4,#1e1317);--line:light-dark(#ecd6d6,#3d2a30);
+--rose:light-dark(#bf2d48,#ff8396);--air:light-dark(#1b659b,#8acbf4);--air-soft:light-dark(#e2f0fa,#12283a);
+--pollen:light-dark(#dc9b00,#ffcf4d);--warn:light-dark(#fff2c4,#2d2409);--warn-ink:light-dark(#674800,#ffd772);
+--tissue:light-dark(#f6d2cb,#4a2a31);--bone:light-dark(#e09f95,#76424c);
+--mucosa:light-dark(#ec98a2,#b5596b);--mucosa-sh:light-dark(#d77f8b,#8c4252);
+--inflamed:light-dark(#d3324e,#ff5c77);--inflamed-sh:light-dark(#a91f39,#c23a54);
+--mucus:light-dark(#b8dbf1,#3f6e8d);--mite:light-dark(#7b5847,#dcc2b1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.2vw,52px);font-weight:800;max-width:26ch}
+h2{font-size:clamp(25px,3.1vw,32px);font-weight:800;max-width:32ch}
+h3{font-size:19px;font-weight:700;letter-spacing:-.01em;margin-top:1.4em}
+h4{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2;margin:0 0 .4em}
+h3:first-child{margin-top:0}
+p,li,dd{max-width:70ch}
+p{margin:0 0 .9em}
+ul,ol{margin:.3em 0 1em;padding-left:1.25em}
+li{margin:.3em 0}
+figure{margin:0}
+a{color:var(--air);text-underline-offset:3px}
+a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--air);outline-offset:2px;border-radius:4px}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1160px;margin:0 auto}
+.alt{background:var(--panel)}
+.alt .card,.alt .tool{background:var(--bg)}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.after{margin-top:16px}
+.hero{background:var(--field)}
+.lead{font-size:19px;max-width:62ch;margin-bottom:.6em}
+.intro{display:grid;gap:8px 40px;align-items:end}
+@media(min-width:900px){.intro{grid-template-columns:minmax(0,1fr) minmax(0,19em)}}
+.label{font-size:14px;line-height:1.5;color:var(--muted);border:1px solid color-mix(in srgb,var(--rose) 35%,transparent);border-radius:12px;padding:12px 14px;margin:0 0 .6em;background:color-mix(in srgb,var(--bg) 60%,transparent)}
+.label b{display:block;color:var(--ink)}
+.herofig{display:grid;gap:20px 32px;margin-top:24px;align-items:center}
+@media(min-width:640px){.herofig{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px}
+.halves{display:flex;justify-content:space-between;gap:12px;font:700 15px "Schibsted Grotesk",system-ui,sans-serif;margin:0 4px 6px}
+.halves span:first-child{color:var(--air)}
+.halves span:last-child{color:var(--rose)}
+.nose{position:relative;aspect-ratio:480/340;width:100%}
+.nose svg{position:absolute;inset:0;width:100%;height:100%}
+.pin,.k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 14px/1 "Schibsted Grotesk",system-ui,sans-serif}
+.pin{position:absolute;transform:translate(-50%,-50%);box-shadow:0 0 0 3px var(--bg)}
+.panel figcaption{font-size:14px;color:var(--muted);margin:8px 4px 0}
+.legend{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin:0}
+.legend li>span:last-child{padding-top:2px}
+.k.sw{background:var(--bg);border:1px solid var(--line)}
+.k svg{width:22px;height:22px}
+.tis{fill:var(--tissue)}.bone{fill:var(--bone)}.air{fill:var(--air-soft)}
+.muc{fill:var(--mucosa)}.muc-sh{fill:var(--mucosa-sh)}.inf{fill:var(--inflamed)}.inf-sh{fill:var(--inflamed-sh)}
+.hl{fill:#fff;opacity:.32}
+.arr{fill:none;stroke:var(--air);stroke-width:7;stroke-linecap:round}.arrh{fill:var(--air)}
+.blk{stroke:var(--rose);stroke-width:5;stroke-linecap:round}
+.pol{fill:var(--pollen)}.polr{fill:none;stroke:var(--pollen);stroke-width:2;stroke-dasharray:1.6 2.4}
+.mite{fill:var(--mite)}.legs{fill:none;stroke:var(--mite);stroke-width:1.4;stroke-linecap:round}
+.dust{fill:var(--mite);opacity:.7}
+.mucus{fill:var(--mucus);stroke:var(--air);stroke-width:1.2;stroke-opacity:.55}
+.spark{stroke:var(--pollen);stroke-width:2.4;stroke-linecap:round}
+.toc{background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.toc nav{display:flex;gap:4px 20px;overflow-x:auto;max-width:1160px;margin:0 auto;scrollbar-width:thin}
+.toc a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:12px 0 9px;border-bottom:3px solid transparent}
+.toc a:hover{border-color:var(--rose)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.cols{display:grid;gap:20px clamp(24px,4vw,48px)}
+@media(min-width:760px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.g1,.g2,.g3{display:grid;gap:16px;align-content:start}
+@media(min-width:700px){.g2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:820px){.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card>:last-child{margin-bottom:0}
+.sym{display:grid;gap:14px 28px;margin:0;align-content:start}
+@media(min-width:520px){.sym{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sym dt{font:800 19px/1.2 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose)}
+.sym dd{margin:4px 0 0}
+.flow{list-style:none;padding:0;margin:8px 0 24px;display:grid;gap:18px}
+.flow li{position:relative;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.flow li p{margin:0}
+.flow li+li::before{content:"";position:absolute;left:28px;top:-14px;border:8px solid transparent;border-top-color:var(--rose);border-bottom-width:0}
+@media(min-width:820px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.flow li+li::before{left:-14px;top:calc(50% - 8px);border:8px solid transparent;border-left-color:var(--rose);border-right-width:0}}
+.bars{display:grid;gap:12px;margin:12px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4em;gap:6px 12px;align-items:center}
+.bar .tr{height:24px;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--rose)}
+.bar b{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar span{grid-column:1/-1}}
+.figs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin:10px 0 16px}
+.num{display:block;font:800 clamp(34px,4.6vw,46px)/1.05 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose);letter-spacing:-.02em;white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0 6px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child>*{border-bottom:0}
+thead th{font:700 15px "Schibsted Grotesk",system-ui,sans-serif;background:var(--panel)}
+.alt thead th{background:var(--field)}
+tbody th,.stack td:first-child{font-weight:700}
+td b{display:block}
+.cap{font-size:14px;color:var(--muted);margin-top:6px}
+@media(max-width:600px){table{font-size:15px}.lead{font-size:17px}.stack,.stack tbody{display:block;width:100%}.stack colgroup{display:none}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font:700 13px "Schibsted Grotesk",system-ui,sans-serif;color:var(--muted);margin-top:4px}.stack td:first-child{font-size:17px}.stack td:first-child::before{display:none}.aria tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aria th{grid-column:1/-1;padding-bottom:0;border:0}.panel{padding:12px 10px 10px}}
+.steps{padding-left:1.4em}
+.steps li{margin:.55em 0}
+.steps li::marker{font-weight:700;color:var(--rose)}
+.ladder{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px}
+.ladder li{margin:0;border-radius:14px;padding:16px 18px;border:1px solid var(--line)}
+.ladder li:nth-child(1){background:color-mix(in srgb,var(--rose) 7%,var(--bg))}
+.ladder li:nth-child(2){background:color-mix(in srgb,var(--rose) 13%,var(--bg))}
+.ladder li:nth-child(3){background:color-mix(in srgb,var(--rose) 19%,var(--bg))}
+.ladder li:nth-child(4){background:color-mix(in srgb,var(--rose) 25%,var(--bg))}
+.ladder p{margin:0}
+@media(min-width:900px){.ladder{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}.ladder li:nth-child(1){min-height:170px}.ladder li:nth-child(2){min-height:210px}.ladder li:nth-child(3){min-height:250px}.ladder li:nth-child(4){min-height:290px}}
+.base{margin:10px 0 0;border-radius:14px;padding:14px 18px;background:var(--air-soft);max-width:none}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;align-self:start}
+.tool fieldset{border:0;padding:0;margin:0 0 12px}
+.tool legend{font-weight:700;padding:0;margin-bottom:2px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:9px 0;cursor:pointer;line-height:1.4}
+.opt input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--rose)}
+.lbl{display:flex;justify-content:space-between;gap:12px;font-weight:700;margin-top:4px}
+.lbl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+input[type=range]{width:100%;height:36px;margin:4px 0;accent-color:var(--rose)}
+.vas{position:relative;margin:2px 0 4px}
+.zones{display:grid;grid-template-columns:2fr 3fr 5fr;height:12px;border-radius:6px;overflow:hidden}
+.zones i:nth-child(1){background:var(--air)}.zones i:nth-child(2){background:var(--pollen)}.zones i:nth-child(3){background:var(--rose)}
+.mk{position:absolute;top:-5px;left:60%;width:6px;height:22px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--bg);transform:translateX(-50%)}
+.ticks{position:relative;height:22px;font-size:14px;color:var(--muted)}
+.ticks span{position:absolute;top:2px;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span:last-child{transform:translateX(-100%)}
+.res{margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--panel);border:1px solid var(--line);display:grid;gap:8px}
+.res strong{font:800 21px/1.2 "Schibsted Grotesk",system-ui,sans-serif}
+.ctl{justify-self:start;padding:4px 12px;border-radius:999px;font-weight:700}
+.ctl.ok{background:var(--air-soft);color:var(--air)}
+.ctl.mid{background:var(--warn);color:var(--warn-ink)}
+.ctl.bad{background:color-mix(in srgb,var(--rose) 15%,var(--bg));color:var(--rose)}
+.faq{display:grid;gap:12px}
+@media(min-width:760px){.faq{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:52px;padding:12px 0;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font:700 22px/1 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose)}
+details[open] summary::after{content:"−"}
+details p{margin:0 0 16px}
+.warnb{background:var(--warn)}
+.warnb .card{background:var(--bg)}
+.tel{white-space:nowrap;font-weight:700}
+.gl{display:grid;gap:16px 32px;grid-template-columns:repeat(auto-fill,minmax(14em,1fr));margin:0}
+.gl dt{font-weight:700}
+.gl dd{margin:2px 0 0;color:var(--muted)}
+.refs{padding-left:1.3em;font-size:15px}
+.refs li{margin:.5em 0}
+.foot{font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.foot p{margin:0}
+/* figuras e exercícios da segunda edição */
+.btn{font:700 16px/1.2 "Schibsted Grotesk",system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--rose)}
+.btn[aria-pressed=true],.btn.cheio{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn:focus-visible,.fase:focus-visible,.pino:focus-visible{outline:3px solid var(--air);outline-offset:2px}
+.linha{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0}
+.regua{display:grid;gap:0;margin:10px 4px 0}
+.regua label{font-weight:700}
+.regua div{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.minuto{display:grid;gap:0;margin:0 0 28px;padding:0;list-style:none;counter-reset:m;border-top:1px solid var(--line)}
+.minuto li{counter-increment:m;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px;margin:0;padding:13px 0;border-bottom:1px solid var(--line);max-width:none}
+.minuto li::before{content:counter(m);font:800 24px/1.2 "Schibsted Grotesk",system-ui,sans-serif;color:var(--rose)}
+.minuto span{max-width:72ch}
+.rumo{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));margin:10px 0 0;padding:0;list-style:none}
+@media(min-width:860px){.rumo{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rumo li{margin:0;display:grid}
+.rumo a{display:block;padding:15px 18px;border-radius:14px;background:var(--air-soft);color:var(--ink);text-decoration:none;line-height:1.4}
+.rumo b{display:block;font:700 18px/1.25 "Schibsted Grotesk",system-ui,sans-serif;margin-bottom:3px}
+.rumo a:hover b{text-decoration:underline;text-underline-offset:3px}
+.cena{display:grid;gap:18px 28px;align-items:start;margin:14px 0 22px}
+@media(min-width:860px){.cena{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}.cena>.panel{position:sticky;top:64px}}
+.cena svg,.quarto svg,.jato svg,.curva svg{display:block;width:100%;height:auto}
+.fases{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.fases li{margin:0;max-width:none}
+.fase{width:100%;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;display:block}
+.fase[aria-pressed=true]{border-color:var(--rose);background:color-mix(in srgb,var(--rose) 8%,var(--bg))}
+.fases h3{margin:0 0 4px;font-size:18px}
+.fases .p{padding:8px 16px 4px;margin:0}
+.nivel{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr) 4.6em;gap:5px 12px;align-items:center;font-size:15px;margin:12px 4px 2px}
+.nivel .tr{height:12px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.nivel i{display:block;height:100%;background:var(--rose);width:0;transition:width .45s}
+.nivel em{font-style:normal;color:var(--muted)}
+[data-f] .so{opacity:0;transition:opacity .45s}
+[data-f="1"] .f1,[data-f="2"] .f2,[data-f="3"] .f3{opacity:1}
+.celula{fill:var(--mucosa)}.celula-n{fill:var(--mucosa-sh)}
+.vaso{fill:color-mix(in srgb,var(--rose) 24%,var(--bg));stroke:var(--rose);stroke-width:2;transition:d .45s}
+.masto{fill:color-mix(in srgb,var(--air) 30%,var(--bg));stroke:var(--air);stroke-width:2}
+.grao{fill:var(--rose)}.ige{fill:none;stroke:var(--air);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.eos{fill:var(--pollen);stroke:var(--warn-ink);stroke-width:1.5}.eos-n{fill:var(--rose)}
+.nervo{fill:none;stroke:var(--warn-ink);stroke-width:3;stroke-linecap:round}
+.rot{font:700 15px "Schibsted Grotesk",system-ui,sans-serif;fill:var(--ink)}
+.rotm{font:14px "Atkinson Hyperlegible",system-ui,sans-serif;fill:var(--muted)}
+.quarto{position:relative}
+.pino{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.pino i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);font:700 15px/1 "Schibsted Grotesk",system-ui,sans-serif;box-shadow:0 0 0 3px var(--bg)}
+.pino[aria-pressed=true] i{background:var(--rose);width:36px;height:36px}
+.pino.ok i{background:var(--air)}
+.casa{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.casa li{margin:0;padding:11px 8px;border-bottom:1px solid var(--line);max-width:none;border-radius:8px}
+.casa li.aqui{background:color-mix(in srgb,var(--rose) 12%,transparent)}
+.casa label{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;cursor:pointer}
+.casa input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--air)}
+.pistas{display:grid;gap:6px 28px}
+@media(min-width:760px){.pistas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tres{display:grid;gap:10px;margin-top:10px}
+.tres div{display:grid;grid-template-columns:minmax(0,10.5em) minmax(0,1fr) 5.6em;gap:10px;align-items:center}
+.tres .tr{height:16px;border-radius:6px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.tres i{display:block;height:100%;width:0;background:var(--rose);transition:width .3s}
+.tres span:last-child{color:var(--muted);font-size:15px;text-align:right}
+@media(max-width:520px){.tres div{grid-template-columns:minmax(0,1fr) 5.6em}.tres div span:first-child{grid-column:1/-1}.nivel{grid-template-columns:minmax(0,6.6em) minmax(0,1fr) 4.4em}}
+.aviso{margin:10px 0 0;padding:12px 16px;border-radius:12px;background:var(--warn);color:var(--warn-ink);max-width:none}
+.tempo{list-style:none;margin:14px 0 8px;padding:0;display:grid}
+.tempo li{margin:0;padding:0 0 18px 26px;border-left:3px solid var(--rose);position:relative}
+.tempo li:last-child{border-color:transparent;padding-bottom:4px}
+.tempo li::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--rose);border:3px solid var(--bg);box-sizing:border-box}
+.tempo b{display:block;font:800 19px/1.25 "Schibsted Grotesk",system-ui,sans-serif}
+@media(min-width:900px){.tempo{grid-template-columns:repeat(5,minmax(0,1fr))}.tempo li{border-left:0;border-top:3px solid var(--rose);padding:20px 20px 0 0}.tempo li:last-child{border-color:transparent}.tempo li::before{left:0;top:-10px}}
+.forca{font-size:16px}
+.forca td{white-space:nowrap;color:var(--muted)}
+.forca td b{display:inline;color:var(--rose);letter-spacing:2px}
+.forca td small{display:block;font-size:14px}
+.forca td:first-child{color:var(--ink);white-space:normal;min-width:9.5em}
+@media(max-width:600px){.forca tr{grid-template-columns:repeat(3,minmax(0,1fr))}.forca td:first-child{grid-column:1/-1}}
+.remedios{display:grid;gap:10px}
+.remedios summary{flex-wrap:nowrap}
+.remedios summary span{display:grid;gap:1px;margin-right:auto}
+.remedios summary small{font-weight:400;font-size:15px;color:var(--muted);line-height:1.4}
+.remedios ul{margin:0 0 16px}
+.jato{display:grid;gap:18px 32px;align-items:center;margin:6px 0 26px}
+@media(min-width:820px){.jato{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.frasco{transition:transform .5s;transform-box:view-box}
+[data-m=oposta] .ruim,[data-m=mesma] .bom{opacity:0}
+.ruim,.bom{transition:opacity .4s}
+.nevoa{fill:var(--air);opacity:.38}.nevoa-r{fill:var(--rose);opacity:.42}
+.curva .eixo{stroke:var(--line);stroke-width:2}
+.dias{display:grid;grid-template-columns:repeat(28,minmax(0,1fr));gap:3px;align-items:end;height:170px;border-bottom:2px solid var(--line);background:linear-gradient(var(--line),var(--line)) 0 50%/100% 1px no-repeat;margin:14px 0 4px}
+.dias i{display:block;border-radius:4px 4px 0 0;background:var(--rose);min-height:4px}
+.dias i.ok{background:var(--air)}.dias i.mid{background:var(--pollen)}.dias i.nada{background:var(--line);height:4px}
+.dl{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.dl.cores{justify-content:flex-start;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.dl.cores i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.pergs{columns:2;column-gap:40px}
+@media(max-width:700px){.pergs{columns:1}}
+@media(prefers-reduced-motion:reduce){.frasco,.ruim,.bom,.nivel i,.tres i,[data-f] .so{transition:none}}
+@media print{.toc,.btn,.regua{display:none}}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Triggers, nasal rinsing, medicines and the right way to use the spray."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/rinite/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/rinite/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/rinite/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/rinite/"><meta property="og:title" content="Rhinitis: breathing better"><meta property="og:description" content="Triggers, nasal rinsing, medicines and the right way to use the spray."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/rinite.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(/biblioteca/fontes/titulos/l-lit7.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(/biblioteca/fontes/titulos/l-atkhn8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#0b7a72"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#saude">Health</a><a class="i" href="/biblioteca/rinite/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<header class="band hero" id="topo">
+<div class="wrap">
+<div class="intro">
+<div>
+<h1>Rhinitis: what it is, why it happens and how it is treated</h1>
+<p class="lead">Rhinitis is inflammation of the thin, moist layer that lines the inside of the nose. It causes sneezing, itching, a runny nose and a stuffy nose. The allergic form is the most common among the long-lasting ones and can almost always be well controlled. Here you will understand what happens in the nose, practice spray technique and build a diary to take to your appointment.</p>
+</div>
+<p class="label"><b>Main sources</b>V Brazilian Consensus on Rhinitis (2024) and ARIA-EAACI guidelines 2024–2025. Reviewed in December 2026. Informational content that does not replace a medical assessment.</p>
+</div>
+<div class="herofig">
+<figure class="panel">
+<div class="halves" aria-hidden="true"><span>Healthy nose</span><span>With rhinitis</span></div>
+<div class="nose" id="nariz" role="img" aria-label="Diagram of the nose in frontal section. On the left, a healthy nasal cavity, with air passing freely. On the right, a cavity with rhinitis: swollen red turbinates, blocked air passage and excess mucus.">
+<svg viewBox="0 0 480 340" aria-hidden="true" focusable="false">
+<defs>
+<g id="pz"><circle r="4.5" class="pol"/><circle r="7.5" class="polr"/></g>
+<g id="mz"><path class="legs" d="M-4,-3l-4,-4M0,-4l-1,-5M4,-3l3,-4M-4,3l-4,4M0,4l-1,5M4,3l3,4"/><ellipse rx="6.5" ry="4.3" class="mite"/><circle cx="7" r="2.4" class="mite"/></g>
+<clipPath id="cl"><path d="M233,32L196,32C160,34 132,62 116,104C100,146 88,196 84,250C82,282 84,302 96,312L233,312Z"/></clipPath>
+<clipPath id="cr"><path d="M247,32L284,32C320,34 348,62 364,104C380,146 392,196 396,250C398,282 396,302 384,312L247,312Z"/></clipPath>
+</defs>
+<path class="tis" d="M58,22Q240,2 422,22Q454,26 457,58L462,302Q462,328 434,330L46,330Q18,328 18,302L23,58Q26,26 58,22Z"/>
+<path class="air" d="M233,32L196,32C160,34 132,62 116,104C100,146 88,196 84,250C82,282 84,302 96,312L233,312Z"/>
+<path class="air" d="M247,32L284,32C320,34 348,62 364,104C380,146 392,196 396,250C398,282 396,302 384,312L247,312Z"/>
+<rect class="bone" x="232" y="24" width="16" height="296" rx="8"/>
+<g clip-path="url(#cl)">
+<g class="muc-sh" transform="translate(2 5)">
+<path d="M132,62C162,56 190,66 192,82C194,96 178,102 160,100C142,99 126,99 112,100Z"/>
+<path d="M104,120C148,110 196,124 200,148C203,168 182,178 152,174C128,172 108,172 88,174Z"/>
+<path d="M84,200C132,188 198,204 206,236C212,262 190,280 152,276C122,273 98,274 76,278Z"/>
+</g>
+<g class="muc">
+<path d="M132,62C162,56 190,66 192,82C194,96 178,102 160,100C142,99 126,99 112,100Z"/>
+<path d="M104,120C148,110 196,124 200,148C203,168 182,178 152,174C128,172 108,172 88,174Z"/>
+<path d="M84,200C132,188 198,204 206,236C212,262 190,280 152,276C122,273 98,274 76,278Z"/>
+</g>
+<g class="hl">
+<ellipse cx="164" cy="70" rx="15" ry="3.5" transform="rotate(4 164 70)"/>
+<ellipse cx="156" cy="126" rx="26" ry="4.5" transform="rotate(4 156 126)"/>
+<ellipse cx="150" cy="206" rx="32" ry="5.5" transform="rotate(4 150 206)"/>
+</g>
+</g>
+<g clip-path="url(#cr)">
+<g class="inf-sh" id="incha-s" transform="translate(2 5)">
+<path d="M348,62C318,54 282,64 278,84C275,102 296,110 320,108C338,107 354,101 368,100Z"/>
+<path d="M376,118C330,104 264,118 258,148C254,176 284,188 326,184C352,182 372,172 392,174Z"/>
+<path d="M396,196C340,180 264,194 256,232C250,266 282,288 332,284C358,282 382,274 404,278Z"/>
+</g>
+<g class="inf" id="incha">
+<path d="M348,62C318,54 282,64 278,84C275,102 296,110 320,108C338,107 354,101 368,100Z"/>
+<path d="M376,118C330,104 264,118 258,148C254,176 284,188 326,184C352,182 372,172 392,174Z"/>
+<path d="M396,196C340,180 264,194 256,232C250,266 282,288 332,284C358,282 382,274 404,278Z"/>
+</g>
+<g class="hl">
+<ellipse cx="302" cy="66" rx="17" ry="3.5" transform="rotate(-4 302 66)"/>
+<ellipse cx="294" cy="122" rx="30" ry="5" transform="rotate(-4 294 122)"/>
+<ellipse cx="294" cy="202" rx="36" ry="6" transform="rotate(-4 294 202)"/>
+</g>
+</g>
+<g id="muco"><path class="mucus" d="M254,312C266,299 372,297 386,312Z"/>
+<path class="mucus" d="M292,284C296,294 300,298 300,302A8,8 0 1 1 284,302C284,298 288,294 292,284Z"/>
+<path class="mucus" d="M346,284C349,291 352,294 352,297A6,6 0 1 1 340,297C340,294 343,291 346,284Z"/></g>
+<path class="arr" d="M220,304V80"/>
+<path class="arrh" d="M220,58L208,82H232Z"/>
+<path class="arr" id="ar-d" d="M262,302V287"/>
+<path class="blk" id="barra" d="M251,279H273"/><path class="arrh" id="ponta-d" d="M262,58L250,82H274Z" opacity="0"/>
+<use href="#pz" x="150" y="298"/>
+<use href="#mz" x="190" y="300"/>
+<circle class="dust" cx="132" cy="186" r="2.2"/>
+<circle class="dust" cx="176" cy="184" r="2"/>
+<circle class="dust" cx="118" cy="292" r="2"/>
+<use href="#pz" x="302" y="188"/>
+<path class="spark" d="M302,172v-7M314,176l6,-5M290,176l-6,-5"/>
+<use href="#pz" x="296" y="110"/>
+<path class="spark" d="M296,94v-7M308,98l6,-5M284,98l-6,-5"/>
+<use href="#mz" x="370" y="298"/>
+<circle class="dust" cx="320" cy="304" r="2"/>
+</svg>
+<span class="pin" aria-hidden="true" style="left:50%;top:6.5%">A</span>
+<span class="pin" aria-hidden="true" style="left:31.3%;top:69.4%">B</span>
+<span class="pin" aria-hidden="true" style="left:68.8%;top:68.2%">C</span>
+<span class="pin" aria-hidden="true" style="left:45.8%;top:38.2%">D</span>
+<span class="pin" aria-hidden="true" style="left:54.6%;top:94.7%">E</span>
+<span class="pin" aria-hidden="true" style="left:72.1%;top:89.4%">F</span>
+</div>
+<div class="regua"><label for="incho">Drag to see the flare-up pass</label><input type="range" id="incho" min="0" max="100" value="100" aria-valuetext="flare-up"><div aria-hidden="true"><span>controlled</span><span>flare-up</span></div></div>
+<figcaption>Frontal section of the nasal cavities, in a simplified diagram.</figcaption>
+</figure>
+<ol class="legend">
+<li><span class="k">A</span><span><b>Nasal septum:</b> the wall that divides the nose into two cavities.</span></li>
+<li><span class="k">B</span><span><b>Turbinates:</b> structures covered in mucosa that warm, humidify and filter the air.</span></li>
+<li><span class="k">C</span><span><b>Inflamed mucosa:</b> in rhinitis, the turbinates swell and turn red.</span></li>
+<li><span class="k">D</span><span><b>Free air:</b> passes between the turbinates and the septum.</span></li>
+<li><span class="k">E</span><span><b>Blocked air:</b> the passage narrows and the nose gets stuffy.</span></li>
+<li><span class="k">F</span><span><b>Excess mucus:</b> the discharge that runs from the nose or down the throat.</span></li>
+<li><span class="k sw"><svg viewBox="-11 -11 22 22" aria-hidden="true"><circle r="4.5" class="pol"/><circle r="8" class="polr"/></svg></span><span><b>Allergens</b>, such as pollen and dust mites: harmless to most people, they trigger the reaction in those who are sensitized.</span></li>
+</ol>
+</div>
+</div>
+</header>
+
+<div class="toc" data-leitor-indice><nav aria-label="Sections">
+<a href="#comece">Start here</a><a href="#oque">What it is</a><a href="#tipos">Types</a><a href="#mecanismo">Inside a flare-up</a><a href="#gatilhos">Triggers</a><a href="#quarto">The bedroom</a><a href="#numeros">Numbers</a><a href="#sinais">Signs</a><a href="#classificacao">Classification</a><a href="#diagnostico">Diagnosis</a><a href="#tratamento">Treatment</a><a href="#rebote">Rebound effect</a><a href="#outras">Other types of rhinitis</a><a href="#especiais">Special cases</a><a href="#tecnica">Spray and rinsing</a><a href="#diario">Diary and appointment</a><a href="#duvidas">Questions</a><a href="#alerta">Warning signs</a><a href="#fixar">See what stuck</a><a href="#glossario">Glossary</a><a href="#fontes">Sources</a>
+</nav></div>
+
+<main>
+<section class="band" id="comece"><div class="wrap">
+<h2 id="s-o-essencial-em-um-minuto">The essentials in one minute</h2>
+<ol class="minuto">
+<li><span><b>Rhinitis can be controlled.</b> Sleeping badly and living with a stuffy nose is not “your normal”: it is a sign that treatment can improve.</span></li>
+<li><span><b>Corticosteroid spray is the foundation</b> when symptoms are frequent or get in the way. It works with daily use, and the effect builds over weeks.</span></li>
+<li><span><b>The spray that unblocks the nose right away is a different medicine.</b> Use it for 5 days at most: after that, it can itself make the nose stuffy.</span></li>
+<li><span><b>For rinsing, use only ready-made saline or water that has been boiled and cooled.</b> Water straight from the tap does not go in the nose.</span></li>
+<li><span><b>One side only, repeated bleeding or swelling around the eye</b> are not common rhinitis and call for an assessment.</span></li>
+</ol>
+<h3 id="s-va-direto-ao-que-voce-precisa">Go straight to what you need</h3>
+<ul class="rumo">
+<li><a href="#sinais"><b>I don’t know if it’s rhinitis</b>Compare with a cold and sinusitis</a></li>
+<li><a href="#tecnica"><b>I’m about to start the spray</b>Practice your aim and see how long it takes</a></li>
+<li><a href="#rebote"><b>I can’t live without decongestant</b>Understand the rebound and how to get out of it</a></li>
+<li><a href="#quarto"><b>I want to fix up the bedroom</b>Six points worth the effort</a></li>
+<li><a href="#especiais"><b>It’s for a child, a pregnant woman or an older person</b>What changes in each case</a></li>
+<li><a href="#diario"><b>I have an appointment booked</b>Build your diary and list of questions</a></li>
+</ul>
+</div></section>
+
+<section class="band alt" id="oque"><div class="wrap cols">
+<div>
+<h2 id="s-rinite-e-a-inflamacao-da-mucosa-que-reveste-o">Rhinitis is inflammation of the mucosa that lines the inside of the nose</h2>
+<p>This lining is called the mucosa. It warms, humidifies and filters the air before it reaches the lungs. When it becomes inflamed, four symptoms appear, alone or together. If the eyes also itch, water and turn red, it is called rhinoconjunctivitis.</p>
+<p>It is not “just a runny nose”. Rhinitis disrupts sleep, concentration and performance at school and work, and lowers quality of life. It is one of the most common chronic diseases and even so tends to be underestimated.</p>
+<p><b>A little stuffiness on each side is normal.</b> Over the day, one nostril is more open and the other more closed, and then they switch. This is the nasal cycle. In rhinitis, swelling adds to this back-and-forth, and lying down usually makes it worse.</p>
+</div>
+<dl class="sym">
+<div><dt>Sneezing</dt><dd>Often in bursts, one after another.</dd></div>
+<div><dt>Itching</dt><dd>In the nose and sometimes in the eyes, the roof of the mouth and the ears.</dd></div>
+<div><dt>Runny nose</dt><dd>Clear discharge that runs from the front or down the throat (postnasal drip).</dd></div>
+<div><dt>Congestion</dt><dd>Stuffy nose, mouth breathing, snoring and a reduced sense of smell.</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="tipos"><div class="wrap">
+<h2 id="s-ha-tres-grandes-grupos-e-a-alergica-e-a-mais-c">There are three large groups, and allergic rhinitis is the most common of the chronic ones</h2>
+<div class="g3">
+<article class="card"><h3 id="s-alergica">Allergic</h3><p>The immune system reacts to something harmless in the air: dust mites, pollen, mold, cockroaches or animals. The reaction is driven by an antibody called IgE.</p><ul>
+<li>It may appear now and then or almost every day.</li>
+<li><b>Local:</b> IgE exists only in the nose. Skin and blood tests come back negative, and only a test done in the nose itself confirms it.</li>
+<li><b>Dual:</b> local for one allergen and body-wide for others.</li>
+<li><b>Mixed:</b> allergic and non-allergic at the same time, as in 30% to 50% of people with allergies.</li></ul></article>
+<article class="card"><h3 id="s-infecciosa">Infectious</h3><p>Caused mostly by viruses, as in the common cold (rhinovirus, influenza, adenovirus), and sometimes by bacteria or fungi.</p><ul>
+<li>It may come with fever, cough and feeling unwell.</li>
+<li>The viral form usually gets better on its own in a week to ten days.</li>
+<li>Antibiotics are not routine.</li></ul></article>
+<article class="card"><h3 id="s-nao-alergica">Non-allergic</h3><p>The nose becomes inflamed or overreacts, but there is no allergy. The main forms:</p><ul>
+<li><b>Medication-induced:</b> <a href="#rebote">rebound</a> from a nasal decongestant used for too long.</li>
+<li><b>From other medicines:</b> anti-inflammatories, some blood pressure and erectile dysfunction medicines, and also cocaine.</li>
+<li><b>Hormonal:</b> pregnancy and hypothyroidism.</li>
+<li><b>By situation:</b> work, food, emotion, age or atrophied mucosa.</li>
+<li><b>Eosinophilic</b> (NARES), with many inflammatory cells, and <b>idiopathic</b>, with no cause found, formerly called vasomotor.</li></ul></article>
+</div>
+<p class="muted after">It looks like rhinitis but is something else: deviated septum, enlarged turbinates, nasal valve collapse, enlarged adenoids in children, a foreign object and tumors. That is why symptoms on one side only deserve an assessment.</p>
+</div></section>
+
+<section class="band alt" id="mecanismo"><div class="wrap">
+<h2 id="s-na-rinite-alergica-o-sistema-imune-trata-parti">In allergic rhinitis, the immune system treats harmless particles as a threat</h2>
+<p>A flare-up follows a schedule: it starts within minutes, comes back hours later and changes symptoms. Tap each phase to see what happens inside the mucosa.</p>
+<div class="cena">
+<figure class="panel"><svg viewBox="0 0 480 340" role="img" aria-label="Diagram of the nasal mucosa: air with allergens above, a layer of cells in the middle and, below, the mast cell, a nerve and a blood vessel." data-f="2" id="cena">
+<rect class="air" width="480" height="92"/><rect class="tis" y="92" width="480" height="248"/>
+<path d="M14,91v-9M24,91v-11M34,91v-9M44,91v-11M60,91v-9M70,91v-11M80,91v-9M90,91v-11M106,91v-9M116,91v-11M126,91v-9M136,91v-11M152,91v-9M162,91v-11M172,91v-9M182,91v-11M198,91v-9M208,91v-11M218,91v-9M228,91v-11M244,91v-9M254,91v-11M264,91v-9M274,91v-11M290,91v-9M300,91v-11M310,91v-9M320,91v-11M336,91v-9M346,91v-11M356,91v-9M366,91v-11M382,91v-9M392,91v-11M402,91v-9M412,91v-11M428,91v-9M438,91v-11M448,91v-9M458,91v-11" fill="none" stroke="var(--mucosa-sh)" stroke-width="2"/><rect class="celula" x="8" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="29" cy="116" r="7"/><rect class="celula" x="54" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="75" cy="116" r="7"/><rect class="celula" x="100" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="121" cy="116" r="7"/><rect class="celula" x="146" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="167" cy="116" r="7"/><rect class="celula" x="192" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="213" cy="116" r="7"/><rect class="celula" x="238" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="259" cy="116" r="7"/><rect class="celula" x="284" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="305" cy="116" r="7"/><rect class="celula" x="330" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="351" cy="116" r="7"/><rect class="celula" x="376" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="397" cy="116" r="7"/><rect class="celula" x="422" y="92" width="42" height="42" rx="8"/><circle class="celula-n" cx="443" cy="116" r="7"/>
+<text class="rotm" x="10" y="22">inside the nose</text>
+<use href="#pz" x="150" y="44"/><use href="#pz" x="330" y="38"/><use href="#mz" x="235" y="52"/><use href="#pz" x="420" y="60"/>
+<path class="vaso f-v" id="vaso" d="M0,300C120,288 360,288 480,300V334C360,326 120,326 0,334Z"/><text class="rotm" x="10" y="319">blood vessel</text>
+<path class="nervo" d="M40,262C60,220 44,190 66,150M58,196C74,186 84,176 92,152"/><text class="rotm" x="14" y="280">nerve</text>
+<g transform="translate(300 215)"><circle class="masto" r="36"/><circle class="celula-n" r="11"/><circle class="grao" cx="-20" cy="-10" r="4"/><circle class="grao" cx="-22" cy="8" r="4"/><circle class="grao" cx="-8" cy="-22" r="4"/><circle class="grao" cx="10" cy="-22" r="4"/><circle class="grao" cx="22" cy="-6" r="4"/><circle class="grao" cx="20" cy="12" r="4"/><circle class="grao" cx="4" cy="24" r="4"/><circle class="grao" cx="-12" cy="22" r="4"/></g><text class="rot" x="345" y="222">mast cell</text>
+<g class="so f1 f2 f3"><path class="ige" transform="translate(268 192) rotate(-55)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/><path class="ige" transform="translate(286 180) rotate(-20)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/><path class="ige" transform="translate(314 180) rotate(20)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/><path class="ige" transform="translate(332 192) rotate(55)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/></g>
+<g class="so f1"><circle cx="150" cy="222" r="24" class="celula"/><circle cx="150" cy="222" r="9" class="celula-n"/><text class="rotm" x="104" y="266">immune cell</text><path class="ige" transform="translate(196 218) rotate(80)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/><path class="ige" transform="translate(212 240) rotate(95)" d="M0,0V-13M0,-13L-8,-23M0,-13L8,-23"/><text class="rot" x="196" y="188">IgE</text></g>
+<g class="so f2"><use href="#pz" x="278" y="146"/><use href="#pz" x="322" y="146"/><circle class="grao" cx="246" cy="214" r="4.5"/><circle class="grao" cx="230" cy="196" r="4.5"/><circle class="grao" cx="236" cy="236" r="4.5"/><circle class="grao" cx="212" cy="220" r="4.5"/><circle class="grao" cx="196" cy="204" r="4.5"/><circle class="grao" cx="206" cy="246" r="4.5"/><circle class="grao" cx="178" cy="230" r="4.5"/><circle class="grao" cx="160" cy="212" r="4.5"/><circle class="grao" cx="182" cy="184" r="4.5"/><circle class="grao" cx="142" cy="236" r="4.5"/><circle class="grao" cx="122" cy="214" r="4.5"/><circle class="grao" cx="150" cy="190" r="4.5"/><circle class="grao" cx="258" cy="262" r="4.5"/><circle class="grao" cx="228" cy="266" r="4.5"/><circle class="grao" cx="352" cy="256" r="4.5"/><circle class="grao" cx="372" cy="270" r="4.5"/>
+<text class="rot" x="150" y="170">histamine</text><path class="spark" d="M66,142v-8M56,146l-6,-6M96,144l5,-7M84,142l-4,-7"/></g>
+<g class="so f3"><g transform="translate(120 190)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(168 226)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(206 176)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(236 252)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(130 250)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(392 176)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><g transform="translate(416 258)"><circle class="eos" r="15"/><circle class="eos-n" cx="-5" cy="-1" r="5"/><circle class="eos-n" cx="5" cy="1" r="5"/></g><text class="rot" x="150" y="156">eosinophils</text></g>
+</svg>
+<div class="nivel" id="niveis" aria-live="polite"><span>Sneezing</span><div class="tr"><i></i></div><em></em><span>Itching</span><div class="tr"><i></i></div><em></em><span>Runny nose</span><div class="tr"><i></i></div><em></em><span>Stuffiness</span><div class="tr"><i></i></div><em></em></div>
+<figcaption>Diagram not to scale. The bars show which symptom dominates in each phase, not a measurement.</figcaption></figure>
+<ol class="fases" id="fases">
+<li><button class="fase" type="button" data-v="1" aria-pressed="false"><b>1. Sensitization, no symptoms</b></button><div class="p"><h3 id="s-sensibilizacao">The body memorizes the target</h3><p>On first contact, people who are predisposed produce IgE against the allergen. It attaches to mast cells, which store histamine. The person feels nothing yet.</p></div></li>
+<li><button class="fase" type="button" data-v="2" aria-pressed="true"><b>2. Immediate phase, within minutes</b></button><div class="p"><h3 id="s-fase-imediata-em-minutos">Histamine is released</h3><p>On the next contact, the allergen locks onto the IgE and the mast cell pours out histamine and other substances. Histamine irritates the nerves and makes the vessels leak: sneezing, itching and a runny nose follow. This is where the <b>antihistamine</b> acts.</p></div></li>
+<li><button class="fase" type="button" data-v="3" aria-pressed="false"><b>3. Late phase, 4 to 8 hours later</b></button><div class="p"><h3 id="s-fase-tardia-horas-depois">Inflammation sets in</h3><p>Eosinophils and other cells arrive, called by messengers such as IL-4, IL-5 and IL-13. The nose stays stuffy for longer and becomes sensitive to cold, smells and smoke. This is where the <b>nasal corticosteroid</b> makes a difference, because it reduces the arrival of these cells.</p></div></li>
+</ol>
+</div>
+<div class="cols">
+<div><h3 id="s-por-que-eu-e-nao-o-meu-irmao">Why me and not my brother?</h3><p>Heredity counts: an estimated 33% to 91% of the difference between people comes from genes. The environment matters too. Pollution, cigarette smoke, viral infections and little contact with varied microbes early in life raise the risk. And some allergens open the way by themselves: a dust mite protein, Der p 1, damages the mucosal barrier.</p></div>
+<div><h3 id="s-e-quando-nao-e-alergia">And when it isn’t an allergy?</h3><p>In other types of rhinitis the path is different. In general, the nerves in the nose overreact to cold, smells or food and signal the nose to produce secretion. In the eosinophilic form there is inflammation, but without IgE.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="gatilhos"><div class="wrap">
+<h2 id="s-acaros-sao-o-principal-gatilho-no-brasil-no-su">Dust mites are the main trigger in Brazil; in the South, ryegrass pollen also counts</h2>
+<div class="cols">
+<div class="card"><h3 id="s-alergenos">Allergens</h3><ul>
+<li><b>Dust mites:</b> <i>Dermatophagoides pteronyssinus</i>, <i>D. farinae</i> and <i>Blomia tropicalis</i>, the most important in Brazil. They live in mattresses, pillows, sofas, rugs and stuffed toys.</li>
+<li><b>Cockroaches:</b> remains and droppings turn into dust, even when you don’t see the insect.</li>
+<li><b>Mold fungi</b>, such as <i>Alternaria</i>, in damp places.</li>
+<li><b>Animals:</b> fur, saliva and dander from cats and dogs.</li>
+<li><b>Pollen:</b> in southern Brazil, mainly from ryegrass (<i>Lolium multiflorum</i>), a grass brought by European immigrants and now one of the main winter forage crops. Hay fever appears mainly in spring.</li></ul></div>
+<div class="card"><h3 id="s-irritantes-e-outros-gatilhos">Irritants and other triggers</h3><ul>
+<li>Smoke from cigarettes and wildfires, air pollution and gas stoves.</li>
+<li>Strong smells, such as perfumes, cleaning products and paint.</li>
+<li>Cold or dry air and sudden changes in temperature.</li>
+<li>Spicy food and, in some people, alcoholic drinks.</li>
+<li>Stress and emotional factors.</li>
+<li>Medicines, such as nasal decongestant used for many days.</li></ul>
+<p class="muted">Irritants worsen the nose of people with any type of rhinitis, but they do not cause allergy. That is why the allergy test does not find them.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="quarto"><div class="wrap">
+<h2 id="s-comece-a-mudanca-pelo-quarto-e-onde-voce-passa">Start the change with the bedroom: it is where you spend the most hours in a row</h2>
+<p>No single measure solves it alone. What works is adding up several and choosing those that match your trigger. Tap the numbers in the drawing and tick what you have already done.</p>
+<div class="cena">
+<figure class="panel"><div class="quarto" id="planta"><svg viewBox="0 0 480 330" role="img" aria-label="Drawing of a bedroom with a bed, a curtained window, a rug, a teddy bear, an air conditioner, a patch of mold in the corner and a cat.">
+<rect width="480" height="240" fill="var(--air-soft)"/><rect y="240" width="480" height="90" fill="var(--tissue)"/><path d="M0,240H480" stroke="var(--bone)" stroke-width="3"/>
+<rect x="46" y="40" width="96" height="112" rx="4" fill="var(--bg)" stroke="var(--bone)" stroke-width="6"/><path d="M94,40V152M46,96H142" stroke="var(--bone)" stroke-width="4"/><circle cx="118" cy="66" r="11" fill="var(--pollen)"/>
+<path d="M30,28H158" stroke="var(--mite)" stroke-width="6" stroke-linecap="round"/><path d="M34,30C40,90 30,150 40,206C52,200 60,206 68,200C58,140 66,80 68,30Z" fill="var(--mucosa)"/><path d="M154,30C148,90 158,150 148,206C136,200 128,206 120,200C130,140 122,80 120,30Z" fill="var(--mucosa)"/>
+<rect x="206" y="26" width="112" height="36" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="2.5"/><path d="M216,52H308" stroke="var(--air)" stroke-width="4" stroke-linecap="round"/><path d="M228,72q6,8 0,16M262,72q6,8 0,16M296,72q6,8 0,16" fill="none" stroke="var(--air)" stroke-width="3" stroke-linecap="round"/>
+<path d="M480,0H396C402,20 420,16 426,32C440,30 444,52 458,50C462,66 474,64 480,74Z" fill="var(--mite)" opacity=".45"/><g fill="var(--mite)"><circle cx="414" cy="16" r="4"/><circle cx="440" cy="22" r="5"/><circle cx="462" cy="36" r="5"/><circle cx="466" cy="12" r="4"/></g>
+<ellipse cx="150" cy="296" rx="138" ry="24" fill="var(--mucosa)"/><ellipse cx="150" cy="296" rx="112" ry="16" fill="none" stroke="var(--bg)" stroke-width="3"/>
+<rect x="164" y="136" width="16" height="142" rx="5" fill="var(--mite)"/><rect x="382" y="186" width="14" height="92" rx="5" fill="var(--mite)"/>
+<rect x="176" y="208" width="210" height="40" rx="8" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/><rect x="184" y="182" width="70" height="30" rx="12" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/>
+<path d="M250,204C300,196 350,200 390,206V262C350,254 300,268 262,256C254,240 256,220 250,204Z" fill="var(--air)"/><path d="M252,214C300,206 350,210 390,216" fill="none" stroke="var(--bg)" stroke-width="3" opacity=".6"/>
+<g transform="translate(66 258)" fill="var(--mite)"><circle r="17" cy="14"/><circle r="13" cy="-10"/><circle r="5" cx="-10" cy="-20"/><circle r="5" cx="10" cy="-20"/><circle r="6" cx="-15" cy="10"/><circle r="6" cx="15" cy="10"/><g fill="var(--bg)"><circle r="1.8" cx="-4" cy="-12"/><circle r="1.8" cx="4" cy="-12"/><ellipse rx="4.5" ry="3.4" cy="-5"/></g></g>
+<g fill="var(--ink)"><ellipse cx="436" cy="296" rx="27" ry="15"/><circle cx="458" cy="280" r="11"/><path d="M449,274l1,-12l8,7zM467,274l-1,-12l-8,7z"/><path d="M411,298C396,296 392,280 400,272" fill="none" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/></g></svg><button class="pino" type="button" style="left:45%;top:66%" data-n="0" aria-label="Mattress and pillow" aria-pressed="false"><i>1</i></button><button class="pino" type="button" style="left:66%;top:75%" data-n="1" aria-label="Sheets and pillowcases" aria-pressed="false"><i>2</i></button><button class="pino" type="button" style="left:25%;top:88%" data-n="2" aria-label="Rug, curtain and stuffed toys" aria-pressed="false"><i>3</i></button><button class="pino" type="button" style="left:90%;top:14%" data-n="3" aria-label="Damp and mold" aria-pressed="false"><i>4</i></button><button class="pino" type="button" style="left:55%;top:14%" data-n="4" aria-label="Air conditioner" aria-pressed="false"><i>5</i></button><button class="pino" type="button" style="left:85%;top:90%" data-n="5" aria-label="Dog and cat" aria-pressed="false"><i>6</i></button></div>
+<figcaption id="feitos" aria-live="polite">0 of 6 done</figcaption></figure>
+<ul class="casa" id="casa"><li><label><input type="checkbox" data-n="0"><span><b>1. Mattress and pillow:</b> use mite-proof covers with a tight weave (pores smaller than 10 micrometers). This is the first step: it means hours of contact each night.</span></label></li><li><label><input type="checkbox" data-n="1"><span><b>2. Sheets and pillowcases:</b> wash every week. Hot water kills the mites; warm water already carries away most of the allergen, with no risk of burns.</span></label></li><li><label><input type="checkbox" data-n="2"><span><b>3. Rug, curtain and stuffed toys:</b> the less dust-collecting fabric, the better. Prefer what can be washed or wiped with a damp cloth.</span></label></li><li><label><input type="checkbox" data-n="3"><span><b>4. Damp and mold:</b> ventilate, let the sun in and keep humidity below 50%. Below 45%, mites hardly multiply. Clean mold with a chlorine-based product, never mixed with other products.</span></label></li><li><label><input type="checkbox" data-n="4"><span><b>5. Air conditioner:</b> clean the filters regularly and avoid very cold, dry air.</span></label></li><li><label><input type="checkbox" data-n="5"><span><b>6. Dog and cat:</b> out of the bedroom and, above all, off the bed. The allergen can take up to 6 months to decrease after the animal leaves.</span></label></li></ul>
+</div>
+<div class="cols"><div><h3 id="s-no-resto-da-casa">In the rest of the house</h3><p>No smoking indoors. Against cockroaches, seal cracks and drains, don’t leave food or water exposed and use approved baits. Vacuum once a week, preferably with a HEPA filter, which traps fine particles.</p></div>
+<div><h3 id="s-onde-nao-vale-gastar-muito">Where it isn’t worth spending much</h3><p>Mite-killing products have a limited, short-lived effect, up to about 3 months. Replacing all the furniture isn’t a priority either: a mattress cover and clean sheets come first.</p></div></div>
+</div></section>
+
+
+<section class="band" id="numeros"><div class="wrap">
+<h2 id="s-a-rinite-e-comum-no-brasil-e-quase-nunca-anda">Rhinitis is common in Brazil and almost never travels alone</h2>
+<div class="cols">
+<div>
+<h3 id="s-quantos-tem-rinite-alergica">How many have allergic rhinitis</h3>
+<div class="bars" role="list">
+<div class="bar" role="listitem"><span>Children aged 6 to 7</span><div class="tr"><i style="width:42.7%"></i></div><b>12.8%</b></div>
+<div class="bar" role="listitem"><span>Teenagers aged 13 to 14</span><div class="tr"><i style="width:60%"></i></div><b>18%</b></div>
+<div class="bar" role="listitem"><span>Adults, São Paulo sample</span><div class="tr"><i style="width:84%"></i></div><b>25.2%</b></div>
+</div>
+<p class="cap">Scale from 0 to 30%. Data from the ISAAC study in Brazil and from a sample of adults in São Paulo, gathered in the V Brazilian Consensus (2024). Frequency rose in most of the cities studied and tends to be higher near the equator.</p>
+</div>
+<div>
+<h3 id="s-nariz-e-pulmoes-sao-uma-via-aerea-so">Nose and lungs are a single airway</h3>
+<div class="figs">
+<div><span class="num">20% to 40%</span>of people with allergic rhinitis also have asthma.</div>
+<div><span class="num">Over 80%</span>of people with asthma have rhinitis symptoms.</div>
+</div>
+<p>The nose is the gateway to the lungs. Treating rhinitis reduces asthma symptoms and attacks; if you have wheezing, coughing at night or shortness of breath, tell the doctor. It also often comes with: allergic conjunctivitis, rhinosinusitis (including with polyps), otitis media with effusion in children, snoring and sleep apnea, atopic dermatitis and aspirin-exacerbated respiratory disease.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="sinais"><div class="wrap">
+<h2 id="s-alguns-sinais-no-rosto-e-no-exame-ajudam-a-rec">Some signs on the face and on examination help recognize allergic rhinitis</h2>
+<div class="cols">
+<ul>
+<li><b>Allergic salute:</b> rubbing the tip of the nose upward with the palm of the hand.</li>
+<li><b>Nasal crease:</b> a horizontal line across the bridge of the nose, from so much rubbing.</li>
+<li><b>Dark circles and Dennie-Morgan lines:</b> darkening and extra folds under the eyes.</li>
+</ul>
+<ul>
+<li><b>Red</b>, watery eyes.</li>
+<li><b>Mouth open to breathe</b>, snoring and dry mouth on waking.</li>
+<li><b>On nasal examination:</b> enlarged, pale inferior turbinates, with clear secretion.</li>
+</ul>
+</div>
+<h3 id="s-alergia-resfriado-ou-sinusite">Allergy, cold or sinusitis?</h3>
+<div class="tool" id="compara"><h3 id="s-quais-destas-pistas-voce-tem">Which of these clues do you have?</h3>
+<p class="small muted">Tick what is happening now. It helps organize your thoughts, not make a diagnosis.</p>
+<div class="pistas"><label class="opt"><input type="checkbox" data-g="a"> The nose or eyes itch a lot</label><label class="opt"><input type="checkbox" data-g="a"> Sneezes come in a row, one after another</label><label class="opt"><input type="checkbox" data-g="a"> It always comes back with dust, animals, mold or at the same time of year</label><label class="opt"><input type="checkbox" data-g="r"> It started less than 10 days ago and is gradually improving</label><label class="opt"><input type="checkbox" data-g="r"> The throat hurts or feels scratchy</label><label class="opt"><input type="checkbox" data-g="r"> The body aches or there is a low fever</label><label class="opt"><input type="checkbox" data-g="s"> The face hurts and gets worse when bending the head down</label><label class="opt"><input type="checkbox" data-g="s"> The secretion is thick and dark</label><label class="opt"><input type="checkbox" data-g="s"> It has gone past 10 days without improving, or it got better and then worse again</label><label class="opt"><input type="checkbox" data-g="x"> It is on one side of the nose only, or there is repeated bleeding</label></div>
+<div class="tres" aria-live="polite"><div data-g="a"><span><b>Allergic rhinitis</b></span><div class="tr"><i></i></div><span>0 of 3</span></div><div data-g="r"><span><b>Cold</b></span><div class="tr"><i></i></div><span>0 of 3</span></div><div data-g="s"><span><b>Bacterial sinusitis</b></span><div class="tr"><i></i></div><span>0 of 3</span></div></div>
+<p class="aviso" id="comp-x" hidden>A symptom on one side only or repeated bleeding does not fit common rhinitis. Book an assessment and see the <a href="#alerta">warning signs</a>.</p></div>
+<h3 id="s-as-diferencas-lado-a-lado">The differences, side by side</h3>
+<div class="tw"><table class="stack">
+<thead><tr><th scope="col">Feature</th><th scope="col">Allergic rhinitis</th><th scope="col">Cold</th><th scope="col">Bacterial rhinosinusitis</th></tr></thead>
+<tbody>
+<tr><td>How it starts</td><td>Soon after contact with the allergen; recurs at certain times or all year round</td><td>Gradually, after catching it from someone</td><td>After a cold that doesn’t improve, or that gets worse again</td></tr>
+<tr><td>Itchy nose and eyes</td><td>Frequent and marked</td><td>Rare</td><td>Rare</td></tr>
+<tr><td>Sneezing</td><td>In bursts</td><td>Common at the start</td><td>Uncommon</td></tr>
+<tr><td>Secretion</td><td>Clear and watery</td><td>Clear; may thicken after a few days</td><td>Thick and dark, sometimes foul-smelling</td></tr>
+<tr><td>Fever and feeling unwell</td><td>Absent</td><td>Low fever, sore throat and body aches</td><td>There may be fever</td></tr>
+<tr><td>Facial pain</td><td>Rare</td><td>Mild, when present</td><td>Common; worse when bending the head down</td></tr>
+<tr><td>Duration</td><td>As long as exposure lasts</td><td>About 7 to 10 days</td><td>More than 10 days without improvement, or worsening after getting better</td></tr>
+</tbody></table></div>
+<p class="cap">The color of the secretion alone does not prove a bacterial infection or call for an antibiotic. It is possible to have more than one condition at the same time: people with rhinitis catch colds too.</p>
+</div></section>
+
+<section class="band" id="classificacao"><div class="wrap">
+<h2 id="s-a-rinite-alergica-e-classificada-por-frequenci">Allergic rhinitis is classified by frequency and impact, and control is measured from 0 to 10</h2>
+<div class="cols">
+<div>
+<div class="tw"><table class="aria">
+<tbody>
+<tr><th scope="row">Frequency</th><td><b>Intermittent</b>fewer than 4 days a week, or for fewer than 4 weeks in a row</td><td><b>Persistent</b>4 days a week or more, for 4 weeks in a row or more</td></tr>
+<tr><th scope="row">Impact</th><td><b>Mild</b>none of the four impact items</td><td><b>Moderate to severe</b>at least one: impaired sleep; impaired daily activities, leisure or sports; impaired school or work; bothersome symptoms</td></tr>
+</tbody></table></div>
+<p class="cap">ARIA classification, adopted by the Brazilian consensus.</p>
+<h3 id="s-controle-a-nota-de-0-a-10">Control: the 0-to-10 score</h3>
+<p>On the visual analog scale (VAS), the person marks how much the symptoms bothered them, from 0 (not at all) to 10 (the most). Up to 2, rhinitis is controlled; above 2 and below 5, partly controlled; 5 or more indicates lack of control and calls for a treatment review.</p>
+<p class="muted">Questionnaires such as CARAT and RCAT also measure control. Data from more than 23,000 users of the MASK-air app suggested a lower cutoff, of 3.5, to separate partly controlled from uncontrolled.</p>
+</div>
+<form class="tool" id="cls">
+<h3 id="s-experimente-a-classificacao">Try the classification</h3>
+<p class="small muted">Example already filled in: change the answers. Educational tool; it is the doctor who classifies and treats.</p>
+<fieldset><legend>How often are there symptoms?</legend>
+<label class="opt" for="f-i"><input type="radio" name="freq" value="i" id="f-i"> Fewer than 4 days a week, or for fewer than 4 weeks in a row</label>
+<label class="opt" for="f-p"><input type="radio" name="freq" value="p" id="f-p" checked> 4 days a week or more, for 4 weeks in a row or more</label>
+</fieldset>
+<fieldset><legend>The symptoms…</legend>
+<label class="opt" for="i-sono"><input type="checkbox" name="imp" id="i-sono" checked> disrupt sleep</label>
+<label class="opt" for="i-dia"><input type="checkbox" name="imp" id="i-dia"> disrupt daily activities, leisure or sports</label>
+<label class="opt" for="i-esc"><input type="checkbox" name="imp" id="i-esc"> disrupt school or work</label>
+<label class="opt" for="i-inc"><input type="checkbox" name="imp" id="i-inc"> are very bothersome</label>
+</fieldset>
+<label class="lbl" for="eva">How much they bothered you, from 0 to 10 <output id="evav" for="eva">6</output></label>
+<input type="range" id="eva" min="0" max="10" step="0.5" value="6">
+<div class="vas" aria-hidden="true"><div class="zones"><i></i><i></i><i></i></div><span class="mk" id="mk"></span></div>
+<div class="ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:20%">2</span><span style="left:50%">5</span><span style="left:100%">10</span></div>
+<div class="res" aria-live="polite"><strong id="r1">Persistent, moderate to severe</strong><span class="ctl bad" id="r2">Uncontrolled</span></div>
+</form>
+</div>
+</div></section>
+
+<section class="band alt" id="diagnostico"><div class="wrap">
+<h2 id="s-o-diagnostico-comeca-pela-conversa-os-testes-a">Diagnosis starts with a conversation; the tests point to the allergen</h2>
+<div class="cols">
+<ol class="steps">
+<li><b>A detailed conversation.</b> Which symptoms, since when, at what times of year, what makes them worse, what home and work are like, other allergies and cases in the family. This is the most important step.</li>
+<li><b>Nasal examination.</b> Rhinoscopy shows enlarged, pale turbinates and other changes. Nasal endoscopy helps when treatment fails or there is doubt.</li>
+<li><b>Skin test (prick test).</b> Drops of allergen extracts on the skin and a light prick; it is positive when the wheal is 3 mm or more larger than the negative control. Antihistamines interfere with the result: modern, 2nd-generation ones are stopped one week before, and older ones 36 to 48 hours before, always with guidance from whoever ordered the test.</li>
+<li><b>Specific IgE in blood.</b> An alternative to the skin test, with no interference from medicines. Total IgE is not needed for the diagnosis.</li>
+<li><b>Nasal provocation.</b> The allergen is applied in the nose itself, at a specialized service. It is the gold standard for local allergic rhinitis.</li>
+<li><b>Other tests, if needed.</b> Nasal cytology, airflow measurement, smell tests and questionnaires on quality of life and sleep. CT only when chronic sinusitis or polyps are suspected; MRI, when a tumor is.</li>
+</ol>
+<div class="g1">
+<div class="card"><h3 id="s-teste-positivo-nao-e-sinonimo-de-alergia">A positive test is not the same as an allergy</h3><p>It shows sensitization. Diagnosis requires three pieces: a compatible history, IgE against the allergen and evidence that this reaction causes the symptoms.</p></div>
+<div class="card"><h3 id="s-no-brasil-o-painel-comeca-pelos-acaros">In Brazil, the panel starts with dust mites</h3><p>The tests should include <i>D. pteronyssinus</i>, <i>D. farinae</i> and <i>Blomia tropicalis</i>; cockroaches, fungi and pollens are added according to the region and the history. Molecular component testing helps separate cross-reactivity from co-sensitization, but it is still expensive for routine use.</p></div>
+<div class="card"><h3 id="s-um-lado-so-e-sinal-de-alerta">One side only is a warning sign</h3><p>One-sided symptoms, bleeding, pain, purulent secretion or isolated loss of smell call for investigating other causes. <a href="#alerta">See the warning signs</a>.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="tratamento"><div class="wrap">
+<h2 id="s-o-tratamento-combina-ambiente-lavagem-nasal-e">Treatment combines environment, nasal rinsing and medicines in steps</h2>
+<p>The goal is simple to state: sleep well, study and work without symptoms. The most common obstacle is not the wrong medicine but irregular use: in studies, 28% to 77% of people say they use the nasal corticosteroid as prescribed always or almost always.</p>
+<h3 id="s-quanto-tempo-leva-para-fazer-efeito">How long it takes to work</h3>
+<p>Many people give up on the nasal corticosteroid in the first week because they expected the effect of a decongestant. The time frames are different:</p>
+<ol class="tempo">
+<li><b>15 minutes</b>Nasal antihistamine already brings relief.</li>
+<li><b>3 to 36 hours</b>Nasal corticosteroid starts to act, depending on the product.</li>
+<li><b>2 to 4 weeks</b>It usually reaches its maximum effect, with daily use.</li>
+<li><b>60 to 90 days</b>Minimum time to calm chronic inflammation.</li>
+<li><b>3 to 5 years</b>Duration of immunotherapy, which changes the allergy itself.</li>
+</ol>
+<h3 id="s-qual-remedio-ajuda-em-qual-sintoma">Which medicine helps with which symptom</h3>
+<div class="tw"><table class="forca stack"><thead><tr><th scope="col">Medicine</th><th scope="col">Sneezing</th><th scope="col">Itching</th><th scope="col">Runny nose</th><th scope="col">Stuffiness</th><th scope="col">Eyes</th></tr></thead><tbody>
+<tr><td>Nasal corticosteroid</td><td><b aria-hidden="true">●●●</b><small>a lot</small></td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●●●</b><small>a lot</small></td><td><b aria-hidden="true">●●●</b><small>a lot</small></td><td><b aria-hidden="true">●●</b><small>well</small></td></tr><tr><td>Oral antihistamine</td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●●●</b><small>a lot</small></td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●</b><small>a little</small></td><td><b aria-hidden="true">●●</b><small>well</small></td></tr><tr><td>Nasal antihistamine</td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●●</b><small>well</small></td><td><b aria-hidden="true">●</b><small>a little</small></td><td><b aria-hidden="true">●</b><small>a little</small></td></tr><tr><td>Nasal decongestant, up to 5 days</td><td><small>no</small></td><td><small>no</small></td><td><small>no</small></td><td><b aria-hidden="true">●●●</b><small>a lot</small></td><td><small>no</small></td></tr><tr><td>Nasal ipratropium</td><td><small>no</small></td><td><small>no</small></td><td><b aria-hidden="true">●●</b><small>well</small></td><td><small>no</small></td><td><small>no</small></td></tr>
+</tbody></table></div>
+<p class="cap">Approximate strength of each class, for comparison. It summarizes guidance from ARIA and the V Brazilian Consensus; response varies from person to person.</p>
+<h3 id="s-os-remedios-classe-por-classe">The medicines, class by class</h3>
+<div class="remedios"><details open><summary><span>Nasal corticosteroid<small>The foundation of treatment when rhinitis is frequent or gets in the way</small></span></summary><ul><li><b>Examples:</b> budesonide, fluticasone, mometasone, ciclesonide, beclomethasone, triamcinolone.</li><li><b>What it’s for:</b> it is the most effective for the symptoms as a whole, including stuffiness.</li><li><b>How it acts:</b> it starts within hours, but the full effect depends on daily use.</li><li><b>Caution:</b> it can irritate, dry out or cause minor bleeding. Aiming away from the septum helps prevent this.</li><li>In adults, ARIA 2024–2025 suggests preferring fluticasone (furoate or propionate).</li></ul></details><details><summary><span>2nd-generation oral antihistamine<small>For sneezing, itching, runny nose and eyes</small></span></summary><ul><li><b>Examples:</b> bilastine, cetirizine, desloratadine, ebastine, fexofenadine, levocetirizine, loratadine, rupatadine. None is clearly superior.</li><li><b>Limit:</b> it helps little with a stuffy nose.</li><li><b>Avoid the older ones</b>, from the 1st generation, such as dexchlorpheniramine, hydroxyzine and promethazine. They cause sleepiness, dry mouth and confusion, especially in older people.</li><li><b>Caution:</b> cetirizine can cause some sleepiness. Bilastine and fexofenadine are preferred in kidney or liver disease. Fruit juice reduces the absorption of some of them: take with water.</li><li>Since 2021, most have been sold without a prescription in Brazil.</li></ul></details><details><summary><span>Nasal antihistamine<small>Fast: acts in about 15 minutes</small></span></summary><ul><li><b>Examples:</b> azelastine, olopatadine.</li><li><b>What it’s for:</b> sneezing, itching, runny nose and eyes, with some effect on stuffiness.</li><li><b>Nasal or oral?</b> For ARIA, both are acceptable. Nasal is more effective; oral has fewer adverse effects and costs less.</li><li><b>Caution:</b> the most common complaint is a bitter taste. It is an alternative for people who have bleeding or glaucoma with the nasal corticosteroid.</li></ul></details><details><summary><span>Corticosteroid and antihistamine in the same spray<small>For when one medicine alone is not enough</small></span></summary><ul><li><b>In Brazil:</b> azelastine + fluticasone is the only combination, approved from age 6.</li><li><b>What it’s for:</b> it is more effective than either alone and starts acting quickly.</li><li>ARIA 2024–2025 now suggests the combination instead of the corticosteroid alone in these cases. Mometasone + olopatadine exists in other countries but is not sold in Brazil.</li></ul></details><details><summary><span>Nasal decongestant<small>Unblocks in minutes, for a few days</small></span></summary><ul><li><b>Examples:</b> naphazoline, oxymetazoline, xylometazoline, fenoxazoline.</li><li><b>Limit:</b> 5 days at most. After that comes the <a href="#rebote">rebound effect</a>.</li><li><b>Children:</b> contraindicated under age 6, because of the risk of severe poisoning, and not advised up to age 12.</li><li>Also not advised in pregnancy and in older people. It is not a routine partner of the nasal corticosteroid.</li></ul></details><details><summary><span>Oral decongestant<small>Common in cold and flu medicines; not for regular use</small></span></summary><ul><li><b>Examples:</b> pseudoephedrine, phenylephrine.</li><li><b>Caution:</b> it can raise blood pressure and cause palpitations, insomnia, irritability and difficulty urinating. Avoid in pregnancy, especially in the 1st trimester, and in children.</li><li>In 2024, the FDA proposed removing oral phenylephrine from over-the-counter decongestants for lack of effectiveness.</li></ul></details><details><summary><span>Montelukast<small>Not a first choice</small></span></summary><ul><li>It is less effective than antihistamines and nasal corticosteroids, and adding it to an antihistamine is not recommended.</li><li><b>Caution:</b> since 2020 the FDA has required a boxed warning about the risk of changes in mood, sleep and behavior, including suicidal thoughts and actions. If you notice a change, see the doctor soon.</li><li>For rhinitis, it is reserved for people who do not respond to the other options or cannot tolerate them.</li></ul></details><details><summary><span>Corticosteroid tablets or injection<small>Only in severe, exceptional cases</small></span></summary><ul><li>A short course of tablets may be used in severe cases, with medical guidance.</li><li>The depot injection has limited, inconsistent benefit and exposes the whole body to the corticosteroid. International guidelines strongly advise against this use in rhinitis.</li></ul></details><details><summary><span>Others<small>Cromolyn, ipratropium and eye drops</small></span></summary><ul><li><b>Nasal cromolyn:</b> preventive, very safe and approved from age 1. It is less effective and requires several applications a day.</li><li><b>Nasal ipratropium:</b> dries up a watery runny nose caused by cold, spicy food or age. It is currently unavailable in Brazil and should be avoided in angle-closure glaucoma or an enlarged prostate.</li><li><b>Antihistamine eye drops:</b> very fast relief for the eyes. For general use, ARIA prefers the oral antihistamine.</li></ul></details></div>
+<p class="cap">Doses vary with age, weight and product: follow the prescription and the package leaflet. The examples do not indicate preference, unless stated.</p>
+
+<div class="cols after">
+<div class="card"><h3 id="s-de-graca-pela-farmacia-popular">Free through Farmácia Popular, a Brazilian government program</h3><p>Two nasal corticosteroids for rhinitis are free at accredited pharmacies in Brazil: <b>budesonide</b> (32 or 50 mcg) and <b>beclomethasone</b> (50 mcg per dose).</p><p>Bring photo ID, CPF (the Brazilian taxpayer number) and a valid prescription, from SUS (Brazil’s public health system) or a private doctor. There is no need to prove income.</p></div>
+<div class="card"><h3 id="s-lavagem-nasal-com-soro">Nasal rinsing with saline</h3><p>It is strongly recommended: it improves symptoms, clears mucus and can reduce the need for medicines.</p><ul><li>For everyday use, 0.9% (isotonic) saline, the most comfortable.</li><li>The saltier one (hypertonic, 2% to 3%) is for crusts or heavy swelling, for days to a few weeks, because it can sting.</li></ul><p><a href="#tecnica">See the step-by-step and safe water</a>.</p></div>
+</div>
+<h3 id="s-controle-do-ambiente">Environmental control</h3>
+<p>Reducing contact with the trigger lowers the need for medicine. The measures worth the effort are in <a href="#quarto">The bedroom</a>.</p>
+
+<h3 id="s-os-degraus">The steps</h3>
+<ol class="ladder">
+<li><h4>Mild or occasional symptoms</h4><p>2nd-generation antihistamine, oral or nasal, or nasal corticosteroid, according to profile and preference.</p></li>
+<li><h4>Persistent or disruptive symptoms</h4><p>Nasal corticosteroid every day. It is the most effective option, including for stuffiness.</p></li>
+<li><h4>Not controlled with one medicine</h4><p>Nasal combination of antihistamine and corticosteroid; in Brazil, azelastine + fluticasone.</p></li>
+<li><h4>Still not controlled</h4><p>Review diagnosis, technique, adherence, environment and comorbidities, and consider immunotherapy with a specialist. A short course of oral corticosteroid, only as an exception.</p></li>
+</ol>
+<p class="base">At every step: information, environmental control, nasal rinsing with saline and reassessment of control with the 0-to-10 score.</p>
+<p class="cap">Simplified scheme, inspired by the ARIA-EAACI 2024–2025 recommendations and the V Brazilian Consensus. Treatment is individual and decided with the doctor.</p>
+
+<div class="g3 after">
+<div class="card"><h3 id="s-imunoterapia">Immunotherapy</h3><p>It is the only treatment that changes the course of the allergy.</p><ul>
+<li>It uses increasing doses of the allergen itself so the body learns to tolerate it. These are “allergy shots” (or drops and tablets).</li>
+<li>Indicated for allergy proven by IgE, especially moderate to severe. The best evidence is for dust mites.</li>
+<li>Sublingual, in drops or tablets, from age 2; subcutaneous, by injection, from age 5; generally up to about age 65.</li>
+<li>It lasts 3 to 5 years from the maintenance dose; the benefit can persist for 7 to 10 years or more.</li>
+<li>It may reduce the risk of a child with rhinitis developing asthma.</li>
+<li>With subcutaneous treatment, observation for at least 30 minutes at the clinic, with epinephrine at hand; with sublingual, the first dose is supervised.</li>
+<li>It is not started in pregnancy or with uncontrolled asthma.</li></ul></div>
+<div class="card"><h3 id="s-biologicos-e-complementares">Biologics and complementary treatments</h3><ul>
+<li>Omalizumab (anti-IgE) has good results in rhinitis but is not approved for rhinitis alone. Dupilumab and tezepelumab have data mainly in people who also have asthma.</li>
+<li>Because of the cost, they are justified only when there is a relevant comorbidity, such as asthma or atopic dermatitis.</li>
+<li>Acupuncture may be a complement, especially for people who refuse conventional treatment, but the studies are heterogeneous. Moxibustion and Chinese herbal medicine have limited evidence.</li></ul></div>
+<div class="card"><h3 id="s-cirurgia">Surgery</h3><ul>
+<li>Indicated for stuffiness that does not improve with medicines, due to enlarged inferior turbinates or a deviated septum (septoplasty).</li>
+<li>Turbinate reduction can use radiofrequency, coblation, laser, a microdebrider or cauterization; techniques that preserve the mucosa are preferred.</li>
+<li>Removing the turbinates entirely does not improve the result and can cause empty nose syndrome.</li>
+<li>For a persistent runny nose: neurectomy or cryoablation of the posterior nasal nerve.</li>
+<li>Surgery improves breathing but does not cure the allergy: medical treatment continues.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="rebote"><div class="wrap">
+<h2 id="s-depois-de-alguns-dias-o-spray-que-desentope-pa">After a few days, the spray that unblocks starts to block</h2>
+<div class="cena">
+<figure class="panel curva"><svg viewBox="0 0 640 260" role="img" aria-label="Illustrative chart: with each dose the stuffiness drops, but the relief gets smaller and the nose returns stuffier each time; without the spray, the stuffiness would stay stable.">
+<rect x="20" y="30" width="300" height="185" fill="var(--air-soft)"/><rect x="320" y="30" width="300" height="185" fill="color-mix(in srgb,var(--rose) 10%,var(--bg))"/>
+<text class="rot" x="32" y="52">first 5 days</text><text class="rot" x="332" y="52">after 5 days</text>
+<path d="M20,145H620" stroke="var(--air)" stroke-width="3" stroke-dasharray="7 6" fill="none"/>
+<polyline points="20,145.2 21,148.0 22,164.3 23,196.3 24,205.1 25,203.8 26,201.1 27,197.2 28,192.4 29,187.0 30,181.3 31,175.6 32,170.2 33,165.2 34,160.8 35,157.1 36,154.0 37,151.6 38,149.7 39,148.2 40,147.2 41,146.4 42,145.9 43,145.6 44,145.4 45,145.2 46,145.1 47,145.1 48,145.0 49,145.0 50,145.2 51,148.0 52,164.3 53,196.3 54,205.1 55,203.8 56,201.1 57,197.2 58,192.4 59,187.0 60,181.3 61,175.6 62,170.2 63,165.2 64,160.8 65,157.1 66,154.0 67,151.6 68,149.7 69,148.2 70,147.2 71,146.4 72,145.9 73,145.6 74,145.4 75,145.2 76,145.1 77,145.1 78,145.0 79,145.0 80,145.2 81,148.0 82,164.3 83,196.3 84,205.1 85,203.8 86,201.1 87,197.2 88,192.4 89,187.0 90,181.3 91,175.6 92,170.2 93,165.2 94,160.8 95,157.1 96,154.0 97,151.6 98,149.7 99,148.2 100,147.2 101,146.4 102,145.9 103,145.6 104,145.4 105,145.2 106,145.1 107,145.1 108,145.0 109,145.0 110,145.2 111,148.0 112,164.3 113,196.3 114,205.1 115,203.8 116,201.1 117,197.2 118,192.4 119,187.0 120,181.3 121,175.6 122,170.2 123,165.2 124,160.8 125,157.1 126,154.0 127,151.6 128,149.7 129,148.2 130,147.2 131,146.4 132,145.9 133,145.6 134,145.4 135,145.2 136,145.1 137,145.1 138,145.0 139,145.0 140,145.2 141,148.0 142,164.3 143,196.1 144,204.8 145,203.4 146,200.7 147,196.8 148,192.0 149,186.6 150,180.9 151,175.2 152,169.8 153,164.9 154,160.6 155,156.9 156,153.9 157,151.4 158,149.6 159,148.2 160,147.1 161,146.4 162,145.9 163,145.6 164,145.3 165,145.2 166,145.1 167,145.1 168,145.0 169,145.0 170,145.2 171,147.9 172,163.6 173,194.4 174,202.7 175,201.4 176,198.8 177,195.0 178,190.3 179,185.1 180,179.6 181,174.2 182,169.0 183,164.2 184,160.0 185,156.5 186,153.5 187,151.2 188,149.4 189,148.0 190,147.1 191,146.3 192,145.9 193,145.5 194,145.3 195,145.2 196,145.1 197,145.1 198,145.0 199,145.0 200,145.2 201,147.6 202,162.6 203,192.4 204,200.5 205,199.1 206,196.5 207,192.7 208,188.1 209,182.8 210,177.3 211,171.8 212,166.4 213,161.5 214,157.2 215,153.4 216,150.3 217,147.7 218,145.7 219,144.1 220,142.9 221,142.0 222,141.3 223,140.8 224,140.3 225,140.0 226,139.7 227,139.4 228,139.2 229,139.0 230,138.9 231,141.5 232,157.2 233,188.4 234,196.9 235,195.5 236,192.7 237,188.8 238,183.9 239,178.4 240,172.6 241,166.8 242,161.3 243,156.2 244,151.6 245,147.7 246,144.4 247,141.8 248,139.7 249,138.0 250,136.8 251,135.8 252,135.1 253,134.5 254,134.1 255,133.8 256,133.5 257,133.2 258,133.0 259,132.7 260,132.7 261,135.3 262,151.7 263,184.2 264,193.0 265,191.5 266,188.6 267,184.5 268,179.5 269,173.8 270,167.7 271,161.7 272,156.0 273,150.6 274,145.9 275,141.9 276,138.5 277,135.8 278,133.6 279,131.9 280,130.6 281,129.6 282,128.9 283,128.3 284,127.9 285,127.5 286,127.2 287,126.9 288,126.7 289,126.5 290,126.4 291,129.2 292,146.1 293,179.6 294,188.7 295,187.2 296,184.2 297,179.9 298,174.7 299,168.8 300,162.6 301,156.4 302,150.5 303,145.0 304,140.2 305,136.0 306,132.5 307,129.7 308,127.5 309,125.7 310,124.4 311,123.4 312,122.7 313,122.1 314,121.6 315,121.3 316,121.0 317,120.7 318,120.5 319,120.2 320,120.2 321,123.0 322,140.4 323,174.7 324,184.0 325,182.5 326,179.4 327,175.0 328,169.7 329,163.6 330,157.3 331,150.9 332,144.9 333,139.3 334,134.3 335,130.0 336,126.5 337,123.6 338,121.3 339,119.6 340,118.2 341,117.2 342,116.4 343,115.8 344,115.4 345,115.0 346,114.7 347,114.5 348,114.2 349,114.0 350,114.0 351,116.8 352,134.5 353,169.5 354,179.0 355,177.4 356,174.2 357,169.8 358,164.3 359,158.2 360,151.7 361,145.3 362,139.1 363,133.4 364,128.3 365,124.0 366,120.4 367,117.5 368,115.2 369,113.4 370,112.0 371,111.0 372,110.2 373,109.6 374,109.1 375,108.8 376,108.5 377,108.2 378,108.0 379,107.7 380,107.7 381,110.6 382,128.6 383,164.0 384,173.6 385,171.9 386,168.8 387,164.2 388,158.7 389,152.5 390,145.9 391,139.4 392,133.1 393,127.4 394,122.3 395,117.9 396,114.3 397,111.3 398,109.0 399,107.1 400,105.8 401,104.7 402,103.9 403,103.4 404,102.9 405,102.5 406,102.2 407,102.0 408,101.7 409,101.5 410,101.5 411,104.4 412,122.5 413,158.2 414,167.8 415,166.1 416,162.9 417,158.4 418,152.8 419,146.5 420,139.9 421,133.3 422,127.0 423,121.3 424,116.1 425,111.7 426,108.0 427,105.1 428,102.7 429,100.9 430,99.5 431,98.5 432,97.7 433,97.1 434,96.6 435,96.3 436,96.0 437,95.7 438,95.5 439,95.2 440,95.2 441,98.1 442,116.3 443,152.0 444,161.7 445,160.0 446,156.7 447,152.2 448,146.6 449,140.3 450,133.7 451,127.1 452,120.8 453,115.0 454,109.9 455,105.5 456,101.8 457,98.8 458,96.5 459,94.7 460,93.3 461,92.2 462,91.5 463,90.9 464,90.4 465,90.0 466,89.7 467,89.5 468,89.2 469,89.0 470,89.0 471,91.9 472,109.9 473,145.6 474,155.2 475,153.5 476,150.2 477,145.7 478,140.1 479,133.8 480,127.2 481,120.7 482,114.4 483,108.6 484,103.5 485,99.1 486,95.5 487,92.5 488,90.2 489,88.4 490,87.0 491,86.0 492,85.2 493,84.6 494,84.1 495,83.8 496,83.5 497,83.2 498,83.0 499,82.7 500,82.7 501,85.6 502,103.5 503,138.8 504,148.3 505,146.6 506,143.4 507,138.8 508,133.3 509,127.1 510,120.6 511,114.1 512,107.8 513,102.1 514,97.1 515,92.7 516,89.1 517,86.2 518,83.9 519,82.1 520,80.7 521,79.7 522,78.9 523,78.3 524,77.9 525,77.5 526,77.2 527,77.0 528,76.7 529,76.5 530,76.5 531,79.3 532,96.9 533,131.7 534,141.0 535,139.3 536,136.2 537,131.7 538,126.2 539,120.1 540,113.7 541,107.2 542,101.1 543,95.5 544,90.5 545,86.2 546,82.7 547,79.8 548,77.5 549,75.8 550,74.4 551,73.4 552,72.7 553,72.1 554,71.6 555,71.3 556,71.0 557,70.7 558,70.5 559,70.2 560,70.2 561,73.2 562,90.6 563,124.7 564,133.9 565,132.3 566,129.3 567,125.1 568,119.9 569,114.1 570,108.1 571,102.0 572,96.3 573,91.1 574,86.5 575,82.5 576,79.3 577,76.8 578,74.8 579,73.3 580,72.2 581,71.5 582,70.9 583,70.6 584,70.4 585,70.2 586,70.1 587,70.1 588,70.0 589,70.0 590,70.2 591,73.0 592,89.2 593,121.0 594,129.6 595,128.1 596,125.3 597,121.4 598,116.6 599,111.2 600,105.5 601,99.9 602,94.5 603,89.6 604,85.3 605,81.7 606,78.7 607,76.3 608,74.5 609,73.1 610,72.1 611,71.4 612,70.9 613,70.5 614,70.3 615,70.2 616,70.1 617,70.1 618,70.0 619,70.0 620,70.2" fill="none" stroke="var(--rose)" stroke-width="3.5" stroke-linejoin="round"/>
+<path class="eixo" d="M20,215H620"/><text class="rotm" x="20" y="238">clear nose ↓</text><text class="rotm" x="620" y="238" text-anchor="end">time →</text></svg>
+<div class="dl cores"><span><i style="background:var(--rose)"></i>stuffiness with continued use</span><span><i style="background:var(--air)"></i>how it would be without the spray</span></div>
+<figcaption>Illustrative curve, not patient measurements. Each drop is one dose.</figcaption></figure>
+<div>
+<p>The decongestant tightens the vessels of the mucosa, and the nose opens in minutes. When the effect wears off, the vessels widen again, more and more. The person uses another dose to correct what the previous dose caused.</p>
+<p>Rebound usually appears between 3 and 10 days of use, although in some people it takes more than 30. Since it can’t be predicted, the rule is to stop within 5 days; some specialists prefer 3.</p>
+<h3 id="s-voce-pode-estar-no-ciclo-se">You may be in the cycle if…</h3>
+<ul><li>you have used the spray for more than 5 days in a row;</li><li>the relief lasts less and less;</li><li>you carry the bottle in your pocket or keep one at the bedside;</li><li>your nose only gets stuffy, with no itching or sneezing.</li></ul>
+</div></div>
+<h3 id="s-como-sair">How to get out</h3>
+<ol class="steps">
+<li><b>Agree on it with the doctor.</b> You can stop all at once or taper off. The doctor also looks for the problem that led to the spray, such as allergy or a deviated septum.</li>
+<li><b>Bring in the nasal corticosteroid</b>, which does not cause rebound and helps with withdrawal.</li>
+<li><b>Expect a temporary worsening.</b> In the first days the nose may get stuffier. That is the medicine’s effect leaving, not a sign that withdrawal has failed.</li>
+<li><b>Support it with saline and a raised headboard</b>, especially at night.</li>
+<li><b>Go back to the doctor if it doesn’t improve.</b> Resistant cases may need another treatment.</li>
+</ol>
+</div></section>
+
+
+<section class="band" id="outras"><div class="wrap">
+<h2 id="s-cada-rinite-nao-alergica-tem-uma-pista-e-uma-c">Each non-allergic rhinitis has its own clue and approach</h2>
+<div class="tw"><table class="stack">
+<colgroup><col style="width:20%"><col style="width:36%"><col></colgroup>
+<thead><tr><th scope="col">Type</th><th scope="col">How to recognize it</th><th scope="col">How it is treated</th></tr></thead>
+<tbody>
+<tr><td>Medication-induced</td><td>Use of nasal decongestant for more than 5 days; the nose gets stuffy again faster and faster</td><td>Stop the decongestant with guidance; the nasal corticosteroid helps with withdrawal. Resistant cases may require a course of oral corticosteroid or turbinate reduction.</td></tr>
+<tr><td>From other medicines</td><td>Started after an anti-inflammatory, a blood pressure medicine (alpha- or beta-blocker, ACE inhibitor), an erectile dysfunction medicine or cocaine use</td><td>Review the medication with the doctor, without stopping anything on your own.</td></tr>
+<tr><td>Non-allergic eosinophilic (NARES)</td><td>Negative allergy tests and more than 20% eosinophils on nasal cytology</td><td>Nasal corticosteroid is first line; azelastine and antileukotrienes are alternatives.</td></tr>
+<tr><td>Idiopathic</td><td>Flare-ups with cold, strong smells and temperature changes; it is a diagnosis of exclusion</td><td>Nasal corticosteroid, azelastine, ipratropium and rinsing, with variable response. In refractory cases, cryotherapy or neurectomy of the posterior nasal nerve.</td></tr>
+<tr><td>Gustatory</td><td>Watery runny nose when eating, especially spicy dishes</td><td>Avoid the trigger food; topical ipratropium when there is exposure.</td></tr>
+<tr><td>In older people</td><td>Watery runny nose, dryness and crusts linked to aging of the mucosa</td><td>Rinsing with saline and topical anticholinergic; avoid 1st-generation antihistamines.</td></tr>
+<tr><td>In pregnancy</td><td>Stuffy nose in pregnancy, with no other cause; it usually disappears by about two weeks after delivery</td><td>Saline, raised headboard, exercise and nasal dilator; in more intense cases, nasal corticosteroid with the obstetrician.</td></tr>
+<tr><td>Occupational</td><td>Worse at work and better on weekends and vacations; it can be allergic or irritant</td><td>Reduce exposure with support from occupational medicine. It can precede occupational asthma.</td></tr>
+<tr><td>Emotional</td><td>Symptoms that accompany stress and tension</td><td>Stress management, nasal rinsing and, in some cases, psychotherapy, such as cognitive behavioral therapy.</td></tr>
+<tr><td>Atrophic</td><td>Dry nose, crusts and foul smell</td><td>Saline hygiene and moisturizing of the mucosa; antibiotic only if there is infection; follow-up with an ENT doctor.</td></tr>
+<tr><td>Local allergic</td><td>Typical allergy symptoms with negative skin and blood tests</td><td>Diagnosis by nasal provocation; it is treated like allergic rhinitis, and immunotherapy has proven effective in adults.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band alt" id="especiais"><div class="wrap">
+<h2 id="s-gestacao-infancia-velhice-e-esporte-pedem-esco">Pregnancy, childhood, old age and sports call for different choices</h2>
+<div class="g2">
+<div class="card"><h3 id="s-gestacao-e-amamentacao">Pregnancy and breastfeeding</h3><ul>
+<li>First, measures without medicine: saline, nasal dilator, raised headboard and exercise.</li>
+<li>The nasal corticosteroids budesonide, fluticasone and mometasone are considered safe; ARIA notes concern about triamcinolone.</li>
+<li>The most recommended antihistamines are loratadine, cetirizine, fexofenadine and azelastine; cromolyn has no contraindication.</li>
+<li>Avoid oral decongestants in the 1st trimester and do not start immunotherapy.</li>
+<li>While breastfeeding, loratadine and cetirizine are preferred, because little passes into the milk.</li>
+<li>Decisions always with the obstetrician.</li></ul></div>
+<div class="card"><h3 id="s-criancas">Children</h3><ul>
+<li>Rhinitis can disrupt sleep, attention and learning; mouth breathing and snoring deserve an assessment.</li>
+<li>Under age 2, the options basically come down to 2nd-generation antihistamines approved for the age.</li>
+<li>Nasal corticosteroids such as mometasone, triamcinolone and fluticasone furoate can be used from preschool age, with guidance.</li>
+<li>Nasal decongestant can cause severe poisoning, even through the nose and especially under age 3: drowsiness, paleness, sweating, a cold body and slow heartbeat. Keep it out of reach.</li>
+<li>The dose depends on age, weight and product: follow the prescription and the package leaflet.</li></ul></div>
+<div class="card"><h3 id="s-idosos">Older people</h3><ul>
+<li>Avoid 1st-generation antihistamines: sleepiness, confusion, falls, dry mouth and urinary retention.</li>
+<li>Avoid decongestants, which raise blood pressure and can cause urinary retention.</li>
+<li>Nasal corticosteroids are well tolerated. Watch for glaucoma, especially with other corticosteroids in use, and for the theoretical risk of osteoporosis with high doses over a long time.</li>
+<li>Simple regimens help people with memory or coordination difficulties.</li></ul></div>
+<div class="card"><h3 id="s-atletas">Athletes</h3><ul>
+<li>Rhinitis is common among athletes; intense exercise, cold air and pool chlorine can worsen symptoms.</li>
+<li>Prescriptions should take into account the World Anti-Doping Agency (WADA) list, with special care for decongestants and systemic corticosteroids.</li>
+<li>In general, nasal corticosteroids and antihistamines are allowed, while pseudoephedrine and oral or injectable corticosteroids are restricted in competition. Always check the current list.</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="tecnica"><div class="wrap">
+<h2 id="s-usar-o-spray-do-jeito-certo-pesa-tanto-quanto">Using the spray the right way matters as much as choosing the medicine</h2>
+<p>The most common mistake is aiming at the middle of the nose. On the septum, the jet irritates and can cause bleeding; on the outer wall are the turbinates, which are the target. Switching hands already corrects the aim. Try it:</p>
+<div class="jato">
+<figure class="panel"><svg viewBox="0 0 480 390" role="img" aria-label="Section of the nose seen from the front, with the spray bottle entering the person’s left nostril." id="jatosvg" data-m="mesma">
+<path class="tis" d="M58,22Q240,2 422,22Q454,26 457,58L462,302Q462,328 434,330L46,330Q18,328 18,302L23,58Q26,26 58,22Z"/>
+<path class="air" d="M233,32L196,32C160,34 132,62 116,104C100,146 88,196 84,250C82,282 84,302 96,330L233,330Z"/><path class="air" d="M247,32L284,32C320,34 348,62 364,104C380,146 392,196 396,250C398,282 396,302 384,330L247,330Z"/>
+<rect class="bone" x="232" y="24" width="16" height="306" rx="8"/>
+<g class="muc" clip-path="url(#cl)"><path d="M132,62C162,56 190,66 192,82C194,96 178,102 160,100C142,99 126,99 112,100Z"/><path d="M104,120C148,110 196,124 200,148C203,168 182,178 152,174C128,172 108,172 88,174Z"/><path d="M84,200C132,188 198,204 206,236C212,262 190,280 152,276C122,273 98,274 76,278Z"/></g>
+<g class="muc" clip-path="url(#cr)"><path d="M348,62C318,56 290,66 288,82C286,96 302,102 320,100C338,99 354,99 368,100Z"/><path d="M376,120C332,110 284,124 280,148C277,168 298,178 328,174C352,172 372,172 392,174Z"/><path d="M396,200C348,188 282,204 274,236C268,262 290,280 328,276C358,273 382,274 404,278Z"/></g>
+<g class="ruim"><path class="nevoa-r" d="M282,306L249,190L249,262Z"/><path class="spark" d="M262,206l10,-8M262,226h13M262,246l10,7" style="stroke:var(--rose)"/></g>
+<g class="bom"><path class="nevoa" d="M290,306L300,120L386,196Z"/></g>
+<g class="frasco" id="frasco" style="transform-origin:288px 312px"><path d="M280,322L284,306H292L296,322V340H314V352H262V340H280Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><rect x="266" y="352" width="44" height="70" rx="8" fill="var(--air)" stroke="var(--ink)" stroke-width="3"/></g>
+<text class="rot" x="240" y="380" text-anchor="end">septum in the middle</text><path d="M240,364V336" stroke="var(--ink)" stroke-width="2"/></svg><figcaption>Nose seen from the front. The bottle is in the person’s left nostril, on the right of the drawing.</figcaption></figure>
+<div><h3 id="s-com-qual-mao-aplicar-na-narina-esquerda">Which hand should you use for the left nostril?</h3>
+<div class="linha" id="maos"><button class="btn" type="button" data-m="mesma" aria-pressed="true">Left hand</button><button class="btn" type="button" data-m="oposta" aria-pressed="false">Right hand</button></div>
+<div class="res" aria-live="polite"><strong id="mao-t">The jet hits the septum</strong><span id="mao-d">The hand on the same side tilts the nozzle toward the middle. Less medicine goes where it is needed, and the risk of bleeding increases.</span></div>
+<p class="muted after">For the right nostril it is the opposite: use the left hand.</p></div>
+</div>
+<div class="cols">
+<div class="card"><h3 id="s-spray-nasal-passo-a-passo">Nasal spray, step by step</h3><ol class="steps">
+<li>Blow your nose gently or rinse first.</li>
+<li>Shake the bottle. The first time, or after days without use, press into the air until a mist comes out.</li>
+<li>Tilt your head slightly forward, without throwing it back.</li>
+<li>Use the opposite hand: the right for the left nostril, and vice versa.</li>
+<li>Point outward, toward the outer corner of the eye. Don’t block the other nostril.</li>
+<li>Press while breathing in slowly. If you sniff hard, the medicine goes to your throat.</li>
+<li>Clean the nozzle and cap the bottle.</li></ol>
+<p class="muted">A little bleeding? Check your aim. If the bleeding happens again, talk to the doctor.</p>
+<p class="muted">So you don’t forget, pair the spray with a habit you already have, such as brushing your teeth.</p></div>
+<div class="card"><h3 id="s-lavagem-nasal-passo-a-passo">Nasal rinsing, step by step</h3><ol class="steps">
+<li>Wash your hands. Use 0.9% saline at room temperature or lukewarm.</li>
+<li>Lean over the sink, with your head to the side, and breathe through your mouth.</li>
+<li>Introduce the saline slowly through the upper nostril. It comes out the other nostril or the mouth.</li>
+<li>Repeat on the other side and blow your nose gently.</li>
+<li>Wash the syringe or bottle with safe water and let it dry.</li></ol>
+<p>In adults, high-volume rinsing uses about 100 mL per nostril. Syringe, bottle or squeeze bottle: use whatever is most comfortable. For a small child, ask the pediatrician to show you the volume and position.</p>
+<p class="muted">Don’t do it with a completely blocked nose. Stop and seek advice if there is pain, fever, bleeding or headache.</p></div>
+</div>
+<div class="cols after">
+<div class="card"><h3 id="s-qual-agua-e-segura">Which water is safe</h3><p>Tap water is fine to drink but can carry microbes that are dangerous inside the nose. Infection is rare and can be very serious.</p><ul><li><b>Most practical:</b> ready-made saline solution, from a recently opened bottle.</li><li><b>To prepare with salt:</b> sterile or distilled water, or tap water boiled for 3 to 5 minutes and already lukewarm or cold. Store in a clean, closed bottle and use within 24 hours.</li><li><b>Not allowed:</b> water straight from the tap, a well or a drinking-water bottle without boiling.</li></ul></div>
+<div class="card"><h3 id="s-se-for-preparar-em-casa">If you prepare it at home</h3><p>For half a liter (about 2 cups) of safe water, <b>1 level teaspoon of salt (5 g)</b>, preferably without iodine, and a pinch of baking soda. Mix until dissolved.</p><p>Measure with a measuring spoon: too much salt stings. If it stings, use less salt. If in doubt, prefer ready-made saline from the pharmacy, which already comes at the right concentration.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="diario"><div class="wrap">
+<h2 id="s-um-diario-de-poucos-segundos-mostra-se-o-trata">A diary that takes a few seconds shows whether treatment is working</h2>
+<div class="cols">
+<div><p>Memory misleads: at the appointment, we tell what the last week was like. One score a day shows the whole month. Ask yourself: <b>how much did my nose bother me today, from 0 (not at all) to 10 (the most)?</b></p>
+<p>Up to 2, rhinitis is controlled. If the score stays at 5 or more, treatment needs a review.</p>
+<div class="tool" id="diario-f">
+<label class="lbl" for="dn">Today’s score <output id="dnv" for="dn">3</output></label>
+<input type="range" id="dn" min="0" max="10" step="1" value="3">
+<label class="opt" for="ds"><input type="checkbox" id="ds"> I used the medicine as agreed</label>
+<div class="linha"><button class="btn cheio" type="button" id="dg">Save today</button><button class="btn" type="button" id="dex">See an example</button></div>
+<p class="small muted" id="dmsg" role="status">The scores stay only on this device and in this browser.</p></div></div>
+<figure class="panel"><b>Last 28 days</b><div class="dias" id="dias" role="img" aria-label="No scores yet"></div><div class="dl" aria-hidden="true"><span id="d0"></span><span>today</span></div>
+<div class="dl cores"><span><i style="background:var(--air)"></i>0 to 2, controlled</span><span><i style="background:var(--pollen)"></i>3 or 4, partly</span><span><i style="background:var(--rose)"></i>5 or more, uncontrolled</span></div>
+<p class="after" id="dres" aria-live="polite">Save your first score to start.</p>
+<div class="linha"><button class="btn" type="button" id="dcp" hidden>Copy summary</button><button class="btn" type="button" id="dap" hidden>Erase diary</button></div></figure>
+</div>
+<div class="cols after">
+<div><h3 id="s-o-que-contar-na-consulta">What to tell at the appointment</h3><ul><li>Since when, at what time of year and where it gets worse.</li><li>What bothers you most: stuffiness, sneezing, itching or running.</li><li>Whether it disrupts sleep, school or work.</li><li>All the medicines you use, including over-the-counter sprays and blood pressure medicines.</li><li>Whether there is asthma, wheezing, eczema or allergy in the family.</li><li>Whether you live with animals, mold, smoke or dust at work.</li></ul></div>
+<div><h3 id="s-o-que-perguntar">What to ask</h3><ul><li>What type of rhinitis do I have? Do I need an allergy test?</li><li>Is this medicine for every day or only for flare-ups?</li><li>How soon should I improve, and what do I do if I don’t?</li><li>Could you watch how I use the spray?</li><li>When can I lower the dose or stop?</li><li>Is immunotherapy suitable for my case?</li></ul></div>
+</div>
+</div></section>
+
+
+<section class="band alt" id="duvidas"><div class="wrap">
+<h2 id="s-duvidas-comuns-com-respostas-curtas">Common questions, with short answers</h2>
+<div class="faq">
+<details><summary>Is rhinitis contagious?</summary><p>The allergic form and the other non-infectious ones, no. A cold, which is rhinitis caused by a virus, yes.</p></details>
+<details><summary>I’m better. Can I stop the nasal corticosteroid?</summary><p>Don’t stop on your own at the first improvement. To calm chronic inflammation, use usually lasts at least 60 to 90 days. Later, with rhinitis controlled, the doctor may reduce or stop it.</p></details>
+<details><summary>I missed a dose. Do I double the next one?</summary><p>No. Use it when you remember, if the next one is still far off, or keep to the usual time. The leaflet of your product gives the exact guidance.</p></details>
+<details><summary>Is rinsing the nose every day harmful?</summary><p>With isotonic saline and safe water, regular use is recommended in allergic rhinitis. If it stings, bleeds or hurts, stop and review your technique.</p></details>
+<details><summary>Do antibiotics help?</summary><p>Not in allergic rhinitis or in a cold. They have a place only when there is a bacterial infection, and the doctor decides.</p></details>
+<details><summary>Do I have to give my cat away?</summary><p>Not always. First confirm the allergy. Keeping the animal out of the bedroom and treating the rhinitis helps many people live together. If symptoms are strong or there is asthma, talk to the allergist.</p></details>
+<details><summary>Can rhinitis be cured?</summary><p>The allergic form is chronic but can be very well controlled, and immunotherapy is the only treatment able to change its course. Rhinitis caused by medicine, pregnancy or exposure at work usually improves when the cause is out of the picture.</p></details>
+<details><summary>Is nasal corticosteroid addictive or harmful?</summary><p>It is not addictive. At usual doses, little reaches the rest of the body and the effects are usually local. The one that causes dependence is the nasal decongestant.</p></details>
+<details><summary>Can I use decongestant just to sleep?</summary><p>The risk is the habit: after about 5 days comes the rebound, and the nose starts to depend on the spray. If nighttime stuffiness is frequent, the way forward is to treat the inflammation, generally with a nasal corticosteroid.</p></details>
+<details><summary>Is an “injection for allergies” the same as allergy shots?</summary><p>No. The depot corticosteroid injection is not recommended for rhinitis. Allergy shots are subcutaneous immunotherapy: they use extracts of the allergen itself, in progressive doses, and are managed by a specialist.</p></details>
+<details><summary>Do I need to change the whole house?</summary><p>No. The priority is the bedroom, especially the mattress, pillow and bedding, where contact with dust mites is greatest. Start there and adjust the rest according to your triggers.</p></details>
+<details><summary>Does air conditioning make rhinitis worse?</summary><p>It can, if the air gets cold and dry or if the filters collect dust and mold. Clean the filters regularly and avoid very cold, dry air.</p></details>
+</div>
+</div></section>
+
+<section class="band warnb" id="alerta"><div class="wrap">
+<h2 id="s-alguns-sinais-pedem-consulta-e-outros-atendime">Some signs call for an appointment, and others for immediate care</h2>
+<div class="cols">
+<div class="card"><h3 id="s-procure-avaliacao-medica">See a doctor for an assessment</h3><ul>
+<li>Symptoms on one side only.</li>
+<li>A stuffy nose as the only symptom, which does not improve.</li>
+<li>Repeated nosebleeds.</li>
+<li>Purulent secretion running down the throat, or foul-smelling on one side only; in a child, it may be a foreign object.</li>
+<li>Facial pain.</li>
+<li>Loss of smell without other symptoms.</li>
+<li>Loud snoring or pauses in breathing during sleep.</li>
+<li>Symptoms that don’t improve with treatment.</li></ul></div>
+<div class="card"><h3 id="s-procure-atendimento-imediato">Get immediate care</h3><ul>
+<li>Swelling or redness around the eye, double or altered vision.</li>
+<li>Severe headache with fever, neck stiffness or confusion.</li>
+<li>Shortness of breath or severe wheezing.</li>
+<li>Clear fluid running from one side only after a blow to the head.</li>
+<li>A child who swallowed or used decongestant and became drowsy, pale, sweaty, cold or with a slow heartbeat.</li></ul>
+<p>In Brazil, <b>SAMU (ambulance):</b> <span class="tel">192</span>. <b>Poison hotline (Disque-Intoxicação, Anvisa):</b> <span class="tel">0800 722 6001</span>, free of charge, 24 hours. Elsewhere, call your local emergency number or poison control center.</p></div>
+</div>
+<p class="after">Who treats it: the general practitioner or pediatrician at first; the allergist-immunologist to investigate allergies and prescribe immunotherapy; the ENT doctor (otolaryngologist) for structural changes, endoscopy and surgery.</p>
+</div></section>
+
+<!--treino--><section id="fixar" class="band"><div class="wrap"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which one works best with daily use, for weeks?","o":["The nasal corticosteroid","The nasal decongestant","The antihistamine eye drops"],"r":"It starts to act within hours but usually reaches its maximum effect in 2 to 4 weeks.","i":"#tratamento"},{"p":"How long should you use the spray that unblocks the nose right away?","o":["5 days at most","5 weeks at most","As long as the nose is stuffy"],"r":"After that comes the rebound: the medicine itself starts to block the nose.","i":"#rebote"},{"p":"Which hand should you use to spray the left nostril?","o":["The right","The left","Either one"],"r":"The opposite hand tilts the nozzle outward, away from the septum.","i":"#tecnica"},{"p":"Which water can be used to prepare a nasal rinse?","o":["Boiled for 3 to 5 minutes and already lukewarm","Tap water, if filtered","Bottled drinking water, freshly opened"],"r":"Unboiled water can carry microbes that are dangerous inside the nose.","i":"#tecnica"},{"p":"Does a positive allergy test prove that a person has allergic rhinitis?","o":["No: the symptoms need to match it","Yes: the test is definitive","Yes, if it is a blood test"],"r":"It shows sensitization. Diagnosis also depends on the history.","i":"#diagnostico"},{"p":"Which of these signs calls for an assessment?","o":["Stuffiness always on the same side","Sneezes in a row with dust","Itchy nose in spring"],"r":"A symptom on one side only does not fit common rhinitis.","i":"#alerta"}]</script></div></div></section><!--/treino-->
+<section class="band" id="glossario"><div class="wrap">
+<h2 id="s-glossario">Glossary</h2>
+<dl class="gl">
+<div><dt>Allergen</dt><dd>A substance, such as dust mites or pollen, able to cause allergy.</dd></div>
+<div><dt>Atopy</dt><dd>Hereditary tendency to produce IgE against common allergens.</dd></div>
+<div><dt>Nasal cycle</dt><dd>Normal alternation between the nostrils: one more open, the other more closed, over the day.</dd></div>
+<div><dt>Turbinates</dt><dd>Also called nasal conchae: structures on the side walls of the nose that warm, humidify and filter the air.</dd></div>
+<div><dt>Runny nose</dt><dd>Nasal secretion that runs; in technical language, rhinorrhea.</dd></div>
+<div><dt>Decongestant</dt><dd>A medicine that tightens the vessels of the mucosa and unblocks the nose in minutes; only for a few days.</dd></div>
+<div><dt>Eosinophil</dt><dd>An immune cell that keeps allergic inflammation going hours after contact.</dd></div>
+<div><dt>VAS</dt><dd>Visual analog scale, from 0 to 10, used to measure discomfort and control.</dd></div>
+<div><dt>Postnasal drip</dt><dd>Secretion that runs from the nose down to the throat.</dd></div>
+<div><dt>Histamine</dt><dd>A substance released by mast cells; causes itching, sneezing and a runny nose.</dd></div>
+<div><dt>IgE</dt><dd>An antibody involved in allergic reactions.</dd></div>
+<div><dt>Immunotherapy</dt><dd>Treatment with progressive doses of the allergen to induce tolerance.</dd></div>
+<div><dt>Mast cell</dt><dd>A cell of the mucosa that stores histamine and other mediators.</dd></div>
+<div><dt>Mucosa</dt><dd>Moist tissue that lines the inside of the nose.</dd></div>
+<div><dt>Hay fever (pollinosis)</dt><dd>Allergic rhinitis caused by pollen, typical of one season of the year.</dd></div>
+<div><dt>Rhinitis medicamentosa</dt><dd>Rebound caused by prolonged use of nasal decongestant.</dd></div>
+<div><dt>Rhinoconjunctivitis</dt><dd>Rhinitis with itching, redness and watering of the eyes.</dd></div>
+<div><dt>Sensitization</dt><dd>Presence of IgE against an allergen, with or without symptoms.</dd></div>
+<div><dt>Nasal septum</dt><dd>The wall that divides the nose into two cavities.</dd></div>
+<div><dt>Isotonic saline</dt><dd>Water with 0.9% salt, the same concentration as the body’s fluids.</dd></div>
+</dl>
+</div></section>
+
+<section class="band alt" id="fontes"><div class="wrap">
+<h2 id="s-fontes-consultadas">Sources consulted</h2>
+<ol class="refs">
+<li>Solé D, Kuschnir FC, et al. <a href="https://scielo.br/j/bjorl/a/qM3R7gHqgbby5Fq67VmYgps">V Brazilian Consensus on Rhinitis – 2024</a>. ASBAI, SBP and SBORL. Braz J Otorhinolaryngol. 2025;91:101500.</li>
+<li>Sousa-Pinto B, Bousquet J, Vieira RJ, et al. <a href="https://doi.org/10.1111/all.70131">ARIA-EAACI Guidelines 2024–2025, Part I: intranasal treatments</a>. Allergy. 2026;81(4):954–976.</li>
+<li>Vieira RJ, Sousa-Pinto B, Bousquet J, et al. <a href="https://doi.org/10.1111/all.70305">ARIA-EAACI Guidelines 2024–2025, Part II: oral and ocular treatments</a>. Allergy. 2026;81(6):1947–1970.</li>
+<li>Sousa-Pinto B, et al. <a href="https://www.pubmed.gov/36566778/">Cutoff values of MASK-air patient-reported outcome measures</a>. J Allergy Clin Immunol Pract. 2023;11(4):1281–1289.</li>
+<li>FDA. <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug">Boxed warning about psychiatric side effects of montelukast</a>, 2020.</li>
+<li>FDA. <a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-ending-use-oral-phenylephrine-otc-monograph-nasal-decongestant-active-ingredient-after">Proposal to end the use of oral phenylephrine as a decongestant</a>, 2024.</li>
+<li>Bucaretchi F, Dragosavac S, Vieira RJ. <a href="https://scielo.br/j/jped/a/xLS39xd4jvTdBBtGztgKLnP/?lang=en">Acute exposure to imidazoline derivatives in children</a>. J Pediatr (Rio J). 2003;79(6):519–524.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9445768">Pollen allergic disease: pollens and its major allergens</a>, on <i>Lolium multiflorum</i> in southern Brazil.</li>
+<li>Vieira FM, Braga GL, Oliveira Filho PF. <a href="https://pesquisa.bvsalud.org/gim/resource/en/lil-547570">Prevalence of pollinosis in army soldiers in southern Brazil</a>. Rev Bras Alergia Imunopatol. 2009;32(6):221–226.</li>
+<li>CFM (Brazil’s Federal Council of Medicine). <a href="https://portal.cfm.org.br/noticias/anvisa-cria-disque-intoxicacao/">Anvisa cria o Disque-Intoxicação (0800 722 6001)</a>.</li>
+<li>Brazilian Society of Pediatrics. <a href="https://www.sbp.com.br/fileadmin/user_upload/24064h-GPA_ISBN_-_Rinite_Alergica_na_Infancia_e_adl.pdf">Guia prático: rinite alérgica na infância e adolescência</a>: onset and duration of nasal corticosteroid and direction of the jet.</li>
+<li>Sur DK, Plesa ML. <a href="https://www.aafp.org/pubs/afp/issues/2015/1201/p985.pdf">Treatment of allergic rhinitis</a>. Am Fam Physician. 2015;92(11):985–992: time to maximum effect.</li>
+<li>Kelleher KC. <a href="https://www.aafp.org/pubs/afp/issues/2016/0801/p185.html">Optimal technique for application of corticosteroid nasal spray</a>. Am Fam Physician. 2016;94(3):185.</li>
+<li>FDA. <a href="https://www.fda.gov/consumers/consumer-updates/rinsing-your-sinuses-neti-pots-safe">Is rinsing your sinuses with neti pots safe?</a> Safe water for rinsing.</li>
+<li>MedlinePlus. <a href="https://medlineplus.gov/ency/patientinstructions/000801.htm">Saline nasal washes</a>: recipe and precautions.</li>
+<li>StatPearls. <a href="https://www.statpearls.com/point-of-care/28519">Rhinitis medicamentosa</a>, updated in 2026: rebound effect and withdrawal.</li>
+<li>Federal Council of Pharmacy. <a href="https://site.cff.org.br/noticia/Noticias-gerais/04/09/2026/farmacia-popular-oferece-medicamentos-gratuitos-para-rinite-alergica">Farmácia Popular oferece medicamentos gratuitos para rinite alérgica</a>, September 2026.</li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band foot"><div class="wrap"><p>Informational documentation on rhinitis, reviewed in December 2026 based on the sources above. It does not replace a consultation: diagnosis, medicines and doses depend on each case. <a href="#topo">Back to the start</a></p></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+for(const t of document.querySelectorAll('table.stack')){
+const h=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());
+for(const r of t.tBodies[0].rows){[...r.cells].forEach((c,i)=>{c.dataset.l=h[i]||''})}
+}
+const f=$('cls'),eva=$('eva'),evav=$('evav'),mk=$('mk'),r1=$('r1'),r2=$('r2');
+const upd=()=>{
+const pers=$('f-p').checked;
+const n=f.querySelectorAll('input[name=imp]:checked').length;
+const v=Number(eva.value);
+const c=v<=2?['Controlled','ok']:v<5?['Partly controlled','mid']:['Uncontrolled','bad'];
+const vt=v.toLocaleString('en-US');
+evav.textContent=vt;
+mk.style.left=(v*10)+'%';
+r1.textContent=(pers?'Persistent':'Intermittent')+', '+(n?'moderate to severe':'mild');
+r2.textContent=c[0];
+r2.className='ctl '+c[1];
+eva.setAttribute('aria-valuetext',vt+' out of 10, '+c[0].toLowerCase());
+};
+f.addEventListener('input',upd);
+f.addEventListener('change',upd);
+f.addEventListener('submit',e=>e.preventDefault());
+upd();
+}
+{
+const $=id=>document.getElementById(id),todos=(q,r=document)=>[...r.querySelectorAll(q)];
+const guarda=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem('rinite-'+k));v===null?localStorage.removeItem('rinite-'+k):localStorage.setItem('rinite-'+k,JSON.stringify(v));return true}catch{return null}};
+
+/* nariz: as conchas da direita vão da forma sadia (espelho da esquerda) à inchada */
+const cheio=todos('#incha path'),som=todos('#incha-s path');
+const fim=cheio.map(p=>p.getAttribute('d'));
+const sadio=['M348,62C318,56 290,66 288,82C286,96 302,102 320,100C338,99 354,99 368,100Z','M376,120C332,110 284,124 280,148C277,168 298,178 328,174C352,172 372,172 392,174Z','M396,200C348,188 282,204 274,236C268,262 290,280 328,276C358,273 382,274 404,278Z'];
+const meio=(a,b,t)=>{const n=b.match(/-?[\d.]+/g).map(Number);let i=0;return a.replace(/-?[\d.]+/g,m=>{const v=+m+(n[i++]-m)*t;return v.toFixed(1)})};
+const ic=$('incho');
+const incha=()=>{const t=ic.value/100;cheio.forEach((p,i)=>{const d=meio(sadio[i],fim[i],t);p.setAttribute('d',d);som[i].setAttribute('d',d)});
+const cor=(a,b)=>`color-mix(in srgb,var(${b}) ${Math.round(t*100)}%,var(${a}))`;$('incha').style.fill=cor('--mucosa','--inflamed');$('incha-s').style.fill=cor('--mucosa-sh','--inflamed-sh');
+todos('#incha ~ .hl, #incha-s ~ .hl').forEach(e=>e.style.opacity=.32*t);todos('#nariz .spark').forEach(e=>e.style.opacity=t);todos('#nariz .pin').slice(4).forEach(e=>e.style.opacity=t<.25?0:1);
+$('muco').setAttribute('opacity',t.toFixed(2));$('barra').setAttribute('opacity',t>.6?1:0);$('ar-d').setAttribute('d','M262,302V'+(t>.6?287:Math.round(80+t*150)));$('ponta-d').setAttribute('opacity',t>.6?0:1);$('ponta-d').setAttribute('transform','translate(0 '+Math.round(t*150)+')');
+ic.setAttribute('aria-valuetext',t<.25?'controlled':t<.65?'improving':'flare-up')};
+ic.addEventListener('input',incha);
+
+/* fases da crise */
+const nv=$('niveis'),nomes=['none','a little','medium','a lot'],por={1:[0,0,0,0],2:[3,3,3,1],3:[1,1,1,3]};
+const fase=v=>{$('cena').dataset.f=v;todos('.fase').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+todos('i',nv).forEach((e,i)=>e.style.width=por[v][i]/3*100+'%');todos('em',nv).forEach((e,i)=>e.textContent=nomes[por[v][i]]);
+$('vaso').setAttribute('d',v==='1'?'M0,300C120,288 360,288 480,300V334C360,326 120,326 0,334Z':'M0,292C120,276 360,276 480,292V338C360,334 120,334 0,338Z')};
+$('fases').addEventListener('click',e=>{const b=e.target.closest('.fase');if(b)fase(b.dataset.v)});fase('2');
+
+/* quarto */
+const cx=todos('#casa input'),pn=todos('#planta .pino');let feito=guarda('quarto');if(!Array.isArray(feito))feito=[];
+const conta=()=>{pn.forEach((p,i)=>p.classList.toggle('ok',cx[i].checked));const n=cx.filter(c=>c.checked).length;$('feitos').textContent=n+' of '+cx.length+' done'+(n===cx.length?'. The bedroom is ready.':'')};
+const mostra=n=>{pn.forEach((p,i)=>p.setAttribute('aria-pressed',i===n));cx.forEach((c,i)=>c.closest('li').classList.toggle('aqui',i===n))};
+cx.forEach((c,i)=>{c.checked=feito.includes(i);c.addEventListener('change',()=>{conta();mostra(i);guarda('quarto',cx.flatMap((c,i)=>c.checked?[i]:[]))})});
+pn.forEach((p,i)=>p.addEventListener('click',()=>{mostra(i);const l=cx[i].closest('li'),r=l.getBoundingClientRect();if(r.bottom>innerHeight||r.top<70)l.scrollIntoView({block:'center',behavior:'smooth'})}));conta();
+
+/* alergia, resfriado ou sinusite */
+const cp=$('compara'),pistas=()=>{for(const g of 'ars'){const n=todos(`input[data-g=${g}]:checked`,cp).length,d=cp.querySelector(`.tres [data-g=${g}]`);d.querySelector('i').style.width=n/3*100+'%';d.lastElementChild.textContent=n+' of 3'}$('comp-x').hidden=!cp.querySelector('input[data-g=x]').checked};
+cp.addEventListener('change',pistas);pistas();
+
+/* mira do spray */
+const mao=m=>{const o=m==='oposta';$('jatosvg').dataset.m=m;$('frasco').style.transform=`rotate(${o?14:-16}deg)`;todos('#maos .btn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+$('mao-t').textContent=o?'The jet reaches the turbinates':'The jet hits the septum';$('mao-d').textContent=o?'The hand on the other side tilts the nozzle outward. The medicine spreads where the inflammation is, and the septum is protected.':'The hand on the same side tilts the nozzle toward the middle. Less medicine goes where it is needed, and the risk of bleeding increases.'};
+$('maos').addEventListener('click',e=>{const b=e.target.closest('.btn');if(b)mao(b.dataset.m)});mao('mesma');
+
+/* diário */
+const chave=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const atras=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};const curto=d=>d.toLocaleDateString('en-US',{day:'numeric',month:'short'}).replace('.','');
+let notas=guarda('diario');if(!notas||typeof notas!=='object'||Array.isArray(notas))notas={};let ex=null,resumo='';
+const um=v=>v.toLocaleString('en-US',{maximumFractionDigits:1});
+const desenha=()=>{const t=ex||notas,L=[];for(let i=27;i>=0;i--){const d=atras(i),v=t[chave(d)];L.push(v&&typeof v.n==='number'?{d,...v}:{d})}
+$('dias').replaceChildren(...L.map(x=>{const e=document.createElement('i');if(x.n===undefined)e.className='nada';else{e.className=x.n<=2?'ok':x.n<5?'mid':'';e.style.height=Math.max(3,x.n*10)+'%';e.title=curto(x.d)+': '+x.n}return e}));
+$('d0').textContent=curto(L[0].d);const T=L.filter(x=>x.n!==undefined),m=a=>a.reduce((s,x)=>s+x.n,0)/a.length;let s;
+if(!T.length)s='Save your first score to start.';else{const alto=T.filter(x=>x.n>=5).length,usou=T.filter(x=>x.s).length,cp=L.slice(0,14).filter(x=>x.n!==undefined),fi=L.slice(14).filter(x=>x.n!==undefined);
+s=`${T.length} ${T.length===1?'day recorded':'days recorded'}, average ${um(m(T))}. ${alto} with a score of 5 or more. Medicine used as agreed on ${usou}.`;if(cp.length>=5&&fi.length>=5)s+=` Average of the first two weeks: ${um(m(cp))}; of the last two: ${um(m(fi))}.`}
+resumo=s;$('dres').textContent=(ex?'Made-up example. ':'')+s;$('dias').setAttribute('aria-label',(ex?'Example. ':'')+s);$('dcp').hidden=$('dap').hidden=!!ex||!T.length;$('dex').textContent=ex?'Back to my diary':'See an example'};
+const diz=t=>{$('dmsg').textContent=t};
+$('dn').addEventListener('input',()=>{$('dnv').textContent=$('dn').value});
+$('dg').addEventListener('click',()=>{ex=null;notas[chave(atras(0))]={n:+$('dn').value,s:$('ds').checked};const ok=guarda('diario',notas);desenha();diz(ok?'Saved. If you change your mind today, just save again.':'This browser did not allow saving: the score disappears when the page closes.')});
+$('dex').addEventListener('click',()=>{if(ex)ex=null;else{ex={};[7,8,6,7,7,8,6,7,6,6,5,6,5,4,5,4,4,3,4,3,3,2,3,2,2,3,1,2].forEach((n,i)=>{ex[chave(atras(27-i))]={n,s:i>2&&i!==11}})}desenha()});
+$('dcp').addEventListener('click',async()=>{const l=[];for(let i=27;i>=0;i--){const v=notas[chave(atras(i))];if(v)l.push(curto(atras(i))+': '+v.n+(v.s?' (used the medicine)':''))}try{await navigator.clipboard.writeText('Rhinitis diary, score from 0 to 10\n'+resumo+'\n\n'+l.join('\n'));diz('Summary copied. Paste it into a message or your notes.')}catch{diz('Couldn’t copy in this browser.')}});
+let certeza=0;$('dap').addEventListener('click',()=>{if(!certeza){certeza=setTimeout(()=>{certeza=0;$('dap').textContent='Erase diary'},4000);$('dap').textContent='Tap again to erase';return}clearTimeout(certeza);certeza=0;$('dap').textContent='Erase diary';notas={};guarda('diario',null);desenha();diz('Diary erased.')});
+desenha();
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/hashimoto/" style="--c:#b3a6ea;--t:#17122b;--f:#4a3b8f"><b style="font-family:l-lit7">Hashimoto&#x27;s and the thyroid</b><span>Tests, treatment, food, pregnancy and what changed in the guidelines.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 60C40 34 36 12 23 14C6 18 8 66 24 84C36 94 44 78 50 72C56 78 64 94 76 84C92 66 94 18 77 14C64 12 60 34 55 60z"/><circle class="b" cx="24" cy="36" r="5"/><circle class="b" cx="28" cy="58" r="6.5"/><circle class="b" cx="76" cy="44" r="6.5"/><circle class="b" cx="72" cy="66" r="4.5"/><circle class="b" cx="22" cy="72" r="3.5"/><circle class="b" cx="80" cy="28" r="3.5"/></svg></a><a class="l" href="/biblioteca/cancer/" style="--c:#34286e;--t:#f4f3f8;--f:#e58fb0"><b style="font-family:l-atkhn8">Cancer: understand and act</b><span>Prevention, screening, treatments, patient rights in Brazil and where to find help. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="27" cy="27" r="12" stroke-width="3.6"/><circle cx="27" cy="27" r="4"/><circle class="c" cx="52" cy="19" r="12" stroke-width="3.6"/><circle cx="52" cy="19" r="4"/><circle class="c" cx="76" cy="31" r="12" stroke-width="3.6"/><circle cx="76" cy="31" r="4"/><circle class="c" cx="20" cy="54" r="12" stroke-width="3.6"/><circle cx="20" cy="54" r="4"/><circle class="c" cx="77" cy="59" r="12" stroke-width="3.6"/><circle cx="77" cy="59" r="4"/><circle class="c" cx="33" cy="80" r="12" stroke-width="3.6"/><circle cx="33" cy="80" r="4"/><circle class="c" cx="59" cy="82" r="12" stroke-width="3.6"/><circle cx="59" cy="82" r="4"/><path class="b" d="M50 34C62 32 70 42 67 52C68 62 58 70 48 67C36 68 30 58 34 49C34 40 42 34 50 34z"/><circle class="e" cx="49" cy="51" r="8"/></svg></a><a class="l" href="/en/biblioteca/demencia/" style="--c:#231e36;--t:#f3f0fa;--f:#a99cf5"><b style="font-family:l-atkhn8">Dementia: understanding and caring</b><span>Signs, types, medicines, day-to-day care and services in Brazil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="b" cx="50" cy="27" r="18.5"/><circle class="b" cx="71.9" cy="42.9" r="18.5"/><circle class="b" cx="63.5" cy="68.6" r="18.5"/><circle class="b" cx="36.5" cy="68.6" r="18.5"/><circle class="b" cx="28.1" cy="42.9" r="18.5"/><circle cx="50" cy="50" r="10"/><circle class="e" cx="50" cy="50" r="4"/></svg></a><p><a href="/en/biblioteca/#saude">Body and health</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
