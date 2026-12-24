@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Physical Fitness</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="The smallest dose of training that works, for people who sit all day."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/condicao-fisica/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/condicao-fisica/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/condicao-fisica/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/condicao-fisica/"><meta property="og:title" content="Stamina, strength and mobility"><meta property="og:description" content="The smallest dose of training that works, for people who sit all day."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/condicao-fisica.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-new6;src:url(/biblioteca/fontes/titulos/l-new6.woff2);font-display:swap}@font-face{font-family:l-schg8;src:url(/biblioteca/fontes/titulos/l-schg8.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(/biblioteca/fontes/titulos/l-lit7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#0b7a72"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#saude">Health</a><a class="i" href="/biblioteca/condicao-fisica/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>Physical Fitness</h1>
+  <p class="lead">How to build cardio, strength, mobility and energy from scratch, with the smallest dose that works, safe progression and a plan that fits a life of desk work.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How the body adapts</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#partida"><span>03</span>Starting point and safety</a></li>
+    <li><a href="#movimento"><span>04</span>Daily movement</a></li>
+    <li><a href="#base"><span>05</span>Cardio: the aerobic base</a></li>
+    <li><a href="#intenso"><span>06</span>Cardio: intense work</a></li>
+    <li><a href="#forca"><span>07</span>Strength: fundamentals</a></li>
+    <li><a href="#programas"><span>08</span>Strength: ready-made programs</a></li>
+    <li><a href="#tecnica"><span>09</span>Technique for the basic movements</a></li>
+    <li><a href="#mobilidade"><span>10</span>Mobility and balance</a></li>
+    <li><a href="#recuperacao"><span>11</span>Recovery</a></li>
+    <li><a href="#comida"><span>12</span>Eating for training</a></li>
+    <li><a href="#dor"><span>13</span>Pain, injury and warning signs</a></li>
+    <li><a href="#rotina"><span>14</span>Fitting it into your routine</a></li>
+    <li><a href="#sentado"><span>15</span>People who work sitting down</a></li>
+    <li><a href="#exercicios"><span>16</span>Tests and challenges</a></li>
+    <li><a href="#ferramentas"><span>17</span>Three interactive tools</a></li>
+    <li><a href="#plano"><span>18</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>19</span>Levels</a></li>
+    <li><a href="#situacoes"><span>20</span>Real situations</a></li>
+    <li><a href="#erros"><span>21</span>Mistakes and myths</a></li>
+    <li><a href="#kit"><span>22</span>Pocket protocol</a></li>
+    <li><a href="#fontes"><span>23</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>The biggest leap is getting off zero.</strong> Going from nothing to a little pays more than any fine-tuning.</span></li><li><span><strong>Consistency beats intensity.</strong> Plan the dose you would do in a bad week.</span></li><li><span><strong>Change one thing at a time:</strong> more time, or more load, or more frequency. Never all three together.</span></li><li><span><strong>Cardio and strength complete each other.</strong> One does not replace the other; both go into the week.</span></li><li><span><strong>The body improves at rest.</strong> Without sleep and food, training doesn’t turn into results.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#partida"><b>I’ve been inactive for a long time</b>Safety screening and starting point</a></li><li><a href="#programas"><b>I want a ready-made workout</b>At home or at the gym</a></li><li><a href="#sentado"><b>I work sitting down</b>What to do during the day</a></li><li><a href="#dor"><b>I felt a pain</b>What is normal and what is a warning</a></li><li><a href="#rotina"><b>I can never keep it up</b>How to make it fit</a></li><li><a href="#base"><b>I get winded climbing stairs</b>How to build cardio</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Fitness is not looks, and it is not suffering. It is the body’s capacity to do work: climb, carry, hold, react and recover. It is built with small stimuli repeated over a long time, and most of the gain lies in going from “nothing” to “a little”.</p>
+<ul>
+  <li><strong>The biggest leap is getting off zero.</strong> In a synthesis of 57 studies with device-counted steps, people who took about 7,000 steps a day had a 47% lower risk of death than those who took 2,000. Going from 2,000 to 4,000 was already associated with a relevant drop. Above 7,000 the gain continued, but it was small for most outcomes.</li>
+  <li><strong>Cardio fitness is one of the best portraits of your health.</strong> In 122,007 people who took a treadmill test, mortality fell with each step up in fitness, with no visible ceiling. The difference between the least fit group and the elite group was greater than that associated with smoking or having diabetes.</li>
+  <li><strong>Strength asks for little time.</strong> A meta-analysis of cohort studies found a 10 to 17% lower risk of death in people who did strengthening activities, with the greatest benefit near 30 to 60 minutes a week.</li>
+  <li><strong>One minute counts.</strong> In 25,000 people who did no formal exercise, three to four daily bursts of vigorous effort lasting up to a minute or two (climbing stairs fast, running for the bus) were associated with much lower mortality.</li>
+</ul>
+<div class="nota"><strong>How to read these numbers.</strong> Almost all come from observational studies: healthier people move more, and not just the other way around. The effect sizes are probably inflated. The direction, however, is consistent across dozens of cohorts and supported by training trials that measure blood pressure, glucose, strength and cardio fitness. Use the numbers as a direction, not a promise.</div>
+<div class="nota"><strong>What this manual delivers:</strong> a method for getting off zero safely, criteria for progressing, ready-made programs for home and gym, and three calculators. It does not replace a medical assessment, physical therapy or the guidance of an exercise professional. If you have heart disease, uncontrolled blood pressure or diabetes, are pregnant or feel any of the signs in section 13, get assessed before you start.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-corpo-se-adapta"><span class="n">01</span>How the body adapts</h2>
+<p>The body does not improve during training. It improves afterward, by rebuilding itself slightly above the previous level to handle the same effort at a lower cost. The whole method derives from this cycle.</p>
+<h3 id="s-o-ciclo-estimulo-recuperacao-adaptacao">The stimulus, recovery, adaptation cycle</h3>
+<ol>
+  <li><strong>Stimulus.</strong> An effort above the usual creates fatigue and signals that current capacity is not enough.</li>
+  <li><strong>Recovery.</strong> With sleep, food and time, the body repairs and replenishes.</li>
+  <li><strong>Adaptation.</strong> Capacity comes back slightly above the starting point.</li>
+  <li><strong>New stimulus.</strong> If the next effort is the same, adaptation stalls. If it is slightly greater, the cycle continues.</li>
+</ol>
+<p>Too weak a stimulus signals nothing. Too strong a stimulus, or one without recovery, builds up fatigue faster than adaptation. The job is to stay in the middle range for years.</p>
+<h3 id="s-o-que-muda-em-cada-sistema">What changes in each system</h3>
+<div class="rolar"><table>
+<tr><th>System</th><th>What training changes</th><th>How soon you notice</th></tr>
+<tr><td>Nervous</td><td>Coordination and recruitment of fibers; you get stronger before you gain muscle</td><td>2 to 4 weeks</td></tr>
+<tr><td>Heart and blood</td><td>The heart pumps more per beat; resting heart rate falls</td><td>3 to 6 weeks</td></tr>
+<tr><td>Muscle (energy)</td><td>More mitochondria and capillaries; you tire less at the same pace</td><td>4 to 8 weeks</td></tr>
+<tr><td>Muscle (size)</td><td>Thicker fibers</td><td>6 to 12 weeks to be visible</td></tr>
+<tr><td>Tendon and bone</td><td>More stiffness and density</td><td>Months; it is the slowest system</td></tr>
+</table></div>
+<div class="nota"><strong>The most important consequence.</strong> Muscle and cardio improve in weeks; tendons and joints take months. People who progress at the pace they feel capable of usually get injured between the fourth and tenth week, when the engine has already become stronger than the chassis. Hence the rule of small increases. The time frames in the table are general references and vary a lot between people.</div>
+<h3 id="s-quatro-leis-do-treino">Four laws of training</h3>
+<ul>
+  <li><strong>Overload.</strong> There is adaptation only when effort exceeds the usual.</li>
+  <li><strong>Specificity.</strong> The body adapts to what it was asked to do. Running improves running; squatting improves the squat. Transfer exists, but it is partial.</li>
+  <li><strong>Reversibility.</strong> What isn’t used is lost. Cardio drops within a few weeks of stopping; strength takes longer, and what was gained comes back faster when you resume.</li>
+  <li><strong>Individuality.</strong> The same dose produces different responses. Compare yourself with you three months ago.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Consistency beats intensity.</strong> Three average workouts a week for a year outdo any heroic month. Plan the dose you would do in a bad week.</li>
+  <li><strong>Start below what you can handle.</strong> The first two weeks are for learning the movement and creating the time slot. Finishing wanting more is the right sign.</li>
+  <li><strong>Progress one variable at a time.</strong> More time, or more load, or more frequency. Never all three in the same week.</li>
+  <li><strong>Train all four capacities.</strong> Cardio, strength, mobility and balance. The one you avoid is generally the one that limits you most.</li>
+  <li><strong>Mostly easy, a small part hard.</strong> In cardio, a lot of light volume and a little hard volume. In strength, a few well-done sets close to the limit.</li>
+  <li><strong>Recovery is part of training.</strong> Short sleep and too little food turn stimulus into wear.</li>
+  <li><strong>Measure little, and always.</strong> Three or four numbers tracked over months say more than how you feel that day.</li>
+</ol>
+</section>
+
+<section id="partida">
+<h2 id="s-03-ponto-de-partida-e-seguranca"><span class="n">03</span>Starting point and safety</h2>
+<h3 id="s-antes-de-comecar-triagem-de-dois-minutos">Before you start: a two-minute screening</h3>
+<p>Get a medical assessment before starting vigorous effort if any item below is true:</p>
+<ul>
+  <li>Pain, tightness or pressure in the chest during effort or at rest.</li>
+  <li>Disproportionate shortness of breath, fainting or dizziness on effort.</li>
+  <li>Frequent palpitations or an irregular heartbeat.</li>
+  <li>Known heart, kidney or metabolic disease; uncontrolled high blood pressure.</li>
+  <li>A first-degree relative with sudden death or early heart disease.</li>
+  <li>Pregnancy, recent surgery or joint pain that gets worse with movement.</li>
+</ul>
+<p>Without any of these, walking and doing light bodyweight exercises is safe for almost every adult. The risk of staying still is greater than that of starting slowly.</p>
+<h3 id="s-linha-de-base-seis-medidas">Baseline: six measurements</h3>
+<p>Measure once now and repeat every six weeks. Write down date and value.</p>
+<div class="rolar"><table>
+<tr><th>Measurement</th><th>How to do it</th><th>What it shows</th></tr>
+<tr><td>Resting heart rate</td><td>On waking, lying down, count your heartbeats for 60 seconds. Average of three mornings</td><td>General fitness and recovery</td></tr>
+<tr><td>Steps per day</td><td>Seven-day average on your phone or watch, without changing your routine</td><td>Baseline movement</td></tr>
+<tr><td>1.6 km (1 mile) walk</td><td>On flat ground, as fast as you can while walking. Note time and heart rate at the end</td><td>Cardio</td></tr>
+<tr><td>Sit-to-stand in 30 s</td><td>Firm chair, arms crossed over the chest. Count complete stands</td><td>Leg strength</td></tr>
+<tr><td>Push-ups</td><td>Maximum with good form, without pausing. If needed, with hands on a bench</td><td>Pushing strength</td></tr>
+<tr><td>One-leg balance</td><td>Barefoot, eyes open, hands on hips. Time until the other foot touches down, maximum 60 s</td><td>Balance</td></tr>
+</table></div>
+<div class="nota"><strong>Why not start with weight on the scale.</strong> Weight changes slowly, swings with water and salt and does not distinguish fat from muscle. In the first weeks, the numbers that respond are those in the table. If weight matters to you, also measure your waist at navel height, once a week, always at the same time.</div>
+</section>
+
+<section id="movimento">
+<h2 id="s-04-movimento-diario"><span class="n">04</span>Daily movement</h2>
+<p>Training for an hour and spending the other fifteen sitting leaves a lot of benefit on the table. Movement spread through the day is the first layer, and the cheapest.</p>
+<h3 id="s-passos">Steps</h3>
+<ul>
+  <li><strong>Find out your average</strong> before setting a goal. Many office workers are between 2,000 and 4,000.</li>
+  <li><strong>Go up by 1,000 a day each week</strong> until you reach 7,000. A thousand steps is about ten minutes of walking.</li>
+  <li><strong>After 7,000, more is optional.</strong> The 10,000 goal came from an advertising campaign, not a study. It does no harm; it just isn’t the minimum threshold.</li>
+  <li><strong>Anchors that work:</strong> ten minutes after each meal, phone calls while walking, getting off one stop early, parking far away, taking the stairs up to the third floor.</li>
+</ul>
+<h3 id="s-tempo-sentado">Sitting time</h3>
+<p>An analysis of more than a million people indicated that sitting more than eight hours a day is associated with higher mortality, and that 60 to 75 minutes a day of moderate activity eliminated that association. Almost no one does that much, so both fronts matter: moving more and interrupting sitting time.</p>
+<ul>
+  <li>Get up every 30 to 60 minutes for two or three minutes. Use trips to the bathroom, water, coffee.</li>
+  <li>Standing still does not replace walking. A height-adjustable desk helps vary your posture; the benefit comes from movement.</li>
+  <li>Screen time on the couch at night counts double: it adds to work sitting and comes with snacking.</li>
+</ul>
+<h3 id="s-rajadas-de-um-minuto">One-minute bursts</h3>
+<p>When life offers a short effort, go at it: climb the stairs fast, carry the groceries in a single trip, walk hard to the car. Three or four times a day, until you are out of breath for a minute. This does not replace training, but it is the best return per minute for people who currently do nothing.</p>
+</section>
+
+<section id="base">
+<h2 id="s-05-folego-a-base-aerobica"><span class="n">05</span>Cardio: the aerobic base</h2>
+<p>The World Health Organization’s recommendation for adults is 150 to 300 minutes a week of moderate aerobic activity, or 75 to 150 of vigorous activity, or a combination. One vigorous minute is worth two moderate ones.</p>
+<h3 id="s-como-saber-a-intensidade-sem-aparelho">How to tell the intensity without a device</h3>
+<div class="rolar"><table>
+<tr><th>Intensity</th><th>Talk test</th><th>Perceived effort (0 to 10)</th><th>Examples</th></tr>
+<tr><td>Light</td><td>You can sing</td><td>1 to 3</td><td>Strolling</td></tr>
+<tr><td>Moderate</td><td>You can talk in full sentences, but not sing</td><td>4 to 5</td><td>Brisk walking, cycling on the flat, easy swimming</td></tr>
+<tr><td>Vigorous</td><td>Short phrases only</td><td>6 to 8</td><td>Running, climbing hills, hard cycling</td></tr>
+<tr><td>Maximum</td><td>You can’t talk</td><td>9 to 10</td><td>Short sprints</td></tr>
+</table></div>
+<h3 id="s-a-base-ritmo-de-conversa">The base: conversation pace</h3>
+<p>Most of your aerobic volume should be at low-moderate intensity, where you breathe through your nose or talk without pausing. This is the pace that builds the machine (heart, capillaries, mitochondria) with little wear, which is why it can be repeated many times.</p>
+<ul>
+  <li><strong>Common mistake:</strong> doing every workout at a “kind of hard” pace. It tires you like a hard workout and pays like an easy one.</li>
+  <li><strong>Type:</strong> the one you will do for years. Brisk walking, light running, cycling, swimming, rowing, dancing. For people who are overweight or have knee pain, cycling, the elliptical and water spare the joints.</li>
+  <li><strong>Progression:</strong> increase the week’s total time by about 10% at a time and stay two weeks on each step.</li>
+</ul>
+<h3 id="s-do-zero-a-corrida-continua">From zero to continuous running</h3>
+<p>For those who want to run: three sessions a week, with a day in between. Move up a stage only when the current one is comfortable.</p>
+<div class="rolar"><table>
+<tr><th>Stage</th><th>Session (repeat the block)</th><th>Total</th></tr>
+<tr><td>1</td><td>1 min jog + 2 min walk, 8 times</td><td>24 min</td></tr>
+<tr><td>2</td><td>2 min jog + 2 min walk, 6 times</td><td>24 min</td></tr>
+<tr><td>3</td><td>3 min jog + 1 min walk, 6 times</td><td>24 min</td></tr>
+<tr><td>4</td><td>5 min jog + 1 min walk, 4 times</td><td>24 min</td></tr>
+<tr><td>5</td><td>10 min jog + 1 min walk, 2 times</td><td>22 min</td></tr>
+<tr><td>6</td><td>20 to 25 min of continuous jogging</td><td>25 min</td></tr>
+</table></div>
+<p>The jog should be so slow it seems ridiculous. If you can’t talk, it is too fast.</p>
+</section>
+
+<section id="intenso">
+<h2 id="s-06-folego-o-trabalho-intenso"><span class="n">06</span>Cardio: intense work</h2>
+<p>Hard effort in short blocks raises the ceiling of your cardio faster than easy pace alone. In people who already have a base, intense intervals usually yield a bit more aerobic capacity per minute trained. The price is more wear, so the dose is small.</p>
+<h3 id="s-regras">Rules</h3>
+<ul>
+  <li>Only after four to six weeks of regular base training.</li>
+  <li>One session a week; two at most, for people who have been training for months.</li>
+  <li>Always with ten minutes of progressive warm-up and five of cool-down.</li>
+  <li>Preferably a low-impact type at first: cycling, walking uphill, rowing, elliptical.</li>
+</ul>
+<h3 id="s-tres-formatos-do-mais-suave-ao-mais-duro">Three formats, from gentlest to hardest</h3>
+<div class="rolar"><table>
+<tr><th>Format</th><th>Structure</th><th>Effort in the block</th><th>For whom</th></tr>
+<tr><td>Hills</td><td>6 to 8 times: 1 min hard uphill, walk down</td><td>7 out of 10</td><td>First contact with intensity</td></tr>
+<tr><td>Long blocks</td><td>4 times: 4 min hard, 3 min easy</td><td>8 out of 10, short phrases</td><td>People who can already sustain 30 min continuously</td></tr>
+<tr><td>Short sprints</td><td>8 to 10 times: 30 s very hard, 90 s easy</td><td>9 out of 10</td><td>People who have been training for months and have no restrictions</td></tr>
+</table></div>
+<div class="nota"><strong>Weekly distribution.</strong> A practical reference used by endurance coaches is about four fifths of the time at an easy pace and one fifth at a hard pace. For someone who trains three times a week, that means two easy workouts and one with intense blocks.</div>
+</section>
+
+<section id="forca">
+<h2 id="s-07-forca-fundamentos"><span class="n">07</span>Strength: fundamentals</h2>
+<p>The WHO recommends strengthening activities for all major muscle groups on two or more days a week. Strength protects joints, maintains independence in old age, improves glucose control and makes everything else easier. From middle age on, muscle mass is lost each decade without training, and strength training is what slows that loss.</p>
+<h3 id="s-seis-padroes-de-movimento">Six movement patterns</h3>
+<p>A complete program covers all six. One exercise from each already makes a workout.</p>
+<div class="rolar"><table>
+<tr><th>Pattern</th><th>At home</th><th>At the gym</th></tr>
+<tr><td>Squat</td><td>Chair squat, bodyweight squat, lunge</td><td>Barbell or dumbbell squat, leg press</td></tr>
+<tr><td>Hip hinge</td><td>Glute bridge, backpack deadlift</td><td>Deadlift, Romanian deadlift, leg curl machine</td></tr>
+<tr><td>Horizontal push</td><td>Incline push-up, floor push-up</td><td>Bench press, dumbbell bench press</td></tr>
+<tr><td>Overhead push</td><td>Pike push-up, overhead press with water jugs</td><td>Dumbbell or barbell overhead press</td></tr>
+<tr><td>Pull</td><td>Backpack row, inverted row under a table, resistance band</td><td>Row, lat pulldown, pull-up</td></tr>
+<tr><td>Stabilize and carry</td><td>Plank, side plank, walking with heavy bags</td><td>Farmer’s walk, weighted plank</td></tr>
+</table></div>
+<h3 id="s-as-variaveis-que-importam">The variables that matter</h3>
+<ul>
+  <li><strong>Effort.</strong> The set needs to end close to the limit: when you feel you could do only one to three more reps with good form. Sets that end with plenty to spare signal almost nothing. Going to total failure on every set is not necessary and increases wear.</li>
+  <li><strong>Repetitions.</strong> Light and heavy loads build muscle similarly when the set gets close to the limit. For maximum strength, heavier loads pay more. Practical range: 6 to 15 reps; 8 to 12 for most exercises.</li>
+  <li><strong>Volume.</strong> Hard sets per muscle group per week. A meta-analysis of 15 studies showed a graded relationship: more sets, more mass gained, with diminishing returns. More recent analyses suggest that about four weekly sets per group already produce measurable gains. Start there; the range of five to ten covers most of the benefit.</li>
+  <li><strong>Frequency.</strong> Each group twice a week spreads the volume better. Two full-body workouts do the job.</li>
+  <li><strong>Rest between sets.</strong> One to two minutes for small exercises; two to three for squats, deadlifts and bench press. Resting too little reduces the load and the stimulus.</li>
+  <li><strong>Range and tempo.</strong> Full, controlled movement, about two seconds on the way down. Don’t use momentum.</li>
+</ul>
+<h3 id="s-progressao-dupla">Double progression</h3>
+<p>This is the simplest rule for knowing when to raise the load.</p>
+<ol>
+  <li>Choose a rep range, for example 8 to 12.</li>
+  <li>Start with a load that allows 8 in every set, with one or two to spare.</li>
+  <li>At each workout, try to add one rep in some set.</li>
+  <li>When every set reaches 12, raise the load by the smallest increment available and go back to 8.</li>
+</ol>
+<p>With bodyweight, the “load” goes up by switching to a harder variation: incline push-up, then on the floor, then with feet raised.</p>
+</section>
+
+<section id="programas">
+<h2 id="s-08-forca-programas-prontos"><span class="n">08</span>Strength: ready-made programs</h2>
+<h3 id="s-programa-a-em-casa-sem-equipamento-2-a-3-vezes">Program A: at home, no equipment (2 to 3 times a week, 25 min)</h3>
+<div class="rolar"><table>
+<tr><th>Exercise</th><th>Sets × reps</th><th>Progression</th></tr>
+<tr><td>Chair squat</td><td>3 × 8 to 15</td><td>Without a chair; then with a backpack; then lunge</td></tr>
+<tr><td>Incline push-up (hands on a counter)</td><td>3 × 6 to 12</td><td>Hands lower; floor; feet raised</td></tr>
+<tr><td>Glute bridge</td><td>3 × 10 to 15</td><td>One leg; with a backpack on the hips</td></tr>
+<tr><td>Backpack row</td><td>3 × 8 to 12 per side</td><td>More books in the backpack; inverted row under a table</td></tr>
+<tr><td>Plank</td><td>3 × 20 to 45 s</td><td>Side plank; plank with one foot raised</td></tr>
+</table></div>
+<h3 id="s-programa-b-academia-corpo-inteiro-2-a-3-vezes">Program B: gym, full body (2 to 3 times a week, 45 min)</h3>
+<div class="rolar"><table>
+<tr><th>Exercise</th><th>Sets × reps</th><th>Note</th></tr>
+<tr><td>Squat or leg press</td><td>3 × 6 to 10</td><td>First in the workout, while fresh</td></tr>
+<tr><td>Dumbbell bench press</td><td>3 × 8 to 12</td><td>Dumbbells ask less of the shoulder joint</td></tr>
+<tr><td>Seated or bent-over row</td><td>3 × 8 to 12</td><td>Hold for a second at the end of the pull</td></tr>
+<tr><td>Romanian deadlift</td><td>2 to 3 × 8 to 12</td><td>Neutral spine, hips back</td></tr>
+<tr><td>Dumbbell overhead press</td><td>2 × 8 to 12</td><td>Seated, if your lower back complains</td></tr>
+<tr><td>Lat pulldown</td><td>2 × 8 to 12</td><td>Switch to pull-ups when possible</td></tr>
+<tr><td>Plank or loaded carry</td><td>2 × 30 to 45 s</td><td>Closes the workout</td></tr>
+</table></div>
+<h3 id="s-programa-c-quatro-dias-superior-e-inferior">Program C: four days, upper and lower</h3>
+<p>For those who completed three months of program B without missing weeks. Monday and Thursday: lower body (squat, Romanian deadlift, lunge, calves, plank). Tuesday and Friday: upper body (bench press, row, overhead press, pulldown, one biceps and one triceps exercise). Three sets of each, same progression rule.</p>
+<h3 id="s-programa-minimo-dez-minutos">Minimum program: ten minutes</h3>
+<p>For the week when nothing fits. One circuit, three rounds, one minute of rest between rounds: 10 squats, 8 push-ups in the variation you have mastered, 10 backpack rows per side, 30 seconds of plank. Keeping the habit alive is worth more than the day’s stimulus.</p>
+<h3 id="s-aquecimento">Warm-up</h3>
+<p>Five minutes of light movement that warms the body, then one or two sets of the first exercise with half the load. Long static stretching before strength training doesn’t help and may slightly reduce performance; leave it for later.</p>
+</section>
+
+<section id="tecnica">
+<h2 id="s-09-tecnica-dos-movimentos-basicos"><span class="n">09</span>Technique for the basic movements</h2>
+<p>Good technique is the kind that loads the right muscle without joint pain. Film yourself from the side once a month: the video shows what the feeling hides.</p>
+<h3 id="s-agachamento">Squat</h3>
+<ul>
+  <li>Feet shoulder-width apart, toes slightly out.</li>
+  <li>Start by moving the hips back and down, as if sitting.</li>
+  <li>Knees follow the direction of the feet and don’t cave in.</li>
+  <li>Heels on the floor the whole time; chest open; go down to where your spine stays firm.</li>
+</ul>
+<h3 id="s-dobrar-o-quadril-terra-e-variacoes">Hip hinge (deadlift and variations)</h3>
+<ul>
+  <li>Knees slightly bent; the movement is the hips going back.</li>
+  <li>Neutral spine from start to finish: neither rounded nor overarched.</li>
+  <li>Load close to the body, brushing the legs.</li>
+  <li>Come up by pushing the floor and squeezing the glutes, without throwing the torso back at the end.</li>
+</ul>
+<h3 id="s-flexao">Push-up</h3>
+<ul>
+  <li>Hands slightly wider than the shoulders; body in line from head to heels.</li>
+  <li>Elbows at about 45 degrees from the torso, not flared straight out.</li>
+  <li>Chest almost touches the surface; come up without letting the hips drop.</li>
+  <li>If the hips sag, the variation is too hard: raise your hands.</li>
+</ul>
+<h3 id="s-remada">Row</h3>
+<ul>
+  <li>Firm torso; pull the elbow back, toward the hip.</li>
+  <li>Bring the shoulder blades together at the end and hold for a moment.</li>
+  <li>Don’t use the torso for momentum.</li>
+</ul>
+<h3 id="s-prancha">Plank</h3>
+<ul>
+  <li>Elbows under the shoulders; body in line; glutes and abs tight.</li>
+  <li>When the hips start to drop, the set is over. Twenty seconds done well are worth more than a crooked minute.</li>
+</ul>
+<h3 id="s-respiracao-e-firmeza-do-tronco">Breathing and a firm trunk</h3>
+<p>In light exercises, breathe out on the effort. With heavy loads, breathe in before going down, brace your abs as if about to be pushed and breathe out as you pass the hardest point. People with high blood pressure should avoid holding their breath for long.</p>
+</section>
+
+<section id="mobilidade">
+<h2 id="s-10-mobilidade-e-equilibrio"><span class="n">10</span>Mobility and balance</h2>
+<p>Mobility is being able to use the joint’s range with control. The best way to keep it is to train strength through the full range. Stretching helps when a specific restriction prevents a movement.</p>
+<h3 id="s-rotina-de-oito-minutos-diaria-ou-depois-do-tre">Eight-minute routine (daily or after training)</h3>
+<div class="rolar"><table>
+<tr><th>Movement</th><th>Dose</th><th>Target</th></tr>
+<tr><td>Cat-cow, on all fours</td><td>10 slow cycles</td><td>Whole spine</td></tr>
+<tr><td>Thoracic rotation lying on your side</td><td>8 per side</td><td>Upper back, stiff in people who type</td></tr>
+<tr><td>Kneeling hip flexor stretch</td><td>45 s per side</td><td>Front of the hip, shortened by sitting</td></tr>
+<tr><td>Deep squat holding on to a support</td><td>60 s, with pauses</td><td>Ankle, knee, hip</td></tr>
+<tr><td>Hamstrings, lying down with the leg extended</td><td>45 s per side</td><td>Back of the thigh</td></tr>
+<tr><td>Hang from a bar or stretch the chest in a doorway</td><td>30 to 45 s</td><td>Shoulders and chest</td></tr>
+</table></div>
+<h3 id="s-equilibrio">Balance</h3>
+<p>Balance is lost without warning and is what most prevents falls in old age. For older people, the WHO recommends balance and functional strength activities on three or more days a week. For everyone else, one minute a day is enough to maintain it.</p>
+<ul>
+  <li>Brush your teeth on one foot, switching halfway.</li>
+  <li>Progression: eyes closed; on a cushion; moving your head.</li>
+  <li>Walk in a straight line, heel touching the toe of the other foot, ten steps forward and ten backward.</li>
+</ul>
+<div class="nota"><strong>What stretching doesn’t do.</strong> The available reviews do not show that stretching before or after exercise meaningfully reduces muscle soreness in the following days. It increases range and can feel good, which is reason enough to do it.</div>
+</section>
+
+<section id="recuperacao">
+<h2 id="s-11-recuperacao"><span class="n">11</span>Recovery</h2>
+<ul>
+  <li><strong>Sleep.</strong> It is the main tool. Short nights worsen performance, increase perceived effort and are associated with more injuries. In a week of bad sleep, keep the frequency and cut the volume in half.</li>
+  <li><strong>Interval between workouts.</strong> About 48 hours before repeating the same muscle group with high effort. Walking and light training can be daily.</li>
+  <li><strong>Delayed muscle soreness.</strong> It appears 24 to 72 hours after a new stimulus, goes away in a few days and decreases a lot from the third week on. It is not a measure of workout quality. Light movement relieves it more than total rest.</li>
+  <li><strong>Easy week.</strong> Every six to eight weeks, or when your numbers drop for two workouts in a row, do a week with half the sets and the same load. This is a practical reference; adjust it to your body.</li>
+  <li><strong>Life stress counts.</strong> Tight deadlines, little sleep and hard training draw on the same recovery budget.</li>
+</ul>
+<h3 id="s-sinais-de-que-a-dose-passou-do-ponto">Signs that the dose has gone too far</h3>
+<ul>
+  <li>Resting heart rate five or more beats above your average for several days.</li>
+  <li>Performance falling for more than a week.</li>
+  <li>Worse sleep, irritability, a lack of desire to train that isn’t usual for you.</li>
+  <li>Joint pain that doesn’t ease in two or three days.</li>
+</ul>
+<p>Response: one week of reduced volume, sleep as a priority and enough food. If it persists, get assessed.</p>
+</section>
+
+<section id="comida">
+<h2 id="s-12-comer-para-treinar"><span class="n">12</span>Eating for training</h2>
+<p>This is not a nutrition manual. What follows is the minimum that supports training.</p>
+<h3 id="s-proteina">Protein</h3>
+<p>A meta-analysis of 49 trials with 1,863 participants showed that protein supplementation increases strength and mass gains from strength training, with a small effect, and that above about 1.6 g per kilogram of body weight per day there was no additional gain in lean mass. Source and timing made no relevant difference.</p>
+<ul>
+  <li><strong>Practical reference:</strong> between 1.2 and 1.6 g per kilogram per day for people who do strength training. For 70 kg (154 lb), 84 to 112 g.</li>
+  <li><strong>How to get there:</strong> a palm-sized serving of protein at each meal (meat, chicken, fish, eggs, dairy, beans with rice, tofu).</li>
+  <li><strong>Supplements</strong> are convenience, not necessity. They are useful when food doesn’t reach the target.</li>
+  <li>People with kidney disease should set the amount with their doctor.</li>
+</ul>
+<h3 id="s-energia-e-peso">Energy and weight</h3>
+<ul>
+  <li>Exercise alone leads to little weight loss; it mainly changes body composition, metabolic health and the maintenance of lost weight. Fat loss depends mostly on food.</li>
+  <li>A large deficit with hard training brings down performance and muscle mass. If the goal is to lose fat, cut food moderately and keep up strength and protein.</li>
+  <li>There is no spot reduction: ab exercises strengthen the abs, but fat comes off the whole body.</li>
+</ul>
+<h3 id="s-antes-durante-e-depois">Before, during and after</h3>
+<ul>
+  <li><strong>Before:</strong> a normal meal two to three hours before, or a light snack with carbohydrate up to one hour before, if training on an empty stomach doesn’t suit you.</li>
+  <li><strong>During:</strong> water according to thirst in sessions of up to an hour. In long workouts in the heat, replace fluid and salt.</li>
+  <li><strong>After:</strong> your next usual meal, with protein. The “window” of minutes after training matters little compared with the day’s total.</li>
+</ul>
+<h3 id="s-suplementos-com-evidencia-razoavel">Supplements with reasonable evidence</h3>
+<div class="rolar"><table>
+<tr><th>Supplement</th><th>What for</th><th>Usual dose</th><th>Caveat</th></tr>
+<tr><td>Creatine monohydrate</td><td>Short, repeated efforts; strength and mass gains with training</td><td>3 to 5 g per day, at any time</td><td>Can raise body weight by retaining water in the muscle. Kidney disease: only with guidance</td></tr>
+<tr><td>Caffeine</td><td>Performance and perceived effort</td><td>A strong coffee 30 to 60 min before</td><td>Disrupts sleep if taken in the afternoon; worsens anxiety in sensitive people</td></tr>
+<tr><td>Protein powder</td><td>Reaching the daily target</td><td>According to the shortfall</td><td>Only completes the food</td></tr>
+</table></div>
+<p>The rest of the shelves (fat burners, isolated amino acids, pre-workouts with many ingredients) have weak or no evidence for people who eat reasonably well.</p>
+</section>
+
+<section id="dor">
+<h2 id="s-13-dor-lesao-e-sinais-de-alerta"><span class="n">13</span>Pain, injury and warning signs</h2>
+<h3 id="s-pare-e-procure-atendimento-imediato">Stop and get immediate medical care</h3>
+<ul>
+  <li>Pain, tightness or pressure in the chest, which may spread to the arm, jaw or back.</li>
+  <li>Intense shortness of breath out of proportion to the effort.</li>
+  <li>Severe dizziness, near-fainting or fainting.</li>
+  <li>A very irregular heartbeat or one that races for no reason.</li>
+  <li>Sudden weakness on one side of the body, slurred speech, loss of vision.</li>
+  <li>Extreme muscle pain with dark urine after an effort far above the usual.</li>
+</ul>
+<h3 id="s-dor-boa-e-dor-ruim">Good pain and bad pain</h3>
+<div class="rolar"><table>
+<tr><th></th><th>Expected</th><th>Sign of a problem</th></tr>
+<tr><td>Where</td><td>In the middle of the muscle, on both sides</td><td>In the joint, in the tendon, in a single spot, on one side</td></tr>
+<tr><td>How</td><td>Burning during the set; heaviness and stiffness afterward</td><td>Stabbing, twinge, electric shock, tingling</td></tr>
+<tr><td>When</td><td>Goes away in two or three days</td><td>Gets worse with each workout, appears at night or at rest</td></tr>
+<tr><td>Effect</td><td>Improves as you warm up</td><td>Makes you change the way you move</td></tr>
+</table></div>
+<h3 id="s-regra-do-semaforo-durante-o-exercicio">The traffic-light rule during exercise</h3>
+<ul>
+  <li><strong>Green, pain 0 to 3 out of 10:</strong> go on.</li>
+  <li><strong>Yellow, 4 to 5:</strong> reduce load or range, or change the variation. If it is back to normal within 24 hours, the dose was acceptable.</li>
+  <li><strong>Red, 6 or more, or sharp pain:</strong> stop that exercise for the day.</li>
+</ul>
+<p>This is a practical reference used in rehabilitation; a physical therapist adjusts it to your case.</p>
+<h3 id="s-quando-algo-incomoda">When something bothers you</h3>
+<ol>
+  <li>Don’t stop everything. Train what doesn’t hurt and keep walking.</li>
+  <li>Go back a step for the affected part: less load, less range, an easier variation.</li>
+  <li>If it doesn’t improve in two weeks, or if it limits your daily life, get assessed.</li>
+</ol>
+<h3 id="s-como-as-lesoes-por-excesso-acontecem">How overuse injuries happen</h3>
+<p>Almost always from a jump in load: doubling the distance, coming back from vacation at the old pace, adding a new sport without taking anything away. The prevention that works is slow progression, sleep and strength. Shoes, insoles and stretching play a smaller role than people think.</p>
+</section>
+
+<section id="rotina">
+<h2 id="s-14-fazer-caber-na-rotina"><span class="n">14</span>Fitting it into your routine</h2>
+<ul>
+  <li><strong>A fixed time, decided beforehand.</strong> “Tuesday, Thursday and Saturday at 7 a.m.” works. “When I can” doesn’t.</li>
+  <li><strong>Reduce friction.</strong> Clothes set out the night before, a gym on your way, home workouts for rainy days.</li>
+  <li><strong>The never-miss-twice rule.</strong> Missing one workout is normal; the second in a row is the beginning of stopping.</li>
+  <li><strong>A minimum version always available.</strong> On a bad day, do the ten minutes of the minimum program. The goal is not to break the streak.</li>
+  <li><strong>Keep a record.</strong> A notebook or spreadsheet with date, exercise, load and reps. Without a record there is no progression, only repetition.</li>
+  <li><strong>Company and commitment.</strong> Training with someone, having a scheduled class or paying a professional greatly increases attendance.</li>
+  <li><strong>Choose something you like a little.</strong> The best workout on paper loses to the second best that you actually do.</li>
+</ul>
+<h3 id="s-semana-modelo-por-tempo-disponivel">Model week by time available</h3>
+<div class="rolar"><table>
+<tr><th>Time per week</th><th>Distribution</th></tr>
+<tr><td>1 hour</td><td>2 × 20 min of strength at home + 20 min of brisk walking; daily steps</td></tr>
+<tr><td>2 hours</td><td>2 × 35 min of strength + 2 × 25 min of easy cardio</td></tr>
+<tr><td>3 hours</td><td>2 × 45 min of strength + 2 × 30 min easy + 1 × 25 min with intense blocks</td></tr>
+<tr><td>5 hours</td><td>3 × 50 min of strength + 2 × 45 min easy + 1 × 35 min intense + daily mobility</td></tr>
+</table></div>
+<p>Strength and cardio on the same day: do your priority first, or separate them by a few hours. For general health, the order matters little.</p>
+</section>
+
+<section id="sentado">
+<h2 id="s-15-quem-trabalha-sentado"><span class="n">15</span>People who work sitting down</h2>
+<p>Eight to ten hours in front of a screen produce a familiar pattern: hips shortened at the front, underused glutes, a stiff upper back, the neck pushed forward and few steps.</p>
+<h3 id="s-protocolo-do-dia-de-trabalho">Workday protocol</h3>
+<ul>
+  <li><strong>Every 45 to 60 minutes:</strong> two minutes on your feet. Walk, climb a flight of stairs or do ten squats.</li>
+  <li><strong>After lunch:</strong> a ten- to fifteen-minute walk. It reduces afternoon sleepiness and the rise in glucose after the meal.</li>
+  <li><strong>Voice meetings:</strong> walking, whenever you don’t need the screen.</li>
+  <li><strong>End of the workday:</strong> the eight-minute mobility routine, as a closing marker.</li>
+</ul>
+<h3 id="s-ajuste-do-posto">Setting up your workstation</h3>
+<ul>
+  <li>Top of the screen at eye level; an arm’s length away.</li>
+  <li>Elbows at about 90 degrees, wrists neutral, shoulders loose.</li>
+  <li>Feet supported; hips slightly above the knees.</li>
+  <li>There is no perfect posture. The best posture is the next one: change often.</li>
+</ul>
+<h3 id="s-tres-compensacoes-para-incluir-no-treino">Three compensations to include in your training</h3>
+<ol>
+  <li><strong>Pull more than you push.</strong> One extra set of rows for each set of bench press or push-ups.</li>
+  <li><strong>Glutes and hamstrings.</strong> Bridge, Romanian deadlift and lunge.</li>
+  <li><strong>Extension and rotation of the upper back.</strong> Thoracic rotation and hanging from a bar.</li>
+</ol>
+<div class="nota"><strong>Common low back pain.</strong> Most episodes improve within weeks, and staying active helps more than bed rest. Get assessed if the pain runs down the leg with tingling or weakness, comes with fever, unexplained weight loss, or changes in urinating or bowel movements, or appears after a fall.</div>
+</section>
+
+<section id="exercicios">
+<h2 id="s-16-testes-e-desafios"><span class="n">16</span>Tests and challenges</h2>
+<p>Do them in order. The goals are this guide’s practical references for a healthy adult; age, sex and history change the numbers.</p>
+<div class="ex"><span class="rot">Challenge 1 · Measuring week</span>
+<p>Without changing anything, record your steps and your resting heart rate on waking for seven days.</p>
+<p class="meta">Goal: know your two starting averages.</p></div>
+<div class="ex"><span class="rot">Challenge 2 · A thousand more steps</span>
+<p>Add 1,000 steps to your average each week.</p>
+<p class="meta">Goal: a weekly average of 7,000 steps.</p></div>
+<div class="ex"><span class="rot">Challenge 3 · Broken-up hour</span>
+<p>During work, get up for two minutes every hour. Use an alarm in the first week.</p>
+<p class="meta">Goal: five days in a row with no sitting block over 60 minutes.</p></div>
+<div class="ex"><span class="rot">Challenge 4 · Thirty minutes of conversation</span>
+<p>Walk briskly or cycle for 30 minutes at a pace where you can speak full sentences.</p>
+<p class="meta">Goal: three times in the week, without having to stop.</p></div>
+<div class="ex"><span class="rot">Challenge 5 · First month of strength</span>
+<p>Do program A or B twice a week for four weeks, writing everything down.</p>
+<p class="meta">Goal: eight workouts in four weeks, with at least one more rep or more load in each exercise.</p></div>
+<div class="ex"><span class="rot">Challenge 6 · Sit-to-stand</span>
+<p>30-second chair test, arms crossed.</p>
+<p class="meta">Goal: 15 or more stands. Advanced: 20.</p></div>
+<div class="ex"><span class="rot">Challenge 7 · Push-ups</span>
+<p>Maximum push-ups on the floor with the body in line and the chest almost touching the ground.</p>
+<p class="meta">Goal: 10 in a row. Advanced: 25. If you can’t do one yet, the goal is 10 with your hands on a bench.</p></div>
+<div class="ex"><span class="rot">Challenge 8 · Plank and balance</span>
+<p>Front plank with perfect form and one-leg balance with eyes open.</p>
+<p class="meta">Goal: 60 seconds of plank and 45 seconds on each foot.</p></div>
+<div class="ex"><span class="rot">Challenge 9 · Hanging</span>
+<p>Hang from a bar with both hands, shoulders active.</p>
+<p class="meta">Goal: 30 seconds. Advanced: 60 seconds or one full pull-up.</p></div>
+<div class="ex"><span class="rot">Challenge 10 · Twenty-five continuous</span>
+<p>Complete the progression in section 05 until you can jog 25 minutes without walking.</p>
+<p class="meta">Goal: 25 minutes at conversation pace. Advanced: 5 km (3.1 miles) continuous.</p></div>
+<div class="ex"><span class="rot">Challenge 11 · First intense workout</span>
+<p>After six weeks of base, do the hill format in section 06.</p>
+<p class="meta">Goal: six blocks with the last as fast as the first.</p></div>
+<div class="ex"><span class="rot">Challenge 12 · Twelve weeks without a gap</span>
+<p>Keep the complete week (steps, two strength workouts, 150 minutes of cardio) for twelve weeks.</p>
+<p class="meta">Goal: no week with fewer than two workouts. Retest the six measurements from section 03 at the end.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-17-tres-ferramentas-interativas"><span class="n">17</span>Three interactive tools</h2>
+<h3 id="s-zonas-de-frequencia-cardiaca">Heart rate zones</h3>
+<p>Estimates maximum heart rate from age (208 minus 0.7 times age) and calculates five zones. With your resting heart rate, it uses heart rate reserve, which personalizes better. The age-based estimate can be off by ten beats or more; the talk test remains the judge.</p>
+<div class="treino">
+  <div class="linha"><label for="z-idade">Age (years)<input id="z-idade" type="number" inputmode="numeric" min="10" max="100" placeholder="35"></label></div>
+  <div class="linha"><label for="z-rep">Resting heart rate (optional)<input id="z-rep" type="number" inputmode="numeric" min="30" max="120" placeholder="65"></label></div>
+  <div class="linha"><label for="z-max">Measured maximum heart rate (optional)<input id="z-max" type="number" inputmode="numeric" min="100" max="230" placeholder="leave empty to estimate"></label></div>
+  <div class="linha"><button id="z-calc" type="button">Calculate zones</button></div>
+  <div id="z-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-minha-semana-diante-das-recomendacoes">My week against the recommendations</h3>
+<p>Compares your week with the WHO ranges for adults and with the step reference. One vigorous minute counts as two moderate ones.</p>
+<div class="treino">
+  <div class="linha"><label for="s-mod">Minutes of moderate activity in the week<input id="s-mod" type="number" inputmode="numeric" min="0" placeholder="90"></label></div>
+  <div class="linha"><label for="s-vig">Minutes of vigorous activity in the week<input id="s-vig" type="number" inputmode="numeric" min="0" placeholder="20"></label></div>
+  <div class="linha"><label for="s-for">Days with strength training<input id="s-for" type="number" inputmode="numeric" min="0" max="7" placeholder="2"></label></div>
+  <div class="linha"><label for="s-pas">Average steps per day (optional)<input id="s-pas" type="number" inputmode="numeric" min="0" placeholder="5000"></label></div>
+  <div class="linha"><label for="s-peso">Weight in kg (optional, for the protein range)<input id="s-peso" type="number" inputmode="decimal" min="30" max="250" placeholder="70"></label></div>
+  <div class="linha"><button id="s-calc" type="button">Assess week</button></div>
+  <div id="s-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-proxima-carga-progressao-dupla">Next load (double progression)</h3>
+<p>Enter what you did in the last workout of an exercise and get the guidance for the next one.</p>
+<div class="treino">
+  <div class="linha"><label for="p-carga">Load used in kg (0 for bodyweight)<input id="p-carga" type="number" inputmode="decimal" min="0" step="0.5" placeholder="20"></label></div>
+  <div class="linha"><label for="p-min">Bottom of the rep range<input id="p-min" type="number" inputmode="numeric" min="1" max="50" placeholder="8"></label></div>
+  <div class="linha"><label for="p-max">Top of the rep range<input id="p-max" type="number" inputmode="numeric" min="1" max="50" placeholder="12"></label></div>
+  <div class="linha"><label for="p-reps">Reps done in each set, separated by commas<input id="p-reps" type="text" inputmode="text" placeholder="12, 11, 9"></label></div>
+  <div class="linha"><button id="p-calc" type="button">Suggest next workout</button></div>
+  <div id="p-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-18-plano-de-6-semanas"><span class="n">18</span>6-week plan</h2>
+<p>For people starting from zero or coming back after a long time off. If you already train, you can join at week 3.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>Daily movement</th><th>Cardio</th><th>Strength</th><th>Deliverable</th></tr>
+<tr><td>1</td><td>Measure steps and resting heart rate; breaks every hour</td><td>3 × 15 min of brisk walking</td><td>Learn the five movements of program A, 1 set each, 2 days</td><td>Baseline recorded</td></tr>
+<tr><td>2</td><td>Average + 1,000 steps</td><td>3 × 20 min</td><td>Program A or B, 2 sets, 2 days</td><td>Fixed times set</td></tr>
+<tr><td>3</td><td>Average + 2,000</td><td>3 × 25 min</td><td>3 sets, 2 days; start double progression</td><td>Training log in use</td></tr>
+<tr><td>4</td><td>Average + 3,000 or 7,000</td><td>2 × 30 min + 1 × 20 min</td><td>3 sets, 2 to 3 days</td><td>One more rep or more load in each exercise</td></tr>
+<tr><td>5</td><td>Maintain; stair bursts</td><td>2 × 30 min + 1 × 40 min</td><td>3 sets, 2 to 3 days; daily mobility routine</td><td>150 minutes of cardio in the week</td></tr>
+<tr><td>6</td><td>Maintain</td><td>2 × 30 min easy + 1 hill session</td><td>3 sets, 2 to 3 days</td><td>Retest of the six measurements</td></tr>
+</table></div>
+<p><strong>After week 6:</strong> keep the structure for six more weeks before increasing anything. The next steps, one at a time: a third strength day, a long 60-minute session, a second intense workout.</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Do the two-minute screening in the safety chapter.</li><li>Find out my average steps, without changing anything.</li><li>Choose three fixed times in my calendar.</li><li>Walk fifteen minutes at conversation pace, three times.</li><li>Learn the movements of the chosen program, one set of each.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-19-niveis"><span class="n">19</span>Levels</h2>
+<p>This guide’s practical references for a healthy adult, without fine distinctions of age and sex. They serve to guide the next step, not to rank anyone.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>Movement</th><th>Cardio</th><th>Strength</th><th>Consistency</th></tr>
+<tr><td>0 · Inactive</td><td>Fewer than 4,000 steps</td><td>Out of breath after two flights of stairs</td><td>Can’t do a floor push-up</td><td>No routine</td></tr>
+<tr><td>1 · Active</td><td>5,000 to 7,000</td><td>30 min of brisk walking without stopping</td><td>5 push-ups; 12 stands in the chair test</td><td>4 weeks in a row</td></tr>
+<tr><td>2 · Fit</td><td>7,000 or more</td><td>150 min a week; jogs 25 min</td><td>10 to 15 push-ups; 60 s plank; two workouts a week</td><td>3 months</td></tr>
+<tr><td>3 · Strong</td><td>8,000 to 10,000</td><td>5 km continuous; one intense workout a week</td><td>25 push-ups; 3 to 5 pull-ups; squats a load close to body weight</td><td>1 year</td></tr>
+<tr><td>4 · Off the charts</td><td>A naturally active life</td><td>10 km comfortably; cardio far above average for age</td><td>10 pull-ups; squats 1.25 to 1.5 times body weight; deadlifts 1.5 to 2 times</td><td>Years, without recurring injury</td></tr>
+</table></div>
+<div class="nota"><strong>Where the return is.</strong> Going from level 0 to 2 holds most of the health gain and takes three to six months. From 2 to 4 the gain is in performance, reserve for old age and pleasure, with a rising cost in time.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-20-situacoes-reais"><span class="n">20</span>Real situations</h2>
+<h3 id="s-nenhum-tempo">No time at all</h3>
+<p>The ten-minute minimum program, three times a week, plus ten minutes of walking after lunch and stairs climbed hard. That adds up to about an hour a week and already takes you out of the highest-risk group.</p>
+<h3 id="s-voltando-depois-de-meses-parado">Coming back after months off</h3>
+<p>Restart with half the volume and about two thirds of the load you used before. The body recovers quickly, but tendons and joints need three to four weeks to catch up.</p>
+<h3 id="s-acima-do-peso">Overweight</h3>
+<p>Prioritize no-impact activities (cycling, water, elliptical, walking on the flat) and strength training, which is well tolerated and preserves muscle during fat loss. Walking after meals is especially useful.</p>
+<h3 id="s-depois-dos-40">After 40</h3>
+<p>Longer warm-up, slower progression and more attention to sleep. Strength becomes a priority, because it is what is lost most. Nothing in the method changes; the time frames do.</p>
+<h3 id="s-depois-dos-60">After 60</h3>
+<p>Strength and balance three times a week, exercises that mimic daily life (getting up from a chair, climbing a step, carrying). Challenging loads are still recommended, with supervision at first. Talk to the doctor about medicines that affect heart rate and blood pressure.</p>
+<h3 id="s-viagem-ou-semana-caotica">Travel or a chaotic week</h3>
+<p>Keep the frequency and cut the volume: one set per exercise in the hotel room and walking to get around. One week like that costs nothing; three weeks off do.</p>
+<h3 id="s-resfriado">A cold</h3>
+<p>Practical reference: symptoms only from the neck up (nose, mild throat) allow light training. Fever, body aches, a chesty cough or feeling unwell call for rest, with a gradual return afterward.</p>
+<h3 id="s-dor-no-joelho-ao-agachar">Knee pain when squatting</h3>
+<p>Reduce the range to the pain-free zone, use the chair as a limit, strengthen glutes and quadriceps with bridges and light extensions, and gradually go lower again. If there is swelling, locking or giving way, get assessed.</p>
+<h3 id="s-estagnacao">Plateau</h3>
+<p>Check in this order: sleep, food and protein, record (are you really trying to progress?), effort of the sets, and only then the program. Swapping an exercise for a similar variation and taking an easy week usually gets things moving.</p>
+<h3 id="s-nao-gosto-de-academia">I don’t like gyms</h3>
+<p>Anything that tires the muscles close to the limit works: calisthenics in the park, resistance bands, climbing, martial arts, swimming with paddles, heavy yard work. The criterion is effort.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-21-erros-e-mitos"><span class="n">21</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Mistake or myth</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>Starting with everything</td><td>Severe soreness, injury or quitting in the third week</td><td>Start below what you can handle and go up gradually</td></tr>
+<tr><td>“No pain, no gain”</td><td>Muscle soreness doesn’t measure results; joint pain is a warning</td><td>Measure progress by load, reps and time</td></tr>
+<tr><td>Only cardio or only strength</td><td>Each covers what the other doesn’t</td><td>Both, every week</td></tr>
+<tr><td>Every workout at a medium-hard pace</td><td>High fatigue and little improvement</td><td>Mostly easy, a small part truly hard</td></tr>
+<tr><td>Sets far from the limit</td><td>Not enough stimulus</td><td>Finish with one to three reps to spare</td></tr>
+<tr><td>Changing programs every week</td><td>No time to progress in anything</td><td>The same program for 8 to 12 weeks</td></tr>
+<tr><td>Crunches to lose belly fat</td><td>There is no spot reduction</td><td>Food, total movement and overall strength</td></tr>
+<tr><td>“Lifting makes you stiff or too big”</td><td>Full range maintains mobility; gaining a lot of size takes years of directed effort</td><td>Train without fear</td></tr>
+<tr><td>“I need 10,000 steps”</td><td>The bulk of the benefit appears up to about 7,000</td><td>Go up from your average, a thousand at a time</td></tr>
+<tr><td>Making up for the week on Saturday</td><td>Concentrating helps, but a single jump in load injures</td><td>If there is only the weekend, two moderate sessions</td></tr>
+<tr><td>Stretching to avoid next-day soreness</td><td>Minimal effect on delayed soreness</td><td>Gradual progression and light movement</td></tr>
+<tr><td>Training to “burn off” what you ate</td><td>The expenditure is small next to the food and creates a bad relationship with training</td><td>Train for capacity; adjust weight through food</td></tr>
+<tr><td>Waiting for motivation</td><td>It shows up after you start</td><td>Fixed time and minimum version</td></tr>
+<tr><td>Ignoring sleep</td><td>Less performance, more injury</td><td>In a week of little sleep, cut volume</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-22-protocolo-de-bolso"><span class="n">22</span>Pocket protocol</h2>
+<h3 id="s-a-semana-minima-eficaz">The minimum effective week</h3>
+<ol>
+  <li>7,000 steps a day, or a thousand above your average.</li>
+  <li>150 minutes of cardio at conversation pace, split however it fits.</li>
+  <li>Two strength workouts with the six patterns, sets close to the limit.</li>
+  <li>Get up every hour of work.</li>
+  <li>Seven hours of sleep or more.</li>
+</ol>
+<h3 id="s-antes-de-cada-treino-30-segundos">Before each workout (30 seconds)</h3>
+<ol>
+  <li>Did I sleep and eat enough? If not, half the volume.</li>
+  <li>What did I do last time, and what is today’s extra rep or load?</li>
+  <li>Any pain above 3 out of 10? Adjust the exercise.</li>
+</ol>
+<h3 id="s-durante">During</h3>
+<ul>
+  <li>Easy cardio: can I speak full sentences?</li>
+  <li>Strength: did I have one to three reps left with good form?</li>
+  <li>Sharp pain, dizziness or chest tightness: stop.</li>
+</ul>
+<h3 id="s-depois">After</h3>
+<ul>
+  <li>Write down load, reps, time.</li>
+  <li>Next meal with protein.</li>
+  <li>Schedule the next workout.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">A sentence to remember</h3>
+<p>A little, done well, every week, slightly more than last month.</p>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"When does the body get stronger?","o":["In recovery, after the workout","During the effort, in the workout","Just before the workout, while warming up"],"r":"Training gives the signal. Improvement comes later, with sleep, food and time.","i":"#ciencia"},{"p":"How do you know the pace is moderate, without a device?","o":["You can talk in full sentences, but not sing","You can sing a whole song without losing your breath","Only single words come out between one breath and the next"],"r":"It is the talk test. If you can sing, it is light; if only words come out, it is hard.","i":"#base"},{"p":"How much moderate activity does the WHO recommend per week?","o":["150 to 300 minutes","30 to 60 minutes","600 to 900 minutes"],"r":"One hard minute is worth two moderate ones, so 75 to 150 vigorous minutes also count.","i":"#base"},{"p":"You missed a workout. What is the rule?","o":["Never miss twice in a row","Do two workouts the next day","Restart the plan from the first week"],"r":"Missing one is normal. The second in a row is the beginning of stopping.","i":"#rotina"},{"p":"Which situation calls for immediate medical care?","o":["Chest tightness that spreads to the arm","A sore muscle two days after training","Tired legs at the end of a walk"],"r":"Delayed muscle soreness appears 24 to 72 hours later and is expected. Chest pain is not.","i":"#dor"},{"p":"You want to raise the load on your squat. What should you do with the rest?","o":["Keep time and frequency the same","Increase the frequency too","Increase the workout time too"],"r":"One variable at a time makes it clear what worked and reduces the risk of injury.","i":"#principios"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-23-fontes-e-recursos"><span class="n">23</span>Sources and resources</h2>
+<h3 id="s-estudos-e-diretrizes-citados">Studies and guidelines cited</h3>
+<ul>
+  <li>Bull et al. (2020). <em>World Health Organization 2020 guidelines on physical activity and sedentary behaviour.</em> British Journal of Sports Medicine.</li>
+  <li>Mandsager et al. (2018). <em>Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing.</em> JAMA Network Open. Retrospective study with patients referred for a treadmill test.</li>
+  <li>Ding et al. (2025). <em>Daily steps and health outcomes in adults: a systematic review and dose-response meta-analysis.</em> The Lancet Public Health.</li>
+  <li>Momma et al. (2022). <em>Muscle-strengthening activities are associated with lower risk and mortality in major non-communicable diseases.</em> British Journal of Sports Medicine. Based on self-report; the authors themselves rate the certainty as low.</li>
+  <li>Stamatakis et al. (2022). <em>Association of wearable device-measured vigorous intermittent lifestyle physical activity with mortality.</em> Nature Medicine.</li>
+  <li>Ekelund et al. (2016). <em>Does physical activity attenuate, or even eliminate, the detrimental association of sitting time with mortality?</em> The Lancet.</li>
+  <li>Morton et al. (2018). <em>Protein supplementation and resistance training-induced gains in muscle mass and strength.</em> British Journal of Sports Medicine.</li>
+  <li>Schoenfeld, Ogborn and Krieger (2017). <em>Dose-response relationship between weekly resistance training volume and increases in muscle mass.</em> Journal of Sports Sciences.</li>
+  <li>Pelland et al. (2025). <em>The resistance-training dose response.</em> Sports Medicine.</li>
+  <li>Noetel et al. (2024). <em>Effect of exercise for depression: systematic review and network meta-analysis.</em> BMJ. Walking, running, yoga and strength training moderately reduced symptoms of depression; confidence in the evidence was rated low or very low, and exercise does not replace treatment.</li>
+  <li>Tanaka, Monahan and Seals (2001). Maximum heart rate formula used in the calculator. Journal of the American College of Cardiology.</li>
+</ul>
+<h3 id="s-para-aprofundar">To go deeper</h3>
+<ul>
+  <li><em>Physical Activity Guidelines for the Brazilian Population</em>, Ministry of Health (2021). Free, with recommendations by age group.</li>
+  <li>The WHO’s 2020 guidelines on physical activity and sedentary behaviour, available in Portuguese.</li>
+  <li>An exercise professional to learn the technique of the movements in the first weeks, and a physical therapist for pain that persists.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Study manual. The levels, the challenge goals, the six-week plan, the adaptation time frames, the heart rate zones, the traffic-light rule and the other practical rules are references by the author of this guide or training conventions, not direct results of studies. Most of the mortality data are observational. It does not replace a medical assessment, physical therapy or the guidance of an exercise professional.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(",",".");if(s===""){return null;}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function fmt(n,casas){return n.toFixed(casas===undefined?0:casas);}
+  function tabela(cab,linhas){
+    var d=cria("div",null,"rolar"), t=cria("table"), tr=cria("tr");
+    cab.forEach(function(c){tr.appendChild(cria("th",c));}); t.appendChild(tr);
+    linhas.forEach(function(l){var r=cria("tr"); l.forEach(function(c){r.appendChild(cria("td",c));}); t.appendChild(r);});
+    d.appendChild(t); return d;
+  }
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+
+  /* Zonas */
+  function zonas(idade,rep,maxMedida){
+    var max = maxMedida!==null ? maxMedida : Math.round(208-0.7*idade);
+    var faixas=[[0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1]];
+    var res=faixas.map(function(f){
+      if(rep!==null){return [Math.round(rep+f[0]*(max-rep)), Math.round(rep+f[1]*(max-rep))];}
+      return [Math.round(f[0]*max), Math.round(f[1]*max)];
+    });
+    return {max:max, zonas:res};
+  }
+  var zs=el("z-saida");
+  el("z-calc").addEventListener("click",function(){
+    var idade=num("z-idade"), rep=num("z-rep"), mx=num("z-max");
+    limpa(zs);
+    if(mx===null&&(idade===null||idade<10||idade>100)){zs.appendChild(cria("p","Enter your age (10 to 100) or your measured maximum heart rate."));return;}
+    if(mx!==null&&(mx<100||mx>230)){zs.appendChild(cria("p","Maximum heart rate should be between 100 and 230."));return;}
+    var maxPrev = mx!==null ? mx : Math.round(208-0.7*idade);
+    if(rep!==null&&(rep<30||rep>=maxPrev)){zs.appendChild(cria("p","Resting heart rate must be at least 30 and lower than the maximum."));return;}
+    var r=zonas(idade,rep,mx);
+    var nomes=[["Zone 1","Very light","Warm-up, recovery"],["Zone 2","Light, conversation pace","Aerobic base: most of the volume"],["Zone 3","Moderate, shorter phrases","Sustained pace"],["Zone 4","Hard","Blocks of 3 to 8 minutes"],["Zone 5","Very hard","Short sprints"]];
+    zs.appendChild(cria("p","Maximum heart rate "+(mx!==null?"entered":"estimated")+": "+r.max+" bpm. Method: "+(rep!==null?"heart rate reserve (with resting rate of "+rep+" bpm).":"percentage of maximum.")));
+    zs.appendChild(tabela(["Zone","Heart rate","How it feels","Use"], nomes.map(function(n,i){return [n[0], r.zonas[i][0]+" to "+r.zonas[i][1], n[1], n[2]];})));
+    zs.appendChild(cria("p","The age-based estimate can be off by ten beats or more. If the calculated zone 2 doesn’t allow conversation, slow down: talking decides.","aviso"));
+    if(rep===null){zs.appendChild(cria("p","Tip: enter your resting heart rate for zones better adjusted to you.","aviso"));}
+  });
+
+  /* Semana */
+  function avalia(mod,vig,forca,passos,peso){
+    var eq=mod+2*vig, o=[];
+    var aer;
+    if(eq<=0){aer="Cardio: no minutes recorded. Any amount already helps; start with three 15-minute walks.";}
+    else if(eq<150){aer="Cardio: "+fmt(eq)+" equivalent minutes of moderate activity. Below the 150 to 300 range. To get there: "+fmt(150-eq)+" moderate minutes, or "+fmt(Math.ceil((150-eq)/2))+" vigorous ones.";}
+    else if(eq<=300){aer="Cardio: "+fmt(eq)+" equivalent minutes. Within the recommended range of 150 to 300.";}
+    else{aer="Cardio: "+fmt(eq)+" equivalent minutes. Above 300, the range where the WHO points to additional benefit. Take care of recovery.";}
+    o.push(aer);
+    if(forca>=2){o.push("Strength: "+fmt(forca)+" days. Meets the recommendation of two or more days a week.");}
+    else if(forca===1){o.push("Strength: 1 day. One more day is needed to reach the recommendation. A 20-minute workout at home does it.");}
+    else{o.push("Strength: no days. It is the most forgotten part and the one that asks for the least time: two workouts of 20 to 30 minutes.");}
+    if(passos!==null){
+      if(passos<4000){o.push("Steps: "+fmt(passos)+". Low range. Go up a thousand a week; each step up counts.");}
+      else if(passos<7000){o.push("Steps: "+fmt(passos)+". Middle range. You are "+fmt(7000-passos)+" short of the 7,000 reference.");}
+      else{o.push("Steps: "+fmt(passos)+". At the 7,000 reference or above.");}
+    }
+    if(peso!==null){o.push("Protein for people who do strength training: "+fmt(peso*1.2)+" to "+fmt(peso*1.6)+" g per day (1.2 to 1.6 g per kilogram).");}
+    var prox;
+    if(forca<2&&eq<150){prox="Suggested next step: fix two strength sessions and three walks. Don’t try to do it all at once.";}
+    else if(forca<2){prox="Suggested next step: add the strength workout that is missing.";}
+    else if(eq<150){prox="Suggested next step: add minutes of easy cardio, about 10% a week.";}
+    else if(passos!==null&&passos<7000){prox="Suggested next step: raise your daily movement outside of training.";}
+    else{prox="Suggested next step: keep it up for twelve weeks and then add a session of intense blocks or a third strength day.";}
+    return {eq:eq, itens:o, prox:prox};
+  }
+  var ss=el("s-saida");
+  el("s-calc").addEventListener("click",function(){
+    var mod=num("s-mod"), vig=num("s-vig"), f=num("s-for"), p=num("s-pas"), w=num("s-peso");
+    limpa(ss);
+    if(mod===null&&vig===null&&f===null){ss.appendChild(cria("p","Fill in at least the minutes or the strength days."));return;}
+    mod=mod===null?0:mod; vig=vig===null?0:vig; f=f===null?0:f;
+    if(mod<0||vig<0||f<0||f>7||(p!==null&&p<0)||(w!==null&&(w<30||w>250))){ss.appendChild(cria("p","Check the values: minutes and steps can’t be negative, strength days go from 0 to 7 and weight from 30 to 250 kg."));return;}
+    var r=avalia(mod,vig,Math.round(f),p,w);
+    ss.appendChild(lista(r.itens));
+    ss.appendChild(cria("p",r.prox));
+    ss.appendChild(cria("p","WHO ranges for adults. Health conditions, pregnancy and older age have their own recommendations.","aviso"));
+  });
+
+  /* Progressão */
+  function progride(carga,min,max,reps){
+    var todasMax=reps.every(function(r){return r>=max;});
+    var algumaAbaixo=reps.some(function(r){return r<min;});
+    var o=[];
+    if(todasMax){
+      if(carga>0){
+        var a=carga*1.025, b=carga*1.05;
+        o.push("Every set reached the top of the range. Raise the load by the smallest increment available, something between "+fmt(a,1)+" and "+fmt(b,1)+" kg, and aim again for "+min+" reps per set.");
+        o.push("If the smallest increment on the equipment is bigger than that, stay one more workout at the current load and add one rep beyond the top before going up.");
+      }else{
+        o.push("Every set reached the top of the range. Move to a harder variation of the exercise (lower support, one leg, feet raised, weighted backpack) and aim again for "+min+" reps.");
+      }
+    }else if(algumaAbaixo){
+      var prim=reps[0];
+      if(prim<min){
+        if(carga>0){o.push("The very first set fell below the minimum: the load is too high for this range. Reduce it to about "+fmt(carga*0.9,1)+" to "+fmt(carga*0.95,1)+" kg and rebuild.");}
+        else{o.push("The very first set fell below the minimum: the variation is too hard. Go back a step (higher support, smaller range) and rebuild.");}
+      }else{
+        o.push("The first set was in range and the last ones fell below the minimum. Keep the load, rest a little longer between sets (two to three minutes) and try to bring them all to the minimum of "+min+".");
+      }
+    }else{
+      var alvo=-1;
+      for(var i=0;i<reps.length;i++){if(reps[i]<max){alvo=i;break;}}
+      o.push("You are within the range. Keep the load and try to add one rep in set "+(alvo+1)+" (from "+reps[alvo]+" to "+(reps[alvo]+1)+").");
+      o.push("When every set reaches "+max+", raise the load.");
+    }
+    return o;
+  }
+  var ps=el("p-saida");
+  el("p-calc").addEventListener("click",function(){
+    var c=num("p-carga"), mn=num("p-min"), mx=num("p-max");
+    var reps=(el("p-reps").value.match(/\d+/g)||[]).map(function(x){return parseInt(x,10);});
+    limpa(ps);
+    if(mn===null||mx===null||reps.length===0){ps.appendChild(cria("p","Enter the rep range and the reps done in each set."));return;}
+    mn=Math.round(mn); mx=Math.round(mx);
+    if(mn<1||mx<=mn){ps.appendChild(cria("p","The top of the range must be higher than the bottom."));return;}
+    if(reps.length>10){ps.appendChild(cria("p","Enter up to ten sets."));return;}
+    c=(c===null||c<0)?0:c;
+    var o=progride(c,mn,mx,reps);
+    ps.appendChild(cria("p","Sets recorded: "+reps.join(", ")+" · range of "+mn+" to "+mx+" · "+(c>0?fmt(c,1)+" kg":"bodyweight")+"."));
+    ps.appendChild(lista(o));
+    ps.appendChild(cria("p","This guidance assumes sets finished with one to three reps to spare and good form. Joint pain changes the rule: reduce.","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={zonas:zonas,avalia:avalia,progride:progride};}
+})();
+
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/biblioteca/plantas-medicinais/" style="--c:#143826;--t:#ffffff;--f:#d4921a"><b style="font-family:l-new6">Medicinal plants</b><span>The plants in the Brazilian official formulary: uses, doses and who should avoid them. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4C88 24 90 66 50 96C10 66 12 24 50 4z"/><path class="e" d="M50 20V96" style="fill:none;stroke:var(--c);stroke-width:3"/><circle class="e" cx="50" cy="52" r="19"/><path class="b" d="M45 40h10v7h7v10h-7v7h-10v-7h-7v-10h7z"/></svg></a><a class="l" href="/en/biblioteca/rinite/" style="--c:#ffd9d3;--t:#22151a;--f:#d8463c"><b style="font-family:l-schg8">Rhinitis: breathing better</b><span>Triggers, nasal rinsing, medicines and the right way to use the spray.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M6 38H56A13 13 0 1 0 43 25" stroke-width="7"/><path class="c" d="M6 56H76A14 14 0 1 1 62 70" stroke-width="7"/><path class="c" d="M6 74H38" stroke-width="7"/><circle class="b" cx="74" cy="14" r="6"/><circle class="b" cx="88" cy="34" r="4.5"/><circle class="b" cx="20" cy="20" r="5"/><circle class="b" cx="42" cy="88" r="6"/><circle class="b" cx="84" cy="90" r="4"/><circle class="b" cx="18" cy="91" r="3.5"/></svg></a><a class="l" href="/en/biblioteca/hashimoto/" style="--c:#b3a6ea;--t:#17122b;--f:#4a3b8f"><b style="font-family:l-lit7">Hashimoto&#x27;s and the thyroid</b><span>Tests, treatment, food, pregnancy and what changed in the guidelines.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M45 60C40 34 36 12 23 14C6 18 8 66 24 84C36 94 44 78 50 72C56 78 64 94 76 84C92 66 94 18 77 14C64 12 60 34 55 60z"/><circle class="b" cx="24" cy="36" r="5"/><circle class="b" cx="28" cy="58" r="6.5"/><circle class="b" cx="76" cy="44" r="6.5"/><circle class="b" cx="72" cy="66" r="4.5"/><circle class="b" cx="22" cy="72" r="3.5"/><circle class="b" cx="80" cy="28" r="3.5"/></svg></a><p><a href="/en/biblioteca/#saude">Body and health</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
