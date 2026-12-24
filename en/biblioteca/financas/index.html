@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Personal Finance</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Budget, debts, savings and investments in Brazil, step by step."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/financas/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/financas/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/financas/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/financas/"><meta property="og:title" content="Money in order"><meta property="og:description" content="Budget, debts, savings and investments in Brazil, step by step."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/financas.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#4b46c0"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#aprender">Learning</a><a class="i" href="/biblioteca/financas/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · facts, method and practice</p>
+  <h1>Personal Finance</h1>
+  <p class="lead">How to organize your money, get out of debt, build a reserve, protect what you have and invest methodically, from the first budget to long-term wealth. The method works anywhere; the rates, taxes and products are those of Brazil.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How money works</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#retrato"><span>03</span>Your financial portrait</a></li>
+    <li><a href="#orcamento"><span>04</span>A budget that runs itself</a></li>
+    <li><a href="#gastos"><span>05</span>Spending well</a></li>
+    <li><a href="#dividas"><span>06</span>Getting out of debt</a></li>
+    <li><a href="#credito"><span>07</span>Cards and credit</a></li>
+    <li><a href="#reserva"><span>08</span>Emergency fund</a></li>
+    <li><a href="#protecao"><span>09</span>Protection: insurance, guarantees and scams</a></li>
+    <li><a href="#renda"><span>10</span>Raising your income</a></li>
+    <li><a href="#investir"><span>11</span>Investing: fundamentals</a></li>
+    <li><a href="#fixa"><span>12</span>Fixed income in Brazil</a></li>
+    <li><a href="#variavel"><span>13</span>Equities and other variable income</a></li>
+    <li><a href="#carteira"><span>14</span>Building and keeping a portfolio</a></li>
+    <li><a href="#comportamento"><span>15</span>The investor against themselves</a></li>
+    <li><a href="#longo"><span>16</span>Retirement and the long term</a></li>
+    <li><a href="#impostos"><span>17</span>Taxes: the essentials</a></li>
+    <li><a href="#exercicios"><span>18</span>Exercises</a></li>
+    <li><a href="#ferramentas"><span>19</span>Three interactive tools</a></li>
+    <li><a href="#plano"><span>20</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>21</span>Levels</a></li>
+    <li><a href="#situacoes"><span>22</span>Real situations</a></li>
+    <li><a href="#erros"><span>23</span>Mistakes and myths</a></li>
+    <li><a href="#kit"><span>24</span>Pocket protocol</a></li>
+    <li><a href="#fontes"><span>25</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Pay off expensive interest first.</strong> No investment makes up for credit card or overdraft debt.</span></li><li><span><strong>Set the money aside on payday,</strong> before deciding on any spending.</span></li><li><span><strong>Reserve before risk.</strong> It keeps an unexpected event from turning into debt.</span></li><li><span><strong>The time frame chooses the investment.</strong> Money needed within two years cannot swing in value.</span></li><li><span><strong>Low cost and patience</strong> are worth more than picking the fashionable product.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#dividas"><b>I'm in debt</b>The map and the order of attack</a></li><li><a href="#retrato"><b>I don't know where the money goes</b>Three numbers are enough</a></li><li><a href="#reserva"><b>I want to build a reserve</b>How much and where</a></li><li><a href="#investir"><b>I want to start investing</b>The right order</a></li><li><a href="#situacoes"><b>I received extra money</b>Order of use</a></li><li><a href="#protecao"><b>I'm afraid of scams</b>Insurance, passwords and guarantees</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Personal finance is simple to understand and hard to carry out. The rules fit on one page: spend less than you earn, don't pay expensive interest, keep a reserve, invest the difference at low cost and leave it alone. What sets people apart is behavior over decades.</p>
+<ul>
+  <li><strong>Expensive debt destroys more than any investment builds.</strong> In August 2026, the average rate on revolving credit card debt in Brazil was 15.18% a month, about 445% a year, according to the Central Bank. No investment comes close to that. Paying off this debt is the best “investment” available.</li>
+  <li><strong>Almost nobody makes money trading in the short term.</strong> A study of every Brazilian who started day trading mini futures contracts between 2013 and 2015 showed that, among those who persisted for more than 300 trading days, 97% lost money, and about 1% earned more than a minimum wage.</li>
+  <li><strong>Tinkering a lot is expensive.</strong> Among 66,465 American households followed from 1991 to 1996, those that traded stocks most had a net return of 11.4% a year, against 17.9% for the market.</li>
+  <li><strong>Professionals lose to the index too.</strong> In S&amp;P's reports for Latin America, between 86% and 88% of actively managed Brazilian stock funds fell below their benchmark index over ten-year periods.</li>
+  <li><strong>In Brazil, debt is everywhere.</strong> In August 2026, 82% of families said they had some debt and 29.9% had overdue bills, according to the survey by CNC, the national trade confederation.</li>
+</ul>
+<div class="nota"><strong>What this manual is and what it isn't.</strong> It is financial education material: it explains concepts, current rules and methods of organization. It is not an investment recommendation, it doesn't know your situation and it wasn't written by a financial consultant or planner. The rates, limits and tax rules mentioned are those of Brazil in November 2026, and they change; check the official sources before deciding. For big decisions, look for a certified financial planner or an adviser registered with the regulator (in Brazil, the CVM), preferably paid by you and not by commission.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-dinheiro-funciona"><span class="n">01</span>How money works</h2>
+<h3 id="s-juros-compostos">Compound interest</h3>
+<p>Compound interest is interest on interest. The effect is small at first and enormous at the end, and it works in both directions: for those who invest, against those who owe.</p>
+<div class="rolar"><table>
+<tr><th>R$ 500 a month, 5% real</th><th>Total paid in</th><th>Accumulated value (in today's money)</th></tr>
+<tr><td>10 years</td><td>R$ 60,000</td><td>about R$ 77,000</td></tr>
+<tr><td>20 years</td><td>R$ 120,000</td><td>about R$ 203,000</td></tr>
+<tr><td>30 years</td><td>R$ 180,000</td><td>about R$ 408,000</td></tr>
+<tr><td>40 years</td><td>R$ 240,000</td><td>about R$ 742,000</td></tr>
+</table></div>
+<p>R$ is the Brazilian real; the proportions are the same in any currency. The rate of 5% a year above inflation (5% real) is only an illustration; future returns are not guaranteed. The point is the shape of the curve: the last ten years earn more than the first thirty combined, and that is why starting early weighs more than choosing the best product.</p>
+<div class="ex"><span class="rot">Rule of 72</span>
+<p>Divide 72 by the annual rate to estimate how many years it takes for money to double. At 6% a year, 12 years. At 12%, 6 years. In a debt at 15% a month, the balance doubles in about five months.</p></div>
+<h3 id="s-inflacao-e-retorno-real">Inflation and real return</h3>
+<p>What matters is how much the money buys. In October 2026, Brazil's consumer price index (IPCA) had risen 4.63% in 12 months. An investment that earns 10% in the year, after taxes, delivered about 5.1% of real gain. Money sitting in a checking account lost 4.4% of its purchasing power.</p>
+<p><strong>Exact calculation:</strong> real return = (1 + nominal return) ÷ (1 + inflation) − 1.</p>
+<h3 id="s-risco-e-retorno">Risk and return</h3>
+<ul>
+  <li><strong>There is no high return without risk.</strong> When someone offers both together, one of them is hidden.</li>
+  <li><strong>Risk is not only fluctuation.</strong> There is credit risk (the issuer doesn't pay), liquidity risk (you can't withdraw), market risk (the price falls when you need to sell) and inflation risk (safe money loses value).</li>
+  <li><strong>The time frame changes the risk.</strong> Stocks are risky for next year's money and less risky for money needed twenty years from now. With short-term fixed income, the opposite happens in the face of inflation.</li>
+</ul>
+<h3 id="s-taxa-basica-e-o-seu-bolso">The base rate and your pocket</h3>
+<p>Selic is the base interest rate set by the Central Bank of Brazil. On November 4, 2026 its committee, Copom, kept it at 13.75% a year. It drives both the return on floating-rate fixed income and the cost of credit. CDI, the interbank rate used as a reference for bank deposits and funds, moves right alongside it. High rates are good for those who have a reserve and terrible for those who owe.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Spend less than you earn, by method and not by willpower.</strong> The difference leaves the account on payday, before you decide anything.</li>
+  <li><strong>Eliminate expensive interest before investing.</strong> No portfolio makes up for credit cards, overdrafts or personal loans.</li>
+  <li><strong>Reserve before risk.</strong> People who invest without a reserve sell at the worst time.</li>
+  <li><strong>Take care of the big decisions.</strong> Housing, transport and income define the result. The daily coffee is noise.</li>
+  <li><strong>Costs and taxes are certain; returns aren't.</strong> Control what can be controlled.</li>
+  <li><strong>Diversify and simplify.</strong> A few cheap, broad products beat a collection of bets.</li>
+  <li><strong>Time and constancy beat cleverness.</strong> Investing every month and leaving it alone is the strategy most people manage to keep up.</li>
+</ol>
+</section>
+
+<section id="retrato">
+<h2 id="s-03-o-retrato-financeiro"><span class="n">03</span>Your financial portrait</h2>
+<p>Before changing anything, measure. Three numbers are enough.</p>
+<h3 id="s-1-patrimonio-liquido">1. Net worth</h3>
+<p>Everything you have minus everything you owe.</p>
+<div class="rolar"><table>
+<tr><th>I have</th><th>I owe</th></tr>
+<tr><td>Balance in accounts and investments</td><td>Card bill and installments</td></tr>
+<tr><td>Severance fund (FGTS) and private pension</td><td>Loans, including payroll loans</td></tr>
+<tr><td>House and vehicle at a realistic selling price</td><td>Mortgage and vehicle financing (balance owed)</td></tr>
+<tr><td>Amounts you will probably receive</td><td>Overdue taxes and bills</td></tr>
+</table></div>
+<p>Update it every three months. The direction of this number over the years is the real scoreboard.</p>
+<h3 id="s-2-fluxo-mensal">2. Monthly flow</h3>
+<p>Download your bank and card statements for the last three months and sort each entry into four groups:</p>
+<ul>
+  <li><strong>Fixed essentials:</strong> housing, utilities, transport, food at home, health, school.</li>
+  <li><strong>Debts:</strong> installments and interest.</li>
+  <li><strong>Lifestyle:</strong> restaurants, leisure, subscriptions, shopping.</li>
+  <li><strong>Future:</strong> reserve and investments.</li>
+</ul>
+<p>Add up the yearly expenses too (vehicle tax, property tax, insurance, school enrollment, gifts, travel) and divide by twelve. This monthly amount is what most often brings budgets down.</p>
+<h3 id="s-3-taxa-de-poupanca">3. Savings rate</h3>
+<p>What is left over divided by net income. It is the most important indicator of the accumulation phase, because it depends on you and not on the market.</p>
+<div class="nota"><strong>Practical references.</strong> Below zero, the problem is urgent. From 0 to 10% is fragile. From 10 to 20% is solid. Above 20% speeds things up a lot. These bands are this guide's own; income and stage of life change what is possible.</div>
+</section>
+
+<section id="orcamento">
+<h2 id="s-04-orcamento-que-funciona-sozinho"><span class="n">04</span>A budget that runs itself</h2>
+<p>Detailed spreadsheets last three weeks. What lasts is a structure of accounts that sends the money to the right place without a daily decision.</p>
+<h3 id="s-sistema-de-tres-contas">Three-account system</h3>
+<ol>
+  <li><strong>Income and fixed bills account.</strong> It receives your salary and pays the essentials by direct debit.</li>
+  <li><strong>Future account or investment.</strong> On payday, an automatic transfer takes the share for the reserve and investments.</li>
+  <li><strong>Everyday account or card.</strong> It receives a fixed amount a month for lifestyle. When it's gone, it's gone.</li>
+</ol>
+<p>That leaves only one number to follow: the balance of the third account.</p>
+<h3 id="s-uma-divisao-de-partida">A split to start from</h3>
+<p>The popular 50-30-20 rule suggests half for essentials, 30% for lifestyle and 20% for the future and debts. It is a starting point, not a law: people who earn little spend more on essentials, and people in debt need more than 20% to get out.</p>
+<h3 id="s-provisoes">Provisions</h3>
+<p>Create separate “pots” for yearly expenses and short-term goals (a trip, a new computer, car maintenance). Put in one twelfth a month. When the vehicle tax arrives, the money already exists.</p>
+<h3 id="s-revisao-mensal-de-20-minutos">20-minute monthly review</h3>
+<ol>
+  <li>Did the transfer to the future happen?</li>
+  <li>Did everyday spending stay within the amount?</li>
+  <li>Has any new recurring expense appeared?</li>
+  <li>What is today's net worth?</li>
+</ol>
+<h3 id="s-em-casal">As a couple</h3>
+<p>Agree on a model and write it down: everything together; or individual accounts plus a joint one with contributions proportional to income. What doesn't work is having no model. A short monthly conversation about numbers prevents most fights over money.</p>
+</section>
+
+<section id="gastos">
+<h2 id="s-05-gastar-bem"><span class="n">05</span>Spending well</h2>
+<h3 id="s-as-tres-decisoes-que-definem-o-orcamento">The three decisions that define the budget</h3>
+<ul>
+  <li><strong>Housing.</strong> It is usually the biggest expense. A common reference is keeping rent or mortgage plus building fees below 30% of net income.</li>
+  <li><strong>Transport.</strong> The cost of a car goes far beyond the installment: insurance, vehicle tax, fuel, maintenance, parking and depreciation. Add it all up per month before buying or trading in.</li>
+  <li><strong>Fixed costs you take on.</strong> School, health plan, financing. They are easy to sign up for and hard to undo.</li>
+</ul>
+<h3 id="s-alugar-ou-comprar">Renting or buying</h3>
+<p>Neither option is always better. Compare the total cost of each in your case.</p>
+<div class="rolar"><table>
+<tr><th>Buying costs</th><th>Renting costs</th></tr>
+<tr><td>Mortgage interest, transfer tax and registry fees, building fees, property tax, maintenance, and the return the down payment would no longer earn</td><td>Rent, building fees, increases, moving, and uncertainty about renewal</td></tr>
+</table></div>
+<p>In favor of buying: staying many years in the same place, low mortgage rates, high rent relative to the price. In favor of renting: mobility, high interest rates, low rent relative to the price. With Brazil's base rate in double digits, the opportunity cost of the down payment is high.</p>
+<h3 id="s-cortes-que-valem-a-pena">Cuts worth making</h3>
+<ol>
+  <li><strong>Forgotten recurring charges.</strong> List every subscription and fee. Cancel whatever you didn't use in the last month.</li>
+  <li><strong>Yearly renegotiations.</strong> Internet, phone, insurance and bank fees can be renegotiated or switched. One hour a year.</li>
+  <li><strong>Bank fees.</strong> In Brazil, Central Bank rules require a free package of essential services, and there are digital accounts with no fees.</li>
+  <li><strong>“Interest-free” installments.</strong> They commit future income and hide the total. Limit the number of open installments.</li>
+</ol>
+<h3 id="s-filtros-para-compras">Filters for purchases</h3>
+<ul>
+  <li><strong>Hours of work.</strong> Divide the price by what you earn net per hour. The question becomes “is this worth 30 hours of my life?”.</li>
+  <li><strong>Waiting.</strong> For unplanned purchases above an amount you set, wait 48 hours; for the big ones, 30 days.</li>
+  <li><strong>Cost per use.</strong> An expensive item used every day can work out cheaper than a cheap one used twice.</li>
+</ul>
+<p>Saving is not the goal. The goal is to spend on what matters to you and cut without mercy what doesn't.</p>
+</section>
+
+<section id="dividas">
+<h2 id="s-06-sair-das-dividas"><span class="n">06</span>Getting out of debt</h2>
+<h3 id="s-passo-1-o-mapa">Step 1: the map</h3>
+<p>List every debt with creditor, balance, monthly interest rate, installment and arrears. Without the rate, there is no way to prioritize.</p>
+<div class="rolar"><table>
+<tr><th>Type</th><th>Order of magnitude of the cost in Brazil</th><th>Note</th></tr>
+<tr><td>Revolving credit card debt</td><td>about 15% a month (average for August 2026)</td><td>The most expensive in the country</td></tr>
+<tr><td>Card bill paid in installments</td><td>about 9% a month</td><td>Lower than revolving, still very high</td></tr>
+<tr><td>Overdraft</td><td>about 136% a year</td><td>Use for days, never for months</td></tr>
+<tr><td>Personal loan</td><td>varies a lot by bank and profile</td><td>Compare the total effective cost</td></tr>
+<tr><td>Payroll loan</td><td>well below a personal loan</td><td>Deducted from your pay; reduces income for years</td></tr>
+<tr><td>Mortgage</td><td>the lowest of the common lines</td><td>Long term; paying down principal cuts interest a lot</td></tr>
+</table></div>
+<h3 id="s-passo-2-estancar">Step 2: stop the bleeding</h3>
+<ul>
+  <li>Stop using the credit that created the debt. Put the card away.</li>
+  <li>Pay the minimum on all of them so as not to fall behind and direct everything left over to just one.</li>
+</ul>
+<h3 id="s-passo-3-trocar-divida-cara-por-barata">Step 3: swap expensive debt for cheap</h3>
+<ul>
+  <li><strong>Renegotiate with the creditor.</strong> Banks would rather receive less than receive nothing. Debt-settlement drives and official renegotiation platforms often give big discounts on old debts.</li>
+  <li><strong>Portability.</strong> In Brazil you have the right to move a debt to another bank with a lower rate; elsewhere, ask about refinancing.</li>
+  <li><strong>Consolidation.</strong> A cheaper loan (payroll or secured) to pay off cards and overdrafts makes sense only if the card stops being used.</li>
+  <li><strong>Legal ceiling on cards.</strong> In Brazil, since 2024, interest and charges on revolving debt and on bills paid in installments cannot exceed 100% of the original debt.</li>
+</ul>
+<h3 id="s-passo-4-a-ordem-de-ataque">Step 4: the order of attack</h3>
+<div class="rolar"><table>
+<tr><th>Method</th><th>How</th><th>Advantage</th></tr>
+<tr><td>Avalanche</td><td>Highest interest rate first</td><td>Pays less interest in total</td></tr>
+<tr><td>Snowball</td><td>Smallest balance first</td><td>Quick wins keep motivation up</td></tr>
+</table></div>
+<p>The avalanche is mathematically better. The snowball works better for people who have already tried and given up. When one debt ends, its whole installment goes to the next.</p>
+<h3 id="s-superendividamento">Overwhelming debt</h3>
+<p>If consumer debts have made it impossible to pay for the basics, Brazilian law provides for a joint repayment plan that preserves a minimum to live on. Consumer protection offices (Procon), public defenders and court conciliation centers help free of charge. In other countries, look for a non-profit debt advice service.</p>
+<div class="nota"><strong>Is there such a thing as good debt?</strong> Debt is a tool. It can make sense when the cost is low and it finances something that lasts or raises income: a home to live in, training with a clear return, work equipment. Debt for consumption that ends before the installments almost never does.</div>
+</section>
+
+<section id="credito">
+<h2 id="s-07-cartao-e-credito"><span class="n">07</span>Cards and credit</h2>
+<h3 id="s-regras-de-uso-do-cartao">Rules for using a card</h3>
+<ol>
+  <li>Bill always paid in full, by direct debit.</li>
+  <li>Limit set in the app to the amount you can pay in a month, not what the bank offers.</li>
+  <li>Few cards. One or two are enough.</li>
+  <li>Open installments adding up to less than a ceiling you set.</li>
+  <li>If one month's bill can't be paid in full, stop using it until it is cleared.</li>
+</ol>
+<p>Points, miles and cashback are worth about 1% of what you spend. A single month of revolving debt eats up years of that benefit.</p>
+<h3 id="s-como-comparar-emprestimos">How to compare loans</h3>
+<ul>
+  <li>Look at the <strong>total effective cost</strong> (the APR; in Brazil, CET), which includes fees and insurance, and not just the interest rate.</li>
+  <li>Compare the <strong>total paid</strong>, not the installment. A long term lowers the installment and multiplies the interest.</li>
+  <li>Refuse bundled insurance you didn't ask for.</li>
+</ul>
+<h3 id="s-score-e-cadastro">Credit score and records</h3>
+<p>Your score improves with bills paid on time, an active positive credit record and little use of your limit. In Brazil, checking your own record at the credit bureaus is free, and the Central Bank's Registrato shows every account, debt and Pix key (Pix is the instant payment system) in your name, which helps detect fraud.</p>
+<h3 id="s-emprestar-o-nome">Lending your name</h3>
+<p>Being a guarantor, co-signing or lending your card is taking on the whole debt. If you couldn't pay it alone without hardship, the answer is no.</p>
+</section>
+
+<section id="reserva">
+<h2 id="s-08-reserva-de-emergencia"><span class="n">08</span>Emergency fund</h2>
+<p>This is the money that keeps an unexpected event from turning into expensive debt. It comes before any risky investment.</p>
+<h3 id="s-quanto">How much</h3>
+<div class="rolar"><table>
+<tr><th>Situation</th><th>Usual reference</th></tr>
+<tr><td>Stable civil servant, no dependents</td><td>3 months of essential spending</td></tr>
+<tr><td>Registered employee</td><td>6 months</td></tr>
+<tr><td>Self-employed, contractor or variable income</td><td>9 to 12 months</td></tr>
+<tr><td>Sole provider for the family</td><td>add 3 months to your case</td></tr>
+</table></div>
+<p>The calculation is based on essential spending, not on income.</p>
+<h3 id="s-onde">Where</h3>
+<p>Three criteria, in this order: safety, daily liquidity and a return close to the base rate. In Brazil, these are generally met by Tesouro Selic (a floating-rate government bond), bank certificates of deposit (CDBs) with daily liquidity from solid banks, and very low-fee funds that track the interbank rate. The reserve is not the place to chase returns.</p>
+<h3 id="s-como-montar">How to build it</h3>
+<ol>
+  <li><strong>First step:</strong> one month of spending. Even with debts, this cushion keeps you from going back to the card at the first surprise.</li>
+  <li><strong>After paying off expensive debts:</strong> build it up to the goal with automatic contributions.</li>
+  <li><strong>Used it? Refill it</strong> before going back to investing.</li>
+</ol>
+<h3 id="s-o-que-e-emergencia">What counts as an emergency</h3>
+<p>Loss of income, health, an essential repair, a trip that can't wait. A sale, a vacation and a new phone are goals, and have their own pot.</p>
+</section>
+
+<section id="protecao">
+<h2 id="s-09-protecao-seguros-garantias-e-golpes"><span class="n">09</span>Protection: insurance, guarantees and scams</h2>
+<h3 id="s-seguros">Insurance</h3>
+<p>Insurance is for rare, big risks you couldn't absorb. Small risks are covered by the reserve.</p>
+<div class="rolar"><table>
+<tr><th>Insurance</th><th>Who it makes sense for</th></tr>
+<tr><td>Life</td><td>People with dependents who rely on their income</td></tr>
+<tr><td>Disability and critical illness</td><td>People who live off their own work, especially the self-employed</td></tr>
+<tr><td>Health</td><td>Almost everyone; compare co-payments and network</td></tr>
+<tr><td>Home</td><td>Low cost for the risk covered</td></tr>
+<tr><td>Car</td><td>People who can't replace the vehicle; third-party cover is the most important part</td></tr>
+<tr><td>Extended warranty, phone protection</td><td>Rarely worth it</td></tr>
+</table></div>
+<h3 id="s-fundo-garantidor-de-creditos">Deposit insurance</h3>
+<ul>
+  <li>Brazil's deposit guarantee fund, the FGC, covers up to <strong>R$ 250,000 per person in each institution or conglomerate</strong>, adding principal and earnings, with an overall ceiling of R$ 1 million every four years.</li>
+  <li>Covered: checking accounts, savings accounts, CDBs and RDBs (bank deposits), LCIs, LCAs (real estate and farm credit notes) and bills of exchange.</li>
+  <li>Not covered: Tesouro Direto government bonds (guaranteed by the National Treasury), funds, stocks, company bonds, and CRI and CRA receivables.</li>
+  <li>The guarantee is not instant: the money stops earning on the date of liquidation and payment takes weeks. A rate far above the market at a small bank is a sign of risk, insured or not.</li>
+</ul>
+<h3 id="s-golpes-e-fraudes">Scams and fraud</h3>
+<p><strong>Warning signs:</strong></p>
+<ul>
+  <li>High, guaranteed returns. With Brazil's base rate close to 1.1% a month, anyone promising 3% or 5% a month without risk is lying or will go under.</li>
+  <li>Hurry: “today only”, “last places”.</li>
+  <li>Earnings for bringing in other people.</li>
+  <li>A request to transfer to an individual's or a third party's account.</li>
+  <li>An unregistered company. In Brazil, check with the CVM (offers and advisers), the Central Bank (institutions) and Susep (insurance and pensions); elsewhere, with your financial regulator.</li>
+</ul>
+<p><strong>Basic hygiene:</strong></p>
+<ul>
+  <li>Banks don't call asking for a password, a code or a “security” transfer. Hang up and call the official number yourself.</li>
+  <li>A low limit for night-time instant transfers; two-step verification on e-mail, bank and messenger.</li>
+  <li>Agree with your family on a confirmation question for requests for money by message.</li>
+  <li>If you fall for a transfer scam, contact the bank immediately (in Brazil, ask for the Pix return mechanism) and file a police report.</li>
+</ul>
+<h3 id="s-documentos">Documents</h3>
+<p>Keep a list of accounts, investments, insurance policies and master passwords somewhere a trusted person knows how to reach. Name beneficiaries on insurance and pension plans.</p>
+</section>
+
+<section id="renda">
+<h2 id="s-10-aumentar-a-renda"><span class="n">10</span>Raising your income</h2>
+<p>Cutting expenses has a limit; income, in principle, doesn't. For most people, the biggest financial asset is the ability to work for the coming decades.</p>
+<ul>
+  <li><strong>Skills with a market price.</strong> Invest time in what is rare and in demand in your field. An hour of study early in a career yields more than any investment.</li>
+  <li><strong>Negotiate.</strong> Bring market data and concrete results. Ask for a number. Those who don't ask get what was left of the budget.</li>
+  <li><strong>Move when you hit the ceiling.</strong> The biggest pay corrections tend to come with a change of company or role.</li>
+  <li><strong>Extra income from what you already know.</strong> Consulting, classes, freelance work, a small product. Start small and measure what you earn per hour.</li>
+  <li><strong>A raise becomes a contribution.</strong> With each raise, direct at least half to the future before getting used to the new standard.</li>
+</ul>
+<h3 id="s-clt-ou-pj">Employee or contractor</h3>
+<p>Compare the yearly package, not the monthly amount. In Brazil, a registered employee also gets a thirteenth salary, vacation with a one-third bonus, the FGTS severance fund, benefits and protection in case of dismissal. A contractor pays taxes, an accountant, unpaid vacation and their own pension, and the reserve needs to be larger. Do the sums with an accountant before accepting.</p>
+</section>
+
+<section id="investir">
+<h2 id="s-11-investir-fundamentos"><span class="n">11</span>Investing: fundamentals</h2>
+<h3 id="s-a-ordem">The order</h3>
+<ol>
+  <li>Expensive debts paid off.</li>
+  <li>Emergency fund complete.</li>
+  <li>Goals defined with an amount and a date.</li>
+  <li>Only then, investments with a longer term and greater risk.</li>
+</ol>
+<h3 id="s-o-prazo-define-o-tipo-de-aplicacao">The time frame defines the type of investment</h3>
+<div class="rolar"><table>
+<tr><th>When the money is needed</th><th>What matters</th><th>Classes that usually fit</th></tr>
+<tr><td>Up to 2 years</td><td>Not losing; liquidity</td><td>Floating-rate with daily liquidity</td></tr>
+<tr><td>2 to 5 years</td><td>Predictability</td><td>Fixed income maturing near the date of the goal</td></tr>
+<tr><td>More than 5 to 10 years</td><td>Beating inflation</td><td>Inflation-linked bonds and a share of variable income</td></tr>
+</table></div>
+<h3 id="s-cinco-ideias-que-sustentam-tudo">Five ideas that hold everything up</h3>
+<ul>
+  <li><strong>Diversification.</strong> Spreading across issuers, classes and countries reduces risk without reducing expected return in the same proportion.</li>
+  <li><strong>Costs.</strong> A fee of 2% a year looks small and, over 30 years, eats about 30% of the final wealth of someone who contributes every month and more than 40% of a sum invested all at once, compared with the same investment without the fee (simulation with 8% against 6% a year).</li>
+  <li><strong>Taxes.</strong> The return that matters is the net one.</li>
+  <li><strong>Liquidity.</strong> Know when and at what price you can get out.</li>
+  <li><strong>Simplicity.</strong> You need to understand where the money is and why it earns. If you can't explain a product in two sentences, don't buy it.</li>
+</ul>
+<h3 id="s-conflito-de-interesses">Conflict of interest</h3>
+<p>Bank managers and investment brokers are generally paid by commission on what they sell. The advice may be good, but the incentive exists. Always ask: “how much do you earn if I invest in this?”. Advisers and planners who charge a fixed fee don't have that conflict.</p>
+<h3 id="s-perfil-de-risco">Risk profile</h3>
+<p>Tolerance is discovered in the fall, not in the questionnaire. Start with less risk than you think you can take and increase it after going through a downturn without selling.</p>
+</section>
+
+<section id="fixa">
+<h2 id="s-12-renda-fixa-no-brasil"><span class="n">12</span>Fixed income in Brazil</h2>
+<p>Fixed income is a loan: you lend to the government, a bank or a company and receive interest. “Fixed” is the rule for how it pays, not the price of the bond before maturity. The products below are Brazilian, but the three ways of paying exist in most countries.</p>
+<h3 id="s-tres-formas-de-remuneracao">Three ways of paying</h3>
+<div class="rolar"><table>
+<tr><th>Type</th><th>How it earns</th><th>When it protects</th><th>Main risk</th></tr>
+<tr><td>Floating rate</td><td>Follows the base rate (Selic or CDI)</td><td>Rising rates; reserve and short term</td><td>Earning less if rates fall</td></tr>
+<tr><td>Fixed rate</td><td>Rate set at purchase</td><td>Falling rates</td><td>Inflation above expectations; price swings before maturity</td></tr>
+<tr><td>Inflation-linked</td><td>Inflation (IPCA) plus a real rate</td><td>Long term; preserves purchasing power</td><td>Strong price swings before maturity</td></tr>
+</table></div>
+<div class="nota"><strong>Mark-to-market.</strong> Fixed-rate and inflation-linked bonds change price every day. If rates rise after you buy, the price falls, and anyone who sells before maturity may take a loss. Anyone who holds to maturity gets exactly the agreed rate. That is why the maturity should match the date of the goal.</div>
+<h3 id="s-os-principais-produtos">The main products</h3>
+<div class="rolar"><table>
+<tr><th>Product</th><th>Issuer</th><th>Guarantee</th><th>Income tax</th><th>Note</th></tr>
+<tr><td>Tesouro Selic (floating-rate bond)</td><td>Federal government</td><td>National Treasury</td><td>Declining table</td><td>Daily liquidity; swings very little</td></tr>
+<tr><td>Tesouro Prefixado and Tesouro IPCA+ (fixed and inflation-linked bonds)</td><td>Federal government</td><td>National Treasury</td><td>Declining table</td><td>Swing before maturity</td></tr>
+<tr><td>CDB and RDB (bank deposits)</td><td>Banks and finance companies</td><td>Deposit insurance up to the limit</td><td>Declining table</td><td>Check the issuer's liquidity and soundness</td></tr>
+<tr><td>LCI and LCA (real estate and farm credit notes)</td><td>Banks</td><td>Deposit insurance up to the limit</td><td>Exempt for individuals</td><td>Have a lock-up period</td></tr>
+<tr><td>Savings account (poupança)</td><td>Banks</td><td>Deposit insurance up to the limit</td><td>Exempt</td><td>With the base rate above 8.5%, it pays 0.5% a month plus a reference rate (TR), well below CDI</td></tr>
+<tr><td>Company bonds, CRI, CRA</td><td>Companies and securitizers</td><td>No deposit insurance</td><td>Varies; infrastructure bonds, CRI and CRA are exempt</td><td>Real credit risk; requires analysis or a fund</td></tr>
+<tr><td>Fixed-income funds</td><td>Fund managers</td><td>No deposit insurance</td><td>Declining table with half-yearly prepayment</td><td>Look at the management fee</td></tr>
+</table></div>
+<h3 id="s-comparar-isento-com-tributado">Comparing exempt with taxed</h3>
+<p>To find which taxed deposit equals an exempt one: divide the exempt percentage by (1 − the tax rate for the term).</p>
+<div class="ex"><span class="rot">Example</span>
+<p>An exempt note at 90% of CDI for a little over two years (15% tax on the CDB): 90 ÷ 0.85 = 105.9. A CDB with the same term and risk needs to pay more than 106% of CDI to win.</p></div>
+<h3 id="s-perguntas-antes-de-aplicar">Questions before investing</h3>
+<ol>
+  <li>Who is the issuer and what happens if it goes broke?</li>
+  <li>Can I withdraw earlier? At what price?</li>
+  <li>What is the return net of taxes and fees?</li>
+  <li>Does the maturity match my goal?</li>
+  <li>Am I within the deposit insurance limit in this conglomerate?</li>
+</ol>
+</section>
+
+<section id="variavel">
+<h2 id="s-13-renda-variavel"><span class="n">13</span>Equities and other variable income</h2>
+<p>In variable income you become a partner or the owner of a piece of something. There is no promise of return; there is a share in results that may be good or bad.</p>
+<h3 id="s-as-classes">The classes</h3>
+<div class="rolar"><table>
+<tr><th>Class</th><th>What it is</th><th>Where the return comes from</th></tr>
+<tr><td>Stocks</td><td>A fraction of a company</td><td>Appreciation and dividends</td></tr>
+<tr><td>ETFs</td><td>A fund traded on the exchange that replicates an index</td><td>The index return minus a small fee</td></tr>
+<tr><td>Real estate funds</td><td>Units of funds that own properties or real estate securities</td><td>Monthly income and changes in the unit price</td></tr>
+<tr><td>Stock and multi-strategy funds</td><td>A manager decides for you</td><td>Depends on the manager, after fees</td></tr>
+<tr><td>Foreign investments</td><td>Assets in other currencies and economies</td><td>Global markets and exchange rates</td></tr>
+<tr><td>Crypto assets</td><td>Digital assets with no cash flow</td><td>Only price changes; extreme volatility</td></tr>
+</table></div>
+<h3 id="s-gestao-passiva-e-ativa">Passive and active management</h3>
+<p>Index funds buy the whole market at low cost. Active funds try to beat it and charge for that. The evidence gathered in several countries, including S&amp;P's reports for Brazil, shows that the great majority of active stock funds fall below the index over ten years, and that it is hard to identify the exceptions in advance. One or two broad index funds are, for most people, a rational starting point. This is a description of the evidence, not a product recommendation.</p>
+<h3 id="s-escolher-acoes-por-conta-propria">Choosing stocks on your own</h3>
+<ul>
+  <li>It takes time, reading financial statements and emotional control.</li>
+  <li>A few stocks concentrate the risk; true diversification takes dozens.</li>
+  <li>On the other side of each trade there are professionals with more information.</li>
+  <li>If you want to try, limit it to a small slice and measure the result against the index for years.</li>
+</ul>
+<h3 id="s-day-trade-e-operacoes-alavancadas">Day trading and leveraged operations</h3>
+<p>The Brazilian data are clear: among those who persisted, 97% lost, and the researchers found no sign that practice improves results. Paid courses and signals profit from the monthly fee, not from the trades. Treat it as gambling: if you do it, do it with money you can lose entirely.</p>
+<h3 id="s-volatilidade-e-o-preco">Volatility is the price</h3>
+<p>Stock market falls of 30% to 50% happen a few times per generation. Anyone who can't see that without selling should have a smaller share in variable income. Money with a date set in the next five years doesn't belong in this class.</p>
+</section>
+
+<section id="carteira">
+<h2 id="s-14-montar-e-manter-a-carteira"><span class="n">14</span>Building and keeping a portfolio</h2>
+<h3 id="s-a-alocacao-decide-quase-tudo">Allocation decides almost everything</h3>
+<p>The split between classes (floating-rate, inflation-linked, stocks, foreign) explains most of a portfolio's behavior. The choice of products within each class weighs far less.</p>
+<h3 id="s-um-metodo-em-quatro-passos">A method in four steps</h3>
+<ol>
+  <li><strong>List goals</strong> with amount and date: a down payment in 4 years, retirement in 30.</li>
+  <li><strong>One bucket per time frame.</strong> Short term in floating-rate. Medium in fixed income with matched maturity. Long in a combination of inflation-linked and variable income.</li>
+  <li><strong>Set percentages for the long-term bucket</strong> and write them down. An example structure, purely illustrative: one part in inflation-linked bonds, one in domestic stocks, one in global stocks. The percentages depend on your tolerance and time frame.</li>
+  <li><strong>Choose a few products</strong> with low costs to fill each part.</li>
+</ol>
+<h3 id="s-aportes">Contributions</h3>
+<ul>
+  <li>Monthly and automatic, on payday.</li>
+  <li>Always contribute to the class furthest below its set percentage. This rebalances without selling and without tax.</li>
+  <li>Contributing every month, with the market high or low, does away with guessing the best moment.</li>
+</ul>
+<h3 id="s-rebalanceamento">Rebalancing</h3>
+<p>Once a year, or when a class drifts far from its target, go back to the percentages. It is a disciplined way to sell what went up and buy what went down.</p>
+<h3 id="s-politica-de-investimento-em-uma-pagina">One-page investment policy</h3>
+<p>Write and sign: goals and time frames; percentages per class; allowed products; amount and date of contributions; rebalancing rule; and what you will <strong>not</strong> do (sell in a fall, buy on a tip, trade in the short term). Reread it before any change.</p>
+<h3 id="s-quantos-produtos">How many products</h3>
+<p>Three to six are enough for almost everyone. Twenty small investments in ten institutions are not diversification; they are a mess.</p>
+</section>
+
+<section id="comportamento">
+<h2 id="s-15-o-investidor-contra-si-mesmo"><span class="n">15</span>The investor against themselves</h2>
+<p>The difference between an investment's return and the return people actually get from it comes from behavior: getting in after the rise, getting out after the fall.</p>
+<div class="rolar"><table>
+<tr><th>Bias</th><th>How it appears</th><th>Antidote</th></tr>
+<tr><td>Overconfidence</td><td>Trading a lot, concentrating on a few bets</td><td>Measure your own result against the index; limit the “active” slice</td></tr>
+<tr><td>Loss aversion</td><td>Holding what fell, hoping it returns; selling early what rose</td><td>Ask: “would I buy this today?”</td></tr>
+<tr><td>Herd effect</td><td>Buying what everyone is talking about</td><td>A 30-day waiting rule for any new asset</td></tr>
+<tr><td>Recency bias</td><td>Projecting the last few months forever</td><td>Look at series spanning decades</td></tr>
+<tr><td>Mental accounting</td><td>Treating a tax refund or bonus as “spare” money</td><td>Fixed rule: half of anything extra goes to the future</td></tr>
+<tr><td>Present bias</td><td>Putting off the start</td><td>Automate the contribution</td></tr>
+<tr><td>Anchoring</td><td>Clinging to the price paid</td><td>The market doesn't know how much you paid</td></tr>
+</table></div>
+<h3 id="s-habitos-que-protegem">Habits that protect</h3>
+<ul>
+  <li>Look at the portfolio once a month at most. Those who look every day see more losses and tinker more.</li>
+  <li>In sharp falls, reread the investment policy before opening the app.</li>
+  <li>Turn off brokerage notifications and leave tip groups.</li>
+  <li>Distrust your own certainty: the more obvious the opportunity looks, the more people have already seen it.</li>
+</ul>
+</section>
+
+<section id="longo">
+<h2 id="s-16-aposentadoria-e-longo-prazo"><span class="n">16</span>Retirement and the long term</h2>
+<h3 id="s-as-tres-fontes">The three sources</h3>
+<ul>
+  <li><strong>Public pension.</strong> In Brazil, INSS: a public base, with a ceiling. It provides disability cover, survivors' benefits and retirement, and depends on regular contributions. The self-employed and contractors need to contribute on their own; check your record in the Meu INSS app.</li>
+  <li><strong>Private pension.</strong> Company plans in which the employer matches your contribution are usually very advantageous: the match is an immediate return. In Brazil, the plans open to anyone are PGBL and VGBL.</li>
+  <li><strong>Your own wealth.</strong> What you accumulate and invest.</li>
+</ul>
+<h3 id="s-pgbl-vgbl-e-tabelas">Brazil's PGBL, VGBL and tax tables</h3>
+<div class="rolar"><table>
+<tr><th></th><th>PGBL</th><th>VGBL</th></tr>
+<tr><td>Who it is for</td><td>People who file the full tax return and contribute to the public pension</td><td>People who file the simplified return or are exempt</td></tr>
+<tr><td>Benefit</td><td>Deducts contributions up to 12% of the year's taxable income</td><td>No deduction</td></tr>
+<tr><td>Tax on withdrawal</td><td>On the total amount</td><td>Only on the earnings</td></tr>
+</table></div>
+<p>In the declining table, the rate falls over time to 10% after ten years; in the progressive one, it follows the income tax table. Watch the fees: high entry and management fees cancel out the tax advantage.</p>
+<h3 id="s-de-quanto-preciso">How much do I need</h3>
+<p>A well-known reference, the 4% rule, comes from studies with historical data from the United States: withdrawing 4% of the initial wealth a year, adjusted for inflation, sustained portfolios for 30 years in most of the periods analyzed. That amounts to accumulating about 25 times your yearly spending.</p>
+<div class="nota"><strong>Caveats.</strong> The rule was calibrated for the United States and a 30-year horizon. In Brazil and other countries, real interest rates and inflation have a different history, and longer retirements call for a lower withdrawal rate. Use it as an order of magnitude: something between 25 and 33 times the yearly spending that won't be covered by a public pension and other income.</div>
+<h3 id="s-o-que-mais-pesa">What weighs most</h3>
+<ol>
+  <li>When you start.</li>
+  <li>How much of your income you save.</li>
+  <li>How much you pay in fees.</li>
+  <li>Not interrupting or withdrawing along the way.</li>
+</ol>
+<h3 id="s-planejamento-sucessorio-minimo">Minimum estate planning</h3>
+<p>Named beneficiaries on pension plans and life insurance, which in Brazil don't go through probate; a list of assets and accounts; and, if there is wealth or a complex family situation, a talk with a lawyer about a will.</p>
+</section>
+
+<section id="impostos">
+<h2 id="s-17-impostos-o-essencial"><span class="n">17</span>Taxes: the essentials</h2>
+<p>Brazilian rules in force in November 2026. Tax law changes often and there are proposals under discussion; confirm with the tax authority (Receita Federal) or an accountant. If you live in another country, look up the equivalents of yours.</p>
+<h3 id="s-renda-do-trabalho">Income from work</h3>
+<ul>
+  <li>Since January 2026, anyone earning up to R$ 5,000 a month pays no income tax, and there is a gradual reduction up to R$ 7,350. Above that, the progressive table applies, with a top rate of 27.5%.</li>
+  <li>Exemption on your salary does not automatically excuse you from the annual return; the criteria for having to file are different (income, assets, stock market operations).</li>
+  <li>Full or simplified return: the program calculates both. For the full one, keep receipts for health, education, dependents and pension.</li>
+</ul>
+<h3 id="s-renda-fixa">Fixed income</h3>
+<div class="rolar"><table>
+<tr><th>Term of the investment</th><th>Tax rate on earnings</th></tr>
+<tr><td>Up to 180 days</td><td>22.5%</td></tr>
+<tr><td>181 to 360 days</td><td>20%</td></tr>
+<tr><td>361 to 720 days</td><td>17.5%</td></tr>
+<tr><td>Over 720 days</td><td>15%</td></tr>
+</table></div>
+<ul>
+  <li>Applies to CDBs, Tesouro Direto and fixed-income funds; it is withheld at source.</li>
+  <li>Withdrawals before 30 days also pay a financial transactions tax (IOF) on the earnings.</li>
+  <li>LCI, LCA, CRI, CRA, infrastructure bonds and savings accounts remain exempt for individuals.</li>
+</ul>
+<h3 id="s-renda-variavel">Variable income</h3>
+<ul>
+  <li>Gains on selling stocks: 15%, with an exemption when the total sold in the month is up to R$ 20,000. Day trading: 20%, with no exemption.</li>
+  <li>You calculate and pay the tax yourself, monthly, through a payment slip called DARF. Losses can be offset against future gains of the same type.</li>
+  <li>ETFs and real estate funds have their own rules, and the taxation of large dividends changed in 2026. Check before investing.</li>
+</ul>
+<h3 id="s-organizacao">Organization</h3>
+<p>Keep income statements, brokerage notes and receipts in one folder per year. One hour a month avoids the rush at filing time and the mistakes that lead to an audit.</p>
+</section>
+
+<section id="exercicios">
+<h2 id="s-18-exercicios"><span class="n">18</span>Exercises</h2>
+<p>Do them in order. The goals are this guide's practical references.</p>
+<div class="ex"><span class="rot">Exercise 1 · Net worth</span>
+<p>List everything you have and everything you owe, at today's values.</p>
+<p class="meta">Goal: one number, with a date. Repeat every three months.</p></div>
+<div class="ex"><span class="rot">Exercise 2 · Three months of statements</span>
+<p>Sort every bank and card entry into the four groups of section 03.</p>
+<p class="meta">Goal: know the average monthly spending in each group and your savings rate.</p></div>
+<div class="ex"><span class="rot">Exercise 3 · Hunt for recurring charges</span>
+<p>List every subscription, fee and direct debit. Cancel or renegotiate.</p>
+<p class="meta">Goal: cut at least one recurring charge and eliminate bank fees.</p></div>
+<div class="ex"><span class="rot">Exercise 4 · Debt map</span>
+<p>A table with creditor, balance, monthly rate and installment. Sort by rate.</p>
+<p class="meta">Goal: know which debt to attack first and call to renegotiate the most expensive one.</p></div>
+<div class="ex"><span class="rot">Exercise 5 · Automate</span>
+<p>Set up the automatic transfer to the future on payday and direct debit for the bills and the card.</p>
+<p class="meta">Goal: three months in a row without a single manual transfer.</p></div>
+<div class="ex"><span class="rot">Exercise 6 · Yearly provision</span>
+<p>Add up the predictable yearly expenses, divide by twelve and create the pot.</p>
+<p class="meta">Goal: pay the next vehicle tax, property tax or insurance without installments.</p></div>
+<div class="ex"><span class="rot">Exercise 7 · First month of reserve</span>
+<p>Accumulate one month of essential spending in an investment with daily liquidity.</p>
+<p class="meta">Goal: one full month; then, the goal in section 08.</p></div>
+<div class="ex"><span class="rot">Exercise 8 · X-ray of your name</span>
+<p>Check your credit report (in Brazil, also the Central Bank's Registrato).</p>
+<p class="meta">Goal: no unknown account, debt or payment key.</p></div>
+<div class="ex"><span class="rot">Exercise 9 · Real cost</span>
+<p>For each investment and fund you have, find out the management fee, the tax and who the issuer is.</p>
+<p class="meta">Goal: know the yearly cost of everything and the total per conglomerate against the deposit insurance limit.</p></div>
+<div class="ex"><span class="rot">Exercise 10 · One-page policy</span>
+<p>Write the investment policy from section 14.</p>
+<p class="meta">Goal: a document signed and filed.</p></div>
+<div class="ex"><span class="rot">Exercise 11 · Simulated fall</span>
+<p>Calculate how much money your portfolio would lose if the variable-income part fell 40%. Write down what you would do.</p>
+<p class="meta">Goal: an amount you can bear to see without selling. If you can't, reduce the share.</p></div>
+<div class="ex"><span class="rot">Exercise 12 · Twelve months</span>
+<p>Keep up automatic contributions for twelve months without withdrawing or changing strategy.</p>
+<p class="meta">Goal: twelve contributions and a net worth higher than in exercise 1.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-19-tres-ferramentas-interativas"><span class="n">19</span>Three interactive tools</h2>
+<p>The calculations happen on your device and nothing is sent or stored. They are simulations with a constant rate; real life fluctuates. Use any currency: the figures simply show R$.</p>
+<h3 id="s-juros-compostos-com-inflacao">Compound interest with inflation</h3>
+<div class="treino">
+  <div class="linha"><label for="j-ini">Initial amount (R$)<input id="j-ini" type="number" inputmode="decimal" min="0" placeholder="0"></label></div>
+  <div class="linha"><label for="j-apo">Monthly contribution (R$)<input id="j-apo" type="number" inputmode="decimal" min="0" placeholder="500"></label></div>
+  <div class="linha"><label for="j-taxa">Net annual return (%)<input id="j-taxa" type="number" inputmode="decimal" min="-50" max="100" step="0.1" placeholder="10"></label></div>
+  <div class="linha"><label for="j-inf">Annual inflation (%)<input id="j-inf" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="4.5"></label></div>
+  <div class="linha"><label for="j-anos">Term (years)<input id="j-anos" type="number" inputmode="numeric" min="1" max="60" placeholder="20"></label></div>
+  <div class="linha"><button id="j-calc" type="button">Simulate</button></div>
+  <div id="j-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-quitacao-de-divida">Paying off a debt</h3>
+<p>Shows how long the debt takes to end with a fixed monthly payment and how much interest you pay. The alternative rate simulates switching to cheaper credit.</p>
+<div class="treino">
+  <div class="linha"><label for="d-saldo">Balance owed (R$)<input id="d-saldo" type="number" inputmode="decimal" min="0" placeholder="5000"></label></div>
+  <div class="linha"><label for="d-taxa">Interest per month (%)<input id="d-taxa" type="number" inputmode="decimal" min="0" max="50" step="0.01" placeholder="9"></label></div>
+  <div class="linha"><label for="d-pag">Monthly payment (R$)<input id="d-pag" type="number" inputmode="decimal" min="0" placeholder="600"></label></div>
+  <div class="linha"><label for="d-alt">Alternative monthly rate (%), optional<input id="d-alt" type="number" inputmode="decimal" min="0" max="50" step="0.01" placeholder="2.5"></label></div>
+  <div class="linha"><button id="d-calc" type="button">Calculate</button></div>
+  <div id="d-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-taxa-de-poupanca-e-reserva">Savings rate and reserve</h3>
+<div class="treino">
+  <div class="linha"><label for="r-renda">Net monthly income (R$)<input id="r-renda" type="number" inputmode="decimal" min="0" placeholder="6000"></label></div>
+  <div class="linha"><label for="r-gasto">Total monthly spending (R$)<input id="r-gasto" type="number" inputmode="decimal" min="0" placeholder="5200"></label></div>
+  <div class="linha"><label for="r-ess">Essential monthly spending (R$)<input id="r-ess" type="number" inputmode="decimal" min="0" placeholder="3500"></label></div>
+  <div class="linha"><label for="r-tem">Current reserve (R$)<input id="r-tem" type="number" inputmode="decimal" min="0" placeholder="2000"></label></div>
+  <div class="linha"><label for="r-meses">Months of reserve wanted<input id="r-meses" type="number" inputmode="numeric" min="1" max="24" placeholder="6"></label></div>
+  <div class="linha"><button id="r-calc" type="button">Calculate</button></div>
+  <div id="r-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-20-plano-de-6-semanas"><span class="n">20</span>6-week plan</h2>
+<div class="rolar"><table>
+<tr><th>Week</th><th>Focus</th><th>Tasks</th><th>Result</th></tr>
+<tr><td>1</td><td>Portrait</td><td>Exercises 1 and 2</td><td>Net worth, spending per group, savings rate</td></tr>
+<tr><td>2</td><td>Leaks and debts</td><td>Exercises 3 and 4; call to renegotiate the most expensive debt</td><td>Recurring charges cut; order of attack defined</td></tr>
+<tr><td>3</td><td>Structure</td><td>Three-account system; exercises 5 and 6</td><td>Automation on; yearly pot created</td></tr>
+<tr><td>4</td><td>Protection</td><td>Exercise 8; review insurance; adjust transfer limits and passwords; start the reserve</td><td>First contribution to the reserve</td></tr>
+<tr><td>5</td><td>Understand what you have</td><td>Exercise 9; read sections 11 to 13; list goals with amount and date</td><td>Costs known; goals written</td></tr>
+<tr><td>6</td><td>Policy</td><td>Exercises 10 and 11; put the monthly review in your calendar</td><td>One-page policy; monthly routine set</td></tr>
+</table></div>
+<p><strong>Afterwards:</strong> anyone with expensive debt keeps attacking until it is cleared and only then completes the reserve. Anyone who already has a reserve moves on to the monthly contributions of exercise 12. The review is monthly and takes 20 minutes; net worth, quarterly; policy, yearly.</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Add up everything I have and everything I owe, with the date.</li><li>List the debts with the interest rate of each.</li><li>Cut one subscription I don't use.</li><li>Schedule a transfer for payday.</li><li>Put the card bill on direct debit, for the full amount.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-21-niveis"><span class="n">21</span>Levels</h2>
+<p>This guide's practical references. They serve to show the next step.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>Situation</th><th>Next step</th></tr>
+<tr><td>0 · In the red</td><td>Spends more than they earn; uses revolving credit or overdraft</td><td>Stop the bleeding, map and renegotiate</td></tr>
+<tr><td>1 · Balance</td><td>Bills on time; no expensive debt; little or nothing left over</td><td>Automate 5 to 10% and build one month of reserve</td></tr>
+<tr><td>2 · Protected</td><td>Full reserve; suitable insurance; saves 10 to 15%</td><td>Define goals and policy; start investing for the long term</td></tr>
+<tr><td>3 · Accumulating</td><td>Automatic contributions for more than two years; diversified, cheap portfolio; saves 20% or more</td><td>Raise income; rebalance; leave it alone</td></tr>
+<tr><td>4 · Off the curve</td><td>Wealth equal to several years of spending; went through at least one big fall without selling; decisions guided by a written policy</td><td>Plan the phase of using the wealth, succession and protection</td></tr>
+</table></div>
+<div class="nota"><strong>What distinguishes level 4.</strong> It is rarely an exceptional return. It is a high savings rate for a long time, low costs and no big mistakes: no expensive debt, no scam, no concentrated bet, no panic selling.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-22-situacoes-reais"><span class="n">22</span>Real situations</h2>
+<h3 id="s-recebi-um-valor-extra-13-bonus-restituicao">I received an extra amount (bonus, thirteenth salary, tax refund)</h3>
+<p>Order of use: expensive debt; incomplete reserve; yearly provisions; long-term goals. Keep a small part, set beforehand, to spend without guilt.</p>
+<h3 id="s-perdi-a-renda">I lost my income</h3>
+<p>On the first day: cut lifestyle to the minimum, pause contributions, calculate how many months the reserve covers. Tell creditors before falling behind and renegotiate installments. Check unemployment benefits, severance and any insurance bundled with your loans.</p>
+<h3 id="s-renda-variavel-ou-autonomo">Variable income or self-employed</h3>
+<p>Pay yourself a fixed “salary”, equal to the average of the worst months, from a transit account. The surplus from good months builds the larger reserve and the tax provision.</p>
+<h3 id="s-vou-ter-filho">I'm going to have a child</h3>
+<p>Review life insurance and health cover, increase the reserve, estimate the new fixed costs before taking them on. The best inheritance is not depending on your children in old age: don't stop your pension to pay for extras.</p>
+<h3 id="s-familiar-pede-dinheiro-emprestado">A relative asks to borrow money</h3>
+<p>Lend only what you can afford never to get back. If you can't, say no clearly and offer another kind of help, such as organizing the person's debts.</p>
+<h3 id="s-heranca-ou-valor-grande-de-uma-vez">An inheritance or a large sum all at once</h3>
+<p>Decide nothing for three to six months. Leave it in something low-risk and floating-rate, pay off expensive debts, look for a planner paid by fee and distrust anyone who turns up with opportunities.</p>
+<h3 id="s-o-mercado-despencou">The market plunged</h3>
+<p>Don't open the app. Reread the policy. If the allocation has left its target, rebalancing says to buy what fell, not sell it. If the money had a near date, it shouldn't have been there; write down the lesson.</p>
+<h3 id="s-oferta-imperdivel-do-gerente">An “unmissable” offer from the bank manager</h3>
+<p>Ask in writing for the fees, term, lock-up, issuer and how much the bank earns. Compare with a government bond of similar maturity. In Brazil, purchase consortia, prize-draw savings bonds and bundled insurance are the sales champions and rarely serve the buyer.</p>
+<h3 id="s-comprar-a-vista-ou-parcelar-sem-juros">Paying in cash or in interest-free installments</h3>
+<p>If the price really is the same and you have the money invested, installments are slightly advantageous. In practice, they make it easier to buy more and tie up the budget. If there is a discount for cash, compare it with what the money would earn in the period.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-23-erros-e-mitos"><span class="n">23</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Mistake or myth</th><th>What really happens</th><th>What to do</th></tr>
+<tr><td>Paying the minimum on the card</td><td>It moves into the most expensive credit there is</td><td>Full bill on direct debit; if you can't, renegotiate in the same month</td></tr>
+<tr><td>Investing while having expensive debt</td><td>Earns 1% and pays 9% to 15% a month</td><td>Pay it off first</td></tr>
+<tr><td>Investing without a reserve</td><td>Withdrawing at a loss at the first surprise</td><td>Reserve before risk</td></tr>
+<tr><td>“A savings account is the safest”</td><td>In Brazil it has the same guarantee as a bank deposit and earns less when rates are high</td><td>Compare with floating-rate investments with daily liquidity</td></tr>
+<tr><td>“Property never loses value”</td><td>It does in real terms, it costs to maintain and is hard to sell quickly</td><td>Treat it as one asset among others</td></tr>
+<tr><td>“Rent is money thrown away”</td><td>So is mortgage interest; it depends on the sums</td><td>Compare the total cost of both options</td></tr>
+<tr><td>Chasing the investment that earned most last year</td><td>Past returns attract money just before they reverse</td><td>Fixed allocation and rebalancing</td></tr>
+<tr><td>Making a living from day trading</td><td>97% of those who persisted lost in the Brazilian study</td><td>Don't do it, or treat it as entertainment</td></tr>
+<tr><td>Trusting a “guaranteed” return above the market</td><td>Hidden risk or fraud</td><td>Check registration and issuer; refuse to be rushed</td></tr>
+<tr><td>Ignoring fees</td><td>Compounded costs eat up a large part of the result</td><td>Know the yearly cost of each product</td></tr>
+<tr><td>Diversifying by buying many similar products</td><td>Same risk, worse control</td><td>Few products, different classes</td></tr>
+<tr><td>Raising your standard of living with every raise</td><td>A higher income with the same fragility</td><td>Half of every raise to the future</td></tr>
+<tr><td>Waiting for something to be left over to save</td><td>Nothing ever is</td><td>Transfer on payday</td></tr>
+<tr><td>Not talking about money at home</td><td>Misaligned decisions and surprises</td><td>A monthly conversation with numbers</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-24-protocolo-de-bolso"><span class="n">24</span>Pocket protocol</h2>
+<h3 id="s-a-ordem-das-prioridades">The order of priorities</h3>
+<ol>
+  <li>Essential bills on time.</li>
+  <li>One month of reserve.</li>
+  <li>Pay off expensive debts, from the highest rate to the lowest.</li>
+  <li>Complete the reserve (3 to 12 months of essentials).</li>
+  <li>Protect: the right insurance, passwords, beneficiaries.</li>
+  <li>Invest for goals, with a matched term and low cost.</li>
+  <li>Raise your income and your savings rate.</li>
+</ol>
+<h3 id="s-antes-de-qualquer-compra-grande">Before any big purchase</h3>
+<ul>
+  <li>How much does it cost a month, adding everything up?</li>
+  <li>How many hours of work does that represent?</li>
+  <li>Which pot does it come from?</li>
+  <li>Did I wait the time I set?</li>
+</ul>
+<h3 id="s-antes-de-qualquer-investimento">Before any investment</h3>
+<ul>
+  <li>For which goal and for when?</li>
+  <li>Who is the issuer and what is the guarantee?</li>
+  <li>How much does it cost and how much does it earn net?</li>
+  <li>Can I get out? At what price?</li>
+  <li>Does it fit my written policy?</li>
+  <li>What does the person offering it earn?</li>
+</ul>
+<h3 id="s-rotina">Routine</h3>
+<ul>
+  <li><strong>Monthly, 20 minutes:</strong> transfers made, everyday spending within the amount, new recurring charges.</li>
+  <li><strong>Quarterly:</strong> net worth.</li>
+  <li><strong>Yearly:</strong> renegotiate services, rebalance, review insurance, policy and beneficiaries.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">A sentence to remember</h3>
+<p>Spend less than you earn, don't pay expensive interest, invest the difference at low cost and let time do the work.</p>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"You have card debt and R$ 2,000 saved. What usually pays off more?","o":["Paying down the card debt","Putting it in fixed income","Buying stocks at a low"],"r":"In Brazil, investing earns close to 1% a month; revolving debt charges many times that.","i":"#dividas"},{"p":"When should you set savings aside?","o":["On the day your salary arrives","At the end of the month, with whatever is left","When a good investment appears"],"r":"What is left for the end of the month is rarely there.","i":"#orcamento"},{"p":"Who needs a bigger reserve?","o":["Someone self-employed or with variable income","Stable civil servant, no dependents","An employee registered for ten years"],"r":"The usual reference is 9 to 12 months of essential spending.","i":"#reserva"},{"p":"For an expense a year from now, what matters most in the investment?","o":["Not losing and being able to withdraw","Having the highest possible return","Paying dividends every month"],"r":"With a short time frame, there is no time to wait for a fall to pass.","i":"#investir"},{"p":"In “fixed income”, what is fixed?","o":["The rule for how it pays","The price of the bond at any moment","The amount you receive each month"],"r":"Before maturity, the price can rise or fall.","i":"#fixa"},{"p":"What best explains how a portfolio behaves?","o":["The split between classes","Choosing the best product","The exact moment of purchase"],"r":"Allocation weighs far more than the product within each class.","i":"#carteira"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-25-fontes-e-recursos"><span class="n">25</span>Sources and resources</h2>
+<h3 id="s-dados-e-estudos-citados">Data and studies cited</h3>
+<ul>
+  <li>Central Bank of Brazil. Copom decision of November 4, 2026 (Selic at 13.75% a year) and credit statistics with the average rates for cards and overdrafts in August 2026.</li>
+  <li>IBGE (Brazil's statistics institute). IPCA for October 2026: 0.14% in the month and 4.63% in 12 months.</li>
+  <li>CNC. Consumer Debt and Default Survey, August 2026.</li>
+  <li>Fundo Garantidor de Créditos (FGC). Rules and limits of the ordinary guarantee.</li>
+  <li>Chague, De-Losso and Giovannetti (2020). <em>Day trading for a living?</em> FGV and USP, with data from the CVM.</li>
+  <li>Barber and Odean (2000). <em>Trading is hazardous to your wealth.</em> The Journal of Finance.</li>
+  <li>S&amp;P Dow Jones Indices. SPIVA Latin America Scorecards, editions from 2020 to 2026.</li>
+  <li>Brazilian Law 11,033 of 2004 (declining table and fixed-income exemptions) and the income tax rules in force since January 2026.</li>
+  <li>Bengen (1994) and the so-called Trinity study (1998), origin of the 4% rule, with data from the United States.</li>
+</ul>
+<h3 id="s-servicos-oficiais-gratuitos">Free official services in Brazil</h3>
+<ul>
+  <li><strong>Central Bank:</strong> Registrato, the Citizen's Calculator, a ranking of interest rates by institution and the complaints channel.</li>
+  <li><strong>Tesouro Direto:</strong> simulator and prices of government bonds.</li>
+  <li><strong>CVM:</strong> registration lookup for offers, advisers and managers; the Investor Portal.</li>
+  <li><strong>Receita Federal:</strong> Meu Imposto de Renda, with income tax rules and simulators.</li>
+  <li><strong>Meu INSS:</strong> contribution record and retirement simulation.</li>
+  <li><strong>Procon, Public Defender's Office and consumidor.gov.br:</strong> renegotiation and overwhelming debt.</li>
+</ul>
+<h3 id="s-profissionais">Professionals</h3>
+<p>A financial planner with CFP certification, an investment adviser registered with the regulator (in Brazil, the CVM) and an accountant. Always ask how the person is paid.</p>
+</section>
+
+</main>
+
+<footer>
+  <p>Financial education manual, with no character of investment recommendation, advice or individual planning. Rates, limits and tax rules reflect Brazil in November 2026 and change; confirm with official sources. The levels, exercise goals, savings-rate bands, six-week plan and other rules of thumb are the guide author's own references. Past returns don't guarantee future results, and the simulations use constant rates that don't occur in practice.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(/\s/g,"");if(s===""){return null;}if(/,\d{3}(\D|$)/.test(s)){s=s.replace(/,/g,"");}else{s=s.replace(",",".");}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function rs(n){var neg=n<0; n=Math.abs(Math.round(n)); var s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); return (neg?"-":"")+"R$ "+s;}
+  function pc(n,c){return n.toFixed(c===undefined?1:c)+"%";}
+  function tabela(cab,linhas){
+    var d=cria("div",null,"rolar"), t=cria("table"), tr=cria("tr");
+    cab.forEach(function(c){tr.appendChild(cria("th",c));}); t.appendChild(tr);
+    linhas.forEach(function(l){var r=cria("tr"); l.forEach(function(c){r.appendChild(cria("td",c));}); t.appendChild(r);});
+    d.appendChild(t); return d;
+  }
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+  function tempo(m){var a=Math.floor(m/12), r=m%12, p=[]; if(a>0){p.push(a+(a===1?" year":" years"));} if(r>0||a===0){p.push(r+(r===1?" month":" months"));} return p.join(" and ");}
+
+  /* Juros compostos */
+  function compostos(ini,apo,taxa,inf,anos){
+    var i=Math.pow(1+taxa/100,1/12)-1, saldo=ini, marcos=[], n=anos*12;
+    for(var m=1;m<=n;m++){
+      saldo=saldo*(1+i)+apo;
+      if(m%12===0){var a=m/12; marcos.push({ano:a, saldo:saldo, aportado:ini+apo*m, real:saldo/Math.pow(1+inf/100,a)});}
+    }
+    var fim=marcos[marcos.length-1];
+    return {final:fim.saldo, aportado:fim.aportado, juros:fim.saldo-fim.aportado, real:fim.real, marcos:marcos, taxaReal:((1+taxa/100)/(1+inf/100)-1)*100};
+  }
+  var js=el("j-saida");
+  el("j-calc").addEventListener("click",function(){
+    var ini=num("j-ini"), apo=num("j-apo"), tx=num("j-taxa"), inf=num("j-inf"), anos=num("j-anos");
+    limpa(js);
+    ini=ini===null?0:ini; apo=apo===null?0:apo; inf=inf===null?0:inf;
+    if(tx===null||anos===null){js.appendChild(cria("p","Enter the annual return and the term."));return;}
+    anos=Math.round(anos);
+    if(ini<0||apo<0||(ini===0&&apo===0)||anos<1||anos>60||tx<=-100||tx>100||inf<0||inf>100){js.appendChild(cria("p","Check the values: enter an initial amount or contribution, a term of 1 to 60 years and plausible rates."));return;}
+    var r=compostos(ini,apo,tx,inf,anos);
+    js.appendChild(lista([
+      "Final value: "+rs(r.final)+".",
+      "Total out of your pocket: "+rs(r.aportado)+".",
+      "Accumulated earnings: "+rs(r.juros)+".",
+      "In today's purchasing power: "+rs(r.real)+" (real return of "+pc(r.taxaReal)+" a year)."
+    ]));
+    var passo = anos<=10?1:(anos<=25?5:10), linhas=[];
+    r.marcos.forEach(function(k){ if(k.ano%passo===0||k.ano===anos){ linhas.push([String(k.ano), rs(k.aportado), rs(k.saldo), rs(k.real)]); } });
+    js.appendChild(tabela(["Year","Paid in","Balance","In today's money"],linhas));
+    js.appendChild(cria("p","Simulation with a constant rate and contributions not adjusted for inflation. Real returns vary from year to year and are not guaranteed.","aviso"));
+  });
+
+  /* Dívida */
+  function quita(saldo,taxa,pag){
+    var i=taxa/100, juros1=saldo*i;
+    if(pag<=juros1){return {nunca:true, juros1:juros1};}
+    var m=0, total=0, jur=0, s=saldo;
+    while(s>0.005&&m<1200){ var j=s*i; s+=j; jur+=j; var p=Math.min(pag,s); s-=p; total+=p; m++; }
+    return {nunca:false, meses:m, total:total, juros:jur, juros1:juros1};
+  }
+  var ds=el("d-saida");
+  el("d-calc").addEventListener("click",function(){
+    var s=num("d-saldo"), t=num("d-taxa"), p=num("d-pag"), alt=num("d-alt");
+    limpa(ds);
+    if(s===null||t===null||p===null){ds.appendChild(cria("p","Enter balance, monthly interest and monthly payment."));return;}
+    if(s<=0||t<0||t>50||p<=0||(alt!==null&&(alt<0||alt>50))){ds.appendChild(cria("p","Check the values: positive balance and payment, interest between 0 and 50% a month."));return;}
+    var r=quita(s,t,p), itens=[];
+    itens.push("A rate of "+pc(t,2)+" a month is equal to "+pc((Math.pow(1+t/100,12)-1)*100)+" a year.");
+    if(r.nunca){
+      itens.push("In interest alone, the first month costs "+rs(r.juros1)+". At "+rs(p)+" a month the debt doesn't shrink.");
+      itens.push("To start reducing it, the payment needs to exceed "+rs(r.juros1)+", or the rate needs to fall. Look into renegotiation or refinancing.");
+    }else{
+      itens.push("Paid off in "+tempo(r.meses)+".");
+      itens.push("Total paid: "+rs(r.total)+", of which "+rs(r.juros)+" is interest ("+pc(r.juros/s*100,0)+" of the original balance).");
+      var r2=quita(s,t,p*1.2);
+      if(!r2.nunca&&r2.meses<r.meses){itens.push("Paying 20% more a month ("+rs(p*1.2)+"): "+tempo(r2.meses)+" and "+rs(r2.juros)+" of interest, a saving of "+rs(r.juros-r2.juros)+".");}
+    }
+    if(alt!==null){
+      var ra=quita(s,alt,p);
+      if(ra.nunca){itens.push("At the alternative rate of "+pc(alt,2)+" a month, the payment still doesn't cover the interest.");}
+      else if(r.nunca){itens.push("At the alternative rate of "+pc(alt,2)+" a month: paid off in "+tempo(ra.meses)+", with "+rs(ra.juros)+" of interest.");}
+      else{itens.push("At the alternative rate of "+pc(alt,2)+" a month: "+tempo(ra.meses)+" and "+rs(ra.juros)+" of interest, a difference of "+rs(r.juros-ra.juros)+".");}
+    }
+    ds.appendChild(lista(itens));
+    ds.appendChild(cria("p","Simplified calculation, without fees, insurance, taxes or penalties. The real contract states the total effective cost.","aviso"));
+  });
+
+  /* Reserva */
+  function reserva(renda,gasto,ess,tem,meses){
+    var sobra=renda-gasto, taxa=renda>0?sobra/renda*100:0, meta=ess*meses, falta=Math.max(0,meta-tem), cobre=ess>0?tem/ess:0;
+    var faixa = taxa<0?"negative: you spend more than you earn":(taxa<10?"fragile":(taxa<20?"solid":"high"));
+    var prazo = falta===0?0:(sobra>0?Math.ceil(falta/sobra):null);
+    return {sobra:sobra,taxa:taxa,faixa:faixa,meta:meta,falta:falta,cobre:cobre,prazo:prazo};
+  }
+  var rsd=el("r-saida");
+  el("r-calc").addEventListener("click",function(){
+    var renda=num("r-renda"), gasto=num("r-gasto"), ess=num("r-ess"), tem=num("r-tem"), meses=num("r-meses");
+    limpa(rsd);
+    if(renda===null||gasto===null||ess===null){rsd.appendChild(cria("p","Enter income, total spending and essential spending."));return;}
+    tem=tem===null?0:tem; meses=meses===null?6:Math.round(meses);
+    if(renda<=0||gasto<0||ess<=0||tem<0||meses<1||meses>24){rsd.appendChild(cria("p","Check the values: positive income and essentials, months between 1 and 24."));return;}
+    var r=reserva(renda,gasto,ess,tem,meses), itens=[];
+    itens.push("Left over each month: "+rs(r.sobra)+". Savings rate: "+pc(r.taxa)+" ("+r.faixa+").");
+    if(ess>gasto){itens.push("Note: the essentials entered are higher than total spending. Check the numbers.");}
+    itens.push("Reserve goal for "+meses+(meses===1?" month: ":" months: ")+rs(r.meta)+". The current reserve covers "+r.cobre.toFixed(1)+" months of essentials.");
+    if(r.falta===0){itens.push("Reserve complete. What is left over can go to longer-term goals.");}
+    else if(r.prazo===null){itens.push("You still need "+rs(r.falta)+", and today nothing is left over. The first step is to make room in the budget (sections 04 to 06).");}
+    else{
+      itens.push("You still need "+rs(r.falta)+". With everything left over today, you reach the goal in "+tempo(r.prazo)+".");
+      var s10=renda*0.1; if(r.sobra<s10){itens.push("If what is left reached 10% of income ("+rs(s10)+"), it would take "+tempo(Math.ceil(r.falta/s10))+".");}
+    }
+    rsd.appendChild(lista(itens));
+    rsd.appendChild(cria("p","The savings-rate bands are this guide's references. The right number of months depends on how stable your income is.","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={compostos:compostos,quita:quita,reserva:reserva};}
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/foco/" style="--c:#bf3a1a;--t:#ffffff;--f:#ffcdb8"><b style="font-family:l-brig7">Focus and attention</b><span>Environment, session method and training to reach deep work.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="5" opacity=".35"/><circle class="c" cx="50" cy="50" r="29" stroke-width="6" opacity=".70"/><circle class="b" cx="50" cy="50" r="14"/></svg></a><a class="l" href="/en/biblioteca/habitos/" style="--c:#26755a;--t:#ffffff;--f:#bdebd4"><b style="font-family:l-brig7">Habits that stick</b><span>Design routines that survive bad days and drop the ones that get in the way.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="13" cy="17" r="5.6"/><circle cx="27.8" cy="17" r="5.6"/><circle cx="42.6" cy="17" r="5.6"/><circle cx="57.4" cy="17" r="5.6"/><circle cx="72.2" cy="17" r="5.6"/><circle cx="87" cy="17" r="5.6"/><circle cx="13" cy="33.5" r="5.6"/><circle cx="27.8" cy="33.5" r="5.6"/><circle cx="42.6" cy="33.5" r="5.6"/><circle cx="57.4" cy="33.5" r="5.6"/><circle cx="72.2" cy="33.5" r="5.6"/><circle cx="87" cy="33.5" r="5.6"/><circle cx="13" cy="50" r="5.6"/><circle cx="27.8" cy="50" r="5.6"/><circle cx="42.6" cy="50" r="5.6"/><circle cx="57.4" cy="50" r="5.6"/><circle cx="72.2" cy="50" r="5.6"/><circle cx="87" cy="50" r="5.6"/><circle cx="13" cy="66.5" r="5.6"/><circle cx="27.8" cy="66.5" r="5.6"/><circle class="b" cx="42.6" cy="66.5" r="5.6"/><circle cx="57.4" cy="66.5" r="5.6" opacity=".25"/><circle cx="72.2" cy="66.5" r="5.6" opacity=".25"/><circle cx="87" cy="66.5" r="5.6" opacity=".25"/><circle cx="13" cy="83" r="5.6" opacity=".25"/><circle cx="27.8" cy="83" r="5.6" opacity=".25"/><circle cx="42.6" cy="83" r="5.6" opacity=".25"/><circle cx="57.4" cy="83" r="5.6" opacity=".25"/><circle cx="72.2" cy="83" r="5.6" opacity=".25"/><circle cx="87" cy="83" r="5.6" opacity=".25"/></svg></a><a class="l" href="/en/biblioteca/memoria/" style="--c:#f4c531;--t:#16202e;--f:#16202e"><b style="font-family:l-brig7">A champion&#x27;s memory</b><span>Memory palace, Major system and training, from the first item to a deck of cards.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L94 32H6z"/><rect x="14" y="38" width="11" height="38"/><rect x="33.5" y="38" width="11" height="38"/><rect x="55.5" y="38" width="11" height="38"/><rect x="75" y="38" width="11" height="38"/><rect x="6" y="82" width="88" height="9"/><circle class="e" cx="50" cy="23.5" r="4.5"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
