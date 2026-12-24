@@ -21,6 +21,7 @@ const total = caps.reduce((s, c) => s + c.n, 0) || 1, marcos = [...new Set([...c
 
 // ---------------------------------------------------------------- aparência
 const raiz = casa.attachShadow({ mode: 'open' }), svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const SETA = svg('M20 12H5M11 6l-6 6 6 6'), ESTANTE = svg('M3 20h18M5 20V5h4v15M9 8h4v12M14.2 8.6l3.6-1 3.2 11.6-3.4.8z');
 raiz.innerHTML = `<style>
 :host{--v:#143d30;--c1:#fbf2dc;--o:#e3b04b;font:500 16px/1.35 system-ui,sans-serif;color:var(--c1)}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}button,a{font:inherit;color:inherit;touch-action:manipulation}button{border:0;background:none;padding:0;cursor:pointer}
@@ -28,10 +29,12 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke
 :focus-visible{outline:3px solid #ffd23c;outline-offset:-3px;border-radius:4px}
 nav{position:relative;display:flex;align-items:stretch;height:49px;background:var(--v);padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));box-shadow:0 2px 10px #0004}
 .abre{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:0 12px;text-align:left}.abre b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.abre small{font-size:14px;opacity:.85;white-space:nowrap;flex:none}.abre i{display:none;font-style:normal;font-weight:700;flex:none;padding-right:12px;border-right:1px solid #fbf2dc55}
+.sai{display:flex;align-items:center;gap:5px;padding:0 11px 0 7px;border-right:1px solid #fbf2dc40;text-decoration:none;font-weight:700;flex:none}.sai span{display:none}.sai svg+svg{width:24px;height:24px;stroke-width:2.1}
 .vai{min-width:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}.vai span{display:none}.vai[disabled]{opacity:.3;cursor:default}
 .fio{position:absolute;left:0;right:0;bottom:0;height:3px;background:#fbf2dc2e}.fio i{display:block;height:100%;width:100%;background:var(--o);transform-origin:0 0;transform:scaleX(0)}
-@media(min-width:760px){.abre i:not([hidden]){display:block}.vai span{display:block;max-width:15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vai{padding:0 14px}}
-@media(hover:hover){.abre:hover,.vai:not([disabled]):hover{background:#ffffff14}}
+@media(max-width:479px){.abre{gap:9px;padding:0 8px 0 11px}.abre small{display:none}.vai{min-width:44px;padding:0 8px}}
+@media(min-width:760px){.sai{gap:8px;padding:0 16px 0 10px}.sai span{display:block}.sai svg+svg{display:none}.abre i:not([hidden]){display:block}.vai span{display:block;max-width:15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vai{padding:0 14px}}
+@media(hover:hover){.sai:hover,.abre:hover,.vai:not([disabled]):hover{background:#ffffff14}}
 dialog{position:fixed;inset:0 auto 0 0;width:min(100%,440px);height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--c1);color:#14213f;overflow:hidden;box-shadow:0 0 40px #0008}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1f18a6}
 header{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:2px 8px;padding:max(10px,env(safe-area-inset-top)) 8px 12px max(20px,env(safe-area-inset-left));background:var(--v);color:var(--c1)}
@@ -43,7 +46,8 @@ ol{list-style:none;padding:8px 0;flex:1;overflow:auto;overscroll-behavior:contai
 .cap>button{display:grid;place-items:center}.cap>button svg{width:18px;height:18px;transition:rotate .2s}.cap>button[aria-expanded=true] svg{rotate:180deg}
 .aqui>.cap{background:#ffe3a3}.aqui>.cap .n{color:#14213f}
 .sub{list-style:none;padding:2px 0 8px;margin:0 0 0 max(50px,calc(34px + env(safe-area-inset-left)))}.sub[hidden]{display:none}.sub a{display:flex;align-items:center;min-height:42px;padding:6px 16px 6px 2px;line-height:1.3}
-@media(hover:hover){.cap>a:hover,.sub a:hover{text-decoration:underline;text-underline-offset:4px}}
+@media(hover:hover){.casa:hover,.cap>a:hover,.sub a:hover{text-decoration:underline;text-underline-offset:4px}}
+.casa{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 20px 0 max(16px,env(safe-area-inset-left));font-weight:700;text-decoration:none;border-bottom:1px solid #14213f2e}
 footer{padding:10px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #14213f2e;font-size:15px}footer button{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .volta{position:fixed;z-index:2;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:470px;margin:0 auto;background:var(--v);border-radius:14px;padding:14px 8px 14px 18px;box-shadow:0 0 0 2px var(--o),0 10px 34px #0007;display:grid;grid-template-columns:1fr 44px;gap:10px 6px;align-items:start}.volta[hidden]{display:none}
 .volta p{line-height:1.4}.volta .x{width:44px;height:44px;display:grid;place-items:center;margin-top:-8px}.volta .ok{justify-self:start;background:var(--o);color:#14213f;font-weight:750;min-height:46px;padding:0 22px;border-radius:10px}
@@ -51,8 +55,8 @@ footer{padding:10px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px
 @media(prefers-reduced-motion:reduce){.cap>button svg{transition:none}}
 @media print{:host{display:none!important}}
 </style>
-<nav aria-label="Leitura"><button class="abre" type="button" aria-haspopup="dialog">${svg('M4 6h16M4 12h16M4 18h10')}<i>Índice</i><b></b><small></small></button><button class="vai" type="button" data-d="-1">${svg('M15 5l-7 7 7 7')}</button><button class="vai" type="button" data-d="1"><span></span>${svg('M9 5l7 7-7 7')}</button><div class="fio" aria-hidden="true"><i></i></div></nav>
-<dialog aria-label="Índice do livro"><header><h2>Índice</h2><button type="button" class="fecha" aria-label="Fechar o índice">${svg('M6 6l12 12M18 6L6 18')}</button><p></p></header><ol></ol><footer><button type="button" class="zera">Começar de novo</button></footer></dialog>
+<nav aria-label="Leitura"><a class="sai" href="/biblioteca/" aria-label="Voltar à biblioteca">${SETA}${ESTANTE}<span>Biblioteca</span></a><button class="abre" type="button" aria-haspopup="dialog">${svg('M4 6h16M4 12h16M4 18h10')}<i>Índice</i><b></b><small></small></button><button class="vai" type="button" data-d="-1">${svg('M15 5l-7 7 7 7')}</button><button class="vai" type="button" data-d="1"><span></span>${svg('M9 5l7 7-7 7')}</button><div class="fio" aria-hidden="true"><i></i></div></nav>
+<dialog aria-label="Índice do livro"><header><h2>Índice</h2><button type="button" class="fecha" aria-label="Fechar o índice">${svg('M6 6l12 12M18 6L6 18')}</button><p></p></header><a class="casa" href="/biblioteca/">${SETA}Voltar à biblioteca</a><ol></ol><footer><button type="button" class="zera">Começar de novo</button></footer></dialog>
 <div class="volta" role="region" aria-label="Continuar a leitura" hidden><p></p><button type="button" class="x" aria-label="Dispensar">${svg('M6 6l12 12M18 6L6 18')}</button><button type="button" class="ok">Continuar daqui</button></div>
 <div class="marca" aria-hidden="true"><span>Você parou aqui</span></div>`;
 const nav = $('nav'), dlg = $('dialog'), lista = $('ol'), cartao = $('.volta');
