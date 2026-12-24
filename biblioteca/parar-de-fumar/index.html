@@ -305,6 +305,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 .sos.concluido .so-andamento{display:none}
 .sos.concluido .sos-acoes{margin-top:1.5rem}
 
+/* Segunda edição: resumo, atalhos, trocas, onda, comparações */
+.minuto{list-style:none;counter-reset:m;margin:0 0 2rem;padding:0;border-top:1px solid var(--linha)}
+.minuto li{counter-increment:m;display:grid;grid-template-columns:2.5rem minmax(0,1fr);padding:.8rem 0;border-bottom:1px solid var(--linha)}
+.minuto li::before{content:counter(m);font-family:var(--fonte-titulo);font-weight:760;font-stretch:115%;font-size:1.5rem;line-height:1.15;color:var(--oxi)}
+.rumo{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr))}
+.rumo li{display:grid}.rumo a{display:block;padding:.9rem 1.1rem;border-radius:var(--raio-painel);background:var(--oxi-claro);color:var(--tinta);text-decoration:none;line-height:1.4;font-size:1rem}
+.rumo b{display:block;font-family:var(--fonte-titulo);font-size:1.125rem;line-height:1.25;margin-bottom:.15rem}.rumo a:hover b{text-decoration:underline;text-underline-offset:.18em}
+.fichas{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.ficha{font:inherit;font-size:1rem;font-weight:700;min-height:2.75rem;padding:.45rem 1rem;border-radius:999px;border:1.5px solid var(--borda-campo);background:var(--superficie);color:var(--tinta);cursor:pointer}
+.ficha:hover{border-color:var(--oxi)}.ficha[aria-pressed=true]{background:var(--oxi);border-color:var(--oxi);color:var(--sobre-oxi)}
+.trocas{list-style:none;margin:0 0 1rem;padding:0}.trocas li{border-top:1px solid var(--linha);padding:.7rem 0}.trocas b{display:block}
+.onda svg{width:100%;height:auto}.onda text{font:700 21px var(--fonte-texto);fill:var(--tinta)}.onda .leve{font-weight:400;fill:var(--tinta-2)}
+figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line-height:1.5;color:var(--tinta-2);margin-top:.75rem}
+.rola{overflow-x:auto;margin:1.25rem 0}.comparar{width:100%;border-collapse:collapse;font-size:1rem;line-height:1.45}
+.comparar th,.comparar td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--linha)}.comparar thead th{font-size:.9375rem;color:var(--tinta-2)}
+@media(max-width:639.98px){.comparar thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.comparar tr{display:block;padding:.8rem 0;border-bottom:1px solid var(--linha)}.comparar th,.comparar td{display:block;border:0;padding:.1rem 0}.comparar tbody th{font-family:var(--fonte-titulo);font-size:1.125rem}.comparar td::before{content:attr(data-l) ": ";font-weight:700}}
+.dois{display:grid;gap:1rem 2rem;margin:1rem 0}@media(min-width:640px){.dois{grid-template-columns:repeat(2,minmax(0,1fr))}}.dois h3{margin:0 0 .4rem}.dois ul{margin:0;padding-left:1.2rem}.dois li{margin:0 0 .5rem}
+.vencidas{font-weight:700;margin:1rem 0 0}.guardado{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;align-items:center}
+.texto-botao{font:inherit;font-weight:700;color:var(--oxi);background:none;border:0;min-height:2.75rem;padding:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+
 /* Impressão */
 @media print{
   @page{margin:15mm}
@@ -348,13 +368,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <button class="botao botao-principal" type="button" data-abrir-sos>Estou com vontade de fumar agora</button>
     <a class="link-forte" href="#sus">Como conseguir tratamento gratuito</a>
   </div>
-  <p class="nota-pe">Conteúdo conferido em novembro de 2026 em materiais do INCA, do Ministério da Saúde e da OMS. Este guia informa, mas não substitui a orientação de um profissional de saúde.</p>
+  <p class="nota-pe">Conteúdo revisto em dezembro de 2026 em materiais do INCA, do Ministério da Saúde e da OMS. Este guia informa, mas não substitui a orientação de um profissional de saúde.</p>
 </header>
 
 <nav class="toc" aria-label="Neste guia">
   <details id="toc-detalhes" open>
     <summary>Neste guia</summary>
     <ol>
+      <li><a href="#comece">Comece aqui</a></li>
       <li><a href="#beneficios">Por que vale a pena</a></li>
       <li><a href="#dependencia">Como a dependência funciona</a></li>
       <li><a href="#teste">Seu grau de dependência</a></li>
@@ -363,8 +384,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
       <li><a href="#vontade">Quando bater a vontade</a></li>
       <li><a href="#medicamentos">Medicamentos</a></li>
       <li><a href="#sus">Tratamento gratuito no SUS</a></li>
+      <li><a href="#cada-caso">Gravidez e outras situações</a></li>
       <li><a href="#outros-produtos">Cigarro eletrônico e outros produtos</a></li>
       <li><a href="#recaida">Lapso e recaída</a></li>
+      <li><a href="#ajudar">Como ajudar quem quer parar</a></li>
       <li><a href="#mitos">Mitos comuns</a></li>
       <li><a href="#fontes">Fontes</a></li>
     </ol>
@@ -373,6 +396,26 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 </nav>
 
 <main id="conteudo">
+
+<section id="comece" aria-labelledby="t-comece">
+  <h2 id="t-comece">O essencial em um minuto</h2>
+  <ol class="minuto">
+    <li><span><strong>A vontade passa em cerca de cinco minutos</strong>, você fumando ou não. Parar é atravessar essas ondas, uma de cada vez.</span></li>
+    <li><span><strong>Os primeiros quatro dias são os piores.</strong> Em duas a quatro semanas, os sintomas costumam sumir.</span></li>
+    <li><span><strong>Você não precisa fazer isso sozinho.</strong> Acompanhamento e remédio juntos podem mais que dobrar a chance de conseguir.</span></li>
+    <li><span><strong>O tratamento é de graça no SUS.</strong> Vá ao posto de saúde ou ligue 136 para saber onde ele é oferecido.</span></li>
+    <li><span><strong>Evite o primeiro cigarro.</strong> Se escorregar, volte ao plano no mesmo dia: um cigarro não apaga o que você conquistou.</span></li>
+  </ol>
+  <h3 id="s-va-direto-ao-que-voce-precisa">Vá direto ao que você precisa</h3>
+  <ul class="rumo">
+    <li><a href="#preparacao"><b>Quero marcar uma data</b>Seis passos e um plano para preencher</a></li>
+    <li><a href="#primeiros-dias"><b>Parei há poucos dias</b>O que é normal sentir e o que ajuda</a></li>
+    <li><a href="#medicamentos"><b>Quero saber dos remédios</b>Como funcionam e como usar direito</a></li>
+    <li><a href="#recaida"><b>Voltei a fumar</b>O que fazer hoje</a></li>
+    <li><a href="#cada-caso"><b>Estou grávida ou amamentando</b>O que muda no tratamento</a></li>
+    <li><a href="#ajudar"><b>Quero ajudar alguém</b>O que dizer e o que evitar</a></li>
+  </ul>
+</section>
 
 <section id="beneficios" aria-labelledby="t-beneficios">
   <h2 id="t-beneficios">Por que vale a pena</h2>
@@ -391,7 +434,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <div class="resultado-progresso" id="p-resultado" aria-live="polite">
       <p class="vazio">Preencha a data para ver seu progresso.</p>
     </div>
-    <p class="ajuda pequeno">A conta considera maços de 20 cigarros. Nada do que você digita sai desta página.</p>
+    <p class="ajuda pequeno">A conta considera maços de 20 cigarros. O que você digita fica guardado só neste aparelho.</p>
   </div>
 
   <h3 id="t-linha">O que muda com o tempo</h3>
@@ -519,6 +562,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <li>
       <h3 id="s-descubra-seus-gatilhos">Descubra seus gatilhos</h3>
       <p>Por alguns dias, repare quando você acende um cigarro: com o café, depois das refeições, no intervalo do trabalho, no carro, bebendo, quando fica nervoso. Para cada momento, decida o que vai fazer no lugar.</p>
+      <div class="ferramenta" id="gatilhos">
+        <h3 id="s-monte-as-suas-trocas">Monte as suas trocas</h3>
+        <p class="ajuda">Toque nos momentos em que você costuma fumar. Para cada um, aparece uma ideia do que fazer no lugar.</p>
+        <div class="fichas" role="group" aria-label="Momentos em que você fuma"></div>
+        <ul class="trocas" aria-live="polite"></ul>
+        <button class="botao botao-contorno" type="button" id="leva-plano" hidden>Pôr no meu plano</button>
+        <p class="ajuda pequeno" id="leva-aviso" role="status"></p>
+      </div>
     </li>
     <li>
       <h3 id="s-peca-apoio">Peça apoio</h3>
@@ -555,7 +606,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     </div>
     <p class="ajuda pequeno">Ajuda gratuita: UBS mais próxima ou Disque Saúde, no telefone 136.</p>
     <div class="acoes-teste"><button type="button" class="botao botao-principal" id="imprimir-plano">Imprimir ou salvar em PDF</button></div>
-    <p class="ajuda pequeno so-tela">O que você escreve fica só nesta página: nada é enviado nem guardado. Para não perder, imprima ou salve em PDF.</p>
+    <p class="ajuda pequeno so-tela">O que você escreve fica guardado só neste aparelho e neste navegador. Se outras pessoas usam o aparelho, você pode apagar quando quiser.</p>
+  <p class="guardado"><button class="texto-botao" type="button" id="apagar-tudo">Apagar o que guardei neste livro</button><span role="status" id="apagar-aviso"></span></p>
   </form>
 </section>
 
@@ -595,6 +647,17 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <section id="vontade" aria-labelledby="t-vontade">
   <h2 id="t-vontade">Quando bater a vontade</h2>
   <p>A fissura, aquela vontade intensa de fumar, costuma durar até cinco minutos. Com o passar dos dias, ela fica mais fraca e aparece com menos frequência. O objetivo é atravessar esses minutos sem acender.</p>
+  <figure class="ferramenta onda">
+    <h3 id="s-como-e-uma-vontade-por-dentro">Como é uma vontade por dentro</h3>
+    <svg viewBox="0 6 600 230" role="img" aria-label="Desenho de uma onda: a vontade sobe depressa, chega ao ponto mais alto e desce até cerca de cinco minutos.">
+      <path d="M40,200C110,200 130,60 215,56C310,54 340,196 540,200Z" fill="var(--oxi-claro)"/><path d="M40,200C110,200 130,60 215,56C310,54 340,196 540,200" fill="none" stroke="var(--oxi)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M40,200H560" stroke="var(--borda-campo)" stroke-width="2"/>
+      <text x="215" y="36" text-anchor="middle">parece que não vai passar</text><text x="385" y="104">e começa a baixar</text>
+      <text class="leve" x="40" y="226">agora</text><text class="leve" x="540" y="226" text-anchor="end">cerca de 5 minutos</text>
+    </svg>
+    <figcaption>Desenho ilustrativo. No pico, a cabeça diz que só o cigarro resolve. A onda desce mesmo sem ele.</figcaption>
+    <p class="vencidas" id="vencidas" hidden></p>
+  </figure>
   <p><button class="botao botao-principal" type="button" data-abrir-sos>Respirar por 5 minutos</button></p>
   <h3 id="s-o-que-fazer-nesses-minutos">O que fazer nesses minutos</h3>
   <ul class="taticas">
@@ -616,16 +679,32 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 <section id="medicamentos" aria-labelledby="t-medicamentos">
   <h2 id="t-medicamentos">Medicamentos que ajudam</h2>
   <p>Segundo a OMS, apoio profissional junto com medicamento pode mais que dobrar a chance de parar, em comparação com tentar por conta própria. Os medicamentos aliviam a abstinência e a vontade de fumar. Quem indica, define a dose e acompanha é o profissional de saúde.</p>
+  <div class="rola"><table class="comparar">
+    <thead><tr><th scope="col">Tratamento</th><th scope="col">Como ajuda</th><th scope="col">No SUS</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Adesivo</th><td data-l="Como ajuda">Mantém um nível baixo e constante de nicotina o dia todo</td><td data-l="No SUS">Sim</td></tr>
+      <tr><th scope="row">Goma e pastilha</th><td data-l="Como ajuda">Agem mais rápido, na hora da vontade</td><td data-l="No SUS">Goma, sim; pastilha, conforme o município</td></tr>
+      <tr><th scope="row">Bupropiona</th><td data-l="Como ajuda">Comprimido sem nicotina; reduz vontade e abstinência</td><td data-l="No SUS">Sim, com receita</td></tr>
+      <tr><th scope="row">Vareniclina e citisina</th><td data-l="Como ajuda">Ocupam o lugar da nicotina no cérebro</td><td data-l="No SUS">Não</td></tr>
+    </tbody></table></div>
 
   <div class="remedio">
     <h3 id="s-reposicao-de-nicotina-adesivo-goma-e-pastilha">Reposição de nicotina: adesivo, goma e pastilha</h3>
     <p>Fornece nicotina sem a fumaça do cigarro, em doses que vão diminuindo. O adesivo libera nicotina de forma contínua ao longo do dia; a goma e a pastilha agem mais rápido e ajudam nos momentos de vontade. Podem ser usados sozinhos ou combinados.</p>
     <p>A reposição começa no dia em que você para de fumar e não deve ser usada junto com cigarro ou outros produtos de tabaco.</p>
+    <p><strong>Os dois juntos funcionam melhor.</strong> Uma revisão da Cochrane com 16 estudos e mais de 12 mil pessoas concluiu que o adesivo somado a uma forma rápida, como a goma, dá cerca de 27% mais chance de parar do que uma forma só.</p>
     <p class="disponibilidade"><strong>No SUS:</strong> adesivos de 21, 14 e 7 mg e goma de mascar de 2 mg.</p>
+    <h3 id="s-como-usar-direito">Como usar direito</h3>
+    <p>Usar do jeito errado é um motivo comum para achar que não funcionou. A quantidade e o tempo quem define é o profissional.</p>
+    <dl class="lados">
+      <div><dt>Adesivo</dt><dd>Cole de manhã, em pele coberta pela roupa: parte de cima do peito ou do braço. Troque todo dia no mesmo horário e mude o lugar, para não irritar a pele. Não exponha ao sol.</dd></div>
+      <div><dt>Goma</dt><dd>Não é chiclete. Beba um copo de água antes. Mastigue até sentir gosto forte ou formigamento, pare e deixe a goma entre a bochecha e a gengiva por uns 2 minutos. Repita por cerca de 30 minutos.</dd></div>
+      <div><dt>Pastilha</dt><dd>Deixe dissolver, passando de um lado a outro da boca, por 20 a 30 minutos. Não mastigue, não parta e não engula inteira. Não coma nem beba enquanto isso.</dd></div>
+    </dl>
   </div>
   <div class="remedio">
     <h3 id="s-bupropiona">Bupropiona</h3>
-    <p>Comprimido que reduz a vontade de fumar e os sintomas de abstinência. Exige receita e não serve para todo mundo: o profissional avalia contraindicações, como histórico de convulsões. Em geral, começa a ser tomada alguns dias antes da data de parada, conforme a receita.</p>
+    <p>Comprimido que reduz a vontade de fumar e os sintomas de abstinência. Exige receita e não serve para todo mundo: ela não pode ser usada por quem tem epilepsia ou já teve convulsão febril na infância, tumor no sistema nervoso ou traumatismo na cabeça, nem junto com antidepressivos do tipo IMAO. Conte tudo isso na consulta. Em geral, começa a ser tomada alguns dias antes da data de parada, conforme a receita.</p>
     <p class="disponibilidade"><strong>No SUS:</strong> comprimido de 150 mg.</p>
   </div>
   <div class="remedio">
@@ -636,7 +715,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   <div class="remedio">
     <h3 id="s-citisina">Citisina</h3>
     <p>Tem ação parecida com a da vareniclina e também está entre os tratamentos recomendados pela OMS desde 2024.</p>
-    <p class="disponibilidade"><strong>No Brasil:</strong> não faz parte da oferta do SUS. Pergunte ao profissional se há opção disponível.</p>
+    <p class="disponibilidade"><strong>No Brasil:</strong> não faz parte da oferta do SUS. Em maio de 2025 ainda não tinha registro na Anvisa. Pergunte ao profissional se isso mudou.</p>
   </div>
   <p>A OMS também recomenda apoio digital, como programas por mensagem ou aplicativo, como complemento do tratamento.</p>
   <div class="nota cuidado">
@@ -664,7 +743,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     </li>
     <li>
       <h3 id="s-participe-do-acompanhamento">Participe do acompanhamento</h3>
-      <p>Costuma começar com encontros semanais e seguir com retornos mais espaçados ao longo de vários meses; em muitos lugares, até um ano. O formato depende de cada município.</p>
+      <p>O protocolo do Ministério da Saúde prevê 12 meses: quatro sessões no começo, de preferência uma por semana, depois duas quinzenais e, por fim, uma por mês para prevenir recaída. O formato pode variar em cada município.</p>
     </li>
   </ol>
   <div class="contato">
@@ -673,6 +752,20 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <a class="botao botao-principal" href="tel:136">Ligar para o 136</a>
   </div>
   <p class="fonte">Fontes: Agência Gov (2026); Conselho Federal de Farmácia (2026); Prefeitura de São Paulo; Governo de Minas Gerais; INCA.</p>
+</section>
+
+<section id="cada-caso" aria-labelledby="t-cada-caso">
+  <h2 id="t-cada-caso">Gravidez, adolescência e outras situações</h2>
+  <p>Parar vale para todo mundo. O que muda é o caminho mais seguro.</p>
+  <dl class="lados">
+    <div><dt>Gravidez e amamentação</dt><dd>O protocolo brasileiro recomenda acompanhamento com aconselhamento, sem remédio, porque faltam provas de que a reposição de nicotina e a bupropiona sejam eficazes e seguras na gestação. Conte ao pré-natal que você fuma: a equipe está ali para ajudar, não para julgar. Parar em qualquer mês já faz bem a você e ao bebê.</dd></div>
+    <div><dt>Menos de 18 anos</dt><dd>A bupropiona não é recomendada. O aconselhamento em grupo parece funcionar melhor que o individual. Vale também para quem usa vape.</dd></div>
+    <div><dt>Mais de 60 anos</dt><dd>O tratamento é o mesmo dos adultos. A equipe só ajusta quando há outras doenças ou outros remédios em uso.</dd></div>
+    <div><dt>Depressão, ansiedade ou outro cuidado em saúde mental</dt><dd>Dá para parar de fumar durante o tratamento ou depois dele. Avise quem acompanha você antes da data. Não mude nem suspenda seus remédios por conta própria.</dd></div>
+    <div><dt>Doença do coração ou uso de vários remédios</dt><dd>Leve a lista completa do que toma. Parar é uma das melhores coisas para o coração, e o médico escolhe o apoio certo.</dd></div>
+  </dl>
+  <div class="nota cuidado"><p class="titulo-nota">Se vierem pensamentos de morte</p><p>Procure ajuda na hora. O CVV atende de graça, 24 horas, no <a href="tel:188">188</a>. Em emergência, ligue <a href="tel:192">192</a>.</p></div>
+  <p class="fonte">Fonte: Ministério da Saúde, Protocolo Clínico e Diretrizes Terapêuticas do Tabagismo (2020).</p>
 </section>
 
 <section id="outros-produtos" aria-labelledby="t-outros">
@@ -692,8 +785,25 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   <p>Um lapso pode virar recaída, então trate-o como aprendizado, e não como fracasso. Pergunte-se o que estava acontecendo, qual foi o gatilho e o que você faria diferente da próxima vez.</p>
   <p>As recaídas costumam vir de três situações: a abstinência, nas primeiras semanas; emoções difíceis, como estresse e luto; e momentos de comemoração, principalmente com bebida alcoólica.</p>
   <p>Muitas pessoas precisam de mais de uma tentativa até parar de vez. Você pode tentar de novo quantas vezes for preciso, e cada tentativa ensina alguma coisa.</p>
+  <h3 id="s-fumou-hoje-faca-isto">Fumou hoje? Faça isto</h3>
+  <ol class="passos">
+    <li><h3 id="s-jogue-fora-o-resto">Jogue fora o resto</h3><p>O maço, o isqueiro, a ponta guardada. O próximo cigarro precisa ficar longe.</p></li>
+    <li><h3 id="s-conte-para-alguem">Conte para alguém</h3><p>Uma mensagem curta basta: “Fumei um. Vou continuar parado.”</p></li>
+    <li><h3 id="s-descubra-o-que-aconteceu">Descubra o que aconteceu</h3><p>Onde você estava, com quem e o que sentia? Escolha uma troca para a próxima vez que isso acontecer.</p></li>
+    <li><h3 id="s-siga-o-tratamento">Siga o tratamento</h3><p>Não largue o acompanhamento por vergonha. Se usa adesivo, goma ou outro remédio, ligue para a equipe e conte o que houve.</p></li>
+  </ol>
   <p class="regra">A regra que vale para sempre: evite o primeiro cigarro.</p>
   <p class="fonte">Fontes: INCA, manual “Deixando de fumar sem mistérios” (sessão 4); Metrópoles (2026).</p>
+</section>
+
+<section id="ajudar" aria-labelledby="t-ajudar">
+  <h2 id="t-ajudar">Como ajudar quem quer parar</h2>
+  <p>Seu apoio conta, e a decisão é da pessoa. Ajudar é deixar o caminho mais fácil, sem virar fiscal.</p>
+  <div class="dois">
+    <div><h3 id="s-ajuda">Ajuda</h3><ul><li>Perguntar: “O que eu posso fazer por você?”</li><li>Não fumar perto nem oferecer.</li><li>Tirar cinzeiros e isqueiros da casa.</li><li>Propor uma caminhada ou outra coisa na hora difícil.</li><li>Comemorar cada dia e cada semana.</li><li>Ter paciência com a irritação das primeiras semanas.</li></ul></div>
+    <div><h3 id="s-atrapalha">Atrapalha</h3><ul><li>Vigiar, cheirar a roupa, fazer interrogatório.</li><li>Dar sermão ou assustar.</li><li>Dizer que é só ter força de vontade.</li><li>Testar a pessoa, mesmo brincando.</li><li>Tratar um escorregão como fracasso.</li></ul></div>
+  </div>
+  <div class="nota"><p class="titulo-nota">Uma frase para usar</p><p>“Sei que está difícil. Estou do seu lado e quero ajudar. Quer que eu fique com você até passar?”</p></div>
 </section>
 
 <section id="mitos" aria-labelledby="t-mitos">
@@ -704,6 +814,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <details><summary>“Narguilé e cigarro de palha são mais leves.”</summary><p>Todos os derivados do tabaco têm nicotina e causam dependência.</p></details>
     <details><summary>“O cigarro eletrônico ajuda a parar.”</summary><p>No Brasil, ele é proibido e não faz parte do tratamento. A OMS não o inclui entre os tratamentos recomendados, e as versões com nicotina mantêm a dependência.</p></details>
     <details><summary>“O adesivo de nicotina faz tão mal quanto o cigarro.”</summary><p>A reposição de nicotina é um dos tratamentos recomendados pela OMS e é oferecida pelo SUS. Ela fornece nicotina sem a fumaça, em doses que vão diminuindo, sempre com acompanhamento.</p></details>
+    <details><summary>“Usar adesivo e goma juntos é perigoso.”</summary><p>A combinação é prevista no protocolo do SUS e, nos estudos, aumentou a chance de parar. A quantidade é definida pela equipe de saúde, e não se fuma durante o uso.</p></details>
     <details><summary>“Vou engordar muito.”</summary><p>Pode haver algum ganho de peso, que traz bem menos risco do que continuar fumando. Refeições regulares e atividade física ajudam a controlar.</p></details>
     <details><summary>“Se eu recair, é porque não tenho força de vontade.”</summary><p>Dependência é doença. Muita gente precisa de mais de uma tentativa, e o tratamento existe justamente para ajudar.</p></details>
   </div>
@@ -711,7 +822,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
 
 <section id="fontes" aria-labelledby="t-fontes">
   <h2 id="t-fontes">Fontes</h2>
-  <p>Informações conferidas em 23 de novembro de 2026.</p>
+  <p>Informações conferidas em 23 de novembro de 2026; protocolo, remédios e situações especiais revistos em dezembro de 2026.</p>
   <ul class="lista-fontes">
     <li><a target="_blank" rel="noopener" href="https://ninho.inca.gov.br/jspui/bitstream/123456789/18241/1/Manual%20do%20participante_2%c2%aaedi%c3%a7%c3%a3o_web.pdf">INCA. Deixando de fumar sem mistérios: manual do participante, 2ª edição.</a></li>
     <li><a target="_blank" rel="noopener" href="https://ninho.inca.gov.br/jspui/bitstream/123456789/15986/1/O%20tabagismo%20no%20Brasil%3a%20morte%2c%20doen%C3%A7a%20e%20pol%C3%ADtica%20de%20pre%C3%A7os%20e%20impostos.pdf">INCA. O tabagismo no Brasil: morte, doença e política de preços e impostos.</a></li>
@@ -731,6 +842,9 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
     <li><a target="_blank" rel="noopener" href="https://revistapesquisa.fapesp.br/para-parar-de-fumar/">Revista Pesquisa FAPESP. Para parar de fumar.</a></li>
     <li><a target="_blank" rel="noopener" href="https://bibliotecadigital.anvisa.gov.br/jspui/bitstream/anvisa/21179/1/Anvisa%20e%20Receita%20Federal%20deflagram%20a%c3%a7%c3%a3o%20contra%20o%20com%c3%a9rcio%20de%20cigarros%20eletr%c3%b4nicos%20%e2%80%94%20Ag%c3%aancia%20Nacional%20de%20Vigil%c3%a2ncia%20Sanit%c3%a1ria%20-%20Anvisa.pdf">Anvisa. Anvisa e Receita Federal deflagram ação contra o comércio de cigarros eletrônicos (24 jun. 2026).</a></li>
     <li><a target="_blank" rel="noopener" href="https://www25.senado.leg.br/web/atividade/materias/-/materia/160523">Senado Federal. Projeto de Lei nº 5008, de 2023.</a></li>
+  <li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/arquivos/2020/pcdt_tabagismo.pdf">Protocolo Clínico e Diretrizes Terapêuticas do Tabagismo</a> (2020).</li>
+    <li>Cochrane. <a href="https://pubmed.ncbi.nlm.nih.gov/37335995/">Different doses, durations and modes of delivery of nicotine replacement therapy for smoking cessation</a> (2023).</li>
+    <li>O Joio e o Trigo. <a href="https://ojoioeotrigo.com.br/2025/05/as-pedras-no-caminho-de-quem-tenta-parar-de-fumar-no-brasil/">As pedras no caminho de quem tenta parar de fumar no Brasil</a> (maio 2025).</li>
   </ul>
 </section>
 
@@ -1036,6 +1150,54 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
   dlg.addEventListener('click', function (e) { if (e.target === dlg) fechar(); });
   btnPausar.addEventListener('click', function () { if (rodando) pausar(); else retomar(); });
   btnRepetir.addEventListener('click', iniciar);
+
+  /* ---------- Guardar neste aparelho ---------- */
+  var CH = 'parar-de-fumar';
+  function ler() { try { return JSON.parse(localStorage.getItem(CH)) || {}; } catch (e) { return {}; } }
+  function por(k, v) { try { var o = ler(); o[k] = v; localStorage.setItem(CH, JSON.stringify(o)); } catch (e) {} }
+  var campos = [pData, pHora, pCig, pPreco].concat($$('#meu-plano input, #meu-plano select, #meu-plano textarea'));
+  function guardarCampos() { var c = {}; campos.forEach(function (e) { if (e.id && e.value) c[e.id] = e.value; }); por('campos', c); }
+  var salvos = ler().campos || {};
+  campos.forEach(function (e) {
+    if (e.id && typeof salvos[e.id] === 'string' && !e.value) { e.value = salvos[e.id]; e.dispatchEvent(new Event('input')); }
+    e.addEventListener('input', guardarCampos); e.addEventListener('change', guardarCampos);
+  });
+  renderProgresso();
+
+  /* ---------- Gatilhos e trocas ---------- */
+  var TROCAS = [['Café', 'Troque a xícara por água gelada ou chá nas primeiras semanas, ou tome o café em outro lugar.'], ['Depois de comer', 'Levante da mesa e escove os dentes na mesma hora.'], ['Bebida alcoólica', 'Evite nos primeiros dias. Quando voltar, segure um copo de água na outra mão e avise os amigos.'],
+    ['Trabalho ou intervalo', 'Mude o lugar da pausa. Dê uma volta curta ou ligue para alguém.'], ['Carro ou ônibus', 'Limpe o carro, tire o cinzeiro e deixe água e balas sem açúcar à mão.'], ['Estresse ou raiva', 'Saia de perto e respire devagar por cinco minutos antes de responder.'],
+    ['Tristeza ou solidão', 'Mande mensagem para alguém do seu apoio. Se o peso não passar, conte à equipe de saúde.'], ['Tédio', 'Tenha uma tarefa pronta de dez minutos: louça, música, jogo, caminhada.'], ['Celular ou telefone', 'Ocupe a outra mão com um elástico, uma caneta ou uma bolinha.'], ['Perto de quem fuma', 'Peça para não fumarem perto de você e combine uma frase para sair: “Já volto”.'], ['Ao acordar', 'Mude a ordem da manhã: banho e escova de dentes antes de tudo.']];
+  var cxG = $('#gatilhos'), fichas = $('.fichas', cxG), listaT = $('.trocas', cxG), leva = $('#leva-plano'), escolhidos = (ler().gatilhos || []).filter(function (i) { return TROCAS[i]; });
+  function pintarTrocas() {
+    $$('.ficha', fichas).forEach(function (b, i) { b.setAttribute('aria-pressed', escolhidos.indexOf(i) >= 0); });
+    listaT.innerHTML = escolhidos.map(function (i) { return '<li><b>' + TROCAS[i][0] + '</b>' + TROCAS[i][1] + '</li>'; }).join('');
+    leva.hidden = !escolhidos.length;
+  }
+  TROCAS.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ficha'; b.textContent = t[0];
+    b.addEventListener('click', function () { var k = escolhidos.indexOf(i); if (k >= 0) escolhidos.splice(k, 1); else escolhidos.push(i); por('gatilhos', escolhidos); pintarTrocas(); $('#leva-aviso').textContent = ''; });
+    fichas.appendChild(b);
+  });
+  pintarTrocas();
+  var caixa = $('#m-gatilhos');
+  leva.addEventListener('click', function () {
+    var n = 0; escolhidos.forEach(function (i) { var l = TROCAS[i][0] + ': ' + TROCAS[i][1]; if (caixa.value.indexOf(l) < 0) { caixa.value += (caixa.value && !/\n$/.test(caixa.value) ? '\n' : '') + l; n++; } });
+    caixa.dispatchEvent(new Event('input')); $('#leva-aviso').textContent = n ? 'Pronto. As trocas estão no seu plano, logo abaixo.' : 'Essas trocas já estão no seu plano.';
+  });
+
+  /* ---------- Vontades vencidas ---------- */
+  function pintarVencidas() { var n = ler().vencidas || 0; $('#vencidas').hidden = !n; $('#vencidas').textContent = 'Você já atravessou ' + n + ' ' + plural(n, 'vontade', 'vontades') + ' com a respiração.'; }
+  new MutationObserver(function () { if (estagio.getAttribute('data-fase') === 'fim') { por('vencidas', (ler().vencidas || 0) + 1); pintarVencidas(); } }).observe(estagio, { attributes: true, attributeFilter: ['data-fase'] });
+  pintarVencidas();
+  var confirma = 0, apagar = $('#apagar-tudo');
+  apagar.addEventListener('click', function () {
+    if (!confirma) { confirma = setTimeout(function () { confirma = 0; apagar.textContent = 'Apagar o que guardei neste livro'; }, 4000); apagar.textContent = 'Toque de novo para apagar tudo'; return; }
+    clearTimeout(confirma); confirma = 0; apagar.textContent = 'Apagar o que guardei neste livro';
+    campos.forEach(function (e) { e.value = ''; e.dispatchEvent(new Event('input')); }); escolhidos = [];
+    try { localStorage.removeItem(CH); } catch (e) {}
+    pintarTrocas(); pintarVencidas(); renderProgresso(); $('#apagar-aviso').textContent = 'Tudo apagado.';
+  });
 
   /* ---------- Botão flutuante ---------- */
   var flutuante = $('.sos-flutuante');
