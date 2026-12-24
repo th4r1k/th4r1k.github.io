@@ -1,18 +1,19 @@
-"""O farol: uma torre de papel vazado em cima de nove livros, um para cada app."""
+"""O farol: uma torre de papel vazado em cima de dez livros, um para cada app."""
 from papel import *
 
 LIVROS = [  # de baixo para cima: título, capa, lombada, cor da letra, fonte, corpo, largura, prof, grossura, giro
-    ('Matemática', '#efb11d', None, '#1a1712', 'caslon', 2.03, 17.6, 14.6, 2.34, 5),
-    ('Física', '#16171c', None, '#f3f4f7', 'np', 1.63, 16.4, 13.8, 1.95, -8),
-    ('Química', '#e08a3a', None, '#1a1c2a', 'texturina-640', 1.72, 15.7, 13.2, 1.98, 6),
-    ('Biblioteca', '#1f5c46', None, '#ffe3a3', 'diplomata', 1.08, 15.3, 12.9, 1.72, 1),
-    ('Japonês', '#f4f1ee', None, '#d8202a', 'piazzolla-900', 1.57, 14.9, 12.6, 1.8, -4),
-    ('Xadrez', '#1f49b6', None, '#ffffff', 'jost-700', 1.6, 14.0, 12.2, 1.86, 8),
-    ('Poker', '#741634', None, '#f7dfe0', 'piazzolla-900', 1.44, 13.0, 11.6, 1.62, 2),
-    ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.35, 12.4, 11.0, 1.58, -7),
-    ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.42, 11.4, 10.4, 1.65, 4),
+    ('Matemática', '#efb11d', None, '#1a1712', 'caslon', 1.93, 17.6, 14.6, 2.22, 5),
+    ('Física', '#16171c', None, '#f3f4f7', 'np', 1.55, 16.4, 13.8, 1.85, -8),
+    ('Química', '#e08a3a', None, '#1a1c2a', 'texturina-640', 1.63, 15.7, 13.2, 1.88, 6),
+    ('Biologia', '#0b2e5e', None, '#dbe04e', 'averia-700', 1.52, 15.5, 13.05, 1.72, -5),
+    ('Biblioteca', '#1f5c46', None, '#ffe3a3', 'diplomata', 1.03, 15.3, 12.9, 1.63, 1),
+    ('Japonês', '#f4f1ee', None, '#d8202a', 'piazzolla-900', 1.49, 14.9, 12.6, 1.71, -4),
+    ('Xadrez', '#1f49b6', None, '#ffffff', 'jost-700', 1.52, 14, 12.2, 1.77, 8),
+    ('Poker', '#741634', None, '#f7dfe0', 'piazzolla-900', 1.37, 13, 11.6, 1.54, 2),
+    ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.28, 12.4, 11, 1.5, -7),
+    ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.35, 11.4, 10.4, 1.57, 4),
 ]
-FIXO = {'Química': (.12, -.08), 'Biblioteca': (-.1, .02)}      # os livros que chegaram depois não mudam o sorteio dos outros
+FIXO = {'Química': (.12, -.08), 'Biologia': (-.16, .05), 'Biblioteca': (-.1, .02)}      # os livros que chegaram depois não mudam o sorteio dos outros
 
 
 def faz():
@@ -30,7 +31,7 @@ def faz():
         a = rn.uniform(0, TAU); x, y = rn.uniform(12.4, 15.2) * math.cos(a), rn.uniform(10.8, 13.4) * math.sin(a)
         if math.hypot(x - 9.6, y + 12) < 5: continue
         pedra(v, x, y, -.5, rn.uniform(.5, 1.15), mis('#6f7ea8', '#aab4d3', rn.random()), 300 + i, .6, 1)
-    # ------------------------------------------------ nove livros
+    # ------------------------------------------------ dez livros
     z = .25
     tops = []
     for t, capa, lomb, ct, fo, corpo, w, d, h, g in LIVROS:
@@ -44,7 +45,7 @@ def faz():
             if z_ < zt:
                 f = min(1, max(0, (z_ - zt + h) / h)); q = -d / 2 + .1 - math.sqrt(f * (1 - f)); a = math.radians(g); return dy + (x - dx + q * math.sin(a)) * math.tan(a) + q * math.cos(a)
     # fitas marca-página: saem do vão entre dois livros e caem por cima das lombadas de baixo
-    for k, (x0, cc, idx, comp) in enumerate(((5.7, '#d8202a', 3, 3.3), (-5.0, '#ffd23c', 7, 3.0), (4.7, '#2fa37c', 6, 2.7))):
+    for k, (x0, cc, idx, comp) in enumerate(((5.7, '#d8202a', 3, 3.3), (-5.0, '#ffd23c', 8, 3.0), (4.7, '#2fa37c', 7, 2.7))):
         zt, h = tops[idx][0], tops[idx][4]; Q = []; y = 99.
         for q in np.linspace(0, 1, 34):
             zz = zt - h - .03 - comp * q; xx = x0 + .07 * math.sin(q * 4 + k * 2) * q; y = min([y] + [lombada(xx + e_, max(.26, zz - d_)) - .07 for e_ in (-.42, .42) for d_ in ((0,) if not Q else (0, .07, .14, .21))]); Q.append((xx, y, zz))
@@ -99,7 +100,9 @@ def faz():
     for i in range(fil):
         for j in range(col):
             zc = 2.95 + i * 1.62; u = (j + .5 * (i % 2) + .25) / col * larg; q = k % 11; k += r2.choice([1, 2, 3, 5]); s = 1.16 * (1 - .3 * i / fil)
-            if q in (0,): gs = naipe('e', s)
+            if (i, j) == (2, 5):      # uma folha, com a nervura inteira no meio: a da biologia
+                gs = affinity.rotate(Polygon(suave([(0, -.52 * s), (.30 * s, -.16 * s), (.27 * s, .20 * s), (0, .62 * s), (-.27 * s, .20 * s), (-.30 * s, -.16 * s)], 36, True)).buffer(0).difference(unary_union([sbox(-.028 * s, -s, .028 * s, s)] + [LineString([(0, y * s), (e * .4 * s, (y + .22) * s)]).buffer(.02 * s) for y in (-.24, .02) for e in (-1, 1)])), -24, origin=(0, 0))
+            elif q in (0,): gs = naipe('e', s)
             elif q == 1: gs = naipe('c', s)
             elif q == 2: gs = naipe('p', s)
             elif q == 3: gs = naipe('o', s)

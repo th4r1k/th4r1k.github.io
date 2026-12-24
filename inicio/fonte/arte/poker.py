@@ -54,7 +54,7 @@ def robo(il, k, x, y, z, giro, c, olho):
 
 
 def faz():
-    il = Ilha('poker', -14); m = il.m(); v = il.m('pecas', 'vert'); l = il.m('luzes', 'vert'); rn = np.random.default_rng(12); rr = random.Random(5)
+    il = Ilha('poker', 29); m = il.m(); v = il.m('pecas', 'vert'); l = il.m('luzes', 'vert'); rn = np.random.default_rng(12); rr = random.Random(5)
 
     def extra(x, y): return 3.0 * sua(1.12, .9, np.hypot((x - .2) / 9.4, (y - 5.0) / 7.2)) * 1.0
     h = ilha_h(41, 14.7, 1.4, .92, extra)

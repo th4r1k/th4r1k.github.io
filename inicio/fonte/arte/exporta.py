@@ -77,6 +77,8 @@ for nome in sys.argv[1:]:
                 for col in range(M.shape[1]):
                     if M is B and col == 3: continue
                     f = np.bincount(k, M[q, col].astype(float), len(npos)) / w; M[q, col] = np.round(f[k]).astype(M.dtype)
+        if g != 'mapa':   # cantos no mesmo ponto, com a mesma normal e a mesma cor, só diferem pelo ruído da luz: ficam com a média
+            ch = np.concatenate([A.view(np.uint8).reshape(n, -1), B], 1); _, iv = np.unique(np.ascontiguousarray(ch).view(np.dtype((np.void, ch.shape[1]))).ravel(), return_inverse=True); iv = iv.ravel(); w = np.bincount(iv)[:, None]; me = np.stack([np.bincount(iv, D[:, k].astype(float)) for k in range(D.shape[1])], 1) / w; perto = np.abs(D - me[iv]).max(1) <= 14; D[perto] = np.round(me[iv][perto]).astype(np.uint8)
         jun = np.concatenate([A.view(np.uint8).reshape(n, -1), B.view(np.uint8).reshape(n, -1), D.view(np.uint8).reshape(n, -1)], 1); v = np.ascontiguousarray(jun).view(np.dtype((np.void, jun.shape[1]))).ravel()
         _, pri, inv = np.unique(v, return_index=True, return_inverse=True); inv = inv.ravel(); tri = inv[tri]; tri = tri[(tri[:, 0] != tri[:, 1]) & (tri[:, 1] != tri[:, 2]) & (tri[:, 0] != tri[:, 2])]; A, B, D = A[pri], B[pri], D[pri]; nv = len(A)
         # tamanho de cada pecinha solta: as pequenas ficam no fim e somem de longe

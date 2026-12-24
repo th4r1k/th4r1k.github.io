@@ -11,7 +11,7 @@ if (pix('123e4567-e12b-12d1-a456-426655440000', 'Fulano de Tal', 'BRASILIA') !==
 const cod = pix(EMAIL, 'THARIK', 'BRASIL'), q = QR.create(cod, { errorCorrectionLevel: 'M' }), n = q.modules.size; let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.modules.get(x, y)) { let w = 1; while (x + w < n && q.modules.get(x + w, y)) w++; d += `M${x + 4} ${y + 4}h${w}v1h-${w}z`; x += w - 1 }
 const svg = `<svg viewBox="0 0 ${n + 8} ${n + 8}" role="img" aria-label="QR code do Pix para ${EMAIL}" shape-rendering="crispEdges"><path fill="#fff" d="M0 0h${n + 8}v${n + 8}H0z"/><path fill="#14213f" d="${d}"/></svg>`; 
 // ---------------------------------------------------------------- página
-const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Pedido, sugestão ou correção')}`, desl = [[0, 14], [10, 4], [2, 20], [14, 0], [6, 16], [4, 12], [12, 8], [0, 18]];
+const mail = `mailto:${EMAIL}?subject=${encodeURIComponent('Pedido, sugestão ou correção')}`, desl = [[0, 14], [10, 4], [2, 20], [14, 0], [6, 16], [12, 6], [4, 12], [12, 8], [0, 18]];
 const livros = APPS.filter(a => a.id !== 'biblioteca').map((a, i) => `<li><a href="${a.url}" style="--c:${a.cor};--t:${a.tinta};--f:${a.faixa};--e:${desl[i][0]}px;--d:${desl[i][1]}px"><b class="f-${a.fonte}">${a.nome}</b><span>${a.txt}</span></a></li>`).join('\n      ');
 // a biblioteca monta a própria lista (biblioteca/ferramentas/monta.py); aqui ela só é embutida
 const bib = fs.readFileSync(S + 'biblioteca/lista.html', 'utf8').trim(), tem = bib.split('data-l=').length - 1, diz = parseInt(APPS.find(a => a.id === 'biblioteca').txt); if (tem !== diz) throw Error(`a biblioteca tem ${tem} livros, mas dados.js diz ${diz}`);

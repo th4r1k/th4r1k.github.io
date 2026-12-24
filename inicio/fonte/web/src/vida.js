@@ -26,6 +26,23 @@ export const VIDA = {
       for (let k = 0; k < 3; k++) { q1.setFromAxisAngle(EZ, .05 * sin(t * .9 + k * 1.3)); P.quat('agua' + k, q1, v1.set(0, .11 * sin(t * 1.15 + k * .9), 0)) }
     };
   },
+  biologia(P, m) {
+    const N = pre => m.partes.filter(p => p.nome.startsWith(pre)), EX = V(1, 0, 0), pan = N('pano').map(p => ({ n: p.nome, f: p.fase, e: V(cos(p.dir * G), 0, -sin(p.dir * G)) })), ves = N('ves').map(p => ({ n: p.nome, f: p.fase, d: B(p.vai) })), fol = N('folha'), bor = N('bor').map(p => ({ n: p.nome, k: p.k, l: p.lado, p: B(p.pivo) })), voo = B(m.anc.voo), eb = B(P.info.botao.eixo), gb = P.info.bfcorpo.giro * G, frente = V(-sin(gb), 0, -cos(gb)), a = V(), e = { x: 1, y: 1, z: 1 };
+    return t => {
+      P.gira('helice', 'y', t * .16); P.gira('botao', eb, .9 * sin(t * .35));
+      // o titanossauro olha em volta e balança a cauda
+      q1.setFromAxisAngle(EY, .15 * sin(t * .27) + .05 * sin(t * .71)); q2.setFromAxisAngle(EX, .035 * sin(t * .43 + 1)); P.quat('pescoco', q1.multiply(q2)); P.gira('cauda', 'y', .075 * sin(t * .47 + .6));
+      for (const p of pan) P.gira(p.n, p.e, .08 * sin(t * 1.25 + p.f) + .035 * sin(t * 2.6 + p.f * 1.7) + .10 * sua(sin(t * .33 + p.f * .25) * 3 - 2));
+      // a vesícula brota do golgiense, viaja e se funde com a membrana
+      for (const p of ves) { const u = (t * .115 + p.f) % 1; P.gira(p.n, 'y', t * .5, v1.copy(p.d).multiplyScalar(sua5((u - .14) / .68)), max(.001, min(sua(u / .13), 1 - sua((u - .84) / .13)))) }
+      for (const p of fol) { q1.setFromAxisAngle(EX, .020 * sin(t * .9 + p.fase)); q2.setFromAxisAngle(EZ, .024 * sin(t * .74 + p.fase * 2)); P.quat(p.nome, q1.multiply(q2), v1.set(0, .06 * sin(t * 1.05 + p.fase), 0)) }
+      const pa = P.info.papo, c = sua(sin(t * .42) * 4 + 1) * (.5 + .5 * sin(t * 9)); e.x = e.y = e.z = 1 + .34 * c; P.gira('papo', 'y', 0, v1.set(0, .06 * sin(t * 1.05 + pa.fase), 0), e);
+      // o beija-flor paira, avança até a flor e recua
+      let s = t % 5.2, b = s < 1.1 ? sua(s / 1.1) : s < 2.4 ? 1 : 1 - sua((s - 2.4) / 1.2); a.copy(frente).multiplyScalar(.55 * b); a.x += .10 * sin(t * 1.3) * (1 - b); a.y += .12 * sin(t * 1.9) + .16 * sin(t * .5); a.z += .12 * sin(t * 1.1 + 1) * (1 - .7 * b); P.gira('bfcorpo', 'y', 0, a); s = .12 + .95 * sin(t * 36); P.gira('bfasad', frente, -s, a); P.gira('bfasae', frente, s, a);
+      s = t * .85; a.set(.55 * sin(s), .26 * sin(s * 2.1) + .02 * sin(t * 23), .30 * cos(s * .7)); q2.setFromAxisAngle(EZ, -.25 * cos(s)); P.quat('abelha', q2, a); for (const [n, l] of [['abasae', -1], ['abasad', 1]]) { q1.setFromAxisAngle(EZ, l * (.15 + .75 * sin(t * 43)) - .25 * cos(s)); P.quat(n, q1, a) }
+      for (const p of bor) { const w = 2 * PI * p.k / 6 + t * (.115 + .012 * (p.k % 3)), bt = sin(t * (7.2 + p.k * .33) + p.k * 2), pl = .35 + .65 * sua(sin(t * .5 + p.k * 1.7) * 2 + 1.2); a.set(voo.x + 8.6 * cos(w), voo.y + 1.6 * sin(p.k * 2.1) + 1.1 * sin(t * .43 + p.k * 1.3) - .16 * bt * pl, voo.z - 3.9 * sin(w)).sub(p.p); q1.setFromAxisAngle(EY, atan2(8.6 * sin(w), 3.9 * cos(w)) + .25 * sin(t * .9 + p.k)); q2.setFromAxisAngle(EX, .22 + .12 * bt * pl); q1.multiply(q2); q2.setFromAxisAngle(EZ, -.22 + p.l * (.30 + .85 * bt * pl)); P.quat(p.n, q1.multiply(q2), a) }
+    };
+  },
   japones(P, m) {
     const tr = trilha(m.anc.trilho, true), d0 = m.anc.trem0, ps = m.anc.passo, ini = [0, 1, 2, 3, 4].map(k => { const a = tr.em(d0 - k * ps, V()), b = tr.em(d0 - k * ps + .3, V()), c = tr.em(d0 - k * ps - .3, V()); return { p: a, r: rumo(c, b) } }), a = V(), b = V(), c = V(), para = 4.5, anda = 15, ac = .22;
     const prog = u => { const v = 1 / (1 - ac); return u < ac ? v * u * u / (2 * ac) : u > 1 - ac ? 1 - v * (1 - u) ** 2 / (2 * ac) : v * (u - ac / 2) };

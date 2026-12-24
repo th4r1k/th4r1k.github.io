@@ -6,7 +6,7 @@ import { ILHAS } from './dados.js';
 import { cu } from './ceu.js';
 import ANC from './ancoras.json';
 
-export const RASO = { x: -110, z: -450, w: 220, h: 506, W: 1024, H: 2048 };
+export const RASO = { x: -110, z: -498, w: 220, h: 554, W: 1024, H: 2048 };
 export class Ilhas {
   constructor(cena, base) {
     this.cena = cena; this.base = base; this.dadosRaso = new Uint8Array(RASO.W * RASO.H); this.raso = new T.DataTexture(this.dadosRaso, RASO.W, RASO.H, T.RedFormat, T.UnsignedByteType); this.raso.minFilter = this.raso.magFilter = T.LinearFilter; this.raso.needsUpdate = true; this.rasoM = new T.Vector4(RASO.x, RASO.z, 1 / RASO.w, 1 / RASO.h);
