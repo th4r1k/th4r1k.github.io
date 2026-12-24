@@ -47,7 +47,7 @@ const ARQUIVOS = {
  "icones/icone-512.png": "b40f52dc6399",
  "icones/icone-mascara-512.png": "d2ee8dd8ce44",
  "js/antes.js": "4f935b3d958d",
- "js/aparelho.js": "6f22fa953a21",
+ "js/aparelho.js": "177a4d5b207c",
  "js/dicionario.js": "2b1ccc4c329c",
  "js/guia.js": "ea01108b6f96",
  "js/inicio.js": "c82b9f5393a2",

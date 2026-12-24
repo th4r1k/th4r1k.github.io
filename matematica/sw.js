@@ -22,7 +22,7 @@ const ARQUIVOS = {
  "icones/icone-mascara-512.png": "6c027df0e8c0",
  "js/algebra.js": "f0bd95a4946d",
  "js/antes.js": "42ae701e8e43",
- "js/aparelho.js": "9c7160400d6f",
+ "js/aparelho.js": "57487c740d27",
  "js/base.js": "3137df507cbd",
  "js/calcular.js": "587665b6dc83",
  "js/figura.js": "b0a28a96e203",

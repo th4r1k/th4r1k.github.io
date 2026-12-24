@@ -7,7 +7,8 @@ São 46 estações de conteúdo, revisão espaçada (FSRS), dez treinos, com esc
 ## Instalar
 
 - **iPhone:** abra o endereço no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Abra pelo ícone uma vez com internet; depois ele funciona sem sinal.
-- **Android:** abra no Chrome e toque em "Instalar".
+- **Android:** abra no Chrome, no Edge ou no Samsung Internet e toque em "Instalar". No Firefox, use o menu, em "Instalar" ou "Adicionar à tela inicial".
+- **Computador:** no Chrome e no Edge, toque em "Instalar"; no Safari do Mac, use Arquivo, Adicionar ao Dock.
 
 ## Voz
 

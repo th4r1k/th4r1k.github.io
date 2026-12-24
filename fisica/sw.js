@@ -61,7 +61,7 @@ const ARQUIVOS = {
  "img/lab-vira.webp": "7e276bf1fbfb",
  "js/aberturas.js": "8dc6655441c4",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "6ce306cc583e",
+ "js/aparelho.js": "0d2bdc2deae4",
  "js/base.js": "83393e5f18a1",
  "js/calcular.js": "60ff6b15b333",
  "js/cartoes.js": "2d9742b03304",

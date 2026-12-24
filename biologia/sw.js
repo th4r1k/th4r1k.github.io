@@ -157,7 +157,7 @@ const ARQUIVOS = {
  "img/vida-pranchas.webp": "e9d5d4e47109",
  "js/aberturas.js": "3c43eaa1e78b",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "86d75e7d4584",
+ "js/aparelho.js": "d32d15a54871",
  "js/arvore.js": "532e6954ee45",
  "js/base.js": "8d3d3d525399",
  "js/broto.js": "32e1a6ce3d16",

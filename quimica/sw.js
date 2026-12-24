@@ -111,7 +111,7 @@ const ARQUIVOS = {
  "img/lab-vsepr.webp": "e307bc18a35d",
  "js/aberturas.js": "cbc36f1b0ca0",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "990e53993df0",
+ "js/aparelho.js": "8e7c9024bd76",
  "js/bancada.js": "8469ce6fe3df",
  "js/base.js": "83fcc8cd9663",
  "js/calcular.js": "682541a25e84",

@@ -93,15 +93,32 @@ if (document.readyState === 'complete') ligaSW(); else addEventListener('load', 
 /* ---------- Tela de Início ---------- */
 let pedeInstalar = null;
 const ICO_COMP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 6.500 12 2.800l4 3.700M7 10H5.500v10.500h13V10H17"/></svg>';
+/* cada navegador instala de um jeito; dentro de outro app (WhatsApp, Instagram) não instala. O Chrome do Android manda o convite pronto, e os passos só valem se ele não vier */
+let esperouInst = false;
+const NAVEG = (() => { const u = navigator.userAgent, android = /Android/.test(u), sf = /Safari\//.test(u);
+  if (/FBAN|FBAV|Instagram|WhatsApp|LinkedInApp|TikTok|musical_ly/.test(u) || (android && /; wv\)/.test(u)) || (ehIOS && !sf)) return ehIOS || android ? 'dentro' : '';
+  if (ehIOS) return /CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\//.test(u) ? 'ios' : 'safari';
+  if (android) return /Firefox/.test(u) ? 'firefox' : 'android';
+  return /Macintosh/.test(u) && sf && !/Chrome|Chromium|Edg|OPR/.test(u) ? 'mac' : ''; })();
+const daPraInstalar = () => !!(pedeInstalar || (NAVEG && (NAVEG !== 'android' || esperouInst)));
+const ONDE_INST = NAVEG === 'mac' ? 'no Dock' : ehIOS ? 'na Tela de Início' : /Android/.test(navigator.userAgent) ? 'na tela inicial' : 'neste computador';
+const passosInst = () => { const li = (...x) => `<ol>${x.map(t => `<li>${t}</li>`).join('')}</ol>`, fim = 'Abra pelo ícone novo, com internet na primeira vez. Depois ele funciona sem sinal.', ap = n => `<p class="nota">Instale antes de começar: o progresso do app fica separado do que você fizer aqui no ${n}.</p>`;
+  const add = 'Escolha <b>Adicionar à Tela de Início</b>. Se houver a opção “Abrir como app web”, deixe ligada.';
+  return NAVEG === 'dentro' ? li('Esta página abriu dentro de outro app, e daqui não dá para instalar. Toque no menu, nos três pontinhos.', `Escolha <b>Abrir no ${ehIOS ? 'Safari' : 'Chrome'}</b> ou <b>Abrir no navegador</b>.`, 'Lá, este convite aparece de novo com os passos certos.')
+    : NAVEG === 'safari' ? li(`Toque em Compartilhar ${ICO_COMP}. Se ele não aparecer, está no menu ao lado do endereço.`, add, fim) + ap('Safari')
+    : NAVEG === 'ios' ? li(`Toque em Compartilhar ${ICO_COMP}, junto do endereço ou no menu.`, add + ' Se a de adicionar não aparecer, abra esta página no Safari.', fim) + ap('navegador')
+    : NAVEG === 'mac' ? li('Na barra de menus do Safari, abra <b>Arquivo</b>.', 'Escolha <b>Adicionar ao Dock</b>.', fim) + ap('Safari')
+    : li('Abra o menu do navegador, em geral nos três pontinhos.', 'Escolha <b>Instalar</b> ou <b>Adicionar à tela inicial</b>.', fim) };
 function convite(t) {
   const v = $('#convite'); if (v) v.remove();
-  if (instalado || leLocal('semconvite', 0) || !(ehIOS || pedeInstalar)) return;
-  (t || $('#tela')).prepend(el(`<aside id="convite" class="noite" aria-labelledby="cv-t"><img src="icones/icone-180.png" alt="" width="64" height="64"><h2 id="cv-t">Ponha o Compêndio na Tela de Início</h2>
-    ${pedeInstalar ? '<p>Ele abre em tela cheia, como um app, e funciona sem internet.</p>' : `<ol><li>No Safari, toque em Compartilhar ${ICO_COMP}. Se ele não aparecer, está no menu ao lado do endereço.</li><li>Escolha <b>Adicionar à Tela de Início</b>. Se houver a opção “Abrir como app web”, deixe ligada.</li><li>Abra pelo ícone novo, com internet na primeira vez. Depois ele funciona sem sinal.</li></ol><p class="nota">Instale antes de começar: o progresso do app fica separado do que você fizer aqui no Safari.</p>`}
+  if (instalado || leLocal('semconvite', 0) || !daPraInstalar()) return;
+  (t || $('#tela')).prepend(el(`<aside id="convite" class="noite" aria-labelledby="cv-t"><img src="icones/icone-180.png" alt="" width="64" height="64"><h2 id="cv-t">Ponha o Compêndio ${ONDE_INST}</h2>
+    ${pedeInstalar ? '<p>Ele abre em tela cheia, como um app, e funciona sem internet.</p>' : passosInst()}
     <div class="cvb">${pedeInstalar ? '<button type="button" class="bt f" id="cv-i">Instalar</button>' : ''}<button type="button" class="bt" id="cv-n">Agora não</button></div></aside>`));
 }
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); pedeInstalar = e; if (rota === 'hoje') convite(); });
 addEventListener('appinstalled', () => { pedeInstalar = null; poeLocal('semconvite', 1); convite(); });
+if (NAVEG === 'android') setTimeout(() => { esperouInst = true; if (!pedeInstalar && rota === 'hoje' && !$('#convite')) convite(); }, 5000);
 
 /* a faixa atrás do relógio do iPhone: algumas versões do iOS 26 e 27 põem a página por baixo dele e informam margem zero; aí vale a altura comum */
 if (instalado && ehIOS) {
@@ -121,7 +138,7 @@ if (instalado) {
 function ajustesAparelho() {
   return `<p class="nota" style="margin-top:8px">Fica só neste aparelho. Se você apagar o app, vai junto: guarde uma cópia de vez em quando.</p>
     <div class="linhabt" style="margin-top:14px"><button type="button" class="bt" id="cp-g">Guardar cópia</button><button type="button" class="bt" id="cp-t">Trazer cópia</button><input type="file" id="cp-a" accept=".json,.txt,application/json,text/plain" hidden></div><p class="nota" id="aj-copia" style="margin-top:8px">${ultimaCopia()}</p>
-    <h3 style="margin-top:30px">Sem internet</h3><p class="nota" id="aj-rede" style="margin-top:8px">${semRede}</p>${!instalado && (ehIOS || pedeInstalar) ? '<div class="linhabt" style="margin-top:14px"><button type="button" class="bt" id="aj-inst">Pôr na Tela de Início</button></div>' : ''}
+    <h3 style="margin-top:30px">Sem internet</h3><p class="nota" id="aj-rede" style="margin-top:8px">${semRede}</p>${!instalado && (pedeInstalar || NAVEG) ? '<div class="linhabt" style="margin-top:14px"><button type="button" class="bt" id="aj-inst">Instalar ' + ONDE_INST + '</button></div>' : ''}
     <h3 style="margin-top:30px">Progresso feito no Claude</h3><p class="nota" style="margin-top:8px">No artefato, abra Ajustes e toque em Copiar meu progresso. Aqui, toque em Usar um código. O caminho contrário também funciona.</p>`;
 }
 document.addEventListener('click', e => {
@@ -130,6 +147,6 @@ document.addEventListener('click', e => {
   else if (b.id === 'cp-t') $('#cp-a').click();
   else if (b.id === 'cv-n') { poeLocal('semconvite', 1); convite(); }
   else if (b.id === 'cv-i' && pedeInstalar) { const p = pedeInstalar; pedeInstalar = null; p.prompt(); convite(); }
-  else if (b.id === 'aj-inst') { poeLocal('semconvite', 0); fechaFolha(); if (rota === 'hoje') convite($('#tela>div')); else vai('hoje'); scrollTo(0, 0); }
+  else if (b.id === 'aj-inst') { esperouInst = true; poeLocal('semconvite', 0); fechaFolha(); if (rota === 'hoje') convite($('#tela>div')); else vai('hoje'); scrollTo(0, 0); }
 });
 document.addEventListener('change', e => { if (e.target.id === 'cp-a' && e.target.files[0]) { trazCopia(e.target.files[0]); e.target.value = ''; } });

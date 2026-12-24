@@ -1461,12 +1461,27 @@ const ehIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='
 const redesenhaHoje=()=>{if($('#sessao').hidden&&rota()[0]==='hoje')atualiza()};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();INST=e;redesenhaHoje()});
 addEventListener('appinstalled',()=>{INST=null;redesenhaHoje();aviso('Instalado. Procure o ícone Calistenia na tela inicial.')});
+/* cada navegador instala de um jeito; dentro de outro app (WhatsApp, Instagram) não instala */
+let esperouInst=false;
+const ehAndroid=/Android/.test(navigator.userAgent),NAVEG=(()=>{const u=navigator.userAgent,sf=/Safari\//.test(u);
+  if(/FBAN|FBAV|Instagram|WhatsApp|LinkedInApp|TikTok|musical_ly/.test(u)||ehAndroid&&/; wv\)/.test(u)||ehIOS&&!sf)return ehIOS||ehAndroid?'dentro':'';
+  if(ehIOS)return/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\//.test(u)?'ios':'safari';
+  if(ehAndroid)return'android';
+  return/Macintosh/.test(u)&&sf&&!/Chrome|Chromium|Edg|OPR/.test(u)?'mac':''})();
+const SETE_DIAS='Se ficar só no navegador, os treinos podem ser apagados quando você passar 7 dias sem abrir o site.',PASSOS_INST={
+  safari:['Antes de começar, ponha na Tela de Início','Toque em Compartilhar e em “Adicionar à Tela de Início”. Depois, abra sempre pelo ícone. '+SETE_DIAS],
+  ios:['Antes de começar, ponha na Tela de Início','Toque em Compartilhar, junto do endereço ou no menu, e em “Adicionar à Tela de Início”. Se a opção não aparecer, abra no Safari. Depois, abra sempre pelo ícone. '+SETE_DIAS],
+  dentro:['Abra no navegador para instalar','Esta página abriu dentro de outro app, e daqui não dá para instalar. Toque no menu, nos três pontinhos, e em “Abrir no navegador”. Lá aparecem os passos certos.'],
+  android:['Instale na tela inicial','Abra o menu do navegador, em geral nos três pontinhos, e escolha “Instalar” ou “Adicionar à tela inicial”. Abre como aplicativo e funciona sem internet.'],
+  mac:['Antes de começar, ponha no Dock','No Safari, abra o menu Arquivo e escolha “Adicionar ao Dock”. Depois, abra sempre pelo ícone. '+SETE_DIAS]};
+if(NAVEG==='android')setTimeout(()=>{esperouInst=true;if(!INST)redesenhaHoje()},/Firefox/.test(navigator.userAgent)?0:5000);
 function cartaoInstala(){
   if(noApp()||le(CHV))return'';
-  if(ehIOS)return `<section class="guardado"><h2>Antes de começar, ponha na Tela de Início</h2><p>No Safari, toque em Compartilhar e em “Adicionar à Tela de Início”. Depois, abra sempre pelo ícone. Se ficar só no Safari, os treinos podem ser apagados quando você passar 7 dias sem abrir o site.</p><p><button class="bt vazado" data-a="entendi">Entendi</button></p></section>`;
-  return INST?`<section class="guardado"><h2>Instale na tela inicial</h2><p>Abre como aplicativo e funciona sem internet.</p><p><button class="bt vazado" data-a="instala">Instalar</button><button class="tx" data-a="entendi">Agora não</button></p></section>`:'';
+  if(INST)return `<section class="guardado"><h2>Instale ${ehAndroid?'na tela inicial':'neste computador'}</h2><p>Abre como aplicativo e funciona sem internet.</p><p><button class="bt vazado" data-a="instala">Instalar</button><button class="tx" data-a="entendi">Agora não</button></p></section>`;
+  const p=PASSOS_INST[NAVEG];if(!p||NAVEG==='android'&&!esperouInst)return'';
+  return `<section class="guardado"><h2>${p[0]}</h2><p>${p[1]}</p><p><button class="bt vazado" data-a="entendi">Entendi</button></p></section>`;
 }
-const avisoSafari=()=>ehIOS&&!noApp()?' No iPhone, abra pelo ícone da Tela de Início: no Safari, os treinos podem ser apagados quando você passa 7 dias sem abrir o site.':'';
+const avisoSafari=()=>ehIOS&&!noApp()?' No iPhone, abra pelo ícone da Tela de Início: no navegador, os treinos podem ser apagados quando você passa 7 dias sem abrir o site.':'';
 /* guarda o app para abrir sem internet */
 if('serviceWorker'in navigator&&naWeb)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function blocoDados(n){

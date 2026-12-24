@@ -7,7 +7,8 @@ São 55 experimentos simulados com 165 missões, a árvore da vida com 208 espé
 ## Instalar
 
 - **iPhone:** abra o endereço no Safari, toque em Compartilhar e em "Adicionar à Tela de Início". Abra pelo ícone uma vez com internet; depois ele funciona sem sinal.
-- **Android:** abra no Chrome e toque em "Instalar".
+- **Android:** abra no Chrome, no Edge ou no Samsung Internet e toque em "Instalar". No Firefox, use o menu, em "Instalar" ou "Adicionar à tela inicial".
+- **Computador:** no Chrome e no Edge, toque em "Instalar"; no Safari do Mac, use Arquivo, Adicionar ao Dock.
 
 Precisa do iOS 17.5 ou mais novo, ou de um Chrome de 2024 em diante.
 
