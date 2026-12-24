@@ -1,7 +1,7 @@
 """Peças que a biblioteca acrescenta a um livro, sem mexer no texto dele. O conteúdo fica em pecas/<id>.txt:
 
     abre: id-do-capítulo      a abertura entra antes dele
-    fim: id-do-capítulo       o “Veja o que ficou” entra antes dele
+    fim: id-do-capítulo       o “Veja o que ficou” entra antes dele (com + na frente, depois)
 
     classe: band              se a vizinha não servir de molde, a classe da seção
     caixa: wrap               e a da caixa de dentro
@@ -22,7 +22,7 @@ import html, json, re
 from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent / 'pecas'; CAIXA = {'wrap', 'in', 'w', 'inner'}
-rico = lambda t: re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html.escape(t.strip(), quote=False)).replace('&lt;br&gt;', '<br>')
+rico = lambda t: re.sub(r'`(.+?)`', r'<code>\1</code>', re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', html.escape(t.strip(), quote=False)))
 
 
 def le(ident):
@@ -50,7 +50,10 @@ def le(ident):
 def secao(p, ident, o={}):
     """posição da seção com esse id e a moldura (abre, fecha) para uma vizinha igual"""
     m = re.search(rf'<(section|article|div|footer|header)\b[^>]*\bid="{re.escape(ident)}"[^>]*>', p)
-    if not m: raise SystemExit(f'não achei a seção #{ident}')
+    if not m:      # o id está no título: vale a seção em volta
+        k = p.find(f'id="{ident}"'); k = p.rfind('<section', 0, k) if k > 0 else -1
+        if k < 0: raise SystemExit(f'não achei a seção #{ident}')
+        m = re.compile(r'<(section)\b[^>]*>').match(p, k)
     c = re.search(r'class="([^"]*)"', m[0]); c = c[1] if c else ''; tag = m[1] if m[1] in ('section', 'article') else 'section'
     resto = p[m.end():m.end() + 900]; d = re.search(r'<div class="([^"]*)"', resto); dentro = d[1] if d and CAIXA & set(d[1].split()) else ''; c = o.get('classe', c); dentro = o.get('caixa', dentro)
     return m.start(), lambda i, h: f'<{tag} id="{i}"' + (f' class="{c}"' if c else '') + '>' + (f'<div class="{dentro}">' if dentro else '') + f'<div class="pc">{h}</div>' + ('</div>' if dentro else '') + f'</{tag}>'
@@ -80,10 +83,10 @@ def poe(p, ident, bloco):
             i, mold = secao(p, alvo); i = i if onde == 'antes' else fecha(p, i); nome = re.search(r'<!--\s*id:\s*(\S+)\s*-->', h); c = mold(nome[1] if nome else f'mais-{k + 1}', re.sub(r'<!--.*?-->\s*', '', h).strip())
         p = bloco(p, f'extra{k}', c, lambda p: i)
     if o.get('perguntas'):
-        i, mold = secao(p, o['fim'], o); n = len(o['perguntas'])
+        depois = o['fim'][0] == '+'; i, mold = secao(p, o['fim'].lstrip('+'), o); i = fecha(p, i) if depois else i; n = len(o['perguntas'])
         for q in o['perguntas']: assert len(q['o']) > 1 and 'r' in q, (ident, q['p'])
-        h = f'<h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>{n} perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">{json.dumps(o["perguntas"], ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")}</script>'
-        p = bloco(p, 'treino', mold('treino', h), lambda p: i)
+        h = f'<h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>{n} perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">{json.dumps(o["perguntas"], ensure_ascii=False, separators=(",", ":")).replace("`", "").replace("</", "<\\/")}</script>'
+        p = bloco(p, 'treino', mold('fixar', h), lambda p: i)
     ids = set(re.findall(r'\bid=["\']([^"\']+)', p))
     for a in [x[0] for x in o.get('atalhos', [])] + [q['i'] for q in o.get('perguntas', [])] + re.findall(r'href="(#[^"]+)"', ''.join(x[2] for x in o['extra'])):
         if a and a[1:] not in ids: print(f'   {ident}: o atalho {a} não existe')

@@ -46,7 +46,7 @@ for (const d of document.querySelectorAll('.pc-calc[data-conta]')) {
 }
 
 // ---------------------------------------------------------------- anotações: nos exercícios dos manuais (.ex) e em qualquer [data-anota]
-document.querySelectorAll('.ex,[data-anota]').forEach((e, i) => {
+[...document.querySelectorAll('.ex,[data-anota]')].filter(e => e.dataset.anota || e.querySelector('.rot')).forEach((e, i) => {
   const r = e.querySelector('.rot')?.textContent.trim() || e.dataset.anota || 'Exercício ' + (i + 1), k = 'nota-' + r.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').slice(0, 50), c = el('div', 'pc-nota'), velho = le(k), id = 'pc-n' + i;
   const abre = () => { const l = el('label', '', 'Suas anotações'), t = el('textarea'), s = el('small', '', 'Fica guardado só neste aparelho.'); l.htmlFor = t.id = id; t.value = le(k) || ''; let z; t.oninput = () => { clearTimeout(z); z = setTimeout(() => { s.textContent = grava(k, t.value.trim() ? t.value : null) ? 'Guardado neste aparelho.' : 'Este navegador não deixou guardar.' }, 400) }; c.replaceChildren(l, t, s); return t };
   if (velho) abre(); else { const b = el('button', 'pc-bt', 'Anotar aqui'); b.type = 'button'; b.setAttribute('aria-label', 'Anotar: ' + r); b.style.marginTop = 0; b.onclick = () => abre().focus(); c.append(b) } e.append(c);

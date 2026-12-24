@@ -1,0 +1,37 @@
+abre: como-funciona
+fim: referencias
+
+# atalhos
+- #primeiro-servidor | Quero ver funcionando | Servidor de CEP, passo a passo
+- #problemas | O host não lista minhas tools | Causas e correções
+- #tools | Vou desenhar uma tool | Nome, descrição e schema
+- #http | Vou publicar para o time | Streamable HTTP
+- #autorizacao | Preciso de login | OAuth 2.1
+- #seguranca | Vai para produção | Boas práticas
+
+# perguntas
+? Quem decide chamar uma tool?
++ O modelo
+- O usuário, por comando
+- O servidor
+= Resources são da aplicação; tools, do modelo. | #primitivas
+? Servidor stdio cai logo ao iniciar. Qual a causa mais comum?
++ Algo escreveu em stdout
+- Falta de memória
+- Porta ocupada
+= O stdout é o canal do protocolo. Mande o log para stderr. | #problemas
+? Dados somente leitura que o host pode anexar são…
++ Resources
+- Tools
+- Prompts
+= Eles têm URI própria. | #resources-prompts
+? Quando escolher HTTP em vez de stdio?
++ Quando várias pessoas usam o mesmo servidor
+- Quando o servidor roda só na sua máquina
+- Quando não há rede
+= Em stdio, cada host inicia o seu processo. | #http
+? Por que usar caminho absoluto na configuração do host?
++ Ele não roda na pasta do seu projeto
+- O protocolo exige barra no começo
+- Deixa o servidor mais rápido
+= O caminho relativo aponta para outro lugar. | #hosts

@@ -53,7 +53,7 @@ AJUSTE = {'computacao': '<style>.topbar{top:var(--desce,0px)}#progress,#sidebar{
 
 def livro(k, x):
     p = (BIB / x['id'] / 'index.html').read_text(encoding='utf8'); e = E[x['estante']]
-    p = fontes.troca(p); p = p.replace('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', '../fontes/highlight-11.9.0.min.js'); p = texto.ancoras(pecas.poe(p, x['id'], bloco)); tem_pecas = 'class="pc' in p or 'class="ex"' in p
+    p = fontes.troca(p); p = p.replace('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', '../fontes/highlight-11.9.0.min.js'); p = texto.ancoras(pecas.poe(p, x['id'], bloco)); tem_pecas = 'class="pc' in p or 'class="ex"><span class="rot"' in p
     irmaos = [y for y in L if y['estante'] == x['estante']]; i = irmaos.index(x); perto = (irmaos[i + 1:] + irmaos[:i])[:3]; u = f"{SITE}/biblioteca/{x['id']}/"
     if '<html' in p[:400] and 'lang=' not in p[:400]: p = p.replace('<html', '<html lang="pt-BR"', 1)
     letras = ''.join(REGRA[c] for c in dict.fromkeys(['l-bib', *(LETRA[y['id']] for y in perto)])).replace('/biblioteca/fontes/', '../fontes/')

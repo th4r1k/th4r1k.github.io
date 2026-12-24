@@ -1,0 +1,49 @@
+abre: novidades
+fim: glossario
+
+# essencial
+- **UPDATE não altera a linha.** Grava uma versão nova e deixa a antiga para o VACUUM.
+- **O WAL vem antes.** O commit é durável quando o log está em disco.
+- **Um processo por conexão.** Muitas conexões pedem um pool.
+- **O planejador escolhe por custo,** com base em estatísticas. Estatística velha, plano ruim.
+- **Transação longa trava a limpeza** e faz a tabela inchar.
+
+# atalhos
+- #planner | Minha consulta está lenta | Como o plano é escolhido
+- #vacuum | A tabela não para de crescer | Versões mortas e limpeza
+- #indices | Qual índice usar | Seis métodos
+- #locks | Algo está travado | Tipos de lock
+- #replicacao | Quero réplica ou CDC | Física e lógica
+- #ferramentas | Quero receitas prontas | Consultas de diagnóstico
+
+# perguntas
+? Você faz UPDATE em uma linha. O que acontece no heap?
++ Surge uma versão nova, e a antiga fica
+- A linha é alterada no lugar
+- A linha vai para o WAL e some da tabela
+= É o MVCC. O VACUUM recupera o espaço depois. | #mvcc
+? O que precisa estar em disco para o COMMIT ser durável?
++ Os registros do WAL
+- As páginas da tabela
+- Os índices
+= As páginas podem ir depois, no checkpoint. | #wal
+? Uma transação ficou aberta o dia todo. Qual o efeito?
++ O VACUUM não remove versões mais novas que ela
+- As outras transações param
+- O banco reinicia
+= Ela pode precisar enxergar as versões antigas. | #vacuum
+? Uma coluna jsonb com buscas por chave pede qual índice?
++ GIN
+- B-tree
+- Hash
+= O GIN indexa cada parte do valor. | #indices
+? Para enviar mudanças de algumas tabelas a outro sistema, qual replicação?
++ Lógica
+- Física
+- Por backup
+= A física copia o cluster inteiro, byte a byte. | #replicacao
+? Para onde vai um texto de 100 KB em uma linha?
++ Para a tabela TOAST, em fatias
+- Para o WAL
+- Para várias páginas do heap, em sequência
+= Uma tupla não atravessa páginas. | #toast
