@@ -35,11 +35,16 @@ function jogoOnde(V, lista, nomeDe_, poeFicha, rotulo, fim) {
   prox(); return () => { vivo = false; V.jogo = null; };
 }
 
+/* aparelho sem três dimensões: a foto no lugar do modelo, e o texto de cada peça embaixo */
+const semModelo = (host, corpo, foto, alt, titulo, itens) => {
+  host.innerHTML = `<img src="img/${foto}.webp" alt="${esc(alt)}" style="display:block;width:100%;height:100%;object-fit:contain">`;
+  corpo.innerHTML = `<h1>${esc(titulo)}</h1><p class="sub" style="margin-top:12px">Este aparelho não abre desenhos em três dimensões. No lugar do modelo fica uma foto dele, e aqui está o que é cada parte.</p>` + itens.map(([n, x, c]) => `<h2 style="margin-top:22px">${esc(n)}</h2><p class="leia" style="margin-top:6px">${esc(x)}</p>${c ? `<p style="margin-top:4px"><a class="lk" href="#${c}">Ler: ${esc(capI(c).t)}</a></p>` : ''}`).join('');
+};
 /* ---------- célula ---------- */
 const telaCelula = id0 => (r, t) => {
   const oid = id0 ? r : null; abaAtiva('vida'); cabeca('Célula'); if (oid && !ORG[oid]) { vai('celula', true); return; } const [d, host, corpo] = telaOlhar(t); let tipo = sessao.cel || 'animal', sel = oid || null, paraJogo = null; if (oid && !CELULAS[tipo][2].includes(oid)) tipo = Object.keys(CELULAS).find(k => CELULAS[k][2].includes(oid));
   corpo.innerHTML = `<h1>Célula</h1><div class="ctls" style="padding:16px 0 0"></div><div class="fichaV" style="margin-top:18px"></div><div class="lst"></div>`; const ctls = $('.ctls', corpo), fic = $('.fichaV', corpo), lst = $('.lst', corpo); let R;
-  try { R = new Raio(host, {rotulo: 'Célula em três dimensões', raio: 105, d: 420, gx: .32, gy: .5, toque: id => V.jogo ? V.jogo(id) : escolhe(id)}); } catch (e) { console.error(e); host.innerHTML = '<p style="padding:20px;color:#f1f7fb">Este aparelho não abriu o desenho em três dimensões.</p>'; return; }
+  try { R = new Raio(host, {rotulo: 'Célula em três dimensões', raio: 105, d: 420, gx: .32, gy: .5, toque: id => V.jogo ? V.jogo(id) : escolhe(id)}); } catch (e) { console.warn(e); semModelo(host, corpo, 'vida-celula', 'Célula animal aberta', 'Célula', CELULAS.animal[2].map(k => [ORG[k][0], ORG[k][2], ORG[k][1]])); return; }
   const V = {jogo: null, destaca(id, m) { R.pecas.forEach(x => { x.cor0 = x.cor0 || x.cor || BRANCO_; if (x.f0 === undefined) x.f0 = x.f; const eu = x.id === id; x.cor = eu ? (m === 'e' ? CORAL : m === 'c' ? MENTA : x.cor0) : id && x.solido ? mesc(PAL.papel, x.cor0, .32).reduce((s, v) => s + Math.round(v).toString(16).padStart(2, '0'), '#') : x.cor0; if (!x.solido) x.f = eu ? x.f0 * 1.7 : id ? x.f0 * .5 : x.f0; }); R.sujo(); }};
   const nome = id => tipo === 'bacteria' && id === 'paredeb' ? 'Parede' : ORG[id][0];
   const ficha = () => { const O = sel && ORG[sel]; fic.innerHTML = O ? `<h2>${esc(nome(sel))}</h2><p class="leia" style="margin-top:8px">${esc(O[2])}</p><p style="margin-top:6px"><a class="lk" href="#${O[1]}">Ler: ${esc(capI(O[1]).t)}</a></p>` : `<p class="leia">${esc(CELULAS[tipo][1])}</p>`; $$('.pi', lst).forEach(b => b.setAttribute('aria-pressed', b.dataset.o === sel)); };
@@ -61,7 +66,7 @@ TELAS.celula = telaCelula(false); TELAS['organela-'] = telaCelula(true);
 const telaCorpo = comId => (r, t) => {
   abaAtiva('vida'); cabeca('Corpo humano'); const [d, host, corpo] = telaOlhar(t); let R, vivo = true, sis = null, sel = null, paraJogo = null, ossos = sessao.ossos !== false; const tem = new Set();
   corpo.innerHTML = '<h1>Corpo humano</h1><p class="sub" style="margin-top:12px">Abrindo o modelo…</p>';
-  try { R = new Raio(host, {rotulo: 'Corpo humano em três dimensões', raio: 17500, d: 62000, gx: .04, gy: .3, balanca: .75, toque: id => V.jogo ? V.jogo(id) : escolhe(id)}); } catch (e) { console.error(e); host.innerHTML = '<p style="padding:20px;color:#f1f7fb">Este aparelho não abriu o desenho em três dimensões.</p>'; return; }
+  try { R = new Raio(host, {rotulo: 'Corpo humano em três dimensões', raio: 17500, d: 62000, gx: .04, gy: .3, balanca: .75, toque: id => V.jogo ? V.jogo(id) : escolhe(id)}); } catch (e) { console.warn(e); trazVida().then(W => semModelo(host, corpo, 'vida-corpo', 'Corpo humano visto por dentro', 'Corpo humano', W.sis.map(q => [q.n, q.tx]))); return; }
   const V = {jogo: null, destaca(id, m) { sel0 = id; modo = m; pinta(); }}; let sel0 = null, modo;
   Promise.all([trazVida(), traz('dados/corpo.json')]).then(async ([W, J]) => {
     if (!vivo) return; const O = new Map(W.corpo.map(o => [o.id, o])), pac = async p => { if (tem.has(p)) return; tem.add(p); const b = await traz(`dados/corpo/${p}.txt`, 'text').then(b64 => { const z = atob(b64), u = new Uint8Array(z.length); for (let i = 0; i < z.length; i++) u[i] = z.charCodeAt(i); return u.buffer; }); if (!vivo) return; R.poe(J.pacotes[p].flatMap(q => q.p.map(([a, n, i, m]) => ({id: q.id, pos: new Int16Array(b, a, n * 3), idx: new Uint16Array(b, i, m), some: true, inc: q.id === 'medula' ? 8 : 0})))); };

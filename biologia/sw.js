@@ -193,7 +193,7 @@ const ARQUIVOS = {
  "js/treinos4.js": "9f39ae475979",
  "js/treinos5.js": "db2f6cd55fce",
  "js/unidades.js": "fd01fe7e4736",
- "js/vida.js": "e872feb0609f",
+ "js/vida.js": "eb395ac870d7",
  "katex/fonts/KaTeX_AMS-Regular.woff2": "0cdd387c9590",
  "katex/fonts/KaTeX_Caligraphic-Bold.woff2": "de7701e42cf1",
  "katex/fonts/KaTeX_Caligraphic-Regular.woff2": "5d53e70ad607",
