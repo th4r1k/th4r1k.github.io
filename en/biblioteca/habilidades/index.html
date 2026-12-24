@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Skill Mastery</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:8px 7px}}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px;min-width:0;grid-template-columns:minmax(0,1fr)}.treino select{min-width:0;width:100%}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+.fib{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha)}
+.fib label{font-size:15px;color:var(--tinta);display:block}
+.fib input{width:100%}
+.treino label.chk{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--tinta);padding:8px 0;border-bottom:1px solid var(--linha)}
+.treino label.chk input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.treino #f-lista,.treino #m-lista{margin-bottom:12px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="The first twenty hours, deliberate practice, feedback and how to leave a plateau."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/habilidades/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/habilidades/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/habilidades/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/habilidades/"><meta property="og:title" content="Learning any skill"><meta property="og:description" content="The first twenty hours, deliberate practice, feedback and how to leave a plateau."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/habilidades.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(/biblioteca/fontes/titulos/l-atkhn8.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(/biblioteca/fontes/titulos/l-bes7.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#4b46c0"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#aprender">Learning</a><a class="i" href="/biblioteca/habilidades/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>Skill Mastery</h1>
+  <p class="lead">How to learn any skill with a method: setting the target, taking it apart, practicing at the limit, getting feedback, beating plateaus and reaching a level few people attain.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How a skill forms</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#alvo"><span>03</span>Choosing and defining the target</a></li>
+    <li><a href="#desmontar"><span>04</span>Taking the skill apart</a></li>
+    <li><a href="#vinte"><span>05</span>The first twenty hours</a></li>
+    <li><a href="#deliberada"><span>06</span>Deliberate practice</a></li>
+    <li><a href="#retorno"><span>07</span>Feedback: knowing what to correct</a></li>
+    <li><a href="#recuperar"><span>08</span>Testing instead of reviewing</a></li>
+    <li><a href="#espacar"><span>09</span>Spacing and interleaving</a></li>
+    <li><a href="#dificuldade"><span>10</span>Desirable difficulty and the illusion of fluency</a></li>
+    <li><a href="#entender"><span>11</span>Understanding: explaining, comparing, teaching</a></li>
+    <li><a href="#motoras"><span>12</span>Skills of the body</a></li>
+    <li><a href="#cognitivas"><span>13</span>Skills of knowledge and craft</a></li>
+    <li><a href="#mestres"><span>14</span>Teachers, mentors and models</a></li>
+    <li><a href="#platos"><span>15</span>Plateaus</a></li>
+    <li><a href="#energia"><span>16</span>Effort, rest and motivation</a></li>
+    <li><a href="#amplitude"><span>17</span>Breadth, transfer and combination</a></li>
+    <li><a href="#ia"><span>18</span>Artificial intelligence as a tutor</a></li>
+    <li><a href="#exercicios"><span>19</span>Exercises</a></li>
+    <li><a href="#ferramentas"><span>20</span>Three interactive tools</a></li>
+    <li><a href="#plano"><span>21</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>22</span>Levels</a></li>
+    <li><a href="#situacoes"><span>23</span>Real situations</a></li>
+    <li><a href="#erros"><span>24</span>Mistakes and myths</a></li>
+    <li><a href="#kit"><span>25</span>Pocket protocol</a></li>
+    <li><a href="#fontes"><span>26</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Repeating is not practicing.</strong> People improve when they work on what they can't yet do well.</span></li><li><span><strong>A specific target,</strong> with a way to measure it. “Get better at guitar” guides nobody.</span></li><li><span><strong>Quick feedback.</strong> Without knowing where you went wrong, you fix the error in place.</span></li><li><span><strong>Produce more than you consume.</strong> Doing, recalling and explaining teach; watching and rereading, almost nothing.</span></li><li><span><strong>A little every day.</strong> Half an hour on six days yields more than three hours on Saturday.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#vinte"><b>I'm starting from zero</b>The first twenty hours</a></li><li><a href="#platos"><b>I've stopped improving</b>Causes of the plateau and ways out</a></li><li><a href="#alvo"><b>I don't know what to practice</b>How to define the goal</a></li><li><a href="#situacoes"><b>I only have twenty minutes</b>Scripts for real life</a></li><li><a href="#ia"><b>I want to use AI to learn</b>Uses that teach and uses that get in the way</a></li><li><a href="#motoras"><b>It's a sport or an instrument</b>What changes in skills of the body</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Most people stop improving shortly after becoming "good enough". They have been driving for twenty years and don't drive better than in the third. Repeating an activity is not practicing it. What produces improvement is a specific kind of effort, uncomfortable and unintuitive, and the methods that seem most productive are often the ones that teach the least.</p>
+<ul>
+  <li><strong>Practice matters, and it doesn't explain everything.</strong> A meta-analysis of 88 studies, with more than 11,000 participants, estimated that the amount of deliberate practice explains 26% of the differences in performance between people in games, 21% in music, 18% in sports, 4% in education and less than 1% in professions. The ten-thousand-hour rule is an oversimplification.</li>
+  <li><strong>Self-testing beats rereading.</strong> In a classic experiment, people who studied a text once and took three recall tests remembered 61% a week later; those who reread the text over the same time, about 14 times, remembered 40%. Five minutes after studying, the rereading group was ahead.</li>
+  <li><strong>Mixing beats repeating in blocks.</strong> Seventh graders who did interleaved math exercises scored 72% on a surprise test two weeks later, against 38% for those who practiced one type of problem at a time.</li>
+  <li><strong>The feeling of learning deceives.</strong> In a physics course at Harvard, students learned more in active classes and, at the same time, felt they had learned less than in lectures by brilliant teachers.</li>
+  <li><strong>Feedback and tutoring speed things up.</strong> A 2011 review put the effect of one-on-one tutoring at about 0.8 standard deviations, large, although smaller than the two made famous by Benjamin Bloom. A meta-analysis of 435 studies on feedback found an average effect of 0.48, with enormous variation depending on the type of feedback.</li>
+</ul>
+<div class="nota"><strong>How to read these numbers.</strong> The percentages on practice describe differences between people, measured by hours reported from memory; they don't say that practicing does you little good. In any skill, the version of you with a thousand well-spent hours far surpasses the version without them. What the data brings down is the promise that hours are enough and that everyone arrives at the same place. Starting age, aptitudes, quality of instruction and opportunity also count.</div>
+<div class="nota"><strong>What this manual delivers:</strong> a general method for acquiring skills, from first contact to advanced level, valid for a language, an instrument, a sport, a technology or a craft. Memorization itself (spaced repetition, memory palace) is in this series' memory manual; here the subject is competence.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-uma-habilidade-se-forma"><span class="n">01</span>How a skill forms</h2>
+<h3 id="s-tres-estagios">Three stages</h3>
+<div class="rolar"><table>
+<tr><th>Stage</th><th>What it is like</th><th>What helps</th></tr>
+<tr><td>Cognitive</td><td>You think about every step; make many mistakes; tire quickly</td><td>Clear instruction, models, small tasks, immediate feedback</td></tr>
+<tr><td>Associative</td><td>The steps link up; errors decrease; it still takes attention</td><td>A volume of practice with variation and correction</td></tr>
+<tr><td>Autonomous</td><td>It flows without thinking; there is attention to spare</td><td>Careful: this is where improvement stops, if you let it</td></tr>
+</table></div>
+<p>The description is by Fitts and Posner, from the 1960s. Automaticity is useful, because it frees the mind, and it is also the trap: what has become automatic is no longer examined. If you want to keep improving, you need to go back on purpose to the stage where you think about what you do.</p>
+<h3 id="s-representacoes-mentais">Mental representations</h3>
+<p>What sets an expert apart is the quality of their internal models. A strong chess player sees positions as meaningful patterns. An experienced programmer reads code as structures and intentions. A musician hears the mistake before finishing the phrase. These representations make it possible to notice more, anticipate, detect your own errors and correct them without help. Building them is the real goal of practice.</p>
+<h3 id="s-a-curva-de-aprendizagem">The learning curve</h3>
+<ul>
+  <li><strong>Fast gains at first, slow ones later.</strong> Each doubling of practice time yields a similar improvement. The first twenty hours change more than the next twenty.</li>
+  <li><strong>Progress comes in steps.</strong> Periods without visible improvement come before leaps, when a new way of organizing the skill settles in.</li>
+  <li><strong>Getting worse before getting better is common</strong> when you swap a bad technique for a better one.</li>
+</ul>
+<h3 id="s-desempenho-nao-e-aprendizagem">Performance is not learning</h3>
+<p>This is the most important distinction in the manual. Performance is what you can do now, during practice. Learning is what remains days later and transfers to new situations. The conditions that raise immediate performance (repeating the same thing in sequence, with help in sight, right after seeing the model) are often those that produce the least learning. The ones that produce learning make the session look worse.</p>
+<h3 id="s-carga-da-memoria-de-trabalho">Working memory load</h3>
+<p>You can only keep a few new things in your head at the same time. That is why a beginner benefits from worked examples and divided tasks, and an advanced learner from whole problems. The right method changes with your level.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>A specific target.</strong> "Get better at guitar" guides nothing. "Play this passage at 100 beats per minute without a mistake" does.</li>
+  <li><strong>At the limit of your ability.</strong> Practice what you can't yet do well, a little beyond comfortable.</li>
+  <li><strong>Quick, precise feedback.</strong> Without knowing where you went wrong, you fix the error in place.</li>
+  <li><strong>Produce instead of consuming.</strong> Doing, recalling, solving, explaining. Watching and rereading are preparation, not practice.</li>
+  <li><strong>Space and vary.</strong> Distributed sessions and mixed tasks build what lasts.</li>
+  <li><strong>Distrust the feeling of ease.</strong> Fluency during the session proves nothing. The test is performance days later, without help.</li>
+  <li><strong>Consistency over a long time.</strong> Mastery is a function of years of quality practice, with enough rest to sustain it.</li>
+</ol>
+</section>
+
+<section id="alvo">
+<h2 id="s-03-escolher-e-definir-o-alvo"><span class="n">03</span>Choosing and defining the target</h2>
+<h3 id="s-escolher-o-que-aprender">Choosing what to learn</h3>
+<ul>
+  <li><strong>Usefulness:</strong> what does this skill unlock in your work or your life?</li>
+  <li><strong>Interest:</strong> would you practice this for months without an outside reward?</li>
+  <li><strong>Available feedback:</strong> is there a way to know whether you are improving?</li>
+  <li><strong>Rarity and combination:</strong> does it add to something you already know in an unusual way?</li>
+</ul>
+<p>One main skill at a time. Two at most, if they are of different kinds (one of the body and one of the mind).</p>
+<h3 id="s-definir-o-nivel-desejado">Defining the level you want</h3>
+<div class="rolar"><table>
+<tr><th>Level</th><th>Description</th><th>Example in a language</th></tr>
+<tr><td>Notion</td><td>Understands what it is about and does the basics with help</td><td>Ordering food and introducing yourself</td></tr>
+<tr><td>Functional</td><td>Handles real situations alone, with imperfections</td><td>Talking for an hour about everyday subjects</td></tr>
+<tr><td>Competent</td><td>Works with the skill; deals with the unexpected</td><td>Taking part in work meetings</td></tr>
+<tr><td>Advanced</td><td>Stands out among practitioners; teaches others</td><td>Writing and arguing with nuance</td></tr>
+<tr><td>Mastery</td><td>A reference; innovates</td><td>Translating literature</td></tr>
+</table></div>
+<p>Deciding the level beforehand avoids two errors: stopping too early in what matters and investing years in what only needed a notion.</p>
+<h3 id="s-meta-de-desempenho">Performance goal</h3>
+<p>Turn the target into something observable, with a condition and a criterion:</p>
+<div class="ex"><span class="rot">Formula</span>
+<p>By [date], I will be able to [do what], in [which conditions], with [which quality criterion].</p>
+<p class="meta">Example: "In 12 weeks, keep up 30 minutes of conversation in Spanish with a native speaker, without falling back on English, about my work."</p></div>
+<h3 id="s-projeto-como-ancora">A project as an anchor</h3>
+<p>A concrete project (a presentation, a piece, an app, an exam, a trip) gives direction, a deadline and a final test. Choose a project a little above your level and work backwards: what do I need to be able to do to deliver it?</p>
+</section>
+
+<section id="desmontar">
+<h2 id="s-04-desmontar-a-habilidade"><span class="n">04</span>Taking the skill apart</h2>
+<p>Every big skill is a set of smaller ones. Taking it apart lets you practice one part at a time, at the limit, with clear feedback.</p>
+<h3 id="s-como-desmontar">How to take it apart</h3>
+<ol>
+  <li><strong>Watch people who do it well.</strong> What does the person do, step by step? Where do beginners go wrong?</li>
+  <li><strong>List the sub-skills.</strong> Ten to twenty items, in three groups: concepts (what to understand), facts (what to know by heart) and procedures (what to be able to do).</li>
+  <li><strong>Find the ones that weigh the most.</strong> A few parts account for most of the result. In a language, the thousand most frequent words cover most of everyday speech.</li>
+  <li><strong>Order them by dependency.</strong> What needs to come first?</li>
+  <li><strong>Identify your current weak point.</strong> That is where practice begins.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>Skill</th><th>Some sub-skills</th></tr>
+<tr><td>Speaking a language</td><td>Sounds and pronunciation, frequent vocabulary, basic structures, listening comprehension, improvising in conversation</td></tr>
+<tr><td>Guitar</td><td>Posture, chord changes, right-hand rhythm, reading chord charts, playing with a metronome, playing and singing</td></tr>
+<tr><td>Programming in a new technology</td><td>Mental model of the platform, syntax, tools, debugging, testing, reading other people's code, design patterns</td></tr>
+<tr><td>Writing well</td><td>Clarity of thesis, structure, sentence, example, revision, fit to the reader</td></tr>
+<tr><td>Swimming</td><td>Body position, breathing, kick, stroke, coordination, turn</td></tr>
+</table></div>
+<h3 id="s-parte-e-todo">Part and whole</h3>
+<p>Practicing only the parts produces someone who does exercises and doesn't do the thing. Alternate: isolate the weak part, correct it, and put it back into the whole the same day. A practical proportion is two thirds of the time on parts and one third on the whole at first, reversing little by little.</p>
+</section>
+
+<section id="vinte">
+<h2 id="s-05-as-primeiras-vinte-horas"><span class="n">05</span>The first twenty hours</h2>
+<p>The beginning decides whether you go on. The goal is to get out of frustrating incompetence as quickly as possible and reach the point where practicing gives some pleasure.</p>
+<ol>
+  <li><strong>Gather three to five good sources</strong> and leaf through all of them before studying any. What repeats in all of them is the essential part.</li>
+  <li><strong>Build the map</strong> of sub-skills (section 04) on one page.</li>
+  <li><strong>Learn enough to correct yourself.</strong> Theory up to the point where you can practice and notice your own mistakes. After that, practice.</li>
+  <li><strong>Remove the barriers.</strong> Material at hand, environment ready, fixed time, phone away.</li>
+  <li><strong>Commit to twenty hours</strong> before judging whether you have a knack for it. Forty minutes a day for a month.</li>
+  <li><strong>Look for the first real result</strong> early: one whole simple song, a five-minute conversation, a program that runs.</li>
+</ol>
+<div class="nota"><strong>About the number.</strong> Twenty hours is a reference popularized by Josh Kaufman for going from zero to basic performance. It doesn't come from a controlled experiment; it works as a minimum commitment that gets you through the most discouraging phase.</div>
+<h3 id="s-erros-tipicos-do-comeco">Typical beginners' mistakes</h3>
+<ul>
+  <li>Spending weeks choosing material, an app or equipment.</li>
+  <li>Consuming videos and courses without practicing.</li>
+  <li>Starting with what is difficult and interesting, skipping the fundamentals.</li>
+  <li>Comparing yourself with people who have years of practice.</li>
+  <li>Fixing a bad habit in place for lack of feedback in the first hours. One or two lessons at the start save months.</li>
+</ul>
+</section>
+
+<section id="deliberada">
+<h2 id="s-06-pratica-deliberada"><span class="n">06</span>Deliberate practice</h2>
+<p>The term comes from psychologist Anders Ericsson. It describes the practice that actually produces improvement.</p>
+<h3 id="s-os-componentes">The components</h3>
+<ul>
+  <li><strong>A specific goal for the session</strong>, smaller than the overall goal.</li>
+  <li><strong>A task at the limit:</strong> you get it right part of the time, with effort.</li>
+  <li><strong>Full attention.</strong> Not shared with anything else.</li>
+  <li><strong>Immediate feedback</strong> on what went wrong.</li>
+  <li><strong>Repetition with adjustment:</strong> each attempt changes something based on the previous one.</li>
+  <li><strong>Preferably, guidance</strong> from someone who knows the way.</li>
+</ul>
+<h3 id="s-tres-zonas">Three zones</h3>
+<div class="rolar"><table>
+<tr><th>Zone</th><th>What it is like</th><th>Approximate success rate</th><th>Effect</th></tr>
+<tr><td>Comfort</td><td>Easy, pleasant, automatic</td><td>Close to 100%</td><td>Maintains; hardly improves</td></tr>
+<tr><td>Learning</td><td>Takes effort; frequent, correctable errors</td><td>Between 60% and 85%</td><td>Where improvement happens</td></tr>
+<tr><td>Panic</td><td>Constant error; you can't tell what failed</td><td>Below 50%</td><td>Frustrates and fixes errors in place</td></tr>
+</table></div>
+<p>The ranges are practical references of this guide. If you are getting everything right, make it harder: faster, without looking, with a restriction, in a new condition. If you are getting almost everything wrong, simplify: slower, a smaller part, with support.</p>
+<h3 id="s-anatomia-de-uma-sessao">Anatomy of a session</h3>
+<ol>
+  <li><strong>Review by recall (5 to 10 minutes):</strong> try to do or remember, without looking, what you practiced in the previous session.</li>
+  <li><strong>Main block (20 to 40 minutes):</strong> the weakest sub-skill, at the limit, with feedback on every attempt.</li>
+  <li><strong>A short break.</strong></li>
+  <li><strong>Variation block (15 to 25 minutes):</strong> the same sub-skill in a different context, or mixed with others.</li>
+  <li><strong>Test without help (5 to 10 minutes):</strong> perform the whole as if it were for real.</li>
+  <li><strong>Record (3 minutes):</strong> what improved, what got stuck, the target for the next session.</li>
+</ol>
+<h3 id="s-tecnicas-para-trabalhar-no-limite">Techniques for working at the limit</h3>
+<ul>
+  <li><strong>Slowly.</strong> Reduce the speed until you get it right; go up little by little. Fast and wrong trains the mistake.</li>
+  <li><strong>A short passage.</strong> Isolate the two bars, the sentence, the function, the movement that fails, and repeat only that.</li>
+  <li><strong>Restriction.</strong> Take away a resource: without looking, only with the weak hand, without autocomplete, without a translator.</li>
+  <li><strong>Exaggeration.</strong> Make the correction bigger than necessary so the body feels the difference.</li>
+  <li><strong>Imitation and comparison.</strong> Reproduce a model and compare side by side.</li>
+  <li><strong>Game conditions.</strong> Practice with a timer, an audience or a consequence, close to the real situation.</li>
+</ul>
+<h3 id="s-quanto-por-dia">How much a day</h3>
+<p>Deliberate practice is tiring. Ericsson's studies with elite musicians describe sessions of about an hour and a daily total rarely above four hours. For people with a job and a life, 45 to 90 minutes of real practice, on most days, is excellent. Thirty focused minutes beat two scattered hours.</p>
+<div class="nota"><strong>Naive, purposeful and deliberate practice.</strong> Playing your favorite songs is naive practice. Choosing a difficult passage and working on it attentively is purposeful practice. Doing that with methods established in the field and a teacher who corrects you is deliberate practice in Ericsson's strict sense. All three have their place; only the last two take you up a level.</div>
+</section>
+
+<section id="retorno">
+<h2 id="s-07-retorno-saber-o-que-corrigir"><span class="n">07</span>Feedback: knowing what to correct</h2>
+<p>Feedback is information about the distance between what you did and what you wanted to do. In the 2020 meta-analysis, the effect was larger for cognitive and motor skills and depended a lot on content: feedback with information about the task and about how to improve helps; praise and punishment help little.</p>
+<h3 id="s-fontes-da-mais-rapida-a-mais-rica">Sources, from the fastest to the richest</h3>
+<div class="rolar"><table>
+<tr><th>Source</th><th>Example</th><th>Strength</th><th>Limit</th></tr>
+<tr><td>The task itself</td><td>The program runs or not; the ball goes in or not</td><td>Immediate</td><td>Tells you that you got it wrong, not why</td></tr>
+<tr><td>Instrument</td><td>Metronome, timer, tuner, automated tests</td><td>Objective</td><td>Measures only what was set up</td></tr>
+<tr><td>Recording</td><td>Video of the movement, audio of your speech, the screen of the session</td><td>Shows what you don't notice while doing it</td><td>You need to know what to look for</td></tr>
+<tr><td>Answer key and model</td><td>Annotated solution, reference piece</td><td>Allows comparison</td><td>Depends on your ability to see the difference</td></tr>
+<tr><td>Peers</td><td>Code review, training partner</td><td>Cheap and frequent</td><td>Variable quality</td></tr>
+<tr><td>Teacher or coach</td><td>Lesson, mentoring</td><td>Diagnosis and the right next task</td><td>Cost and availability</td></tr>
+<tr><td>The real world</td><td>Client, audience, user, competition</td><td>It is what counts</td><td>Slow and noisy</td></tr>
+</table></div>
+<h3 id="s-o-que-faz-o-retorno-funcionar">What makes feedback work</h3>
+<ul>
+  <li><strong>Quick</strong> at first; with some delay once you can assess yourself.</li>
+  <li><strong>Specific:</strong> what, where and how to correct.</li>
+  <li><strong>About the task</strong>, not about you.</li>
+  <li><strong>One or two points at a time.</strong> Ten corrections at once are not absorbed.</li>
+  <li><strong>Followed by a new attempt</strong> right away.</li>
+</ul>
+<h3 id="s-aprender-a-se-avaliar">Learning to assess yourself</h3>
+<p>The final goal is not to depend on anyone. Before receiving the correction, say aloud what you think you got wrong. Then compare. Over time, your assessment gets closer to the teacher's, and that is what defines an advanced practitioner.</p>
+<h3 id="s-pedir-retorno">Asking for feedback</h3>
+<ul>
+  <li>A narrow question: "What weakens this presentation the most?" yields more than "What did you think?".</li>
+  <li>Ask one person a level above you, not ten.</li>
+  <li>Say thank you, don't defend yourself, and later show what changed.</li>
+</ul>
+<h3 id="s-diario-de-erros">Error journal</h3>
+<p>Write down each significant error: what it was, why it happened and the correction. Reread it before practicing. Errors repeat in a few patterns; naming them is half the solution.</p>
+</section>
+
+<section id="recuperar">
+<h2 id="s-08-testar-em-vez-de-rever"><span class="n">08</span>Testing instead of reviewing</h2>
+<p>Pulling information or a procedure out of memory strengthens it more than putting it in front of your eyes again. The 2013 review by Dunlosky and colleagues assessed ten study techniques and gave high utility to only two: practice testing and distributed practice. Highlighting, rereading and summarizing were rated low.</p>
+<h3 id="s-em-habilidades-isso-significa">In skills, this means</h3>
+<ul>
+  <li><strong>Close the material and do it.</strong> Try to solve before seeing the solution. Try to play before listening again. Try to write the code before looking it up.</li>
+  <li><strong>Blank page.</strong> After studying a topic, write everything you remember, without looking. Only then check what was missing.</li>
+  <li><strong>Questions of your own.</strong> As you read, turn each important idea into a question to answer later.</li>
+  <li><strong>First attempt of the day with no warm-up look.</strong> What comes out cold is what you really know.</li>
+  <li><strong>Try before learning.</strong> Risking an answer before the explanation, even a wrong one, prepares the mind for the right answer.</li>
+</ul>
+<h3 id="s-errar-no-teste-faz-parte">Getting it wrong is part of the test</h3>
+<p>An error followed by correction teaches. What doesn't teach is error without correction and looking up without an attempt.</p>
+<div class="ex"><span class="rot">Three-step rule</span>
+<p>1. Try without help. 2. Check and correct. 3. Try again without help, later the same day.</p></div>
+</section>
+
+<section id="espacar">
+<h2 id="s-09-espacar-e-intercalar"><span class="n">09</span>Spacing and interleaving</h2>
+<h3 id="s-espacar">Spacing</h3>
+<p>The same amount of practice yields more when distributed. Six thirty-minute sessions over the week beat three hours on Saturday. The gap allows some forgetting, and retrieving after forgetting a little is what consolidates.</p>
+<ul>
+  <li><strong>Frequency over duration.</strong> A little every day.</li>
+  <li><strong>Go back to the old.</strong> Reserve part of each session for something practiced in the previous week and month.</li>
+  <li><strong>Growing intervals:</strong> one day, three days, a week, two weeks, a month.</li>
+  <li><strong>Sleep between sessions</strong> takes part in consolidation, above all in motor skills.</li>
+</ul>
+<h3 id="s-intercalar">Interleaving</h3>
+<p>Instead of AAA BBB CCC, practice ABC BCA CAB. In the math study with 140 students, the difference was 72% against 38% in the test given two weeks later. A larger trial, in 2019, with 54 classes, repeated the result: 61% against 38% a month later.</p>
+<p><strong>Why it works:</strong> in real life, nobody tells you which technique to use. Practicing in blocks trains execution. Interleaving also trains choice: recognizing what type of problem this is and which tool it calls for.</p>
+<div class="rolar"><table>
+<tr><th>Area</th><th>In blocks</th><th>Interleaved</th></tr>
+<tr><td>Math</td><td>Twenty exercises of the same type</td><td>Mixed types, with no indication of the chapter</td></tr>
+<tr><td>Tennis</td><td>Fifty forehands in a row</td><td>Forehand, backhand, volley in unpredictable order</td></tr>
+<tr><td>Music</td><td>One piece for an hour</td><td>Three passages from different pieces in rotation</td></tr>
+<tr><td>Language</td><td>Only the past tense today</td><td>Sentences that require choosing the tense</td></tr>
+<tr><td>Programming</td><td>Ten loop exercises</td><td>Problems in which you have to decide the structure</td></tr>
+</table></div>
+<h3 id="s-quando-usar-bloco">When to use blocks</h3>
+<p>At first contact with something new, a few repetitions in sequence help form the movement or the idea. As soon as you can carry it out, start interleaving. Dunlosky's review rated interleaving as having moderate utility, because the evidence is stronger in math and some motor skills than in other areas.</p>
+<h3 id="s-variar-as-condicoes">Varying the conditions</h3>
+<p>Change the place, the time, the instrument, the partner, the speed. People who practice in only one condition learn the skill tied to that condition.</p>
+</section>
+
+<section id="dificuldade">
+<h2 id="s-10-dificuldade-desejavel-e-ilusao-de-fluencia"><span class="n">10</span>Desirable difficulty and the illusion of fluency</h2>
+<p>Psychologist Robert Bjork gave the name desirable difficulties to the conditions that make practice slower and more laborious and, for that very reason, improve retention and transfer: self-testing, spacing, interleaving, varying, generating the answer before seeing it.</p>
+<h3 id="s-por-que-quase-ninguem-faz">Why hardly anyone does it</h3>
+<p>Because it looks as if it isn't working. Rereading gives a feeling of mastery: the text becomes familiar. Repeating in blocks gives a feeling of progress: the tenth attempt comes out better than the first. These are illusions of fluency. In the Harvard experiment, the same class, with the same content, learned more in the active lesson and rated its own learning lower. In Roediger and Karpicke's study, those who reread the most were the ones most confident they would remember.</p>
+<h3 id="s-sinais-de-ilusao">Signs of illusion</h3>
+<ul>
+  <li>"It makes sense when I see it, but I can't do it on my own."</li>
+  <li>Recognizing the right answer without being able to produce it.</li>
+  <li>Getting it right with the material open.</li>
+  <li>Following along with a whole tutorial and freezing in front of a blank screen.</li>
+  <li>Sessions that are always pleasant and error-free.</li>
+</ul>
+<h3 id="s-antidoto">Antidote</h3>
+<p>A single question at the end of each session: <strong>what can I do now, without help, that I couldn't before?</strong> And a cold test, days later.</p>
+<h3 id="s-nem-toda-dificuldade-e-desejavel">Not every difficulty is desirable</h3>
+<p>A desirable one requires the process you want to strengthen, and you can overcome it with effort. Confusing material, noise, tiredness and tasks far above your level are just obstacles.</p>
+<h3 id="s-o-efeito-do-principiante-confiante">The confident beginner effect</h3>
+<p>People who know little tend to overestimate what they know, because they lack precisely the criteria for assessing it. The description is by Kruger and Dunning. The remedy is the same: external measures and comparison with models.</p>
+</section>
+
+<section id="entender">
+<h2 id="s-11-entender-explicar-comparar-ensinar"><span class="n">11</span>Understanding: explaining, comparing, teaching</h2>
+<p>Procedure without understanding breaks at the first new case. These techniques build understanding.</p>
+<ul>
+  <li><strong>Self-explanation.</strong> At each step of an example, say why it is done and what would happen if it were different.</li>
+  <li><strong>Interrogation.</strong> "Why is this true?", "How does this connect with what I already know?". Both techniques were rated as having moderate utility in Dunlosky's review.</li>
+  <li><strong>Explaining in simple language.</strong> Choose a concept and explain it as if to a layperson, without jargon. Where you get stuck or fall back on memorized terms, there is the gap. Return to the source for that point only.</li>
+  <li><strong>Teaching.</strong> Preparing to teach and actually teaching organize knowledge. Give a lesson to a colleague, write a text, record a video.</li>
+  <li><strong>Worked examples, then problems.</strong> At first, study annotated solutions. Next, cover parts of the solution and complete them. Finally, solve from scratch.</li>
+  <li><strong>Comparing cases.</strong> Two examples side by side reveal the common principle better than one alone.</li>
+  <li><strong>Concrete examples and counterexamples.</strong> For each abstract idea, a real case and a case in which it doesn't apply.</li>
+  <li><strong>Drawing.</strong> Your own diagrams, maps and sketches force you to make relationships explicit.</li>
+  <li><strong>Principles first.</strong> Ask what basic idea the rules derive from. A few well-understood principles replace dozens of memorized rules.</li>
+</ul>
+</section>
+
+<section id="motoras">
+<h2 id="s-12-habilidades-do-corpo"><span class="n">12</span>Skills of the body</h2>
+<p>Sport, instrument, dance, drawing, typing, surgery, handicrafts.</p>
+<ul>
+  <li><strong>Focus on the effect, not on the body.</strong> Instructions that direct attention to the result of the movement ("push the floor away", "send the ball over the net") usually work better than those that direct it to the body ("extend your knee"). A 2021 meta-analysis found a moderate advantage for external focus in retention and transfer. A later reanalysis attributes part of the effect to publication bias, so treat it as a good bet, not as a law.</li>
+  <li><strong>Slow and correct before fast.</strong> Speed comes from accuracy.</li>
+  <li><strong>Chunks and chaining.</strong> Learn the passage, then its link with the next one.</li>
+  <li><strong>Variation.</strong> Different distances, targets, rhythms and surfaces produce an adaptable skill.</li>
+  <li><strong>Video.</strong> Film yourself and compare with a model, in slow motion. What you feel you do and what you do are different things.</li>
+  <li><strong>Gradually less frequent feedback.</strong> At first, on every attempt. Later, on every set, so you learn to feel the error.</li>
+  <li><strong>Mental practice.</strong> Imagining the execution in detail complements physical practice, above all in periods of injury or travel.</li>
+  <li><strong>Sleep.</strong> Part of motor consolidation happens during sleep. Practicing and sleeping well yields more than practicing twice as much on little sleep.</li>
+  <li><strong>Short, frequent sessions.</strong> Quality drops with fatigue, and practicing tired fixes the wrong movement in place.</li>
+</ul>
+<h3 id="s-desaprender-um-movimento">Unlearning a movement</h3>
+<p>Correcting an old motor habit is harder than learning from scratch. Go back to a simple, slow version, exaggerate the correction, practice in a context different from the usual one and accept a few weeks of getting worse.</p>
+</section>
+
+<section id="cognitivas">
+<h2 id="s-13-habilidades-de-conhecimento-e-de-oficio"><span class="n">13</span>Skills of knowledge and craft</h2>
+<p>Programming, writing, analysis, a language, a technical field.</p>
+<h3 id="s-o-ciclo">The cycle</h3>
+<ol>
+  <li><strong>A minimum mental model.</strong> An overview of the terrain: the pieces and how they connect.</li>
+  <li><strong>A small real problem.</strong> Something you want to solve.</li>
+  <li><strong>Try before looking things up.</strong></li>
+  <li><strong>Look up what is needed</strong> and go back to trying.</li>
+  <li><strong>Redo it from scratch</strong>, without looking, the next day.</li>
+  <li><strong>Explain</strong> what you did and why.</li>
+  <li><strong>Make the problem bigger.</strong></li>
+</ol>
+<h3 id="s-aprender-uma-tecnologia">Learning a technology</h3>
+<ul>
+  <li><strong>A project of your own from the first week.</strong> Small, useful to you, one that forces the central parts.</li>
+  <li><strong>Get out of the tutorial.</strong> After each section you follow, close it and rebuild it alone, changing something.</li>
+  <li><strong>Read good code.</strong> Libraries and reference projects show the community's patterns. Predict what a function does before reading it.</li>
+  <li><strong>Debug as an exercise.</strong> Form a hypothesis before touching anything. The error is the best lesson about the mental model you had.</li>
+  <li><strong>Official documentation first.</strong> It is the source that doesn't age.</li>
+  <li><strong>Reimplement.</strong> Writing a simple version of something you use reveals how it works.</li>
+  <li><strong>Review by someone better.</strong> The most valuable feedback in the craft.</li>
+  <li><strong>Technical journal.</strong> What I learned today, in three lines, and one open question.</li>
+</ul>
+<h3 id="s-aprender-um-idioma">Learning a language</h3>
+<ul>
+  <li><strong>Plenty of comprehensible exposure:</strong> listening to and reading material a little above your level, every day.</li>
+  <li><strong>Speak early</strong>, with correction. A partner or teacher twice a week.</li>
+  <li><strong>Vocabulary by frequency</strong> and in sentences, with spaced repetition.</li>
+  <li><strong>Pronunciation at the start.</strong> Imitate short recordings, record yourself and compare.</li>
+  <li><strong>Produce:</strong> write a paragraph a day and ask for correction.</li>
+</ul>
+<h3 id="s-aprender-a-escrever-analisar-projetar">Learning to write, analyze, design</h3>
+<p>In these areas, feedback is slow and subjective. Create it: rewrite a good text from memory and compare; make written predictions and check them later; solve old cases before reading the solution adopted; ask for a review with a specific question.</p>
+<h3 id="s-leitura-que-vira-habilidade">Reading that becomes skill</h3>
+<ul>
+  <li>Before: what do I want to be able to do with this?</li>
+  <li>During: questions in the margin instead of highlighting.</li>
+  <li>After: a blank page and one application within 48 hours.</li>
+</ul>
+</section>
+
+<section id="mestres">
+<h2 id="s-14-professores-mentores-e-modelos"><span class="n">14</span>Teachers, mentors and models</h2>
+<p>A good teacher does three things you can't do alone: sees the error you don't see, chooses the next task at the right size and shows the quality standard of the next level.</p>
+<h3 id="s-quando-vale-mais-a-pena">When it is most worthwhile</h3>
+<ul>
+  <li><strong>At the beginning</strong>, so as not to fix bad basic habits in place.</li>
+  <li><strong>On plateaus</strong>, for a diagnosis.</li>
+  <li><strong>In motor and performance skills</strong>, where you can't see yourself.</li>
+</ul>
+<h3 id="s-como-escolher">How to choose</h3>
+<ul>
+  <li>Watches you doing it and corrects specific points.</li>
+  <li>Sets tasks for the time between meetings.</li>
+  <li>Has students who have progressed.</li>
+  <li>Explains the why.</li>
+  <li>Being an excellent practitioner doesn't guarantee being a good teacher.</li>
+</ul>
+<h3 id="s-como-aproveitar">How to make the most of it</h3>
+<ul>
+  <li>Arrive with questions and material: a recording, a piece of code, a text.</li>
+  <li>Ask to watch the teacher do it and to hear them think aloud.</li>
+  <li>Leave with a concrete task and practice before the next meeting.</li>
+  <li>A few lessons with a lot of practice in between yield more than many lessons without practice.</li>
+</ul>
+<h3 id="s-sem-professor">Without a teacher</h3>
+<ul>
+  <li><strong>Models:</strong> study in depth the work of three excellent people. Copy, compare and discover the decisions.</li>
+  <li><strong>Peers:</strong> a study group or training partner with a weekly meeting.</li>
+  <li><strong>Community:</strong> forums and groups where you can show your work and receive criticism.</li>
+  <li><strong>Recording and answer key</strong> as a substitute teacher.</li>
+  <li><strong>Occasional mentoring:</strong> one hour a month with someone further ahead, with prepared questions.</li>
+</ul>
+<h3 id="s-ambiente">Environment</h3>
+<p>Being close to better people raises your standard of what is "good". Look for the group in which you are among the weakest and in which there is room to practice.</p>
+</section>
+
+<section id="platos">
+<h2 id="s-15-platos"><span class="n">15</span>Plateaus</h2>
+<p>Everyone gets stuck. The plateau is rarely a limit; it is almost always the point at which the skill became automatic and practice turned into repetition.</p>
+<h3 id="s-diagnostico">Diagnosis</h3>
+<div class="rolar"><table>
+<tr><th>Cause</th><th>Sign</th><th>Way out</th></tr>
+<tr><td>Comfortable automaticity</td><td>Pleasant, error-free sessions</td><td>Make it harder: speed, restriction, new material</td></tr>
+<tr><td>An untreated weak point</td><td>The error is always in the same place</td><td>Isolate the sub-skill and work only on it</td></tr>
+<tr><td>Lack of feedback</td><td>You don't know what is wrong</td><td>Recording, a teacher, a new measure</td></tr>
+<tr><td>Exhausted method</td><td>What worked at first no longer yields</td><td>Change the method: another teacher, another type of task</td></tr>
+<tr><td>A limiting basic technique</td><td>You hit a ceiling of speed or quality</td><td>Rebuild the foundation, accepting that it gets worse first</td></tr>
+<tr><td>Fatigue</td><td>Falling performance, little desire</td><td>A light week, sleep, then resume</td></tr>
+<tr><td>Vague goal</td><td>There is no way to say whether you improved</td><td>A new performance goal with a measure</td></tr>
+</table></div>
+<h3 id="s-protocolo-de-quebra">Breaking protocol</h3>
+<ol>
+  <li>Film or record a complete performance.</li>
+  <li>Mark the three weakest points.</li>
+  <li>Choose one and create an exercise that isolates it.</li>
+  <li>Ten short sessions on that point alone, with a measure.</li>
+  <li>Put it back into the whole and record again.</li>
+</ol>
+<h3 id="s-o-vale-da-troca-de-tecnica">The valley of changing technique</h3>
+<p>When you adopt a better technique, performance drops for a while, because the old automatic habit was efficient within its limit. Knowing this beforehand keeps you from returning to the old habit at the first dip.</p>
+<h3 id="s-plato-de-quem-ja-e-bom">A plateau when you are already good</h3>
+<p>At high levels, gains are small and expensive. It is worth asking whether the next step pays off, or whether the best use of your time is a neighboring skill that combines with this one.</p>
+</section>
+
+<section id="energia">
+<h2 id="s-16-esforco-descanso-e-motivacao"><span class="n">16</span>Effort, rest and motivation</h2>
+<ul>
+  <li><strong>Prime time.</strong> The hardest practice in the part of the day when your mind is at its best.</li>
+  <li><strong>Blocks of 25 to 50 minutes</strong> with real breaks: getting up, walking, looking into the distance. No screens.</li>
+  <li><strong>Sleep and exercise</strong> are part of the method. What was practiced consolidates during sleep.</li>
+  <li><strong>Light days.</strong> One or two a week with easy review or just having fun with the skill.</li>
+  <li><strong>Play.</strong> Set aside part of the time to use the skill for pleasure: playing what you like, chatting, building something useless. It is what keeps the desire alive for years.</li>
+</ul>
+<h3 id="s-motivacao-que-dura">Motivation that lasts</h3>
+<ul>
+  <li><strong>Visible progress.</strong> A chart, a monthly recording, a list of what you can already do. Compare yourself with who you were three months ago.</li>
+  <li><strong>Streak.</strong> Mark the days you practiced; on a bad day, five minutes count.</li>
+  <li><strong>External commitment.</strong> A scheduled lesson, a performance with a date, a partner waiting.</li>
+  <li><strong>Meaning.</strong> Knowing what the skill is for in your life.</li>
+  <li><strong>Community.</strong> People who practice the same thing make the effort normal.</li>
+</ul>
+<h3 id="s-frustracao">Frustration</h3>
+<p>Feeling incompetent is the normal state of someone practicing at the limit. Treat frustration as information about the difficulty of the task: if it is too much, go down a step; if it is tolerable, it is the sign that the session is in the right place.</p>
+<h3 id="s-mentalidade-de-crescimento-sem-exagero">Growth mindset, without exaggeration</h3>
+<p>Believing that ability develops is more useful than believing it is fixed. But mindset interventions have a small effect on performance: a 2018 meta-analysis with 43 studies and 57,000 students found an average effect of 0.08, larger in low-income or at-risk students. Belief helps you start and persist; the method does the work.</p>
+<h3 id="s-aptidao">Aptitude</h3>
+<p>People differ in how fast they learn different things. That doesn't decide whether you can become good, but how long it takes and how far it is reasonable to aim. Twenty hours of well-done practice give an honest reading of your inclination.</p>
+</section>
+
+<section id="amplitude">
+<h2 id="s-17-amplitude-transferencia-e-combinacao"><span class="n">17</span>Breadth, transfer and combination</h2>
+<h3 id="s-especializar-cedo-ou-explorar">Specialize early or explore</h3>
+<p>A meta-analysis with 6,096 athletes, 772 of them world-class, showed that adult champions practiced more different sports in childhood and adolescence, started their main sport later and progressed more slowly at first than national-level athletes. The best juniors had the opposite profile. The authors point out a parallel with Nobel laureates. The data comes from elite sport and is correlational, but it suggests that a period of exploration has value and that fast early progress doesn't predict the ceiling.</p>
+<h3 id="s-transferencia">Transfer</h3>
+<ul>
+  <li><strong>Near transfer is reliable:</strong> learning Spanish helps with Italian; one programming language helps with the second.</li>
+  <li><strong>Far transfer is rare:</strong> chess doesn't improve math; "brain training" games improve performance in the games themselves.</li>
+  <li><strong>What transfers is principles</strong> understood explicitly, and methods of learning. When you finish a project, write: what is the general principle here?</li>
+</ul>
+<h3 id="s-combinar-habilidades">Combining skills</h3>
+<p>Being the best in the world at one thing is unlikely. Being very good at two or three that rarely go together is accessible and valuable: programming with a business domain, technique with communication, statistics with writing. Choose the second skill thinking about what it multiplies in the first.</p>
+<h3 id="s-perfil-em-t">T-shaped profile</h3>
+<p>One area of real depth and functional notions in several neighboring ones. Depth gives substance; breadth lets you talk to other specialists and see solutions coming from outside.</p>
+<h3 id="s-aprender-a-aprender">Learning to learn</h3>
+<p>The skill that transfers the most is the method itself. With each new acquisition, you take apart, practice and correct yourself faster. Keep a record of what worked.</p>
+</section>
+
+<section id="ia">
+<h2 id="s-18-inteligencia-artificial-como-tutor"><span class="n">18</span>Artificial intelligence as a tutor</h2>
+<p>AI assistants can give anyone part of what a tutor offers: tailored explanation, exercises at the right level and immediate correction. They can also remove exactly the effort that produces learning. The difference is in how you use them.</p>
+<h3 id="s-usos-que-ensinam">Uses that teach</h3>
+<ul>
+  <li><strong>Ask for questions, not answers:</strong> "Ask me ten questions of increasing difficulty on this subject and correct my answers".</li>
+  <li><strong>Try first:</strong> write your solution and ask for criticism.</li>
+  <li><strong>Ask for gradual hints</strong> instead of the complete solution.</li>
+  <li><strong>You explain:</strong> "I'm going to explain this concept; point out errors and gaps".</li>
+  <li><strong>Generate varied practice:</strong> interleaved exercises, cases, conversation simulations in another language.</li>
+  <li><strong>Ask for the map:</strong> the sub-skills of an area and the suggested order, to be checked later against sources in the field.</li>
+  <li><strong>Review:</strong> ask for the three weakest points of a text or piece of code, and rewrite it yourself.</li>
+</ul>
+<h3 id="s-usos-que-impedem">Uses that prevent learning</h3>
+<ul>
+  <li>Asking for the solution before trying.</li>
+  <li>Copying code or text you wouldn't be able to rewrite.</li>
+  <li>Reading fluent explanations and mistaking their clarity for your own understanding.</li>
+</ul>
+<h3 id="s-cuidados">Precautions</h3>
+<ul>
+  <li>Assistants make mistakes with confidence. Check facts in a primary source and test what can be tested.</li>
+  <li>Keep up the cold test: without the tool, what can you do?</li>
+  <li>For work, using the tool to produce is legitimate. For learning, the rule is different: the effort is the point.</li>
+</ul>
+</section>
+
+<section id="exercicios">
+<h2 id="s-19-exercicios"><span class="n">19</span>Exercises</h2>
+<p>Apply them to a skill you want to develop now. The goals are practical references of this guide.</p>
+<div class="ex"><span class="rot">Exercise 1 · The performance goal</span>
+<p>Write the target with the formula in section 03: date, what to do, conditions, criterion.</p>
+<p class="meta">Goal: a sentence an outside observer could verify.</p></div>
+<div class="ex"><span class="rot">Exercise 2 · The map</span>
+<p>List ten to twenty sub-skills, mark the three that weigh the most and your weakest one.</p>
+<p class="meta">Goal: a one-page map, reviewed by someone who masters the area, if possible.</p></div>
+<div class="ex"><span class="rot">Exercise 3 · Baseline</span>
+<p>Film or record a complete performance today, without preparation.</p>
+<p class="meta">Goal: a dated record to compare with in six weeks.</p></div>
+<div class="ex"><span class="rot">Exercise 4 · First deliberate session</span>
+<p>Use the script in section 06, with this manual's session tool.</p>
+<p class="meta">Goal: one session with a goal, a measure and a record. Then five in the week.</p></div>
+<div class="ex"><span class="rot">Exercise 5 · Close the material</span>
+<p>In every study session, try to solve or perform before looking things up, and finish with a blank page.</p>
+<p class="meta">Goal: seven days without rereading anything before trying to recall it.</p></div>
+<div class="ex"><span class="rot">Exercise 6 · Slowly</span>
+<p>Take the passage you always get wrong and perform it at half speed until you get it right five times in a row. Go up 10% at a time.</p>
+<p class="meta">Goal: original speed with five in a row.</p></div>
+<div class="ex"><span class="rot">Exercise 7 · Interleaved week</span>
+<p>Build the week with three sub-skills in rotation, using the schedule tool.</p>
+<p class="meta">Goal: no session with more than one block in a row of the same sub-skill.</p></div>
+<div class="ex"><span class="rot">Exercise 8 · Record and compare</span>
+<p>Record a performance, say what you think you got wrong and only then compare with a model or ask for feedback.</p>
+<p class="meta">Goal: one recording a week and an error journal with at least ten entries in a month.</p></div>
+<div class="ex"><span class="rot">Exercise 9 · Outside feedback</span>
+<p>Show your work to someone a level above you, with a narrow question.</p>
+<p class="meta">Goal: one piece of feedback every two weeks and one concrete change from each.</p></div>
+<div class="ex"><span class="rot">Exercise 10 · Explain it to a layperson</span>
+<p>Explain in writing, in simple language, the central concept of what you are learning.</p>
+<p class="meta">Goal: one page without jargon, read and understood by an outsider.</p></div>
+<div class="ex"><span class="rot">Exercise 11 · Game conditions</span>
+<p>Perform for real: a presentation to friends, a conversation with a native speaker, a timed exam, a public delivery.</p>
+<p class="meta">Goal: one real performance a month.</p></div>
+<div class="ex"><span class="rot">Exercise 12 · One hundred recorded hours</span>
+<p>Accumulate one hundred hours of deliberate practice with a session record and record the baseline again.</p>
+<p class="meta">Goal: one hundred hours and a side-by-side comparison with the record from exercise 3.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-20-tres-ferramentas-interativas"><span class="n">20</span>Three interactive tools</h2>
+<p>Everything is calculated on your device; nothing is sent or stored.</p>
+<h3 id="s-roteiro-de-sessao">Session script</h3>
+<p>Fill it in and get a deliberate practice session divided into blocks.</p>
+<div class="treino">
+  <div class="linha"><label for="s-hab">Skill<input id="s-hab" type="text" maxlength="60" placeholder="Guitar"></label></div>
+  <div class="linha"><label for="s-sub">Today's sub-skill (the weakest)<input id="s-sub" type="text" maxlength="80" placeholder="Changing between the G and C chords"></label></div>
+  <div class="linha"><label for="s-med">How to know it worked (measure)<input id="s-med" type="text" maxlength="100" placeholder="20 clean changes in 1 minute with the metronome at 60"></label></div>
+  <div class="linha"><label for="s-ret">Where the feedback comes from<select id="s-ret"><option value="">Choose</option><option value="the task itself (it works or it doesn't)">The task itself</option><option value="a measuring instrument">Instrument: metronome, timer, tests</option><option value="a recording compared with a model">Recording and model</option><option value="an answer key or annotated solution">Answer key</option><option value="a teacher or colleague">Teacher or colleague</option></select></label></div>
+  <div class="linha"><label for="s-min">Minutes available<input id="s-min" type="number" inputmode="numeric" min="15" max="180" placeholder="45"></label></div>
+  <div class="linha"><button id="s-gerar" type="button">Generate script</button></div>
+  <div id="s-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-horas-e-marcos">Hours and milestones</h3>
+<p>Estimates when you will reach milestones of hours of real practice.</p>
+<div class="treino">
+  <div class="linha"><label for="h-sem">Hours of deliberate practice a week<input id="h-sem" type="number" inputmode="decimal" min="0.5" max="60" step="0.5" placeholder="5"></label></div>
+  <div class="linha"><label for="h-tem">Hours already accumulated (optional)<input id="h-tem" type="number" inputmode="numeric" min="0" max="50000" placeholder="0"></label></div>
+  <div class="linha"><button id="h-calc" type="button">Calculate</button></div>
+  <div id="h-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-agenda-intercalada">Interleaved schedule</h3>
+<p>Enter two to six sub-skills separated by commas. The tool distributes the blocks in rotation.</p>
+<div class="treino">
+  <div class="linha"><label for="i-lista">Sub-skills<textarea id="i-lista" class="txt" rows="2" maxlength="300" placeholder="Scales, chord changes, rhythm, new piece"></textarea></label></div>
+  <div class="linha"><label for="i-ses">Sessions a week<input id="i-ses" type="number" inputmode="numeric" min="1" max="7" placeholder="5"></label></div>
+  <div class="linha"><label for="i-blo">Blocks per session<input id="i-blo" type="number" inputmode="numeric" min="2" max="6" placeholder="3"></label></div>
+  <div class="linha"><label for="i-min">Minutes per block<input id="i-min" type="number" inputmode="numeric" min="5" max="60" placeholder="15"></label></div>
+  <div class="linha"><button id="i-gerar" type="button">Build schedule</button></div>
+  <div id="i-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-21-plano-de-6-semanas"><span class="n">21</span>6-week plan</h2>
+<p>For a new skill or to unlock one that is stuck. From 30 to 60 minutes a day, five or six days a week.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>Focus</th><th>Practice</th><th>Deliverable</th></tr>
+<tr><td>1</td><td>Target and map</td><td>Exercises 1, 2 and 3; gather sources; set a fixed time</td><td>Performance goal, map and recorded baseline</td></tr>
+<tr><td>2</td><td>Fundamentals</td><td>Exercise 4 daily on the most important sub-skill; an initial lesson or feedback</td><td>Five recorded sessions; a small first real result</td></tr>
+<tr><td>3</td><td>Producing</td><td>Exercises 5 and 6; error journal</td><td>A week without rereading before trying; the difficult passage at the right speed</td></tr>
+<tr><td>4</td><td>Spacing and mixing</td><td>Exercise 7; review the content of weeks 2 and 3 in each session</td><td>Interleaved schedule completed</td></tr>
+<tr><td>5</td><td>Feedback</td><td>Exercises 8, 9 and 10</td><td>One recording analyzed, one piece of outside feedback, one written explanation</td></tr>
+<tr><td>6</td><td>For real</td><td>Exercise 11; record the baseline again; review the map</td><td>One real performance; comparison with week 1; next target defined</td></tr>
+</table></div>
+<p><strong>Afterwards:</strong> six-week cycles, each with a weak point as its theme, a measure and a real performance at the end.</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Choose a single skill.</li><li>Write the goal with a date, a task and a criterion.</li><li>List ten to twenty parts of it and mark the three that weigh the most.</li><li>Record or write down where I am today.</li><li>Practice one part, at the limit, for twenty minutes on five days.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-22-niveis"><span class="n">22</span>Levels</h2>
+<p>They describe the quality of your method of learning, not your level in a specific skill. Practical references of this guide.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>How you learn</th><th>Next step</th></tr>
+<tr><td>0 · Consumer</td><td>Watches, reads, collects courses; practices little; starts and gives up</td><td>One skill, twenty hours, a fixed time</td></tr>
+<tr><td>1 · Repeater</td><td>Practices regularly, but what they already know, in the same way</td><td>Performance goal; work on the weak point</td></tr>
+<tr><td>2 · Purposeful practitioner</td><td>Sessions with a goal and a measure; tries before looking things up; keeps a record</td><td>Outside feedback; interleaving; recording</td></tr>
+<tr><td>3 · Deliberate practitioner</td><td>A map of sub-skills; a teacher or peers; an error journal; breaks plateaus with a method</td><td>Frequent real performances; teaching</td></tr>
+<tr><td>4 · Outstanding</td><td>Assesses themselves accurately; designs their own exercises; sustains years of practice with pleasure; combines skills in a rare way; trains others</td><td>Contributing to the field; a new domain</td></tr>
+</table></div>
+<div class="nota"><strong>What sets level 4 apart.</strong> The ability to correct yourself and the patience to spend years in productive discomfort. Talent helps with speed; the method is what most people lack.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-23-situacoes-reais"><span class="n">23</span>Real situations</h2>
+<h3 id="s-tenho-so-vinte-minutos-por-dia">I only have twenty minutes a day</h3>
+<p>One sub-skill, one block at the limit, a quick test, one line of record. Twenty minutes a day add up to more than a hundred hours in a year, enough to go from zero to functional in many things.</p>
+<h3 id="s-preciso-aprender-uma-tecnologia-para-o-trabalh">I need to learn a technology for work in a month</h3>
+<p>Days 1 and 2: overview and map. From day 3 on: a small project similar to what the job requires, trying before looking things up, with a review by an experienced colleague once a week. Save the fine theory for when the project calls for it.</p>
+<h3 id="s-fiz-varios-cursos-e-nao-sei-fazer-nada-sozinho">I took several courses and can't do anything on my own</h3>
+<p>Illusion of fluency. Stop consuming. Choose a project, close the tutorials and build, looking things up only when you get stuck. Redo it from scratch the next day.</p>
+<h3 id="s-estudo-ha-anos-e-nao-saio-do-intermediario">I've been studying for years and I'm stuck at intermediate</h3>
+<p>A plateau from automaticity. Record yourself, find the three weak points, hire a few lessons for a diagnosis, change the type of task and set a real performance with a date.</p>
+<h3 id="s-vou-fazer-uma-prova-ou-certificacao">I'm going to take an exam or certification</h3>
+<p>Practice questions and mock exams from day one, instead of finishing the theory first. Errors in the journal. Spaced review. Timed mock exams under exam conditions in the last weeks.</p>
+<h3 id="s-comecei-tarde-ainda-da">I started late. Is there still time?</h3>
+<p>For almost everything outside elite sport and some artistic careers, yes. Adults learn some things more slowly (accent, for example) and others faster, thanks to method, discipline and prior knowledge. The ceiling may be different; the path to competence is open.</p>
+<h3 id="s-quero-ensinar-meu-filho">I want to teach my child</h3>
+<p>Variety before specialization, play alongside instruction, tasks at the right level, praise for the process and for specific effort, and no comparing with other children. Slow early progress doesn't predict the adult result.</p>
+<h3 id="s-travo-na-hora-de-me-apresentar">I freeze when it's time to perform</h3>
+<p>Performance under pressure is a separate skill. Practice in game conditions with increasing frequency: recording yourself, for one person, for a small group. Make the start of the performance automatic and direct your attention to the effect, not to yourself.</p>
+<h3 id="s-nao-sei-se-continuo-ou-desisto">I don't know whether to go on or quit</h3>
+<p>Quitting in the middle of a bad day is emotion. Decide on set dates: at the end of twenty hours and at the end of each six-week cycle. Ask whether you still want the target and whether the method was really applied. Dropping a skill to invest in another that suits you better is a legitimate decision.</p>
+<h3 id="s-quero-manter-varias-habilidades-sem-perder-nen">I want to keep several skills without losing any</h3>
+<p>Maintaining costs much less than acquiring. One short session a week, with a test, holds on to most of it. Focus the effort to improve on one at a time.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-24-erros-e-mitos"><span class="n">24</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Mistake or myth</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>"Ten thousand hours make a master"</td><td>Hours explain part of it; quality of practice, starting age, aptitude and instruction also count</td><td>Count hours of deliberate practice and measure results</td></tr>
+<tr><td>"Practice makes perfect"</td><td>Practice fixes in place whatever is practiced, mistakes included</td><td>Practice slowly, with feedback</td></tr>
+<tr><td>"Everyone has their own learning style"</td><td>A 2008 review found no basis for teaching according to the stated style</td><td>Choose the format by the content, not by preference</td></tr>
+<tr><td>Rereading and highlighting</td><td>Familiarity without ability</td><td>Close the material and produce</td></tr>
+<tr><td>Practicing what you already know</td><td>Pleasant and with no gain</td><td>Start with the weak point</td></tr>
+<tr><td>A weekend marathon</td><td>It yields less than the same time spread out</td><td>A little every day</td></tr>
+<tr><td>One type of exercise at a time, always</td><td>Good performance in the session, weak retention</td><td>Interleave after first contact</td></tr>
+<tr><td>Rating the session by how fluent it was</td><td>Fluency and learning go separate ways</td><td>Test yourself cold days later</td></tr>
+<tr><td>"I don't have a knack for it"</td><td>A judgment made before the first twenty hours</td><td>Complete the twenty hours with a method</td></tr>
+<tr><td>"Only talent explains the best" or "only effort does"</td><td>Both extremes are wrong</td><td>Do your part and aim at a reasonable target</td></tr>
+<tr><td>Changing methods every week</td><td>None has time to work</td><td>Six-week cycles</td></tr>
+<tr><td>Learning alone out of pride</td><td>Bad basic habits and long plateaus</td><td>Outside feedback early</td></tr>
+<tr><td>Too many skills at once</td><td>None gets past the beginning</td><td>One main skill per cycle</td></tr>
+<tr><td>Letting AI do it</td><td>The work gets done and the skill doesn't</td><td>Try first; ask for hints and criticism</td></tr>
+<tr><td>"Brain training makes you smarter"</td><td>It improves the game you train, with little transfer</td><td>Practice the skill you want</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-25-protocolo-de-bolso"><span class="n">25</span>Pocket protocol</h2>
+<h3 id="s-antes-de-comecar-uma-habilidade">Before starting a skill</h3>
+<ol>
+  <li>A performance goal with a date.</li>
+  <li>A map of sub-skills; the three that weigh the most.</li>
+  <li>A baseline on record.</li>
+  <li>A defined source of feedback.</li>
+  <li>A fixed time and twenty hours committed.</li>
+</ol>
+<h3 id="s-em-cada-sessao">In every session</h3>
+<ol>
+  <li>What is today's weak point and how will I measure it?</li>
+  <li>Try cold what I practiced last time.</li>
+  <li>A block at the limit, slowly, with feedback.</li>
+  <li>Vary or mix.</li>
+  <li>A test without help.</li>
+  <li>Three lines of record.</li>
+</ol>
+<h3 id="s-a-pergunta-de-controle">The control question</h3>
+<p>What can I do now, without help, that I couldn't before?</p>
+<h3 id="s-a-cada-seis-semanas">Every six weeks</h3>
+<ul>
+  <li>Record again and compare.</li>
+  <li>One real performance.</li>
+  <li>A new weak point as the theme.</li>
+  <li>Continue, adjust or change the target.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">One sentence to remember</h3>
+<p>Practice what you can't do yet, slowly, with feedback, a little every day, and test yourself cold.</p>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which study techniques were rated high in the 2013 review?","o":["Self-testing and spacing practice","Highlighting and making summaries","Rereading and listening again"],"r":"Highlighting, rereading and summarizing were rated low.","i":"#recuperar"},{"p":"Your training has been pleasant and error-free for weeks. What does that indicate?","o":["Practice has turned into repetition; it is time to make it harder","You have reached your natural limit","The method is perfect; change nothing"],"r":"Comfortable automaticity is the most common cause of a plateau.","i":"#platos"},{"p":"Which feedback helps the most?","o":["“Bar 3 is late; play only that one, more slowly”","“Congratulations, you have a lot of talent”","“It was bad, you need to try harder”"],"r":"Information about the task and about how to improve works. Praise and punishment help little.","i":"#retorno"},{"p":"Why does hardly anyone use the techniques that teach the most?","o":["Because at the time they seem not to be working","Because they require expensive material","Because they only work for experts"],"r":"Rereading gives a feeling of mastery. Self-testing exposes the gap, and that is why it teaches.","i":"#dificuldade"},{"p":"In a sport, which instruction usually works better?","o":["“Push the floor away”","“Extend your knee properly”","“Contract your thigh hard”"],"r":"Paying attention to the effect of the movement yields more than paying attention to the body.","i":"#motoras"},{"p":"How do you use an AI assistant to learn?","o":["Ask for questions and try before seeing the answer","Ask for the finished solution and read it calmly","Ask for a summary and reread it the next day"],"r":"The tool teaches when it preserves your effort.","i":"#ia"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-26-fontes-e-recursos"><span class="n">26</span>Sources and resources</h2>
+<h3 id="s-estudos-citados">Studies cited</h3>
+<ul>
+  <li>Macnamara, Hambrick and Oswald (2014). <em>Deliberate practice and performance in music, games, sports, education, and professions: a meta-analysis.</em> Psychological Science.</li>
+  <li>Ericsson, Krampe and Tesch-Römer (1993). <em>The role of deliberate practice in the acquisition of expert performance.</em> Psychological Review. Ericsson disputed the broad definition of practice used in the 2014 meta-analysis.</li>
+  <li>Roediger and Karpicke (2006). <em>Test-enhanced learning.</em> Psychological Science.</li>
+  <li>Dunlosky, Rawson, Marsh, Nathan and Willingham (2013). <em>Improving students' learning with effective learning techniques.</em> Psychological Science in the Public Interest.</li>
+  <li>Rohrer, Dedrick and Burgess (2014). Interleaved practice in math. Psychonomic Bulletin and Review. And Rohrer and colleagues (2019), a randomized trial in 54 classes. Journal of Educational Psychology.</li>
+  <li>Deslauriers and colleagues (2019). <em>Measuring actual learning versus feeling of learning.</em> PNAS.</li>
+  <li>Bloom (1984). <em>The 2 sigma problem.</em> And VanLehn (2011), a review that put the effect of human tutoring at 0.79. Educational Psychologist.</li>
+  <li>Wisniewski, Zierer and Hattie (2020). <em>The power of feedback revisited.</em> Frontiers in Psychology.</li>
+  <li>Chua and colleagues (2021). External focus of attention. Psychological Bulletin. And McKay and colleagues (2024), a reanalysis that points to publication bias.</li>
+  <li>Güllich, Macnamara and Hambrick (2022). <em>What makes a champion?</em> Perspectives on Psychological Science.</li>
+  <li>Sisk and colleagues (2018). Two meta-analyses on growth mindset. Psychological Science.</li>
+  <li>Pashler, McDaniel, Rohrer and Bjork (2008). <em>Learning styles: concepts and evidence.</em> Psychological Science in the Public Interest.</li>
+  <li>Fitts and Posner (1967), stages of skill acquisition; Bjork, work on desirable difficulties; Kruger and Dunning (1999).</li>
+</ul>
+<h3 id="s-para-aprofundar">To go deeper</h3>
+<ul>
+  <li>Anders Ericsson and Robert Pool, <em>Peak</em>.</li>
+  <li>Peter Brown, Henry Roediger and Mark McDaniel, <em>Make It Stick</em>.</li>
+  <li>David Epstein, <em>Range</em>.</li>
+  <li>Scott Young, <em>Ultralearning</em>.</li>
+  <li>Josh Kaufman, <em>The First 20 Hours</em>.</li>
+  <li>Barbara Oakley, <em>Learning How to Learn</em>.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>A study manual. The levels, the exercise goals, the six-week plan, the success rate ranges, the time proportions, the hour milestones and the first twenty hours are practical references by the author of this guide or by popular authors, not direct results of experiments. The percentages for deliberate practice describe differences between people in correlational studies. Effects measured in classrooms and laboratories may vary in other skills.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(",",".");if(s===""){return null;}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function txt(id){return el(id).value.trim().replace(/\s+/g," ");}
+  function f1(n){return (Math.round(n*10)/10).toString();}
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+  function tabela(cab,linhas){
+    var d=cria("div",null,"rolar"), t=cria("table"), tr=cria("tr");
+    cab.forEach(function(c){tr.appendChild(cria("th",c));}); t.appendChild(tr);
+    linhas.forEach(function(l){var r=cria("tr"); l.forEach(function(c){r.appendChild(cria("td",c));}); t.appendChild(r);});
+    d.appendChild(t); return d;
+  }
+  function semPonto(s){return s.replace(/[.!?;,\s]+$/,"");}
+
+  /* Roteiro */
+  function roteiro(min){
+    var fr=[0.12,0.40,0.05,0.23,0.13,0.07], nomes=["Cold recall","Main block at the limit","Break","Variation block","Test without help","Record"];
+    var ms=fr.map(function(f){return Math.max(1,Math.round(min*f));});
+    var dif=min-ms.reduce(function(a,b){return a+b;},0); ms[1]+=dif;
+    if(ms[1]<5){ms[1]=5;}
+    return nomes.map(function(n,i){return [n,ms[i]];});
+  }
+  var ss=el("s-saida");
+  el("s-gerar").addEventListener("click",function(){
+    var hab=txt("s-hab"), sub=txt("s-sub"), med=txt("s-med"), ret=el("s-ret").value, min=num("s-min");
+    limpa(ss);
+    if(!sub){ss.appendChild(cria("p","Enter today's sub-skill."));return;}
+    if(min===null||min<15||min>180){ss.appendChild(cria("p","Enter between 15 and 180 minutes."));return;}
+    min=Math.round(min);
+    var r=roteiro(min), s=semPonto(sub), s0=s.charAt(0).toLowerCase()+s.slice(1);
+    var desc=[
+      "Without looking anything up, try to perform what you practiced in the last session"+(hab?" of "+semPonto(hab):"")+". Write down what came out and what was missing.",
+      "Work only on: "+s0+". Slowly, in short passages, correcting on every attempt. If you get everything right, make it harder; if you get almost everything wrong, simplify.",
+      "Get up, breathe, look into the distance. No screens.",
+      "The same sub-skill in another condition (another speed, another context) or mixed with something already learned.",
+      "Perform the whole, as if it were for real, without stopping to correct."+(med?" Measure: "+semPonto(med)+".":""),
+      "Three lines: what improved, what got stuck, the target for the next session."
+    ];
+    ss.appendChild(cria("p","A "+min+"-minute session"+(hab?" · "+hab:"")+"."));
+    ss.appendChild(tabela(["Block","Minutes","What to do"], r.map(function(x,i){return [x[0], String(x[1]), desc[i]];})));
+    var avisos=[];
+    if(!med){avisos.push("The measure is missing. Without an observable criterion, there is no way to know whether the session worked. Define a number, a time or a condition.");}
+    if(!ret){avisos.push("The source of feedback is missing. Decide before starting how you will know what you got wrong.");}
+    else{avisos.push("Feedback: "+ret+". Before checking, say aloud what you think you got wrong.");}
+    if(min>90){avisos.push("A long session. Consider splitting it in two, a few hours apart: quality drops with fatigue.");}
+    if(min<25){avisos.push("A short session: it works well if it is daily.");}
+    ss.appendChild(lista(avisos));
+    ss.appendChild(cria("p","The division into blocks is a reference of this guide. Adjust it to what your skill calls for.","aviso"));
+  });
+
+  /* Horas */
+  function marcos(sem,tem){
+    var alvos=[[20,"Getting off the ground: a notion and a first result"],[100,"Functional in medium-sized skills"],[500,"Competent: a solid base"],[1000,"Advanced in most areas"],[5000,"High professional level"],[10000,"A popular mark, with no guarantee of anything"]];
+    return alvos.map(function(a){
+      var falta=Math.max(0,a[0]-tem), semanas=falta/sem;
+      return {h:a[0], rot:a[1], falta:falta, semanas:semanas};
+    });
+  }
+  function dur(semanas){
+    if(semanas<=0){return "already reached";}
+    if(semanas<9){return Math.ceil(semanas)+" week(s)";}
+    var meses=semanas/4.345;
+    if(meses<24){return f1(meses)+" months";}
+    return f1(semanas/52.14)+" years";
+  }
+  var hs=el("h-saida");
+  el("h-calc").addEventListener("click",function(){
+    var sem=num("h-sem"), tem=num("h-tem");
+    limpa(hs);
+    if(sem===null||sem<=0||sem>60){hs.appendChild(cria("p","Enter your weekly hours, between 0.5 and 60."));return;}
+    tem=(tem===null||tem<0)?0:tem;
+    var r=marcos(sem,tem);
+    hs.appendChild(cria("p","At "+f1(sem)+" hour(s) a week, that is about "+Math.round(sem*52)+" hours a year."));
+    hs.appendChild(tabela(["Milestone","What it usually represents","Time to get there"], r.map(function(m){return [m.h+" h", m.rot, dur(m.semanas)];})));
+    var obs=[];
+    if(sem<2){obs.push("Less than two hours a week maintains a skill but advances slowly. Twenty minutes a day already go beyond that.");}
+    if(sem>28){obs.push("Above four hours a day of deliberate practice, quality usually drops. Check whether they are all hours of real effort.");}
+    obs.push("Count only time at the limit, with a goal and feedback. Hours of comfortable use don't count.");
+    hs.appendChild(lista(obs));
+    hs.appendChild(cria("p","The milestones are orders of magnitude of this guide and vary a lot between skills and people. Hours don't guarantee a level: what counts is what you can do.","aviso"));
+  });
+
+  /* Intercalado */
+  function agenda(itens,ses,blo){
+    var n=itens.length, out=[], k=0;
+    for(var s=0;s<ses;s++){
+      var linha=[];
+      if(s>0&&blo%n===0){k++;}
+      for(var b=0;b<blo;b++){ linha.push(itens[k%n]); k++; }
+      out.push(linha);
+    }
+    return out;
+  }
+  var is=el("i-saida");
+  el("i-gerar").addEventListener("click",function(){
+    var bruto=el("i-lista").value.split(/[,;\n]+/).map(function(x){return x.trim().replace(/\s+/g," ");}).filter(function(x){return x.length>0;});
+    var itens=[]; bruto.forEach(function(x){if(itens.indexOf(x)<0){itens.push(x);}});
+    var ses=num("i-ses"), blo=num("i-blo"), min=num("i-min");
+    limpa(is);
+    if(itens.length<2||itens.length>6){is.appendChild(cria("p","Enter two to six different sub-skills, separated by commas."));return;}
+    ses=ses===null?5:Math.round(ses); blo=blo===null?3:Math.round(blo); min=min===null?15:Math.round(min);
+    if(ses<1||ses>7||blo<2||blo>6||min<5||min>60){is.appendChild(cria("p","Check: sessions from 1 to 7, blocks from 2 to 6, minutes per block from 5 to 60."));return;}
+    var a=agenda(itens,ses,blo), cab=["Session"]; for(var b=1;b<=blo;b++){cab.push("Block "+b);}
+    is.appendChild(tabela(cab, a.map(function(l,i){return [String(i+1)].concat(l);})));
+    var cont={}; itens.forEach(function(x){cont[x]=0;}); a.forEach(function(l){l.forEach(function(x){cont[x]++;});});
+    is.appendChild(cria("p","Each session lasts "+(blo*min)+" minutes. Weekly total: "+f1(ses*blo*min/60)+" hour(s)."));
+    is.appendChild(lista(itens.map(function(x){return x+": "+cont[x]+" block(s), "+(cont[x]*min)+" minutes.";})));
+    is.appendChild(cria("p","If a sub-skill is new to you, make first contact in a single block and start interleaving as soon as you can perform it. Give more blocks to the weakest point by repeating it in the list under another name (for example, \"chords: slow\" and \"chords: with music\").","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={roteiro:roteiro,marcos:marcos,agenda:agenda,dur:dur};}
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/biblioteca/ler-melhor/" style="--c:#1d35c4;--t:#ffffff;--f:#ffe600"><b style="font-family:l-atkhn8">Reading better</b><span>Understand more and forget less, from bedside books to technical docs. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="d" d="M12 40C16 20 34 20 38 38C42 20 62 20 66 38C69 24 84 24 88 38" stroke-width="4.5"/><circle class="b" cx="12" cy="40" r="5"/><circle class="b" cx="38" cy="40" r="5"/><circle class="b" cx="66" cy="40" r="5"/><circle class="b" cx="88" cy="40" r="5"/><rect x="8" y="50" width="84" height="8" rx="4"/><rect x="8" y="66" width="84" height="8" rx="4"/><rect x="8" y="82" width="50" height="8" rx="4"/></svg></a><a class="l" href="/biblioteca/escrever-melhor/" style="--c:#ffe070;--t:#25227a;--f:#d8322a"><b style="font-family:l-bes7">Writing better</b><span>Clarity, grammar, ready-made templates and a red pen for your text (in Portuguese). (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="9" rx="4.5"/><rect x="8" y="36" width="84" height="9" rx="4.5" opacity=".45"/><rect x="8" y="56" width="66" height="9" rx="4.5"/><rect x="8" y="76" width="40" height="9" rx="4.5"/><path class="d" d="M4 48L96 33" stroke-width="6"/><path class="d" d="M54 92L62 78L70 92" stroke-width="5"/></svg></a><a class="l" href="/en/biblioteca/comunicacao/" style="--c:#ff9a86;--t:#2a1020;--f:#2a1020"><b style="font-family:l-brig7">Conversations that work</b><span>Listening, asking, disagreeing, negotiating and speaking in public.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 14H66A6 6 0 0 1 72 20V48A6 6 0 0 1 66 54H34L18 68V54H10A6 6 0 0 1 4 48V20A6 6 0 0 1 10 14z"/><path class="c" d="M80 38H90A6 6 0 0 1 96 44V70A6 6 0 0 1 90 76H86V90L70 76H46A6 6 0 0 1 40 70V63" stroke-width="6"/><circle class="e" cx="24" cy="34" r="4"/><circle class="e" cx="38" cy="34" r="4"/><circle class="e" cx="52" cy="34" r="4"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
