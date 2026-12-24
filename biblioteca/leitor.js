@@ -1,0 +1,103 @@
+// Leitura dos livros: índice sempre à mão, capítulo atual, avançar e voltar, e o lugar onde a pessoa parou.
+// Um livro usa este código quando tem "leitor": true no acervo.json. Os capítulos vêm dos links dentro de
+// [data-indice], se o livro tiver esse bloco, ou dos títulos h2. Nada sai do aparelho: tudo fica em localStorage.
+const CHAVE = 'bib-leitura', livro = location.pathname.split('/').filter(Boolean).pop() === 'index.html' ? location.pathname.split('/').at(-2) : location.pathname.split('/').filter(Boolean).pop();
+const le = () => { try { const o = JSON.parse(localStorage.getItem(CHAVE)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {} } catch { return {} } };
+const grava = v => { try { const o = le(); if (v) o[livro] = v; else delete o[livro]; localStorage.setItem(CHAVE, JSON.stringify(o)); return true } catch { return false } };
+const limpo = t => t.replace(/\s+/g, ' ').trim(), casa = document.querySelector('bib-leitor'), $ = (q, r = raiz) => r.querySelector(q);
+
+// ---------------------------------------------------------------- capítulos
+const titulos = [...document.querySelectorAll('h2[id],h3[id]')].filter(h => !h.closest('[data-indice]'));
+const doc = document.querySelector('[data-indice]');
+const caps = (doc ? [...doc.querySelectorAll('a[href^="#"]')].map(a => ({ e: document.getElementById(a.hash.slice(1)), t: limpo(a.textContent) })) : titulos.filter(h => h.tagName === 'H2').map(e => ({ e, t: limpo(e.textContent) }))).filter(c => c.e);
+const depois = (a, b) => !!(a.compareDocumentPosition(b) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINED_BY));
+caps.forEach((c, i) => { c.id = c.e.id; const fim = caps[i + 1]?.e; c.sub = titulos.filter(h => h.tagName === 'H3' && depois(c.e, h) && !(fim && (fim === h || depois(fim, h)))).map(h => ({ id: h.id, t: limpo(h.textContent) }));
+  const r = document.createRange(); r.setStartBefore(c.e); fim ? r.setEndBefore(fim) : r.setEndAfter(c.e.tagName === 'SECTION' ? c.e : c.e.parentElement); const f = r.cloneContents(); f.querySelectorAll('script,style,svg,template').forEach(x => x.remove()); c.n = (f.textContent.match(/\S+/g) || []).length });
+const total = caps.reduce((s, c) => s + c.n, 0) || 1, marcos = [...new Set([...caps.map(c => c.e), ...titulos])].sort((a, b) => depois(a, b) ? -1 : 1);
+
+// ---------------------------------------------------------------- aparência
+const raiz = casa.attachShadow({ mode: 'open' }), svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+raiz.innerHTML = `<style>
+:host{--v:#143d30;--c1:#fbf2dc;--o:#e3b04b;font:500 16px/1.35 system-ui,sans-serif;color:var(--c1)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}button,a{font:inherit;color:inherit;touch-action:manipulation}button{border:0;background:none;padding:0;cursor:pointer}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px;border-radius:4px}
+nav{position:relative;display:flex;align-items:stretch;height:49px;background:var(--v);padding:0 max(4px,env(safe-area-inset-right)) 0 max(4px,env(safe-area-inset-left));box-shadow:0 2px 10px #0004}
+.abre{flex:1;min-width:0;display:flex;align-items:center;gap:11px;padding:0 12px;text-align:left}.abre b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.abre small{font-size:14px;opacity:.85;white-space:nowrap;flex:none}.abre i{display:none;font-style:normal;font-weight:700;flex:none;padding-right:12px;border-right:1px solid #fbf2dc55}
+.vai{min-width:48px;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}.vai span{display:none}.vai[disabled]{opacity:.3;cursor:default}
+.fio{position:absolute;left:0;right:0;bottom:0;height:3px;background:#fbf2dc2e}.fio i{display:block;height:100%;width:100%;background:var(--o);transform-origin:0 0;transform:scaleX(0)}
+@media(min-width:760px){.abre i:not([hidden]){display:block}.vai span{display:block;max-width:15em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vai{padding:0 14px}}
+@media(hover:hover){.abre:hover,.vai:not([disabled]):hover{background:#ffffff14}}
+dialog{position:fixed;inset:0 auto 0 0;width:min(100%,440px);height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--c1);color:#14213f;overflow:hidden;box-shadow:0 0 40px #0008}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#0b1f18a6}
+header{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:2px 8px;padding:max(10px,env(safe-area-inset-top)) 8px 12px max(20px,env(safe-area-inset-left));background:var(--v);color:var(--c1)}
+header h2{font:800 22px/1.2 system-ui,sans-serif}header button{width:48px;height:48px;display:grid;place-items:center}header p{grid-column:1/-1;padding-right:12px}
+ol{list-style:none;padding:8px 0;flex:1;overflow:auto;overscroll-behavior:contain}
+.cap{display:grid;grid-template-columns:1fr 48px;align-items:stretch}.cap>a,.sub a{text-decoration:none}
+.cap>a{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:4px;min-height:48px;padding:8px 4px 8px max(16px,env(safe-area-inset-left));font-weight:650}
+.n{font-size:14px;color:#4c5a53;font-variant-numeric:tabular-nums}.n svg{width:20px;height:20px;color:#1b6b4c;stroke-width:3}
+.cap>button{display:grid;place-items:center}.cap>button svg{width:18px;height:18px;transition:rotate .2s}.cap>button[aria-expanded=true] svg{rotate:180deg}
+.aqui>.cap{background:#ffe3a3}.aqui>.cap .n{color:#14213f}
+.sub{list-style:none;padding:2px 0 8px;margin:0 0 0 max(50px,calc(34px + env(safe-area-inset-left)))}.sub[hidden]{display:none}.sub a{display:flex;align-items:center;min-height:42px;padding:6px 16px 6px 2px;line-height:1.3}
+@media(hover:hover){.cap>a:hover,.sub a:hover{text-decoration:underline;text-underline-offset:4px}}
+footer{padding:10px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid #14213f2e;font-size:15px}footer button{min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.volta{position:fixed;z-index:2;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));max-width:470px;margin:0 auto;background:var(--v);border-radius:14px;padding:14px 8px 14px 18px;box-shadow:0 0 0 2px var(--o),0 10px 34px #0007;display:grid;grid-template-columns:1fr 44px;gap:10px 6px;align-items:start}.volta[hidden]{display:none}
+.volta p{line-height:1.4}.volta .x{width:44px;height:44px;display:grid;place-items:center;margin-top:-8px}.volta .ok{justify-self:start;background:var(--o);color:#14213f;font-weight:750;min-height:46px;padding:0 22px;border-radius:10px}
+.marca{position:fixed;left:0;right:0;pointer-events:none;border-top:3px solid var(--o);opacity:0}.marca span{position:absolute;right:12px;top:0;background:var(--o);color:#14213f;font-weight:700;font-size:14px;padding:4px 12px 5px;border-radius:0 0 8px 8px}.marca.on{animation:m 3.2s}@keyframes m{0%,75%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.cap>button svg{transition:none}}
+@media print{:host{display:none!important}}
+</style>
+<nav aria-label="Leitura"><button class="abre" type="button" aria-haspopup="dialog">${svg('M4 6h16M4 12h16M4 18h10')}<i>Índice</i><b></b><small></small></button><button class="vai" type="button" data-d="-1">${svg('M15 5l-7 7 7 7')}</button><button class="vai" type="button" data-d="1"><span></span>${svg('M9 5l7 7-7 7')}</button><div class="fio" aria-hidden="true"><i></i></div></nav>
+<dialog aria-label="Índice do livro"><header><h2>Índice</h2><button type="button" class="fecha" aria-label="Fechar o índice">${svg('M6 6l12 12M18 6L6 18')}</button><p></p></header><ol></ol><footer><button type="button" class="zera">Começar de novo</button></footer></dialog>
+<div class="volta" role="region" aria-label="Continuar a leitura" hidden><p></p><button type="button" class="x" aria-label="Dispensar">${svg('M6 6l12 12M18 6L6 18')}</button><button type="button" class="ok">Continuar daqui</button></div>
+<div class="marca" aria-hidden="true"><span>Você parou aqui</span></div>`;
+const nav = $('nav'), dlg = $('dialog'), lista = $('ol'), cartao = $('.volta');
+caps.forEach((c, i) => { const li = document.createElement('li'); li.innerHTML = `<div class="cap"><a><span class="n"></span><span></span></a></div>`; const a = $('a', li); a.href = '#' + c.id; a.lastElementChild.textContent = c.t; c.li = li;
+  if (c.sub.length > 1) { const b = document.createElement('button'), u = document.createElement('ul'); b.type = 'button'; b.innerHTML = svg('M5 9l7 7 7-7'); b.setAttribute('aria-label', 'Partes de ' + c.t); u.className = 'sub'; u.id = 'p' + i; b.setAttribute('aria-controls', u.id); for (const s of c.sub) { const l = document.createElement('li'), x = document.createElement('a'); x.href = '#' + s.id; x.textContent = s.t; l.append(x); u.append(l) } c.abre = v => { u.hidden = !v; b.setAttribute('aria-expanded', v) }; c.abre(false); b.onclick = () => c.abre(u.hidden); $('.cap', li).append(b); li.append(u) }
+  lista.append(li) });
+
+// ---------------------------------------------------------------- lugar na página
+const semMovimento = { behavior: 'instant' }, linha = () => 49 + (innerHeight - 49) * .22, topo = e => e.getBoundingClientRect().top;
+const vai = e => { for (let p = e.closest('details:not([open])'); p; p = p.parentElement?.closest('details:not([open])')) p.open = true; if (location.hash !== '#' + e.id) history.pushState(null, '', '#' + e.id); e.scrollIntoView(semMovimento); requestAnimationFrame(mostra) };
+const visiveis = () => marcos.filter(m => m.getClientRects().length), rodape = () => document.querySelector('bib-fim')?.getBoundingClientRect().top ?? document.documentElement.getBoundingClientRect().bottom;
+const lugar = () => { const y = linha(), V = visiveis(); let i = -1; V.forEach((m, k) => { if (topo(m) <= y) i = k }); if (i < 0) return null; const a = topo(V[i]), b = V[i + 1] ? topo(V[i + 1]) : rodape(); return { m: V[i].id, f: +Math.min(1, Math.max(0, (y - a) / Math.max(1, b - a))).toFixed(3) } };
+const alvo = p => { const m = document.getElementById(p.m); if (!m) return null; for (let d = m.closest('details:not([open])'); d; d = d.parentElement?.closest('details:not([open])')) d.open = true; const V = visiveis(), i = V.indexOf(m); if (i < 0) return null; const a = topo(m), b = V[i + 1] ? topo(V[i + 1]) : rodape(); return a + (b - a) * p.f - linha() + scrollY };
+
+let guardado = le()[livro]; if (!guardado || typeof guardado.m !== 'string') guardado = null;
+const lidos = new Set(guardado?.lidos?.filter(x => caps.some(c => c.id === x))), tempo = new Map(); let at = -2, preso = false, longe = 0;
+const parte = () => caps.reduce((s, c) => s + (lidos.has(c.id) ? c.n : 0), 0) / total, pct = () => lidos.size >= caps.length ? 100 : Math.min(99, Math.round(parte() * 100));
+const atual = () => { let n = -1; const y = linha(); caps.forEach((c, i) => { if (topo(c.e) <= y) n = i }); return n };
+const pinta = () => { const c = caps[at], h = $('.abre b'); h.textContent = c ? c.t : 'Índice'; $('.abre i').hidden = !c; $('.abre small').textContent = c ? `${at + 1} de ${caps.length}` : ''; $('.abre').setAttribute('aria-label', `Abrir o índice. ${c ? `Capítulo ${at + 1} de ${caps.length}: ${c.t}` : 'Início do livro'}`);
+  nav.querySelectorAll('.vai').forEach(b => { const d = +b.dataset.d, o = caps[at + d]; b.disabled = !o && !(d < 0 && at === 0); const t = o ? o.t : d < 0 ? 'Início' : ''; b.setAttribute('aria-label', d > 0 ? (t ? 'Próximo capítulo: ' + t : 'Último capítulo') : 'Capítulo anterior' + (t ? ': ' + t : '')); if (d > 0) $('span', b).textContent = t }) };
+const mostra = () => { const n = atual(); if (n !== at) { at = n; pinta() } const h = document.documentElement.scrollHeight, a = caps.length ? topo(caps[0].e) + scrollY : 0, z = rodape() + scrollY - innerHeight; $('.fio i').style.transform = `scaleX(${Math.min(1, Math.max(0, (scrollY - a + linha()) / Math.max(1, Math.min(z, h) - a + linha())))})` };
+let pede = 0; const depressa = () => { pede ||= requestAnimationFrame(() => { pede = 0; mostra() }) }; addEventListener('scroll', depressa, { passive: true }); addEventListener('resize', depressa);
+
+// enquanto o convite para continuar está na tela, o lugar antigo não se perde: só depois de meio minuto lendo em outra parte
+const salva = () => { if (preso) return; const p = lugar(), n = atual(); if (!p || n < 0) return; const V = document.getElementById(p.m), s = V?.tagName === 'H3' ? limpo(V.textContent) : ''; guardado = { ...p, c: caps[n].t, s, p: pct(), lidos: [...lidos], d: Date.now() }; grava(guardado) };
+setInterval(() => { if (document.hidden || dlg.open) return; const n = atual(), c = caps[n]; if (!c) return; if (preso && ++longe > 30) solta();
+  tempo.set(c.id, (tempo.get(c.id) || 0) + 1); const fim = caps[n + 1] ? topo(caps[n + 1].e) : rodape();      // lido: ficou um tempo no capítulo e chegou ao fim dele
+  caps.forEach((x, i) => { if (lidos.has(x.id)) return; const b = caps[i + 1] ? topo(caps[i + 1].e) : rodape(); if (b <= innerHeight + 4 && (tempo.get(x.id) || 0) >= Math.min(20, Math.max(3, x.n / 200 * 60 * .2))) lidos.add(x.id) }); salva() }, 1000);
+addEventListener('pagehide', salva); document.addEventListener('visibilitychange', () => { if (document.hidden) salva() });
+
+// ---------------------------------------------------------------- índice
+const abre = () => { const f = parte(), falta = Math.max(1, Math.round(caps.reduce((s, c) => s + (lidos.has(c.id) ? 0 : c.n), 0) / 200)); $('header p').textContent = lidos.size >= caps.length ? 'Você leu o livro inteiro.' : lidos.size ? `${lidos.size} de ${caps.length} capítulos lidos. Faltam uns ${falta} min.` : `${caps.length} capítulos, uns ${falta} min de leitura.`;
+  caps.forEach((c, i) => { const n = $('.n', c.li), l = lidos.has(c.id); n.innerHTML = l ? svg('M5 13l5 5L19 7') : i + 1; $('a', c.li).setAttribute('aria-label', c.t + (l ? ', lido' : '')); c.li.classList.toggle('aqui', i === at); i === at ? $('a', c.li).setAttribute('aria-current', 'true') : $('a', c.li).removeAttribute('aria-current'); c.abre?.(i === at) });
+  $('footer').hidden = !lidos.size && !guardado; dlg.showModal(); (caps[at]?.li || lista.firstElementChild)?.scrollIntoView({ block: 'center', behavior: 'instant' }); $('.fecha').focus({ preventScroll: true }) };
+$('.abre').onclick = abre; $('.fecha').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close() });
+lista.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); dlg.close(); vai(document.getElementById(a.hash.slice(1))) });
+nav.addEventListener('click', e => { const b = e.target.closest('.vai'); if (!b) return; const c = caps[at + +b.dataset.d]; if (c) vai(c.e); else { history.pushState(null, '', location.pathname); scrollTo({ top: 0, ...semMovimento }) } });
+let certeza = 0; const zera = $('.zera'), calma = () => { clearTimeout(certeza); certeza = 0; zera.textContent = 'Começar de novo' };
+zera.onclick = () => { if (!certeza) { zera.textContent = 'Toque de novo para apagar o progresso'; certeza = setTimeout(calma, 4000); return } calma(); lidos.clear(); tempo.clear(); guardado = null; grava(null); solta(); dlg.close(); history.replaceState(null, '', location.pathname); scrollTo({ top: 0, ...semMovimento }) };
+
+// ---------------------------------------------------------------- continuar de onde parou
+function solta() { preso = false; cartao.hidden = true }
+const continua = () => { const p = guardado; solta(); if (!p) return; const leva = () => { const y = alvo(p); if (y !== null) scrollTo({ top: y, ...semMovimento }) }; leva(); mostra();
+  let on = true; const larga = () => { on = false; r.disconnect() }, r = new ResizeObserver(() => { if (on) leva() }); for (const t of ['wheel', 'touchstart', 'keydown', 'pointerdown']) addEventListener(t, larga, { once: true, passive: true }); r.observe(document.body); setTimeout(larga, 2500);
+  const m = $('.marca'); m.style.top = linha() + 'px'; m.classList.remove('on'); m.offsetWidth; m.classList.add('on') };
+$('.ok').onclick = continua; $('.x').onclick = solta;
+const quando = d => { const n = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(d).setHours(0, 0, 0, 0)) / 864e5); return n <= 0 ? 'hoje' : n === 1 ? 'ontem' : n < 30 ? `há ${n} dias` : 'em ' + new Date(d).toLocaleDateString('pt-BR') };
+const pedido = new URLSearchParams(location.search).has('continuar'); if (pedido) history.replaceState(null, '', location.pathname + location.hash);
+const longeDoComeco = guardado && document.getElementById(guardado.m) && (caps.findIndex(c => c.id === guardado.m) !== 0 || guardado.f > .5); preso = !!longeDoComeco;
+const chega = () => setTimeout(() => { mostra(); if (!longeDoComeco) { preso = false; return } if (pedido) return continua(); if (scrollY > 300 && !location.hash) return solta();      // o navegador já voltou ao lugar
+  const p = $('p', cartao); p.textContent = `Você parou ${quando(guardado.d)} em `; const b = document.createElement('b'); b.textContent = guardado.c; p.append(b, guardado.s && guardado.s !== guardado.c ? `, na parte “${guardado.s}”.` : '.'); cartao.hidden = false }, 250);
+document.readyState === 'complete' ? chega() : addEventListener('load', chega); mostra(); pinta();

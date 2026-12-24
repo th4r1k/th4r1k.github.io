@@ -10,6 +10,7 @@ As mesmas estantes aparecem em três lugares: na página da biblioteca, dentro d
 - `<nome>/index.html`: os livros. Pode editar à mão: o que é da biblioteca fica entre marcas (`<!--topo-->`, `<!--fim-->`) e é refeito a cada montagem.
 - `index.html`, `lista.html` (o trecho que entra na página principal), `estante.css`, `busca/`, `fontes/` e `LICENCAS.txt`: gerados. Não edite.
 - `estante.js`: as abas e a busca.
+- `leitor.js`: o índice preso no alto, avançar e voltar e o lugar onde a pessoa parou. Vale para os livros com `"leitor": true` no `acervo.json`. Tudo fica no aparelho de quem lê (`localStorage`, chave `bib-leitura`).
 - `capas/`: a imagem que aparece ao compartilhar cada livro. `capa.jpg` e `ilha.webp` são fotos da ilha.
 - `ferramentas/`: tudo que gera o resto.
 
