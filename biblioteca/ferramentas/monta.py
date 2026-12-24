@@ -9,7 +9,7 @@ Prepara cada livro (../<id>/index.html), escreve ../index.html, ../lista.html, .
 Depois rode a montagem da página principal, que embute a lista: node inicio/fonte/web/monta.mjs"""
 import hashlib, html, json, re, shutil
 from pathlib import Path
-import desenhos, fontes, texto, titulos
+import desenhos, fontes, pecas, texto, titulos
 
 AQUI = Path(__file__).resolve().parent; BIB = AQUI.parent; SITE = 'https://th4r1k.github.io'
 AC = json.loads((BIB / 'acervo.json').read_text(encoding='utf8')); E = {e['id']: e for e in AC['estantes']}
@@ -23,7 +23,7 @@ def bloco(p, nome, conteudo, onde):
 
 
 # índice, capítulo atual e lugar em que a pessoa parou: em todo livro, menos nos que têm "leitor": false no acervo
-LEITOR = hashlib.sha256((BIB / 'leitor.js').read_bytes()).hexdigest()[:8]; CSSLEITOR = '<style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}/*LIVRO*/}</style>'
+PECAS = {f: hashlib.sha256((BIB / f).read_bytes()).hexdigest()[:8] for f in ('pecas.js', 'pecas.css')}; LEITOR = hashlib.sha256((BIB / 'leitor.js').read_bytes()).hexdigest()[:8]; CSSLEITOR = '<style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}/*LIVRO*/}</style>'
 ROLA = lambda *q: ','.join(q) + '{position:relative!important;top:0!important}'                                   # barra que só repete o índice: rola com a página
 ABAIXO = lambda *q: ','.join(q) + '{top:49px!important}html{scroll-padding-top:112px}'                          # barra com busca, botões ou telefone de ajuda: fica logo abaixo
 LADO = lambda *q: '@media(min-width:760px){' + ','.join(q) + '{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}'
@@ -53,7 +53,7 @@ AJUSTE = {'computacao': '<style>.topbar{top:var(--desce,0px)}#progress,#sidebar{
 
 def livro(k, x):
     p = (BIB / x['id'] / 'index.html').read_text(encoding='utf8'); e = E[x['estante']]
-    p = fontes.troca(p); p = p.replace('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', '../fontes/highlight-11.9.0.min.js'); p = texto.ancoras(p)
+    p = fontes.troca(p); p = p.replace('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', '../fontes/highlight-11.9.0.min.js'); p = texto.ancoras(pecas.poe(p, x['id'], bloco)); tem_pecas = 'class="pc' in p or 'class="ex"' in p
     irmaos = [y for y in L if y['estante'] == x['estante']]; i = irmaos.index(x); perto = (irmaos[i + 1:] + irmaos[:i])[:3]; u = f"{SITE}/biblioteca/{x['id']}/"
     if '<html' in p[:400] and 'lang=' not in p[:400]: p = p.replace('<html', '<html lang="pt-BR"', 1)
     letras = ''.join(REGRA[c] for c in dict.fromkeys(['l-bib', *(LETRA[y['id']] for y in perto)])).replace('/biblioteca/fontes/', '../fontes/')
@@ -63,11 +63,11 @@ def livro(k, x):
         '' if tem(r'<meta[^>]+name=["\']description') else f'<meta name="description" content="{x_(x["txt"])}">',
         f'<link rel="canonical" href="{u}"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="{u}"><meta property="og:title" content="{x_(x["nome"])}"><meta property="og:description" content="{x_(x["txt"])}"><meta property="og:image" content="{SITE}/biblioteca/capas/{x["id"]}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',
         '' if tem(r'<link[^>]+rel=["\'](?:shortcut )?icon') else '<link rel="icon" type="image/svg+xml" href="../icone.svg"><link rel="apple-touch-icon" href="../icone-180.png">',
-        f'<style>{letras}:where(h2[id],h3[id]){{scroll-margin-top:84px}}</style>', AJUSTE.get(x['id'], ''), CSSLEITOR.replace('/*LIVRO*/', LEITURA.get(x['id'], '')) if x.get('leitor', True) else ''])
+        f'<style>{letras}:where(h2[id],h3[id]){{scroll-margin-top:84px}}</style>', AJUSTE.get(x['id'], ''), CSSLEITOR.replace('/*LIVRO*/', LEITURA.get(x['id'], '')) if x.get('leitor', True) else '', f'<link rel="stylesheet" href="../pecas.css?v={PECAS["pecas.css"]}">' if tem_pecas else ''])
     p = bloco(p, 'cabeca', cab, lambda p: re.search(r'</head>', p, re.I).start())
     topo = f'<bib-topo style="display:block"><template shadowrootmode="open"><style>{CSSTOPO}</style><nav aria-label="Biblioteca" style="--c:{e["cor"]}"><a class="b" href="/biblioteca/">{SETA}Biblioteca</a><a class="e" href="/biblioteca/#{e["id"]}">{e["curto"]}</a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca">{LUPA}</a></nav></template></bib-topo>' + ('<bib-leitor></bib-leitor>' if x.get('leitor', True) else '')
     p = bloco(p, 'topo', topo, lambda p: re.search(r'<body[^>]*>', p, re.I).end())
-    fim = f'<bib-fim style="display:block"><template shadowrootmode="open"><style>{CSSFIM}</style><section style="--c:{e["cor"]}" aria-label="Mais livros"><div><h2>Na mesma estante</h2>' + ''.join(f'<a class="l" href="/biblioteca/{y["id"]}/" style="{cores(y)}"><b style="font-family:{LETRA[y["id"]]}">{x_(y["nome"])}</b><span>{x_(y["txt"])}</span>{desenhos.svg(y["id"], "")}</a>' for y in perto) + f'<p><a href="/biblioteca/#{e["id"]}">{e["nome"]}</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim>{ANCORA}' + (f'<script type="module" src="../leitor.js?v={LEITOR}"></script>' if x.get('leitor', True) else '')
+    fim = f'<bib-fim style="display:block"><template shadowrootmode="open"><style>{CSSFIM}</style><section style="--c:{e["cor"]}" aria-label="Mais livros"><div><h2>Na mesma estante</h2>' + ''.join(f'<a class="l" href="/biblioteca/{y["id"]}/" style="{cores(y)}"><b style="font-family:{LETRA[y["id"]]}">{x_(y["nome"])}</b><span>{x_(y["txt"])}</span>{desenhos.svg(y["id"], "")}</a>' for y in perto) + f'<p><a href="/biblioteca/#{e["id"]}">{e["nome"]}</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim>{ANCORA}' + (f'<script type="module" src="../leitor.js?v={LEITOR}"></script>' if x.get('leitor', True) else '') + (f'<script type="module" src="../pecas.js?v={PECAS["pecas.js"]}"></script>' if tem_pecas else '')
     p = bloco(p, 'fim', fim, lambda p: [m.start() for m in re.finditer(r'</body>', p, re.I)][-1]); (BIB / x['id'] / 'index.html').write_text(p, encoding='utf8'); return p
 
 
