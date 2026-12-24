@@ -96,11 +96,11 @@ def _script(x, f):
         for q in Q: q['p'] = f(q['p'], 'json'); q['o'] = [f(o, 'json') for o in q['o']]; q['r'] = f(q['r'], 'json')
         return x[:a] + json.dumps(Q, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + x[z:]
     if 'src=' in x[:a] or 'ld+json' in x[:a]: return x
-    return x[:a] + JS.sub(lambda m: m[0][0] + (_aspas(m[0][1:-1], f(m[0][1:-1], 'js'), m[0][0]) if gente(m[0][1:-1]) else m[0][1:-1]) + m[0][0], corpo) + x[z:]
+    return x[:a] + JS.sub(lambda m: m[0][0] + (_aspas(m[0][1:-1], f(m[0][1:-1], 'js' if gente(m[0][1:-1]) else 'talvez'), m[0][0]) if gente(m[0][1:-1]) or ' ' in m[0][1:-1] else m[0][1:-1]) + m[0][0], corpo) + x[z:]
 
 
 def trechos(p):
-    r = {}; _passa(p, lambda t, k: (r.setdefault(chave(t), k), t)[1]); return r
+    r = {}; _passa(p, lambda t, k: (k == 'talvez' or r.setdefault(chave(t), k), t)[1]); return r
 
 
 def mapa(lingua, nome):
@@ -116,7 +116,7 @@ def traduz(p, M, falta=None):
     def f(t, k):
         q = chave(t)
         if q in M: return M[q]
-        if falta is not None and (k != 'js' or re.search('[À-ÿ]', q)): falta.append(q)
+        if falta is not None and k != 'talvez' and (k != 'js' or re.search('[À-ÿ]', q)): falta.append(q)
         return t
     return _passa(p, f)
 
