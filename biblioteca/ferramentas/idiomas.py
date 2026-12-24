@@ -5,6 +5,7 @@
 
 O trecho é o texto entre etiquetas, com o negrito e os links de dentro. Se o português mudar, o trecho
 deixa de casar, a montagem avisa e a página traduzida mostra o português daquele pedaço até alguém traduzir.
+As frases que se repetem em todo livro ficam em idiomas/<língua>/_comum.json. Tradução “=” repete o original.
 Os nomes, a busca e as frases da biblioteca ficam em idiomas/<língua>.json."""
 import json, re, sys
 from pathlib import Path
@@ -104,7 +105,7 @@ def trechos(p):
 
 
 def mapa(lingua, nome):
-    f = AQUI / 'idiomas' / lingua / f'{nome}.json'; return json.loads(f.read_text(encoding='utf8')) if f.exists() else None
+    f = AQUI / 'idiomas' / lingua / f'{nome}.json'; return {**(json.loads((f.parent / '_comum.json').read_text(encoding='utf8')) if nome[0] != '_' else {}), **json.loads(f.read_text(encoding='utf8'))} if f.exists() else None
 
 
 def traduz(p, M, falta=None):
@@ -124,7 +125,7 @@ def traduz(p, M, falta=None):
 def fora(p, ident):
     """a página muda de pasta: endereços relativos passam a apontar para o original"""
     def u(e):
-        if re.match(r'[a-z][a-z0-9+.-]*:|[/#]|$', e, re.I): return e
+        if re.match(r'[a-z][a-z0-9+.-]*:|[/#$]|$', e, re.I): return e
         c = ['biblioteca', ident]
         while e.startswith(('../', './')):
             if e.startswith('../'): c.pop()
@@ -134,13 +135,13 @@ def fora(p, ident):
 
 
 if __name__ == '__main__':
-    lingua, nome = sys.argv[1:3]; p = (AQUI / 'pagina.html' if nome == '_pagina' else BIB / nome / 'index.html').read_text(encoding='utf8'); T = trechos(p); M = mapa(lingua, nome) or {}; resta = [t for t in T if t not in M]
+    lingua, nome = sys.argv[1:3]; p = (AQUI / 'pagina.html' if nome == '_pagina' else BIB / nome / 'index.html').read_text(encoding='utf8'); T = trechos(p); C = mapa(lingua, '_comum') or {}; M = mapa(lingua, nome) or dict(C); resta = [t for t in T if t not in M]
     if sys.stdin.isatty() or len(sys.argv) > 3:
         for i, t in enumerate(resta): print(f'{i}\t{"js " if T[t] == "js" else ""}{t}')
     else:
-        M = {k: v for k, v in M.items() if k in T or k.startswith('cru:')}
+        M = {k: v for k, v in M.items() if (k in T or k.startswith('cru:')) and C.get(k) != v}
         for l in sys.stdin:
-            if '\t' in l: i, v = l.rstrip('\n').split('\t', 1); M[resta[int(i)]] = v
+            if '\t' in l: i, v = l.rstrip('\n').split('\t', 1); M[resta[int(i)]] = resta[int(i)] if v == '=' else v
         for k, v in M.items() if not nome.startswith('_') else ():      # as etiquetas têm de ser as mesmas
             if sorted(re.findall(r'<[^>]+>', k)) != sorted(re.findall(r'<[^>]+>', v)): print('ETIQUETAS', k[:90], '→', v[:90])
-        (AQUI / 'idiomas' / lingua / f'{nome}.json').write_text(json.dumps(M, ensure_ascii=False, indent=0), encoding='utf8'); print(len(M), 'guardados; faltam', len([t for t in T if t not in M]))
+        (AQUI / 'idiomas' / lingua / f'{nome}.json').write_text(json.dumps(M, ensure_ascii=False, indent=0), encoding='utf8'); print(len(M), 'guardados; faltam', len([t for t in T if t not in M and t not in C]))

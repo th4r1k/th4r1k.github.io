@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;family=Instrument+Sans:wght@400..700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Archivo';font-style:normal;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(/biblioteca/fontes/archivo-latin-wdth-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(/biblioteca/fontes/instrument-sans-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Preparing canvas for acrylics</title>
+<style>
+/* VOICE   everyday reference for someone with a brush in hand: calm, exact, practical
+   IDEA    the page is the canvas: raw linen at the top, gesso white below, like a primed canvas
+   PICTURE a large cross-section of the layers (lona, selagem, gesso, fundo, pintura) beside their rules
+   COLOUR  raw linen band, gesso-white ground, graphite ink, ultramarine accent, pine for the stretcher
+   TYPE    Archivo wide 800 for titles, Instrument Sans for text
+   LAYOUT  title and summary across the top, cross-section full width beneath (drawing left, notes right); phone keeps that order */
+:root{color-scheme:light;--bg:#fff;--ink:#1c1a17;--muted:#5d584f;--rule:#e7e2d8;--panel:#f6f2ea;--linen:#dccca8;--line2:rgba(28,26,23,.18);--accent:#2236d1;--on-accent:#fff;--err:#b3261e;--wood:#c48a4a;--hatch:#7d766a;--g1:#fff;--g2:#f5f2eb;--g3:#ebe5d9;--gd:rgba(70,55,30,.18);--le:rgba(255,255,255,.85);--th:#e8dcbf;--th2:#a48a5d;--wp:#b99d6a;--wp2:#d2bf97;--wh:rgba(255,255,255,.75);--fb:rgba(60,40,10,.05);--tn1:#dea96a;--tn2:#c4874a;--ts:rgba(110,60,20,.22);--sg1:rgba(255,255,255,.85);--sg2:rgba(150,182,208,.55)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#121110;--ink:#ece7df;--muted:#aaa398;--rule:#2e2b26;--panel:#1c1a17;--linen:#2b261e;--line2:rgba(236,231,223,.16);--accent:#9ba7ff;--on-accent:#121110;--err:#ff8a7a;--wood:#a8743c;--hatch:#8f877a;--g1:#e4e0d6;--g2:#d8d3c8;--g3:#cac4b6;--gd:rgba(0,0,0,.22);--le:rgba(255,255,255,.4);--th:#7c6e53;--th2:#4c4230;--wp:#94815e;--wp2:#625640;--wh:rgba(255,255,255,.28);--fb:rgba(255,255,255,.03);--tn1:#c9955b;--tn2:#a9733e;--ts:rgba(40,20,5,.28);--sg1:rgba(255,255,255,.3);--sg2:rgba(120,160,190,.3)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#121110;--ink:#ece7df;--muted:#aaa398;--rule:#2e2b26;--panel:#1c1a17;--linen:#2b261e;--line2:rgba(236,231,223,.16);--accent:#9ba7ff;--on-accent:#121110;--err:#ff8a7a;--wood:#a8743c;--hatch:#8f877a;--g1:#e4e0d6;--g2:#d8d3c8;--g3:#cac4b6;--gd:rgba(0,0,0,.22);--le:rgba(255,255,255,.4);--th:#7c6e53;--th2:#4c4230;--wp:#94815e;--wp2:#625640;--wh:rgba(255,255,255,.28);--fb:rgba(255,255,255,.03);--tn1:#c9955b;--tn2:#a9733e;--ts:rgba(40,20,5,.28);--sg1:rgba(255,255,255,.3);--sg2:rgba(120,160,190,.3)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3,legend,.big,.xs-rows b,.sched .t{font-family:"Archivo",system-ui,-apple-system,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800;font-stretch:110%;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3.3vw,32px);font-weight:800;font-stretch:110%;text-wrap:balance}
+h3,legend{font-size:19px;font-weight:700;font-stretch:104%;letter-spacing:-.01em;line-height:1.25}
+p{margin:0 0 .8em}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+figure{margin:0}
+.lead{font-size:19px;line-height:1.45;max-width:54ch;margin:0}
+.small,figcaption{font-size:14px;color:var(--muted)}
+.nw{white-space:nowrap}
+.src{color:var(--muted);font-size:14px;white-space:nowrap}
+
+.hero{background:var(--linen)}
+.hero .head{display:grid;gap:14px;margin-bottom:clamp(22px,3vw,36px)}
+.xsec{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.xs-art{position:relative;min-height:300px}
+.xs-art svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.xs-rows{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line2)}
+.xs-rows li{display:grid;align-content:center;gap:3px;min-height:96px;padding:14px 0 14px clamp(14px,2.4vw,32px);border-top:1px solid var(--line2)}
+.xs-rows b{font-size:19px;font-weight:700;font-stretch:104%;letter-spacing:-.01em;line-height:1.25}
+.xs-rows em{font-style:normal;font-family:"Instrument Sans",system-ui,sans-serif;font-weight:500;font-size:14px;color:var(--muted);margin-left:8px;white-space:nowrap;letter-spacing:0}
+.xsec-fig figcaption{margin-top:10px;color:var(--ink);opacity:.75}
+@media(max-width:600px){.xsec{grid-template-columns:36% minmax(0,1fr)}.xs-rows li{min-height:84px;padding:10px 0 10px 12px}.xs-rows b{font-size:17px}.xs-rows em{display:block;margin:2px 0 0}.lead{font-size:17px}}
+.pd{fill:none;stroke:rgba(0,0,0,.14);stroke-width:1}
+.pe{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linejoin:round}
+.ts{fill:none;stroke:var(--ts);stroke-width:1}
+.le{stroke:var(--le);stroke-width:1}
+.g1{fill:var(--g1)}.g2{fill:var(--g2)}.g3{fill:var(--g3)}.gd{fill:var(--gd)}.gln{stroke:var(--gd);stroke-width:1}
+.sh{stroke:rgba(255,255,255,.75);stroke-width:1.2}
+.fb{fill:var(--fb)}
+.wf{fill:var(--th);stroke:var(--th2);stroke-width:1}
+.wh{fill:var(--wh)}
+.wp{fill:none;stroke:var(--wp);stroke-linecap:round}
+.wp2{fill:none;stroke:var(--wp2);stroke-linecap:round}
+.wph{fill:none;stroke:var(--wh);stroke-linecap:round}
+.tn1{stop-color:var(--tn1)}.tn2{stop-color:var(--tn2)}.sg1{stop-color:var(--sg1)}.sg2{stop-color:var(--sg2)}
+@media (prefers-reduced-motion:no-preference){.build .lay{animation:coat .55s ease-out both;animation-delay:var(--d)}}
+@keyframes coat{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+
+.toc{background:var(--bg);border-bottom:1px solid var(--rule);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.toc .scroll{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin-inline:auto}
+.toc .scroll::-webkit-scrollbar{display:none}
+.toc a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 10px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent}
+.toc a:first-child{padding-left:0}
+.toc a[aria-current=location]{border-bottom-color:var(--accent);color:var(--accent)}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}html{scroll-padding-top:72px}}
+@media(max-width:899px){.toc .scroll{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+
+.sec{border-top:1px solid var(--rule)}
+.sec-h{display:grid;gap:10px;margin-bottom:clamp(20px,2.6vw,32px)}
+.sec-h p{max-width:66ch;margin:0;color:var(--muted);font-size:17px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.5vw,56px);align-items:start}
+.cols.wl{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.mt{margin-top:clamp(24px,3.5vw,44px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,36px) clamp(24px,4vw,56px)}
+.grid3 h3,.grid2 h3,.prose h3,.note h3{margin-bottom:6px}
+.prose{max-width:68ch}
+.prose h3:not(:first-child){margin-top:24px}
+.note{background:var(--panel);border-radius:12px;padding:18px 20px}
+.note>:last-child{margin-bottom:0}
+p.note{padding:14px 18px;margin-top:18px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 22px 50px}
+.steps>li:last-child{padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-3px;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.steps h3{margin-bottom:4px}
+.steps p{margin:0}
+@media(min-width:900px){.sticky{position:sticky;top:76px}}
+@media(max-width:800px){.cols.wl{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cols,.grid2{grid-template-columns:minmax(0,1fr)}}
+
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--rule)}
+thead th{font-size:14px;font-weight:600;color:var(--muted);border-bottom:1.5px solid var(--ink);padding-top:0}
+tbody th,.ref td:first-child,.prob td:first-child,.fin td:first-child{font-weight:600}
+.ref td:first-child{width:11em}
+.ref td.src{width:13em;white-space:normal}
+.fib th[scope=row]{width:9em}
+@media(max-width:600px){
+table{font-size:15px}
+.stack thead{display:none}
+.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--rule)}
+.stack td,.stack th{display:flow-root;border:0;padding:3px 0 3px 116px;width:auto!important}
+.stack td::before{content:attr(data-l);float:left;width:104px;margin-left:-116px;color:var(--muted);font-size:14px;font-weight:400;line-height:1.6}
+.stack tr>:first-child{padding-left:0;font-size:16px;font-weight:700}
+.stack tr>:first-child::before{display:none}
+.stack td.src{white-space:normal}
+}
+
+.ck-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.ck-meter{flex:1 1 240px;display:grid;gap:8px;max-width:520px}
+.ck-meter p{margin:0;font-weight:600}
+.bar{height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--hatch);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.ck-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.items{display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px}
+.ck{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid var(--rule);cursor:pointer}
+.ck input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent);cursor:pointer}
+.ck b{display:block;font-weight:600;line-height:1.35}
+.ck small{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+.ck:has(input:checked) b{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:var(--accent)}
+@media(max-width:900px){.ck-cols{grid-template-columns:minmax(0,1fr)}.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.items{grid-template-columns:minmax(0,1fr)}}
+
+.calc{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border:1px solid var(--rule);border-radius:14px;overflow:hidden;margin-top:12px}
+.calc-in,.calc-out{padding:clamp(16px,2.4vw,28px)}
+.calc-out{background:var(--linen);display:grid;align-content:center;gap:8px}
+.calc-out .small{margin:0;color:var(--ink)}
+.big{font-weight:800;font-stretch:100%;font-size:clamp(32px,4.6vw,52px);white-space:nowrap;font-variant-numeric:tabular-nums}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.presets button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.presets button:hover{border-color:var(--accent)}
+.presets button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.inp{display:flex;align-items:center;border:1px solid var(--hatch);border-radius:10px;background:var(--bg)}
+.inp:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.inp input{flex:1;font:inherit;font-size:16px;border:0;background:transparent;color:inherit;padding:10px 12px;min-height:44px;width:100%}
+.inp input:focus-visible{outline:0}
+.inp span{padding-right:12px;color:var(--muted);white-space:nowrap}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.err{color:var(--err);font-size:14px;margin:14px 0 0}
+.facts{margin:6px 0 0}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line2)}
+.facts dd{margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.warn{margin:0;font-weight:600}
+@media(max-width:760px){.calc{grid-template-columns:minmax(0,1fr)}.calc-out{order:-1}}
+
+.fig-d svg{display:block;width:100%;height:auto;max-width:480px}
+.fig-d figcaption{margin-top:10px;max-width:58ch}
+.st-wood{fill:var(--wood)}.st-open{fill:var(--panel)}.st-fab{fill:var(--linen)}.st-stp{fill:var(--ink)}.st-stp2{fill:var(--ink);opacity:.5}
+.st-h{stroke:var(--hatch);stroke-width:1.2}
+.st-b1{fill:var(--accent)}.st-b2{fill:var(--bg);stroke:var(--accent);stroke-width:1.5}
+.st-t1,.st-t2,.st-lbl{font:700 12px "Instrument Sans",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.st-t1{fill:var(--on-accent)}.st-t2{fill:var(--accent)}.st-lbl{fill:var(--muted);font-weight:500}
+.cd-sq{fill:var(--g1);stroke:var(--hatch);stroke-width:.8}.cd-ln{fill:none;stroke:rgba(40,34,24,.42);stroke-width:1.3}
+.cd-t{font:600 12px "Instrument Sans",system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.cd-s{font:500 12px "Instrument Sans",system-ui,sans-serif;fill:var(--muted);text-anchor:middle}
+.cd-ar{fill:var(--accent)}
+
+.sched{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.sched li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.sched .t{font-size:26px;font-weight:800;font-stretch:110%;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sched li:last-child .t{color:var(--accent)}
+
+.sid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sid .sw{height:140px;border-radius:10px;background:linear-gradient(160deg,rgba(255,255,255,.7),rgba(255,255,255,0) 45%),linear-gradient(rgba(186,128,40,var(--t)),rgba(186,128,40,var(--t))),#fbfaf6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.sid b{display:block;margin-top:10px;font-weight:600}
+.sid span{display:block}
+.sid figcaption{grid-column:1/-1}
+
+.tones{list-style:none;margin:clamp(22px,3vw,32px) 0 10px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.tones li{display:grid;gap:10px;align-content:start}
+.tones .sw{height:104px;border-radius:10px;background:linear-gradient(100deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%),var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tones b{display:block;font-weight:600;line-height:1.3}
+.tones span{display:block;font-size:14px;color:var(--muted);line-height:1.4;margin-top:2px}
+@media(max-width:760px){.tones{grid-template-columns:minmax(0,1fr);gap:12px}.tones li{grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px}.tones .sw{height:56px}}
+
+.glos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);margin:0}
+.glos div{padding:12px 0;border-top:1px solid var(--rule)}
+.glos dt{font-weight:700}
+.glos dd{margin:2px 0 0}
+@media(max-width:600px){.glos{grid-template-columns:minmax(0,1fr)}}
+.fontes{columns:2 320px;column-gap:56px;padding:0;margin:0;list-style:none}
+.fontes li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--rule)}
+.fontes span{display:block;font-size:14px;color:var(--muted)}
+.foot{background:var(--linen)}
+.foot p{margin:0;max-width:74ch;font-size:15px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Stretching, sizing, gesso and sanding, with the measurements and timing of each step."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/preparar-tela/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/preparar-tela/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/preparar-tela/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/preparar-tela/"><meta property="og:title" content="The canvas before the paint"><meta property="og:description" content="Stretching, sizing, gesso and sanding, with the measurements and timing of each step."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/preparar-tela.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-gab8;src:url(/biblioteca/fontes/titulos/l-gab8.woff2);font-display:swap}@font-face{font-family:l-syn8;src:url(/biblioteca/fontes/titulos/l-syn8.woff2);font-display:swap}@font-face{font-family:l-yous4;src:url(/biblioteca/fontes/titulos/l-yous4.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}nav.toc{position:relative!important;top:0!important}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#cf3f1d"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#arte">Art</a><a class="i" href="/biblioteca/preparar-tela/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="head">
+      <h1>Preparing the canvas for acrylic paint</h1>
+      <p class="lead">Stretch the canvas, size it if it is raw and you will use transparent layers, apply 2 to 3 thin coats of acrylic gesso crossing the direction, sand if you want it smooth and wait 24&nbsp;h before painting.</p>
+    </div>
+    <figure class="xsec-fig">
+      <div class="xsec">
+        <div class="xs-art"><svg id="xs" class="build" role="img" aria-label="Cross-section of a prepared canvas: stretched canvas at the bottom, optional sizing, two to three coats of acrylic gesso, optional toned ground and the painting on top."></svg></div>
+        <ul class="xs-rows">
+          <li data-layer="paint"><b>Acrylic painting</b><span>Start 24&nbsp;h after the last coat of gesso.</span></li>
+          <li data-layer="tone"><b>Toned ground <em>optional</em></b><span>A thin wash of color that takes away the pure white.</span></li>
+          <li data-layer="gesso"><b>Acrylic gesso <em>2 to 3 coats</em></b><span>Thin, crossing the direction, with 1&nbsp;h or more between them.</span></li>
+          <li data-layer="seal"><b>Sizing <em>optional</em></b><span>Gloss medium on raw canvas prevents yellowish stains.</span></li>
+          <li data-layer="fabric"><b>Stretched canvas</b><span>Cotton or linen, tight on the stretcher before anything else.</span></li>
+        </ul>
+      </div>
+      <figcaption>Schematic cross-section: the layers go from bottom to top. Thicknesses not to scale.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Sections">
+  <div class="scroll">
+    <a href="#resumo">Summary</a><a href="#materiais">Materials</a><a href="#tela">The canvas</a><a href="#esticar">Stretching</a><a href="#selar">Sizing</a><a href="#gesso">Gesso</a><a href="#textura">Sanding and texture</a><a href="#fundo">Ground</a><a href="#pronta">Ready-made canvas</a><a href="#problemas">Problems</a><a href="#seguranca">Safety</a><a href="#glossario">Glossary</a><a href="#fontes">Sources</a>
+  </div>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece" class="sec band"><div class="wrap"><div class="pc"><h2 id="va-direto">Go straight to what you need</h2><ul class="pc-rumo"><li><a href="#pronta"><b>I bought a ready-made canvas</b>Four checks</a></li><li><a href="#esticar"><b>I'm going to stretch canvas</b>From the center to the corners</a></li><li><a href="#gesso"><b>How many coats?</b>Thin, crossed and with patience</a></li><li><a href="#textura"><b>I want a smooth canvas</b>Sanding and texture</a></li><li><a href="#problemas"><b>The gesso cracked</b>Flaws and fixes</a></li><li><a href="#materiais"><b>What to get ready</b>A checklist</a></li></ul></div></div></section><!--/abre-->
+<section id="resumo" class="sec band" style="border-top:0">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-oito-numeros-para-ter-a-mao">Eight numbers to keep at hand</h2>
+      <p>The essentials of each step, with the origin of each recommendation. The details are in the sections below.</p>
+    </div>
+    <div class="tbl">
+      <table class="stack ref">
+        <thead><tr><th scope="col">Step</th><th scope="col">Recommendation</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><td>Coats of gesso</td><td>Raw canvas: 2 to 3, thin. Ready-made canvas: 1 to 2 extra if the factory coat is thin.</td><td class="src">Golden, Winsor &amp; Newton</td></tr>
+          <tr><td>Dilution</td><td>Optional. No more than 25% water; some formulas call for up to 20%.</td><td class="src">Golden</td></tr>
+          <tr><td>Between coats</td><td>At least 1&nbsp;h. A thin film is touch dry within 2&nbsp;h above 18&nbsp;°C, with humidity below 70%.</td><td class="src">Winsor &amp; Newton, Golden</td></tr>
+          <tr><td>Before painting</td><td>24&nbsp;h after the last coat.</td><td class="src">Winsor &amp; Newton, Liquitex</td></tr>
+          <tr><td>Temperature</td><td>Ideally above 16&nbsp;°C. Never below 9&nbsp;°C.</td><td class="src">Golden</td></tr>
+          <tr><td>Sizing</td><td>2 coats of gloss acrylic medium, only on raw canvas and only if there will be transparent layers.</td><td class="src">Golden</td></tr>
+          <tr><td>Sandpaper</td><td>Fine between coats. For a smooth finish, 400-grit wet sandpaper with a spray bottle.</td><td class="src">Liquitex</td></tr>
+          <tr><td>Canvas allowance</td><td>Bar depth plus 2.5 to 3&nbsp;cm per side; about 5&nbsp;cm on a standard bar.</td><td class="src">Format</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="materiais" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-separe-tudo-antes-de-abrir-o-gesso">Get everything ready before opening the gesso</h2>
+      <p>Acrylic gesso dries fast on the brush and in the pot. Tick what is already on the table; the list is saved in this browser.</p>
+    </div>
+    <div id="check">
+      <div class="ck-top">
+        <div class="ck-meter"><p id="ckCount">0 of 18 ready</p><div class="bar"><i id="ckBar"></i></div></div>
+        <button type="button" class="btn" id="ckReset">Clear ticks</button>
+      </div>
+      <div class="ck-cols">
+        <fieldset><legend>Essential</legend><div class="items">
+          <label class="ck"><input type="checkbox" id="m-gesso"><span><b>Acrylic gesso</b><small>Acrylic ground for canvas. It is not plaster powder for building.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-trincha"><span><b>Soft flat brush, 5 to 8 cm</b><small>Synthetic bristles, kept only for gesso.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-pote"><span><b>Pot and clean water</b><small>To thin the 1st coat and wash the brush right away.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-lixa"><span><b>Fine sandpaper, 220 to 400 grit</b><small>400-grit wet sandpaper for a smooth finish.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-pano"><span><b>Soft damp cloth</b><small>Removes sanding dust before the next coat.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-calco"><span><b>Plastic sheet and blocks</b><small>They cover the table and keep the canvas raised while it dries.</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>For stretching raw canvas</legend><div class="items">
+          <label class="ck"><input type="checkbox" id="m-lona"><span><b>Cotton or linen canvas</b><small>In the size the cutting calculator gives.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-chassi"><span><b>Stretcher and wedges</b><small>Dry, straight bars. Keep the wedges.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-alicate"><span><b>Canvas pliers</b><small>Give traction without tearing; pre-primed canvas requires them.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-grampeador"><span><b>Upholstery stapler</b><small>Gun type, with staples to spare.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-esquadro"><span><b>Square and tape measure</b><small>To check the diagonals of the stretcher.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-tesoura"><span><b>Scissors</b><small>A snip at the mark, then tear along the thread.</small></span></label>
+        </div></fieldset>
+        <fieldset><legend>Optional</legend><div class="items">
+          <label class="ck"><input type="checkbox" id="m-medium"><span><b>Gloss acrylic medium</b><small>Sizing against stains on raw canvas.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-rolo"><span><b>Low-foam roller</b><small>Speeds up large canvases; smooth afterwards with the brush.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-espatula"><span><b>Wide spatula</b><small>Pushes the gesso into the weave or creates texture.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-tinta"><span><b>Acrylic paint for the ground</b><small>Ocher, sienna, umber or gray.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-borrifador"><span><b>Spray bottle</b><small>Wet sanding and tension adjustment.</small></span></label>
+          <label class="ck"><input type="checkbox" id="m-mascara"><span><b>FFP2 or N95 mask</b><small>Essential if you sand dry.</small></span></label>
+        </div></fieldset>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tela" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-escolha-o-tecido-e-leia-a-etiqueta">Choose the fabric and read the label</h2>
+      <p>Cotton, linen and polyester all accept acrylic gesso. What changes is the cost, the texture and how much the fabric moves over time.</p>
+    </div>
+    <div class="tbl">
+      <table class="stack fib">
+        <thead><tr><th scope="col"><span class="small">Fabric</span></th><th scope="col">Cotton</th><th scope="col">Linen</th><th scope="col">Polyester</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cost</th><td>Cheapest</td><td>Most expensive</td><td>In between</td></tr>
+          <tr><th scope="row">Surface</th><td>Regular weave</td><td>Irregular, livelier weave</td><td>Very even and smooth</td></tr>
+          <tr><th scope="row">Behavior</th><td>Elastic; gives and slackens with time and humidity</td><td>Long, strong fiber, very durable</td><td>Barely reacts to humidity</td></tr>
+          <tr><th scope="row">Good for</th><td>Studies and most work</td><td>Works made to last</td><td>Fine detail and smooth surfaces</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols mt">
+      <div class="note">
+        <h3 id="s-crua-ou-pronta">Raw or ready-made?</h3>
+        <p><b>Raw canvas</b> by the meter, plus a stretcher: more work, but you choose the size, the texture and how many coats to give. Worth it for large or non-standard formats.</p>
+        <p><b>Ready-made canvas</b> comes stretched and with factory gesso. It is practical, but on the cheapest ones the coat is usually thin; one or two extra coats improve the surface a lot.</p>
+      </div>
+      <div class="note">
+        <h3 id="s-leia-a-etiqueta">Read the label</h3>
+        <p><b>Acrylic or universal:</b> fine to use. <b>Oil:</b> don't use acrylics. Oil over acrylic works; acrylic over oil does not <span class="src">(Winsor &amp; Newton)</span>.</p>
+        <p><b>Boards and panels</b>, such as canvas board and MDF, don't slacken. Wood also releases impurities that stain acrylics, so it is worth sealing before the gesso <span class="src">(Natural Pigments)</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="esticar" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-estique-do-centro-para-os-cantos">Stretch from the center to the corners</h2>
+      <p>Only raw canvas goes through this. The right tension is firm like a drum skin, without warping the stretcher.</p>
+    </div>
+    <h3 id="s-calculadora-de-corte">Cutting calculator</h3>
+    <div class="calc" id="calc">
+      <div class="calc-in">
+        <p class="small">Stretcher measurements from the front. The allowance on the back is the strip the staples hold.</p>
+        <div class="presets" role="group" aria-label="Common sizes">
+          <button type="button" data-w="20" data-h="30">20 × 30</button>
+          <button type="button" data-w="30" data-h="40">30 × 40</button>
+          <button type="button" data-w="40" data-h="50">40 × 50</button>
+          <button type="button" data-w="50" data-h="70">50 × 70</button>
+          <button type="button" data-w="60" data-h="90">60 × 90</button>
+          <button type="button" data-w="90" data-h="120">90 × 120</button>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="cw">Width</label><div class="inp"><input id="cw" type="text" inputmode="decimal" autocomplete="off" value="40"><span>cm</span></div></div>
+          <div class="field"><label for="ch">Height</label><div class="inp"><input id="ch" type="text" inputmode="decimal" autocomplete="off" value="50"><span>cm</span></div></div>
+          <div class="field"><label for="cd">Depth</label><div class="inp"><input id="cd" type="text" inputmode="decimal" autocomplete="off" value="2"><span>cm</span></div><p class="hint">Of the bar. Standard: 2&nbsp;cm; gallery: 4&nbsp;cm.</p></div>
+          <div class="field"><label for="cb">Allowance on the back</label><div class="inp"><input id="cb" type="text" inputmode="decimal" autocomplete="off" value="3"><span>cm</span></div><p class="hint">Minimum of 2.5&nbsp;cm.</p></div>
+        </div>
+        <p class="err" id="cErr" hidden>Use measurements between 5 and 400&nbsp;cm, depth up to 15&nbsp;cm and allowance between 1 and 15&nbsp;cm.</p>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <p class="small">Cut the canvas to</p>
+        <p class="big" id="cOut">50 × 60 cm</p>
+        <dl class="facts">
+          <div><dt>Margin per side</dt><dd id="cM">5 cm</dd></div>
+          <div><dt>Fabric</dt><dd id="cA">0.30 m²</dd></div>
+          <div><dt>Staples, every 2.5 cm</dt><dd id="cS">≈ 70</dd></div>
+        </dl>
+        <p class="warn" id="cWarn" hidden>Above about 90 × 120 cm, use deeper bars and a crossbar in the middle.</p>
+      </div>
+    </div>
+
+    <div class="cols wl mt">
+      <ol class="steps">
+        <li><h3 id="s-confira-o-chassi">Check the stretcher</h3><p>Fit the bars together and measure both diagonals: they must be equal. A difference means the stretcher is out of square <span class="src">(Format)</span>.</p></li>
+        <li><h3 id="s-corte-a-lona">Cut the canvas</h3><p>Use the calculator above. Snip with scissors at the mark and tear: the fabric opens straight, following the thread <span class="src">(Format)</span>. If you are going to wash the canvas against stains, wash before measuring, because it shrinks.</p></li>
+        <li><h3 id="s-centralize">Center it</h3><p>Canvas on the table with the painting side down, stretcher on top and threads parallel to the bars.</p></li>
+        <li><h3 id="s-grampeie-os-quatro-centros">Staple the four centers</h3><p>One staple in the middle of one side. Stretch with the pliers and staple the middle of the opposite side; repeat on the other two. Pull until V-shaped wrinkles appear on both sides of the staple <span class="src">(Format)</span>.</p></li>
+        <li><h3 id="s-avance-para-os-cantos">Move toward the corners</h3><p>From the center outward, alternating opposite sides, one staple every 2.5&nbsp;cm. Stop about 5&nbsp;cm from each corner <span class="src">(Format)</span>.</p></li>
+        <li><h3 id="s-dobre-os-cantos">Fold the corners</h3><p>Fold like the corner of a bedsheet, close to the bar, line the fold up with the edge and staple. The bulk of the fold looks best on the top and bottom edges <span class="src">(Format)</span>.</p></li>
+        <li><h3 id="s-confira-a-tensao">Check the tension</h3><p>Firm, without overdoing it: too much tension warps the stretcher <span class="src">(Liquitex)</span>. The water in the gesso will still shrink raw canvas a little. Light wrinkles disappear with a sponge of hot water on both sides <span class="src">(Format)</span>. Keep the wedges for when the canvas slackens.</p></li>
+      </ol>
+      <figure class="fig-d sticky">
+        <svg viewBox="0 0 340 240" role="img" aria-label="Back of the stretcher with the order of the staples: first the middle of each side, on opposite sides, then from the center to the corners, leaving the corners free.">
+          <defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="st-h"/></pattern></defs>
+          <rect x="20" y="16" width="300" height="208" rx="2" class="st-wood"/>
+          <rect x="46" y="42" width="248" height="156" class="st-open"/>
+          <path d="M20 16H320V224H20Z M36 32V208H304V32Z" fill-rule="evenodd" class="st-fab"/>
+          <g fill="url(#hx)"><rect x="20" y="16" width="40" height="40"/><rect x="280" y="16" width="40" height="40"/><rect x="20" y="184" width="40" height="40"/><rect x="280" y="184" width="40" height="40"/></g>
+          <g class="st-stp2">
+            <rect x="69" y="22.5" width="10" height="3"/><rect x="93" y="22.5" width="10" height="3"/><rect x="117" y="22.5" width="10" height="3"/><rect x="213" y="22.5" width="10" height="3"/><rect x="237" y="22.5" width="10" height="3"/><rect x="261" y="22.5" width="10" height="3"/>
+            <rect x="69" y="214.5" width="10" height="3"/><rect x="93" y="214.5" width="10" height="3"/><rect x="117" y="214.5" width="10" height="3"/><rect x="213" y="214.5" width="10" height="3"/><rect x="237" y="214.5" width="10" height="3"/><rect x="261" y="214.5" width="10" height="3"/>
+            <rect x="26.5" y="67" width="3" height="10"/><rect x="26.5" y="163" width="3" height="10"/><rect x="310.5" y="67" width="3" height="10"/><rect x="310.5" y="163" width="3" height="10"/>
+          </g>
+          <g class="st-stp">
+            <rect x="141" y="22.5" width="10" height="3"/><rect x="165" y="22.5" width="10" height="3"/><rect x="189" y="22.5" width="10" height="3"/>
+            <rect x="141" y="214.5" width="10" height="3"/><rect x="165" y="214.5" width="10" height="3"/><rect x="189" y="214.5" width="10" height="3"/>
+            <rect x="26.5" y="91" width="3" height="10"/><rect x="26.5" y="115" width="3" height="10"/><rect x="26.5" y="139" width="3" height="10"/>
+            <rect x="310.5" y="91" width="3" height="10"/><rect x="310.5" y="115" width="3" height="10"/><rect x="310.5" y="139" width="3" height="10"/>
+          </g>
+          <g>
+            <circle cx="170" cy="62" r="10" class="st-b1"/><text x="170" y="62" class="st-t1">1</text>
+            <circle cx="170" cy="178" r="10" class="st-b1"/><text x="170" y="178" class="st-t1">2</text>
+            <circle cx="66" cy="120" r="10" class="st-b1"/><text x="66" y="120" class="st-t1">3</text>
+            <circle cx="274" cy="120" r="10" class="st-b1"/><text x="274" y="120" class="st-t1">4</text>
+            <circle cx="146" cy="62" r="10" class="st-b2"/><text x="146" y="62" class="st-t2">5</text>
+            <circle cx="194" cy="62" r="10" class="st-b2"/><text x="194" y="62" class="st-t2">6</text>
+            <circle cx="146" cy="178" r="10" class="st-b2"/><text x="146" y="178" class="st-t2">7</text>
+            <circle cx="194" cy="178" r="10" class="st-b2"/><text x="194" y="178" class="st-t2">8</text>
+            <circle cx="66" cy="96" r="10" class="st-b2"/><text x="66" y="96" class="st-t2">9</text>
+            <circle cx="66" cy="144" r="10" class="st-b2"/><text x="66" y="144" class="st-t2">10</text>
+            <circle cx="274" cy="96" r="10" class="st-b2"/><text x="274" y="96" class="st-t2">11</text>
+            <circle cx="274" cy="144" r="10" class="st-b2"/><text x="274" y="144" class="st-t2">12</text>
+          </g>
+          <text x="170" y="120" class="st-lbl">back of the canvas</text>
+        </svg>
+        <figcaption>Back of the stretcher. Start with the middle of each side, always on opposite sides (1 to 4), and move from the center to the corners alternating sides. The hatched areas, about 5&nbsp;cm at each corner, stay free for the fold.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="selar" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-sele-a-lona-crua-so-se-for-usar-transparencias">Size raw canvas only if you will use transparent layers</h2>
+      <p>With acrylics, sizing does not protect the fiber. It prevents yellowish stains that rise from the fabric.</p>
+    </div>
+    <div class="cols">
+      <div class="prose">
+        <h3 id="s-por-que-a-cola-tradicional-fica-de-fora">Why traditional glue stays out</h3>
+        <p>In oil painting, the canvas gets glue (sizing) so the oil does not attack the fiber. With acrylics that problem does not exist, and the acrylic gesso itself is the ground. Rabbit-skin glue, besides being unnecessary, keeps reacting to humidity in the air and can lead to cracks and deformation on stretched canvas <span class="src">(MITRA)</span>.</p>
+        <h3 id="s-o-que-e-sid">What SID is</h3>
+        <p>It is support-induced discoloration. The water in the gesso and paint dissolves impurities in the fabric and carries them to the surface, where they dry in a yellowish or amber tone <span class="src">(Golden, Liquitex)</span>. It shows most in gels, mediums and transparent glazes; in an opaque painting it makes no difference <span class="src">(Natural Pigments, Liquitex)</span>.</p>
+        <h3 id="s-como-selar">How to size</h3>
+        <p>Before the gesso, apply 2 coats of gloss acrylic medium and let it dry well <span class="src">(Golden)</span>. Golden used to recommend GAC 100 and now recommends Gloss Medium, which blocked better in tests. Washing and drying raw canvas before stretching also reduces the problem <span class="src">(Liquitex)</span>.</p>
+        <p class="note">Want to paint on visible canvas? Use gloss or matte medium instead of gesso: it seals and leaves the fabric's natural color showing <span class="src">(Liquitex)</span>.</p>
+      </div>
+      <figure class="sid">
+        <div><div class="sw" style="--t:.34"></div><b>Without sizing</b><span class="small">The gel dries with an amber tone.</span></div>
+        <div><div class="sw" style="--t:0"></div><b>With 2 coats of medium</b><span class="small">The white stays clean.</span></div>
+        <figcaption>Illustration of the effect: the same transparent gel applied over gesso on raw canvas.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="gesso" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-demaos-finas-cruzadas-e-com-paciencia">Thin coats, crossed and with patience</h2>
+      <p>One thick layer all at once cracks. Several thin ones, each in the opposite direction to the last, give an even, flexible ground.</p>
+    </div>
+    <div class="cols wl">
+      <ol class="steps">
+        <li><h3 id="s-prepare-o-ambiente">Prepare the room</h3><p>Work above 16&nbsp;°C. Below 9&nbsp;°C the acrylic film does not form properly, and cracks, poor adhesion and milky stains appear <span class="src">(Golden)</span>. Cover the table and rest the canvas on blocks.</p></li>
+        <li><h3 id="s-mexa-sem-sacudir">Stir without shaking</h3><p>Stir the gesso slowly in the pot. Shaking fills the mixture with bubbles.</p></li>
+        <li><h3 id="s-1-demao-para-dentro-da-trama">1st coat, into the weave</h3><p>If you like, thin with a little water, 25% at most <span class="src">(Golden)</span>. Work the brush, or a spatula, pushing the gesso into the fabric: this coat penetrates, and the next one bonds to it and levels.</p></li>
+        <li><h3 id="s-finas-e-cruzadas">Thin and crossed</h3><p>Each coat thin and even, in the opposite direction to the last. Do the sides too if the canvas will be shown without a frame.</p></li>
+        <li><h3 id="s-espere-entre-demaos">Wait between coats</h3><p>At least 1&nbsp;h <span class="src">(Winsor &amp; Newton)</span>. If the surface still feels cold to the touch, water is evaporating: wait longer. Liquitex is more conservative and asks for 24&nbsp;h even between coats.</p></li>
+        <li><h3 id="s-rolo-so-com-acabamento">Roller, only with finishing</h3><p>On large canvases a roller speeds things up. Choose one that doesn't foam and smooth the marks with the brush before the gesso starts to dry <span class="src">(Golden)</span>.</p></li>
+        <li><h3 id="s-quantas-demaos">How many coats</h3><p>Raw canvas: 2 to 3, and at least 2 on fabric <span class="src">(Golden)</span>. Ready-made canvas: 1 to 2 extra if the coat is thin. More coats make the ground smoother and less absorbent.</p></li>
+        <li><h3 id="s-descanse-e-limpe">Rest and clean up</h3><p>Wait 24&nbsp;h before painting <span class="src">(Winsor &amp; Newton, Liquitex)</span>. Wash brush and pot right away, with warm water and soap <span class="src">(Golden)</span>: dry gesso no longer comes off the brush.</p></li>
+      </ol>
+      <div class="sticky">
+        <figure class="fig-d">
+          <svg viewBox="0 0 330 150" role="img" aria-label="Three coats of gesso, each brushed in the opposite direction to the last: horizontal, vertical and horizontal.">
+            <defs>
+              <pattern id="bh" width="90" height="9" patternUnits="userSpaceOnUse"><path d="M-2 4.5C20 3 42 6 64 4.2S88 4.6 92 4.5" class="cd-ln"/></pattern>
+              <pattern id="bv" width="90" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><path d="M-2 4.5C20 3 42 6 64 4.2S88 4.6 92 4.5" class="cd-ln"/></pattern>
+            </defs>
+            <g transform="translate(10 8)"><rect width="90" height="90" rx="4" class="cd-sq"/><rect width="90" height="90" rx="4" fill="url(#bh)"/></g>
+            <g transform="translate(120 8)"><rect width="90" height="90" rx="4" class="cd-sq"/><rect width="90" height="90" rx="4" fill="url(#bv)"/></g>
+            <g transform="translate(230 8)"><rect width="90" height="90" rx="4" class="cd-sq"/><rect width="90" height="90" rx="4" fill="url(#bh)"/></g>
+            <polygon points="104,48 114,53 104,58" class="cd-ar"/><polygon points="214,48 224,53 214,58" class="cd-ar"/>
+            <text x="55" y="120" class="cd-t">1st coat</text><text x="165" y="120" class="cd-t">2nd coat</text><text x="275" y="120" class="cd-t">3rd coat</text>
+            <text x="55" y="138" class="cd-s">horizontal</text><text x="165" y="138" class="cd-s">vertical</text><text x="275" y="138" class="cd-s">horizontal</text>
+          </svg>
+          <figcaption>Each coat crosses the last, with at least 1&nbsp;h between them.</figcaption>
+        </figure>
+        <h3 id="s-um-ritmo-possivel-em-horas-desde-a-1-demao" style="margin:28px 0 10px">A possible schedule, in hours from the 1st coat</h3>
+        <ol class="sched">
+          <li><span class="t">0 h</span><span>1st coat, slightly thinned, into the weave</span></li>
+          <li><span class="t">1 h</span><span>2nd coat, in the opposite direction</span></li>
+          <li><span class="t">2 h</span><span>3rd coat, if you want more coverage</span></li>
+          <li><span class="t">3 h</span><span>Fine sandpaper and damp cloth, if you want a smooth ground</span></li>
+          <li><span class="t">24 h</span><span>Ready to paint</span></li>
+        </ol>
+        <p class="small" style="margin-top:10px">Minimum schedule on a dry day, above 18&nbsp;°C. In cold or high humidity, lengthen the intervals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="textura" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-a-lixa-decide-se-a-base-fica-lisa-ou-com-dente">Sanding decides whether the ground is smooth or toothy</h2>
+      <p>Tooth is the slight roughness that makes paint grip. Choose the finish by the kind of painting that will go on top.</p>
+    </div>
+    <div class="tbl">
+      <table class="stack fin">
+        <thead><tr><th scope="col">Finish</th><th scope="col">How to do it</th><th scope="col">What for</th></tr></thead>
+        <tbody>
+          <tr><td>Toothy</td><td>2 coats; fine sandpaper only to remove lumps and hairs.</td><td>Loose brushwork; the paint grips well.</td></tr>
+          <tr><td>Smooth</td><td>3 or more thin coats, sanding between them; the last one wet, with 400-grit wet sandpaper and a spray bottle, in circular motions <span class="src">(Liquitex)</span>.</td><td>Fine detail, glazes, portraits.</td></tr>
+          <tr><td>Textured</td><td>Heavy modeling paste or pumice gel, applied with a spatula <span class="src">(Golden)</span>.</td><td>Body and impasto; more tooth without losing flexibility.</td></tr>
+          <tr><td>Absorbent</td><td>3 parts gesso to 1 of modeling paste <span class="src">(Liquitex)</span>.</td><td>Pastel, charcoal or graphite on the ground.</td></tr>
+          <tr><td>Less absorbent</td><td>Gesso mixed with matte medium <span class="src">(Liquitex)</span>.</td><td>The paint flows more and takes longer to dry.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3 mt">
+      <div><h3 id="s-a-seco-ou-a-umido">Dry or wet</h3><p>Dry, the heat clogs the sandpaper fast. Wet, the result is better and raises almost no dust <span class="src">(Golden)</span>.</p></div>
+      <div><h3 id="s-sem-exagero">Don't overdo it</h3><p>Too much sanding makes the ground brittle and prone to cracking <span class="src">(Liquitex)</span>. Support the canvas from behind with a book or a board so the stretcher bars don't leave marks.</p></div>
+      <div><h3 id="s-tire-o-po">Remove the dust</h3><p>Wipe with a soft damp cloth before the next coat. Leftover dust harms adhesion <span class="src">(Golden)</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="fundo" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-um-meio-tom-ajuda-a-julgar-os-valores">A midtone helps you judge values</h2>
+      <p>On pure white, the first strokes look darker than they are and every gap between them glares. A colored ground solves both.</p>
+    </div>
+    <div class="cols">
+      <div><h3 id="s-na-ultima-demao">In the last coat</h3><p>Mix a little acrylic paint into the gesso until you reach the tone. Golden sets no ratio; the point is to keep the layer thin, because tinted gesso in a thick layer can crack <span class="src">(Golden)</span>.</p></div>
+      <div><h3 id="s-por-cima-em-aguada">On top, as a wash</h3><p>Once the gesso is dry, brush on acrylic well thinned with water: this is the imprimatura. It dries in minutes, and a cloth removes the excess while it is still damp, if you want a lighter tone.</p></div>
+    </div>
+    <ul class="tones">
+      <li><div class="sw" style="--c:#c27a52"></div><div><b>Burnt sienna</b><span>Warm; vibrates under blues and greens.</span></div></li>
+      <li><div class="sw" style="--c:#d8aa5a"></div><div><b>Yellow ocher</b><span>Warm, soft light.</span></div></li>
+      <li><div class="sw" style="--c:#9b8a6f"></div><div><b>Raw umber</b><span>Neutral; good for drawing the values.</span></div></li>
+      <li><div class="sw" style="--c:#9c9c98"></div><div><b>Neutral gray</b><span>A truer reading of value and color.</span></div></li>
+      <li><div class="sw" style="--c:#8e9270"></div><div><b>Verdaccio</b><span>Grayish olive green, a classic under skin tones.</span></div></li>
+    </ul>
+    <p class="small">Tones shown as a wash over white gesso; the result varies with brand and dilution.</p>
+  </div>
+</section>
+
+<section id="pronta" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-tela-comprada-tambem-pede-revisao">A store-bought canvas needs a check too</h2>
+      <p>Four checks before painting, and what to do with a used canvas.</p>
+    </div>
+    <div class="cols">
+      <ol class="steps">
+        <li><h3 id="s-etiqueta">Label</h3><p>Acrylic or universal, fine. Oil, no.</p></li>
+        <li><h3 id="s-camada">Coat</h3><p>Run your hand over it. Very open weave or a thin, uneven coat: sand lightly and apply 1 or 2 coats <span class="src">(Liquitex)</span>.</p></li>
+        <li><h3 id="s-tensao">Tension</h3><p>Tap with a finger: it should sound firm. If slack, tap the wedges gently in the inner corners or spray water on the back and let it dry.</p></li>
+        <li><h3 id="s-amassado">Dents</h3><p>Spray water on the back, only on the sunken area, and let it dry lying flat.</p></li>
+      </ol>
+      <div class="note">
+        <h3 id="s-reaproveitar-uma-tela">Reusing a canvas</h3>
+        <p><b>Over old acrylic:</b> sand lightly to create adhesion, remove the dust with a damp cloth and apply 1 or 2 coats of gesso <span class="src">(Winsor &amp; Newton)</span>.</p>
+        <p><b>Over old oil:</b> don't apply acrylic gesso. Adhesion is far below that of a new canvas <span class="src">(MITRA)</span>; use another canvas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="problemas" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-quando-algo-da-errado">When something goes wrong</h2>
+      <p>The most common flaws, what usually causes them and how to fix them.</p>
+    </div>
+    <div class="tbl">
+      <table class="stack prob">
+        <thead><tr><th scope="col">Symptom</th><th scope="col">Likely cause</th><th scope="col">Solution</th></tr></thead>
+        <tbody>
+          <tr><td>Gesso cracked as it dried</td><td>One thick coat at once, or cold below 9&nbsp;°C</td><td>Sand and redo in thin coats, above 16&nbsp;°C</td></tr>
+          <tr><td>Bubbles and pinholes</td><td>Shaken gesso, a foaming roller, a thick coat</td><td>Stir slowly and smooth with the brush before it dries</td></tr>
+          <tr><td>Slack canvas after the gesso</td><td>Too little tension when stretching, or damp air</td><td>Tap the wedges gently or spray water on the back</td></tr>
+          <tr><td>Lines from the bars on the front</td><td>Pressure against the stretcher while sanding or painting</td><td>Support the canvas from behind and ease the pressure near the edges</td></tr>
+          <tr><td>Paint sinks and dries dull and patchy</td><td>Ground too absorbent</td><td>One more coat of gesso, or gesso with matte medium</td></tr>
+          <tr><td>Paint slides and doesn't cover</td><td>Ground too smooth or glossy</td><td>Fine sandpaper to create tooth</td></tr>
+          <tr><td>Yellowish stains in glazes and gels</td><td>SID: impurities in the fabric rise with the water</td><td>Size with gloss medium before the gesso, or paint opaquely on top</td></tr>
+          <tr><td>Dust and hairs stuck in the ground</td><td>Dirty surface or a shedding brush</td><td>Sand, remove the dust with a damp cloth and change the brush</td></tr>
+          <tr><td>Peeling acrylic</td><td>Canvas with an oil ground</td><td>Use an acrylic or universal canvas</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="seguranca" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-po-limpeza-e-descarte">Dust, cleaning and disposal</h2>
+      <p>Acrylic gesso is water-based, but sanding dust and leftovers call for care.</p>
+    </div>
+    <div class="grid2">
+      <div><h3 id="s-po-de-lixa">Sanding dust</h3><p>Prefer wet sanding. If dry, wear an FFP2 or N95 mask and ventilate the room: any fine dust is harmful if inhaled <span class="src">(MITRA)</span>.</p></div>
+      <div><h3 id="s-limpeza">Cleaning</h3><p>Wash brush, pots and hands soon after, with warm water and soap <span class="src">(Golden)</span>. Dry gesso no longer comes off the brush.</p></div>
+      <div><h3 id="s-descarte">Disposal</h3><p>Don't pour leftovers down the drain. Let the washing water settle or dry, put the solid residue in the trash and follow your city's rules; Golden recommends checking with local authorities.</p></div>
+      <div><h3 id="s-material-de-obra">Building materials</h3><p>Sealer, acrylic filler and wall paint are not formulated for art, and how they flex and age on canvas is unknown. They are fine for studies; for works meant to last, use artists' gesso and mediums.</p></div>
+    </div>
+  </div>
+</section>
+
+<!--treino--><section id="fixar" class="sec band"><div class="wrap"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>5 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"What happens to a thick coat of gesso?","o":["It cracks as it dries","It dries faster","It becomes more flexible"],"r":"Several thin coats give an even ground.","i":"#gesso"},{"p":"Where do you start stretching the canvas?","o":["At the center of each side","At one of the corners","Along one whole side"],"r":"From the center to the corners, alternating sides, the tension stays even.","i":"#esticar"},{"p":"Do I need to size raw canvas to paint with acrylics?","o":["Only if you will use transparent layers","Always, so the fiber doesn't rot","Never, under any circumstances"],"r":"With acrylics, sizing prevents yellowish stains that rise from the fabric.","i":"#selar"},{"p":"The label says “prepared for oil”. Will it do for acrylics?","o":["No","Yes, no problem","Yes, if you wash it first"],"r":"An oily ground does not hold acrylics. Look for acrylic or universal.","i":"#pronta"},{"p":"Which direction should each coat go?","o":["Across the previous one","Always in the same direction","In circles"],"r":"Crossing covers the gaps in the coat below.","i":"#gesso"}]</script></div></div></section><!--/treino-->
+<section id="glossario" class="sec band">
+  <div class="wrap">
+    <div class="sec-h"><h2 id="s-glossario">Glossary</h2></div>
+    <dl class="glos">
+      <div><dt>Stretcher</dt><dd>The wooden frame the canvas is stretched on; also called stretcher bars.</dd></div>
+      <div><dt>Wedges</dt><dd>Small pieces of wood fitted into the inner corners of the stretcher. Tapped gently, they push the bars apart and tighten the canvas.</dd></div>
+      <div><dt>Raw canvas</dt><dd>Unprepared fabric, sold by the meter.</dd></div>
+      <div><dt>Weight</dt><dd>The fabric's weight per area, in g/m². The higher, the heavier.</dd></div>
+      <div><dt>Weave</dt><dd>The interlacing of the threads: fine, medium or coarse.</dd></div>
+      <div><dt>Glue sizing</dt><dd>A layer of glue that protects the fiber from oil. Unnecessary with acrylics.</dd></div>
+      <div><dt>Priming</dt><dd>The ground that prepares the surface. With acrylics, the acrylic gesso.</dd></div>
+      <div><dt>Acrylic gesso</dt><dd>Acrylic resin in water, with white pigment and a filler such as chalk or silica. Nothing to do with building plaster.</dd></div>
+      <div><dt>Coat</dt><dd>Each layer applied.</dd></div>
+      <div><dt>Tooth</dt><dd>The slight roughness that makes paint grip.</dd></div>
+      <div><dt>Imprimatura</dt><dd>A thin wash of color over the white ground.</dd></div>
+      <div><dt>Medium</dt><dd>Acrylic resin without pigment, used to seal, thin or add gloss.</dd></div>
+      <div><dt>SID</dt><dd>A yellowish stain caused by impurities in the support that water carries to the surface.</dd></div>
+      <div><dt>Minimum film temperature</dt><dd>Below it, acrylic does not form a cohesive film; about 9&nbsp;°C for Golden acrylics.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="fontes" class="sec band">
+  <div class="wrap">
+    <div class="sec-h">
+      <h2 id="s-de-onde-vem-os-numeros">Where the numbers come from</h2>
+      <p>Data sheets and guides from manufacturers and a conservation center. Consulted in November 2026.</p>
+    </div>
+    <ul class="fontes">
+      <li><a href="https://goldenartistcolors.com/resources/black-and-white-gesso">Golden: Black &amp; White Gesso</a><span>Dilution, coats, drying, sanding, roller and tinting</span></li>
+      <li><a href="https://goldenartistcolors.com/resources/sandable-hard-gesso">Golden: Sandable Hard Gesso</a><span>Sizing against SID and dust removal</span></li>
+      <li><a href="https://justpaint.org/?p=19058">Just Paint (Golden): application temperature</a><span>Minimum of 9 °C and ideal range</span></li>
+      <li><a href="https://justpaint.org/?p=6200">Just Paint (Golden): SID</a><span>Switch from GAC 100 to Gloss Medium</span></li>
+      <li><a href="https://liquitex.com/blogs/tips-techniques-how-tos/how-to-prep-your-surface">Liquitex: Surface prep</a><span>Tension, SID, 400-grit sanding, mixes with medium and paste</span></li>
+      <li><a href="https://eu.winsornewton.com/blogs/guides/how-to-make-cotton-canvas-smoother">Winsor &amp; Newton: smoother cotton canvas</a><span>Coats, 1 h interval and 24 h wait</span></li>
+      <li><a href="https://eu.winsornewton.com/blogs/guides/understanding-acrylic-gesso">Winsor &amp; Newton: Understanding acrylic gesso</a><span>Reusing canvases</span></li>
+      <li><a href="https://www.winsornewton.com/row/masterclass/oil-over-acrylic/">Winsor &amp; Newton: Oil over acrylic</a><span>Acrylic over oil does not work</span></li>
+      <li><a href="https://www.format.com/pt/magazine/resources/art/how-to-stretch-painting-canvas/">Format: The definitive guide to stretching a canvas</a><span>Cutting, staple order, corners and tension</span></li>
+      <li><a href="https://www.naturalpigments.com/artist-materials/wood-support-discoloration">Natural Pigments: Support-induced discoloration</a><span>Where SID appears; wood stains too</span></li>
+      <li><a href="https://www.artcons.udel.edu/mitra/forums/question?QID=471">MITRA, University of Delaware: animal glue on canvas</a><span>Reaction to humidity, cracks and deformation</span></li>
+      <li><a href="https://mitra.artcons.artsci.udel.edu/mitra-board/mitra-qa-forum/acrylic-over-very-dried-oil-20240917194848">MITRA: acrylic over dry oil</a><span>Adhesion when reusing oil canvases</span></li>
+      <li><a href="https://www.artcons.udel.edu/mitra/Documents/Grounds-and-Primers.pdf">MITRA: Grounds and Primers (PDF)</a><span>Coats, sanding and care with dust</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot band">
+  <div class="wrap">
+    <p>The numbers come from the data sheets of Golden, Liquitex and Winsor &amp; Newton. Each brand has its own formula: when your gesso's label says something else, follow the label.</p>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+const nf=(n,d)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dec=n=>Math.abs(n-Math.round(n))>1e-9?1:0;
+
+$$('table.stack').forEach(t=>{
+  const hs=[...t.tHead.rows[0].cells].map(c=>c.textContent.trim());
+  [...t.tBodies[0].rows].forEach(r=>[...r.cells].forEach((c,i)=>{c.dataset.l=hs[i]||''}));
+});
+
+/* corte da tela */
+const xs=$('#xs');
+const xbox=xs.parentElement;
+const xrows=$$('.xs-rows li');
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const q=n=>Math.round(n*10)/10;
+const hl=(y,W,c)=>`<line x1="0" x2="${W}" y1="${q(y)}" y2="${q(y)}" class="${c}"/>`;
+const layers={
+  paint(y,h,W){
+    const R=rnd(11);
+    const s=t=>y+h*.62+h*.05*Math.sin(t/57+1.1);
+    let o=`<path d="M0 ${q(y+h)}`,e='';
+    for(let t=0;t<=W+5;t+=6){const tt=Math.min(t,W);o+=`L${q(tt)} ${q(s(tt))}`;e+=`${t?'L':'M'}${q(tt)} ${q(s(tt))}`}
+    o+=`L${W} ${q(y+h)}Z" fill="url(#p1)"/><path d="${e}" class="pe"/>`;
+    const n=Math.max(4,Math.round(W/90)),step=W/n;
+    const order=[...Array(n+1).keys()];
+    for(let i=order.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+    const cols=[2,4,3,5,1,2,5,4,3];
+    order.forEach(k=>{
+      const w=step*(1.3+R()*.6),x0=k*step+(R()-.5)*step*.5-w/2,thick=h*(.12+R()*.16),m=Math.max(8,Math.round(w/5));
+      let top='',bot='';
+      for(let j=0;j<=m;j++){
+        const t=x0+w*j/m,yy=s(t)-thick*Math.pow(Math.max(0,Math.sin(Math.PI*j/m)),.7);
+        top+=`${j?'L':'M'}${q(t)} ${q(yy)}`;
+      }
+      for(let j=m;j>=0;j--){const t=x0+w*j/m;bot+=`L${q(t)} ${q(s(t)+1.5)}`}
+      o+=`<path d="${top}${bot}Z" fill="url(#p${cols[k%cols.length]})"/><path d="${top}" class="pe"/>`;
+    });
+    return o;
+  },
+  tone(y,h,W){
+    const R=rnd(5);
+    let o=`<rect x="0" y="${q(y)}" width="${W}" height="${q(h+.5)}" fill="url(#tn)"/>`;
+    for(let k=0;k<6;k++){
+      o+=`<ellipse cx="${q(R()*W)}" cy="${q(y+h*(.2+.6*R()))}" rx="${q(30+R()*70)}" ry="${q(h*(.08+R()*.1))}" fill="${k%2?'rgba(255,255,255,.1)':'rgba(120,60,20,.07)'}"/>`;
+    }
+    return o+hl(y+.5,W,'le');
+  },
+  gesso(y,h,W){
+    const R=rnd(3);
+    let o='';
+    for(let k=0;k<3;k++){
+      const yy=y+h*k/3;
+      o+=`<rect x="0" y="${q(yy)}" width="${W}" height="${q(h/3+.6)}" class="g${k+1}"/>`;
+      if(k)o+=hl(yy,W,'gln');
+    }
+    const n=Math.round(W*h/420);
+    for(let k=0;k<n;k++)o+=`<circle cx="${q(R()*W)}" cy="${q(y+2+R()*(h-4))}" r="${q(.6+R()*1.1)}" class="gd"/>`;
+    return o+hl(y+.5,W,'le');
+  },
+  seal(y,h,W){
+    return `<rect x="0" y="${q(y)}" width="${W}" height="${q(h+.5)}" fill="url(#sg)"/>`+hl(y+3,W,'sh')+hl(y+h-1,W,'gln');
+  },
+  fabric(y,h,W){
+    const cy=y+h/2,rx=Math.max(6,Math.min(13,h*.17)),ry=rx*.8,sx=rx*2.75,th=rx*.62,off=ry+th*.55;
+    const n=Math.ceil(W/sx)+2;
+    const pts=ph=>{const a=[];for(let i=0;i<=n;i++)a.push([(i-.5)*sx,cy+((i+ph)%2?off:-off)]);return a};
+    const path=a=>a.reduce((d,p,i)=>{
+      if(!i)return `M${q(p[0])} ${q(p[1])}`;
+      const pr=a[i-1];
+      return d+`C${q(pr[0]+sx/2)} ${q(pr[1])} ${q(p[0]-sx/2)} ${q(p[1])} ${q(p[0])} ${q(p[1])}`;
+    },'');
+    const back=path(pts(1)),front=path(pts(0));
+    let o=`<rect x="0" y="${q(y)}" width="${W}" height="${q(h)}" class="fb"/>`;
+    o+=`<path d="${back}" class="wp2" stroke-width="${q(th*.85)}"/>`;
+    for(let i=0;i<=n;i++){
+      const x=(i-.5)*sx;
+      o+=`<ellipse cx="${q(x)}" cy="${q(cy)}" rx="${q(rx)}" ry="${q(ry)}" class="wf"/><ellipse cx="${q(x-rx*.3)}" cy="${q(cy-ry*.38)}" rx="${q(rx*.34)}" ry="${q(ry*.2)}" class="wh"/>`;
+    }
+    o+=`<path d="${front}" class="wp" stroke-width="${q(th)}"/><path d="${front}" class="wph" stroke-width="${q(th*.3)}" transform="translate(0 ${q(-th*.18)})"/>`;
+    return o;
+  }
+};
+const paints=[['#4a63ff','#1b2ba6'],['#ffd23d','#de9a00'],['#fdfcf8','#d6d0c2'],['#d7443a','#8e1b15'],['#1c9a7f','#0b5a4a']];
+const defs='<defs>'+paints.map((c,i)=>`<linearGradient id="p${i+1}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>`).join('')+'<linearGradient id="tn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="tn1"/><stop offset="1" class="tn2"/></linearGradient><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="sg1"/><stop offset="1" class="sg2"/></linearGradient></defs>';
+let fontsReady=false,drawnOnce=false;
+const drawXS=()=>{
+  if(!fontsReady)return;
+  const W=xbox.clientWidth,H=xbox.clientHeight;
+  if(!W||!H)return;
+  const t0=xbox.getBoundingClientRect().top;
+  const parts=xrows.map(li=>{const r=li.getBoundingClientRect();return [li.dataset.layer,r.top-t0,r.height]}).reverse();
+  xs.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  xs.innerHTML=defs+parts.map((p,i)=>`<g class="lay" style="--d:${(i*.12).toFixed(2)}s">${layers[p[0]](p[1],p[2],W)}</g>`).join('');
+  if(!drawnOnce){drawnOnce=true;setTimeout(()=>xs.classList.remove('build'),1600)}
+};
+const go=()=>{if(!fontsReady){fontsReady=true;drawXS()}};
+const xro=new ResizeObserver(drawXS);
+xro.observe(xbox);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go,go);
+setTimeout(go,1200);
+
+/* lista de materiais */
+const ck=$$('#check input[type=checkbox]');
+const ckState=store.get('prep-tela-ck',{});
+const ckUpd=()=>{
+  const n=ck.filter(c=>c.checked).length;
+  $('#ckCount').textContent=`${n} of ${ck.length} ready`;
+  $('#ckBar').style.width=(n/ck.length*100)+'%';
+};
+ck.forEach(c=>{
+  c.checked=!!ckState[c.id];
+  c.addEventListener('change',()=>{ckState[c.id]=c.checked;store.set('prep-tela-ck',ckState);ckUpd()});
+});
+$('#ckReset').addEventListener('click',()=>{ck.forEach(c=>{c.checked=false;ckState[c.id]=false});store.set('prep-tela-ck',ckState);ckUpd()});
+ckUpd();
+
+/* calculadora de corte */
+const ids=['cw','ch','cd','cb'];
+const inp={};
+ids.forEach(i=>{inp[i]=$('#'+i)});
+const saved=store.get('prep-tela-calc',null);
+if(saved)ids.forEach(i=>{if(typeof saved[i]==='string'&&saved[i].length<12)inp[i].value=saved[i]});
+const num=v=>{const n=parseFloat(String(v).trim().replace(',','.'));return Number.isFinite(n)?n:NaN};
+const perSide=s=>Math.max(1,Math.floor(Math.max(0,s-10)/2.5)+1);
+const presets=$$('.presets button');
+const calc=()=>{
+  const w=num(inp.cw.value),h=num(inp.ch.value),d=num(inp.cd.value),b=num(inp.cb.value);
+  const ok=w>=5&&w<=400&&h>=5&&h<=400&&d>=0&&d<=15&&b>=1&&b<=15;
+  $('#cErr').hidden=ok;
+  presets.forEach(bt=>bt.setAttribute('aria-pressed',String(ok&&+bt.dataset.w===w&&+bt.dataset.h===h)));
+  if(!ok){['cOut','cM','cA','cS'].forEach(i=>{$('#'+i).textContent='–'});$('#cWarn').hidden=true;return}
+  const m=d+b,cw=w+2*m,chh=h+2*m;
+  $('#cOut').textContent=`${nf(cw,dec(cw))} × ${nf(chh,dec(chh))} cm`;
+  $('#cM').textContent=`${nf(m,dec(m))} cm`;
+  $('#cA').textContent=`${nf(cw*chh/10000,2)} m²`;
+  const st=2*perSide(w)+2*perSide(h)+8;
+  $('#cS').textContent=`≈ ${Math.max(5,Math.round(st/5)*5)}`;
+  $('#cWarn').hidden=!(Math.max(w,h)>122||Math.min(w,h)>91);
+  store.set('prep-tela-calc',{cw:inp.cw.value,ch:inp.ch.value,cd:inp.cd.value,cb:inp.cb.value});
+};
+ids.forEach(i=>inp[i].addEventListener('input',calc));
+presets.forEach(bt=>bt.addEventListener('click',()=>{inp.cw.value=bt.dataset.w;inp.ch.value=bt.dataset.h;calc()}));
+calc();
+
+/* seção atual no menu */
+const links=$$('.toc a');
+const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    links.forEach(a=>{if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+  });
+},{rootMargin:'-35% 0px -60% 0px'});
+secs.forEach(s=>spy.observe(s));
+}
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#cf3f1d" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/teoria-da-cor/" style="--c:#e6e6e3;--t:#111111;--f:#e23a2e"><b style="font-family:l-gab8">Color theory for painting</b><span>Mix tubes of paint and watch the same color change on wood, paper and canvas.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="34" r="25" style="fill:#ffd21f;mix-blend-mode:multiply"/><circle cx="35" cy="61" r="25" style="fill:#e8443a;mix-blend-mode:multiply"/><circle cx="65" cy="61" r="25" style="fill:#3a8fe0;mix-blend-mode:multiply"/></svg></a><a class="l" href="/biblioteca/arte/" style="--c:#2c1f17;--t:#f6ecd8;--f:#ecc22e"><b style="font-family:l-syn8">Pocket museum</b><span>Ars longa: 17 rooms and 101 works to see up close, with their history and pigments. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><ellipse class="e" cx="35" cy="33" rx="7.5" ry="12" transform="rotate(38 35 33)"/><path class="b" d="M20 62A33 33 0 0 0 81 58A46 46 0 0 1 20 62z" opacity=".75"/></svg></a><a class="l" href="/biblioteca/acrilica-em-madeira/" style="--c:#2a3b9f;--t:#f6f3ec;--f:#e0a24a"><b style="font-family:l-yous4">Acrylics on wood</b><span>From preparation to varnish: woods, paints, brushes, twelve techniques and how to fix flaws. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="6" y="60" width="88" height="26" rx="2"/><path class="e" d="M10 68H58M66 68H90M10 77H30M38 77H88" style="fill:none;stroke:var(--c);stroke-width:2.4;opacity:.55"/><path class="c" d="M20 42C32 12 48 60 80 24" stroke-width="17"/></svg></a><p><a href="/en/biblioteca/#arte">Art and studio</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
