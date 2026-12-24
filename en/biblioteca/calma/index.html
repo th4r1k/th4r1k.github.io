@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Calm and Serenity</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+#r-palco{height:200px;display:flex;align-items:center;justify-content:center;background:var(--fundo);border-radius:8px}
+#r-circ{width:170px;height:170px;border-radius:50%;background:var(--rota-fraca);border:3px solid var(--rota);transform:scale(.5);transition:transform 1s ease-in-out}
+@media (prefers-reduced-motion: reduce){#r-circ{transition:none !important}}
+#r-fase{font-size:22px;font-weight:700;text-align:center;margin:14px 0 4px}
+#r-status{font-size:14.5px;color:var(--suave);text-align:center;margin:0;font-variant-numeric:tabular-nums}
+select:disabled{opacity:.6}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="What to do when emotions rise and how to train patience."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/calma/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/calma/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/calma/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/calma/"><meta property="og:title" content="Calm and serenity"><meta property="og:description" content="What to do when emotions rise and how to train patience."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/calma.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(/biblioteca/fontes/titulos/l-fra7.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(/biblioteca/fontes/titulos/l-bes7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#8a4fc4"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#mente">Mind</a><a class="i" href="/biblioteca/calma/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>Calm and Serenity</h1>
+  <p class="lead">How emotion works, what to do at the moment it rises, how to train patience and how to stop one bad context from contaminating the others.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How emotion works</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#medir"><span>03</span>Knowing your triggers</a></li>
+    <li><a href="#corpo-primeiro"><span>04</span>Body first</a></li>
+    <li><a href="#mente"><span>05</span>Tools of the mind</a></li>
+    <li><a href="#hora-h"><span>06</span>In the heat of the moment</a></li>
+    <li><a href="#paciencia"><span>07</span>Patience</a></li>
+    <li><a href="#contextos"><span>08</span>One context doesn't contaminate another</a></li>
+    <li><a href="#pessoas"><span>09</span>Conflicts and difficult people</a></li>
+    <li><a href="#treinos"><span>10</span>Foundation training</a></li>
+    <li><a href="#respirar"><span>11</span>Guided breathing</a></li>
+    <li><a href="#plano"><span>12</span>8-week plan</a></li>
+    <li><a href="#niveis"><span>13</span>Levels</a></li>
+    <li><a href="#vida"><span>14</span>Sleep, body and routine</a></li>
+    <li><a href="#erros"><span>15</span>Mistakes and myths</a></li>
+    <li><a href="#rotina"><span>16</span>Routine and emergency kit</a></li>
+    <li><a href="#fontes"><span>17</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Calm is not the absence of feeling.</strong> It is feeling without letting the emotion choose your next action.</span></li><li><span><strong>Notice early.</strong> At 3 out of 10 it is easy; at 8, almost impossible.</span></li><li><span><strong>Body before argument.</strong> Let the air out slowly, for longer than you take it in.</span></li><li><span><strong>Name what you feel.</strong> Saying it precisely already lowers the intensity.</span></li><li><span><strong>Close one context before entering the next,</strong> so that work doesn't spoil dinner.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#hora-h"><b>I'm angry right now</b>One-minute protocol</a></li><li><a href="#respirar"><b>I want to breathe calmly</b>Guided exercise</a></li><li><a href="#medir"><b>I blow up over small things</b>Find your triggers</a></li><li><a href="#contextos"><b>I take work home with me</b>How to keep contexts apart</a></li><li><a href="#pessoas"><b>I live with someone difficult</b>During and after the conversation</a></li><li><a href="#paciencia"><b>I lose patience in lines</b>Training by waiting</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Calm is not the absence of emotion, nor swallowing what you feel. It is the ability to feel the emotion without it choosing your next action. Serene people get irritated, anxious and frustrated like everyone else. The difference lies in three points: they notice sooner, the wave comes down faster and their behavior is still decided by them.</p>
+<ul>
+  <li><strong>It is a trainable skill.</strong> Emotional regulation improves with practice, like strength or stamina. Temperament sets the starting point, not the ceiling.</li>
+  <li><strong>The body is the fastest way in.</strong> In a controlled trial, five minutes a day of breathing with a long out-breath, for a month, improved mood more than the same time spent meditating.</li>
+  <li><strong>Common sense gets the main point wrong.</strong> A meta-analysis of 154 studies on anger concluded that "venting" and letting it out does not reduce anger and may increase it. What works is lowering the body's arousal.</li>
+  <li><strong>Suppressing doesn't solve it either.</strong> Holding back the expression keeps the body aroused and the emotion returns later, often somewhere else and with someone else.</li>
+</ul>
+<div class="nota"><p><strong>What to expect.</strong> The body techniques work on the first day, in a minute or two. Noticing the signs early takes two to three weeks of attention. Changing the automatic reaction, to the point where others notice, takes two to three months of daily practice. Stable serenity is the work of years, and it improves every month.</p></div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-a-emocao-funciona"><span class="n">01</span>How emotion works</h2>
+<h3 id="s-o-circuito">The circuit</h3>
+<p>Fast, ancient structures such as the amygdala assess threat in fractions of a second and set off the body: the heart speeds up, muscles tense, breathing shortens. The prefrontal cortex, slower, weighs the context and applies the brakes. Under high arousal, the brakes lose power: vision narrows, reasoning becomes rigid and you say what you wouldn't say. That is why the golden rule is to lower arousal before thinking, speaking or deciding.</p>
+<h3 id="s-acelerador-e-freio-do-corpo">The body's accelerator and brake</h3>
+<ul>
+  <li><strong>Sympathetic:</strong> prepares you to fight or flee.</li>
+  <li><strong>Parasympathetic:</strong> slows you down, mainly through the vagus nerve. A long out-breath is the most direct voluntary lever on it.</li>
+</ul>
+<h3 id="s-a-onda">The wave</h3>
+<p>An emotion is a wave: it rises, peaks and falls. The initial physical discharge is short. What keeps it going for hours is the thinking that feeds it: replaying the scene, rehearsing replies, imagining the worst. This is called <strong>rumination</strong> and it is the main fuel of prolonged anger and anxiety.</p>
+<h3 id="s-cinco-pontos-onde-da-para-intervir">Five points where you can step in</h3>
+<div class="rolar"><table>
+<tr><th>Moment</th><th>Intervention</th><th>Example</th></tr>
+<tr><td>Before the situation</td><td>Choose or avoid</td><td>Not opening a difficult e-mail before bed</td></tr>
+<tr><td>In the situation</td><td>Modify</td><td>Asking to continue the conversation at another time</td></tr>
+<tr><td>Attention</td><td>Where you look</td><td>Focusing on the problem, not on the tone of voice</td></tr>
+<tr><td>Interpretation</td><td>Reappraise</td><td>"He is under pressure" instead of "he despises me"</td></tr>
+<tr><td>Response</td><td>Modulate the body and the act</td><td>Breathing, waiting, answering later</td></tr>
+</table></div>
+<p>The earlier in the chain, the smaller the effort. Trying to control yourself only at the end, with the body at its maximum, is the hardest way.</p>
+<h3 id="s-fenomenos-que-explicam-o-seu-dia">Phenomena that explain your day</h3>
+<ul>
+  <li><strong>Residual arousal.</strong> The body takes a while to return to normal after a fright, a fight or a run. Meanwhile, any new stimulus feels stronger, and you blame the wrong person for your irritation. It is the physical basis of "taking it out on someone who isn't to blame".</li>
+  <li><strong>Mood colors interpretation.</strong> In a bad mood, neutral messages look hostile and small problems look serious.</li>
+  <li><strong>Displaced aggression.</strong> Anger that couldn't go to its source (the boss) looks for a safe target (family, a clerk, traffic).</li>
+  <li><strong>Contagion.</strong> Emotions pass between people through tone of voice, face and posture. Your calm is contagious too.</li>
+  <li><strong>Rebound effect.</strong> Trying not to think about something makes the thought come back more.</li>
+  <li><strong>Low reserves.</strong> Hunger, poor sleep, pain, hurry and loneliness reduce tolerance. Much of "lack of patience" is lack of sleep or lunch.</li>
+  <li><strong>Window of tolerance.</strong> There is a range of arousal in which you work well. Above it, explosion or panic. Below it, apathy and shutdown. Training widens the window.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Notice early.</strong> At 3 out of 10 the emotion is easy to handle. At 8, almost impossible.</li>
+  <li><strong>Body before argument.</strong> First lower the arousal, then think.</li>
+  <li><strong>Name it.</strong> Saying precisely what you feel already reduces the intensity.</li>
+  <li><strong>Feeling is not acting.</strong> The emotion is information. The action is a choice.</li>
+  <li><strong>Separate what depends on you.</strong> Effort, attention and response are yours. The rest is not.</li>
+  <li><strong>Close one context before opening the next.</strong> A transition is an act, not something that happens by itself.</li>
+  <li><strong>Daily maintenance.</strong> Sleep, movement and practice build the reserve you spend in difficult moments.</li>
+</ol>
+</section>
+
+<section id="medir">
+<h2 id="s-03-conhecer-seus-gatilhos"><span class="n">03</span>Knowing your triggers</h2>
+<p>Each person has half a dozen situations that account for most losses of calm. Finding them makes the problem small and concrete.</p>
+<div class="ex"><span class="rot">Exercise 1 · Two-week diary</span>
+<p>Every time you lose your calm or come close, write one line:</p>
+<ol>
+  <li><strong>Situation:</strong> what happened, where, with whom, at what time.</li>
+  <li><strong>Emotion and a score from 0 to 10.</strong></li>
+  <li><strong>Thought</strong> that crossed your mind.</li>
+  <li><strong>Body:</strong> where you felt it first.</li>
+  <li><strong>What you did</strong> and how it ended.</li>
+  <li><strong>Baseline state:</strong> sleep, hunger, hurry, something earlier left unresolved.</li>
+</ol>
+<p class="meta">After 14 days, look for patterns: time of day, person, subject, state of the body and, above all, which context the irritation really came from.</p></div>
+<h3 id="s-seus-sinais-precoces">Your early signs</h3>
+<p>The body warns you before the mind does. Common signs: tight jaw, rising shoulders, heat in the face, short breath, clenched hands, a louder or faster voice, the urge to interrupt. Find your own two or three and treat them as an alarm: when they appear, the technique comes in.</p>
+<h3 id="s-termometro">Thermometer</h3>
+<div class="rolar"><table>
+<tr><th>Score</th><th>What it is like</th><th>What to do</th></tr>
+<tr><td class="mono">1 to 3</td><td>Slight discomfort, clear thinking</td><td>Name it, one long out-breath, carry on</td></tr>
+<tr><td class="mono">4 to 6</td><td>Tension in the body, thoughts speeding up</td><td>A body technique for a minute or two, then reassess</td></tr>
+<tr><td class="mono">7 to 8</td><td>Strong urge to react, narrow vision</td><td>Leave the situation, body, postpone any reply</td></tr>
+<tr><td class="mono">9 to 10</td><td>Outside the window</td><td>Only safety and body. No conversation, no decision</td></tr>
+</table></div>
+</section>
+
+<section id="corpo-primeiro">
+<h2 id="s-04-corpo-primeiro"><span class="n">04</span>Body first</h2>
+<p>Under high arousal, arguing with yourself hardly works. The body responds in seconds and makes room for the rest.</p>
+<h3 id="s-expiracao-longa">Long out-breath</h3>
+<p>Breathe in through your nose counting to 4, breathe out counting to 6 to 8. Ten cycles. You can do it in a meeting without anyone noticing. It is the default technique.</p>
+<h3 id="s-suspiro-ciclico">Cyclic sigh</h3>
+<p>Breathe in through your nose, top it up with a second short in-breath and let the air out through your mouth very slowly, until empty. Three to five repetitions already bring relief. As a daily practice, five minutes. It was the technique with the best result in the trial cited at the opening.</p>
+<h3 id="s-respiracao-quadrada">Box breathing</h3>
+<p>In for 4, hold for 4, out for 4, hold for 4. Good for steadying yourself before a demanding situation.</p>
+<h3 id="s-relaxamento-muscular">Muscle relaxation</h3>
+<p>Tense one muscle group for 5 seconds and release for 15, noticing the difference: hands, arms, shoulders, face, abdomen, legs. Quick version: clench your fists and shrug your shoulders for 5 seconds and let everything go at once, three times. Release your jaw and tongue too.</p>
+<h3 id="s-agua-fria">Cold water</h3>
+<p>Very cold water on the face, or an ice-cold compress on the eyes and cheeks for 20 to 30 seconds, holding your breath, triggers a reflex that slows the heart. Useful at 8 out of 10 or more.</p>
+<h3 id="s-aterramento-5-4-3-2-1">5-4-3-2-1 grounding</h3>
+<p>Name 5 things you see, 4 you touch, 3 you hear, 2 you smell and 1 you taste. It takes your attention off the mental movie and returns it to the present. Good for anxiety.</p>
+<h3 id="s-movimento-calmo">Calm movement</h3>
+<p>A walk at an easy pace, stretching, washing your face, drinking water slowly. For anger, prefer what calms to what stirs up: intense exercise keeps the body aroused and doesn't help in the moment.</p>
+<h3 id="s-postura-e-voz">Posture and voice</h3>
+<p>Drop your shoulders, open your hands, rest your feet on the floor. Speak lower and more slowly on purpose. The body reads its own behavior as a sign of safety, and the other person tends to follow.</p>
+<div class="ex"><span class="rot">Exercise 2 · Cold practice</span>
+<p>Practice the long out-breath five times a day at neutral moments, tied to fixed triggers: when you sit down to work, before each meal, at every red light.</p>
+<p class="meta">Reason: under stress you can only use what is already automatic. People who only try to breathe in the moment of anger find they don't remember to.</p></div>
+</section>
+
+<section id="mente">
+<h2 id="s-05-ferramentas-da-mente"><span class="n">05</span>Tools of the mind</h2>
+<h3 id="s-nomear-a-emocao">Name the emotion</h3>
+<p>Tell yourself, precisely: "I'm frustrated", "I'm afraid of looking incompetent", "I'm feeling disrespected". Putting emotion into words reduces amygdala activity in imaging studies. The finer the vocabulary, the better: irritated, impatient, resentful, humiliated, overwhelmed and disappointed call for different responses.</p>
+<h3 id="s-reavaliar">Reappraise</h3>
+<p>Emotion comes from the interpretation, not from the fact. Questions that open up alternatives:</p>
+<ul>
+  <li>What three other explanations are there for what happened?</li>
+  <li>What would I say to a friend in this situation?</li>
+  <li>What is the evidence for and against my thought?</li>
+  <li>Is this a fact or my reading of the fact?</li>
+  <li>What does this situation allow me to train?</li>
+</ul>
+<p>Reappraising is not pretending everything is fine. It is looking for the most accurate reading, which is almost always less dramatic than the first.</p>
+<h3 id="s-distanciar-se">Step back</h3>
+<ul>
+  <li><strong>Third person.</strong> Talk to yourself by name: "Why is Sam so irritated about this?". Studies show that this reduces the emotional load with little effort.</li>
+  <li><strong>10-10-10 rule.</strong> How much will this matter in 10 minutes, 10 months and 10 years?</li>
+  <li><strong>View from above.</strong> Imagine the scene seen from above: the building, the city, the country. The problem returns to its real size.</li>
+  <li><strong>Observer.</strong> How would a neutral stranger describe what happened?</li>
+</ul>
+<h3 id="s-aceitar">Accept</h3>
+<p>Part of the suffering comes from fighting the emotion itself: getting angry about being anxious. Accepting means allowing the sensation to be there while you go on doing what matters. "I'm anxious and I'm going to present anyway."</p>
+<h3 id="s-separar-o-controle">Sort out what you control</h3>
+<p>A central idea of the Stoics. Divide the situation into two columns:</p>
+<div class="rolar"><table>
+<tr><th>Depends on me</th><th>Doesn't depend on me</th></tr>
+<tr><td>What I do and say now</td><td>What others think, say and do</td></tr>
+<tr><td>My effort and preparation</td><td>The final result</td></tr>
+<tr><td>Where I direct my attention</td><td>The past</td></tr>
+<tr><td>How I interpret it</td><td>Traffic, weather, other people's deadlines, luck</td></tr>
+</table></div>
+<p>All your energy goes to the first column. The second is accepted and planned for, not fought over.</p>
+<h3 id="s-armadilhas-de-pensamento">Thinking traps</h3>
+<ul>
+  <li><strong>Catastrophizing:</strong> "this is going to ruin everything".</li>
+  <li><strong>Mind reading:</strong> "he did it on purpose".</li>
+  <li><strong>All or nothing:</strong> "always", "never", "nobody".</li>
+  <li><strong>Personalizing:</strong> "it's about me".</li>
+  <li><strong>Should:</strong> "people should...". The distance between the "should" and reality is the measure of your irritation.</li>
+  <li><strong>Emotional reasoning:</strong> "I feel it's serious, so it's serious".</li>
+</ul>
+<h3 id="s-horario-da-preocupacao">Worry time</h3>
+<p>Set a fixed 15 minutes a day, well away from bedtime, to worry in writing. Outside that slot, note the subject in one word and postpone. When the time comes, for each item: can I act on it? If so, what is the next step? If not, it is to be accepted. This takes worry out of the whole day and concentrates it where it can be useful.</p>
+</section>
+
+<section id="hora-h">
+<h2 id="s-06-na-hora-h"><span class="n">06</span>In the heat of the moment</h2>
+<h3 id="s-protocolo-pare-em-um-minuto">STOP protocol, in one minute</h3>
+<ol>
+  <li><strong>S, stop.</strong> Don't speak, don't type, don't decide. Close your mouth and loosen your hands.</li>
+  <li><strong>T, take a breath.</strong> Three long out-breaths.</li>
+  <li><strong>O, observe.</strong> Name the emotion and score it from 0 to 10. Ask where it really came from.</li>
+  <li><strong>P, pick.</strong> Which response would I approve of tomorrow? Do that one, or postpone.</li>
+</ol>
+<h3 id="s-regras-para-raiva">Rules for anger</h3>
+<ul>
+  <li><strong>Above 7, leave.</strong> Say an agreed phrase: "I need some time to think straight. I'll be back in 30 minutes." Leaving without a word looks like abandonment; saying so and coming back builds trust.</li>
+  <li><strong>A pause of at least 20 minutes.</strong> That is how long the body takes to come down after being flooded. During the pause, don't rehearse the argument: walk, breathe, do something neutral.</li>
+  <li><strong>Don't let it out.</strong> Punching a pillow, shouting and complaining out loud keep you aroused and rehearse aggression.</li>
+  <li><strong>Messages:</strong> nothing sent with a score above 5. Write a draft outside the app, with no recipient, and reread it the next day. You will almost always delete or rewrite it.</li>
+  <li><strong>No big decisions</strong> (quitting, breaking up, buying, selling) at the peak.</li>
+  <li><strong>At the wheel:</strong> if you are very worked up, pull over for two minutes.</li>
+</ul>
+<h3 id="s-ansiedade-aguda">Acute anxiety</h3>
+<ul>
+  <li>Long out-breath for two to three minutes.</li>
+  <li>5-4-3-2-1 grounding.</li>
+  <li>Say: "It's my body being aroused. It's uncomfortable, not dangerous. It passes in minutes."</li>
+  <li>Narrow your focus to the next two-minute action.</li>
+</ul>
+<h3 id="s-antes-de-situacoes-dificeis">Before difficult situations</h3>
+<ul>
+  <li><strong>Rehearse.</strong> Imagine the worst likely moment (the criticism, the hostile question) and your calm response. What has been rehearsed is less frightening.</li>
+  <li><strong>Set your intention</strong> in one sentence: "Leave here with the problem understood, without raising my voice."</li>
+  <li><strong>"If-then" plan:</strong> "If he interrupts me, then I breathe and say: let me finish my point."</li>
+  <li><strong>Arrive with your body in order:</strong> fed, hydrated, two minutes of breathing beforehand.</li>
+</ul>
+</section>
+
+<section id="paciencia">
+<h2 id="s-07-paciencia"><span class="n">07</span>Patience</h2>
+<p>Patience is tolerating delay, slowness and imperfection without suffering or lashing out. It comes in three forms: with situations (lines, traffic, a slow system), with people and with long processes (learning, losing weight, building a career).</p>
+<h3 id="s-de-onde-vem-a-impaciencia">Where impatience comes from</h3>
+<ul>
+  <li><strong>Unrealistic expectation.</strong> You planned 20 minutes and it took 40. Anger measures the difference between what was expected and what is real.</li>
+  <li><strong>Chronic hurry.</strong> A schedule with no slack turns any delay into a threat.</li>
+  <li><strong>Intolerance of emptiness.</strong> The habit of filling every second with a screen makes any wait unbearable.</li>
+  <li><strong>A sense of injustice.</strong> "It shouldn't be like this."</li>
+</ul>
+<h3 id="s-com-situacoes">With situations</h3>
+<ul>
+  <li><strong>Margin.</strong> Add 50% to every time estimate. Leave ten minutes early.</li>
+  <li><strong>Waiting becomes training.</strong> Lines and red lights are the moments to practice breathing. Waiting stops being stolen time.</li>
+  <li><strong>Bring something.</strong> A book or an audio for predictable long waits.</li>
+  <li><strong>The deciding question:</strong> "Can I change this now?" If so, act. If not, irritation only makes you pay twice.</li>
+  <li><strong>Traffic:</strong> assume the best explanation for the other driver (distracted, lost, in an emergency). You will rarely know, so choose the version that doesn't spoil your day.</li>
+</ul>
+<h3 id="s-com-pessoas">With people</h3>
+<ul>
+  <li><strong>Attribution error.</strong> We judge others by character ("he's lazy") and ourselves by circumstance ("I was tired"). Correct this on purpose.</li>
+  <li><strong>Everyone has their own pace.</strong> A slow learner is not challenging you.</li>
+  <li><strong>Explain as if it were the first time.</strong> For the other person, it may be.</li>
+  <li><strong>Count until the person finishes.</strong> Don't interrupt. Wait two seconds after they stop talking.</li>
+  <li><strong>With children and older people:</strong> lower the goal for the moment. Leaving home in peace is worth more than leaving on time.</li>
+</ul>
+<h3 id="s-com-processos-longos">With long processes</h3>
+<ul>
+  <li><strong>Measure the process, not the result.</strong> "Did I train today?" depends on you. "Have I improved yet?" does not.</li>
+  <li><strong>Compare with your past,</strong> not with others.</li>
+  <li><strong>Expect plateaus.</strong> Real progress comes in steps, with weeks of no visible change.</li>
+  <li><strong>An honest horizon.</strong> Most people overestimate what they can do in a month and underestimate what they can do in two years.</li>
+  <li><strong>Make the path pleasant.</strong> Nobody keeps up for years what they hate for days.</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 3 · Deliberate waiting</span>
+<p>Once a day, choose to wait without distraction: the longest line, letting the coffee cool for a minute, the elevator without your phone. Watch the restlessness rise and fall.</p>
+<p class="meta">Progression: from 1 minute to 5 in a month. It is weightlifting for tolerance.</p></div>
+<div class="ex"><span class="rot">Exercise 4 · One thing slowly</span>
+<p>Do one daily activity at half speed: eating, showering, walking, brushing your teeth.</p>
+<p class="meta">It breaks the habit of hurrying, which is the root of impatience.</p></div>
+</section>
+
+<section id="contextos">
+<h2 id="s-08-um-contexto-nao-contamina-o-outro"><span class="n">08</span>One context doesn't contaminate another</h2>
+<p>The problem at work spoils dinner. The argument at home sinks the meeting. A mistake at 9 am sours the day. This is called <strong>spillover</strong>, and it has clear physical and mental causes. With the causes in sight, you can cut each one.</p>
+<h3 id="s-por-que-transborda">Why it spills over</h3>
+<div class="rolar"><table>
+<tr><th>Mechanism</th><th>What happens</th><th>Antidote</th></tr>
+<tr><td>Residual arousal</td><td>The body stays revved up and amplifies the next stimulus</td><td>Unload the body in the transition</td></tr>
+<tr><td>Rumination</td><td>Your head is still in the previous context</td><td>Park the matter in writing, with an appointment</td></tr>
+<tr><td>Wrong attribution</td><td>You feel irritated and blame whoever is in front of you</td><td>Label the origin</td></tr>
+<tr><td>Mood coloring things</td><td>Everything looks worse than it is</td><td>Postpone judgments and decisions</td></tr>
+<tr><td>No boundary</td><td>Work messages reach the dinner table</td><td>Limits on place, time and device</td></tr>
+<tr><td>A role that sticks</td><td>You are still "the boss" or "on alert" at home</td><td>A role-change ritual</td></tr>
+</table></div>
+
+<h3 id="s-ritual-de-transicao-em-tres-tempos">Transition ritual in three beats</h3>
+<p>Between two contexts there is a gap: the commute, the corridor, the five minutes between meetings. Use it on purpose.</p>
+<ol>
+  <li><strong>Close.</strong> Write down what is pending and the next step for each item. Ask: what went well? What was hard? Then say, quietly if you like: "This stays here until 9 tomorrow."</li>
+  <li><strong>Unload.</strong> Get the arousal out of your body: a walk of five to ten minutes, five minutes of breathing, a shower, a change of clothes, calm music on the way.</li>
+  <li><strong>Enter.</strong> Before opening the door, set your intention for the next context: "Who do I want to be for the next thirty minutes? What do these people need from me?"</li>
+</ol>
+<p>It takes five to fifteen minutes. If you work from home, create an artificial commute: a walk around the block when you finish, closing the laptop and putting it out of sight, changing clothes.</p>
+
+<h3 id="s-rotular-a-origem">Label the origin</h3>
+<p>The most useful sentence in this manual: <strong>"This irritation belongs to the meeting, not to this person."</strong> When you identify the true source, the emotion stops looking for a target. Run the check whenever you catch yourself reacting strongly to something small: "Does this deserve a 7 out of 10, or am I carrying a load from somewhere else?"</p>
+
+<h3 id="s-avisar-em-vez-de-descontar">Say so instead of taking it out on others</h3>
+<p>Tell those close to you: "I've had a heavy day. It's nothing to do with you. I need twenty minutes and then I'll be fine." The sentence protects the other person, takes away the pressure to pretend and avoids a fight over an invented reason.</p>
+
+<h3 id="s-estacionar-um-problema">Parking a problem</h3>
+<p>Healthy compartmentalizing means postponing with an appointment. Avoiding forever is something else, and the bill comes later.</p>
+<ol>
+  <li>Write the problem in two lines.</li>
+  <li>Write the concrete next step.</li>
+  <li>Set when you will deal with it: day and time.</li>
+  <li>When the thought returns, answer: "It already has its time." And go back to what you are doing.</li>
+</ol>
+<p>The mind lets go of what it trusts will be dealt with. And at the appointed time, really deal with it; otherwise it learns not to trust you.</p>
+
+<h3 id="s-fronteiras">Boundaries</h3>
+<ul>
+  <li><strong>Of place:</strong> work in one fixed spot at home. Outside it, no working.</li>
+  <li><strong>Of time:</strong> a time to finish, treated as an appointment.</li>
+  <li><strong>Of device:</strong> no work e-mail or messaging on your personal phone, or notifications off outside working hours.</li>
+  <li><strong>Of conversation:</strong> fifteen minutes to talk about the day at home, and then the subject changes.</li>
+  <li><strong>Of role:</strong> a gesture that marks the change, like taking off your badge or changing clothes.</li>
+</ul>
+<p>Research with tens of thousands of workers shows that people who mentally detach from work in their free time have less exhaustion and more well-being. Detaching is not carelessness; it is what lets you come back whole.</p>
+
+<h3 id="s-casos-comuns">Common cases</h3>
+<div class="rolar"><table>
+<tr><th>Situation</th><th>What to do</th></tr>
+<tr><td>From work to home</td><td>The three-beat ritual on the way; say so on arrival if the day was heavy</td></tr>
+<tr><td>From home to work</td><td>Park it in writing before leaving; agree on a time with the person to pick up the conversation</td></tr>
+<tr><td>Between back-to-back meetings</td><td>Two minutes: three lines of notes, five long out-breaths, an intention for the next one</td></tr>
+<tr><td>A mistake in a task</td><td>"Next play" routine (below)</td></tr>
+<tr><td>A bad morning</td><td>A restart marker: lunch, a walk or a shower as the dividing line; the day has several parts</td></tr>
+<tr><td>A difficult conversation pending at night</td><td>Name the worry, write down what you are going to say, free the rest of the day</td></tr>
+<tr><td>Bad news in the middle of the workday</td><td>Ten minutes outside, body, decide whether you can go on or whether it is better to stop; don't fake normality at any cost</td></tr>
+</table></div>
+
+<h3 id="s-a-proxima-jogada">The next play</h3>
+<p>Athletes train a short routine for after a mistake, because the next point starts within seconds. Build your own:</p>
+<ol>
+  <li><strong>Acknowledge</strong> it in one sentence: "I got the calculation wrong."</li>
+  <li><strong>Extract</strong> a lesson, if there is one: "Check the unit first."</li>
+  <li><strong>A cut-off gesture:</strong> a long out-breath, straightening your posture, clearing the desk.</li>
+  <li><strong>A concrete next action,</strong> right now.</li>
+</ol>
+<p>The long analysis of the mistake is left for the end of the day, with a cool head. In the middle of the game it only produces the second mistake.</p>
+
+<div class="ex"><span class="rot">Exercise 5 · The front door</span>
+<p>For two weeks, stop for 60 seconds before going into your home (or before leaving your home office). Three long out-breaths, the question "what am I bringing with me?" and an intention for the next hour.</p>
+<p class="meta">Ask someone at home for a score from 0 to 10 for your mood on arrival, before and after the two weeks.</p></div>
+<div class="ex"><span class="rot">Exercise 6 · Origin check</span>
+<p>Three times a day, at fixed times, ask: "What is my level now, from 0 to 10? Where did it come from?" It takes ten seconds.</p>
+<p class="meta">Within a month, you start to notice the load before it finds a target.</p></div>
+</section>
+
+<section id="pessoas">
+<h2 id="s-09-conflitos-e-pessoas-dificeis"><span class="n">09</span>Conflicts and difficult people</h2>
+<h3 id="s-durante-a-conversa">During the conversation</h3>
+<ul>
+  <li><strong>Listen to the end</strong> and summarize before answering: "Let me see if I understood: you're saying that...". That alone defuses half of all conflicts.</li>
+  <li><strong>Validate the emotion without agreeing with the content:</strong> "I understand that this irritated you."</li>
+  <li><strong>Speak about yourself:</strong> "I was worried when the deadline passed" instead of "you never deliver anything".</li>
+  <li><strong>One subject at a time.</strong> Without bringing up the list of old complaints.</li>
+  <li><strong>Turn down the volume.</strong> The louder the other person gets, the slower and quieter you speak.</li>
+  <li><strong>Ask questions.</strong> "What would be a good solution for you?" takes the conversation out of attack mode.</li>
+  <li><strong>Ask for a pause</strong> when you notice your early signs, with a time to come back.</li>
+</ul>
+<h3 id="s-diante-de-critica">Facing criticism</h3>
+<ol>
+  <li>Breathe before answering.</li>
+  <li>Separate content from form: there may be useful information inside a bad tone.</li>
+  <li>Say thank you or ask for a concrete example.</li>
+  <li>If you need to, say: "I'll think about that and get back to you tomorrow."</li>
+</ol>
+<h3 id="s-com-quem-provoca">With people who provoke</h3>
+<ul>
+  <li><strong>It is almost never personal.</strong> The person acts this way with everyone, out of their own history.</li>
+  <li><strong>Don't take the bait.</strong> Respond to the objective content and ignore the hook.</li>
+  <li><strong>A clear, calm limit:</strong> "I can continue the conversation if there's no shouting. Otherwise, we'll pick it up later." And stick to it.</li>
+  <li><strong>Reduce your exposure</strong> when possible. Serenity doesn't require putting up with just anything.</li>
+</ul>
+<p>Calm is not passivity. You can disagree, refuse a request, demand what is due and end a relationship in a low voice. In general, calm firmness is taken more seriously than shouting.</p>
+</section>
+
+<section id="treinos">
+<h2 id="s-10-treinos-de-base"><span class="n">10</span>Foundation training</h2>
+<p>The previous techniques put out fires. These exercises reduce the flammable material.</p>
+<h3 id="s-respiracao-diaria">Daily breathing</h3>
+<p>Five minutes a day of cyclic sighing or long out-breaths. It is the practice with the lowest cost and the best adherence.</p>
+<h3 id="s-meditacao">Meditation</h3>
+<ul>
+  <li><strong>Attention to the breath:</strong> trains noticing a thought without climbing aboard, the central skill against rumination. From 5 to 15 minutes.</li>
+  <li><strong>Body scan:</strong> go through the body from feet to head noticing sensations. It improves detection of early signs.</li>
+  <li><strong>Loving-kindness:</strong> silently wish "may you be well, may you be at peace" for yourself, for a loved one, for someone neutral and for someone difficult. It reduces hostility and increases positive emotions, with a small to moderate effect.</li>
+</ul>
+<h3 id="s-praticas-estoicas">Stoic practices</h3>
+<ul>
+  <li><strong>Morning rehearsal:</strong> "Today I will meet hurried, ungrateful, distracted people." This is not pessimism; what was foreseen doesn't surprise.</li>
+  <li><strong>Worst case:</strong> imagine for one minute what you fear, see that it would be bearable and what you would do. Fear loses strength.</li>
+  <li><strong>Evening review:</strong> three questions in writing. Where did I lose my calm? What did I do well? What will I do differently tomorrow? Without punishing yourself.</li>
+  <li><strong>Voluntary discomfort:</strong> now and then, a cold shower, a simple meal, a day without complaining. It widens your tolerance and shows that you can take more than you think.</li>
+</ul>
+<h3 id="s-escrita">Writing</h3>
+<ul>
+  <li><strong>Expressive writing:</strong> 15 to 20 minutes about something that bothers you, three or four days in a row, uncensored and without showing anyone. It organizes the experience and reduces rumination.</li>
+  <li><strong>Three good things:</strong> at night, three things that went well and why. A modest, consistent effect on mood.</li>
+</ul>
+<h3 id="s-exposicao-gradual">Gradual exposure</h3>
+<p>List your difficult situations from mildest to heaviest and face them in order, using the techniques. Tolerance grows through repeated contact with discomfort in a manageable dose, not by avoiding it.</p>
+<div class="ex"><span class="rot">Exercise 7 · A day without complaining</span>
+<p>For 24 hours, don't complain out loud about anything: traffic, weather, people, work. You may ask, propose and solve. Just no complaining. At each slip, restart the count.</p>
+<p class="meta">It shows how much of the irritation is kept alive by the habit of narrating it. Goal: seven days in a row.</p></div>
+</section>
+
+<section id="respirar">
+<h2 id="s-11-respiracao-guiada"><span class="n">11</span>Guided breathing</h2>
+<p>Choose the pattern and the duration. Follow the circle and the text: it grows as you breathe in and shrinks as you breathe out. Breathe in through your nose.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="r-padrao">Pattern
+      <select id="r-padrao">
+        <option value="longa" selected>Long out-breath (4 and 6)</option>
+        <option value="suspiro">Cyclic sigh</option>
+        <option value="quadrada">Box (4-4-4-4)</option>
+      </select>
+    </label>
+    <label for="r-dur">Duration
+      <select id="r-dur"><option value="1">1 minute</option><option value="3" selected>3 minutes</option><option value="5">5 minutes</option></select>
+    </label>
+    <button type="button" id="r-ini">Start</button>
+    <button type="button" id="r-fim" class="sec" hidden>Stop</button>
+  </div>
+  <div id="r-palco"><div id="r-circ"></div></div>
+  <p id="r-fase" aria-live="polite">Ready</p>
+  <p id="r-status">Sit with your feet on the floor and drop your shoulders.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-12-plano-de-8-semanas"><span class="n">12</span>8-week plan</h2>
+<p>Ten to twenty minutes a day. Each week adds one piece.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>What comes in</th><th>Goal</th></tr>
+<tr><td>1</td><td>Trigger diary. Long out-breath five times a day, tied to fixed triggers.</td><td>Record every episode</td></tr>
+<tr><td>2</td><td>Identify two early signs in your body. Five minutes a day of guided breathing.</td><td>Notice the emotion before 5 out of 10</td></tr>
+<tr><td>3</td><td>Name the emotion and score it. STOP protocol.</td><td>Use STOP in every episode above 5</td></tr>
+<tr><td>4</td><td>Transition ritual between work and home. Origin check three times a day.</td><td>Ritual on every working day</td></tr>
+<tr><td>5</td><td>Reappraisal: three alternative explanations. Message rule.</td><td>No message sent with a score above 5</td></tr>
+<tr><td>6</td><td>Patience: deliberate waiting and a 50% margin in estimates.</td><td>One waiting exercise a day</td></tr>
+<tr><td>7</td><td>Conversations: summarize before answering, ask for a pause. 10 minutes of meditation.</td><td>One difficult conversation handled with the method</td></tr>
+<tr><td>8</td><td>Evening review. Rereading the diary and comparing with week 1.</td><td>Fewer episodes, shorter and with less damage</td></tr>
+</table></div>
+<h3 id="s-como-medir-progresso">How to measure progress</h3>
+<ul>
+  <li><strong>Frequency:</strong> how many episodes a week.</li>
+  <li><strong>Intensity:</strong> the peak score.</li>
+  <li><strong>Duration:</strong> how long until you are back to normal. It is the indicator that improves first.</li>
+  <li><strong>Damage:</strong> what was said or done that you regretted.</li>
+  <li><strong>Spillover:</strong> how many times the load of one context hit another.</li>
+</ul>
+<p>Relapses are part of it. One bad episode in week 6 doesn't erase the progress. Treat it as data: what was different that day?</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Write one line every time I lose my calm.</li><li>Do the long out-breath five times a day, tied to fixed triggers.</li><li>Discover one sign in my body that shows up early.</li><li>Create a five-minute ritual between work and home.</li><li>Practice three minutes of guided breathing, while not upset.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-13-niveis"><span class="n">13</span>Levels</h2>
+<p>Practical reference ranges, so you can place yourself.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>Awareness</th><th>Recovery</th><th>Signs</th></tr>
+<tr><td>Reactive</td><td>Only notices after exploding</td><td>Hours or days</td><td>Frequent regrets, one context spoils the others</td></tr>
+<tr><td>Aware</td><td>Notices at the peak</td><td>One to two hours</td><td>Sometimes manages to leave the situation</td></tr>
+<tr><td>Regulated</td><td>Notices at 4 or 5 out of 10</td><td>10 to 30 minutes</td><td>Uses a body technique, postpones replies, makes transitions</td></tr>
+<tr><td>Steady</td><td>Notices at 2 or 3</td><td>A few minutes</td><td>Rarely says what they didn't mean to; others notice</td></tr>
+<tr><td>Serene</td><td>Notices the beginning</td><td>One or two breaths</td><td>Firm without hostility, calms the room, keeps it up under pressure</td></tr>
+</table></div>
+<p>Nobody lives at the top level all the time. With poor sleep or accumulated stress, everyone goes down a step or two. The aim is to raise the average and reduce the damage on bad days.</p>
+</section>
+
+<section id="vida">
+<h2 id="s-14-sono-corpo-e-rotina"><span class="n">14</span>Sleep, body and routine</h2>
+<ul>
+  <li><strong>Sleep.</strong> It is the number one factor. In an imaging study, one night without sleep left the amygdala about 60% more reactive to negative images, with the prefrontal cortex's brakes weakened. Seven to nine hours, on a regular schedule.</li>
+  <li><strong>Regular exercise.</strong> It consistently reduces anxiety and improves mood. Three to five times a week. As a habit, any type will do; just don't count on intense training to put out the anger of the moment.</li>
+  <li><strong>Eating at regular times.</strong> Hunger brings tolerance down. Don't go into a difficult conversation on an empty stomach.</li>
+  <li><strong>Caffeine.</strong> In excess it mimics and amplifies anxiety: racing heart, restlessness. If you have been irritable, try cutting it by half for two weeks.</li>
+  <li><strong>Alcohol.</strong> It relaxes you in the moment, worsens sleep and increases anxiety the next day.</li>
+  <li><strong>Nature and daylight.</strong> Twenty minutes in a green area reduce stress markers.</li>
+  <li><strong>People.</strong> Talking to someone you trust helps you regulate. The difference from the venting that makes things worse: seeking understanding and perspective, not an audience for repeating the anger.</li>
+  <li><strong>News and social media.</strong> A limited dose, at a fixed time. Content made to outrage keeps background arousal high.</li>
+  <li><strong>Slack in your schedule.</strong> Chronic hurry is an impatience factory. Leave empty spaces.</li>
+  <li><strong>Absorbing leisure.</strong> Something that occupies hands and head: music, cooking, sports, gardening, woodworking. It helps you detach from work better than a screen.</li>
+</ul>
+<div class="nota"><p><strong>When to seek professional help.</strong> See a psychologist or psychiatrist if there are panic attacks, anxiety or sadness on most days for weeks, outbursts with aggression toward people or objects, use of alcohol or other substances to calm down, persistent insomnia or serious harm to your work and relationships. Cognitive behavioral therapy has good evidence for anxiety and for anger management. The techniques in this manual add to treatment and don't replace it.</p></div>
+</section>
+
+<section id="erros">
+<h2 id="s-15-erros-e-mitos"><span class="n">15</span>Mistakes and myths</h2>
+<h3 id="s-diagnostico-de-falhas">Troubleshooting</h3>
+<div class="rolar"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>I only remember the technique afterwards</td><td>It isn't automatic</td><td>Cold practice with fixed triggers</td></tr>
+<tr><td>I breathe and I'm still angry</td><td>Still ruminating while breathing</td><td>Count the out-breaths; grounding; leave the place</td></tr>
+<tr><td>I blow up over small things</td><td>Load built up from another context, sleep, hunger</td><td>Origin check; take care of the basics</td></tr>
+<tr><td>I keep everything in and one day I burst</td><td>Suppression, not talking at the right time</td><td>Speak early, at a 3, calmly</td></tr>
+<tr><td>I get home and take it out on people</td><td>No transition</td><td>Three-beat ritual; say so</td></tr>
+<tr><td>I keep going over things at night</td><td>Loose ends without a plan</td><td>Park it in writing; worry time</td></tr>
+<tr><td>I know what to do and don't do it</td><td>Arousal has already passed 7</td><td>Act sooner; the leaving rule</td></tr>
+<tr><td>I stay calm but become a doormat</td><td>Confused calm with giving in</td><td>Firm limits in a low voice</td></tr>
+</table></div>
+<h3 id="s-mitos">Myths</h3>
+<ul>
+  <li><strong>"Letting it out brings relief."</strong> Venting in anger and taking it out on objects keep anger going or increase it. Calming the body works better.</li>
+  <li><strong>"Running gets rid of anger."</strong> In the moment, intense exercise keeps the body aroused. As a habit, great. As a fire extinguisher, no.</li>
+  <li><strong>"Calm is not feeling."</strong> It is feeling and choosing. Someone who feels nothing is shut down, not serene.</li>
+  <li><strong>"That's how I am, it's my temper."</strong> Temperament exists, and reaction is a trainable habit.</li>
+  <li><strong>"Positive thinking solves it."</strong> Denying the problem doesn't calm you. Interpreting it accurately does.</li>
+  <li><strong>"Calm people are cold or don't care."</strong> Calm lets you care better, because you listen and think.</li>
+  <li><strong>"If I don't get mad, they won't respect me."</strong> Predictable firmness earns more respect than an outburst. Frequent anger breeds fear or contempt.</li>
+  <li><strong>"Count to ten."</strong> It helps a little by postponing. It works much better counting ten long out-breaths.</li>
+  <li><strong>"Time heals."</strong> Time spent ruminating makes it worse. What heals is time with a calm body and your attention on something else.</li>
+</ul>
+</section>
+
+<section id="rotina">
+<h2 id="s-16-rotina-e-kit-de-emergencia"><span class="n">16</span>Routine and emergency kit</h2>
+<div class="ex"><span class="rot">Checklist for the day</span>
+<ol>
+  <li><strong>Morning:</strong> five minutes of breathing and an intention: "Today, when X happens, I do Y."</li>
+  <li><strong>During the day:</strong> long out-breath at the fixed triggers; origin check three times.</li>
+  <li><strong>Between contexts:</strong> close, unload, enter.</li>
+  <li><strong>One patience exercise:</strong> deliberate waiting or one thing slowly.</li>
+  <li><strong>Evening:</strong> three-question review, loose ends parked, screens off before bed.</li>
+</ol></div>
+<div class="ex"><span class="rot">Emergency kit, to learn by heart</span>
+<ol>
+  <li>Close your mouth, loosen your hands.</li>
+  <li>Three long out-breaths.</li>
+  <li>"I'm feeling ___, score ___. It came from ___."</li>
+  <li>Above 7: "I need some time, I'll be back in 30 minutes." Leave.</li>
+  <li>Cold water on your face, walk slowly.</li>
+  <li>No message, decision or argument until you drop below 5.</li>
+</ol></div>
+<h3 id="s-frases-prontas">Ready-made phrases</h3>
+<ul>
+  <li>"Let me think and I'll get right back to you."</li>
+  <li>"I want to understand better. Can you explain it to me again?"</li>
+  <li>"I'm not in a state to talk well right now. Can we pick this up at 4 pm?"</li>
+  <li>"I've had a hard day, it's not about you."</li>
+  <li>"I understand your point. I see it differently."</li>
+  <li>"That I don't accept. We can continue in a different tone."</li>
+</ul>
+<div class="nota"><p><strong>Start today.</strong> Do three minutes of the guided breathing in section 11 and choose three fixed triggers for the long out-breath. Tonight, before going into your home or finishing work, stop for a minute and ask what you are bringing with you.</p></div>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"You notice irritation rising. What comes first?","o":["Calming the body, letting the air out slowly","Arguing until it is clear who is right","Venting right away, for relief"],"r":"Under high arousal, reasoning stiffens. The body responds in seconds.","i":"#corpo-primeiro"},{"p":"What is the long out-breath like?","o":["In for 4 counts and out for 6 to 8","In for 8 counts and out for 4","Holding your breath as long as possible"],"r":"What calms you is letting the air out for longer than you take it in.","i":"#corpo-primeiro"},{"p":"What is the first step of STOP?","o":["Don't speak, don't type, don't decide","Apologize to those nearby","Look for the cause of the problem"],"r":"S is stop; then come take a breath, observe and pick.","i":"#hora-h"},{"p":"Why name the emotion?","o":["Because saying it precisely reduces the intensity","Because it shows the other person who is right","Because it makes the emotion vanish instantly"],"r":"“Irritated” and “humiliated” call for different responses.","i":"#mente"},{"p":"You get home still thinking about the meeting. What helps?","o":["A short ritual: close, unload and enter","Telling everything at the door, to be rid of it","Pretending nothing happened"],"r":"The body is still aroused. A deliberate pause cuts the spillover.","i":"#contextos"},{"p":"What does a night without sleep do to emotions?","o":["It makes the brain more reactive to bad things","It makes the person indifferent to everything","It changes nothing, if it is only one night"],"r":"In an imaging study, the amygdala was about 60% more reactive.","i":"#vida"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-17-fontes-e-recursos"><span class="n">17</span>Sources and resources</h2>
+<h3 id="s-pesquisa-citada">Research cited</h3>
+<ul>
+  <li>Balban and colleagues (2023), structured breathing and mood, <em>Cell Reports Medicine</em>: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9873947">full article</a>.</li>
+  <li>Kjærvik and Bushman (2024), meta-analysis of 154 studies on anger, <em>Clinical Psychology Review</em>: <a href="https://www.psypost.org/effective-anger-reduction-techniques-revealed-in-comprehensive-review-of-154-studies/">authors' summary</a>.</li>
+  <li>Wendsche and Lohmann-Haislah (2017), meta-analysis on detachment from work: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5233687">full article</a>.</li>
+  <li>Gross (1998; 2002), process model of emotion regulation; reappraisal and suppression.</li>
+  <li>Lieberman and colleagues (2007), naming emotions and amygdala activity.</li>
+  <li>Kross and colleagues (2014), self-distancing and third-person speech.</li>
+  <li>Zillmann (1971), excitation transfer. Wegner (1987), rebound effect of thought suppression.</li>
+  <li>Nolen-Hoeksema (2000), rumination. Borkovec and colleagues (1983), worry time.</li>
+  <li>Yoo, Walker and colleagues (2007), sleep deprivation and emotional reactivity.</li>
+  <li>Sonnentag and Fritz (2007; 2015), recovery and psychological detachment.</li>
+  <li>Pennebaker (1997), expressive writing. Gottman, pauses in couple conflicts.</li>
+</ul>
+<h3 id="s-livros">Books</h3>
+<ul>
+  <li><em>Meditations</em>, Marcus Aurelius, and <em>Enchiridion</em>, Epictetus.</li>
+  <li><em>On Anger</em> and <em>On the Shortness of Life</em>, Seneca.</li>
+  <li><em>Mind Over Mood</em>, Greenberger and Padesky, for the cognitive method with exercises.</li>
+  <li><em>Chatter</em>, Ethan Kross.</li>
+  <li><em>Why We Sleep</em>, Matthew Walker.</li>
+  <li><em>Mindfulness</em>, Mark Williams and Danny Penman.</li>
+  <li><em>The Third Space</em>, Adam Fraser, on transitions between contexts.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Educational content, not medical or psychological advice. The level ranges and the plan's goals are practical references and vary from person to person.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var P={
+    longa:[["Breathe in through your nose",4,1],["Let it out slowly",6,0]],
+    suspiro:[["Breathe in through your nose",2,0.8],["A little more air in",1,1],["Out through your mouth, very slowly",6,0]],
+    quadrada:[["Breathe in",4,1],["Hold",4,1],["Breathe out",4,0],["Hold empty",4,0]]
+  };
+  var pad=document.getElementById("r-padrao"),dur=document.getElementById("r-dur"),ini=document.getElementById("r-ini"),
+      fim=document.getElementById("r-fim"),circ=document.getElementById("r-circ"),fase=document.getElementById("r-fase"),
+      status=document.getElementById("r-status");
+  var t=null,inicio=0,total=0,ciclos=0,ativo=false;
+
+  function escala(v,seg){circ.style.transitionDuration=seg+"s";circ.style.transform="scale("+(0.5+0.5*v)+")";}
+  function parar(msg){
+    ativo=false; if(t){clearTimeout(t);t=null;}
+    escala(0,1); fase.textContent="Ready"; status.textContent=msg;
+    ini.hidden=false; fim.hidden=true; pad.disabled=false; dur.disabled=false;
+  }
+  function passo(seq,i){
+    if(!ativo) return;
+    if(i===0){
+      if(Date.now()-inicio>=total){parar("Session complete: "+ciclos+" cycles. Notice how your shoulders and jaw are.");return;}
+      ciclos++;
+    }
+    var f=seq[i];
+    fase.textContent=f[0]; escala(f[2],f[1]);
+    var resta=Math.max(0,Math.ceil((total-(Date.now()-inicio))/1000));
+    status.textContent="Cycle "+ciclos+". About "+Math.floor(resta/60)+":"+("0"+(resta%60)).slice(-2)+" left.";
+    t=setTimeout(function(){passo(seq,(i+1)%seq.length);},f[1]*1000);
+  }
+  ini.addEventListener("click",function(){
+    ativo=true; inicio=Date.now(); total=dur.value*60000; ciclos=0;
+    ini.hidden=true; fim.hidden=false; pad.disabled=true; dur.disabled=true;
+    passo(P[pad.value],0);
+  });
+  fim.addEventListener("click",function(){parar("Session stopped after "+ciclos+(ciclos===1?" cycle.":" cycles."));});
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/sono/" style="--c:#1d2a5e;--t:#f7f3df;--f:#f2d16b"><b style="font-family:l-brig7">Sleeping well</b><span>Light, caffeine, bedroom, routine and the method used against insomnia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M58 8A43 43 0 1 0 93 64A34 34 0 0 1 58 8z"/><path d="M76 13L78 22L87 24L78 26L76 35L74 26L65 24L74 22z"/><path d="M92 36L93.1 40.9L98 42L93.1 43.1L92 48L90.9 43.1L86 42L90.9 40.9z"/><path d="M63 39L64.1 43.9L69 45L64.1 46.1L63 51L61.9 46.1L57 45L61.9 43.9z"/></svg></a><a class="l" href="/en/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">A mind in shape</b><span>Four weeks of simple habits for sleep, focus, memory and patience.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><a class="l" href="/biblioteca/cerebro/" style="--c:#f6b3c5;--t:#241440;--f:#241440"><b style="font-family:l-bes7">The brain, inside out</b><span>A 3D model to touch, plus senses, memory, emotion and diseases. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 10C38 4 26 8 24 18C12 20 8 32 13 41C4 49 6 63 16 68C16 82 28 90 38 86C42 92 47 90 47 84z"/><path d="M53 10C62 4 74 8 76 18C88 20 92 32 87 41C96 49 94 63 84 68C84 82 72 90 62 86C58 92 53 90 53 84z"/><path class="e" d="M47 30C40 30 38 24 32 27M13 41C22 40 28 44 28 50M47 56C40 56 36 60 38 68M24 64C28 66 28 72 26 76M53 30C60 30 62 24 68 27M87 41C78 40 72 44 72 50M53 56C60 56 64 60 62 68M76 64C72 66 72 72 74 76" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/></svg></a><p><a href="/en/biblioteca/#mente">Mind and emotions</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

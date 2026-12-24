@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>High-Level Sleep</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=time],.treino input[type=number]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:110px;box-sizing:border-box}
+#p-saida{margin:0}
+#p-saida table{margin:0}
+#e-saida{font-size:15px;color:var(--tinta);margin:0;line-height:1.5}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Light, caffeine, bedroom, routine and the method used against insomnia."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/sono/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/sono/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/sono/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/sono/"><meta property="og:title" content="Sleeping well"><meta property="og:description" content="Light, caffeine, bedroom, routine and the method used against insomnia."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/sono.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(/biblioteca/fontes/titulos/l-fra7.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(/biblioteca/fontes/titulos/l-bes7.woff2);font-display:swap}@font-face{font-family:l-lit6;src:url(/biblioteca/fontes/titulos/l-lit6.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#8a4fc4"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#mente">Mind</a><a class="i" href="/biblioteca/sono/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>High-Level Sleep</h1>
+  <p class="lead">How sleep works, how much you need, what to do about light, caffeine, bedroom and routine, how to fall asleep and get back to sleep, and the method used to treat insomnia.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How sleep works</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#quanto"><span>03</span>How much and when to sleep</a></li>
+    <li><a href="#medir"><span>04</span>Measuring your sleep</a></li>
+    <li><a href="#luz"><span>05</span>Light and the body clock</a></li>
+    <li><a href="#substancias"><span>06</span>Caffeine, alcohol and food</a></li>
+    <li><a href="#quarto"><span>07</span>The bedroom</a></li>
+    <li><a href="#desacelerar"><span>08</span>The last hour of the day</a></li>
+    <li><a href="#adormecer"><span>09</span>Techniques for falling asleep</a></li>
+    <li><a href="#madrugada"><span>10</span>Waking in the night</a></li>
+    <li><a href="#insonia"><span>11</span>The method against insomnia</a></li>
+    <li><a href="#cochilo"><span>12</span>Napping</a></li>
+    <li><a href="#situacoes"><span>13</span>Difficult situations</a></li>
+    <li><a href="#planejador"><span>14</span>Sleep planner</a></li>
+    <li><a href="#plano"><span>15</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>16</span>Levels</a></li>
+    <li><a href="#medico"><span>17</span>When to see a doctor</a></li>
+    <li><a href="#erros"><span>18</span>Mistakes and myths</a></li>
+    <li><a href="#rotina"><span>19</span>A model day and kit</a></li>
+    <li><a href="#fontes"><span>20</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Always wake up at the same time,</strong> weekends included. It is the anchor of the body clock.</span></li><li><span><strong>Bright light in the morning, little light at night.</strong></span></li><li><span><strong>Bed only for sleeping.</strong> Not sleepy after some 20 minutes? Get up and come back when sleep comes.</span></li><li><span><strong>Coffee only until early afternoon.</strong> It hides sleepiness but doesn't pay off the debt.</span></li><li><span><strong>Loud snoring with pauses is a matter for a doctor.</strong> No habit fixes apnea.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#adormecer"><b>I take long to fall asleep</b>Techniques and the bed rule</a></li><li><a href="#madrugada"><b>I wake in the night</b>What to do and what to avoid</a></li><li><a href="#insonia"><b>I've had insomnia for months</b>The method with the most evidence</a></li><li><a href="#planejador"><b>I want to set my schedule</b>Work it out from your wake-up time</a></li><li><a href="#situacoes"><b>I slept badly last night</b>The next day and other cases</a></li><li><a href="#medico"><b>I snore or fall asleep by day</b>When to seek help</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Sleep is not won by effort. The harder you try to sleep, the more awake you become. What you train is everything around it: schedule, light, substances, bedroom and how you deal with your bed. Once that is done, sleep happens by itself, because it is a biological drive, like hunger.</p>
+<ul>
+  <li><strong>You don't notice your own impairment.</strong> In a laboratory experiment, adults limited to six hours a night for 14 days had a drop in performance comparable to that of up to two whole nights without sleep, and the sleepiness they reported hardly increased. Feeling fine doesn't prove you are fine.</li>
+  <li><strong>Regularity matters as much as duration.</strong> In a follow-up of almost 61,000 adults wearing a wrist sensor, regular hours predicted mortality better than the number of hours slept. It is an observational study, so it shows association, not cause, but it points to the cheapest lever there is.</li>
+  <li><strong>Insomnia can be treated without medicine.</strong> Cognitive behavioral therapy for insomnia is the first line recommended by medical guidelines, with an effect that lasts after treatment ends. The core of the method is in section 11.</li>
+  <li><strong>There is no trick.</strong> Supplements, apps and gadgets have a small effect next to a fixed schedule, the right light and caffeine at the right time.</li>
+</ul>
+<div class="nota"><strong>What this manual delivers:</strong> a complete system for those who sleep badly out of habit and a structured method for those with persistent difficulty. Loud snoring with pauses in breathing, strong sleepiness during the day and insomnia that lasts for months call for a medical assessment; section 17 lists the signs.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-o-sono-funciona"><span class="n">01</span>How sleep works</h2>
+<h3 id="s-dois-processos-que-precisam-se-encontrar">Two processes that need to meet</h3>
+<div class="rolar"><table>
+<tr><th>Process</th><th>What it is</th><th>What controls it</th></tr>
+<tr><td>Sleep pressure</td><td>Grows with every hour awake, as adenosine builds up in the brain, and is discharged by sleeping</td><td>Hours awake, naps, caffeine (which blocks the signal without removing the debt)</td></tr>
+<tr><td>Circadian clock</td><td>A cycle of about 24 hours that opens and closes the "window" of sleep and alertness</td><td>Mainly light; also mealtimes, exercise and routine</td></tr>
+</table></div>
+<p>You fall asleep easily when the pressure is high and the clock has opened the window. Most problems are a mismatch between the two: low pressure (late nap, sleeping in) or a delayed clock (bright light at night, irregular hours).</p>
+<h3 id="s-a-arquitetura-da-noite">The architecture of the night</h3>
+<ul>
+  <li><strong>Cycles of about 90 minutes,</strong> four to six a night, alternating light sleep, deep sleep and REM sleep.</li>
+  <li><strong>Deep sleep is concentrated in the first half.</strong> It is the most restorative for the body and important for fixing facts and knowledge.</li>
+  <li><strong>REM is concentrated in the second half.</strong> Linked to emotional regulation, creativity and skills. Cutting the end of the night cuts mostly REM.</li>
+  <li><strong>Brief awakenings are normal.</strong> Every adult wakes several times a night and doesn't remember. Waking and going back to sleep within a few minutes is not a problem.</li>
+</ul>
+<h3 id="s-o-que-o-sono-faz-por-voce">What sleep does for you</h3>
+<ul>
+  <li><strong>Memory:</strong> it consolidates what was learned during the day and prepares the brain to learn the next day.</li>
+  <li><strong>Attention and decisions:</strong> staying awake for 17 to 19 hours straight brings performance down to a level comparable to a blood alcohol above the driving limit in many countries.</li>
+  <li><strong>Emotion:</strong> with little sleep, emotional reactivity goes up and the brakes weaken. Irritation and anxiety rise.</li>
+  <li><strong>Body:</strong> appetite, glucose control, immunity, muscle recovery and blood pressure depend on it.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Fixed wake-up time.</strong> It is the anchor of the clock. Every day, weekends included, varying by one hour at most.</li>
+  <li><strong>Bright light in the morning, little light at night.</strong> The contrast between a bright day and a dark night is the main signal for the clock.</li>
+  <li><strong>Bed only for sleeping.</strong> The brain needs to associate bed with sleep, not with phone, work or worry.</li>
+  <li><strong>Only lie down when sleepy.</strong> Tired and sleepy are different things. Sleepy means heavy eyelids and a nodding head.</li>
+  <li><strong>Don't fight the night.</strong> If you haven't slept in about 20 minutes, get up. Lying in bed awake teaches insomnia.</li>
+  <li><strong>The day builds the night.</strong> Light, movement, early caffeine and few naps build up sleep pressure.</li>
+  <li><strong>A bad night is not made up for.</strong> Keep to your schedule the next day. The higher pressure sorts it out the following night.</li>
+</ol>
+</section>
+
+<section id="quanto">
+<h2 id="s-03-quanto-e-quando-dormir"><span class="n">03</span>How much and when to sleep</h2>
+<ul>
+  <li><strong>Adults:</strong> the consensus recommendation is at least seven hours, and most people work best between seven and nine. Teenagers need eight to ten. Older people tend to sleep a little less and earlier.</li>
+  <li><strong>True short sleepers are rare.</strong> Almost everyone who says they do well on five or six hours has simply got used to the impairment.</li>
+  <li><strong>More is not always better.</strong> Often needing more than nine or ten hours and still waking up tired is a reason to look into it.</li>
+</ul>
+<h3 id="s-cronotipo">Chronotype</h3>
+<p>Some people have an early clock (morning types) and others a late one (evening types). There is a genetic component and it changes with age: it shifts later in adolescence and earlier as you grow older. You can move your clock by an hour or two with light and routine, but you will hardly turn a strong evening type into a five-in-the-morning person. When possible, fit your schedule to your clock.</p>
+<div class="ex"><span class="rot">Exercise 1 · Finding out what you need</span>
+<p>Over a period of at least ten days with no compulsory alarm clock (a vacation will do), go to bed when you are sleepy and wake up naturally, with no alcohol and with caffeine only in the morning. Ignore the first days, when you are paying off the debt. The average of the last five days is what you need.</p>
+<p class="meta">No vacation in sight: increase your sleep by 15 minutes a week, going to bed earlier, until you wake up close to the alarm without difficulty and get through the afternoon without sleepiness.</p></div>
+<h3 id="s-sinais-de-que-falta-sono">Signs that you are short of sleep</h3>
+<ul>
+  <li>Falling asleep in under five minutes every night.</li>
+  <li>Needing an alarm clock and several snoozes.</li>
+  <li>Sleepiness in meetings, while reading or at the wheel.</li>
+  <li>Sleeping two or more extra hours at the weekend.</li>
+  <li>Relying on caffeine to function before noon.</li>
+</ul>
+</section>
+
+<section id="medir">
+<h2 id="s-04-medir-o-seu-sono"><span class="n">04</span>Measuring your sleep</h2>
+<div class="ex"><span class="rot">Exercise 2 · Two-week diary</span>
+<p>Every morning, in one minute, write down:</p>
+<ol>
+  <li>The time you went to bed and the time you turned off the light.</li>
+  <li>Estimated time to fall asleep.</li>
+  <li>How many times you woke up and how long you were awake in total.</li>
+  <li>The time you woke up for good and the time you got out of bed.</li>
+  <li>A score from 1 to 5 for how you feel. Caffeine, alcohol, exercise and naps from the day before.</li>
+</ol>
+<p class="meta">With this you can work out your sleep efficiency: time asleep divided by time in bed. The planner in section 14 does the math.</p></div>
+<div class="rolar"><table>
+<tr><th>Measure</th><th>Healthy range</th><th>Warning sign</th></tr>
+<tr><td>Time to fall asleep</td><td>10 to 20 minutes</td><td>Under 5 (short of sleep) or over 30 often</td></tr>
+<tr><td>Time awake in the middle of the night</td><td>Up to 20 to 30 minutes in total</td><td>Over 30 on three or more nights a week</td></tr>
+<tr><td>Efficiency</td><td>85% to 95%</td><td>Below 80%, or above 95% with daytime sleepiness</td></tr>
+<tr><td>Variation in wake-up time</td><td>Up to 1 hour</td><td>2 hours or more between weekdays and weekend</td></tr>
+</table></div>
+<h3 id="s-relogios-e-aneis">Watches and rings</h3>
+<ul>
+  <li><strong>Good for timing and total duration.</strong> Useful for seeing regularity over weeks.</li>
+  <li><strong>Weak for sleep stages.</strong> The split into deep and REM is an estimate. Don't make decisions based on it.</li>
+  <li><strong>Beware of obsession.</strong> Chasing the perfect score creates anxiety and worsens sleep. If the morning number changes your mood, stop looking for a month.</li>
+</ul>
+</section>
+
+<section id="luz">
+<h2 id="s-05-luz-e-relogio-biologico"><span class="n">05</span>Light and the body clock</h2>
+<p>Light is the strongest signal for the clock. In the morning it moves the clock earlier (sleepy sooner at night). At night it delays the clock and reduces melatonin.</p>
+<div class="rolar"><table>
+<tr><th>Moment</th><th>What to do</th><th>Why</th></tr>
+<tr><td>First hour awake</td><td>From 10 to 30 minutes outdoors, without sunglasses if comfortable. On a cloudy day, longer.</td><td>Outdoor light is dozens of times more intense than indoor light, even without sun</td></tr>
+<tr><td>During the day</td><td>Work near a window, go out at lunchtime</td><td>Bright days make the clock less sensitive to light at night</td></tr>
+<tr><td>Two hours before bed</td><td>Turn off ceiling lights, use a low lamp with a warm tone</td><td>Bright light from above is what delays the clock the most</td></tr>
+<tr><td>Screens at night</td><td>Minimum brightness, night mode, away from your face. Better still, out of the bedroom.</td><td>Content that grips and excites you does more harm than the blue light itself</td></tr>
+<tr><td>During the night</td><td>Total darkness. To go to the bathroom, a dim, low light.</td><td>Even a little light fragments sleep</td></tr>
+</table></div>
+<ul>
+  <li><strong>To sleep earlier:</strong> bright light right after waking, darkness early in the evening, and move your schedule 15 to 30 minutes earlier every few days.</li>
+  <li><strong>If you wake up too early:</strong> avoid bright light in the small hours and seek light in the late afternoon.</li>
+  <li><strong>Winter or work without windows:</strong> a 10,000 lux light therapy lamp for 20 to 30 minutes in the morning can stand in for the sun. People with bipolar disorder or eye disease should see a doctor first.</li>
+</ul>
+</section>
+
+<section id="substancias">
+<h2 id="s-06-cafeina-alcool-e-comida"><span class="n">06</span>Caffeine, alcohol and food</h2>
+<h3 id="s-cafeina">Caffeine</h3>
+<p>Caffeine blocks the sleep signal without removing the debt, and its average half-life is around five hours, with wide variation between people. A meta-analysis of 24 studies found, on average, 45 minutes less total sleep and less deep sleep after caffeine. By the authors' model, a cup of coffee (about 107 mg) should be taken at least 8.8 hours before bed, and a pre-workout dose (about 217 mg) at least 13.2 hours before. A later trial by the same group was less strict with small doses: 100 mg four hours before had no significant effect, while 400 mg got in the way even 12 hours before.</p>
+<ul>
+  <li><strong>Rule of thumb:</strong> last coffee by early afternoon. High doses, only in the morning.</li>
+  <li><strong>The dose decides.</strong> Add up coffee, mate, black tea, cola, energy drinks, pre-workout and dark chocolate.</li>
+  <li><strong>"I sleep fine after coffee"</strong> may be true for falling asleep and false for the depth of sleep, which you don't notice.</li>
+  <li><strong>Personal test:</strong> two weeks with a cut-off at noon. Compare the diary.</li>
+</ul>
+<h3 id="s-alcool">Alcohol</h3>
+<ul>
+  <li><strong>It helps you pass out and spoils the rest.</strong> The first half of the night looks deeper; the second is fragmented, with less REM and more awakenings.</li>
+  <li><strong>It worsens snoring and apnea,</strong> because it relaxes the throat muscles.</li>
+  <li><strong>If you drink:</strong> little, early, and at least three hours before bed.</li>
+</ul>
+<h3 id="s-comida-e-liquidos">Food and liquids</h3>
+<ul>
+  <li><strong>Last big meal two to three hours before bed.</strong> Reflux and heavy digestion fragment sleep.</li>
+  <li><strong>Don't go to bed hungry.</strong> A small snack is enough.</li>
+  <li><strong>Cut down on liquids in the last two hours</strong> if you wake up to urinate.</li>
+  <li><strong>Regular mealtimes</strong> also help steady the clock.</li>
+</ul>
+<h3 id="s-nicotina-e-remedios">Nicotine and medicines</h3>
+<ul>
+  <li><strong>Nicotine is a stimulant</strong> and withdrawal during the night causes awakenings.</li>
+  <li><strong>Several medicines affect sleep:</strong> decongestants, corticosteroids, some antidepressants and blood pressure drugs. Don't stop anything on your own; ask your doctor about the time of the dose.</li>
+</ul>
+<h3 id="s-melatonina-e-suplementos">Melatonin and supplements</h3>
+<p>Melatonin works as a time signal, not as a sedative. Its average effect on the time to fall asleep is a few minutes. It makes more sense for adjusting the clock (jet lag, delayed phase) in a low dose, taken a few hours before the desired time, with medical guidance. Magnesium, valerian and teas have weak evidence; if the tea ritual helps you slow down, it is worth it for the ritual.</p>
+</section>
+
+<section id="quarto">
+<h2 id="s-07-o-quarto"><span class="n">07</span>The bedroom</h2>
+<div class="rolar"><table>
+<tr><th>Factor</th><th>Target</th><th>How</th></tr>
+<tr><td>Dark</td><td>Not being able to see your own hand</td><td>Blackout curtain or sleep mask, cover the lights on devices</td></tr>
+<tr><td>Temperature</td><td>Cool; something near 18 to 21 °C (64 to 70 °F) is a starting point</td><td>Fan, air conditioning, light bedding, warm feet if needed</td></tr>
+<tr><td>Silence</td><td>No sudden noises</td><td>Earplugs, or continuous noise (fan, white noise) to mask sounds</td></tr>
+<tr><td>Bed</td><td>Comfortable for you</td><td>A mattress and pillow that don't cause pain. There is no universal ideal model.</td></tr>
+<tr><td>Phone</td><td>Beyond arm's reach</td><td>Charge it in another room and use an ordinary alarm clock</td></tr>
+<tr><td>Clock</td><td>Out of sight</td><td>Seeing the time in the small hours feeds the anxious math of hours left</td></tr>
+</table></div>
+<ul>
+  <li><strong>A bedroom is not an office.</strong> If there is no other place, at least put work material away at night.</li>
+  <li><strong>A partner who snores or moves a lot:</strong> earplugs, separate covers and, if the snoring is loud with pauses, encouragement to see a doctor.</li>
+  <li><strong>Pets in bed</strong> fragment many people's sleep. Try two weeks without them.</li>
+</ul>
+</section>
+
+<section id="desacelerar">
+<h2 id="s-08-a-ultima-hora-do-dia"><span class="n">08</span>The last hour of the day</h2>
+<p>The brain has no switch. It needs a downward ramp of 30 to 60 minutes, much the same every night, that works as a cue.</p>
+<ol>
+  <li><strong>Shutdown alarm,</strong> one hour before bed. It is more useful than the wake-up alarm.</li>
+  <li><strong>Close the day on paper.</strong> Write down loose ends and tomorrow's first step. In a laboratory study, people who wrote the next day's to-do list fell asleep faster than those who wrote about what they had already done.</li>
+  <li><strong>Low light and screens away.</strong></li>
+  <li><strong>Warm bath.</strong> A meta-analysis of 13 studies linked a bath or shower at 40 to 42.5 °C (104 to 108.5 °F), one to two hours before bed, for about ten minutes, to falling asleep faster, by some ten minutes on average. The body loses heat after the bath, and that drop in temperature favors sleep.</li>
+  <li><strong>A calm activity with no goal:</strong> light reading on paper, stretching, music, quiet conversation.</li>
+  <li><strong>Go to bed only when sleep comes.</strong></li>
+</ol>
+<h3 id="s-hora-da-preocupacao">Worry time</h3>
+<p>If your head starts racing when you lie down, set aside 15 minutes in the late afternoon to think about your problems on purpose, in writing: what worries me, what I can do, what the next step is. At night, when the matter returns, the answer is "that already has its time".</p>
+<h3 id="s-exercicio">Exercise</h3>
+<ul>
+  <li><strong>Regular exercise improves sleep,</strong> in quality and in time to fall asleep.</li>
+  <li><strong>Any time is better than none.</strong> Intense training in the last hour before bed disturbs some people; watch your diary.</li>
+</ul>
+</section>
+
+<section id="adormecer">
+<h2 id="s-09-tecnicas-para-adormecer"><span class="n">09</span>Techniques for falling asleep</h2>
+<p>No technique forces sleep. They occupy the mind with something neutral and lower the body's arousal, and sleep comes as a side effect.</p>
+<div class="rolar"><table>
+<tr><th>Technique</th><th>How to do it</th><th>Best for</th></tr>
+<tr><td>Long out-breath</td><td>Breathe in through your nose for 4 counts and out for 6 to 8, for a few minutes</td><td>Revved-up body, pounding heart</td></tr>
+<tr><td>Progressive muscle relaxation</td><td>Tense each muscle group for 5 seconds and release for 15, from the feet to the forehead</td><td>Physical tension, tight jaw and shoulders</td></tr>
+<tr><td>Body scan</td><td>Move your attention slowly to each part of the body, feeling its weight on the mattress</td><td>A restless mind with no particular subject</td></tr>
+<tr><td>Cognitive shuffling</td><td>Pick a word, and for each letter imagine several unrelated objects, picturing each one for a few seconds</td><td>Looping thoughts, planning in bed</td></tr>
+<tr><td>Paradoxical intention</td><td>Lie with your eyes open and calmly try to stay awake, without screens</td><td>Performance anxiety about sleep</td></tr>
+<tr><td>Mental scene</td><td>Imagine in sensory detail a calm place you know</td><td>People who visualize easily</td></tr>
+</table></div>
+<div class="ex"><span class="rot">Exercise 3 · Cold practice</span>
+<p>Practice one of the techniques during the day, for five minutes, sitting down. A technique learned only at the moment of insomnia becomes associated with bad nights.</p>
+<p class="meta">Goal: seven days of daytime practice before using it in bed. Choose one and stay with it for two weeks.</p></div>
+<div class="nota"><strong>The 20-minute rule:</strong> if you estimate that about 20 minutes have gone by without sleep, or you notice irritation, get up. Go to another room, with low light, and do something calm and screen-free until sleepiness returns. Then go back to bed. Repeat as many times as needed.</div>
+</section>
+
+<section id="madrugada">
+<h2 id="s-10-acordar-de-madrugada"><span class="n">10</span>Waking in the night</h2>
+<ol>
+  <li><strong>Don't look at the time.</strong> Knowing it is 3:17 is only good for doing sums.</li>
+  <li><strong>Don't turn on a bright light or pick up your phone.</strong></li>
+  <li><strong>Stay still and use the technique you trained</strong> for a few minutes.</li>
+  <li><strong>Not sleepy after some 20 minutes? Get up</strong> and follow the rule in the previous section.</li>
+  <li><strong>Keep your wake-up time.</strong> Don't stretch the morning to make up for it.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>Pattern</th><th>Common causes</th><th>What to try</th></tr>
+<tr><td>Wakes between 2 and 4 am with the mind switched on</td><td>Alcohol in the evening, stress, too much time in bed</td><td>Cut out alcohol, worry time, shorten the time-in-bed window</td></tr>
+<tr><td>Wakes several times to urinate</td><td>Liquids late, alcohol, caffeine, apnea</td><td>Reduce liquids in the evening; if it persists, a doctor</td></tr>
+<tr><td>Wakes up hot</td><td>Hot bedroom, heavy covers, alcohol</td><td>Cool the bedroom, light bedding</td></tr>
+<tr><td>Wakes too early and can't get back to sleep</td><td>Early clock, morning light, low mood</td><td>Blackout, light in the late afternoon; if it comes with persistent sadness, a doctor</td></tr>
+<tr><td>Wakes choking or short of breath</td><td>Apnea, reflux</td><td>Medical assessment</td></tr>
+</table></div>
+</section>
+
+<section id="insonia">
+<h2 id="s-11-o-metodo-contra-a-insonia"><span class="n">11</span>The method against insomnia</h2>
+<p>Chronic insomnia is difficulty falling or staying asleep on three or more nights a week, for three months or more, with harm during the day. It starts for a reason (stress, illness, change) and is kept going by compensating habits: spending more time in bed, napping, sleeping in, trying hard to sleep. Treatment undoes those compensations.</p>
+<p>In a meta-analysis of 20 controlled trials with 1,162 participants, cognitive behavioral therapy for insomnia reduced the time to fall asleep by about 19 minutes and the time awake in the middle of the night by 26 minutes, and raised efficiency by almost ten percentage points, with results that held at follow-up. Ideally, do it with a professional or a structured digital program. These are the components:</p>
+<h3 id="s-1-controle-de-estimulos">1. Stimulus control</h3>
+<ul>
+  <li>Go to bed only when sleepy.</li>
+  <li>Bed only for sleep and sex.</li>
+  <li>If you haven't slept in about 20 minutes, leave the bedroom and return when sleep comes.</li>
+  <li>Same getting-up time every day, whatever the night was like.</li>
+  <li>No naps during treatment.</li>
+</ul>
+<h3 id="s-2-restricao-do-tempo-na-cama">2. Time-in-bed restriction</h3>
+<p>This is the most powerful component and the most uncomfortable. The idea is to compress sleep: spend in bed only the time you actually sleep, so that sleep pressure stays high and sleep stays continuous.</p>
+<ol>
+  <li>From the two-week diary, work out your average time asleep per night.</li>
+  <li>Your time-in-bed window becomes that average, never less than five to five and a half hours.</li>
+  <li>Fix your getting-up time. Your bedtime is the getting-up time minus the window.</li>
+  <li>Every week, work out your efficiency. At 85% to 90% or more, extend the window by 15 minutes. Below 80%, cut 15 minutes. In between, keep it.</li>
+  <li>Continue until you sleep enough to get through the day well.</li>
+</ol>
+<div class="nota"><strong>Precautions:</strong> in the first weeks, daytime sleepiness increases. Don't drive or operate machinery if you are sleepy. People with bipolar disorder, epilepsy or untreated apnea, and those who work shifts or in safety-critical jobs, should only restrict time in bed with professional supervision.</div>
+<h3 id="s-3-parte-cognitiva">3. The cognitive part</h3>
+<div class="rolar"><table>
+<tr><th>Thought</th><th>A more realistic answer</th></tr>
+<tr><td>"If I don't sleep eight hours, tomorrow will be a disaster"</td><td>"I've had reasonable days after bad nights. It will be harder, and I can handle it."</td></tr>
+<tr><td>"I need to sleep now"</td><td>"My only job is to rest. Sleep comes when it comes."</td></tr>
+<tr><td>"I've lost control of my sleep"</td><td>"My sleep is out of order, and there is a method to put it right."</td></tr>
+<tr><td>"I'll make up for it by sleeping in"</td><td>"Getting up on time is what fixes the next night."</td></tr>
+</table></div>
+<h3 id="s-4-higiene-do-sono-e-relaxamento">4. Sleep hygiene and relaxation</h3>
+<p>These are sections 05 to 09. On their own, they rarely solve chronic insomnia. Together with items 1 and 2, they complete the method.</p>
+<h3 id="s-remedios-para-dormir">Sleeping pills</h3>
+<p>They can have a role for short periods, on prescription. Unlike with therapy, the effect doesn't last after you stop, and there is a risk of tolerance and rebound insomnia. Don't stop a medicine you take continuously on your own; withdrawal should be gradual and supervised.</p>
+</section>
+
+<section id="cochilo">
+<h2 id="s-12-cochilo"><span class="n">12</span>Napping</h2>
+<ul>
+  <li><strong>Short:</strong> 10 to 20 minutes. It improves alertness without that sluggishness on waking.</li>
+  <li><strong>Early:</strong> before 3 pm, so as not to steal sleep pressure from the night.</li>
+  <li><strong>With an alarm.</strong> Going past 30 minutes leads to deep sleep and a heavy awakening.</li>
+  <li><strong>Coffee before the nap:</strong> caffeine takes some 20 minutes to act, so drinking it and lying down right away makes the two effects coincide. Only if it is before your cut-off time.</li>
+  <li><strong>Full cycle:</strong> a nap of about 90 minutes makes sense to recover from a very short night or before a night shift.</li>
+  <li><strong>With insomnia, no naps.</strong> You need all the sleep pressure for the night.</li>
+  <li><strong>Rest without sleep</strong> (lying with your eyes closed for 10 to 20 minutes with slow breathing) also restores part of your alertness.</li>
+</ul>
+</section>
+
+<section id="situacoes">
+<h2 id="s-13-situacoes-dificeis"><span class="n">13</span>Difficult situations</h2>
+<div class="rolar"><table>
+<tr><th>Situation</th><th>Strategy</th></tr>
+<tr><td>The day after a bad night</td><td>Get up on time, bright morning light, caffeine only early, a short nap if indispensable, bed at the normal time or a little earlier</td></tr>
+<tr><td>The night before an exam or event</td><td>What counts is the sleep of the previous nights. One isolated bad night has little effect on performance in motivated tasks. Keep your routine and don't go to bed too early.</td></tr>
+<tr><td>Jet lag going east</td><td>Move your schedule 30 to 60 minutes earlier a day in the days before, morning light at the destination, darkness at night</td></tr>
+<tr><td>Jet lag going west</td><td>Light in the late afternoon at the destination, hold off sleep until the local night</td></tr>
+<tr><td>Night shift work</td><td>Bright light on the shift, sunglasses on the way home, a completely dark bedroom, a fixed sleep time even on days off if possible, a nap before the shift</td></tr>
+<tr><td>Young baby</td><td>Split the night into shifts with your partner, sleep when the baby sleeps, accept that it is a phase and protect at least one block of four to five hours</td></tr>
+<tr><td>Weekend with a party</td><td>Wake at most one hour later than normal, short nap in the afternoon, back on schedule on Sunday</td></tr>
+<tr><td>A stressful phase</td><td>Keep your wake-up time, worry time, get out of bed if you don't sleep. Short-term insomnia is a normal response and passes if you don't change your habits.</td></tr>
+<tr><td>A partner who snores</td><td>Earplugs, continuous noise; loud snoring with pauses deserves an assessment</td></tr>
+</table></div>
+<h3 id="s-divida-de-sono-e-fim-de-semana">Sleep debt and the weekend</h3>
+<p>Sleeping more at the weekend restores part of your alertness, but not all, and shifts the clock, which makes Sunday night harder. To pay off debt, the best way is to go to bed earlier for several days, keeping your wake-up time.</p>
+</section>
+
+<section id="planejador">
+<h2 id="s-14-planejador-de-sono"><span class="n">14</span>Sleep planner</h2>
+<p>Enter the time you need to wake up and how long you intend to sleep. The planner works out the times of your day from the rules in this manual.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="p-acordar">Wake-up time
+      <input type="time" id="p-acordar" value="06:30">
+    </label>
+    <label for="p-horas">Desired sleep
+      <select id="p-horas">
+        <option value="7">7 hours</option><option value="7.5" selected>7 h 30</option><option value="8">8 hours</option><option value="8.5">8 h 30</option><option value="9">9 hours</option>
+      </select>
+    </label>
+    <label for="p-cafe">Your caffeine
+      <select id="p-cafe">
+        <option value="8.8" selected>Ordinary coffee</option><option value="13.2">Pre-workout or high dose</option>
+      </select>
+    </label>
+    <button type="button" id="p-calc">Calculate</button>
+  </div>
+  <div class="rolar" id="p-saida" aria-live="polite"></div>
+</div>
+
+<h3 id="s-eficiencia-do-sono">Sleep efficiency</h3>
+<p>Use the numbers from your diary. A week's average is worth more than a single night.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="e-deitar">Went to bed at
+      <input type="time" id="e-deitar" value="23:00">
+    </label>
+    <label for="e-levantar">Got up at
+      <input type="time" id="e-levantar" value="06:30">
+    </label>
+    <label for="e-acordado">Minutes awake in bed
+      <input type="number" id="e-acordado" min="0" max="600" step="5" value="60" inputmode="numeric">
+    </label>
+    <button type="button" id="e-calc">Calculate</button>
+  </div>
+  <p id="e-saida" aria-live="polite">Add the time to fall asleep, the awakenings and the time awake before getting up.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-15-plano-de-6-semanas"><span class="n">15</span>6-week plan</h2>
+<div class="rolar"><table>
+<tr><th>Week</th><th>What comes in</th><th>Goal</th></tr>
+<tr><td>1</td><td>Sleep diary. Fixed wake-up time, every day. Outdoor light in the first hour.</td><td>7 out of 7 days on time, varying by up to 30 minutes</td></tr>
+<tr><td>2</td><td>Caffeine cut-off in the early afternoon. Alcohol on two nights at most, early. Last big meal three hours before bed.</td><td>No caffeine after the cut-off</td></tr>
+<tr><td>3</td><td>Bedroom: dark, cool, quiet, phone out. Shutdown alarm and last-hour ritual.</td><td>Phone out of the bedroom 7 out of 7 nights</td></tr>
+<tr><td>4</td><td>Bed only for sleeping. 20-minute rule. A falling-asleep technique trained by day.</td><td>No night with more than 30 minutes awake in bed</td></tr>
+<tr><td>5</td><td>Adjusting duration: bedtime 15 minutes earlier if there are signs of too little sleep. If efficiency is below 80%, start restricting time in bed.</td><td>Efficiency between 85% and 95%</td></tr>
+<tr><td>6</td><td>Weekend and bad-night test, applying the rules. Review of the diary.</td><td>A difference of up to 1 hour between weekdays and weekend</td></tr>
+</table></div>
+<div class="nota"><strong>After week 6:</strong> keep the three anchors (wake-up time, morning light, caffeine cut-off) and fill in the diary for one week every two or three months as a review.</div>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Set my wake-up time and keep it every day.</li><li>Get 10 to 30 minutes of outdoor light in the first hour.</li><li>Have my last coffee in the early afternoon.</li><li>Charge my phone outside the bedroom.</li><li>Fill in the sleep diary every morning, in one minute.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-16-niveis"><span class="n">16</span>Levels</h2>
+<div class="rolar"><table>
+<tr><th>Level</th><th>What it looks like</th><th>Practical marker</th></tr>
+<tr><td>1 · Out of order</td><td>Loose hours, phone in bed, caffeine in the afternoon, weekend debt</td><td>Wake-up time varies by 2 hours or more</td></tr>
+<tr><td>2 · Anchored</td><td>Fixed wake-up time and morning light</td><td>Varies by up to 1 hour for 3 weeks</td></tr>
+<tr><td>3 · Protected</td><td>Caffeine cut-off, bedroom adjusted, last-hour ritual</td><td>Falls asleep in 10 to 20 minutes on most nights</td></tr>
+<tr><td>4 · Efficient</td><td>Continuous, sufficient sleep; wakes close to the alarm</td><td>Efficiency of 85% to 95% and afternoons without sleepiness</td></tr>
+<tr><td>5 · Resilient</td><td>Gets through travel, stress and bad nights without upsetting the pattern</td><td>Back to normal within one or two nights after a shake-up</td></tr>
+</table></div>
+</section>
+
+<section id="medico">
+<h2 id="s-17-quando-procurar-um-medico"><span class="n">17</span>When to see a doctor</h2>
+<ul>
+  <li><strong>Loud snoring, pauses in breathing noticed by someone else, choking, dry mouth and headache on waking.</strong> They may indicate sleep apnea, which is common, treatable and not solved by sleep hygiene.</li>
+  <li><strong>Strong daytime sleepiness even when you sleep enough,</strong> or falling asleep at the wheel.</li>
+  <li><strong>Insomnia on three or more nights a week for more than three months.</strong></li>
+  <li><strong>An irresistible urge to move your legs at night,</strong> relieved by movement.</li>
+  <li><strong>Acting out dreams,</strong> risky sleepwalking, or sudden sleep attacks.</li>
+  <li><strong>Insomnia along with persistent sadness, intense anxiety or thoughts of hurting yourself.</strong> In that case seek help soon; if there is immediate risk, call the emergency services or a crisis line (in Brazil, CVV, on 188).</li>
+</ul>
+</section>
+
+<section id="erros">
+<h2 id="s-18-erros-e-mitos"><span class="n">18</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Belief or mistake</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>"I function well on five hours"</td><td>The perception of sleepiness adapts; performance keeps falling</td><td>Try seven to eight hours for three weeks and compare</td></tr>
+<tr><td>"I catch up on everything at the weekend"</td><td>You catch up in part and shift the clock</td><td>Go to bed earlier during the week</td></tr>
+<tr><td>"Alcohol helps me sleep"</td><td>It brings the start forward and fragments the rest</td><td>Little and early, or none</td></tr>
+<tr><td>"Coffee doesn't affect me"</td><td>It may not delay the start and still reduce deep sleep</td><td>A cut-off in the early afternoon for two weeks</td></tr>
+<tr><td>Going to bed early after a bad night</td><td>Low sleep pressure, more time awake in bed</td><td>Normal time</td></tr>
+<tr><td>Staying in bed trying</td><td>The bed becomes a cue for wakefulness and frustration</td><td>20-minute rule</td></tr>
+<tr><td>"Waking up at night is abnormal"</td><td>Brief awakenings are part of sleep</td><td>Don't look at the time, don't turn on a light</td></tr>
+<tr><td>Hitting snooze</td><td>Fragmented sleep of little use</td><td>One alarm, across the room</td></tr>
+<tr><td>"Blue light is the great villain"</td><td>Stimulating content and stolen time weigh more</td><td>Screen out of the bedroom</td></tr>
+<tr><td>"Melatonin is a sleeping pill"</td><td>It is a time signal, with a small effect on falling asleep</td><td>Light and schedule first</td></tr>
+<tr><td>Chasing the watch's score</td><td>Anxiety about the number worsens sleep</td><td>Look at trends over weeks</td></tr>
+<tr><td>"Older people need little sleep"</td><td>The need drops only slightly; what worsens is continuity</td><td>Same rules, more daylight</td></tr>
+<tr><td>"I need exactly eight hours"</td><td>The need varies from person to person</td><td>Go by how you get through the day</td></tr>
+</table></div>
+</section>
+
+<section id="rotina">
+<h2 id="s-19-um-dia-modelo-e-kit"><span class="n">19</span>A model day and kit</h2>
+<div class="rolar"><table>
+<tr><th>Moment</th><th>Action</th></tr>
+<tr><td>On waking</td><td>Get up at the first alarm, open the window, water</td></tr>
+<tr><td>First hour</td><td>10 to 30 minutes of outdoor light, preferably with movement</td></tr>
+<tr><td>Morning</td><td>Caffeine allowed. The most demanding tasks.</td></tr>
+<tr><td>Early afternoon</td><td>Last coffee. A nap of up to 20 minutes, if you need it.</td></tr>
+<tr><td>Late afternoon</td><td>Exercise, 15 minutes of worry time</td></tr>
+<tr><td>Three hours before bed</td><td>Last big meal, last alcohol</td></tr>
+<tr><td>One hour before</td><td>Shutdown alarm: low light, tomorrow's list, warm bath, screens away</td></tr>
+<tr><td>In bed</td><td>Only when sleepy. The trained technique. No clock in sight.</td></tr>
+</table></div>
+<h3 id="s-kit-de-emergencia">Emergency kit</h3>
+<div class="rolar"><table>
+<tr><th>Situation</th><th>Answer</th></tr>
+<tr><td>Racing mind when lying down</td><td>Get up, write everything on paper, go back with cognitive shuffling</td></tr>
+<tr><td>I woke up at 3 am</td><td>Don't look at the time, long out-breath, get up after some 20 minutes</td></tr>
+<tr><td>An almost sleepless night</td><td>Get up on time, light, caffeine only in the morning, bed at the normal time</td></tr>
+<tr><td>Fear of not sleeping</td><td>"My only job is to rest." Paradoxical intention.</td></tr>
+<tr><td>A week of messy hours</td><td>Put the wake-up time back first. The rest falls into line in a few days.</td></tr>
+</table></div>
+<h3 id="s-frases-de-bolso">Pocket phrases</h3>
+<ul>
+  <li>"The wake-up time is in charge."</li>
+  <li>"Bed is for sleeping."</li>
+  <li>"You don't force sleep, you allow it."</li>
+  <li>"A bad night is settled the next night."</li>
+</ul>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which time is the anchor of sleep?","o":["Wake-up time","Bedtime","Dinner time"],"r":"Always waking at the same time sets the clock and helps sleep arrive on schedule.","i":"#principios"},{"p":"You have been in bed, not sleepy, for some 20 minutes. What should you do?","o":["Get up, do something calm and come back when sleepy","Stay lying down and try harder","Look at the clock and work out how much is left"],"r":"Bed needs to stay linked to sleeping, not to fighting insomnia.","i":"#adormecer"},{"p":"What does caffeine do to sleep debt?","o":["It hides the signal without paying the debt","It pays part of the debt","It turns deep sleep into energy"],"r":"It blocks the warning. The debt is still there.","i":"#substancias"},{"p":"What should a good nap be like?","o":["10 to 20 minutes, before 3 pm","One hour, in the late afternoon","40 minutes, right after dinner"],"r":"Going past 30 minutes leads to deep sleep and a heavy awakening.","i":"#cochilo"},{"p":"After a bad night, what is the best plan?","o":["Get up on time and get morning light","Sleep in to make up for it","Go to bed at seven in the evening"],"r":"Stretching the morning delays the clock and spoils the next night.","i":"#situacoes"},{"p":"Are people who say they do well on five hours usually right?","o":["Rarely: they get used to it, but performance drops","Almost always: everyone has their own needs","Only if they have coffee in the morning"],"r":"The feeling of sleepiness adapts; the impairment keeps growing.","i":"#erros"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-20-fontes-e-recursos"><span class="n">20</span>Sources and resources</h2>
+<h3 id="s-pesquisas-citadas">Research cited</h3>
+<ul>
+  <li>Van Dongen, Maislin, Mullington and Dinges (2003). Chronic sleep restriction and total deprivation. <em>Sleep</em>, 26(2).</li>
+  <li>Windred and colleagues (2024). Sleep regularity and mortality in the UK Biobank. <em>Sleep</em>, 47(1).</li>
+  <li>Trauer and colleagues (2015). Meta-analysis of cognitive behavioral therapy for chronic insomnia. <em>Annals of Internal Medicine</em>, 163(3).</li>
+  <li>Gardiner and colleagues (2023). Meta-analysis on caffeine and sleep. <em>Sleep Medicine Reviews</em>, 69. And a dose and timing trial by the same group (2025), <em>Sleep</em>.</li>
+  <li>Haghayegh and colleagues (2019). Warm bath before sleep. <em>Sleep Medicine Reviews</em>, 46.</li>
+  <li>Williamson and Feyer (2000). Sleep deprivation compared with alcohol. <em>Occupational and Environmental Medicine</em>.</li>
+  <li>Scullin and colleagues (2018). Writing a to-do list before sleep. <em>Journal of Experimental Psychology: General</em>.</li>
+  <li>Ferracioli-Oda, Qawasmi and Bloch (2013). Meta-analysis on melatonin. <em>PLoS One</em>.</li>
+  <li>Watson and colleagues (2015). Consensus on sleep duration in adults. <em>Sleep</em>.</li>
+</ul>
+<h3 id="s-livros">Books</h3>
+<ul>
+  <li><em>Say Good Night to Insomnia</em>, Gregg Jacobs. A six-week program based on cognitive behavioral therapy.</li>
+  <li><em>Quiet Your Mind and Get to Sleep</em>, Colleen Carney and Rachel Manber. A workbook.</li>
+  <li><em>The Sleep Solution</em>, W. Chris Winter. Direct and without alarmism.</li>
+  <li><em>Why We Sleep</em>, Matthew Walker. A good overview of the science; some claims are stronger than the evidence, so read it critically.</li>
+  <li><em>Life Time</em>, Russell Foster. The body clock explained by a researcher in the field.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Educational content, not medical advice. The level ranges, the plan's goals and the planner's times are practical references and vary from person to person.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function min(hhmm){var p=String(hhmm||"").split(":");if(p.length<2){return null;}var h=+p[0],m=+p[1];if(isNaN(h)||isNaN(m)){return null;}return h*60+m;}
+  function hora(m){m=((Math.round(m)%1440)+1440)%1440;var h=Math.floor(m/60),r=m%60;return ("0"+h).slice(-2)+":"+("0"+r).slice(-2);}
+  function dur(m){var h=Math.floor(m/60),r=Math.round(m%60);return h+" h"+(r?" "+("0"+r).slice(-2):"");}
+
+  var saida=el("p-saida");
+  function planejar(){
+    var a=min(el("p-acordar").value), horas=parseFloat(el("p-horas").value), corte=parseFloat(el("p-cafe").value);
+    saida.textContent="";
+    if(a===null){var p=document.createElement("p");p.textContent="Enter your wake-up time.";saida.appendChild(p);return;}
+    var apagar=a-horas*60, deitar=apagar-15;
+    var linhas=[
+      ["Outdoor light",hora(a)+" to "+hora(a+60),"10 to 30 minutes within the first hour"],
+      ["Last coffee",hora(deitar-corte*60),"About "+corte+" hours before bed"],
+      ["Nap limit",hora(Math.min(a+8*60,deitar-8*60)),"Up to 20 minutes, with an alarm"],
+      ["Last big meal and alcohol",hora(deitar-180),"Three hours before bed"],
+      ["Warm bath",hora(deitar-90),"Between one and two hours before"],
+      ["Shutdown alarm",hora(deitar-60),"Low light, tomorrow's list, screens away"],
+      ["Go to bed",hora(deitar),"Only if sleep has already come"],
+      ["Lights out",hora(apagar),"For "+dur(horas*60)+" of sleep until "+hora(a)]
+    ];
+    var t=document.createElement("table"),tr=document.createElement("tr");
+    ["What","Time","Note"].forEach(function(c){var th=document.createElement("th");th.textContent=c;tr.appendChild(th);});
+    t.appendChild(tr);
+    linhas.forEach(function(l){var r=document.createElement("tr");l.forEach(function(c){var td=document.createElement("td");td.textContent=c;r.appendChild(td);});t.appendChild(r);});
+    saida.appendChild(t);
+  }
+  el("p-calc").addEventListener("click",planejar);
+  planejar();
+
+  var es=el("e-saida");
+  el("e-calc").addEventListener("click",function(){
+    var d=min(el("e-deitar").value), l=min(el("e-levantar").value), ac=parseFloat(el("e-acordado").value);
+    if(d===null||l===null||isNaN(ac)||ac<0){es.textContent="Fill in all three fields.";return;}
+    var cama=((l-d)%1440+1440)%1440; if(cama===0){cama=1440;}
+    if(ac>=cama){es.textContent="O tempo acordado precisa ser menor que o tempo na cama ("+dur(cama)+").";return;}
+    var sono=cama-ac, ef=Math.round(100*sono/cama), txt="Time in bed: "+dur(cama)+". Estimated sleep: "+dur(sono)+". Efficiency: "+ef+"%. ";
+    if(ef>=95){txt+=sono<420?"Very high with little sleep: you are probably not spending enough time in bed. Go to bed 15 to 30 minutes earlier.":"Excellent. If you are sleepy during the day, try 15 more minutes in bed.";}
+    else if(ef>=85){txt+="Healthy range. If the total is short for you, extend the window by 15 minutes.";}
+    else if(ef>=80){txt+="Intermediate zone. Keep the window and apply the 20-minute rule more firmly.";}
+    else{
+      var janela=Math.max(sono,330);
+      txt+="Below 80%: you spend too much time awake in bed. By the restriction rule, the window would be about "+dur(janela)+", going to bed at "+hora(l-janela)+" and getting up at "+hora(l)+". Read the precautions in section 11 before applying this.";
+    }
+    es.textContent=txt;
+  });
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">A mind in shape</b><span>Four weeks of simple habits for sleep, focus, memory and patience.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><a class="l" href="/biblioteca/cerebro/" style="--c:#f6b3c5;--t:#241440;--f:#241440"><b style="font-family:l-bes7">The brain, inside out</b><span>A 3D model to touch, plus senses, memory, emotion and diseases. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 10C38 4 26 8 24 18C12 20 8 32 13 41C4 49 6 63 16 68C16 82 28 90 38 86C42 92 47 90 47 84z"/><path d="M53 10C62 4 74 8 76 18C88 20 92 32 87 41C96 49 94 63 84 68C84 82 72 90 62 86C58 92 53 90 53 84z"/><path class="e" d="M47 30C40 30 38 24 32 27M13 41C22 40 28 44 28 50M47 56C40 56 36 60 38 68M24 64C28 66 28 72 26 76M53 30C60 30 62 24 68 27M87 41C78 40 72 44 72 50M53 56C60 56 64 60 62 68M76 64C72 66 72 72 74 76" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/></svg></a><a class="l" href="/en/biblioteca/ansiedade/" style="--c:#d3e3da;--t:#21392f;--f:#d99a12"><b style="font-family:l-lit6">Anxiety: understanding and caring</b><span>What happens in the body, treatment and a guided breathing exercise for right now.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M6 54C10 14 44 20 36 52C29 80 6 70 16 44C26 18 58 26 50 58C45 78 26 74 34 54C43 34 56 50 68 50H94" stroke-width="5"/><circle class="b" cx="94" cy="50" r="5"/></svg></a><p><a href="/en/biblioteca/#mente">Mind and emotions</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

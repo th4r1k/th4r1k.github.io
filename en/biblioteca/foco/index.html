@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Focus and Attention</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+#f-relogio{font-family:var(--f-mono);font-weight:600;font-size:clamp(52px,16vw,88px);line-height:1.1;text-align:center;font-variant-numeric:tabular-nums;padding:8px 0}
+.barra{height:10px;background:var(--fundo);border:1px solid var(--linha);border-radius:5px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;background:var(--rota)}
+#f-cont{font-size:15px;font-variant-numeric:tabular-nums;align-self:center}
+#f-status{font-size:14.5px;color:var(--suave);margin:12px 0 0}
+select:disabled{opacity:.6}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Environment, session method and training to reach deep work."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/foco/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/foco/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/foco/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/foco/"><meta property="og:title" content="Focus and attention"><meta property="og:description" content="Environment, session method and training to reach deep work."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/foco.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#4b46c0"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#aprender">Learning</a><a class="i" href="/biblioteca/foco/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>Focus and Attention</h1>
+  <p class="lead">How attention works, what destroys it and how to train until you can sustain four hours of deep work a day, which is the ceiling of the best in the world.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How attention works</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#medir"><span>03</span>Measuring your baseline</a></li>
+    <li><a href="#ambiente"><span>04</span>Environment</a></li>
+    <li><a href="#sessao"><span>05</span>The focus session</a></li>
+    <li><a href="#internas"><span>06</span>Internal distractions</a></li>
+    <li><a href="#comecar"><span>07</span>Getting started: procrastination</a></li>
+    <li><a href="#flow"><span>08</span>Flow</a></li>
+    <li><a href="#treinos"><span>09</span>Attention training</a></li>
+    <li><a href="#timer"><span>10</span>Focus timer</a></li>
+    <li><a href="#plano"><span>11</span>8-week plan</a></li>
+    <li><a href="#niveis"><span>12</span>Levels</a></li>
+    <li><a href="#dia"><span>13</span>Designing the day and the week</a></li>
+    <li><a href="#telas"><span>14</span>Phone and screens</a></li>
+    <li><a href="#corpo"><span>15</span>Sleep, body and energy</a></li>
+    <li><a href="#erros"><span>16</span>Mistakes and myths</a></li>
+    <li><a href="#rotina"><span>17</span>Daily routine</a></li>
+    <li><a href="#fontes"><span>18</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Focus is built.</strong> It is environment, method and training, in that order; it is not a personality trait.</span></li><li><span><strong>Phone in another room.</strong> Face down on the desk is not enough.</span></li><li><span><strong>One thing at a time.</strong> Doing two means switching quickly between them and paying the cost of each switch.</span></li><li><span><strong>A target written down before you start,</strong> with a verb and a finish line.</span></li><li><span><strong>Write the distraction down and go back.</strong> What is on paper stops pulling at your attention.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#comecar"><b>I can't get started</b>Procrastination and the first step</a></li><li><a href="#telas"><b>My phone beats me</b>How to reconfigure the device</a></li><li><a href="#sessao"><b>I want a ready-made method</b>The focus session, step by step</a></li><li><a href="#timer"><b>I want to focus now</b>Timer with a distraction counter</a></li><li><a href="#dia"><b>My day is chopped up</b>Blocks and peak hours</a></li><li><a href="#corpo"><b>I'm always tired</b>Sleep, light and movement</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Focus is not a personality trait. It is the result of three things that add up: an environment that doesn't pull your attention away, a method for each session and a capacity trained little by little. People who seem to have "natural" focus have almost always got the first two right without noticing.</p>
+<ul>
+  <li><strong>The problem is real and measured.</strong> Researcher Gloria Mark has followed people working at computers for two decades. The average time spent on a single screen fell from 2.5 minutes in 2004 to 47 seconds in recent measurements.</li>
+  <li><strong>Interruptions are expensive.</strong> In her studies, people who are interrupted go through other tasks and only return to the original one about 25 minutes later.</li>
+  <li><strong>Half of it is our own fault.</strong> A good share of interruptions are self-interruptions: nobody called you, you went to look on your own.</li>
+  <li><strong>There is a ceiling.</strong> The elite musicians, chess players and athletes studied by Anders Ericsson sustain around four hours a day of concentrated practice, in blocks of up to 90 minutes. More than that can't be kept up.</li>
+</ul>
+<div class="nota"><p><strong>What to expect.</strong> Fixing the environment pays off on the first day. The session method, in the first week. The capacity to sustain attention grows slowly, like physical fitness: from 25 clean minutes to two or three hours a day in about two months, and up to four in six months to a year.</p></div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-a-atencao-funciona"><span class="n">01</span>How attention works</h2>
+<p>Attention is the filter that decides what gets into working memory. Millions of signals arrive every second; few get through. Understanding the filter shows you where to step in.</p>
+<h3 id="s-tres-redes">Three networks</h3>
+<div class="rolar"><table>
+<tr><th>Network</th><th>What it does</th><th>Typical failure</th><th>What helps</th></tr>
+<tr><td>Alerting</td><td>Keeps you awake and ready</td><td>Drowsiness, slowness</td><td>Sleep, light, movement, caffeine</td></tr>
+<tr><td>Orienting</td><td>Points attention at a target</td><td>Being captured by a sound, a movement, a notification</td><td>A clean environment</td></tr>
+<tr><td>Executive control</td><td>Holds the goal and inhibits the rest</td><td>Giving in to impulses, mind wandering</td><td>Method, training, rest</td></tr>
+</table></div>
+
+<h3 id="s-duas-forcas-em-disputa">Two forces in dispute</h3>
+<ul>
+  <li><strong>Top-down:</strong> you choose the target. It is slow, tiring and depends on the prefrontal cortex.</li>
+  <li><strong>Bottom-up:</strong> the stimulus captures you. It is fast, automatic and tireless. Movement, sudden sounds, faces, your name and anything new get priority.</li>
+</ul>
+<p>All app engineering works on the second force. Trying to beat it with the first alone means walking into an uneven fight all day long. That is why environment comes before discipline.</p>
+
+<h3 id="s-tipos-de-atencao">Types of attention</h3>
+<ul>
+  <li><strong>Selective:</strong> choosing one signal and ignoring the rest.</li>
+  <li><strong>Sustained:</strong> holding it for a long time. In monotonous tasks it starts to drop after 15 to 30 minutes.</li>
+  <li><strong>Alternating:</strong> switching tasks. Every switch has a cost.</li>
+  <li><strong>Divided:</strong> doing two things at once. It only works when one of them is automatic, like walking and talking.</li>
+</ul>
+
+<h3 id="s-fenomenos-que-explicam-o-seu-dia">Phenomena that explain your day</h3>
+<ul>
+  <li><strong>Switching cost.</strong> When you change tasks, the brain has to switch off one set of rules and load another. It takes from tenths of a second to several seconds per switch and causes more errors. The more complex the task, the higher the cost.</li>
+  <li><strong>Attention residue.</strong> Part of the mind stays on the previous task, especially if it was left unfinished. A 30-second glance at e-mail leaves residue for several minutes.</li>
+  <li><strong>Mind wandering.</strong> A study with thousands of people found the mind off task in almost half of the day's samples. It is the brain's default state, not a flaw of yours.</li>
+  <li><strong>Open loops.</strong> Unfinished goals keep intruding on your thoughts. Writing down a concrete plan for them reduces the intrusion.</li>
+  <li><strong>Novelty and variable reward.</strong> The dopamine system responds to the expectation of something new. Feeds and inboxes deliver novelty at unpredictable intervals, the pattern that most strongly reinforces the habit of checking.</li>
+  <li><strong>Arousal curve.</strong> With too little arousal you get drowsy; with too much, anxious. Focus lives in the middle. A hard task calls for calm; a boring task calls for more stimulation.</li>
+  <li><strong>Rhythm of the day.</strong> Capacity goes up and down. Most people have one peak in the late morning and another in mid-afternoon, with a dip after lunch.</li>
+  <li><strong>Fatigue.</strong> Executive control gets worse with hours of use, poor sleep, hunger, stress and many decisions.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>Environment before willpower.</strong> Remove the temptation instead of resisting it.</li>
+  <li><strong>One thing at a time.</strong> Multitasking is fast switching with a tax on every switch.</li>
+  <li><strong>A clear target.</strong> "Work on the project" focuses nobody. "Write the validation function until the tests pass" does.</li>
+  <li><strong>Protected blocks.</strong> Focus needs continuous time. Ten-minute fragments don't add up.</li>
+  <li><strong>Capture and return.</strong> An internal distraction is written down and postponed; you neither obey it nor fight it.</li>
+  <li><strong>Real rest.</strong> A break with your phone is more stimulation. What restores you is looking into the distance, walking, breathing.</li>
+  <li><strong>Progression.</strong> Increase the load little by little and measure, as in any training.</li>
+</ol>
+</section>
+
+<section id="medir">
+<h2 id="s-03-medir-sua-linha-de-base"><span class="n">03</span>Measuring your baseline</h2>
+<p>Before changing anything, measure for three days. Without a number there is no way to know whether you improved.</p>
+<div class="ex"><span class="rot">Exercise 1 · Distraction diary</span>
+<p>Keep a sheet of paper beside you. While you work, make a mark every time you leave the task, in two columns: <strong>external</strong> (someone, a notification, noise) and <strong>internal</strong> (you went to check something, remembered something else, got up).</p>
+<p class="meta">What to look for: the time of day when marks pile up, the most common trigger and the ratio between the columns. Most people are surprised by the internal one.</p></div>
+<div class="ex"><span class="rot">Exercise 2 · Three numbers</span>
+<ol>
+  <li><strong>Screen time and unlocks</strong> on your phone (the system itself tells you).</li>
+  <li><strong>Longest clean block:</strong> how many minutes in a row you work without switching screens or picking up your phone. Use the timer in section 10.</li>
+  <li><strong>Focus hours per day:</strong> the sum of blocks of at least 25 minutes without interruption.</li>
+</ol>
+<p class="meta">Common values for people who have never trained: a clean block of 5 to 15 minutes and less than one hour of real focus in an eight-hour day.</p></div>
+</section>
+
+<section id="ambiente">
+<h2 id="s-04-ambiente"><span class="n">04</span>Environment</h2>
+<p>This is the intervention with the highest return. Each item below removes dozens of decisions a day.</p>
+<h3 id="s-celular">Phone</h3>
+<ul>
+  <li><strong>In another room</strong> during blocks, or in a closed drawer well beyond arm's reach. Face down on the desk is not enough.</li>
+  <li><strong>Focus mode scheduled</strong> for block times, letting through only calls from essential contacts.</li>
+  <li><strong>No vibration.</strong> Vibration interrupts as much as sound does.</li>
+</ul>
+<div class="nota"><p><strong>About the evidence.</strong> A 2017 study suggested that the mere presence of a phone in sight already reduces cognitive capacity. Direct replications did not find the effect, and a 2024 meta-analysis found only a small effect on working memory. The solid reason to move the device away is a different one and is not in dispute: when it is near, you pick it up.</p></div>
+
+<h3 id="s-computador">Computer</h3>
+<ul>
+  <li><strong>Notifications off</strong> in the system: e-mail, messaging, calendar, updates. Leave only what requires action within minutes.</li>
+  <li><strong>Full screen</strong> and one window at a time. Close what doesn't belong to the task.</li>
+  <li><strong>Tabs:</strong> only those for the current task. The rest goes to bookmarks or a reading list.</li>
+  <li><strong>Site blocker</strong> during block times. It turns a one-second impulse into a thirty-second obstacle, and that is usually enough.</li>
+  <li><strong>Separate profiles</strong> in the browser or the system for work and leisure, with no social media logins in the work profile.</li>
+  <li><strong>Messaging and e-mail closed</strong>, opened at fixed times (see section 13).</li>
+</ul>
+
+<h3 id="s-espaco-fisico">Physical space</h3>
+<ul>
+  <li><strong>Clean desk.</strong> Only the material for the task, water and the capture sheet.</li>
+  <li><strong>A fixed place for focus.</strong> The brain associates place with behavior. Don't use that place for leisure.</li>
+  <li><strong>Calm field of view.</strong> Facing a wall or a window, not people passing by or a TV.</li>
+  <li><strong>Light.</strong> Plenty of brightness during the day, preferably natural. A dark room brings alertness down.</li>
+  <li><strong>Temperature</strong> slightly cool, and a chair that doesn't need adjusting every five minutes.</li>
+</ul>
+
+<h3 id="s-som">Sound</h3>
+<ul>
+  <li><strong>The worst distractor is intelligible speech</strong> in the background: conversation, TV, podcasts. The brain processes language even when you don't want it to.</li>
+  <li><strong>For reading, writing and programming:</strong> silence, ear defenders, continuous noise (white, brown, rain) or familiar, repetitive instrumental music.</li>
+  <li><strong>Music with lyrics</strong> gets in the way of verbal tasks. It works for mechanical ones.</li>
+  <li><strong>Headphones as a social signal:</strong> they tell others you are in a block.</li>
+</ul>
+
+<h3 id="s-pessoas">People</h3>
+<ul>
+  <li>Agree on block times with your team and your family. An agreed interruption becomes an exception.</li>
+  <li>A "busy until 11" status in your messaging app, with a clear emergency channel (a phone call).</li>
+  <li>Offer an open slot in return. People who know when they can talk to you interrupt less.</li>
+</ul>
+</section>
+
+<section id="sessao">
+<h2 id="s-05-a-sessao-de-foco"><span class="n">05</span>The focus session</h2>
+<p>A fixed protocol takes decisions out of the way. Over time, the starting ritual itself triggers the state of concentration.</p>
+<h3 id="s-antes-2-a-3-minutos">Before (2 to 3 minutes)</h3>
+<ol>
+  <li><strong>Define the target in writing</strong>, with a verb and a finish line: "Solve exercises 1 to 6 of chapter 4".</li>
+  <li><strong>Define the first physical step:</strong> "Open file X and read function Y". The beginning has to be obvious.</li>
+  <li><strong>Set out the material</strong> and close everything else. Phone away.</li>
+  <li><strong>Water on the desk, bathroom taken care of.</strong></li>
+  <li><strong>Capture sheet</strong> beside you.</li>
+  <li><strong>Start the timer.</strong></li>
+</ol>
+<h3 id="s-durante">During</h3>
+<ul>
+  <li>One task. If another idea comes up, write it down and go back.</li>
+  <li>Stuck? Stay with the problem for five more minutes before asking for help or searching. Much of "I need to check something" is escape from discomfort.</li>
+  <li>If you do need to look something up, write down the question, search for that alone and close the tab.</li>
+  <li>The first 10 to 15 minutes are the hardest. The resistance passes. Don't judge the session by them.</li>
+</ul>
+<h3 id="s-depois-2-minutos">After (2 minutes)</h3>
+<ul>
+  <li>Write down where you stopped and what the next step is. That reduces residue and makes it easier to resume.</li>
+  <li>Record the duration and the number of distractions.</li>
+  <li>Take a real break.</li>
+</ul>
+
+<h3 id="s-formatos-de-bloco">Block formats</h3>
+<div class="rolar"><table>
+<tr><th>Format</th><th>Work / break</th><th>Good for</th></tr>
+<tr><td>Short (Pomodoro)</td><td>25 min / 5 min; long break every 4</td><td>Beginners, boring tasks, bad days</td></tr>
+<tr><td>Medium</td><td>50 min / 10 min</td><td>Study and most work</td></tr>
+<tr><td>Long</td><td>90 min / 20 to 30 min</td><td>Complex problems, writing, programming</td></tr>
+</table></div>
+<p>There is no magic duration. The evidence for a fixed 90-minute cycle during the day is weak, and the Pomodoro is a practical convention. Use the longest block you can keep clean and increase it little by little. If you are in a good rhythm when the timer goes off, carry on.</p>
+
+<h3 id="s-o-que-e-uma-pausa-que-recupera">What makes a break restorative</h3>
+<ul>
+  <li>Getting up, walking, stretching, drinking water.</li>
+  <li>Looking into the distance through a window. Natural settings restore directed attention.</li>
+  <li>Breathing slowly for two minutes.</li>
+  <li>A manual task with no mental effort: washing a cup, watering plants.</li>
+</ul>
+<p><strong>What does not restore you:</strong> social media, news, short videos, e-mail. All of that uses up the same attention you want to recharge and leaves residue.</p>
+</section>
+
+<section id="internas">
+<h2 id="s-06-distracoes-internas"><span class="n">06</span>Internal distractions</h2>
+<p>With the environment clean, what remains is the mind itself: reminders, worries, boredom, the urge to check. This is where the game is won.</p>
+<h3 id="s-papel-de-captura">Capture sheet</h3>
+<p>Any thought that is not about the task goes on paper in a few words ("pay bill", "reply to Ana", "look up that error") and you go back. The brain lets go of what it trusts will not be lost. At the end of the block, process the list.</p>
+<h3 id="s-surfar-o-impulso">Urge surfing</h3>
+<p>The urge to check something rises, peaks and passes, usually in under two minutes, if you don't act on it. When it comes:</p>
+<ol>
+  <li>Name it: "urge to look at my phone".</li>
+  <li>Locate the sensation in your body (restlessness, tightness).</li>
+  <li>Breathe slowly three times, observing.</li>
+  <li>Return to the smallest next action of the task.</li>
+</ol>
+<h3 id="s-regra-dos-dez-minutos">The ten-minute rule</h3>
+<p>You may give in, but only ten minutes from now. The urge almost always disappears first. Postponing works better than forbidding.</p>
+<h3 id="s-planos-se-entao">"If-then" plans</h3>
+<p>Deciding in advance what to do at each trigger has a strong, well-documented effect on reaching goals. Write your own:</p>
+<ul>
+  <li>If I feel like opening the browser, then I write the reason on paper.</li>
+  <li>If I get stuck on the problem, then I write in one sentence what I don't understand.</li>
+  <li>If someone calls me, then I say "I'll be done in 20 minutes and I'll come find you".</li>
+  <li>If I notice my mind wandered, then I reread the last line I produced.</li>
+</ul>
+<h3 id="s-tedio-ansiedade-e-preocupacao">Boredom, anxiety and worry</h3>
+<ul>
+  <li><strong>Boredom</strong> is the most common trigger. Raise the challenge: a time limit, a quantity goal, timing yourself.</li>
+  <li><strong>Anxiety about the task:</strong> shrink the next step until it stops being scary.</li>
+  <li><strong>Recurring worry:</strong> set a daily 15-minute slot to think about it in writing. Outside it, note it down and postpone.</li>
+  <li><strong>Racing mind:</strong> before the block, pour everything onto paper for five minutes, in no order.</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 3 · Return training</span>
+<p>In a 25-minute block, the goal is not to avoid getting distracted. It is to <strong>notice quickly and return</strong>. Make a mark at every return. Each return is one repetition of the exercise, like a push-up.</p>
+<p class="meta">Goal: shorten the time between wandering and noticing. The number of marks drops on its own in two to three weeks.</p></div>
+</section>
+
+<section id="comecar">
+<h2 id="s-07-comecar-procrastinacao"><span class="n">07</span>Getting started: procrastination</h2>
+<p>Procrastinating is escaping a bad emotion tied to the task (boredom, fear of getting it wrong, confusion), not a time management problem. The ways out target the emotion and the friction of starting.</p>
+<ul>
+  <li><strong>The five-minute rule.</strong> Commit to five minutes, with real permission to stop afterwards. Starting is the expensive part; continuing is cheap.</li>
+  <li><strong>A ridiculously small next step.</strong> "Open the document and write the title." If there is still resistance, make it smaller.</li>
+  <li><strong>Have it ready the night before.</strong> File open, material on the desk, first action written down.</li>
+  <li><strong>Stop in the middle.</strong> End the day with a sentence or an easy step half done. Tomorrow's start is already given.</li>
+  <li><strong>First hour for what matters most.</strong> Before e-mail, messages and news, which hand control of your day to other people.</li>
+  <li><strong>Deadline and witness.</strong> Agree on a delivery with someone or work alongside another person, in person or by video, each on your own task.</li>
+  <li><strong>Increase the friction of escape.</strong> Log out of accounts, take apps off the home screen, keep the blocker on.</li>
+  <li><strong>Pair the boring with the pleasant.</strong> Your favorite music or coffee only during that task.</li>
+  <li><strong>No self-punishment.</strong> Guilt adds to the bad emotion and makes the next attempt worse. Record, adjust and start again.</li>
+</ul>
+</section>
+
+<section id="flow">
+<h2 id="s-08-flow"><span class="n">08</span>Flow</h2>
+<p>It is the state of total absorption in which effort disappears and time passes unnoticed. You can't switch it on by command, but you can set up the conditions.</p>
+<ol>
+  <li><strong>A challenge slightly above your skill.</strong> Too easy brings boredom; too hard brings anxiety. Adjust the task: add a constraint or a time limit if it is easy, split it into parts if it is hard.</li>
+  <li><strong>A clear goal</strong> for the session and for the next minute.</li>
+  <li><strong>Immediate feedback.</strong> You need to see whether you are doing well: tests that run, an exercise with an answer key, a page filling up.</li>
+  <li><strong>Zero interruptions.</strong> The state takes 15 to 20 minutes to settle in and a single interruption undoes it.</li>
+  <li><strong>A sense of control</strong> and no outside judgment in the moment.</li>
+</ol>
+<p>Flow is a consequence, not a goal. Sessions without flow, with conscious effort from start to finish, produce just as much and train you more.</p>
+</section>
+
+<section id="treinos">
+<h2 id="s-09-treinos-de-atencao"><span class="n">09</span>Attention training</h2>
+<p>The method organizes the attention you already have. Training increases the capacity.</p>
+<h3 id="s-meditacao-de-atencao-focada">Focused attention meditation</h3>
+<p>This is the most studied form of training. A meta-analysis of 111 controlled trials found small to moderate gains in executive attention and sustained attention. It works no miracles; it does make a difference.</p>
+<ol>
+  <li>Sit with your back straight. Timer at 5 minutes.</li>
+  <li>Bring your attention to the sensation of breathing at one point: nostrils or abdomen.</li>
+  <li>Your mind will leave. That is not a mistake.</li>
+  <li>When you notice, note "thinking" without criticizing yourself and return to the point.</li>
+  <li>Repeat. <strong>Noticing and returning is the exercise.</strong></li>
+</ol>
+<p>Progression: 5 minutes in the first week, plus 2 or 3 minutes a week up to 15 or 20. Every day, at the same time. Ten minutes a day yield more than an hour on Sunday.</p>
+<div class="ex"><span class="rot">Exercise 4 · Counting breaths</span>
+<p>Count your out-breaths from 1 to 10 and start over. Lost count or went past 10? Go back to 1, without irritation.</p>
+<p class="meta">Goal: three cycles in a row from 1 to 10 without getting lost. It looks easy and it isn't.</p></div>
+
+<h3 id="s-leitura-profunda">Deep reading</h3>
+<p>Reading a long, difficult text on paper, with no screen nearby, is sustained attention training with an adjustable load.</p>
+<div class="ex"><span class="rot">Exercise 5 · Progressive reading</span>
+<p>Choose a demanding book. Read for 15 minutes without interruption, pencil in hand. At the end, close it and write from memory three sentences about what you read.</p>
+<p class="meta">Progression: 5 more minutes a week up to 60. If you can't summarize it, your attention wasn't there.</p></div>
+
+<h3 id="s-monotarefa-no-cotidiano">Single-tasking in daily life</h3>
+<ul>
+  <li>Eat without a screen.</li>
+  <li>Walk without headphones, once a day.</li>
+  <li>Wait in line without picking up your phone. It is training in tolerating boredom, the foundation of everything.</li>
+  <li>In conversations, listen to the end and be able to repeat what the person said.</li>
+  <li>An activity that takes concentration as leisure: an instrument, chess, drawing, puzzles, a precision sport.</li>
+</ul>
+
+<h3 id="s-ponto-fixo">Fixed point</h3>
+<div class="ex"><span class="rot">Exercise 6 · Sustained gaze</span>
+<p>Look at a small point (a mark on the wall, a candle flame) for 2 minutes, blinking normally, bringing your attention back whenever it slips away.</p>
+<p class="meta">Progress up to 5 minutes. A good warm-up before a block.</p></div>
+
+<h3 id="s-memorizacao-como-treino">Memorization as training</h3>
+<p>Learning a sequence of numbers or a deck of cards by heart demands total attention for minutes and gives immediate feedback: any lapse shows up when you try to recall. People who practice the techniques in the memory manual train focus along the way.</p>
+
+<h3 id="s-o-que-tem-pouca-evidencia">What has little evidence</h3>
+<ul>
+  <li><strong>Brain training games and n-back:</strong> you get better at the game; the transfer to real work is small.</li>
+  <li><strong>Binaural beats:</strong> inconsistent results. If the sound is pleasant and masks noise, use it for that.</li>
+  <li><strong>"Dopamine fasting":</strong> the name is scientifically wrong. The useful part is simple: less easy stimulation makes hard work more tolerable.</li>
+</ul>
+</section>
+
+<section id="timer">
+<h2 id="s-10-cronometro-de-foco"><span class="n">10</span>Focus timer</h2>
+<p>Write the target on paper, choose the duration and start. Tap "I noted a distraction" every time you notice you left the task and came back. Keep this screen open; the timer makes no sound.</p>
+<div class="treino">
+  <div class="linha">
+    <label for="f-dur">Block duration
+      <select id="f-dur"><option value="10">10 minutes</option><option value="25" selected>25 minutes</option><option value="50">50 minutes</option><option value="90">90 minutes</option></select>
+    </label>
+    <button type="button" id="f-ini">Start block</button>
+    <button type="button" id="f-fim" class="sec" hidden>Finish now</button>
+  </div>
+  <div id="f-relogio" aria-live="off">25:00</div>
+  <div class="barra" aria-hidden="true"><i id="f-barra"></i></div>
+  <div class="linha" style="margin:14px 0 0">
+    <button type="button" id="f-dist" class="sec">I noted a distraction</button>
+    <span id="f-cont">Distractions: 0</span>
+  </div>
+  <p id="f-status">Ready to start.</p>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-11-plano-de-8-semanas"><span class="n">11</span>8-week plan</h2>
+<p>Each week adds one thing. Don't skip steps: the base is what holds up the rest.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>What comes in</th><th>Daily focus goal</th></tr>
+<tr><td>1</td><td>Baseline (section 03). Notifications off, phone out of the room during blocks. 5 min of meditation.</td><td>2 blocks of 25 min</td></tr>
+<tr><td>2</td><td>Full session protocol. Capture sheet. Site blocker.</td><td>3 blocks of 25 min</td></tr>
+<tr><td>3</td><td>"If-then" plans. Screen-free breaks. 15 min of deep reading.</td><td>4 blocks of 25 min</td></tr>
+<tr><td>4</td><td>First hour of the day for what matters most. E-mail and messages at 3 set times.</td><td>2 blocks of 50 min</td></tr>
+<tr><td>5</td><td>Schedule with blocks set the day before. 12 min of meditation.</td><td>3 blocks of 50 min</td></tr>
+<tr><td>6</td><td>End-of-day ritual. Phone clean-up (section 14).</td><td>3 blocks of 50 min, all before 3 pm</td></tr>
+<tr><td>7</td><td>First 90 min block. 40 min of reading.</td><td>1 of 90 + 2 of 50</td></tr>
+<tr><td>8</td><td>Review of the records, fitting the schedule to your energy peak.</td><td>2 of 90, or 3 hours in total</td></tr>
+</table></div>
+<h3 id="s-regras-do-plano">Rules of the plan</h3>
+<ul>
+  <li><strong>Record every day:</strong> blocks done, minutes, distractions. A rising chart motivates more than any slogan.</li>
+  <li><strong>Bad days have a floor:</strong> one 10-minute block. The habit doesn't break.</li>
+  <li><strong>Missed two days?</strong> Go back one week in the plan, no drama.</li>
+  <li><strong>One day off</strong> a week, with no goal.</li>
+  <li><strong>After week 8:</strong> go up 30 minutes a day each month until you reach 4 hours. Beyond that, the gain comes from choosing better what to focus on.</li>
+</ul>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Measure for three days, with the distraction diary.</li><li>Turn off all notifications and turn back on only the essentials.</li><li>Leave my phone in another room during blocks.</li><li>Do two 25-minute blocks a day, with a written target.</li><li>Find out when my mind is clearest.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-12-niveis"><span class="n">12</span>Levels</h2>
+<p>Practical reference ranges, so you can place yourself.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>Longest clean block</th><th>Real focus per day</th><th>Signs</th></tr>
+<tr><td>Scattered</td><td>under 10 min</td><td>under 1 h</td><td>Phone in hand without noticing, many tabs, days with nothing delivered</td></tr>
+<tr><td>Beginner</td><td>25 min</td><td>1 to 1.5 h</td><td>Manages with a timer and a prepared environment</td></tr>
+<tr><td>Consistent</td><td>50 min</td><td>2 to 3 h</td><td>Daily blocks on the calendar, resumes quickly after an interruption</td></tr>
+<tr><td>Advanced</td><td>90 min</td><td>3 to 4 h</td><td>Gets into focus in a few minutes, tolerates boredom and being stuck</td></tr>
+<tr><td>Elite</td><td>90 min or more, several times</td><td>4 h, almost every day, for years</td><td>Life organized around the blocks</td></tr>
+</table></div>
+<p>Three hours a day of real focus, kept up for a year, put anyone well ahead of the average in study or intellectual work. What sets the best apart is consistency over years, not heroic sessions.</p>
+</section>
+
+<section id="dia">
+<h2 id="s-13-desenho-do-dia-e-da-semana"><span class="n">13</span>Designing the day and the week</h2>
+<h3 id="s-proteja-o-pico">Protect the peak</h3>
+<p>Find your time of greatest clarity (for most people, two to four hours after waking) and reserve it for the hardest work. Meetings, e-mail and admin go to the low points, such as early afternoon.</p>
+<h3 id="s-agenda-em-blocos">A schedule in blocks</h3>
+<ul>
+  <li>The day before, put the focus blocks on your calendar as appointments, with the task defined.</li>
+  <li>Group shallow work (messages, e-mail, paperwork) into two or three batches a day. A study that limited e-mail checking to three times a day found less stress.</li>
+  <li>Gather meetings into one period, so they don't chop up the whole day.</li>
+  <li>Leave slack between blocks. A schedule with no margin breaks at the first surprise.</li>
+</ul>
+<h3 id="s-limite-o-trabalho-em-andamento">Limit work in progress</h3>
+<p>Every open project creates residue. Keep at most two or three active fronts and finish before opening another. A short "today" list with three items is worth more than a list of thirty.</p>
+<h3 id="s-quando-a-interrupcao-e-inevitavel">When the interruption is unavoidable</h3>
+<ul>
+  <li>Before responding, spend ten seconds writing down where you were and the next step.</li>
+  <li>Deal with the interruption completely, if it is short, so you don't carry a loose end.</li>
+  <li>When you come back, reread the note and the last piece you produced.</li>
+</ul>
+<h3 id="s-ritual-de-encerramento">Closing ritual</h3>
+<ol>
+  <li>Review what was done.</li>
+  <li>Move loose ends to the list or the calendar, each with its next step.</li>
+  <li>Set tomorrow's blocks.</li>
+  <li>Close everything and tell yourself the day is over.</li>
+</ol>
+<p>With loose ends planned in writing, the mind stops going over them at night, and rest truly restores you.</p>
+<h3 id="s-em-reunioes-e-aulas">In meetings and classes</h3>
+<ul>
+  <li>Laptop closed and notes by hand, when possible.</li>
+  <li>Decide beforehand on one question you want to see answered. Attention needs a target.</li>
+  <li>Take notes in your own words, not by transcribing.</li>
+</ul>
+</section>
+
+<section id="telas">
+<h2 id="s-14-celular-e-telas"><span class="n">14</span>Phone and screens</h2>
+<p>The device was designed by whole teams to capture attention. Reconfigure it to serve you.</p>
+<ol>
+  <li><strong>Notifications:</strong> turn them all off and turn back on only calls, messages from people close to you and anything to do with safety or your calendar. No alerts from social media, stores or news.</li>
+  <li><strong>Home screen with tools only:</strong> maps, camera, bank, calendar. The rest goes into a folder on the last page, opened only by search.</li>
+  <li><strong>Remove the apps that take the most time.</strong> Use social media in the computer's browser, at a set time. The extra friction cuts most of the use.</li>
+  <li><strong>Log out of accounts</strong> after using them.</li>
+  <li><strong>Time limits</strong> per app, with the passcode kept by someone else if needed.</li>
+  <li><strong>Grayscale</strong> reduces visual appeal. It is worth trying for a week.</li>
+  <li><strong>Out of the bedroom.</strong> Charge your phone in another room and use an ordinary alarm clock. This protects your sleep and the first hour of the day.</li>
+  <li><strong>First 30 to 60 minutes of the day without input screens</strong> (messages, news, social media).</li>
+  <li><strong>Replace, don't just remove.</strong> Have something at hand for the empty moments: a book, a notebook, a walk.</li>
+</ol>
+<div class="ex"><span class="rot">Exercise 7 · One-week audit</span>
+<p>Write down today's screen time and unlocks. Apply items 1 to 4. Compare seven days from now.</p>
+<p class="meta">Typical result: a drop of a third to a half in screen time with no sense of loss.</p></div>
+</section>
+
+<section id="corpo">
+<h2 id="s-15-sono-corpo-e-energia"><span class="n">15</span>Sleep, body and energy</h2>
+<ul>
+  <li><strong>Sleep.</strong> It is the number one factor. Staying awake for 17 to 19 hours straight harms performance to a degree similar to 0.05% blood alcohol. Aim for 7 to 9 hours, with a regular wake-up time.</li>
+  <li><strong>Morning light.</strong> Natural brightness early on sets the body clock and increases daytime alertness.</li>
+  <li><strong>Exercise.</strong> Twenty minutes of moderate activity slightly improve executive function in the following hour. Done regularly, the effect adds up. A brisk walk before the hardest block is a good investment.</li>
+  <li><strong>Caffeine.</strong> From 100 to 200 mg (one or two cups of coffee) improve alertness and vigilance, peaking between 30 and 60 minutes. The half-life is about five hours: stop 8 to 10 hours before bed. A high dose causes anxiety and worsens focus.</li>
+  <li><strong>Food.</strong> A big, sugary meal knocks out the afternoon. Prefer protein, fiber and moderate portions at lunch.</li>
+  <li><strong>Water.</strong> Mild dehydration already reduces attention. Keep a bottle on your desk.</li>
+  <li><strong>Nap.</strong> From 10 to 20 minutes in the early afternoon restore alertness without disturbing the night.</li>
+  <li><strong>Nature.</strong> Walking in a green area restores directed attention better than walking along a busy street.</li>
+  <li><strong>Alcohol.</strong> It worsens sleep and the next day.</li>
+  <li><strong>Stress.</strong> Chronic stress weakens executive control. Slow breathing, with the out-breath longer than the in-breath, lowers arousal in two minutes.</li>
+  <li><strong>Supplements.</strong> Apart from caffeine, nothing has solid evidence in healthy adults. The combination with L-theanine has a few small studies in its favor.</li>
+</ul>
+<div class="nota"><p><strong>When to seek an assessment.</strong> If the attention difficulty has existed since childhood, appears in several settings (study, work, home) and causes significant harm even with sleep and environment sorted out, it is worth talking to a psychiatrist or neurologist. The same goes for a recent, marked drop in concentration, which can come from depression, anxiety, sleep apnea or other treatable conditions. The techniques in this manual help in any case, but they don't replace treatment.</p></div>
+</section>
+
+<section id="erros">
+<h2 id="s-16-erros-e-mitos"><span class="n">16</span>Mistakes and myths</h2>
+<h3 id="s-diagnostico-de-falhas">Troubleshooting</h3>
+<div class="rolar"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>I can't get started</td><td>Vague or scary task</td><td>A first physical step of two minutes</td></tr>
+<tr><td>I pick up my phone without noticing</td><td>Device within reach</td><td>Another room</td></tr>
+<tr><td>I open tabs "just to check one thing"</td><td>Escape from the discomfort of being stuck</td><td>Write down the question, stay five more minutes</td></tr>
+<tr><td>Sleepy in the middle of the block</td><td>Poor sleep, heavy lunch, low point of the day</td><td>Move the block, walk, light, a short nap</td></tr>
+<tr><td>Mind full of reminders</td><td>Loose ends not written down</td><td>Capture sheet and end-of-day ritual</td></tr>
+<tr><td>Good focus, weak results</td><td>Focus on the wrong task</td><td>Choose the three priorities the day before</td></tr>
+<tr><td>Interruptions all day long</td><td>No agreement with other people</td><td>Agreed block times and an open slot</td></tr>
+<tr><td>Fine for a week, then giving up</td><td>The load went up too fast</td><td>Go back one step and keep the daily floor</td></tr>
+<tr><td>Mental tiredness by late morning</td><td>Breaks with a screen</td><td>Breaks without stimulation</td></tr>
+</table></div>
+<h3 id="s-mitos">Myths</h3>
+<ul>
+  <li><strong>"I'm good at multitasking."</strong> In tasks that require thinking, nobody is. Those who most believe it tend to do worse in tests.</li>
+  <li><strong>"Our attention span is shorter than a goldfish's, 8 seconds."</strong> The number has no serious scientific source. The capacity is still intact; what changed was the environment.</li>
+  <li><strong>"Focus is willpower."</strong> The idea that willpower is a battery that runs out has had failed replications. What reliably works is reducing the need to resist.</li>
+  <li><strong>"I need to be motivated to start."</strong> Motivation usually shows up after a few minutes of action.</li>
+  <li><strong>"I work better under pressure."</strong> You work under pressure because only then does the task become urgent enough. The quality is usually worse.</li>
+  <li><strong>"More hours, more results."</strong> After about four hours of real focus, output collapses. Extra hours of shallow work only give the impression of producing.</li>
+  <li><strong>"A quick look does no harm."</strong> It does, through residue and because it reinforces the habit of checking.</li>
+  <li><strong>"Music always helps."</strong> It depends on the task. Lyrics compete with reading and writing.</li>
+  <li><strong>"Mind wandering is always bad."</strong> Letting the mind loose on walks and in the shower helps with solving problems and planning. The trouble is wandering at the wrong time.</li>
+</ul>
+</section>
+
+<section id="rotina">
+<h2 id="s-17-rotina-diaria"><span class="n">17</span>Daily routine</h2>
+<div class="ex"><span class="rot">Checklist for the day</span>
+<ol>
+  <li><strong>On waking:</strong> no phone, natural light, water.</li>
+  <li><strong>Before the first block:</strong> 5 to 15 minutes of meditation or a short walk.</li>
+  <li><strong>Block 1, at the peak:</strong> the most important task, with the full protocol.</li>
+  <li><strong>Screen-free break.</strong></li>
+  <li><strong>Block 2.</strong></li>
+  <li><strong>Batch of messages and e-mail,</strong> with a time limit.</li>
+  <li><strong>Afternoon:</strong> block 3, if there is energy, and then shallow work and meetings.</li>
+  <li><strong>Closing:</strong> record, plan tomorrow, shut down.</li>
+  <li><strong>Evening:</strong> reading on paper, screens off an hour before bed, phone out of the bedroom.</li>
+</ol>
+<p class="meta">Minimum record: blocks done, minutes of focus, distractions noted.</p></div>
+<div class="nota"><p><strong>Start today.</strong> Put your phone in another room, write a one-line target and do a 25-minute block with the timer in section 10. Write down the number of distractions. That is your starting point.</p></div>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which change has the highest return?","o":["Fixing the environment","Training more willpower","Working more hours in a row"],"r":"Each adjustment to the environment removes dozens of decisions a day.","i":"#ambiente"},{"p":"How long does it take, on average, to return to a task after an interruption?","o":["About 25 minutes","About 2 minutes","About 2 hours"],"r":"In Gloria Mark's studies, people go through other tasks before returning.","i":"#verdade"},{"p":"You remember a bill to pay in the middle of a block. What should you do?","o":["Write it down in a few words and go back","Pay it right away, to clear your head","Try not to think about it until the end"],"r":"The capture sheet holds on to the matter. The mind lets go of what it trusts will not be lost.","i":"#internas"},{"p":"Which of these is a good session target?","o":["Solve exercises 1 to 6 of chapter 4","Study math during the afternoon","Get as far as possible on the project"],"r":"It has a verb and a finish line, so you can tell when it is done.","i":"#sessao"},{"p":"What is procrastinating, most of the time?","o":["Escaping a bad emotion tied to the task","Being lazy or lacking discipline","Not knowing how to manage time"],"r":"Boredom, fear of getting it wrong and confusion push you away from the task. The way out targets the emotion and the friction of starting.","i":"#comecar"},{"p":"What should you do with the hours when your mind is at its best?","o":["Reserve them for the hardest work","Use them to answer messages","Schedule the day's meetings"],"r":"Messages and meetings fit into the hours with less energy.","i":"#dia"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-18-fontes-e-recursos"><span class="n">18</span>Sources and resources</h2>
+<h3 id="s-pesquisa-citada">Research cited</h3>
+<ul>
+  <li>Gloria Mark, attention time on screens and the cost of interruptions: <a href="https://kslnewsradio.com/?p=2009697">CNN interview with the numbers</a>; studies "No Task Left Behind?" (2005) and "The Cost of Interrupted Work" (2008).</li>
+  <li>Parry (2024), meta-analysis on the presence of the phone: <a href="https://research.vu.nl/en/publications/does-the-mere-presence-of-a-smartphone-impact-cognitive-performan/">abstract</a>. Direct replication of Ward and colleagues: <a href="https://pubmed.ncbi.nlm.nih.gov/36007374/">Ruiz Pardo and Minda (2022)</a>.</li>
+  <li>Zainal and Newman (2024), mindfulness and cognition in 111 controlled trials: <a href="https://pubmed.ncbi.nlm.nih.gov/37578065/">abstract</a>.</li>
+  <li>Posner and Petersen (1990; 2012), attention networks.</li>
+  <li>Killingsworth and Gilbert (2010), mind wandering in daily life.</li>
+  <li>Rubinstein, Meyer and Evans (2001), task-switching cost. Leroy (2009), attention residue.</li>
+  <li>Masicampo and Baumeister (2011), plans for unfinished goals.</li>
+  <li>Gollwitzer and Sheeran (2006), "if-then" plans.</li>
+  <li>Ericsson, Krampe and Tesch-Römer (1993), deliberate practice.</li>
+  <li>Berman, Jonides and Kaplan (2008), nature and attention. Williamson and Feyer (2000), sleep deprivation and performance.</li>
+  <li>Kushlev and Dunn (2015), frequency of e-mail checking and stress.</li>
+</ul>
+<h3 id="s-livros">Books</h3>
+<ul>
+  <li><em>Attention Span</em>, Gloria Mark.</li>
+  <li><em>Deep Work</em> and <em>Digital Minimalism</em>, Cal Newport.</li>
+  <li><em>Flow</em>, Mihaly Csikszentmihalyi.</li>
+  <li><em>Peak</em>, Anders Ericsson and Robert Pool.</li>
+  <li><em>Indistractable</em>, Nir Eyal.</li>
+  <li><em>The Mind Illuminated</em>, Culadasa, for those who want a detailed method of attention meditation.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Educational content, not medical advice. The level ranges and the plan's goals are practical references and vary from person to person.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  var dur=document.getElementById("f-dur"),ini=document.getElementById("f-ini"),fim=document.getElementById("f-fim"),
+      rel=document.getElementById("f-relogio"),barra=document.getElementById("f-barra"),
+      dist=document.getElementById("f-dist"),cont=document.getElementById("f-cont"),status=document.getElementById("f-status");
+  var total=0,inicio=0,timer=null,n=0;
+
+  function mmss(t){t=Math.max(0,Math.round(t));return ("0"+Math.floor(t/60)).slice(-2)+":"+("0"+(t%60)).slice(-2);}
+  function mostra(){cont.textContent="Distractions: "+n;}
+
+  function encerra(completo){
+    if(!timer) return;
+    clearInterval(timer); timer=null;
+    var feito=Math.min(total,(Date.now()-inicio)/1000),min=Math.floor(feito/60);
+    if(completo){rel.textContent="00:00";barra.style.width="100%";}
+    status.textContent=(completo?"Block complete. ":"Block ended. ")+min+" min of focus, "+n+" distraction"+(n===1?"":"s")+". Write it in your record and take a screen-free break.";
+    ini.hidden=false; fim.hidden=true; dur.disabled=false;
+  }
+  function tick(){
+    var t=(Date.now()-inicio)/1000;
+    if(t>=total){encerra(true);return;}
+    rel.textContent=mmss(total-t); barra.style.width=(100*t/total)+"%";
+  }
+  dur.addEventListener("change",function(){ if(!timer){rel.textContent=mmss(dur.value*60);barra.style.width="0%";} });
+  ini.addEventListener("click",function(){
+    total=dur.value*60; inicio=Date.now(); n=0; mostra();
+    status.textContent="In focus. One task only.";
+    ini.hidden=true; fim.hidden=false; dur.disabled=true;
+    tick(); timer=setInterval(tick,500);
+  });
+  fim.addEventListener("click",function(){encerra(false);});
+  dist.addEventListener("click",function(){
+    if(!timer){status.textContent="Start a block to count distractions.";return;}
+    n++; mostra(); status.textContent="Noted. Return to the smallest next action of the task.";
+  });
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/habitos/" style="--c:#26755a;--t:#ffffff;--f:#bdebd4"><b style="font-family:l-brig7">Habits that stick</b><span>Design routines that survive bad days and drop the ones that get in the way.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="13" cy="17" r="5.6"/><circle cx="27.8" cy="17" r="5.6"/><circle cx="42.6" cy="17" r="5.6"/><circle cx="57.4" cy="17" r="5.6"/><circle cx="72.2" cy="17" r="5.6"/><circle cx="87" cy="17" r="5.6"/><circle cx="13" cy="33.5" r="5.6"/><circle cx="27.8" cy="33.5" r="5.6"/><circle cx="42.6" cy="33.5" r="5.6"/><circle cx="57.4" cy="33.5" r="5.6"/><circle cx="72.2" cy="33.5" r="5.6"/><circle cx="87" cy="33.5" r="5.6"/><circle cx="13" cy="50" r="5.6"/><circle cx="27.8" cy="50" r="5.6"/><circle cx="42.6" cy="50" r="5.6"/><circle cx="57.4" cy="50" r="5.6"/><circle cx="72.2" cy="50" r="5.6"/><circle cx="87" cy="50" r="5.6"/><circle cx="13" cy="66.5" r="5.6"/><circle cx="27.8" cy="66.5" r="5.6"/><circle class="b" cx="42.6" cy="66.5" r="5.6"/><circle cx="57.4" cy="66.5" r="5.6" opacity=".25"/><circle cx="72.2" cy="66.5" r="5.6" opacity=".25"/><circle cx="87" cy="66.5" r="5.6" opacity=".25"/><circle cx="13" cy="83" r="5.6" opacity=".25"/><circle cx="27.8" cy="83" r="5.6" opacity=".25"/><circle cx="42.6" cy="83" r="5.6" opacity=".25"/><circle cx="57.4" cy="83" r="5.6" opacity=".25"/><circle cx="72.2" cy="83" r="5.6" opacity=".25"/><circle cx="87" cy="83" r="5.6" opacity=".25"/></svg></a><a class="l" href="/en/biblioteca/memoria/" style="--c:#f4c531;--t:#16202e;--f:#16202e"><b style="font-family:l-brig7">A champion&#x27;s memory</b><span>Memory palace, Major system and training, from the first item to a deck of cards.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L94 32H6z"/><rect x="14" y="38" width="11" height="38"/><rect x="33.5" y="38" width="11" height="38"/><rect x="55.5" y="38" width="11" height="38"/><rect x="75" y="38" width="11" height="38"/><rect x="6" y="82" width="88" height="9"/><circle class="e" cx="50" cy="23.5" r="4.5"/></svg></a><a class="l" href="/biblioteca/habilidades/" style="--c:#5b3fa8;--t:#ffffff;--f:#d9cdfb"><b style="font-family:l-brig7">Learning any skill</b><span>The first twenty hours, deliberate practice, feedback and how to leave a plateau. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 90V72H28V55H48V38H68V21H92V90z"/><path class="b" d="M80 21V2L95 7.5L80 13"/><path class="d" d="M80 21V2" stroke-width="3"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Habits and Discipline</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:14px}
+.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;width:100%;box-sizing:border-box}
+.treino input[type=text]::placeholder{color:var(--suave);opacity:.7}
+#h-ficha{border-left:3px solid var(--rota);background:var(--rota-fraca);border-radius:0 6px 6px 0;padding:12px 14px;font-family:var(--f-corpo,inherit)}
+#h-ficha p{margin:0 0 8px;font-size:16px;color:var(--tinta)}
+#h-ficha p:last-child{margin-bottom:0}
+.rotulo-grade{font-size:13px;color:var(--suave);margin:0 0 10px}
+#g-grade{display:grid;grid-template-columns:repeat(11,1fr);gap:6px;margin-bottom:12px}
+@media(max-width:560px){#g-grade{grid-template-columns:repeat(6,1fr)}}
+#g-grade .dia{padding:0;min-height:40px;font-family:var(--f-mono);font-size:13px;background:var(--fundo);color:var(--suave);border:1px solid var(--linha);border-radius:6px}
+#g-grade .dia[aria-pressed=true]{background:var(--rota);color:#fff;border-color:var(--rota)}
+#g-status{font-size:14px;color:var(--tinta);margin:0 0 12px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Design routines that survive bad days and drop the ones that get in the way."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/habitos/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/habitos/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/habitos/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/habitos/"><meta property="og:title" content="Habits that stick"><meta property="og:description" content="Design routines that survive bad days and drop the ones that get in the way."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/habitos.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-atkhn8;src:url(/biblioteca/fontes/titulos/l-atkhn8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#4b46c0"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#aprender">Learning</a><a class="i" href="/biblioteca/habitos/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and training</p>
+  <h1>Habits and Discipline</h1>
+  <p class="lead">How a behavior becomes automatic, how to design habits that survive bad days, how to drop the ones that get in the way and what discipline really is.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>How a habit works</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#escolher"><span>03</span>Choosing what is worth it</a></li>
+    <li><a href="#desenhar"><span>04</span>Designing the habit</a></li>
+    <li><a href="#ambiente"><span>05</span>Environment and friction</a></li>
+    <li><a href="#comecar"><span>06</span>Getting started: beating procrastination</a></li>
+    <li><a href="#manter"><span>07</span>Keeping going: from day 10 to day 100</a></li>
+    <li><a href="#quebrar"><span>08</span>Dropping a bad habit</a></li>
+    <li><a href="#disciplina"><span>09</span>What discipline really is</a></li>
+    <li><a href="#recaida"><span>10</span>When you slip</a></li>
+    <li><a href="#pessoas"><span>11</span>People and commitment</a></li>
+    <li><a href="#construtor"><span>12</span>Builder and record</a></li>
+    <li><a href="#plano"><span>13</span>8-week plan</a></li>
+    <li><a href="#niveis"><span>14</span>Levels</a></li>
+    <li><a href="#vida"><span>15</span>Energy, sleep and load</a></li>
+    <li><a href="#erros"><span>16</span>Mistakes and myths</a></li>
+    <li><a href="#rotina"><span>17</span>Weekly review and kit</a></li>
+    <li><a href="#fontes"><span>18</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>One habit at a time.</strong> Installing five together is the most common way to end up with none.</span></li><li><span><strong>Tie it to an event, not to a time.</strong> “After brushing my teeth” works even when the day runs late.</span></li><li><span><strong>Start ridiculously small.</strong> The minimum version fits into your worst day.</span></li><li><span><strong>There is no 21-day rule.</strong> Count in months and measure whether you showed up.</span></li><li><span><strong>Slipped? Come back tomorrow.</strong> Never two misses in a row.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#construtor"><b>I want to build a habit now</b>Fill in the card and tick the days</a></li><li><a href="#quebrar"><b>I want to drop a habit</b>Remove the cue and put in another response</a></li><li><a href="#recaida"><b>I slipped and lost heart</b>What to do in the next 24 hours</a></li><li><a href="#comecar"><b>I keep putting things off</b>How to beat the start</a></li><li><a href="#manter"><b>I always stop in the third week</b>From day 10 to day 100</a></li><li><a href="#ambiente"><b>I depend on willpower</b>Change what is easy and what is hard</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Discipline is not enduring suffering every day. People who seem to have a lot of willpower are, most of the time, just running routines that no longer require a decision. The real work is done beforehand: choosing a few things, making them easy to start and repeating them in the same context until the behavior runs by itself.</p>
+<ul>
+  <li><strong>There is no 21-day rule.</strong> A 2024 systematic review, with 20 studies and 2,601 adults, found medians of 59 to 66 days for a health habit to form, means of 106 to 154 days and individual variation from 4 to 335 days. Only four of the studies measured the time directly, so treat these numbers as orders of magnitude.</li>
+  <li><strong>Missing one day destroys nothing.</strong> In studies of habit formation, missing a single opportunity did not meaningfully change the automaticity curve. What brings a habit down is a run of misses.</li>
+  <li><strong>A concrete plan is worth more than motivation.</strong> Deciding in advance when, where and how to act has a consistent effect in hundreds of experiments. High motivation without a plan usually ends as an unfulfilled intention.</li>
+  <li><strong>Disciplined people resist less, not more.</strong> Studies that sample everyday life show that people with high self-control report fewer temptations and less conflict, because they organize life so they don't have to fight.</li>
+</ul>
+<div class="nota"><strong>What this manual delivers:</strong> a method for installing one habit at a time, with design, environment, record and recovery plan. If you follow the eight-week plan, you come out with one or two working habits and, more importantly, with the process for installing any other.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-como-um-habito-funciona"><span class="n">01</span>How a habit works</h2>
+<p>A habit, in the technical sense, is a learned association between a context and a response. When the context appears, the response is triggered with little or no deliberation. That is different from a routine (a sequence you still decide to do) and from a goal (a result you want).</p>
+<h3 id="s-o-ciclo">The loop</h3>
+<div class="rolar"><table>
+<tr><th>Piece</th><th>What it is</th><th>Example</th></tr>
+<tr><td>Cue</td><td>A stable signal that comes before the action: time, place, previous action, emotional state, people</td><td>Finishing breakfast</td></tr>
+<tr><td>Response</td><td>The behavior itself</td><td>Opening the notebook and studying for 20 minutes</td></tr>
+<tr><td>Reward</td><td>What the brain records as "worth it"</td><td>A sense of progress, ticking the day, a better coffee afterwards</td></tr>
+<tr><td>Repetition</td><td>What glues cue and response together</td><td>Same time, same place, for weeks</td></tr>
+</table></div>
+<h3 id="s-dois-sistemas-de-controle">Two control systems</h3>
+<p>Goal-directed behavior is flexible and expensive: it weighs pros and cons every time. Habitual behavior is rigid and cheap: it responds to context. At first, every new action depends on the first system, which is why it is tiring. With repetition in the same context, control moves to the second. Diary studies estimate that something around 40% of what we do in a day is repetition in the same context.</p>
+<h3 id="s-a-curva-de-automatizacao">The automaticity curve</h3>
+<ul>
+  <li><strong>It rises fast at first and then flattens.</strong> The first repetitions yield more automaticity than the last ones. There is no day when the habit "switches on"; there is a plateau that is gradually reached.</li>
+  <li><strong>It depends on the behavior.</strong> Drinking a glass of water on waking becomes automatic in weeks. Going to the gym takes months. The more steps and effort, the longer the curve.</li>
+  <li><strong>It depends on stability.</strong> Repeating in the same place at the same time speeds it up. Varying the context on purpose slows it down.</li>
+  <li><strong>It depends on choice and liking.</strong> In the 2024 review, habits chosen by the person, practiced in the morning and rated as pleasant became stronger.</li>
+</ul>
+<h3 id="s-por-que-habito-ruim-e-tao-resistente">Why bad habits are so resistant</h3>
+<ul>
+  <li><strong>The reward is immediate and the cost is postponed.</strong> The brain heavily discounts the future. With good habits it is the other way round.</li>
+  <li><strong>The association is not erased.</strong> An old habit is inhibited, not deleted. That is why it returns with stress, tiredness or when you meet the old cue again.</li>
+  <li><strong>The cue works without asking permission.</strong> Seeing your phone already starts the gesture of picking it up. The intention arrives later.</li>
+</ul>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>One at a time.</strong> Each new habit uses up decisions until it becomes automatic. Installing five together is the most common way to end up with none.</li>
+  <li><strong>Stable context.</strong> Same cue, same place, same order. The habit attaches to the context, not to your wish.</li>
+  <li><strong>A ridiculously easy start.</strong> The minimum version has to fit into your worst day. The size grows once showing up is guaranteed.</li>
+  <li><strong>Decide beforehand.</strong> Everything that can be decided in advance (when, where, what, what to do if it goes wrong) is taken off the moment's bill.</li>
+  <li><strong>Work on the environment before working on yourself.</strong> A few seconds of friction change behavior more than inner speeches do.</li>
+  <li><strong>Measure showing up.</strong> A visible record of what was done, every day. What is not recorded is remembered too generously.</li>
+  <li><strong>Never twice in a row.</strong> Missing one day is noise. Missing two is the beginning of another habit.</li>
+</ol>
+</section>
+
+<section id="escolher">
+<h2 id="s-03-escolher-o-que-vale"><span class="n">03</span>Choosing what is worth it</h2>
+<p>Most failures begin here: too many habits, a vague habit or a habit you think you should want.</p>
+<h3 id="s-filtro-de-quatro-perguntas">Four-question filter</h3>
+<ol>
+  <li><strong>What is it for?</strong> Link the habit to a result that matters to you a year from now. Without a clear link, it loses to any surprise.</li>
+  <li><strong>Is it "I want" or "I should"?</strong> Goals a person truly endorses generate less competing temptation and are met more often than imposed ones. If it is "I should", look for the part you want or change the habit.</li>
+  <li><strong>Is it a behavior or a result?</strong> "Losing weight" is a result. "Walking for 20 minutes after lunch" is a behavior. Only a behavior becomes a habit.</li>
+  <li><strong>Which habit has the most leverage?</strong> Some pull others along: regular sleep, exercise, planning the next day. Start with one of them if in doubt.</li>
+</ol>
+<h3 id="s-identidade">Identity</h3>
+<p>Framing the habit as part of who you are helps sustain repetition: "I'm someone who trains" instead of "I'm trying to train". Use it as a frame, not as magic. Identity is built by the repetitions on record; the sentence alone does nothing.</p>
+<div class="ex"><span class="rot">Exercise 1 · One-day audit</span>
+<p>During an ordinary day, write down everything you do in 30-minute blocks, without judging. At the end, mark each line with <strong>+</strong> (brings you closer to what you want), <strong>−</strong> (takes you further away) or <strong>=</strong> (neutral).</p>
+<p class="meta">Result: a list of habits that already exist, good and bad, and the times when there is real room. Goal: choose a single habit to install and, at most, one to drop.</p></div>
+</section>
+
+<section id="desenhar">
+<h2 id="s-04-desenhar-o-habito"><span class="n">04</span>Designing the habit</h2>
+<p>A well-designed habit has five pieces in writing. If one is missing, it depends on luck.</p>
+<h3 id="s-1-a-deixa">1. The cue</h3>
+<ul>
+  <li><strong>Prefer an event to a time.</strong> "After brushing my teeth" is more reliable than "at 7 am", because the event happens even when the day runs late.</li>
+  <li><strong>Stack it on something already automatic.</strong> Coffee, shower, getting home, closing the laptop, going to bed. The formula is "after X, I do Y".</li>
+  <li><strong>The cue has to be precise.</strong> "After lunch" is vague. "When I put my plate in the sink" is an instant.</li>
+  <li><strong>Check the frequency.</strong> The cue has to happen as often as you want the habit. A weekday cue doesn't work for a daily habit.</li>
+</ul>
+<h3 id="s-2-a-versao-minima">2. The minimum version</h3>
+<p>Define the smallest version that still counts: one push-up, one written sentence, opening the material and reading a paragraph, putting on your workout clothes. The rule is to do the minimum version every day and the full version when you can. The minimum version keeps the cue-response association alive on bad days, and that is what forms the habit.</p>
+<h3 id="s-3-o-plano-se-entao">3. The if-then plan</h3>
+<p>Plans in the format "if X happens, then I do Y" are the most tested technique in this field. A meta-analysis of 94 tests found a medium to large effect on reaching goals, and a 2024 update with 642 tests found effects from small to medium-large, bigger when the plan uses the explicit conditional format, when the person is motivated and when the plan is rehearsed. In field studies on physical activity the gain is smaller, so expect help, not a miracle.</p>
+<ul>
+  <li><strong>Action plan:</strong> "If I finish my coffee, then I open my notebook at the living room table and study for 20 minutes."</li>
+  <li><strong>Obstacle plan:</strong> "If I'm too tired, then I do just the 5 minutes of the minimum version."</li>
+  <li><strong>Temptation plan:</strong> "If I feel like picking up my phone, then I write the urge down on paper and carry on until the alarm."</li>
+  <li><strong>Rehearse.</strong> Read the plan aloud and picture the scene once. Rehearsing increases the effect.</li>
+</ul>
+<h3 id="s-4-contraste-mental-woop">4. Mental contrasting (WOOP)</h3>
+<p>Imagining only the good result reduces effort. Mental contrasting corrects that in four steps: <strong>wish</strong>, <strong>best outcome</strong>, <strong>main inner obstacle</strong>, an if-then <strong>plan</strong> for that obstacle. A meta-analysis with 21 studies found a small to medium effect, with signs of publication bias. It costs five minutes and is worth it as a way of finding the right obstacle.</p>
+<h3 id="s-5-a-recompensa">5. The reward</h3>
+<ul>
+  <li><strong>Immediate.</strong> A good habit pays late; add something that pays on the spot: ticking the day, a special coffee, a song, saying "done".</li>
+  <li><strong>Temptation bundling.</strong> Reserve something you enjoy (a podcast, an audio series) only for the time of the habit. In a field study this increased gym attendance in the first weeks, with an effect that weakened after an interruption. It works, but has to be restarted after breaks.</li>
+  <li><strong>Make the act itself more pleasant.</strong> Enjoying the activity predicts the strength of the habit. Choose the type you like, not the theoretically ideal one.</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 2 · Habit card</span>
+<p>Write on a card, by hand:</p>
+<ol>
+  <li>After <em>(cue)</em>, I will <em>(action)</em> at <em>(place)</em>.</li>
+  <li>Minimum version: <em>(two minutes or less)</em>.</li>
+  <li>If <em>(most likely obstacle)</em>, then <em>(response)</em>.</li>
+  <li>Right afterwards, I <em>(reward and record)</em>.</li>
+</ol>
+<p class="meta">Leave the card where the cue happens for two weeks. The builder in section 12 puts this card together for you.</p></div>
+</section>
+
+<section id="ambiente">
+<h2 id="s-05-ambiente-e-atrito"><span class="n">05</span>Environment and friction</h2>
+<p>Behavior follows the path of least resistance. Instead of demanding more willpower, change what is easy and what is hard.</p>
+<div class="rolar"><table>
+<tr><th>Goal</th><th>Reduce the friction of the good</th><th>Increase the friction of the bad</th></tr>
+<tr><td>Work out in the morning</td><td>Clothes and shoes set out the night before, bottle filled</td><td>Alarm clock away from the bed</td></tr>
+<tr><td>Read at night</td><td>Book on top of the pillow</td><td>Phone charging outside the bedroom</td></tr>
+<tr><td>Eat better</td><td>Washed fruit in sight, meals prepared</td><td>Not having the item at home; if you do, up high in an opaque container</td></tr>
+<tr><td>Study</td><td>Material open at the right page, clean desk</td><td>Log out of social media, a blocker on a schedule</td></tr>
+<tr><td>Sleep early</td><td>An alarm to start winding down, low light</td><td>TV plugged into a timer</td></tr>
+<tr><td>Spend less</td><td>Automatic transfer on payday</td><td>Delete saved cards, 48-hour rule for purchases</td></tr>
+</table></div>
+<ul>
+  <li><strong>The 20-second rule.</strong> If the good habit is 20 seconds closer and the bad one 20 seconds further away, the balance already shifts.</li>
+  <li><strong>Prepare the night before.</strong> The previous evening is the best time for the morning habit: the rested you decides for the tired you.</li>
+  <li><strong>One place, one function.</strong> If the desk is for both studying and gaming, the cue is ambiguous. Separate places, or at least different set-ups, create clean cues.</li>
+  <li><strong>Automatic defaults.</strong> Anything that can become a default (direct debit, recurring grocery order, fixed schedule) stops being a habit to keep up.</li>
+  <li><strong>Life changes are windows.</strong> A new home, job or schedule undoes old cues. It is the best moment both to install and to drop.</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 3 · Ten-minute makeover</span>
+<p>For the habit you chose, make three physical changes today: one that shortens the start, one that makes the cue visible and one that moves the main distraction away.</p>
+<p class="meta">Goal: being able to start the habit in under 30 seconds from the cue.</p></div>
+</section>
+
+<section id="comecar">
+<h2 id="s-06-comecar-vencer-a-procrastinacao"><span class="n">06</span>Getting started: beating procrastination</h2>
+<p>Procrastinating is rarely laziness. It is escape from an emotion tied to the task: boredom, insecurity, fear of doing it badly, confusion about where to begin. The ways out target that emotion, not your character.</p>
+<ul>
+  <li><strong>Next physical action.</strong> Swap "do the report" for "open the file and write the three headings". The task has to describe a gesture.</li>
+  <li><strong>Five minutes.</strong> Agree with yourself to work for five minutes and be free to stop afterwards. The hard part is getting in; most of the time you carry on.</li>
+  <li><strong>A bad draft on purpose.</strong> Give the first version permission to be weak. That disarms perfectionism, one of the main causes of putting things off.</li>
+  <li><strong>A set time with a start and an end.</strong> "From 9:00 to 9:40, part 1." A task without a time competes with everything. With an end in sight, it looks smaller.</li>
+  <li><strong>Leave a loose thread.</strong> Stop in the middle of a sentence or with the next step written down. Picking it up again becomes easy.</li>
+  <li><strong>Hardest first, if your energy is in the morning.</strong> If not, start with a small one to warm up and tackle the hard one right after, without a break.</li>
+  <li><strong>Fresh start dates.</strong> Mondays, the first of the month and birthdays raise the willingness to begin. Use them as an initial push, without delaying the start to wait for them.</li>
+  <li><strong>Reduce ambiguity.</strong> If you don't know what to do, the first task is "list what I don't know". Disguised confusion is the most underestimated cause.</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 4 · Getting unstuck in three lines</span>
+<p>Choose the task you put off the most and write:</p>
+<ol>
+  <li>What do I feel when I think about it? <em>(one word)</em></li>
+  <li>What is the first gesture, two minutes long?</li>
+  <li>When and where will I do that gesture today?</li>
+</ol>
+<p class="meta">Goal: carry out the gesture at the set time, with no obligation to continue. Repeat for seven days with different tasks.</p></div>
+</section>
+
+<section id="manter">
+<h2 id="s-07-manter-do-dia-10-ao-dia-100"><span class="n">07</span>Keeping going: from day 10 to day 100</h2>
+<p>Enthusiasm drops between the second and fourth week, well before the habit is automatic. That gap is where almost everyone gives up, and it is what the method exists for.</p>
+<h3 id="s-registro">Record</h3>
+<p>A meta-analysis of 138 experiments, with almost 20,000 participants, showed that monitoring progress increases goal attainment. The effect was larger when the record was physically written down and when it was reported to another person.</p>
+<ul>
+  <li><strong>Tick right after the act.</strong> The tick is part of the reward.</li>
+  <li><strong>Measure showing up, not performance.</strong> The question of the day is "did I do it or not".</li>
+  <li><strong>Keep it in sight.</strong> A calendar on the wall or the grid in section 12.</li>
+  <li><strong>Look at the rate, not just the streak.</strong> 85% over 60 days is excellent, even without a long streak.</li>
+</ul>
+<h3 id="s-nunca-duas-vezes-seguidas">Never twice in a row</h3>
+<p>In a megastudy with 61,293 gym members and 54 programs tested, what increased attendance the most was a micro-reward for returning after a missed workout. The practical lesson: the decisive moment is the day after a miss. Have a written plan for it.</p>
+<h3 id="s-crescer-sem-quebrar">Growing without breaking</h3>
+<ul>
+  <li><strong>Only increase after two stable weeks.</strong> And increase a little, something like 10% to 20%.</li>
+  <li><strong>Keep the minimum version forever.</strong> It is your insurance for days of illness, travel and overload.</li>
+  <li><strong>A ceiling on good days.</strong> Doing three times as much on a day of excitement takes its toll the next day.</li>
+</ul>
+<h3 id="s-tedio-e-plato">Boredom and plateau</h3>
+<ul>
+  <li><strong>Boredom is a sign of automaticity,</strong> not of error. Vary the content while keeping the cue and the time.</li>
+  <li><strong>Results lag.</strong> The behavior is daily and the result appears in weeks or months. Measure the behavior so you have something to celebrate.</li>
+  <li><strong>Revisit the reason every month.</strong> Reread what the habit is for. If the reason has changed, change the habit without guilt.</li>
+</ul>
+<h3 id="s-viagem-doenca-e-semanas-caoticas">Travel, illness and chaotic weeks</h3>
+<ul>
+  <li><strong>Define the travel version beforehand.</strong> "When traveling, the minimum version in the room, after my shower."</li>
+  <li><strong>Illness suspends the habit without guilt.</strong> Mark it as a pause, not a failure, and set the day to return.</li>
+  <li><strong>After a long pause, start again with the minimum version</strong> for three days before going back to the previous volume.</li>
+</ul>
+</section>
+
+<section id="quebrar">
+<h2 id="s-08-largar-um-habito-ruim"><span class="n">08</span>Dropping a bad habit</h2>
+<p>Since the old association is not erased, the strategy is twofold: get the cue out of the way and put another response in its place.</p>
+<ol>
+  <li><strong>Map it for a week.</strong> Every time the habit happens, write down the time, the place, what came before, what you were feeling and what you got from it. The real gain is usually relief from boredom, anxiety or tiredness.</li>
+  <li><strong>Remove or hide the cue.</strong> Notifications off, app off the home screen, item out of the house, a different route.</li>
+  <li><strong>Increase the friction.</strong> A long password, logging out, leaving it in another room, paying only in cash.</li>
+  <li><strong>Replace it with the same reward.</strong> If the gain is a break, swap it for a real break: water, stretching, a two-minute walk. Dropping without replacing leaves a gap that the old habit fills.</li>
+  <li><strong>Write the if-then.</strong> "If I feel like X after lunch, then I do Y."</li>
+  <li><strong>Surf the urge.</strong> The urge rises, peaks and falls within minutes, even if you don't give in. Notice where it shows up in your body, breathe slowly and wait ten minutes before deciding.</li>
+  <li><strong>Precommitment.</strong> Decisions made with a cool head that limit the later you: a blocker whose password someone else keeps, a card limit, an agreement with someone.</li>
+</ol>
+<div class="rolar"><table>
+<tr><th>Habit</th><th>Common cue</th><th>Real gain</th><th>Substitute</th></tr>
+<tr><td>Non-stop phone</td><td>Any wait, boredom, a hard task</td><td>Novelty, escape</td><td>Phone in another room, a notepad for writing down the urge</td></tr>
+<tr><td>Snacking at night</td><td>Sofa, TV, tiredness</td><td>Comfort, a break</td><td>Tea, brushing your teeth early, not eating in front of a screen</td></tr>
+<tr><td>Sleeping late</td><td>"Just one more episode"</td><td>Time of your own</td><td>Set aside your own time earlier, a shutdown alarm</td></tr>
+<tr><td>Putting off tasks</td><td>A vague or scary task</td><td>Immediate relief</td><td>First gesture of two minutes</td></tr>
+<tr><td>Impulse buying</td><td>A sale, stress</td><td>Excitement</td><td>A wish list with a 48-hour wait</td></tr>
+</table></div>
+<div class="nota"><strong>Limits of this manual:</strong> dependence on alcohol, nicotine, other substances, gambling and compulsions has a clinical component. The techniques help, but the most effective path includes professional support.</div>
+<div class="ex"><span class="rot">Exercise 5 · Ten-minute wait</span>
+<p>When the urge appears, start a ten-minute timer. During that time, do the substitute and watch the urge rise and fall. At the end, decide freely.</p>
+<p class="meta">Goal: record the score of the urge (0 to 10) at the start and at the end, for two weeks. The drop in the score is the proof that the urge passes.</p></div>
+</section>
+
+<section id="disciplina">
+<h2 id="s-09-o-que-a-disciplina-e-de-verdade"><span class="n">09</span>What discipline really is</h2>
+<p>In a set of six studies with 2,274 participants, what explained the good results of people with high self-control was habits: they studied, slept and exercised more automatically and with less effortful inhibition. In other studies, those who met their goals for the semester were the ones who faced fewer temptations, not the ones who resisted more often.</p>
+<p>Discipline, then, is a set of strategies, from the cheapest to the most expensive:</p>
+<div class="rolar"><table>
+<tr><th>Order</th><th>Strategy</th><th>Example</th></tr>
+<tr><td>1</td><td>Choose the situation</td><td>Studying at the library, not on the sofa</td></tr>
+<tr><td>2</td><td>Modify the situation</td><td>Phone in the backpack, zipped up</td></tr>
+<tr><td>3</td><td>Direct your attention</td><td>Looking at the task, sitting with your back to the distraction</td></tr>
+<tr><td>4</td><td>Change the interpretation</td><td>"This discomfort is the training at work"</td></tr>
+<tr><td>5</td><td>Resist by brute force</td><td>Holding off the urge with it right in front of you</td></tr>
+</table></div>
+<p>The earlier in the list you act, the less it costs. Relying only on item 5 is the most fragile way to be disciplined.</p>
+<h3 id="s-regras-claras">Clear rules</h3>
+<ul>
+  <li><strong>A clear rule beats a common-sense rule.</strong> "I don't eat sweets on weekdays" needs no negotiation. "I'll eat fewer sweets" needs a decision every time.</li>
+  <li><strong>Fewer decisions a day.</strong> Menu, clothes, workout time and order of tasks can be fixed.</li>
+  <li><strong>No exceptions in the first eight weeks.</strong> Every exception teaches the brain that the rule is negotiable.</li>
+</ul>
+<h3 id="s-tolerar-desconforto">Tolerating discomfort</h3>
+<p>Even with everything well designed, some discomfort remains at the start of each session. That tolerance can be trained, in small doses: ending the shower with 30 seconds of cold water, staying on the task two more minutes after you want to stop, waiting ten minutes before eating the sweet. The goal is to learn, by experience, that the urge to stop is a wave that passes.</p>
+<h3 id="s-motivacao">Motivation</h3>
+<ul>
+  <li><strong>It comes after action more often than before.</strong> Start with the minimum version and let the willingness appear.</li>
+  <li><strong>Visible progress is the best fuel.</strong> Hence the importance of the record.</li>
+  <li><strong>Autonomy, competence and connection.</strong> Habits that you chose, in which you notice improvement and that connect you to other people last longer.</li>
+</ul>
+<div class="nota"><strong>About "willpower running out":</strong> the idea that self-control is a tank that empties over the day was not confirmed in a large replication attempt across several laboratories. Tiredness and hunger still get in the way, but don't plan your life around a tank. Plan around sleep, food, environment and decisions made in advance.</div>
+</section>
+
+<section id="recaida">
+<h2 id="s-10-quando-voce-falhar"><span class="n">10</span>When you slip</h2>
+<p>You will slip. The difference between those who keep going and those who give up is in what happens in the following 24 hours.</p>
+<h3 id="s-o-efeito-ja-que">The "since I already" effect</h3>
+<p>After a small slip, the thought appears: "since I already ruined it, who cares". That thought does more damage than the slip. One cookie becomes the whole pack, one lost day becomes the week. Recognize the sentence and answer with the rule: the next opportunity is the one that counts.</p>
+<h3 id="s-protocolo-de-retorno">Return protocol</h3>
+<ol>
+  <li><strong>Name it without drama.</strong> "I missed yesterday." A fact, no adjectives.</li>
+  <li><strong>Do the minimum version today,</strong> even outside the usual time. The aim is not to have two blank days in a row.</li>
+  <li><strong>Ask what broke:</strong> did the cue not happen, was the start hard, is the time wrong, or is the habit too big?</li>
+  <li><strong>Adjust one piece</strong> and rewrite the card if needed.</li>
+</ol>
+<h3 id="s-autocritica-e-autocompaixao">Self-criticism and self-compassion</h3>
+<p>Being harsh with yourself after a slip looks like discipline, but it tends to increase avoidance, because the task starts to carry shame. Treating the slip as you would treat a friend's (acknowledge, understand, correct) is associated with resuming sooner. High standards with a kind tone is the combination that works.</p>
+<h3 id="s-quando-o-problema-e-o-projeto">When the problem is the design</h3>
+<div class="rolar"><table>
+<tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr>
+<tr><td>I forget to do it</td><td>Weak or invisible cue</td><td>Change the cue to a sure event, a physical reminder on the spot</td></tr>
+<tr><td>I remember and don't start</td><td>A start with friction</td><td>Prepare the night before, shrink the minimum version</td></tr>
+<tr><td>I do it for three days and stop</td><td>Habit too big</td><td>Cut it in half, keep it for two weeks</td></tr>
+<tr><td>I do it and hate it</td><td>Wrong type, no reward</td><td>Change the form, add something pleasant</td></tr>
+<tr><td>It works on weekdays and vanishes at the weekend</td><td>The cue only exists on working days</td><td>Define a separate cue for Saturday and Sunday</td></tr>
+<tr><td>It vanishes when I travel</td><td>The context changed</td><td>A travel version written beforehand</td></tr>
+</table></div>
+</section>
+
+<section id="pessoas">
+<h2 id="s-11-pessoas-e-compromisso"><span class="n">11</span>People and commitment</h2>
+<ul>
+  <li><strong>Report to someone.</strong> In experiments on progress monitoring, a record reported to another person had a much larger effect than one kept to yourself. A daily "done" message to a friend is enough.</li>
+  <li><strong>Do it together.</strong> A set time with another person turns the habit into a social commitment. Missing it now has a cost.</li>
+  <li><strong>Group norms.</strong> In the gym megastudy, telling people that exercising is common and growing was one of the interventions that worked best. Spend time with people for whom the habit is normal.</li>
+  <li><strong>Commitment contract.</strong> Putting something at stake (money for a cause you dislike, a boring chore) works for some people. Use short deadlines and rules that can be checked.</li>
+  <li><strong>Be careful about announcing goals.</strong> Telling many people about the plan can give a sense of progress before any action. Report what you did, not what you intend to do.</li>
+  <li><strong>Negotiate with the people you live with.</strong> Habits compete for time and space. Agree on times and ask for specific help: "don't offer me dessert during the week".</li>
+</ul>
+<div class="ex"><span class="rot">Exercise 6 · Reporting partner</span>
+<p>Choose a person and agree: every day, by a certain time, you send one word ("done" or "missed"). No excuses, and no lectures from the other side.</p>
+<p class="meta">Goal: 30 days of reporting, including the days you missed. Reporting a miss is the part that teaches the most.</p></div>
+</section>
+
+<section id="construtor">
+<h2 id="s-12-construtor-e-registro"><span class="n">12</span>Builder and record</h2>
+<p>Fill in the fields to put together your habit card. Then use the 66-day grid to mark the days you showed up. The marks are saved only in this browser.</p>
+<div class="treino">
+  <div class="campos">
+    <label for="h-acao">Habit (a concrete action)
+      <input type="text" id="h-acao" placeholder="study Spanish for 20 minutes" autocomplete="off">
+    </label>
+    <label for="h-deixa">Cue: after...
+      <input type="text" id="h-deixa" placeholder="finishing breakfast" autocomplete="off">
+    </label>
+    <label for="h-lugar">Place
+      <input type="text" id="h-lugar" placeholder="at the living room table" autocomplete="off">
+    </label>
+    <label for="h-min">Minimum version (up to 2 minutes)
+      <input type="text" id="h-min" placeholder="open the app and do one lesson" autocomplete="off">
+    </label>
+    <label for="h-obs">Most likely obstacle
+      <input type="text" id="h-obs" placeholder="I wake up late" autocomplete="off">
+    </label>
+    <label for="h-resp">Response to the obstacle
+      <input type="text" id="h-resp" placeholder="I do the minimum version on the bus" autocomplete="off">
+    </label>
+    <label for="h-rec">Immediate reward
+      <input type="text" id="h-rec" placeholder="I tick the day and have my second coffee" autocomplete="off">
+    </label>
+  </div>
+  <div class="linha">
+    <button type="button" id="h-montar">Make the card</button>
+  </div>
+  <div id="h-ficha" aria-live="polite" hidden></div>
+</div>
+
+<div class="treino">
+  <p class="rotulo-grade">66-day grid</p>
+  <div id="g-grade" role="group" aria-label="Habit days"></div>
+  <p id="g-status" aria-live="polite">Tap the day after doing the habit, even if it was the minimum version.</p>
+  <div class="linha">
+    <button type="button" id="g-limpar" class="sec">Clear the marks</button>
+  </div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-13-plano-de-8-semanas"><span class="n">13</span>8-week plan</h2>
+<p>One habit to install over the eight weeks. One habit to drop from the fifth on. Five to fifteen minutes of management a day, besides the time of the habit itself.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>What comes in</th><th>Goal</th></tr>
+<tr><td>1</td><td>One-day audit. Choice of one habit. Card written. Environment makeover. Only the minimum version.</td><td>7 out of 7 days with the minimum version</td></tr>
+<tr><td>2</td><td>Minimum version every day, full version when possible. Visible record.</td><td>At least 6 out of 7</td></tr>
+<tr><td>3</td><td>Obstacle plan rehearsed. Reporting partner. Full version on most days.</td><td>6 out of 7, no double miss</td></tr>
+<tr><td>4</td><td>The dip week: enthusiasm drops. Stronger immediate reward. First weekly review.</td><td>6 out of 7, review done</td></tr>
+<tr><td>5</td><td>Increase of 10% to 20% in size. Start mapping the habit to drop.</td><td>A complete seven-day map</td></tr>
+<tr><td>6</td><td>Habit to drop: remove the cue, friction, substitute, if-then. Ten-minute exercise.</td><td>Half the occurrences of week 5</td></tr>
+<tr><td>7</td><td>Stress test: keep it up on a bad day and away from home, with the travel version.</td><td>Habit kept up in two different contexts</td></tr>
+<tr><td>8</td><td>General review. Decide: keep, increase or add a second habit.</td><td>A rate of 85% or more over the eight weeks</td></tr>
+</table></div>
+<div class="nota"><strong>After week 8:</strong> the habit is not yet guaranteed. Keep the record until you complete at least 66 marks and only then ease the watch. A second habit can come in when the first already happens without a reminder.</div>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Choose one habit and run it through the four-question filter.</li><li>Write the card with the five pieces.</li><li>Prepare the environment the night before.</li><li>Do only the minimum version, seven days out of seven.</li><li>Tell someone and send “done” every day.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-14-niveis"><span class="n">14</span>Levels</h2>
+<div class="rolar"><table>
+<tr><th>Level</th><th>What it looks like</th><th>Practical marker</th></tr>
+<tr><td>1 · Intention</td><td>Wants to change, starts and stops. Depends on excitement.</td><td>No habit older than two weeks</td></tr>
+<tr><td>2 · Structure</td><td>Has a card, a cue and a record. Still needs a reminder.</td><td>One habit at 70% or more over 30 days</td></tr>
+<tr><td>3 · Consistency</td><td>Recovers from misses the next day.</td><td>One habit at 85% over 60 days, with no double miss</td></tr>
+<tr><td>4 · Automatic</td><td>Does it without thinking; it feels odd not to.</td><td>Habit kept up while traveling and in a bad week</td></tr>
+<tr><td>5 · System</td><td>Installs and removes habits as routine maintenance.</td><td>Three or more automatic habits and a weekly review for six months</td></tr>
+</table></div>
+<p>Level 3 already puts you above most people. What separates 3 from 5 is time and the weekly review.</p>
+</section>
+
+<section id="vida">
+<h2 id="s-15-energia-sono-e-carga"><span class="n">15</span>Energy, sleep and load</h2>
+<ul>
+  <li><strong>Sleep.</strong> Too few hours of sleep worsen impulse control and increase the pursuit of immediate reward. Regular times for going to bed and waking up are the habit that holds up the others.</li>
+  <li><strong>Hunger and unstable blood sugar.</strong> Bad decisions cluster when you have gone many hours without eating. Don't schedule the hard habit for that moment.</li>
+  <li><strong>Your peak hours.</strong> Put the habit that takes the most effort in the period when you perform best. In the 2024 review, morning practices tended to form stronger habits, probably because the morning has fewer surprises.</li>
+  <li><strong>Stress.</strong> Under stress the brain falls back on what is automatic, good or bad. One more reason to automate the good ones before the hard phase.</li>
+  <li><strong>Total load.</strong> If your week is already at its limit, a new habit has to replace something, not be stacked on top.</li>
+  <li><strong>Exercise.</strong> Besides its own benefits, it usually improves sleep and mood, which makes the other habits easier.</li>
+  <li><strong>Alcohol.</strong> It lowers inhibition and worsens sleep. Slips cluster on nights with alcohol and the mornings after.</li>
+</ul>
+</section>
+
+<section id="erros">
+<h2 id="s-16-erros-e-mitos"><span class="n">16</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Belief or mistake</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>"A habit forms in 21 days"</td><td>The number comes from a clinical observation of the 1960s about adaptation, not from research on habits</td><td>Count in months and measure showing up</td></tr>
+<tr><td>"I need motivation to start"</td><td>Motivation fluctuates and usually comes after action</td><td>Minimum version and a fixed cue</td></tr>
+<tr><td>"I missed a day, I lost everything"</td><td>A single miss hardly changes the curve</td><td>Come back the next day</td></tr>
+<tr><td>Changing everything in January</td><td>Several habits compete for the same attention</td><td>One at a time, the next when the current one needs no reminder</td></tr>
+<tr><td>A vague goal ("be healthy")</td><td>Without a defined behavior there is nothing to repeat</td><td>Action, cue and place in writing</td></tr>
+<tr><td>Trusting your memory</td><td>Memory inflates what was done</td><td>A visible daily record</td></tr>
+<tr><td>Starting big</td><td>It works while the enthusiasm lasts</td><td>Start minimal and grow slowly</td></tr>
+<tr><td>Punishment for slipping</td><td>It increases aversion to the habit</td><td>Return protocol</td></tr>
+<tr><td>"Discipline is resisting"</td><td>People with high self-control meet fewer temptations</td><td>Adjust the environment first</td></tr>
+<tr><td>A distant reward</td><td>The brain doesn't link the prize at the end of the month to today's act</td><td>A reward within the next few seconds</td></tr>
+<tr><td>Depending on an app</td><td>The tool becomes the project</td><td>Paper and a grid are enough</td></tr>
+<tr><td>Copying someone else's routine</td><td>Habits you choose become stronger</td><td>Adapt it to your life and your hours</td></tr>
+</table></div>
+</section>
+
+<section id="rotina">
+<h2 id="s-17-revisao-semanal-e-kit"><span class="n">17</span>Weekly review and kit</h2>
+<h3 id="s-revisao-de-dez-minutos-uma-vez-por-semana">Ten-minute review, once a week</h3>
+<ol>
+  <li><strong>Count.</strong> How many days out of seven? Was there a double miss?</li>
+  <li><strong>Look at the misses.</strong> What do they have in common: day, time, place, state?</li>
+  <li><strong>Adjust one piece.</strong> Just one: cue, size, environment or reward.</li>
+  <li><strong>Prepare the week.</strong> Look at the calendar, anticipate the hard days and write the if-then for them.</li>
+  <li><strong>Reread the reason.</strong> One sentence about what this is for.</li>
+</ol>
+<h3 id="s-rotina-diaria-de-sustentacao">Daily support routine</h3>
+<ul>
+  <li><strong>Evening:</strong> prepare the environment for tomorrow's habit in two minutes.</li>
+  <li><strong>Cue:</strong> start within 30 seconds, without negotiating.</li>
+  <li><strong>Afterwards:</strong> tick the day, report to your partner, reward.</li>
+</ul>
+<h3 id="s-kit-de-emergencia">Emergency kit</h3>
+<div class="rolar"><table>
+<tr><th>Situation</th><th>Response</th></tr>
+<tr><td>No desire at all</td><td>Minimum version, five-minute timer, permission to stop afterwards</td></tr>
+<tr><td>A day taken over by surprises</td><td>Minimum version at any time before bed</td></tr>
+<tr><td>I missed yesterday</td><td>Today is the most important day. Do it early.</td></tr>
+<tr><td>I missed the whole week</td><td>Start again with the minimum version for three days. Review the card.</td></tr>
+<tr><td>A strong urge for the bad habit</td><td>Ten-minute wait, substitute, leave the setting</td></tr>
+<tr><td>"Since I already ruined it..."</td><td>"The next opportunity is the one that counts."</td></tr>
+<tr><td>I got bored</td><td>Change the content, keep the cue and the time</td></tr>
+</table></div>
+<h3 id="s-frases-de-bolso">Pocket phrases</h3>
+<ul>
+  <li>"Just the start."</li>
+  <li>"Never twice in a row."</li>
+  <li>"I do it small, but I do it today."</li>
+  <li>"I decided yesterday, today I just carry it out."</li>
+</ul>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which cue is more reliable?","o":["After brushing my teeth","At seven in the morning sharp","When I have some free time"],"r":"The event happens even when the day runs late.","i":"#desenhar"},{"p":"Where does the 21-day idea come from?","o":["From a clinical observation of the 1960s","From a large study on habits","From recent research with apps"],"r":"It was about adaptation, not about habit formation.","i":"#erros"},{"p":"You ate a cookie that wasn't in the plan. Which thought does the most damage?","o":["“Since I already ruined it, who cares”","“Tomorrow I go back to the plan”","“What led me to this?”"],"r":"The slip is small. The “since I already” turns one cookie into the whole pack.","i":"#recaida"},{"p":"What explains the good results of people with a lot of self-control?","o":["Habits that run by themselves","More strength to resist temptation","Bigger, harder goals"],"r":"In six studies, these people acted on autopilot and faced fewer temptations.","i":"#disciplina"},{"p":"How do you drop a bad habit?","o":["Move the cue away and put another response in its place","Promise never to do it again","Wait for it to fade with time"],"r":"The old association doesn't disappear, so the strategy is twofold.","i":"#quebrar"},{"p":"What is the right size for the start?","o":["Whatever fits into your worst day","What you would do on a great day","Twice what you do today"],"r":"The size grows once showing up is guaranteed.","i":"#principios"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-18-fontes-e-recursos"><span class="n">18</span>Sources and resources</h2>
+<h3 id="s-pesquisas-citadas">Research cited</h3>
+<ul>
+  <li>Singh, Murphy, Maher and Smith (2024). Systematic review and meta-analysis on the time it takes to form health habits. <em>Healthcare</em>, 12(23), 2488.</li>
+  <li>Lally, van Jaarsveld, Potts and Wardle (2010). How habits are formed in everyday life. <em>European Journal of Social Psychology</em>.</li>
+  <li>Gollwitzer and Sheeran (2006). Meta-analysis of 94 tests on implementation intentions. <em>Advances in Experimental Social Psychology</em>.</li>
+  <li>Sheeran, Listrom and Gollwitzer (2024). Meta-analysis of 642 tests on if-then plans.</li>
+  <li>Wang, Wang and Gai (2021). Meta-analysis on mental contrasting with implementation intentions. <em>Frontiers in Psychology</em>.</li>
+  <li>Harkin and colleagues (2016). Meta-analysis on progress monitoring. <em>Psychological Bulletin</em>, 142(2).</li>
+  <li>Galla and Duckworth (2015). Beneficial habits as the link between self-control and good results. <em>Journal of Personality and Social Psychology</em>.</li>
+  <li>Hofmann and colleagues (2012); Milyavskaya and Inzlicht (2017). Everyday temptations and goal attainment.</li>
+  <li>Milkman and colleagues (2021). Megastudy on gym attendance. <em>Nature</em>, 600.</li>
+  <li>Hagger and colleagues (2016). Multi-laboratory replication of the self-control depletion effect.</li>
+  <li>Wood, Quinn and Kashy (2002). Habits in everyday life.</li>
+</ul>
+<h3 id="s-livros">Books</h3>
+<ul>
+  <li><em>Atomic Habits</em>, James Clear. The most practical for habit design.</li>
+  <li><em>Tiny Habits</em>, BJ Fogg. Minimum version and stacking.</li>
+  <li><em>Good Habits, Bad Habits</em>, Wendy Wood. The science, by the field's leading researcher.</li>
+  <li><em>How to Change</em>, Katy Milkman. Fresh starts, temptation bundling and commitment.</li>
+  <li><em>The Power of Habit</em>, Charles Duhigg. The loop of cue, routine and reward told through stories.</li>
+  <li><em>Rethinking Positive Thinking</em>, Gabriele Oettingen. The mental contrasting method.</li>
+</ul>
+</section>
+
+<footer>
+  <p>Educational content, not medical or psychological advice. The level ranges, the plan's goals and rules such as the 20-second one are practical references and vary from person to person.</p>
+</footer>
+
+</main>
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  var campos={acao:el("h-acao"),deixa:el("h-deixa"),lugar:el("h-lugar"),min:el("h-min"),obs:el("h-obs"),resp:el("h-resp"),rec:el("h-rec")};
+  var ficha=el("h-ficha");
+  var CHAVE_F="habitos.ficha.v1", CHAVE_G="habitos.grade.v1";
+
+  function ler(chave){try{var v=localStorage.getItem(chave);return v?JSON.parse(v):null;}catch(e){return null;}}
+  function gravar(chave,valor){try{localStorage.setItem(chave,JSON.stringify(valor));}catch(e){}}
+
+  function limpo(s){return String(s||"").trim().replace(/[.\s]+$/,"");}
+  function linha(rotulo,texto){
+    var p=document.createElement("p"),b=document.createElement("strong");
+    b.textContent=rotulo+" ";p.appendChild(b);p.appendChild(document.createTextNode(texto));return p;
+  }
+  function montar(salvar){
+    var v={};for(var k in campos){v[k]=limpo(campos[k].value);}
+    ficha.textContent="";
+    if(!v.acao||!v.deixa){
+      ficha.appendChild(linha("The essentials are missing.","Fill in at least the habit and the cue."));
+      ficha.hidden=false;return;
+    }
+    ficha.appendChild(linha("Plan:","After "+v.deixa+", I will "+v.acao+(v.lugar?" "+v.lugar:"")+"."));
+    if(v.min){ficha.appendChild(linha("Minimum version:",v.min+". Good for any bad day."));}
+    if(v.obs&&v.resp){ficha.appendChild(linha("If-then:","If "+v.obs+", then "+v.resp+"."));}
+    if(v.rec){ficha.appendChild(linha("Right afterwards:",v.rec+"."));}
+    ficha.appendChild(linha("Rule:","never twice in a row. If you miss today, tomorrow is the minimum version first thing."));
+    var falta=[];
+    if(!v.min){falta.push("minimum version");}
+    if(!v.obs||!v.resp){falta.push("obstacle plan");}
+    if(!v.rec){falta.push("recompensa imediata");}
+    if(falta.length){ficha.appendChild(linha("Still missing:",falta.join(", ")+"."));}
+    ficha.hidden=false;
+    if(salvar){gravar(CHAVE_F,v);}
+  }
+  el("h-montar").addEventListener("click",function(){montar(true);});
+  var salvo=ler(CHAVE_F);
+  if(salvo){for(var k in campos){if(typeof salvo[k]==="string"){campos[k].value=salvo[k];}}if(salvo.acao&&salvo.deixa){montar(false);}}
+
+  var N=66, grade=el("g-grade"), status=el("g-status"), limpar=el("g-limpar");
+  var dias=ler(CHAVE_G);
+  if(!Array.isArray(dias)||dias.length!==N){dias=[];for(var i=0;i<N;i++){dias.push(0);}}
+  var botoes=[];
+  function resumo(){
+    var feitos=0,ultimo=-1,maior=0,atual=0,dupla=false;
+    for(var i=0;i<N;i++){if(dias[i]){feitos++;ultimo=i;}}
+    for(i=0;i<=ultimo;i++){
+      if(dias[i]){atual++;if(atual>maior){maior=atual;}}
+      else{atual=0;if(i>0&&!dias[i-1]){dupla=true;}}
+    }
+    if(feitos===0){status.textContent="Tap the day after doing the habit, even if it was the minimum version.";return;}
+    var taxa=Math.round(100*feitos/(ultimo+1));
+    var t=feitos+" of "+(ultimo+1)+" days ("+taxa+"%). Longest streak: "+maior+". ";
+    t+=dupla?"There was a double miss: review the card and come back with the minimum version.":"No double miss so far.";
+    if(feitos===N){t="66 out of 66. The habit should be close to automatic. Keep the minimum version as insurance.";}
+    status.textContent=t;
+  }
+  function pintar(i){botoes[i].setAttribute("aria-pressed",dias[i]?"true":"false");}
+  for(var d=0;d<N;d++){
+    (function(i){
+      var b=document.createElement("button");
+      b.type="button";b.className="dia";b.textContent=String(i+1);
+      b.setAttribute("aria-label","Day "+(i+1));
+      b.addEventListener("click",function(){dias[i]=dias[i]?0:1;pintar(i);gravar(CHAVE_G,dias);resumo();armado=false;limpar.textContent="Clear the marks";});
+      grade.appendChild(b);botoes.push(b);pintar(i);
+    })(d);
+  }
+  var armado=false;
+  limpar.addEventListener("click",function(){
+    if(!armado){armado=true;limpar.textContent="Tap again to clear";return;}
+    armado=false;limpar.textContent="Clear the marks";
+    for(var i=0;i<N;i++){dias[i]=0;pintar(i);}
+    gravar(CHAVE_G,dias);resumo();
+  });
+  resumo();
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/memoria/" style="--c:#f4c531;--t:#16202e;--f:#16202e"><b style="font-family:l-brig7">A champion&#x27;s memory</b><span>Memory palace, Major system and training, from the first item to a deck of cards.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8L94 32H6z"/><rect x="14" y="38" width="11" height="38"/><rect x="33.5" y="38" width="11" height="38"/><rect x="55.5" y="38" width="11" height="38"/><rect x="75" y="38" width="11" height="38"/><rect x="6" y="82" width="88" height="9"/><circle class="e" cx="50" cy="23.5" r="4.5"/></svg></a><a class="l" href="/biblioteca/habilidades/" style="--c:#5b3fa8;--t:#ffffff;--f:#d9cdfb"><b style="font-family:l-brig7">Learning any skill</b><span>The first twenty hours, deliberate practice, feedback and how to leave a plateau. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M8 90V72H28V55H48V38H68V21H92V90z"/><path class="b" d="M80 21V2L95 7.5L80 13"/><path class="d" d="M80 21V2" stroke-width="3"/></svg></a><a class="l" href="/biblioteca/ler-melhor/" style="--c:#1d35c4;--t:#ffffff;--f:#ffe600"><b style="font-family:l-atkhn8">Reading better</b><span>Understand more and forget less, from bedside books to technical docs. (In Portuguese)</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="d" d="M12 40C16 20 34 20 38 38C42 20 62 20 66 38C69 24 84 24 88 38" stroke-width="4.5"/><circle class="b" cx="12" cy="40" r="5"/><circle class="b" cx="38" cy="40" r="5"/><circle class="b" cx="66" cy="40" r="5"/><circle class="b" cx="88" cy="40" r="5"/><rect x="8" y="50" width="84" height="8" rx="4"/><rect x="8" y="66" width="84" height="8" rx="4"/><rect x="8" y="82" width="50" height="8" rx="4"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
