@@ -1,17 +1,21 @@
 // Leitura dos livros: índice sempre à mão, capítulo atual, avançar e voltar, e o lugar onde a pessoa parou.
-// Um livro usa este código quando tem "leitor": true no acervo.json. Os capítulos vêm dos links dentro de
-// [data-indice], se o livro tiver esse bloco, ou dos títulos h2. Nada sai do aparelho: tudo fica em localStorage.
+// Vale para todo livro que não tenha "leitor": false no acervo.json. Os capítulos vêm dos links dentro de
+// [data-leitor-indice], se o livro tiver esse bloco, ou dos títulos h2, com o nome curto do índice do próprio livro. Nada sai do aparelho: tudo fica em localStorage.
 const CHAVE = 'bib-leitura', livro = location.pathname.split('/').filter(Boolean).pop() === 'index.html' ? location.pathname.split('/').at(-2) : location.pathname.split('/').filter(Boolean).pop();
 const le = () => { try { const o = JSON.parse(localStorage.getItem(CHAVE)); return o && typeof o === 'object' && !Array.isArray(o) ? o : {} } catch { return {} } };
 const grava = v => { try { const o = le(); if (v) o[livro] = v; else delete o[livro]; localStorage.setItem(CHAVE, JSON.stringify(o)); return true } catch { return false } };
-const limpo = t => t.replace(/\s+/g, ' ').trim(), casa = document.querySelector('bib-leitor'), $ = (q, r = raiz) => r.querySelector(q);
+const limpo = t => t.replace(/\s+/g, ' ').trim().replace(/^(\d{1,2}|[IVX]{1,5})\s*[.):·–-]?\s+(?=\S)/, ''), casa = document.querySelector('bib-leitor'), $ = (q, r = raiz) => r.querySelector(q);
 
 // ---------------------------------------------------------------- capítulos
-const titulos = [...document.querySelectorAll('h2[id],h3[id]')].filter(h => !h.closest('[data-indice]'));
-const doc = document.querySelector('[data-indice]');
-const caps = (doc ? [...doc.querySelectorAll('a[href^="#"]')].map(a => ({ e: document.getElementById(a.hash.slice(1)), t: limpo(a.textContent) })) : titulos.filter(h => h.tagName === 'H2').map(e => ({ e, t: limpo(e.textContent) }))).filter(c => c.e);
+const titulos = [...document.querySelectorAll('h2[id],h3[id]')].filter(h => !h.closest('[data-leitor-indice],nav,aside,dialog,[role=dialog],[hidden],bib-fim') && (h.getClientRects().length || h.closest('details')));
+const doc = document.querySelector('[data-leitor-indice]');
+// texto com espaço entre os pedaços (“10” e “Sanidade” vêm em elementos separados)
+const texto = e => { const p = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) if (!w.currentNode.parentElement.closest('svg,script,style')) p.push(w.currentNode.data); return limpo(p.join(p.length > 1 && /^\s*\d+\s*$/.test(p[0]) ? ' ' : '')) };
+const curtos = new Map(); for (const a of document.querySelectorAll('nav a[href^="#"],aside a[href^="#"]')) { const i = decodeURIComponent(a.hash.slice(1)), t = texto(a); if (i && t.length > 2 && !curtos.has(i)) curtos.set(i, t) }
+const nome = h => { const s = h.closest('section[id],article[id]'), c = curtos.get(h.id) || (s && s.querySelector('h2') === h && curtos.get(s.id)), t = texto(h); return c && c.length < t.length ? c : t };
+const caps = (doc ? [...doc.querySelectorAll('a[href^="#"]')].map(a => ({ e: document.getElementById(a.hash.slice(1)), t: texto(a) })) : titulos.filter(h => h.tagName === 'H2').map(e => ({ e, t: nome(e) }))).filter(c => c.e);
 const depois = (a, b) => !!(a.compareDocumentPosition(b) & (Node.DOCUMENT_POSITION_FOLLOWING | Node.DOCUMENT_POSITION_CONTAINED_BY));
-caps.forEach((c, i) => { c.id = c.e.id; const fim = caps[i + 1]?.e; c.sub = titulos.filter(h => h.tagName === 'H3' && depois(c.e, h) && !(fim && (fim === h || depois(fim, h)))).map(h => ({ id: h.id, t: limpo(h.textContent) }));
+caps.forEach((c, i) => { c.id = c.e.id; const fim = caps[i + 1]?.e; c.sub = titulos.filter(h => h.tagName === 'H3' && depois(c.e, h) && !(fim && (fim === h || depois(fim, h)))).map(h => ({ id: h.id, t: texto(h) }));
   const r = document.createRange(); r.setStartBefore(c.e); fim ? r.setEndBefore(fim) : r.setEndAfter(c.e.tagName === 'SECTION' ? c.e : c.e.parentElement); const f = r.cloneContents(); f.querySelectorAll('script,style,svg,template').forEach(x => x.remove()); c.n = (f.textContent.match(/\S+/g) || []).length });
 const total = caps.reduce((s, c) => s + c.n, 0) || 1, marcos = [...new Set([...caps.map(c => c.e), ...titulos])].sort((a, b) => depois(a, b) ? -1 : 1);
 
@@ -73,7 +77,7 @@ const mostra = () => { const n = atual(); if (n !== at) { at = n; pinta() } cons
 let pede = 0; const depressa = () => { pede ||= requestAnimationFrame(() => { pede = 0; mostra() }) }; addEventListener('scroll', depressa, { passive: true }); addEventListener('resize', depressa);
 
 // enquanto o convite para continuar está na tela, o lugar antigo não se perde: só depois de meio minuto lendo em outra parte
-const salva = () => { if (preso) return; const p = lugar(), n = atual(); if (!p || n < 0) return; const V = document.getElementById(p.m), s = V?.tagName === 'H3' ? limpo(V.textContent) : ''; guardado = { ...p, c: caps[n].t, s, p: pct(), lidos: [...lidos], d: Date.now() }; grava(guardado) };
+const salva = () => { if (preso) return; const p = lugar(), n = atual(); if (!p || n < 0) return; const V = document.getElementById(p.m), s = V?.tagName === 'H3' ? texto(V) : ''; guardado = { ...p, c: caps[n].t, s, p: pct(), lidos: [...lidos], d: Date.now() }; grava(guardado) };
 setInterval(() => { if (document.hidden || dlg.open) return; const n = atual(), c = caps[n]; if (!c) return; if (preso && ++longe > 30) solta();
   tempo.set(c.id, (tempo.get(c.id) || 0) + 1); const fim = caps[n + 1] ? topo(caps[n + 1].e) : rodape();      // lido: ficou um tempo no capítulo e chegou ao fim dele
   caps.forEach((x, i) => { if (lidos.has(x.id)) return; const b = caps[i + 1] ? topo(caps[i + 1].e) : rodape(); if (b <= innerHeight + 4 && (tempo.get(x.id) || 0) >= Math.min(20, Math.max(3, x.n / 200 * 60 * .2))) lidos.add(x.id) }); salva() }, 1000);
