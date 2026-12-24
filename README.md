@@ -4,7 +4,7 @@ Site publicado pelo GitHub Pages.
 
 A página principal (`index.html` e `inicio/`) é um arquipélago de papel em 3D, em que cada ilha leva a um app. Ela também traz o contato e o Pix (detalhes em [inicio/README.md](inicio/README.md)).
 
-- `biblioteca/`: 54 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/ (detalhes em [biblioteca/README.md](biblioteca/README.md))
+- `biblioteca/`: 53 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/ (detalhes em [biblioteca/README.md](biblioteca/README.md))
 - `calistenia/`: app de treino de calistenia, no ar em https://th4r1k.github.io/calistenia/
 - `fisica/`: compêndio de física, com laboratório, exercícios, calculadora com unidades e livro, no ar em https://th4r1k.github.io/fisica/ (detalhes em [fisica/README.md](fisica/README.md))
 - `japones/`: guia de japonês em português, no ar em https://th4r1k.github.io/japones/ (detalhes em [japones/README.md](japones/README.md))
