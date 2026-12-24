@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/bricolage-grotesque-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Literata';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/literata-latin-opsz-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/jetbrains-mono-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Relationships and Bonds</title>
+<style>
+/* Layout: manual de rota. Coluna de leitura de ~66ch, índice fixo ao lado em telas largas,
+   numeração de seções = ordem real de estudo. Azul de mapa para rota, âmbar para marcos. */
+:root{
+  --fundo:#f3f5f9; --papel:#ffffff; --tinta:#16202e; --suave:#55627a;
+  --linha:#d5dbe6; --rota:#1d4ed8; --rota-fraca:#e4ebfd; --marco:#b26a00; --marco-fraco:#fdf1dc;
+  --certo:#12784a; --errado:#b3261e;
+  --f-titulo:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-texto:"Literata",Georgia,"Times New Roman",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+    --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+    --certo:#5fd39a; --errado:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --fundo:#0f141d; --papel:#171e2b; --tinta:#e6ebf4; --suave:#9aa6bc;
+  --linha:#2b3547; --rota:#8fb0ff; --rota-fraca:#1c2a4a; --marco:#f0b55a; --marco-fraco:#33280f;
+  --certo:#5fd39a; --errado:#ff8a80;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fundo);color:var(--tinta);font-family:var(--f-texto);font-size:17px;line-height:1.62}
+a{color:var(--rota)}
+a:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--marco);outline-offset:2px}
+.pagina{max-width:1180px;margin:0 auto;padding:0 18px 80px;display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+header.topo{padding:40px 0 8px;border-bottom:2px solid var(--tinta)}
+header.topo p.sobre{font-family:var(--f-titulo);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 10px}
+h1{font-family:var(--f-titulo);font-weight:700;font-size:clamp(34px,7vw,58px);line-height:1.02;margin:0 0 14px;text-wrap:balance;letter-spacing:-.02em}
+header.topo p.lead{font-size:19px;max-width:62ch;margin:0 0 20px;color:var(--suave)}
+nav.indice{font-family:var(--f-titulo);font-size:14.5px}
+nav.indice h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);margin:0 0 8px;font-weight:500;border:0;padding:0}
+nav.indice ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:2px 18px}
+nav.indice a{display:flex;gap:8px;padding:5px 0;text-decoration:none;color:var(--tinta);border-bottom:1px solid var(--linha)}
+nav.indice a span{color:var(--rota);font-family:var(--f-mono);font-size:12.5px;padding-top:2px;min-width:20px}
+nav.indice a:hover{color:var(--rota)}
+main{min-width:0}
+section{max-width:68ch;margin:0 0 56px}
+h2{font-family:var(--f-titulo);font-weight:700;font-size:clamp(25px,4.6vw,33px);line-height:1.12;margin:0 0 16px;padding-top:14px;border-top:1px solid var(--linha);text-wrap:balance;letter-spacing:-.01em}
+h2 .n{font-family:var(--f-mono);font-size:.5em;font-weight:600;color:var(--rota);display:block;margin-bottom:6px;letter-spacing:.06em}
+h3{font-family:var(--f-titulo);font-weight:700;font-size:20px;line-height:1.2;margin:30px 0 8px;text-wrap:balance}
+h4{font-family:var(--f-titulo);font-weight:700;font-size:16px;margin:20px 0 4px}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:6px}
+strong{font-weight:600}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.nota{background:var(--rota-fraca);border-left:4px solid var(--rota);padding:14px 16px;margin:18px 0;border-radius:0 6px 6px 0}
+.nota p:last-child,.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.ex{background:var(--papel);border:1px solid var(--linha);border-top:4px solid var(--marco);padding:14px 16px 16px;margin:18px 0;border-radius:6px}
+.ex .rot{font-family:var(--f-titulo);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--marco);font-weight:700;display:block;margin-bottom:4px}
+.ex .meta{font-family:var(--f-titulo);font-size:14px;color:var(--suave);margin-top:10px}
+.rolar{overflow-x:auto;margin:16px 0;border:1px solid var(--linha);border-radius:6px;background:var(--papel)}
+table{border-collapse:collapse;width:100%;font-family:var(--f-titulo);font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--linha);vertical-align:top}
+th{font-weight:700;background:var(--rota-fraca);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.grade100{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin:16px 0;font-family:var(--f-titulo);font-size:14.5px}
+.grade100 div{background:var(--papel);border:1px solid var(--linha);border-radius:4px;padding:5px 8px;display:flex;gap:8px;align-items:baseline}
+.grade100 b{font-family:var(--f-mono);color:var(--rota);font-weight:600;font-size:13px}
+.treino{background:var(--papel);border:1px solid var(--linha);border-radius:8px;padding:16px;margin:18px 0;font-family:var(--f-titulo)}
+.treino .linha{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:12px}
+.treino label{font-size:13px;color:var(--suave);display:grid;gap:4px}
+.treino select,.treino textarea{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px}
+.treino textarea{width:100%;min-height:90px;font-family:var(--f-mono);letter-spacing:.08em}
+button{font-family:var(--f-titulo);font-size:15px;font-weight:700;padding:10px 16px;border-radius:6px;border:2px solid var(--rota);background:var(--rota);color:var(--papel);cursor:pointer}
+button.sec{background:transparent;color:var(--rota)}
+button[hidden]{display:none}
+#t-visor{font-family:var(--f-mono);font-size:22px;line-height:1.9;letter-spacing:.06em;word-spacing:.5em;padding:12px;background:var(--fundo);border-radius:6px;min-height:64px;overflow-wrap:anywhere}
+#t-visor .ok{color:var(--certo)}
+#t-visor .no{color:var(--errado);text-decoration:underline}
+#t-status{font-size:14.5px;color:var(--suave);margin:10px 0 0;font-variant-numeric:tabular-nums}
+footer{max-width:68ch;font-family:var(--f-titulo);font-size:13.5px;color:var(--suave);border-top:1px solid var(--linha);padding-top:16px}
+@media (min-width:1040px){
+  .pagina{grid-template-columns:250px minmax(0,1fr);column-gap:56px}
+  header.topo{grid-column:1 / -1}
+  nav.indice{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}
+  nav.indice ol{grid-template-columns:1fr}
+  .pagina>footer{grid-column:2}
+}
+
+.treino input[type=number],.treino input[type=text]{font:inherit;font-size:16px;color:var(--tinta);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:8px 10px;min-width:0;box-sizing:border-box}
+.treino .linha input[type=number]{width:120px}
+.treino .linha label{flex:1 1 220px}
+.treino .linha label{flex:1 1 100%}
+.treino textarea.txt{font-family:var(--f-texto);letter-spacing:0;min-height:0;box-sizing:border-box;font-size:16px}
+.roteiro{font-family:var(--f-texto);font-size:15px;line-height:1.55;color:var(--tinta)}
+.roteiro ol,.roteiro ul{padding-left:20px;margin:8px 0}
+.roteiro li{margin:6px 0}
+.roteiro p{margin:8px 0}
+.roteiro .aviso{font-size:13px;color:var(--suave)}
+.saida{font-size:15px;color:var(--tinta);margin:12px 0 0;line-height:1.5}
+.cq{padding:10px 0;border-bottom:1px solid var(--linha)}
+.cq-p{margin:0 0 6px;font-size:15px}
+.cq-l{display:flex;gap:8px}
+.cq-l input{flex:1;width:50%}
+.cq-r{display:block;font-family:var(--f-mono);font-size:13px;margin-top:6px;color:var(--suave)}
+.cq-r.ok{color:var(--certo)}
+.cq-r.no{color:var(--errado)}
+.mz{margin:0}
+.mz th,.mz td{padding:6px}
+.mz input[type=text]{width:100%;min-width:104px}
+.mz input[type=number]{width:100%;min-width:60px}
+.fib{display:grid;grid-template-columns:1fr 84px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--linha)}
+.fib label{font-size:15px;color:var(--tinta);display:block}
+.fib input{width:100%}
+.treino label.chk{display:flex;flex-direction:row;align-items:center;gap:10px;font-size:15px;color:var(--tinta);padding:8px 0;border-bottom:1px solid var(--linha)}
+.treino label.chk input{width:20px;height:20px;flex:0 0 auto;margin:0}
+.treino #f-lista,.treino #m-lista{margin-bottom:12px}
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Making friends, keeping those who matter, mending hurt and setting limits."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/relacoes/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/relacoes/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/relacoes/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/relacoes/"><meta property="og:title" content="Friendships and bonds"><meta property="og:description" content="Making friends, keeping those who matter, mending hurt and setting limits."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/relacoes.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/svg+xml" href="/biblioteca/icone.svg"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-ale8;src:url(/biblioteca/fontes/titulos/l-ale8.woff2);font-display:swap}@font-face{font-family:l-bal28;src:url(/biblioteca/fontes/titulos/l-bal28.woff2);font-display:swap}@font-face{font-family:l-sni8;src:url(/biblioteca/fontes/titulos/l-sni8.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.indice{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#c43a70"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#familia">Family</a><a class="i" href="/biblioteca/relacoes/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<div class="pagina">
+
+<header class="topo">
+  <p class="sobre">Complete manual · science, method and practice</p>
+  <h1>Relationships and Bonds</h1>
+  <p class="lead">How to make friends as an adult, deepen and keep the relationships that matter, give and ask for support, repair conflicts, set limits and build a network that holds you up for life.</p>
+</header>
+
+<nav class="indice" aria-label="Contents">
+  <h2 id="s-rota-de-estudo">Study route</h2>
+  <ol>
+    <li><a href="#verdade"><span>00</span>The truth before you start</a></li>
+    <li><a href="#ciencia"><span>01</span>Why bonds weigh so much</a></li>
+    <li><a href="#principios"><span>02</span>The seven principles</a></li>
+    <li><a href="#mapa"><span>03</span>The map of your network</a></li>
+    <li><a href="#formar"><span>04</span>How a friendship forms</a></li>
+    <li><a href="#conhecer"><span>05</span>Meeting new people</a></li>
+    <li><a href="#aprofundar"><span>06</span>From acquaintance to friend</a></li>
+    <li><a href="#manter"><span>07</span>Keeping it going over the years</a></li>
+    <li><a href="#presenca"><span>08</span>Presence: the small bids</a></li>
+    <li><a href="#abertura"><span>09</span>Openness and vulnerability</a></li>
+    <li><a href="#apoio"><span>10</span>Giving and asking for support</a></li>
+    <li><a href="#gratidao"><span>11</span>Appreciation and gratitude</a></li>
+    <li><a href="#reparo"><span>12</span>Conflict, hurt and repair</a></li>
+    <li><a href="#limites"><span>13</span>Limits and harmful relationships</a></li>
+    <li><a href="#casal"><span>14</span>Romantic relationships</a></li>
+    <li><a href="#familia"><span>15</span>Family</a></li>
+    <li><a href="#trabalho"><span>16</span>Work, community and weak ties</a></li>
+    <li><a href="#solidao"><span>17</span>Loneliness</a></li>
+    <li><a href="#digital"><span>18</span>Digital life: bridge or substitute</a></li>
+    <li><a href="#exercicios"><span>19</span>Exercises</a></li>
+    <li><a href="#ferramentas"><span>20</span>Three interactive tools</a></li>
+    <li><a href="#plano"><span>21</span>6-week plan</a></li>
+    <li><a href="#niveis"><span>22</span>Levels</a></li>
+    <li><a href="#situacoes"><span>23</span>Real situations</a></li>
+    <li><a href="#erros"><span>24</span>Mistakes and myths</a></li>
+    <li><a href="#kit"><span>25</span>Pocket protocol</a></li>
+    <li><a href="#fontes"><span>26</span>Sources and resources</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Take the initiative.</strong> Almost everyone is waiting to be contacted.</span></li><li><span><strong>Regularity beats intensity.</strong> A coffee a month for years is worth more than one trip.</span></li><li><span><strong>Send the message.</strong> The person who gets it likes it more than you imagine, even after a long time.</span></li><li><span><strong>Before helping, ask:</strong> do you want me to listen, help or distract you?</span></li><li><span><strong>Fighting is normal; repairing quickly is what keeps a relationship going.</strong></span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#conhecer"><b>I want to make friends</b>Places that repeat</a></li><li><a href="#manter"><b>I lost touch with people I like</b>Cadence and reconnecting</a></li><li><a href="#solidao"><b>I’m feeling lonely</b>The signal and the trap</a></li><li><a href="#reparo"><b>We had a fight</b>Conflict, hurt and repair</a></li><li><a href="#limites"><b>The relationship is bad for me</b>Limits and when to step away</a></li><li><a href="#apoio"><b>Someone is going through something hard</b>How to support them</a></li></ul></div></section><!--/abre-->
+<section id="verdade">
+<h2 id="s-00-a-verdade-antes-de-comecar"><span class="n">00</span>The truth before you start</h2>
+<p>Relationships are the factor of well-being we postpone the most. There is no deadline, no one demands it, and the cost of neglect only shows up years later. The good news from recent research is that the obstacles are largely in our heads: we are systematically wrong when predicting how others will react to our approach.</p>
+<ul>
+  <li><strong>Bonds weigh as much as the classic health factors.</strong> A meta-analysis of 148 studies, with 308,849 people, found a 50% higher likelihood of survival among those with stronger social relationships. The effect held across age, sex and initial health status.</li>
+  <li><strong>Being alone and feeling lonely are distinct, similar risks.</strong> In another synthesis, with about 3.4 million participants, social isolation, loneliness and living alone were associated with 29%, 26% and 32% higher mortality.</li>
+  <li><strong>Friendship costs hours.</strong> In two studies with adults who had moved to a new city and first-year students, it took about 50 hours together to go from acquaintance to casual friend, 90 to friend and more than 200 to close friend.</li>
+  <li><strong>People like you more than you imagine.</strong> After conversations with strangers, participants consistently underestimated how much the other person had liked them. The effect appeared in short and long conversations and lasted for months among dorm mates.</li>
+  <li><strong>Reaching out is worth more than it seems.</strong> In 13 experiments with more than 5,900 people, those who sent a message or small gift to someone they hadn’t spoken to in a while underestimated how much the gesture would be appreciated. The greater the surprise, the greater the appreciation.</li>
+</ul>
+<div class="nota"><strong>How to read these numbers.</strong> The links with mortality are observational: illness also isolates. The friendship hours come from memory and self-report, and a lot of time together without affinity doesn’t become friendship. The experiments on prediction error are more solid, but they were done mainly with North Americans and British people. The direction is reliable; the exact values, less so.</div>
+<div class="nota"><strong>What this manual delivers:</strong> a method for investing in relationships as seriously as people invest in work and health. It is not therapy or couples counseling. If there is violence, control or fear in a relationship, the way forward is section 13 and specialized help.</div>
+</section>
+
+<section id="ciencia">
+<h2 id="s-01-por-que-vinculos-pesam-tanto"><span class="n">01</span>Why bonds weigh so much</h2>
+<h3 id="s-os-caminhos-conhecidos">The known pathways</h3>
+<ul>
+  <li><strong>Stress buffering.</strong> Facing a threat with company reduces the body’s response. Having someone to count on changes how you see the problem even before anyone helps.</li>
+  <li><strong>Behavior.</strong> Connected people sleep better, move more, see the doctor and follow treatments, partly because someone notices and nudges them.</li>
+  <li><strong>Meaning and identity.</strong> Being needed by someone gives life structure.</li>
+  <li><strong>Practical resources.</strong> Information, a job referral, a ride, care when ill, a loan.</li>
+</ul>
+<h3 id="s-tres-dimensoes-diferentes">Three different dimensions</h3>
+<div class="rolar"><table>
+<tr><th>Dimension</th><th>Question</th><th>Example of a lack</th></tr>
+<tr><td>Structure</td><td>How many people, how often?</td><td>Going days without talking to anyone</td></tr>
+<tr><td>Function</td><td>Who can I count on, and for what?</td><td>Having no one to call at three in the morning</td></tr>
+<tr><td>Quality</td><td>Are these relationships good for me?</td><td>Frequent, draining contact</td></tr>
+</table></div>
+<p>A person can have a full calendar and feel lonely, or live alone and be well connected. In the 2010 meta-analysis, the most complete measures of social integration were the ones that best predicted survival; living alone or not, by itself, was the weakest.</p>
+<h3 id="s-a-escala-do-problema">The scale of the problem</h3>
+<p>The 2025 report by the WHO Commission on Social Connection estimates that one in six people worldwide lives with loneliness, with the highest rates among teenagers and young adults, and associates loneliness with about 871,000 deaths a year.</p>
+<h3 id="s-os-erros-de-previsao">Prediction errors</h3>
+<p>A line of research from the last decade shows the same pattern in different situations: we underestimate how much others want contact.</p>
+<div class="rolar"><table>
+<tr><th>We think that</th><th>What the experiments show</th></tr>
+<tr><td>Striking up a conversation with a stranger will be awkward</td><td>Train and bus passengers told to talk had a more pleasant trip than those who stayed silent, the opposite of what they predicted</td></tr>
+<tr><td>The person didn’t like me much</td><td>They liked you more than you estimate</td></tr>
+<tr><td>Sending a message after so long will be strange</td><td>The person who gets it appreciates it more than the sender imagines</td></tr>
+<tr><td>Thanking someone in writing will embarrass them</td><td>The person who gets it feels better and less awkward than predicted</td></tr>
+</table></div>
+<p>Practical consequence: your intuition about rejection is calibrated toward pessimism. Adjust upward.</p>
+</section>
+
+<section id="principios">
+<h2 id="s-02-os-sete-principios"><span class="n">02</span>The seven principles</h2>
+<ol>
+  <li><strong>A relationship is an investment of time.</strong> There is no shortcut. What doesn’t go on the calendar doesn’t happen.</li>
+  <li><strong>Take the initiative.</strong> Almost everyone waits to be contacted. Those who invite first have the social life they want.</li>
+  <li><strong>Regularity beats intensity.</strong> A coffee a month for ten years builds more than one memorable trip.</li>
+  <li><strong>Full attention.</strong> Ten minutes of presence are worth more than two hours with your phone in your hand.</li>
+  <li><strong>Reciprocity with patience.</strong> Giving and receiving balance out over years, not weeks. Short-term bookkeeping kills friendship.</li>
+  <li><strong>Gradual openness.</strong> Intimacy grows when one person shows a little of themselves and the other responds with care.</li>
+  <li><strong>Repair quickly.</strong> Every long relationship has hurts. What sets apart the ones that last is the speed of repair.</li>
+</ol>
+</section>
+
+<section id="mapa">
+<h2 id="s-03-o-mapa-da-sua-rede"><span class="n">03</span>The map of your network</h2>
+<h3 id="s-as-camadas">The layers</h3>
+<p>The anthropologist Robin Dunbar describes personal networks as concentric circles, each about three times larger than the one before. These are averages, with a lot of variation between people, and they include relatives.</p>
+<div class="rolar"><table>
+<tr><th>Layer</th><th>Typical size</th><th>Who they are</th><th>Typical contact</th></tr>
+<tr><td>Support core</td><td>about 5</td><td>The people you turn to when the world falls apart</td><td>Weekly or more</td></tr>
+<tr><td>Close friends</td><td>about 15</td><td>Frequent company, high trust</td><td>Monthly</td></tr>
+<tr><td>Good friends</td><td>about 50</td><td>People you would invite to a party at home</td><td>A few times a year</td></tr>
+<tr><td>Active network</td><td>about 150</td><td>People who would come to your wedding</td><td>Yearly</td></tr>
+</table></div>
+<p>According to Dunbar’s data, about 40% of social time goes to the five people in the core and another 20% to the next ten. Since time is finite, someone entering a layer usually pushes someone else out.</p>
+<h3 id="s-faca-o-seu-mapa">Make your map</h3>
+<ol>
+  <li>On a sheet of paper, draw three circles and write the names: core, close friends, good friends.</li>
+  <li>Next to each name, the approximate date of the last real contact (conversation, meeting).</li>
+  <li>Mark who is adrift: important to you and out of contact for longer than the layer calls for.</li>
+  <li>Mark who you would like to bring closer.</li>
+</ol>
+<h3 id="s-perguntas-de-diagnostico">Diagnostic questions</h3>
+<ul>
+  <li>Who would I call in an emergency in the middle of the night? Are there at least two people?</li>
+  <li>Who do I celebrate good news with?</li>
+  <li>Who knows how I’m really doing?</li>
+  <li>Is my whole core a single person (my partner)?</li>
+  <li>Do I have friends outside work and outside the family?</li>
+  <li>Do I have acquaintances from worlds different from mine?</li>
+</ul>
+<div class="nota"><strong>Signs of a fragile network.</strong> A core of a single person; all relationships coming from a single context (only work, only family); no one new in the last three years; many names adrift. These are this guide’s practical references, not clinical criteria.</div>
+</section>
+
+<section id="formar">
+<h2 id="s-04-como-uma-amizade-se-forma"><span class="n">04</span>How a friendship forms</h2>
+<p>Four ingredients appear again and again in the research.</p>
+<ol>
+  <li><strong>Proximity.</strong> We become friends with whoever is nearby: next-door neighbors, desk mates, people who go to the same place.</li>
+  <li><strong>Effortless repetition.</strong> Meetings that happen by themselves, every week, without anyone having to schedule them. School and college provided this for free; adult life doesn’t.</li>
+  <li><strong>Accumulated time.</strong> The roughly 50, 90 and 200 hours. Hours of just working side by side count less than time for leisure and conversation.</li>
+  <li><strong>Mutual openness.</strong> At some point, someone shares something personal and the other responds in kind.</li>
+</ol>
+<h3 id="s-o-que-isso-explica">What this explains</h3>
+<ul>
+  <li><strong>Why it’s hard after 30.</strong> The contexts of automatic repetition disappear. The solution is to manufacture them.</li>
+  <li><strong>Why one dinner isn’t enough.</strong> Three hours are not fifty. You need a sequence.</li>
+  <li><strong>Why long-time coworkers remain acquaintances.</strong> Many hours, little openness and no context outside work.</li>
+</ul>
+<h3 id="s-afinidade">Affinity</h3>
+<p>We like people who resemble us in values, humor, interests and stage of life, and people who show they like us. Showing appreciation clearly is the most underrated gesture at the start of a friendship.</p>
+</section>
+
+<section id="conhecer">
+<h2 id="s-05-conhecer-gente-nova"><span class="n">05</span>Meeting new people</h2>
+<h3 id="s-escolha-contextos-com-repeticao">Choose contexts that repeat</h3>
+<p>A one-off event yields contacts. A group that repeats yields friends. Look for something weekly or every two weeks, with the same people, around an activity.</p>
+<div class="rolar"><table>
+<tr><th>Type</th><th>Examples</th></tr>
+<tr><td>Group sports</td><td>Running, volleyball, soccer, climbing, martial arts, dancing</td></tr>
+<tr><td>Learning</td><td>Language, music, pottery or cooking classes</td></tr>
+<tr><td>Interest</td><td>Book club, board games, photography, technical communities and tech meetups</td></tr>
+<tr><td>Service</td><td>Volunteering, neighborhood association, religious group, open-source projects with meetups</td></tr>
+<tr><td>Place routine</td><td>The same gym at the same time, the same street market, the same café</td></tr>
+</table></div>
+<p><strong>The six-times rule:</strong> go to the same group at least six times before judging. The first visit is always the worst. This is one of this guide’s practical references.</p>
+<h3 id="s-a-primeira-conversa">The first conversation</h3>
+<ul>
+  <li><strong>Open with the context.</strong> “Have you been coming long?”, “How did you find the group?”. You don’t need to be original.</li>
+  <li><strong>Ask, and keep asking.</strong> Questions that follow up on what the person said increase how much they like you.</li>
+  <li><strong>Offer something of yourself.</strong> For every two questions, one personal comment. Interrogations are tiring.</li>
+  <li><strong>Remember their name</strong> and one detail. Next time, pick it up: “How did the move go?”.</li>
+  <li><strong>Leave well.</strong> “I enjoyed talking. See you next week.”</li>
+</ul>
+<h3 id="s-para-quem-e-timido-ou-introvertido">For people who are shy or introverted</h3>
+<ul>
+  <li>Activities with a task (sports, workshops, volunteering) take the weight off conversation.</li>
+  <li>Arrive early: small groups form beforehand and it’s easier to join in.</li>
+  <li>One good conversation per gathering is enough of a goal.</li>
+  <li>Set aside time to recharge afterward. Introversion calls for a dose, not abstinence.</li>
+</ul>
+<h3 id="s-reativar-em-vez-de-comecar-do-zero">Reconnecting instead of starting from scratch</h3>
+<p>The shortest path to having more friends is to pick up with the ones left behind. There is history, tested affinity and, according to the experiments, a better reception than you expect.</p>
+</section>
+
+<section id="aprofundar">
+<h2 id="s-06-de-conhecido-a-amigo"><span class="n">06</span>From acquaintance to friend</h2>
+<p>The transition doesn’t happen on its own. Someone has to propose the next step.</p>
+<h3 id="s-a-escada">The ladder</h3>
+<ol>
+  <li><strong>Same context, more conversation.</strong> Staying after class, arriving before practice.</li>
+  <li><strong>Extending the context.</strong> “Shall we get a coffee afterward?”</li>
+  <li><strong>A new context.</strong> An invitation away from where you met: lunch, a game, a hike, a concert.</li>
+  <li><strong>One on one.</strong> Moving from the group to the pair is where openness happens.</li>
+  <li><strong>Home and routine.</strong> Inviting them home, meeting the family, becoming a habit.</li>
+</ol>
+<h3 id="s-como-convidar">How to invite</h3>
+<ul>
+  <li><strong>Specific and easy to accept.</strong> “I’m going for a run in the park on Saturday at 8, want to come?” works. “Let’s get together sometime” is not an invitation.</li>
+  <li><strong>Low cost.</strong> A forty-minute coffee before a three-hour dinner.</li>
+  <li><strong>The three-tries rule.</strong> One “I can’t” is a schedule. Invite again, in another way. Three refusals with no counteroffer indicate lack of interest; move on without resentment.</li>
+  <li><strong>Accept invitations.</strong> People who refuse twice stop being invited.</li>
+</ul>
+<h3 id="s-acelerar-com-consistencia">Speeding up with consistency</h3>
+<p>Between hour 10 and hour 50, the relationship is fragile. Propose something recurring: training every Tuesday, lunch on the first Friday of the month, a weekly online game. Recurrence saves negotiating schedules every time.</p>
+<h3 id="s-sinais-de-que-virou-amizade">Signs it has become a friendship</h3>
+<ul>
+  <li>Contact outside the original context and for no practical reason.</li>
+  <li>Both of you initiate.</li>
+  <li>Personal subjects come up.</li>
+  <li>Comfortable silence.</li>
+  <li>You have good or bad news and think of this person.</li>
+</ul>
+</section>
+
+<section id="manter">
+<h2 id="s-07-manter-ao-longo-dos-anos"><span class="n">07</span>Keeping it going over the years</h2>
+<p>Friendships rarely end in a fight. They end by drift: a move to another city, children, work, and no one calls. Maintenance is a deliberate activity.</p>
+<h3 id="s-cadencia-por-camada">Cadence by layer</h3>
+<div class="rolar"><table>
+<tr><th>Layer</th><th>Reference for real contact</th><th>Format</th></tr>
+<tr><td>Core (5)</td><td>Every week</td><td>Meeting, long call, voice messages</td></tr>
+<tr><td>Close friends (15)</td><td>Every month</td><td>Meeting or call</td></tr>
+<tr><td>Good friends (50)</td><td>Every three to six months</td><td>Personal message, meeting when possible</td></tr>
+<tr><td>Active network (150)</td><td>Once a year</td><td>Birthday, relevant news</td></tr>
+</table></div>
+<p>These are references derived from Dunbar’s layers. Adjust them to your time; what matters is regularity.</p>
+<h3 id="s-rituais">Rituals</h3>
+<p>A ritual is a meeting that doesn’t need scheduling. It is what best protects a friendship from the wear of the calendar.</p>
+<ul>
+  <li>A fixed monthly dinner, on the same day.</li>
+  <li>The group’s annual trip.</li>
+  <li>A Sunday call with someone who lives far away.</li>
+  <li>Weekly sports.</li>
+  <li>Birthday and year-end traditions.</li>
+</ul>
+<h3 id="s-habitos-de-manutencao">Maintenance habits</h3>
+<ul>
+  <li><strong>The “I thought of you” message.</strong> Saw something that reminds you of the person? Send it right away, without waiting for an occasion.</li>
+  <li><strong>Dates.</strong> Birthdays, and also the hard ones: the anniversary of a loved one’s death, the day of a medical test or an interview.</li>
+  <li><strong>Voice messages and calls.</strong> Voice brings people closer than text. A ten-minute call is worth weeks of likes.</li>
+  <li><strong>A living list.</strong> A note on your phone with the names of your core and close friends. One look a week: who haven’t I talked to in a while?</li>
+  <li><strong>Twenty minutes a week.</strong> A fixed block on the calendar to send three messages and set up one meeting.</li>
+</ul>
+<h3 id="s-distancia">Distance</h3>
+<p>Long-distance friendship survives with an agreed rhythm (one call a month), parallel activities (watching the same film, playing games, reading the same book) and visits planned well ahead. Without a rhythm, it turns into missing each other.</p>
+<h3 id="s-fases-que-afastam">Phases that push people apart</h3>
+<p>Small children, illness, grief, overwork. People in a hard phase have little energy to initiate. If you’re on the outside: keep inviting, make it easy (go to them, shorten the visit) and don’t take the “no”s personally. If you’re on the inside: say so clearly. “I have no time, but I haven’t disappeared. Keep inviting me.”</p>
+</section>
+
+<section id="presenca">
+<h2 id="s-08-presenca-os-pequenos-convites"><span class="n">08</span>Presence: the small bids</h2>
+<h3 id="s-convites-de-conexao">Bids for connection</h3>
+<p>The researcher John Gottman uses the term <em>bids</em> for the small attempts at contact people make all day: a comment on the news, a sigh, “look at this”, an unimportant question. There are three possible responses.</p>
+<div class="rolar"><table>
+<tr><th>Response</th><th>Example, faced with “Look at that sunset”</th><th>Effect</th></tr>
+<tr><td>Turning toward</td><td>Looking and commenting</td><td>Makes a deposit in the relationship</td></tr>
+<tr><td>Turning away</td><td>Staying on the phone, “uh-huh”</td><td>Teaches the other person to stop trying</td></tr>
+<tr><td>Turning against</td><td>“Can’t you see I’m busy?”</td><td>Hurts</td></tr>
+</table></div>
+<p>In the group’s most cited study, newlyweds who were still together six years later had responded to their partner’s bids 86% of the time; those who divorced, 33%. The sample is small and the numbers are published by the author’s own institute, but the idea is useful and applies to friends, children and coworkers.</p>
+<h3 id="s-responder-a-boas-noticias">Responding to good news</h3>
+<p>How someone reacts when you share something good predicts the quality of the relationship as much as, or more than, their reaction in hard times. The psychologist Shelly Gable describes four styles.</p>
+<div class="rolar"><table>
+<tr><th></th><th>Constructive</th><th>Destructive</th></tr>
+<tr><td><strong>Active</strong></td><td>“That’s great news! How did it go? What did you feel in the moment?”</td><td>“That’s going to be a lot more work. Are you sure you can handle it?”</td></tr>
+<tr><td><strong>Passive</strong></td><td>“Nice, congratulations.”</td><td>“Oh. Did you see what happened to me today?”</td></tr>
+</table></div>
+<p>Only the active, constructive response strengthens the bond. The other three, including the lukewarm “nice, congratulations”, are associated with worse relationships.</p>
+<div class="ex"><span class="rot">The good-news formula</span>
+<p>1. React with energy. 2. Ask two questions so the person can relive the moment. 3. Acknowledge their effort. 4. Suggest celebrating. Save the caveats for another day.</p></div>
+<h3 id="s-o-celular">The phone</h3>
+<ul>
+  <li>At meals and in conversations, off the table and out of sight. Even face down, it splits attention.</li>
+  <li>If you need to answer, say so beforehand and excuse yourself.</li>
+  <li>At home, set screen-free zones: table and bedroom.</li>
+</ul>
+</section>
+
+<section id="abertura">
+<h2 id="s-09-abertura-e-vulnerabilidade"><span class="n">09</span>Openness and vulnerability</h2>
+<p>Intimacy is built in a cycle: one person reveals something, the other responds with understanding and care, and reciprocates. Without disclosure, the relationship stays friendly and shallow. Without a careful response, the person who opened up learns to close down.</p>
+<h3 id="s-niveis-de-conversa">Levels of conversation</h3>
+<ol>
+  <li><strong>Facts:</strong> what happened, what you did on the weekend.</li>
+  <li><strong>Opinions:</strong> what you think about it.</li>
+  <li><strong>Feelings:</strong> what it was like for you.</li>
+  <li><strong>Needs and fears:</strong> what worries you, what you want, what you show almost no one.</li>
+</ol>
+<p>Go up one step at a time and see whether the other person follows. Someone who pours out level 4 at the first meeting scares people; someone who never gets past level 1 doesn’t create a bond.</p>
+<h3 id="s-como-se-abrir">How to open up</h3>
+<ul>
+  <li>Start small: a real, current difficulty, without drama.</li>
+  <li>Give a real answer to “how are you?” with the people you want close: “Rough week, actually”.</li>
+  <li>Ask for an opinion on a decision of yours. Asking for advice is a light way of trusting.</li>
+  <li>Share what is going well too. Sharing joy brings people as close as sharing problems.</li>
+</ul>
+<h3 id="s-como-receber-quando-o-outro-se-abre">How to respond when someone opens up</h3>
+<ul>
+  <li>Stop what you’re doing.</li>
+  <li>Acknowledge before anything else: “I can imagine how heavy that is”.</li>
+  <li>Don’t correct, don’t minimize, don’t tell a bigger story of your own.</li>
+  <li>Keep it confidential. Broken trust seldom comes back.</li>
+  <li>Reciprocate with something of yours when there’s room.</li>
+</ul>
+<h3 id="s-perguntas-que-aprofundam">Questions that go deeper</h3>
+<p>In a classic study by Arthur Aron, pairs of strangers who answered a sequence of increasingly personal questions came out closer than pairs who only made small talk. Some in the same spirit, to use with friends, family or a partner:</p>
+<ul>
+  <li>What has been on your mind lately?</li>
+  <li>What was the best part of your week? And the hardest?</li>
+  <li>What would you like to have more time to do?</li>
+  <li>Who greatly influenced who you are?</li>
+  <li>What are you most proud of and almost never mention?</li>
+  <li>What has changed in you over the last five years?</li>
+  <li>How could I be a better friend to you?</li>
+</ul>
+</section>
+
+<section id="apoio">
+<h2 id="s-10-dar-e-pedir-apoio"><span class="n">10</span>Giving and asking for support</h2>
+<h3 id="s-antes-de-ajudar-pergunte-de-que-tipo">Before helping, ask what kind</h3>
+<div class="rolar"><table>
+<tr><th>Type</th><th>What it is</th><th>When it helps</th></tr>
+<tr><td>Emotional</td><td>Listening, comforting, being there</td><td>Almost always first</td></tr>
+<tr><td>Practical</td><td>Doing something: bringing food, picking up the kids, sorting out paperwork</td><td>Crisis, illness, grief, overload</td></tr>
+<tr><td>Information</td><td>Advice, referrals, experience</td><td>When asked for</td></tr>
+<tr><td>Company</td><td>Distraction, normality</td><td>When the person doesn’t want to talk about it</td></tr>
+</table></div>
+<p>The question that prevents half of the misunderstandings: <strong>“Do you want me to listen, help you think or do something?”</strong></p>
+<h3 id="s-erros-comuns-de-quem-quer-ajudar">Common mistakes when trying to help</h3>
+<ul>
+  <li>Quickly solving what the person only wanted to tell.</li>
+  <li>“At least…”, “It could be worse”, “Everything happens for a reason”.</li>
+  <li>Telling your own similar story.</li>
+  <li>“If you need anything, let me know.” Almost no one lets you know.</li>
+</ul>
+<h3 id="s-ofertas-que-funcionam">Offers that work</h3>
+<ul>
+  <li>Specific and easy to accept: “I’m going to the store tomorrow, what can I bring?”, “I can watch the kids on Saturday afternoon”.</li>
+  <li>Repeated. Support vanishes after the first week; show up in the fourth and in the third month.</li>
+  <li>Without demanding a reply: “No need to answer. I just want you to know I’m here”.</li>
+</ul>
+<h3 id="s-em-luto-e-doenca-grave">In grief and serious illness</h3>
+<ul>
+  <li>Show up. Saying something imperfect is better than disappearing because you don’t know what to say.</li>
+  <li>“I’m so sorry. I don’t know what to say, but I’m with you” is enough.</li>
+  <li>Say the name of the person who died. Remembering doesn’t hurt; silence does.</li>
+  <li>Put the hard dates of the first year on your calendar.</li>
+</ul>
+<h3 id="s-pedir-ajuda">Asking for help</h3>
+<p>Asking is harder than giving, and it is what allows the other person to be a friend. People tend to like more those they have helped.</p>
+<ul>
+  <li>Be direct and specific: “I need an hour of your time this week to think through a decision”.</li>
+  <li>Give a way out: “If you can’t, that’s fine”.</li>
+  <li>Spread your requests among several people.</li>
+  <li>Say thank you by sharing the result: “That conversation changed what I did”.</li>
+</ul>
+<div class="nota"><strong>When a friend’s support is not enough.</strong> If someone close to you talks about not being able to take it anymore, about disappearing or about hurting themselves, take it seriously, ask directly, stay with the person and help them get to professional care. In Brazil, CVV, the emotional support line, answers at 188, and SAMU, the ambulance service, at 192, in emergencies. Elsewhere, call your local emergency number or crisis line.</div>
+</section>
+
+<section id="gratidao">
+<h2 id="s-11-apreciacao-e-gratidao"><span class="n">11</span>Appreciation and gratitude</h2>
+<p>What is appreciated is repeated, and people who feel seen stay. Most of us feel gratitude often and express it little, because we underestimate the effect.</p>
+<h3 id="s-elogio-que-funciona">Praise that works</h3>
+<ul>
+  <li><strong>Specific:</strong> “The way you handled that tense meeting impressed me” is worth more than “you’re great”.</li>
+  <li><strong>About the person, not just the result:</strong> the care, the effort, the manner.</li>
+  <li><strong>With the effect on you:</strong> “After our conversation I slept peacefully”.</li>
+  <li><strong>With no hidden request.</strong></li>
+</ul>
+<h3 id="s-a-carta-de-gratidao">The gratitude letter</h3>
+<p>Write to someone who made a difference in your life: what the person did, what it led to, what it means today. Deliver it or read it aloud. In experiments, writers underestimated how happy the letter would make the recipient and overestimated the recipient’s awkwardness.</p>
+<h3 id="s-habitos-pequenos">Small habits</h3>
+<ul>
+  <li>One specific thank-you a day to someone at home.</li>
+  <li>Speak well of people behind their backs; it gets back to them.</li>
+  <li>Introduce friends by highlighting their qualities: “This is Ana, the most generous person I know”.</li>
+  <li>Celebrate others’ achievements as if they were your own.</li>
+</ul>
+<h3 id="s-generosidade">Generosity</h3>
+<p>Doing something for someone without being asked (introducing a contact, sending an article, bringing a coffee) is the most efficient deposit. The limit is section 13: generosity with no reciprocity at all, for years, is something else.</p>
+</section>
+
+<section id="reparo">
+<h2 id="s-12-conflito-magoa-e-reparo"><span class="n">12</span>Conflict, hurt and repair</h2>
+<p>This series’ communication manual covers difficult conversations in detail. Here, what is particular to long relationships.</p>
+<h3 id="s-conflito-e-normal">Conflict is normal</h3>
+<p>Relationships with no friction at all are usually ones in which someone swallows everything. The goal is to fight well and repair quickly.</p>
+<h3 id="s-quatro-padroes-que-corroem">Four corrosive patterns</h3>
+<div class="rolar"><table>
+<tr><th>Pattern</th><th>What it sounds like</th><th>Antidote</th></tr>
+<tr><td>Criticizing character</td><td>“You’re selfish”</td><td>A specific complaint: “I was upset when you canceled at the last minute”</td></tr>
+<tr><td>Contempt</td><td>Sarcasm, eye-rolling, humiliating</td><td>Cultivate respect and appreciation day to day</td></tr>
+<tr><td>Defensiveness</td><td>“It’s not my fault, you’re the one who…”</td><td>Own your part, even a small one</td></tr>
+<tr><td>Stonewalling</td><td>Leaving the conversation, days of silence</td><td>Ask for a break with a set time to return</td></tr>
+</table></div>
+<p>These are the “four horsemen” described by Gottman. The ability to predict divorce attributed to them is disputed by other researchers, but the description of the patterns is recognizable and useful.</p>
+<h3 id="s-pedir-desculpas-direito">Apologizing properly</h3>
+<ol>
+  <li><strong>Name what you did</strong>, without “if”: “I forgot your birthday”.</li>
+  <li><strong>Acknowledge the effect:</strong> “I imagine you felt unimportant”.</li>
+  <li><strong>Own it, without justifying:</strong> the explanation comes later, if they ask.</li>
+  <li><strong>Repair:</strong> “I want to make it up to you. Can I take you to dinner on Friday?”</li>
+  <li><strong>Change:</strong> “I’ve put the dates on my calendar”.</li>
+</ol>
+<p>“Sorry if you were offended” is not an apology.</p>
+<h3 id="s-quando-voce-foi-magoado">When you were the one hurt</h3>
+<ul>
+  <li>Speak up early. Hurt that is kept in turns into distance and then into an ending.</li>
+  <li>Start from the generous hypothesis: carelessness is more common than malice.</li>
+  <li>Say the fact, the effect and the request: “You didn’t answer my last three messages. I started thinking I’d done something wrong. Are we okay?”</li>
+</ul>
+<h3 id="s-perdoar">Forgiving</h3>
+<p>Forgiving is letting go of resentment for your own good. It doesn’t require forgetting, agreeing or keeping the same closeness. Trust is rebuilt with repeated behavior, not with promises.</p>
+<h3 id="s-tentativas-de-reparo">Repair attempts</h3>
+<p>In the middle of an argument, any gesture that lowers the temperature counts: a joke without irony, a touch, “let’s start over”, “I overreacted”. Accepting the other person’s attempt is as important as making one.</p>
+</section>
+
+<section id="limites">
+<h2 id="s-13-limites-e-relacoes-que-fazem-mal"><span class="n">13</span>Limits and harmful relationships</h2>
+<h3 id="s-limite">Limits</h3>
+<p>A limit is saying what you will do, not what the other person must do. “If the conversation turns into shouting, I’ll leave and we’ll pick it up tomorrow.” It is information about you, said calmly and followed through.</p>
+<ul>
+  <li>Short, with no long justification.</li>
+  <li>Said before you explode.</li>
+  <li>Backed by action. A limit without a consequence is a request.</li>
+  <li>People who respect you may find it odd at first and will adjust.</li>
+</ul>
+<h3 id="s-relacoes-desequilibradas">Unbalanced relationships</h3>
+<div class="rolar"><table>
+<tr><th>Sign</th><th>Useful question</th></tr>
+<tr><td>Only you initiate and organize</td><td>Is it a phase for this person or a pattern of years?</td></tr>
+<tr><td>You come away from meetings drained or diminished</td><td>Does it always happen or only with certain subjects?</td></tr>
+<tr><td>The person shows up only when they need something</td><td>Have I ever asked them for something? How did they react?</td></tr>
+<tr><td>Your good news is met with envy or disdain</td><td>Can I celebrate with them?</td></tr>
+<tr><td>Your secrets get around</td><td>Do I trust them with something important?</td></tr>
+</table></div>
+<p>Options, from lightest to firmest: talk; reduce the dose and change the format (group instead of pair); move the person to an outer layer; end it. Not every friendship has to last a lifetime, and most end better through gentle distance than through a break.</p>
+<h3 id="s-quando-e-abuso">When it is abuse</h3>
+<p>Some patterns are not ordinary conflict and are not solved with conversation techniques:</p>
+<ul>
+  <li>Fear of the other person’s reaction.</li>
+  <li>Control over money, phone, clothes, going out or friendships.</li>
+  <li>Progressive isolation from family and friends.</li>
+  <li>Humiliation, threats, destroying objects.</li>
+  <li>Any physical or sexual assault.</li>
+  <li>Cycles of explosion, apology and repetition.</li>
+</ul>
+<div class="nota"><strong>Where to find help in Brazil.</strong> Call 180 (Women’s Helpline, free, 24 hours); 190 (police) in an emergency; 100 for human rights violations, including against children, older people and people with disabilities. Specialized police stations, the Public Defender’s Office and social assistance centers give guidance on protective measures. Elsewhere, call your local emergency number or crisis line. Telling someone you trust is an important first step.</div>
+</section>
+
+<section id="casal">
+<h2 id="s-14-relacao-amorosa"><span class="n">14</span>Romantic relationships</h2>
+<p>Everything that holds for friendship holds twice over here. Some points of its own.</p>
+<ul>
+  <li><strong>Friendship is the foundation.</strong> Couples who last well know each other in detail, admire each other and respond to each other’s small bids.</li>
+  <li><strong>Proportion.</strong> Gottman observed that stable couples maintain, even during arguments, about five positive interactions for each negative one. Treat it as an order of magnitude: the everyday balance needs to be clearly positive for the relationship to absorb the friction.</li>
+  <li><strong>Perpetual problems.</strong> Many of a couple’s disagreements are never resolved, because they come from differences in temperament and values. The goal becomes talking about them with humor and respect, without gridlock.</li>
+  <li><strong>Gentle start.</strong> How a difficult conversation begins predicts how it ends. Start with your need, not with the other person’s flaw.</li>
+  <li><strong>Protected time.</strong> One weekly date for two and a daily screen-free conversation of fifteen to twenty minutes about each other’s day, in which the rule is to listen and take the other’s side.</li>
+  <li><strong>House meeting.</strong> Half an hour a week for schedule, money and chores takes the logistics out of your time for affection.</li>
+  <li><strong>Fair division.</strong> Perceived unfairness in housework and caregiving is a constant source of resentment. List everything, including the invisible work of planning and remembering, and redistribute it.</li>
+  <li><strong>Don’t be everything to each other.</strong> Expecting one person to be lover, best friend, confidant and entire support network overloads the relationship. Having your own friends is good for the couple.</li>
+  <li><strong>Couples therapy</strong> works better early, as maintenance, than as a last resort.</li>
+</ul>
+</section>
+
+<section id="familia">
+<h2 id="s-15-familia"><span class="n">15</span>Family</h2>
+<h3 id="s-pais-que-envelhecem">Aging parents</h3>
+<ul>
+  <li>Regular, short contact beats a long, rare visit.</li>
+  <li>Ask about their story. Record it, write it down, ask to see photos.</li>
+  <li>Ask for advice now and then; being useful gives meaning.</li>
+  <li>Talk early about health, wishes and documents. It’s easier before it’s urgent.</li>
+</ul>
+<h3 id="s-irmaos">Siblings</h3>
+<p>These are the longest relationships in life. In adulthood, they require the same deliberate maintenance as a friendship. Divide the care of your parents explicitly to avoid resentment.</p>
+<h3 id="s-filhos">Children</h3>
+<ul>
+  <li>Individual time with each one, even if short, in which the child chooses the activity.</li>
+  <li>Children’s small bids for connection are constant. Responding to most of them builds the security they need.</li>
+  <li>Repairing after losing your patience teaches more than never making a mistake.</li>
+  <li>Family rituals (dinner at the table, reading before bed, a Sunday outing) are the memory that stays.</li>
+</ul>
+<h3 id="s-familia-dificil">Difficult family</h3>
+<ul>
+  <li>You can love someone and limit how much time you spend together.</li>
+  <li>Meetings with an end time, in a neutral place, with certain subjects agreed to be off the table.</li>
+  <li>Accept what the person can give, instead of waiting for what never came.</li>
+  <li>Distance is a legitimate option in cases of abuse, and it is usually easier with therapeutic support.</li>
+</ul>
+<h3 id="s-familia-escolhida">Chosen family</h3>
+<p>People whose family is distant, small or absent can and should build their own with friends: rituals, holidays together, emergency contact, mutual care in illness.</p>
+</section>
+
+<section id="trabalho">
+<h2 id="s-16-trabalho-comunidade-e-lacos-fracos"><span class="n">16</span>Work, community and weak ties</h2>
+<h3 id="s-lacos-fracos">Weak ties</h3>
+<p>Acquaintances (the doorman, the person at the café, the coworker from another team, the neighbor) contribute to daily well-being and are the main source of new information: jobs, ideas, introductions. In the 1970s, the sociologist Mark Granovetter showed that many people find jobs through acquaintances, not close friends, because acquaintances move in other worlds.</p>
+<ul>
+  <li>Greet people by name.</li>
+  <li>Thirty seconds of real conversation in each everyday interaction.</li>
+  <li>Keep up one message a year to former coworkers and teachers you like.</li>
+</ul>
+<h3 id="s-no-trabalho">At work</h3>
+<ul>
+  <li>Having at least one good friend at work changes the experience of the job.</li>
+  <li>Have lunch with different people; once a week, with someone from another area.</li>
+  <li>Offer help before you need any.</li>
+  <li>In remote work, casual conversation doesn’t happen on its own. Create it: the first five minutes of the call, a virtual coffee every two weeks, in-person meetings when possible.</li>
+  <li>Acknowledge others’ work in public and in detail.</li>
+</ul>
+<h3 id="s-comunidade">Community</h3>
+<p>Belonging to something larger than the intimate circle (neighborhood, association, religious group, team, collective, technical community) gives identity and multiplies ties. Taking part once a month already counts. Helping to organize brings people closer faster than just attending.</p>
+<h3 id="s-juntar-mundos">Joining worlds</h3>
+<p>Introducing people who should know each other is one of the most generous and efficient ways to strengthen your network. Explain why each should meet the other and let them take it from there.</p>
+</section>
+
+<section id="solidao">
+<h2 id="s-17-solidao"><span class="n">17</span>Loneliness</h2>
+<p>Loneliness is the distance between the relationships you have and the ones you would like to have. It is a signal, like hunger: it points to a need, not a defect. Almost everyone goes through it in transitions: a move, a breakup, retirement, grief, becoming a parent.</p>
+<h3 id="s-a-armadilha">The trap</h3>
+<p>Prolonged loneliness changes perception. The person starts to expect rejection, reads neutral signals as negative, withdraws, and the withdrawal confirms the expectation. Knowing this helps you not to trust too much the thought “no one wants to hear from me”.</p>
+<h3 id="s-sair-aos-poucos">Getting out little by little</h3>
+<ol>
+  <li><strong>Movement and routine.</strong> Sleep, food, daylight and exercise give back energy for the rest.</li>
+  <li><strong>Light daily contact.</strong> A short conversation with someone: a neighbor, a cashier, a coworker.</li>
+  <li><strong>One reconnection a week.</strong> A message to someone from the past.</li>
+  <li><strong>One recurring commitment.</strong> A weekly group, attended for six weeks.</li>
+  <li><strong>Being useful.</strong> Volunteering and helping someone take the focus off yourself and create bonds quickly.</li>
+  <li><strong>Questioning the negative reading.</strong> “What other explanation is there for them not having answered?”</li>
+</ol>
+<h3 id="s-estar-so-e-estar-bem">Being alone and being well</h3>
+<p>Chosen solitude is different from loneliness. Quality time alone (reading, walking, a craft) recharges you and is part of a healthy social life. The criterion is the choice and the effect: do you come back better to people?</p>
+<h3 id="s-quando-procurar-ajuda-profissional">When to seek professional help</h3>
+<ul>
+  <li>Intense loneliness for months, with constant sadness, loss of interest or changes in sleep and appetite.</li>
+  <li>Fear of social situations that prevents working, studying or going out.</li>
+  <li>Thoughts that others would be better off without you.</li>
+</ul>
+<p>Psychotherapy helps both with social anxiety and with the thinking patterns of loneliness. In Brazil’s public health system, the way in is the primary care clinic (UBS). If the pain is great right now, CVV, Brazil’s emotional support line, answers at 188, at any time; elsewhere, call your local emergency number or crisis line.</p>
+</section>
+
+<section id="digital">
+<h2 id="s-18-o-digital-ponte-ou-substituto"><span class="n">18</span>Digital life: bridge or substitute</h2>
+<ul>
+  <li><strong>Active use brings people closer; passive use isolates.</strong> Sending messages, commenting with substance, video calling and setting up meetings connects. Scrolling the feed watching other people’s lives tends to worsen your mood.</li>
+  <li><strong>Hierarchy of channels:</strong> in person, video, voice, recorded audio, text, reaction. Go up a step whenever you can.</li>
+  <li><strong>Message groups</strong> keep background contact going and don’t replace one-on-one conversation. Someone who only talks in the group gradually becomes an acquaintance.</li>
+  <li><strong>A like is not contact.</strong> If the news is important, send a direct message.</li>
+  <li><strong>Online communities</strong> can be real, especially around rare interests or for people with limited mobility. The sign of health is the same: do people know how you’re doing? Are there one-on-one conversations? Are there meetings, even if only by voice?</li>
+  <li><strong>Playing together, coding together, watching together</strong> at a distance count as shared time.</li>
+  <li><strong>Artificial intelligence assistants</strong> can help you rehearse a conversation or organize ideas. They don’t replace being known by another person, which is what protects health.</li>
+</ul>
+<div class="ex"><span class="rot">Conversion rule</span>
+<p>Whenever a post makes you think of someone, swap the like for a two-line personal message. Once a week, swap a text conversation for a call.</p></div>
+</section>
+
+<section id="exercicios">
+<h2 id="s-19-exercicios"><span class="n">19</span>Exercises</h2>
+<p>In order. The goals are this guide’s practical references.</p>
+<div class="ex"><span class="rot">Exercise 1 · The map</span>
+<p>Draw the three circles from section 03 with names and date of last contact.</p>
+<p class="meta">Goal: map ready, with three people adrift and two to bring closer marked.</p></div>
+<div class="ex"><span class="rot">Exercise 2 · Three reconnections</span>
+<p>Message three people you have lost touch with. Short, personal, no guilt trip.</p>
+<p class="meta">Goal: three messages sent in one week. Note the replies and compare them with what you expected.</p></div>
+<div class="ex"><span class="rot">Exercise 3 · I thought of you</span>
+<p>Once a day, send someone something that made you think of them.</p>
+<p class="meta">Goal: seven days in a row, seven different people.</p></div>
+<div class="ex"><span class="rot">Exercise 4 · Specific invitation</span>
+<p>Make an invitation with day, time and place to someone you want to get to know better.</p>
+<p class="meta">Goal: one invitation a week for a month.</p></div>
+<div class="ex"><span class="rot">Exercise 5 · Recurring context</span>
+<p>Join a weekly group and attend six times.</p>
+<p class="meta">Goal: six attendances and five people’s names.</p></div>
+<div class="ex"><span class="rot">Exercise 6 · Turning toward</span>
+<p>For one day, notice every small bid for connection from the people at home and respond to all of them.</p>
+<p class="meta">Goal: one whole day. Repeat once a week.</p></div>
+<div class="ex"><span class="rot">Exercise 7 · Good news</span>
+<p>Next time someone shares something good, use the formula: energy, two questions, acknowledgment, celebration.</p>
+<p class="meta">Goal: five times in two weeks.</p></div>
+<div class="ex"><span class="rot">Exercise 8 · One step up</span>
+<p>In a conversation with someone you trust, give a real answer to “how are you?” and ask a question from section 09.</p>
+<p class="meta">Goal: three conversations at the feelings level in a month.</p></div>
+<div class="ex"><span class="rot">Exercise 9 · Gratitude letter</span>
+<p>Write and deliver a letter to someone who changed your life.</p>
+<p class="meta">Goal: one letter delivered. Then one per quarter.</p></div>
+<div class="ex"><span class="rot">Exercise 10 · Asking for help</span>
+<p>Ask someone for something specific: an opinion, an hour, a referral.</p>
+<p class="meta">Goal: two requests in a month, to different people.</p></div>
+<div class="ex"><span class="rot">Exercise 11 · Pending repair</span>
+<p>Choose an unresolved hurt or mistake of yours and make the five-step apology or have the fact, effect and request conversation.</p>
+<p class="meta">Goal: one conversation held.</p></div>
+<div class="ex"><span class="rot">Exercise 12 · Ritual</span>
+<p>Create a recurring meeting with someone or a group and keep it up for three months.</p>
+<p class="meta">Goal: a ritual alive after twelve weeks, happening without needing to be renegotiated.</p></div>
+</section>
+
+<section id="ferramentas">
+<h2 id="s-20-tres-ferramentas-interativas"><span class="n">20</span>Three interactive tools</h2>
+<p>Everything is calculated on your device; nothing is sent or saved.</p>
+<h3 id="s-termometro-de-conexao">Connection thermometer</h3>
+<p>Three questions from the short loneliness scale by Hughes et al. (2004), used in large surveys. It is a screening tool, not a diagnosis.</p>
+<div class="treino">
+  <div class="linha"><label for="t-1">How often do you feel that you lack companionship?<select id="t-1"><option value="0">Choose</option><option value="1">Hardly ever</option><option value="2">Sometimes</option><option value="3">Often</option></select></label></div>
+  <div class="linha"><label for="t-2">How often do you feel left out?<select id="t-2"><option value="0">Choose</option><option value="1">Hardly ever</option><option value="2">Sometimes</option><option value="3">Often</option></select></label></div>
+  <div class="linha"><label for="t-3">How often do you feel isolated from others?<select id="t-3"><option value="0">Choose</option><option value="1">Hardly ever</option><option value="2">Sometimes</option><option value="3">Often</option></select></label></div>
+  <div class="linha"><button id="t-calc" type="button">See result</button></div>
+  <div id="t-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-carga-de-manutencao-da-rede">Network maintenance load</h3>
+<p>Enter how many people are in each circle and the cadence you want. The tool shows how many contacts per week and how much time that takes.</p>
+<div class="treino">
+  <div class="linha"><label for="c-n1">People in the core<input id="c-n1" type="number" inputmode="numeric" min="0" max="30" placeholder="5"></label></div>
+  <div class="linha"><label for="c-f1">Core cadence<select id="c-f1"><option value="1">Every week</option><option value="2">Every two weeks</option><option value="4.345">Every month</option></select></label></div>
+  <div class="linha"><label for="c-n2">Close friends (not counting the core)<input id="c-n2" type="number" inputmode="numeric" min="0" max="60" placeholder="10"></label></div>
+  <div class="linha"><label for="c-f2">Close friends cadence<select id="c-f2"><option value="4.345">Every month</option><option value="2">Every two weeks</option><option value="8.69">Every two months</option><option value="13">Every three months</option></select></label></div>
+  <div class="linha"><label for="c-n3">Good friends (not counting the previous ones)<input id="c-n3" type="number" inputmode="numeric" min="0" max="200" placeholder="30"></label></div>
+  <div class="linha"><label for="c-f3">Good friends cadence<select id="c-f3"><option value="13">Every three months</option><option value="26">Every six months</option><option value="52">Once a year</option></select></label></div>
+  <div class="linha"><label for="c-min">Average minutes per contact<input id="c-min" type="number" inputmode="numeric" min="1" max="300" placeholder="30"></label></div>
+  <div class="linha"><button id="c-calc" type="button">Calculate</button></div>
+  <div id="c-saida" class="roteiro" aria-live="polite"></div>
+</div>
+
+<h3 id="s-mensagem-de-reaproximacao">Reconnection message</h3>
+<p>For that person you haven’t talked to in a while. Fill it in and get two short versions to adapt in your own words.</p>
+<div class="treino">
+  <div class="linha"><label for="m-nome">Name or nickname<input id="m-nome" type="text" maxlength="40" placeholder="Rafa"></label></div>
+  <div class="linha"><label for="m-gat">What made you think of the person<textarea id="m-gat" class="txt" rows="2" maxlength="200" placeholder="E.g. I walked past that diner from college"></textarea></label></div>
+  <div class="linha"><label for="m-mem">A memory or quality of theirs (optional)<textarea id="m-mem" class="txt" rows="2" maxlength="200" placeholder="E.g. our talks after class"></textarea></label></div>
+  <div class="linha"><label for="m-prop">Proposal (optional)<select id="m-prop"><option value="">No proposal, just the contact</option><option value="cafe">A coffee or lunch</option><option value="lig">A call</option><option value="novi">Just to catch up</option></select></label></div>
+  <div class="linha"><button id="m-gerar" type="button">Generate messages</button></div>
+  <div id="m-saida" class="roteiro" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="plano">
+<h2 id="s-21-plano-de-6-semanas"><span class="n">21</span>6-week plan</h2>
+<p>About twenty minutes a day, plus the meetings.</p>
+<div class="rolar"><table>
+<tr><th>Week</th><th>Focus</th><th>Practice</th><th>Deliverable</th></tr>
+<tr><td>1</td><td>See</td><td>Exercise 1; connection thermometer; living list on your phone</td><td>Map with markings</td></tr>
+<tr><td>2</td><td>Reconnect</td><td>Exercises 2 and 3</td><td>Three reconnections and seven “I thought of you” messages</td></tr>
+<tr><td>3</td><td>Invite</td><td>Exercise 4; choose and start the group from exercise 5</td><td>One meeting scheduled; first visit to the group</td></tr>
+<tr><td>4</td><td>Presence</td><td>Exercises 6 and 7; phone off the table</td><td>One day of responding to every bid; two pieces of good news well received</td></tr>
+<tr><td>5</td><td>Depth</td><td>Exercises 8, 9 and 10</td><td>One letter delivered; one request made</td></tr>
+<tr><td>6</td><td>Repair and consolidate</td><td>Exercise 11; create the ritual from exercise 12; weekly twenty-minute block on the calendar</td><td>One repair made; one ritual with a date</td></tr>
+</table></div>
+<p><strong>Afterward:</strong> the weekly twenty-minute block and the rituals sustain the rest. Redo the map every six months.</p>
+<!--extra0--><div class="pc"><h3 id="comece-esta-semana">Start this week</h3>
+<ul class="pc-lista" data-nome="inicio"><li>Draw my three-circle map, with the date of last contact.</li><li>Write to three people I’ve lost touch with.</li><li>Set up one meeting, with day and time.</li><li>Choose a group that repeats every week.</li><li>Give one specific compliment a day.</li></ul></div><!--/extra0-->
+</section>
+
+<section id="niveis">
+<h2 id="s-22-niveis"><span class="n">22</span>Levels</h2>
+<p>This guide’s practical references, to point to the next step.</p>
+<div class="rolar"><table>
+<tr><th>Level</th><th>What relational life is like</th><th>Next step</th></tr>
+<tr><td>0 · Adrift</td><td>Contacts happen by chance; weeks without a real conversation; a core of one person or none</td><td>Map and three reconnections</td></tr>
+<tr><td>1 · Reactive</td><td>Responds when contacted; rarely initiates; relationships from a single context</td><td>One invitation a week; one recurring group</td></tr>
+<tr><td>2 · Present</td><td>Initiates contact; a core of three or more; full attention in conversations</td><td>Rituals; openness one step up</td></tr>
+<tr><td>3 · Cultivator</td><td>Living rituals; a network from several worlds; asks for and offers help; repairs quickly</td><td>Introduce people; look after others in hard phases</td></tr>
+<tr><td>4 · Off the charts</td><td>The person who brings others together; decades-long friendships and new ones; present in others’ crises; clear limits; rarely holds a grudge</td><td>Create community; teach by example</td></tr>
+</table></div>
+<div class="nota"><strong>What defines level 4.</strong> Constant, generous initiative over many years. Charisma and extroversion are not required: many reserved people get there with a few very well-tended relationships.</div>
+</section>
+
+<section id="situacoes">
+<h2 id="s-23-situacoes-reais"><span class="n">23</span>Real situations</h2>
+<h3 id="s-mudei-de-cidade">I moved to a new city</h3>
+<p>In the first three months, say yes to everything. Join two recurring contexts in the first two weeks. Keep a weekly call with old friends to get through the period, without using it as an excuse not to go out. Allow six months to a year to have real friends.</p>
+<h3 id="s-trabalho-remoto-e-passo-o-dia-sozinho">I work remotely and spend the day alone</h3>
+<p>Put people in your routine by design: working from a shared space or café twice a week, lunch with someone, group sports in the evening, camera on and five minutes of conversation in meetings.</p>
+<h3 id="s-meus-amigos-tiveram-filhos-e-sumiram">My friends had children and disappeared</h3>
+<p>Go to them, at child-friendly times, for short visits. Offer concrete help. Include the children. The phase passes, and those who stayed close are remembered.</p>
+<h3 id="s-tive-filhos-e-nao-tenho-tempo">I had children and have no time</h3>
+<p>Combine friendship with routine: a walk with the stroller, the playground with another family, dinner at home after the kids are asleep. Tell your friends you still want to be invited. Protect one monthly meeting just for you.</p>
+<h3 id="s-so-eu-procuro">I’m the only one who reaches out</h3>
+<p>Before concluding there is no interest, say: “I feel like I’m always the one who calls, and I’m not sure if you want me to keep doing it”. Some people are bad at initiative and great at presence. If nothing changes, redirect your energy to those who reciprocate.</p>
+<h3 id="s-um-amigo-sumiu-sem-explicacao">A friend disappeared without explanation</h3>
+<p>One message with no guilt trip: “I’ve missed you. If I did something, I’d like to know. If it’s just a phase, I’m still here”. Then respect the silence. Often it is depression, shame or overload, and has nothing to do with you.</p>
+<h3 id="s-termino-ou-divorcio-amigos-em-comum">Breakup or divorce: mutual friends</h3>
+<p>Don’t ask them to take sides. Reach out to each one individually and accept that part of the network will rearrange itself. It is a good time to revive old friendships and open new contexts.</p>
+<h3 id="s-amizade-que-virou-competicao">A friendship that turned into competition</h3>
+<p>Name it lightly: “I notice we’ve been comparing ourselves and it pushes me away. I want to root for you and for you to root for me”. If the person can’t celebrate your achievements, reduce the dose.</p>
+<h3 id="s-nao-sei-o-que-dizer-a-quem-esta-de-luto">I don’t know what to say to someone who is grieving</h3>
+<p>“I’m so sorry. I’m here.” And show up with food, with presence, with the name of the person who died, and again the following month.</p>
+<h3 id="s-sou-timido-e-travo-em-grupos">I’m shy and freeze in groups</h3>
+<p>Activities with a task, arriving early, one conversation per gathering, going back to the same group. Familiarity does the work that courage doesn’t have to do. If fear stops you from going, it is worth seeking therapy; social anxiety responds well to treatment.</p>
+<h3 id="s-devo-voltar-a-falar-com-alguem-depois-de-uma-b">Should I talk again to someone after an old fight?</h3>
+<p>If you miss them more than it hurts, yes. Start by owning your part, without demanding the same. The experiments on reconnecting dealt with drifting apart without a fight; after a conflict, the reception is less predictable, and trying is still usually worth it.</p>
+</section>
+
+<section id="erros">
+<h2 id="s-24-erros-e-mitos"><span class="n">24</span>Mistakes and myths</h2>
+<div class="rolar"><table>
+<tr><th>Mistake or myth</th><th>What actually happens</th><th>What to do</th></tr>
+<tr><td>“Real friendship takes no work”</td><td>Without maintenance, even the best drift</td><td>Cadence and rituals</td></tr>
+<tr><td>“If they wanted to, they’d contact me”</td><td>They think the same about you</td><td>Initiate</td></tr>
+<tr><td>“It’s been too long, it’ll be weird”</td><td>The person who gets it appreciates it more than you predict</td><td>Send it today</td></tr>
+<tr><td>“Let’s get together”</td><td>Without a date, it doesn’t happen</td><td>Propose day, time and place</td></tr>
+<tr><td>“They didn’t like me”</td><td>The typical error is to underestimate</td><td>Invite again</td></tr>
+<tr><td>“Adults don’t make new friends”</td><td>They do, with a recurring context and hours</td><td>A weekly group</td></tr>
+<tr><td>Waiting to have spare time</td><td>There never is any</td><td>A fixed block on the calendar</td></tr>
+<tr><td>My partner is all I need</td><td>Overload for the couple and fragility in crises</td><td>A core of three or more</td></tr>
+<tr><td>Many contacts make a strong network</td><td>Without depth, there is no one to turn to</td><td>Invest in the core</td></tr>
+<tr><td>Giving advice when the other person only wanted to be heard</td><td>The person feels misunderstood</td><td>Ask what they need</td></tr>
+<tr><td>Keeping score of favors</td><td>Turns friendship into a transaction</td><td>Generosity with a long horizon</td></tr>
+<tr><td>Holding in a hurt to avoid awkwardness</td><td>Turns into distance</td><td>Speak early and gently</td></tr>
+<tr><td>Liking instead of talking</td><td>A feeling of contact without a bond</td><td>A personal message or call</td></tr>
+<tr><td>“Introverts don’t need people”</td><td>They do, in a different dose and format</td><td>Few, one on one, with time to recharge</td></tr>
+</table></div>
+</section>
+
+<section id="kit">
+<h2 id="s-25-protocolo-de-bolso"><span class="n">25</span>Pocket protocol</h2>
+<h3 id="s-toda-semana-20-minutos">Every week (20 minutes)</h3>
+<ol>
+  <li>Open the living list: who haven’t I talked to in a while?</li>
+  <li>Three personal messages.</li>
+  <li>One meeting or call scheduled.</li>
+  <li>One invitation to someone new or to bring closer.</li>
+</ol>
+<h3 id="s-em-cada-conversa">In each conversation</h3>
+<ul>
+  <li>Phone away.</li>
+  <li>Ask, and keep asking.</li>
+  <li>Respond to the small bids.</li>
+  <li>Good news: energy and questions.</li>
+  <li>Difficulty: “Do you want me to listen, help you think or do something?”</li>
+</ul>
+<h3 id="s-quando-hesitar-em-procurar-alguem">When you hesitate to reach out</h3>
+<ul>
+  <li>Would I like to get this message? Then so would they.</li>
+  <li>My prediction of rejection is usually wrong on the pessimistic side.</li>
+  <li>Two lines are enough.</li>
+</ul>
+<h3 id="s-quando-algo-quebrar">When something breaks</h3>
+<ul>
+  <li>Speak early; generous hypothesis.</li>
+  <li>Fact, effect, request.</li>
+  <li>An apology without “if” and with repair.</li>
+</ul>
+<h3 id="s-uma-frase-para-lembrar">A sentence to remember</h3>
+<p>Show up, pay attention, take the initiative and keep showing up.</p>
+</section>
+
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Where is it easiest to form friendships?","o":["In a group that meets every week","At a big event once a year","On a social network with many contacts"],"r":"A one-off event yields contacts; repetition yields friends.","i":"#conhecer"},{"p":"You haven’t spoken in three years. What does the research suggest?","o":["Send the message: the person will like it more than you predict","Wait for a special date so it doesn’t seem strange","Let it go, because too much time has passed"],"r":"We always err on the same side when predicting the other person’s reaction.","i":"#erros"},{"p":"A friend tells you about a problem. What is the best first line?","o":["“Do you want me to listen or help solve it?”","“That happened to me too”","“Here’s what I’d do in your place”"],"r":"The person almost always wants to be heard before getting advice.","i":"#apoio"},{"p":"How do friendships usually end?","o":["By drift: no one calls","In a serious fight","Because tastes changed"],"r":"That is why maintenance is an activity, with a frequency and a calendar.","i":"#manter"},{"p":"Which sentence is a limit?","o":["“If the conversation turns into shouting, I’ll leave and we’ll pick it up tomorrow”","“You need to stop shouting at me”","“I can’t stand the way you are anymore”"],"r":"A limit says what you will do, calmly, and is then followed through.","i":"#limites"},{"p":"Your partner remarks: “look at that sunset”. What is that?","o":["A small bid for connection","A subject for later","A hint about going out more"],"r":"Looking and commenting deposits trust. Ignoring it, repeatedly, wears it down.","i":"#presenca"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-26-fontes-e-recursos"><span class="n">26</span>Sources and resources</h2>
+<h3 id="s-estudos-e-relatorios-citados">Studies and reports cited</h3>
+<ul>
+  <li>Holt-Lunstad, Smith and Layton (2010). <em>Social relationships and mortality risk: a meta-analytic review.</em> PLoS Medicine.</li>
+  <li>Holt-Lunstad et al. (2015). <em>Loneliness and social isolation as risk factors for mortality.</em> Perspectives on Psychological Science.</li>
+  <li>WHO Commission on Social Connection (2025). <em>From loneliness to social connection.</em></li>
+  <li>Hall (2019). <em>How many hours does it take to make a friend?</em> Journal of Social and Personal Relationships.</li>
+  <li>Boothby, Cooney, Sandstrom and Clark (2018). <em>The liking gap in conversations.</em> Psychological Science.</li>
+  <li>Liu, Rim, Min and Min (2022). <em>The surprise of reaching out: appreciated more than we think.</em> Journal of Personality and Social Psychology.</li>
+  <li>Epley and Schroeder (2014). <em>Mistakenly seeking solitude.</em> Journal of Experimental Psychology: General.</li>
+  <li>Kumar and Epley (2018). <em>Undervaluing gratitude.</em> Psychological Science.</li>
+  <li>Gable, Reis, Impett and Asher (2004). <em>What do you do when things go right?</em> Journal of Personality and Social Psychology.</li>
+  <li>Dunbar. Work on the layers of personal networks and the book <em>Friends</em> (2021). The number 150 is debated in the literature.</li>
+  <li>Gottman and collaborators. Observational studies of couples; the figures of 86% and 33% come from Janice Driver’s thesis and are published by the Gottman Institute.</li>
+  <li>Aron et al. (1997). <em>The experimental generation of interpersonal closeness.</em> Personality and Social Psychology Bulletin.</li>
+  <li>Granovetter (1973). <em>The strength of weak ties.</em> American Journal of Sociology.</li>
+  <li>Hughes, Waite, Hawkley and Cacioppo (2004). <em>A short scale for measuring loneliness in large surveys.</em> Research on Aging.</li>
+</ul>
+<h3 id="s-para-aprofundar">To go deeper</h3>
+<ul>
+  <li>Robert Waldinger and Marc Schulz, <em>The Good Life</em>, on the Harvard study that has followed adults since 1938.</li>
+  <li>Robin Dunbar, <em>Friends</em>.</li>
+  <li>Marisa Franco, <em>Platonic</em>, on friendship in adult life.</li>
+  <li>John Gottman and Nan Silver, <em>The Seven Principles for Making Marriage Work</em>.</li>
+</ul>
+<h3 id="s-ajuda">Help</h3>
+<ul>
+  <li>In Brazil, CVV (emotional support line): 188, free, 24 hours, also by chat. Elsewhere, call your local emergency number or crisis line.</li>
+  <li>In Brazil, 180: Women’s Helpline. 100: human rights. 190: police emergency. 192: SAMU, ambulance.</li>
+  <li>Primary care clinics (UBS) and psychosocial care centers (CAPS), for mental health care through SUS, Brazil’s public health system.</li>
+</ul>
+</section>
+
+</main>
+
+<footer>
+  <p>Study manual. The levels, the exercise goals, the six-week plan, the contact cadences, the six-times rule, the three-tries rule and the signs of a fragile network are practical references by the author of this guide. The layer sizes and the friendship hours are averages from studies with limitations. It does not replace psychotherapy, couples therapy or care in situations of violence.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function el(id){return document.getElementById(id);}
+  function cria(tag,txt,cls){var e=document.createElement(tag);if(txt!==undefined&&txt!==null){e.textContent=txt;}if(cls){e.className=cls;}return e;}
+  function limpa(n){while(n.firstChild){n.removeChild(n.firstChild);}}
+  function num(id){var s=el(id).value.trim().replace(",",".");if(s===""){return null;}var n=parseFloat(s);return isFinite(n)?n:null;}
+  function f1(n){return (Math.round(n*10)/10).toString();}
+  function lista(itens){var ul=cria("ul"); itens.forEach(function(i){ul.appendChild(cria("li",i));}); return ul;}
+  function txt(id){return el(id).value.trim().replace(/\s+/g," ");}
+  function semPonto(s){return s.replace(/[.!?;,\s]+$/,"");}
+  function minusc(s){return /^I\b/.test(s)?s:s.charAt(0).toLowerCase()+s.slice(1);}
+
+  /* Termômetro */
+  function termo(a,b,c){
+    var s=a+b+c, faixa, passos;
+    if(s<=3){faixa="Satisfactory connection at the moment."; passos=["Keep up what works: rituals and regular contact.","Look around: someone in your network may be needing you."];}
+    else if(s<=5){faixa="Mild or occasional signs of loneliness, common in phases of transition."; passos=["Make the map from section 03 and see what has changed in recent months.","One reconnection a week and one recurring context are usually enough."];}
+    else if(s<=7){faixa="Loneliness present. In surveys, scores of 6 or more are usually classified this way."; passos=["Start with the step-by-step in section 17: light daily contact and one reconnection a week.","Join a weekly group and give it six visits before judging.","Tell someone you trust how you’re doing."];}
+    else{faixa="Frequent, intense loneliness."; passos=["You don’t have to solve this alone. Talk to someone you trust this week.","Consider professional support; in SUS, Brazil’s public health system, the primary care clinic is the way in.","If the pain is great right now, CVV answers in Brazil at 188, at any time; elsewhere, call your local emergency number or crisis line.","When you have the energy, follow the small steps in section 17."];}
+    return {s:s, faixa:faixa, passos:passos};
+  }
+  var ts=el("t-saida");
+  el("t-calc").addEventListener("click",function(){
+    var a=parseInt(el("t-1").value,10), b=parseInt(el("t-2").value,10), c=parseInt(el("t-3").value,10);
+    limpa(ts);
+    if(!a||!b||!c){ts.appendChild(cria("p","Answer all three questions."));return;}
+    var r=termo(a,b,c);
+    ts.appendChild(cria("p","Score: "+r.s+" out of 9. "+r.faixa));
+    ts.appendChild(lista(r.passos));
+    ts.appendChild(cria("p","This is not a diagnosis. The scale has no official cutoff; the ranges follow the most common use in surveys and this guide’s interpretation. The result reflects this moment and changes with circumstances.","aviso"));
+  });
+
+  /* Carga */
+  function carga(n1,f1v,n2,f2v,n3,f3v,min){
+    var c1=n1/f1v, c2=n2/f2v, c3=n3/f3v, tot=c1+c2+c3, horas=tot*min/60;
+    return {c1:c1,c2:c2,c3:c3,tot:tot,horas:horas};
+  }
+  var cs=el("c-saida");
+  el("c-calc").addEventListener("click",function(){
+    var n1=num("c-n1"), n2=num("c-n2"), n3=num("c-n3"), min=num("c-min");
+    limpa(cs);
+    n1=n1===null?0:n1; n2=n2===null?0:n2; n3=n3===null?0:n3; min=min===null?30:min;
+    if(n1<0||n2<0||n3<0||n1>30||n2>60||n3>200||min<1||min>300||(n1+n2+n3)===0){cs.appendChild(cria("p","Enter how many people are in at least one circle, with plausible values."));return;}
+    var r=carga(n1,parseFloat(el("c-f1").value),n2,parseFloat(el("c-f2").value),n3,parseFloat(el("c-f3").value),min);
+    var itens=["Core: "+f1(r.c1)+" contact(s) per week.","Close friends: "+f1(r.c2)+" per week.","Good friends: "+f1(r.c3)+" per week.","Total: about "+f1(r.tot)+" contact(s) per week, or "+f1(r.horas)+" hour(s) a week at "+Math.round(min)+" minutes each."];
+    cs.appendChild(lista(itens));
+    var msg;
+    if(r.horas<=3){msg="Light load. It fits in one weekly block and a few meetings.";}
+    else if(r.horas<=8){msg="Moderate load, close to an hour a day. Group rituals reduce the effort: one monthly dinner covers several names at once.";}
+    else{msg="High load. Without group rituals, it is hard to sustain. Consider group gatherings, longer cadences in the outer circles or accepting that your active network is smaller than the list.";}
+    cs.appendChild(cria("p",msg));
+    if(n1===0){cs.appendChild(cria("p","There is no one in the core. It is worth choosing two or three people from the next circles to bring closer."));}
+    else if(n1===1){cs.appendChild(cria("p","A core of a single person is fragile. It is worth bringing two more closer."));}
+    cs.appendChild(cria("p","Simple estimate. A group gathering counts for everyone present, which greatly reduces the real total.","aviso"));
+  });
+
+  /* Mensagem */
+  function mensagens(nome,gat,mem,prop){
+    var g=minusc(semPonto(gat)), m=mem?minusc(semPonto(mem)):"";
+    var fecho1={"":"No need to rush a reply. I just wanted to say that.","cafe":"Up for a coffee or lunch in the next few weeks? I can work around your schedule.","lig":"Can I call you one of these days? Tell me a good time.","novi":"How are you? I’d love to hear your news."}[prop];
+    var fecho2={"":"I hope all is well with you.","cafe":"Shall we meet up? I suggest coffee, you pick the day.","lig":"How about a call this week?","novi":"Tell me how things are going."}[prop];
+    var a="Hi, "+nome+"! Today "+g+" and thought of you."+(m?" I miss "+m+".":" I’ve missed you.")+" "+fecho1;
+    var b=nome+", it’s been ages! "+g.charAt(0).toUpperCase()+g.slice(1)+" and thought of you right away."+(m?" I miss "+m+".":"")+" "+fecho2;
+    return [a,b];
+  }
+  var ms=el("m-saida");
+  el("m-gerar").addEventListener("click",function(){
+    var nome=txt("m-nome"), gat=txt("m-gat"), mem=txt("m-mem"), prop=el("m-prop").value;
+    limpa(ms);
+    if(!nome||!gat){ms.appendChild(cria("p","Enter the name and what made you think of the person."));return;}
+    var r=mensagens(nome,gat,mem,prop);
+    ms.appendChild(cria("p","Version 1"));
+    ms.appendChild(cria("p",r[0]));
+    ms.appendChild(cria("p","Version 2"));
+    ms.appendChild(cria("p",r[1]));
+    var dicas=["Adjust the words so it sounds like you.","Don’t apologize at length for disappearing; one line is enough, or none.","If there is no reply in two weeks, try once more, in another way. After that, leave the door open."];
+    if(/apolog|sorry|forgiv|disappear|vanish/i.test(gat+" "+mem)){dicas.unshift("You mentioned an apology or disappearing. Keep that short: the focus is the memory, not the guilt.");}
+    ms.appendChild(lista(dicas));
+    ms.appendChild(cria("p","Templates for drifting apart without a fight. After a conflict, start by acknowledging your part (section 12).","aviso"));
+  });
+
+  if(typeof module!=="undefined"){module.exports={termo:termo,carga:carga,mensagens:mensagens};}
+})();
+</script>
+
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#c43a70" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/terapia-de-casal/" style="--c:#2b55a6;--t:#ffffff;--f:#f0c27a"><b style="font-family:l-ale8">Couples therapy</b><span>When to go, how it works, what it costs in Brazil and everyday practices.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M44 10A40 40 0 0 0 44 90z"/><path class="b" d="M56 10A40 40 0 0 1 56 90z"/><path class="c" d="M44 40H56M44 60H56" stroke-width="5"/></svg></a><a class="l" href="/en/biblioteca/desfralde/" style="--c:#ffd146;--t:#1d1a15;--f:#2a3fc4"><b style="font-family:l-bal28">Goodbye, diapers</b><span>Potty training in ten steps: the child&#x27;s signs, accidents and nighttime.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M66 40V20A9 9 0 0 1 84 20V40z"/><rect x="10" y="38" width="80" height="11" rx="5.5"/><path d="M18 52H82C81 68 74 78 66 82V92H34V82C26 78 19 68 18 52z"/></svg></a><a class="l" href="/en/biblioteca/tchau-chupeta/" style="--c:#ffb59c;--t:#2a1b24;--f:#d8402a"><b style="font-family:l-sni8">Bye-bye, pacifier</b><span>How to phase it out, with kindness, and ideas for the goodbye day.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="d" cx="50" cy="77" r="16" stroke-width="7"/><path class="b" d="M39 40V18A11 11 0 0 1 61 18V40z"/><path d="M14 38C26 34 38 40 50 40S74 34 86 38C94 42 94 56 86 60C74 64 62 60 50 60S26 64 14 60C6 56 6 42 14 38z"/></svg></a><p><a href="/en/biblioteca/#familia">Family and bonds</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=083b48c3"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
