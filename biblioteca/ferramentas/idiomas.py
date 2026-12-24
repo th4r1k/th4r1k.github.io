@@ -12,7 +12,7 @@ from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; BIB = AQUI.parent
 DENTRO = {'a', 'b', 'strong', 'em', 'i', 'small', 'span', 'sup', 'sub', 'code', 'br', 'mark', 'abbr', 'time', 'kbd', 'q', 'cite', 'u', 's', 'wbr', 'var', 'dfn', 'samp', 'del', 'ins'}
-ATRIB = re.compile(r'(\s(?:aria-label|aria-valuetext|aria-roledescription|alt|title|placeholder|data-txt|data-anota)=)("[^"]*"|\'[^\']*\')')
+ATRIB = re.compile(r'(\s(?:aria-label|aria-valuetext|aria-roledescription|alt|title|placeholder|data-txt|data-anota|data-l|data-rotulo|data-label)=)("[^"]*"|\'[^\']*\')')
 CORTE = re.compile(r'(<!--.*?-->|<style\b.*?</style>|<script\b.*?</script>|<template\b.*?</template>|<[^>]+>)', re.S | re.I); LETRA = re.compile(r'[^\W\d_]')
 BLOCOS = re.compile(r'<!--(cabeca|topo|fim)-->.*?<!--/\1-->\n?', re.S); JS = re.compile(r"'(?:[^'\\\n]|\\.)*'|\"(?:[^\"\\\n]|\\.)*\"|`(?:[^`\\]|\\.)*`")
 chave = lambda t: re.sub(r'\s+', ' ', t).strip()
