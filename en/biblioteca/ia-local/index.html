@@ -1059,13 +1059,18 @@ docker run --gpus all -p 127.0.0.1:8080:8080 -v ~/models:/models \
 
   <h4>Recipes</h4>
   <p class="code-label">24 GB GPU, dense model, instruct mode (no thinking)</p>
-<pre><code>llama serve -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M \ -c 32768 -fa on -ctk q8_0 -ctv q8_0 --jinja \ --temp 0.7 --top-p 0.8 --top-k 20 --presence-penalty 1.5 \ --chat-template-kwargs '{"enable_thinking": false}'</code></pre>
+<pre><code>llama serve -hf unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_M \
+  -c 32768 -fa on -ctk q8_0 -ctv q8_0 --jinja \
+  --temp 0.7 --top-p 0.8 --top-k 20 --presence-penalty 1.5 \
+  --chat-template-kwargs '{"enable_thinking": false}'</code></pre>
   <p class="code-label">Large MoE with little VRAM (e.g. 8 GB of VRAM + 32 GB of RAM)</p>
 <pre><code>llama serve -hf unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q4_K_XL \
   -c 16384 --n-cpu-moe 28 --jinja
 <span class="c"># lower 28 as long as it fits in VRAM; the fewer experts on the CPU, the faster</span></code></pre>
   <p class="code-label">MTP (built-in speculative decoding)</p>
-<pre><code>llama serve -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL \ -ngl 99 -c 8192 -fa on -np 1 \ --spec-type draft-mtp --spec-draft-n-max 2</code></pre>
+<pre><code>llama serve -hf unsloth/Qwen3.6-35B-A3B-MTP-GGUF:UD-Q4_K_XL \
+  -ngl 99 -c 8192 -fa on -np 1 \
+  --spec-type draft-mtp --spec-draft-n-max 2</code></pre>
   <p class="code-label">Several models on a single server (router mode)</p>
 <pre><code>llama serve --models-dir ~/models --models-max 2 --port 8080
 <span class="c"># the client chooses through the "model" field; GET /models lists what is in the folder</span></code></pre>
@@ -1121,7 +1126,10 @@ docker run --gpus all --ipc=host -p 127.0.0.1:8000:8000 \
     </tbody>
   </table>
   </div>
-<pre><code><span class="c"># SGLang</span> pip install sglang python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B \ --host 127.0.0.1 --port 30000</code></pre>
+<pre><code><span class="c"># SGLang</span>
+pip install sglang
+python3 -m sglang.launch_server --model-path Qwen/Qwen3.8-27B \
+  --host 127.0.0.1 --port 30000</code></pre>
 
   <!-- ---------- MLX ---------- -->
   <h3 id="mlx">Mac: MLX</h3>
@@ -1283,7 +1291,19 @@ docker run -d -p 127.0.0.1:3000:8080 \
     <li><strong>Codex</strong> (<code>ollama launch codex</code>), <strong>Pi</strong> (integrates with llama.cpp's router mode), <strong>Hermes Agent</strong> (Nous Research) and <strong>OpenClaw</strong> (personal assistant, <code>ollama launch openclaw</code>).</li>
     <li>In the editor: Continue (VS Code and JetBrains), Cline, Roo Code, Kilo Code. In the terminal: Aider.</li>
   </ul>
-<pre><code>{ "$schema": "https://opencode.ai/config.json", "provider": { "llama-cpp": { "npm": "@ai-sdk/openai-compatible", "name": "llama.cpp (local)", "options": { "baseURL": "http://127.0.0.1:8080/v1" }, "models": { "qwen3.6-35b-a3b": { "name": "Qwen3.6 35B A3B" } } } } }</code></pre>
+<pre><code>{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "llama-cpp": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "llama.cpp (local)",
+      "options": { "baseURL": "http://127.0.0.1:8080/v1" },
+      "models": {
+        "qwen3.6-35b-a3b": { "name": "Qwen3.6 35B A3B" }
+      }
+    }
+  }
+}</code></pre>
   <p class="small">The name in <code>models</code> must match what the server exposes; in llama.cpp, set it with <code>--alias qwen3.6-35b-a3b</code>.</p>
 
   <div class="callout">
