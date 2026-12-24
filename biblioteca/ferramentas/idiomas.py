@@ -116,7 +116,7 @@ def traduz(p, M, falta=None):
             elif falta is not None: falta.append(a)
     def f(t, k):
         q = chave(t)
-        if q in M: return M[q]
+        if q in M: return t if chave(M[q]) == q else M[q]      # igual nas duas línguas: fica como está, com as quebras de linha
         if falta is not None and k != 'talvez' and (k != 'js' or re.search('[À-ÿ]', q)): falta.append(q)
         return t
     return _passa(p, f)
