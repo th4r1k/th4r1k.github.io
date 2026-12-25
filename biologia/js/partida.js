@@ -6,6 +6,7 @@ $('#b-ajustes').onclick = () => ajustes();
 $('#b-codigo').onclick = () => { const c = abreFolha('Código genético', ''); montaCodigo(c); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-prof]'); if (b) professor.abre(b.dataset.prof); const a = e.target.closest('#folha a[href^="#"]'); if (a) fechaFolha(); });
 { const T0 = $('#topo'), f = () => T0.classList.toggle('rolou', scrollY > 6); addEventListener('scroll', f, {passive: true}); f(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-lingua]'); if (a) a.href = a.getAttribute('href').split('#')[0] + location.hash; }, true);
 nuvem.liga();
 /* Quando a página recarrega (saiu uma versão nova, ou o celular a descartou enquanto estava em segundo plano), voltam os campos
    preenchidos, a posição dos controles e a altura da leitura. Nos exercícios sorteados não: a questão já seria outra.

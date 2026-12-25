@@ -26,7 +26,7 @@ export const EN = {
   poker: ['Poker for champions', 'Poker', 'Train against five opponents and see the grade of each decision. No money involved.'],
   biblioteca: ['Library', 'Library', '53 books to read and look things up, from art to computing, with search by topic.'],
 };
-export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'calistenia', 'xadrez'], SO_PT = ' In Portuguese for now.';
+export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'biologia', 'calistenia', 'xadrez'], SO_PT = ' In Portuguese for now.';
 /** o app no idioma da página */
 export const no = (a, l) => l !== 'en' ? a : { ...a, nome: EN[a.id][0], curto: EN[a.id][1], txt: EN[a.id][2] + (TRADUZIDOS.includes(a.id) ? '' : SO_PT), url: (TRADUZIDOS.includes(a.id) ? '/en' : '') + a.url };
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus

@@ -4,7 +4,7 @@
 
 Refaz <língua>/<app>/ com index.html, js/, livro/ e dados/; o resto (css, letras, KaTeX, ícones) vem da pasta do original.
 idiomas/<língua>/<app>.json tem "trechos" (texto), "texto" (o que vai em \\text{} nas fórmulas), "formulas" (pares trocados
-dentro das fórmulas, com expressão regular, por capítulo ou em "*") e "depois" (pedaços do código, já com os trechos trocados).
+dentro das fórmulas, com expressão regular, por capítulo ou em "*") e "depois" (pedaços do código, já com os trechos trocados); "fim" troca pedaços do resultado pronto.
 O que falta traduzir sai em português e é contado no fim."""
 import hashlib, html, json, re, subprocess, sys
 from pathlib import Path
@@ -83,10 +83,22 @@ def guarda(O, S, l, nome):
     (S / 'sw.js').write_text(w, encoding='utf8')
 
 
+def _nome(x):
+    import unicodedata as u
+    return ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<td[^>]*>(.*?)</td>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
+
+
 def glossario(p):
     """Verbetes <li><strong>Nome</strong>: …</li> agrupados por letra em <h4>: refaz a ordem alfabética na outra língua."""
     import unicodedata as u
     if '<li><strong>' not in p:   # glossário em tabela: ordena as linhas pela primeira célula
+        if p.count('<tbody>') > 1:   # uma tabela por faixa de letras (A to B, C…): cada linha vai para a faixa da sua letra
+            L = sorted((x for t in re.findall(r'<tbody>(.*?)</tbody>', p, re.S)[1 if 'id="como-usar"' in p else 0:] for x in re.findall(r'<tr>.*?</tr>', t, re.S)), key=lambda x: _nome(x))
+            def faixa(m):
+                k = re.search(r'<span class="t">([A-Z])(?: to ([A-Z]))?</span>', m[0])
+                if not k: return m[0]
+                a, b = k[1].lower(), (k[2] or k[1]).lower(); return re.sub(r'(<tbody>).*?(</tbody>)', lambda t: t[1] + ''.join(x for x in L if a <= _nome(x)[0] <= b) + t[2], m[0], count=1, flags=re.S)
+            return re.sub(r'<section .*?</section>', faixa, p, flags=re.S)
         i, f = p.index('<tbody>') + 7, p.index('</tbody>'); nome = lambda x: ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<td[^>]*>(.*?)</td>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
         return p[:i] + ''.join(sorted(re.findall(r'<tr>.*?</tr>', p[i:f], re.S), key=nome)) + p[f:]
     chave = lambda x: ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<strong>(.*?)</strong>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
@@ -143,6 +155,11 @@ def compendio(l, nome):
         for i, t in sorted(partes(p) if T2 else [], reverse=True):
             if t in T2: usadas.add((f.name, t)); p = p[:i + (p[i] in '\'"' and p[i + 1:].startswith(t))] + T2[t] + p[i + (p[i] in '\'"' and p[i + 1:].startswith(t)) + len(t):]
         for t in T2: (f.name, t) in usadas or print(f'   {f.name}: pedaço sem uso', t[:60])
+        for a, b in D.get('fim', {}).get(f.name, []):   # acertos no texto já pronto (ordem das palavras, plurais)
+            if a not in p: print(f'   {f.name}: fim, não achei', a[:80])
+            p = p.replace(a, b)
+        for a, b in D.get('fim_re', {}).get(f.name, []):
+            p, n = re.subn(a, b, p); n or print(f'   {f.name}: fim_re, não achei', a[:80])
         if f.name == 'index.html': p = p.replace('<html lang="pt-BR">', f'<html lang="{l}">'); p = re.sub(r'((?:href|src)=")(?=(?:css|katex|fontes|icones|abertura|img)/)', rf'\1/{nome}/', p)
         d = S / f.relative_to(O); d.parent.mkdir(parents=True, exist_ok=True); d.write_text(p, encoding='utf8')
         n = sum(map(precisa, fl)); falta.update({f.name: n} if n else {})
