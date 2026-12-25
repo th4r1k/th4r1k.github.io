@@ -160,6 +160,7 @@ def compendio(l, nome):
             p = p.replace(a, b)
         for a, b in D.get('fim_re', {}).get(f.name, []):
             p, n = re.subn(a, b, p); n or print(f'   {f.name}: fim_re, não achei', a[:80])
+        if not js and l == 'en': p = re.sub(r'(?<=>)((?:≈ )?[−-]?\d[\d.,]*) a ([−-]?\d)', r'\1 to \2', p)   # faixas de números sozinhas numa célula
         if f.name == 'index.html': p = p.replace('<html lang="pt-BR">', f'<html lang="{l}">'); p = re.sub(r'((?:href|src)=")(?=(?:css|katex|fontes|icones|abertura|img)/)', rf'\1/{nome}/', p)
         d = S / f.relative_to(O); d.parent.mkdir(parents=True, exist_ok=True); d.write_text(p, encoding='utf8')
         n = sum(map(precisa, fl)); falta.update({f.name: n} if n else {})
