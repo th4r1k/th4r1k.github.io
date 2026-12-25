@@ -17,7 +17,7 @@ AC['livros'].sort(key=lambda x: list(E).index(x['estante'])); L = AC['livros']; 
 # ---------------------------------------------------------------- idiomas: nomes de livros e estantes em idiomas/<língua>.json, textos em idiomas/<língua>/
 PT = dict(lang='pt-BR', og='pt_BR', raiz='', bib='Biblioteca', busca='Procurar na biblioteca', mesma='Na mesma estante', mais='Mais livros', todas='Todas as estantes', erro='Achou um erro? Avise', procura='Procurar um assunto', procura2='Procurar um assunto na biblioteca', limpa='Limpar a busca', est='Estantes', abre='Abrir a biblioteca',
     resumo='{n} livros para ler e consultar, em oito estantes, com busca por assunto.', leitura='', so='', outro=('en', 'English', 'EN'), nome=lambda x: (x['nome'], x['txt'], x['busca']), estante=lambda e: (e['curto'], e['nome']), tem=lambda i: True)
-_en = json.loads((AQUI / 'idiomas/en.json').read_text(encoding='utf8')); PRONTOS = {'en': {f.stem for f in (AQUI / 'idiomas/en').glob('[!_]*.json')}}
+_en = json.loads((AQUI / 'idiomas/en.json').read_text(encoding='utf8')); PRONTOS = {'en': {f.stem for f in (AQUI / 'idiomas/en').glob('[!_]*.json') if '.' not in f.stem}}
 EN = dict(lang='en', og='en_US', raiz='/en', bib='Library', busca='Search the library', mesma='On the same shelf', mais='More books', todas='All shelves', erro='Found an error? Tell us', procura='Search for a topic', procura2='Search for a topic in the library', limpa='Clear the search', est='Shelves', abre='Open the library',
     resumo='{n} books to read and look things up, on eight shelves. ' + str(len(PRONTOS['en'])) + ' in English so far; the others open in Portuguese.', leitura=' read', so=', in Portuguese', outro=('pt', 'Português', 'PT'), nome=lambda x: _en['livros'][x['id']], estante=lambda e: _en['estantes'][e['id']], tem=lambda i: i in PRONTOS['en'])
 end = lambda i, S: f"{S['raiz'] if S['tem'](i) else ''}/biblioteca/{i}/"
@@ -64,6 +64,9 @@ def livro(k, x, S=PT, base=None):
     if pt: p = fontes.troca(p); p = p.replace('https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js', '../fontes/highlight-11.9.0.min.js'); p = texto.ancoras(pecas.poe(p, i_, bloco))
     else:
         falta = []; p = idiomas.fora(idiomas.traduz(p, idiomas.mapa(S['lang'], i_), falta), i_); p = re.sub(r'<html[^>]*>', f'<html lang="{S["lang"]}">', p, count=1)
+        for js in re.findall(rf'src="/biblioteca/{i_}/([\w-]+)\.js"', p):      # .js com textos: a tradução ganha arquivo próprio
+            if (m_ := AQUI / 'idiomas' / S['lang'] / f'{i_}.{js}.json').exists():
+                t_ = idiomas.codigo((BIB / i_ / f'{js}.js').read_text(encoding='utf8'), json.loads(m_.read_text(encoding='utf8'))); d = CASA_EN / i_; d.mkdir(parents=True, exist_ok=True); (d / f'{js}.js').write_text(t_, encoding='utf8'); p = p.replace(f'src="/biblioteca/{i_}/{js}.js"', f'src="{js}.js?v={hashlib.sha256(t_.encode()).hexdigest()[:8]}"')
         if (erro := idiomas.confere(p)): raise SystemExit(f'{S["lang"]}/{i_}: script quebrado\n{erro}')
         if falta: print(f'   {S["lang"]}/{i_}: {len(falta)} trechos sem tradução, como “{falta[0][:70]}”')
     tem_pecas = 'class="pc' in p or 'class="ex"><span class="rot"' in p

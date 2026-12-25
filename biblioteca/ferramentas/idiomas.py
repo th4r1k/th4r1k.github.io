@@ -123,6 +123,17 @@ def traduz(p, M, falta=None):
     return _passa(p, f)
 
 
+def codigo(js, M):
+    """arquivo .js de um livro com textos dentro. Mapa em idiomas/<língua>/<livro>.<arquivo>.json; as chaves “cru:...” valem para pedaços do código"""
+    falta = [a[4:] for a in M if a.startswith('cru:') and a[4:] not in js]
+    for a, b in M.items():
+        if a.startswith('cru:'): js = js.replace(a[4:], b)
+    if falta: print(f'   {len(falta)} pedaços de código não casaram, como “{falta[0][:70]}”')
+    def g(m):
+        a = m[0][0]; t = m[0][1:-1]; q = t.replace('\\' + a, a); return a + M[q].replace('\\', '\\\\').replace(a, '\\' + a) + a if q in M else m[0]
+    return JS.sub(g, js)
+
+
 def fora(p, ident):
     """a página muda de pasta: endereços relativos passam a apontar para o original"""
     def u(e):
