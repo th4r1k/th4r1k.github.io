@@ -13,10 +13,11 @@ LIVROS = [  # de baixo para cima: título, capa, lombada, cor da letra, fonte, c
     ('Calistenia', '#0f68b8', None, '#ffd23c', 'np', 1.28, 12.4, 11, 1.5, -7),
     ('Férias', '#ffcb22', None, '#1b2f7d', 'piazzolla-900', 1.35, 11.4, 10.4, 1.57, 4),
 ]
+EN = {'Matemática': 'Mathematics', 'Física': 'Physics', 'Química': 'Chemistry', 'Biologia': 'Biology', 'Biblioteca': 'Library', 'Japonês': 'Japanese', 'Xadrez': 'Chess', 'Calistenia': 'Calisthenics', 'Férias': 'Holidays'}      # os títulos no farol de /en/ (farol_en.py)
 FIXO = {'Química': (.12, -.08), 'Biologia': (-.16, .05), 'Biblioteca': (-.1, .02)}      # os livros que chegaram depois não mudam o sorteio dos outros
 
 
-def faz():
+def faz(nomes={}):
     il = Ilha('farol'); m = il.m(); v = il.m('pecas', 'vert'); l = il.m('luzes', 'vert')
     rn = np.random.default_rng(4)
     # ------------------------------------------------ pedras de papel amassado
@@ -36,7 +37,7 @@ def faz():
     tops = []
     for t, capa, lomb, ct, fo, corpo, w, d, h, g in LIVROS:
         dx, dy = FIXO.get(t) or (rn.uniform(-.35, .35), rn.uniform(-.2, .2))
-        livro(il, m, w, d, h, capa, t, fo, corpo, ct, desl(dx, dy, z) @ rz(g), 2, cs=lomb); tops.append((z + h, w, d, g, h, dx, dy)); z += h
+        livro(il, m, w, d, h, capa, nomes.get(t, t), fo, corpo, ct, desl(dx, dy, z) @ rz(g), 2, cs=lomb); tops.append((z + h, w, d, g, h, dx, dy)); z += h
     topo = z
 
     def lombada(x, z_):

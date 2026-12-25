@@ -7,6 +7,8 @@ import { cu } from './ceu.js';
 import ANC from './ancoras.json';
 
 export const RASO = { x: -110, z: -498, w: 220, h: 554, W: 1024, H: 2048 };
+// em inglês, o farol tem os títulos dos livros em inglês
+const arq = id => id === 'farol' && document.documentElement.lang === 'en' ? 'farol_en' : id;
 export class Ilhas {
   constructor(cena, base) {
     this.cena = cena; this.base = base; this.dadosRaso = new Uint8Array(RASO.W * RASO.H); this.raso = new T.DataTexture(this.dadosRaso, RASO.W, RASO.H, T.RedFormat, T.UnsignedByteType); this.raso.minFilter = this.raso.magFilter = T.LinearFilter; this.raso.needsUpdate = true; this.rasoM = new T.Vector4(RASO.x, RASO.z, 1 / RASO.w, 1 / RASO.h);
@@ -26,7 +28,7 @@ export class Ilhas {
   }
   async carrega(id) {
     const i = this.por[id]; if (i.vindo) return i.vindo; return i.vindo = (async () => {
-      const [m, L, S] = await Promise.all([abre(id, this.base), imagem(`${this.base}${id}-lp.webp`), imagem(`${this.base}${id}-sp.webp`)]); i.meta = m; i.giro = m.giro * Math.PI / 180; i.uL = { value: L }; i.uS = { value: S };
+      const [m, L, S] = await Promise.all([abre(arq(id), this.base), imagem(`${this.base}${arq(id)}-lp.webp`), imagem(`${this.base}${arq(id)}-sp.webp`)]); i.meta = m; i.giro = m.giro * Math.PI / 180; i.uL = { value: L }; i.uS = { value: S };
       const uni = { uPal: { value: m.texPal }, uCentro: { value: new T.Vector3(...m.centro) }, uEsc: { value: m.escala }, uFat: { value: new T.Vector2(m.fL, m.fS) }, uNasce: i.nasce, uL: i.uL, uS: i.uS };
       if (m.partes.length) { i.partes = new Partes(m.partes); uni.uPartes = { value: i.partes.tex }; i.anima = VIDA[id]?.(i.partes, m) }
       for (const g of m.grupos) { const geo = geometria(g, g.nome === 'mapa'); geo.boundingSphere = new T.Sphere(new T.Vector3(...m.centro), m.escala * 1.25); const o = new T.Mesh(geo, material(g.nome === 'mapa' ? { MAPA: 1 } : g.nome === 'vivo' ? { PARTES: 1 } : {}, uni)); o.userData = { nt: g.nt * 3, nt1: g.nt1 * 3 }; o.matrixAutoUpdate = true; i.malhas.push(o); i.g.add(o) }
@@ -34,7 +36,7 @@ export class Ilhas {
     })();
   }
   async afina(i) { // troca pelos mapas de luz em resolução cheia
-    if (i.fina || !i.pronta) return; i.fina = 1; try { const [L, S] = await Promise.all([imagem(`${this.base}${i.id}-l.webp`, 8), imagem(`${this.base}${i.id}-s.webp`, 8)]); i.ant = [i.uL.value, i.uS.value]; i.uL.value = L; i.uS.value = S; i.fina = 2 } catch { i.fina = 0 }
+    if (i.fina || !i.pronta) return; i.fina = 1; try { const [L, S] = await Promise.all([imagem(`${this.base}${arq(i.id)}-l.webp`, 8), imagem(`${this.base}${arq(i.id)}-s.webp`, 8)]); i.ant = [i.uL.value, i.uS.value]; i.uL.value = L; i.uS.value = S; i.fina = 2 } catch { i.fina = 0 }
   }
   engrossa(i) { if (i.fina !== 2) return; const [a, b] = [i.uL.value, i.uS.value]; i.uL.value = i.ant[0]; i.uS.value = i.ant[1]; a.dispose(); b.dispose(); i.fina = 0 }
   detalhe(cam, reflexo) { for (const i of this.l) { if (!i.pronta) continue; const d = Math.hypot(cam.position.x - i.px, cam.position.z - i.pz), longe = reflexo || d > 150; for (const o of i.malhas) o.geometry.setDrawRange(0, longe ? o.userData.nt1 : o.userData.nt) } }

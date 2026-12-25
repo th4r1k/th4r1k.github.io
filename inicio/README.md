@@ -21,7 +21,7 @@ Endereços que abrem num lugar certo: `/#fisica` (ou o nome de qualquer ilha), `
 - Nomes, frases e cores dos apps, e o e-mail: `fonte/web/src/dados.js`. O QR code do Pix sai desse mesmo e-mail.
 - Abertura, contato e Pix da lista: `fonte/web/pagina.html`.
 - Cartão do farol e avisos: `fonte/web/src/tela.js`.
-- Inglês (`/en/`): `fonte/web/en.js` traduz a página; os apps têm nome e frase em `EN`, em `dados.js`; quando um app ganhar versão em inglês, entre em `TRADUZIDOS`.
+- Inglês (`/en/`): `fonte/web/en.js` traduz a página; os títulos dos livros do farol estão em `EN`, em `fonte/arte/farol.py`, e `farol_en` é o farol com eles (assado e exportado como uma ilha); os apps têm nome e frase em `EN`, em `dados.js`; quando um app ganhar versão em inglês, entre em `TRADUZIDOS`.
 - Livros e estantes da Biblioteca: `../biblioteca/acervo.json`. Rode antes `python3 biblioteca/ferramentas/monta.py`, que escreve o trecho da lista (detalhes em [../biblioteca/README.md](../biblioteca/README.md)).
 
 Depois, monte de novo:
@@ -49,6 +49,6 @@ cd ../web && node empacota.mjs xadrez && node monta.mjs
 
 Para uma ilha nova, crie `fonte/arte/nome.py` com uma função `faz()` como as outras e acrescente o app em `dados.js`, em `APPS` e em `ILHAS`. O que se mexe na ilha fica em `fonte/web/src/vida.js`.
 
-Cada app também é um livro na pilha do farol (`LIVROS`, em `fonte/arte/farol.py`). Livro novo pede luz nova para o farol, e `python3 fonte/web/capa.py` refaz a imagem de compartilhar. A biblioteca lê os títulos e as cores da prateleira em `biblioteca/acervo.json`. A biologia usa `fonte/arte/pranchas.json`, que `fonte/arte/pranchas.py` recorta das pranchas do app (`biologia/img/pr/`).
+Cada app também é um livro na pilha do farol (`LIVROS`, em `fonte/arte/farol.py`). Livro novo pede luz nova para o farol, o de português (`farol`) e o de inglês (`farol_en`), e `python3 fonte/web/capa.py` refaz a imagem de compartilhar. A biblioteca lê os títulos e as cores da prateleira em `biblioteca/acervo.json`. A biologia usa `fonte/arte/pranchas.json`, que `fonte/arte/pranchas.py` recorta das pranchas do app (`biologia/img/pr/`).
 
 `fonte/arte/estrelas.py` e `fonte/arte/letras.py` geram o céu e as fontes. `fonte/nuvem/nuvem.c` desenha as nuvens.
