@@ -15,7 +15,7 @@ export const APPS = [
 ];
 // Os mesmos apps em inglês: nome, nome curto e frase. Os que ainda não foram traduzidos por dentro avisam no fim da frase (SO_PT)
 export const EN = {
-  ferias: ['Holidays at two and a half', 'Holidays', '84 games and a six-week plan for the holidays with a small child.'],
+  ferias: ['Holidays at two and a half', 'Holidays', '84 activities and a six-week plan for the holidays with a small child.'],
   calistenia: ['Calisthenics from scratch', 'Calisthenics', 'Guided training at your level, using only your body weight, with animated exercises.'],
   matematica: ['Mathematics Compendium', 'Mathematics', 'Proofs that move, exercises solved step by step and a 42-chapter book.'],
   fisica: ['Physics Compendium', 'Physics', '40 experiments to play with, solved exercises and a 51-chapter book.'],
@@ -26,7 +26,7 @@ export const EN = {
   poker: ['Poker for champions', 'Poker', 'Train against five opponents and see the grade of each decision. No money involved.'],
   biblioteca: ['Library', 'Library', '53 books to read and look things up, from art to computing, with search by topic.'],
 };
-export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'biologia', 'calistenia', 'xadrez'], SO_PT = ' In Portuguese for now.';
+export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'biologia', 'calistenia', 'xadrez', 'ferias'], SO_PT = ' In Portuguese for now.';
 /** o app no idioma da página */
 export const no = (a, l) => l !== 'en' ? a : { ...a, nome: EN[a.id][0], curto: EN[a.id][1], txt: EN[a.id][2] + (TRADUZIDOS.includes(a.id) ? '' : SO_PT), url: (TRADUZIDOS.includes(a.id) ? '/en' : '') + a.url };
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus

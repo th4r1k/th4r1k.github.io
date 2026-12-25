@@ -128,7 +128,7 @@ Free courses, games, training apps and books, made to spread and share knowledge
 | **[Chess](https://th4r1k.github.io/en/xadrez/)** | Opponents at several levels, tactics puzzles, endgames, openings and analysis of your games |
 | **[Poker](https://th4r1k.github.io/poker/)** | Practice against five opponents, with a grade for every decision and no money involved |
 | **[Calisthenics](https://th4r1k.github.io/en/calistenia/)** | Guided bodyweight training at your level, with animated exercises |
-| **[Holidays](https://th4r1k.github.io/ferias/)** | 84 activities and a six-week plan for holidays with a small child |
+| **[Holidays](https://th4r1k.github.io/en/ferias/)** | 84 activities and a six-week plan for holidays with a small child |
 
 ### Read and look things up
 
