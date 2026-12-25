@@ -12,7 +12,7 @@ Endereços que abrem num lugar certo: `/#fisica` (ou o nome de qualquer ilha), `
 - `app.js`: o código montado, já com o three.js dentro.
 - `mundo/`: as ilhas. Em `.bin`, a forma. Em `.webp`, a luz: `-l` das lâmpadas, `-s` do céu; `-lp` e `-sp` são as versões leves, usadas de longe.
 - `ceu/`: estrelas de verdade (catálogo XHIP), Via Láctea e nuvens.
-- `fontes/`, ícones, `capa.jpg` (imagem que aparece ao compartilhar o link) e `fundo.jpg` (fundo de quem não tem 3D).
+- `fontes/`, ícones, `capa.jpg` (imagem que aparece ao compartilhar o link) e `fundo.jpg` (fundo de quem não tem 3D). `capa-en.jpg` e `fundo-en.jpg` são as da página em inglês.
 - `LICENCAS.txt`: o que é de outras pessoas e com qual licença.
 - `fonte/`: tudo que gera o resto.
 
