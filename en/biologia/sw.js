@@ -204,7 +204,7 @@ const ARQUIVOS = {
  "js/hoje.js": "bd0054432437",
  "js/lab-celula.js": "dbd6e95b6755",
  "js/lab-corpo.js": "abe7b420303e",
- "js/lab-eco.js": "7f2307c62ac8",
+ "js/lab-eco.js": "a162523106b9",
  "js/lab-evolui.js": "eb4cfd51f3de",
  "js/lab-gene.js": "1633332a5cb0",
  "js/lab-seres.js": "cf0eb41ba831",
