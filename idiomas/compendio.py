@@ -26,12 +26,26 @@ def formula(x, D, cap):
 
 NUM = re.compile(r'(>[\s(≈~<]*[−+\-±]?)(\d{1,3}(?:\.\d{3})+(?:,\d+)?|\d+,\d+(?:e[+−-]?\d+)?)(?=[\s)…%°]*<)')
 numero = lambda m: m[1] + m[2].translate(str.maketrans('.,', ',.'))
+def celulas(p, o):
+    """Textos iguais aos do original que têm número à brasileira (células como 88,0 d ou 1 084,6): vírgula vira ponto, milhar ganha vírgula."""
+    limpa = lambda x: re.split(r'<[^>]*>', FORM.sub('<>', x))
+    PT = {t for t in limpa(o) if re.search(r'\d,\d|\d[\u00a0\u202f\u2009 ]\d{3}(?!\d)|\d\.\d{3}(?!\d)', t) and not re.search(r'[A-Za-zà-ÿ]{4}', t)}
+    def troca(t):
+        if t not in PT: return t
+        t = re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))', '\x00', t); t = re.sub(r'(?<=\d),(?=\d)', '\x04', t); t = t.replace('\x00', '\x05')
+        return re.sub(r'(?<![\d\x04\x05])(\d{1,3})[\u00a0\u202f\u2009 ](\d{3})(?!\d)', '\\1\x05\\2', t)   # \x04 e \x05: ponto e vírgula já resolvidos
+    F = []; p = FORM.sub(lambda m: F.append(m[0]) or f'<\x01{len(F) - 1}>', p); p = re.sub(r'(?<=>)[^<>]+(?=<)', lambda m: troca(m[0]), p)
+    return re.sub('<\x01(\\d+)>', lambda m: F[int(m[1])], p)
+
+
 precisa = lambda x: bool(re.search(r'[A-Za-zÀ-ÿ]{2}', re.sub(r'<[^>]*>', '', FORM.sub(' ', x)))) and not re.search(r'\\[a-zA-Z]', FORM.sub(' ', x))
 
 
 def busca(S):
     """dados/busca.json: cada seção do livro com o texto corrido e os nomes dos quadros; as fórmulas viram texto simples."""
-    js = (S / 'js/livro.js').read_text(encoding='utf8'); plano = js[js.index('/*PLANO*/'):js.index('/*/PLANO*/')]; L = []; F = []
+    js = (S / 'js/livro.js').read_text(encoding='utf8')
+    if '/*PLANO*/' not in js: return busca2(S)
+    plano = js[js.index('/*PLANO*/'):js.index('/*/PLANO*/')]; L = []; F = []
     for f in sorted((S / 'livro').glob('*.html')):
         for m in re.finditer(r'<h3 class="st" id="([^"]+)">(?:<span class="n">.*?</span>)?<span>(.*?)</span></h3>(.*?)(?=<h3 class="st"|\Z)', f.read_text(encoding='utf8'), re.S):
             def texto(x):
@@ -44,6 +58,20 @@ def busca(S):
     (S / 'dados').mkdir(exist_ok=True); (S / 'dados/busca.json').write_text(json.dumps(L, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 
 
+def busca2(S):
+    """O mesmo para os livros que não levam as fórmulas à busca: [âncora, título, capítulo, texto]."""
+    I_ = json.loads(re.search(r'id="indice">(.*?)</script>', (S / 'index.html').read_text(encoding='utf8'), re.S)[1]); L = []
+    def texto(x):
+        x = FORM.sub(' ', x); x = re.sub(r'<(svg|figure|button)\b.*?</\1>', ' ', x, flags=re.S)
+        return ' '.join(html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'</(?:p|td|th|li|div|h\d|tr|dt|dd|caption|figcaption)>|<br>', ' ', x))).split())
+    for c in [c for p in I_ for c in p['c']]:
+        h = (S / 'livro' / f"{c['n']:02d}.html").read_text(encoding='utf8'); i = h.find('<section id="'); t = {k[0]: k[1] for k in c['s']}
+        L.append([f"c{c['n']}", c['t'], c['n'], texto(h[:i])])
+        for m in re.finditer(r'<section id="([^"]+)"[^>]*>\s*<h2.*?</h2>(.*?)</section>', h, re.S): L.append([m[1], t.get(m[1], ''), c['n'], texto(m[2])])
+    v = RAIZ / S.name / 'dados/busca.json'; v = {x[0] for x in json.loads(v.read_text(encoding='utf8'))} if v.exists() else None; L = [x for x in L if v is None or x[0] in v]   # as mesmas seções do original
+    (S / 'dados').mkdir(exist_ok=True); (S / 'dados/busca.json').write_text(json.dumps(L, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+
+
 def guarda(O, S, l, nome):
     """sw.js: os arquivos desta língua com a sua impressão digital; os comuns saem da pasta do original."""
     w = (O / 'sw.js').read_text(encoding='utf8'); A = json.loads(re.search(r'const ARQUIVOS = (\{.*?\});', w, re.S)[1])
@@ -53,6 +81,16 @@ def guarda(O, S, l, nome):
                  ("const a = u.slice(BASE.length) || 'index.html';", "const a = u.startsWith(BASE) ? u.slice(BASE.length) || 'index.html' : u.startsWith(self.location.origin) ? u.slice(self.location.origin.length) : '';")]:
         assert a in w, a; w = w.replace(a, b)
     (S / 'sw.js').write_text(w, encoding='utf8')
+
+
+def glossario(p):
+    """Verbetes <li><strong>Nome</strong>: …</li> agrupados por letra em <h4>: refaz a ordem alfabética na outra língua."""
+    import unicodedata as u
+    chave = lambda x: ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<strong>(.*?)</strong>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
+    L = sorted(re.findall(r'<li><strong>.*?</li>', p, re.S), key=chave); G = {}
+    for x in L: G.setdefault(chave(x)[0].upper(), []).append(x)
+    i, f = p.index('<h4>'), p.rindex('</ul>') + 5
+    return p[:i] + '\n'.join(f'<h4>{k}</h4>\n<ul>\n' + '\n'.join(v) + '\n</ul>' for k, v in sorted(G.items())) + p[f:]
 
 
 def partes(p):
@@ -89,19 +127,20 @@ def compendio(l, nome):
         if js:
             for a, b in D.get('js', []): p = p.replace(a, b)
             for a, b in D.get('js_re', []): p = re.sub(a, b, p)
-        if js: p = re.sub(r'([\'"`])(?=(?:css|katex|fontes|icones|abertura)/)', rf'\1/{nome}/', p[8:-9])
-        else: p = FORM.sub(lambda m: m[1] + formula(m[3], D, f.stem) + m[4], NUM.sub(numero, p))
+        if js: p = re.sub(r'([\'"`])(?=(?:css|katex|fontes|icones|abertura|img)/|dados/(?!busca))', rf'\1/{nome}/', p[8:-9])
+        else: p = FORM.sub(lambda m: m[1] + formula(m[3], D, f.stem) + m[4], NUM.sub(numero, celulas(p, f.read_text(encoding='utf8')) if '/livro/' in f.as_posix() else p)).replace('\x04', '.').replace('\x05', ',')
         if js: p = re.sub(r'(\.\d+(?:\\\\,\d+)*)|(?<![\d.,}])(\d{1,3}(?:\\\\,\d{3})+)(?!\d)', lambda m: m[1] or m[2].replace('\\\\,', '{,}'), p)
         for a, b in D.get('depois', {}).get(f.name, []):
             if isinstance(a, list): p, n = re.subn(re.escape(a[1]) + r'\{.*?\};', lambda m: a[1] + b + ';', p, count=1); a = '' if n else a[1]; b = ''   # troca a tabela inteira
             if not a: continue
             if a not in p: print(f'   {f.name}: não achei', a[:80])
             p = p.replace(a, b)
+        if f.name in D.get('ordena', []): p = glossario(p)   # glossário na ordem alfabética desta língua
         T2 = D.get('partes', {}).get(f.name, {}) if js else {}
         for i, t in sorted(partes(p) if T2 else [], reverse=True):
             if t in T2: usadas.add((f.name, t)); p = p[:i + (p[i] in '\'"' and p[i + 1:].startswith(t))] + T2[t] + p[i + (p[i] in '\'"' and p[i + 1:].startswith(t)) + len(t):]
         for t in T2: (f.name, t) in usadas or print(f'   {f.name}: pedaço sem uso', t[:60])
-        if f.name == 'index.html': p = p.replace('<html lang="pt-BR">', f'<html lang="{l}">'); p = re.sub(r'((?:href|src)=")(?=(?:css|katex|fontes|icones|abertura)/)', rf'\1/{nome}/', p)
+        if f.name == 'index.html': p = p.replace('<html lang="pt-BR">', f'<html lang="{l}">'); p = re.sub(r'((?:href|src)=")(?=(?:css|katex|fontes|icones|abertura|img)/)', rf'\1/{nome}/', p)
         d = S / f.relative_to(O); d.parent.mkdir(parents=True, exist_ok=True); d.write_text(p, encoding='utf8')
         n = sum(map(precisa, fl)); falta.update({f.name: n} if n else {})
     # página: endereços, língua e o que vem do original
@@ -110,7 +149,7 @@ def compendio(l, nome):
         if a not in p: print('   index.html: não achei', a[:80])
         p = p.replace(a, b)
     p = p.replace('content="pt_BR"', 'content="en_US"').replace(f'property="og:url" content="{SITE}/{nome}/"', f'property="og:url" content="{SITE}/{l}/{nome}/"')
-    if 'macros' in D:      # nomes das funções nas fórmulas
+    if D.get('macros'):      # nomes das funções nas fórmulas
         p = re.sub(r'(id="macros">)(.*?)(</script>)', lambda m: m[1] + json.dumps(json.loads(m[2]) | D['macros'], ensure_ascii=False, separators=(',', ':')) + m[3], p, flags=re.S)
     f.write_text(p, encoding='utf8')
     m = json.loads((O / 'manifest.webmanifest').read_text(encoding='utf8')); m.update(D['manifesto']); m['lang'] = l; m['id'] = f'/{l}/{nome}/'

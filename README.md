@@ -8,7 +8,7 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 **Comece por aqui: [th4r1k.github.io](https://th4r1k.github.io/)**. Se preferir ir direto, [abra a lista](https://th4r1k.github.io/#lista).
 
-**Idiomas:** o site está se tornando multi-idioma. Em inglês já estão a [página principal](https://th4r1k.github.io/en/), a [biblioteca](https://th4r1k.github.io/en/biblioteca/), a [matemática](https://th4r1k.github.io/en/matematica/), a [calistenia](https://th4r1k.github.io/en/calistenia/) e o [xadrez](https://th4r1k.github.io/en/xadrez/). Os outros cursos e jogos estão a caminho.
+**Idiomas:** o site está se tornando multi-idioma. Em inglês já estão a [página principal](https://th4r1k.github.io/en/), a [biblioteca](https://th4r1k.github.io/en/biblioteca/), a [matemática](https://th4r1k.github.io/en/matematica/), a [física](https://th4r1k.github.io/en/fisica/), a [calistenia](https://th4r1k.github.io/en/calistenia/) e o [xadrez](https://th4r1k.github.io/en/xadrez/). Os outros cursos e jogos estão a caminho.
 
 ## O que tem aqui
 
@@ -107,7 +107,7 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 **Start here: [th4r1k.github.io](https://th4r1k.github.io/)**, or [go straight to the list](https://th4r1k.github.io/#lista).
 
-**Languages:** the site is becoming multilingual. The [home page](https://th4r1k.github.io/en/), the [library](https://th4r1k.github.io/en/biblioteca/), [mathematics](https://th4r1k.github.io/en/matematica/), [calisthenics](https://th4r1k.github.io/en/calistenia/) and [chess](https://th4r1k.github.io/en/xadrez/) are already in English. The other courses and games are on the way.
+**Languages:** the site is becoming multilingual. The [home page](https://th4r1k.github.io/en/), the [library](https://th4r1k.github.io/en/biblioteca/), [mathematics](https://th4r1k.github.io/en/matematica/), [physics](https://th4r1k.github.io/en/fisica/), [calisthenics](https://th4r1k.github.io/en/calistenia/) and [chess](https://th4r1k.github.io/en/xadrez/) are already in English. The other courses and games are on the way.
 
 ## What's inside
 
@@ -116,7 +116,7 @@ Free courses, games, training apps and books, made to spread and share knowledge
 | | |
 | --- | --- |
 | **[Mathematics](https://th4r1k.github.io/en/matematica/)** | 24 proofs that move, 43 labs, exercises solved step by step, a calculator and a 42-chapter book |
-| **[Physics](https://th4r1k.github.io/fisica/)** | 40 hands-on experiments, exercises, a calculator that understands units and a 51-chapter book |
+| **[Physics](https://th4r1k.github.io/en/fisica/)** | 40 hands-on experiments, exercises, a calculator that understands units and a 51-chapter book |
 | **[Chemistry](https://th4r1k.github.io/quimica/)** | 43 simulated experiments, the periodic table, 172 molecules in 3D, exercises and a 53-chapter book |
 | **[Biology](https://th4r1k.github.io/biologia/)** | 55 simulated experiments, a tree of life with 208 species, the cell and the human body in 3D, exercises and a 64-chapter book |
 | **[Japanese](https://th4r1k.github.io/japones/)** | From hiragana to N1: 46 stations, spaced repetition, handwriting and a dictionary with 2,136 kanji |
