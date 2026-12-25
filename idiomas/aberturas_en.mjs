@@ -1,0 +1,7 @@
+// Nomes das aberturas em inglês para o xadrez: os do lichess-org/chess-openings (CC0), postos nas mesmas posições de xadrez/dados/aberturas.csv
+// node idiomas/aberturas_en.mjs pasta-com-os-tsv
+import fs from 'fs'; import vm from 'vm'; import path from 'path'; import { fileURLToPath } from 'url';
+const R = path.dirname(path.dirname(fileURLToPath(import.meta.url))), Regras = vm.runInThisContext(fs.readFileSync(R + '/xadrez/fonte/src/js/regras.js', 'utf8') + ';Regras'), nomes = new Map(), pasta = process.argv[2];
+for (const f of fs.readdirSync(pasta).filter(f => f.endsWith('.tsv'))) for (const l of fs.readFileSync(pasta + '/' + f, 'utf8').split('\n').slice(1)) { const [eco, nome, pgn] = l.split('\t'); if (!pgn) continue; const p = new Regras.Pos(); for (const s of pgn.replace(/\d+\.+/g, ' ').trim().split(/\s+/)) p.joga(p.deSan(s)); nomes.set((p.h >>> 0).toString(36) + '.' + (p.l >>> 0).toString(36), [eco, nome]); }
+let n = 0, falta = []; const sai = fs.readFileSync(R + '/xadrez/dados/aberturas.csv', 'utf8').split('\n').map((l, i) => { const [k, v, eco, nome] = l.split(';'); if (!i || !nome) return l; const x = nomes.get(k); if (!x) { falta.push(l); return l; } n++; return [k, v, eco, x[1]].join(';'); });
+fs.mkdirSync(R + '/idiomas/en/xadrez-dados', { recursive: true }); fs.writeFileSync(R + '/idiomas/en/xadrez-dados/aberturas.csv', sai.join('\n')); console.log(n, 'nomes;', falta.length, 'sem par', falta.slice(0, 12));

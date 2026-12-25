@@ -14,7 +14,9 @@ python3 tools/monta.py       # junta src/ e letras/ em out/ (a versão que vai p
 python3 tools/monta_pwa.py   # gera ../index.html, ../manifest.webmanifest e ../sw.js
 ```
 
-A versão do `sw.js` é calculada pelo conteúdo dos arquivos. Depois do push, quem já tem o app instalado vê "Chegou uma versão nova" e escolhe a hora de atualizar.
+A versão do `sw.js` é calculada pelo conteúdo dos arquivos. A versão em inglês, em `/en/xadrez/`, sai do `index.html` pronto: na raiz do repositório, `python3 idiomas/apps.py xadrez`, com as traduções de `idiomas/en/xadrez.json`.
+
+Depois do push, quem já tem o app instalado vê "Chegou uma versão nova" e escolhe a hora de atualizar.
 
 ## O que é cada coisa
 
