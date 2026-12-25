@@ -1,0 +1,53 @@
+<div class="intro"><p>Lagrange (1788) and Hamilton (1833) rewrote mechanics in terms of energies and a variational principle. The formulation is equivalent to Newton’s, but it handles constraints and arbitrary coordinates naturally and is the gateway to quantum mechanics and field theory.</p></div>
+<section id="coordenadas-generalizadas-e-vinculos"><h2 class="st np"><span class="n">13.1</span><span class="t">Generalized coordinates and constraints</span></h2><p>A system with <span class="m">N</span> particles and <span class="m">k</span> holonomic constraints (equations of the type <span class="m">f(\mathbf{r}_{1},\ldots,t)=0</span>) has <span class="m">n=3N-k</span> <strong>degrees of freedom</strong>, described by generalized coordinates <span class="m">q_{1},\ldots,q_{n}</span> (angles, distances, whatever is convenient). The constraint forces (normal, tension in an ideal string) don’t appear in the final equations.</p></section>
+<section id="principio-de-hamilton-e-equacoes-de-lagrange"><h2 class="st np"><span class="n">13.2</span><span class="t">Hamilton’s principle and Lagrange’s equations</span></h2><p>Lagrangian <span class="m">L=T-V</span> and action <span class="m">S=\int_{t_{1}}^{t_{2}}L(q,\dot{q},t)\,\mathrm{d}t</span>. The real path makes the action stationary (<span class="m">\delta S=0</span>), which is equivalent to the <strong>Euler–Lagrange equations</strong>:</p>
+<div class="eq"><span class="md">\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}_{i}}-\frac{\partial L}{\partial q_{i}}=0,\qquad i=1,\ldots,n</span></div>
+<aside class="nt"><p class="np">The simple pendulum in two lines</p>
+<p>With the angle <span class="m">\theta</span>: <span class="m">L=\frac{1}{2}m\ell^{2}\dot{\theta}^{2}+mg\ell\,\cos\,\theta</span>. Lagrange’s equation gives <span class="m">\ddot{\theta}+(g/\ell)\sin \,\theta=0</span> directly, without resolving forces or computing the tension in the string.</p>
+</aside>
+<p>Generalized (canonical) momentum: <span class="m">p_{i}=\partial L/\partial\dot{q}_{i}</span>. For a charge in an electromagnetic field, <span class="m">L=\frac{1}{2}mv^{2}-q\phi+q\mathbf{v}\cdot\mathbf{A}</span>, and the canonical momentum is <span class="m">\mathbf{p}=m\mathbf{v}+q\mathbf{A}</span>.</p></section>
+<section id="simetrias-e-o-teorema-de-noether"><h2 class="st np"><span class="n">13.3</span><span class="t">Symmetries and Noether’s theorem</span></h2><p>If <span class="m">L</span> doesn’t depend on a coordinate <span class="m">q_{j}</span> (a <strong>cyclic</strong> coordinate), the conjugate momentum <span class="m">p_{j}</span> is conserved. In general, Emmy Noether (1918) proved that <strong>every continuous symmetry of the action implies a conserved quantity</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Symmetry</th>
+<th>Conserved quantity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Translation in time</td>
+<td>Energy (Hamiltonian)</td>
+</tr>
+<tr>
+<td>Translation in space</td>
+<td>Linear momentum</td>
+</tr>
+<tr>
+<td>Rotation</td>
+<td>Angular momentum</td>
+</tr>
+<tr>
+<td>Galilean transformation / Lorentz boost</td>
+<td>Uniform motion of the center of mass / center of energy</td>
+</tr>
+<tr>
+<td>Global U(1) phase change</td>
+<td>Electric charge</td>
+</tr>
+<tr>
+<td>SU(3) color symmetry (global)</td>
+<td>Color charge</td>
+</tr>
+</tbody>
+</table></div></section>
+<section id="formulacao-hamiltoniana"><h2 class="st np"><span class="n">13.4</span><span class="t">Hamiltonian formulation</span></h2><p>Through the Legendre transform <span class="m">H(q,p,t)=\sum_{i}p_{i}\dot{q}_{i}-L</span>, we get <strong>Hamilton’s equations</strong>, <span class="m">2n</span> first-order equations:</p>
+<div class="eq"><span class="md">\dot{q}_{i}=\frac{\partial H}{\partial p_{i}},\qquad \dot{p}_{i}=-\frac{\partial H}{\partial q_{i}},\qquad \frac{\mathrm{d}H}{\mathrm{d}t}=\frac{\partial H}{\partial t}</span></div>
+<p>If the constraints don’t depend on time and <span class="m">V</span> doesn’t depend on velocities, <span class="m">H=T+V</span> is the total energy. The state of the system is a point in <strong>phase space</strong> <span class="m">(q,p)</span>. <strong>Liouville’s theorem</strong>: the volume occupied by a set of states in phase space is conserved as they evolve, the basis of statistical mechanics.</p></section>
+<section id="colchetes-de-poisson"><h2 class="st np"><span class="n">13.5</span><span class="t">Poisson brackets</span></h2><div class="eq"><span class="md">\{f,g\}=\sum_{i}\left(\frac{\partial f}{\partial q_{i}}\frac{\partial g}{\partial p_{i}}-\frac{\partial f}{\partial p_{i}}\frac{\partial g}{\partial q_{i}}\right),\qquad \frac{\mathrm{d}f}{\mathrm{d}t}=\{f,H\}+\frac{\partial f}{\partial t},\qquad \{q_{i},p_{j}\}=\delta_{ij}</span></div>
+<p>A quantity that doesn’t depend explicitly on time is conserved if and only if its bracket with <span class="m">H</span> is zero. Dirac showed that canonical quantization replaces <span class="m">\{f,g\}</span> with <span class="m">\left[\hat{f},\hat{g}\right]/i\hbar</span>, a direct bridge to quantum mechanics.</p></section>
+<section id="hamilton-jacobi-e-variaveis-de-acao-angulo"><h2 class="st np"><span class="n">13.6</span><span class="t">Hamilton–Jacobi and action–angle variables</span></h2><p>The Hamilton–Jacobi equation <span class="m">H\left(q,\frac{\partial S}{\partial q},t\right)+\frac{\partial S}{\partial t}=0</span> looks for the canonical transformation that makes the problem trivial; its function <span class="m">S</span> is the action along the path and reappears as the phase of the wave function in the semiclassical limit (<span class="m">\psi\sim e^{iS/\hbar}</span>).</p>
+<p>For periodic motions, the <strong>action variable</strong> <span class="m">J=\oint p\,\mathrm{d}q</span> is an <strong>adiabatic invariant</strong>: it stays the same when the parameters change slowly (a pendulum whose string is slowly shortened conserves <span class="m">E/\omega</span>). The old quantum theory of Bohr and Sommerfeld imposed <span class="m">J=nh</span>.</p></section>
+<section id="forcas-centrais-e-problema-de-dois-corpos"><h2 class="st np"><span class="n">13.7</span><span class="t">Central forces and the two-body problem</span></h2><p>Two bodies interacting through a central force are equivalent to a single body of <strong>reduced mass</strong> <span class="m">\mu=\dfrac{m_{1}m_{2}}{m_{1}+m_{2}}</span> around the center of mass. With angular momentum <span class="m">L</span> conserved, the radial motion is one-dimensional in an effective potential:</p>
+<div class="eq"><span class="md">U_{\text{rms}}(r)=U(r)+\frac{L^{2}}{2\mu r^{2}}</span></div>
+<p>The second term is the “centrifugal barrier”. <strong>Bertrand’s theorem</strong>: only the potentials <span class="m">U\propto-1/r</span> (Kepler) and <span class="m">U\propto r^{2}</span> (oscillator) produce bound orbits that always close. Small deviations from <span class="m">1/r</span> make orbits precess, like Mercury’s perihelion.</p></section>

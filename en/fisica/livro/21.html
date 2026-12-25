@@ -1,0 +1,173 @@
+<div class="intro"><p>Statistical mechanics derives thermodynamics from the microscopic laws, treating systems with ~<span class="m">10^{23}</span> particles probabilistically.</p></div>
+<section id="microestados-e-entropia-de-boltzmann"><h2 class="st np"><span class="n">21.1</span><span class="t">Microstates and Boltzmann entropy</span></h2><p>A <strong>macrostate</strong> (given by <span class="m">E</span>, <span class="m">V</span>, <span class="m">N</span>) corresponds to <span class="m">\Omega</span> <strong>microstates</strong>. Fundamental postulate: in an isolated system in equilibrium, all accessible microstates are equally likely. Hence</p>
+<div class="eq"><span class="md">S=k_{B}\ln\,\Omega,\qquad \frac{1}{T}=\left(\frac{\partial S}{\partial E}\right)_{V,N}</span></div>
+<p>With <span class="m">N</span> coins, the macrostate “half heads” has <span class="m">(\dbinom{N}{N/2})</span> microstates, overwhelmingly more than “all heads” (1 microstate). <strong>Stirling’s approximation</strong> <span class="m">\ln\,N!\approx N\,\ln\,N-N</span> is used in all the calculations.</p></section>
+<section id="ensembles-estatisticos"><h2 class="st np"><span class="n">21.2</span><span class="t">Statistical ensembles</span></h2><div class="tw"><table>
+<thead>
+<tr>
+<th>Ensemble</th>
+<th>Fixed</th>
+<th>Probability of a state</th>
+<th>Partition function</th>
+<th>Link to thermodynamics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Microcanonical</td>
+<td><span class="m">E,V,N</span></td>
+<td><span class="m">1/\Omega</span></td>
+<td><span class="m">\Omega</span></td>
+<td><span class="m">S=k_{B}\ln\,\Omega</span></td>
+</tr>
+<tr>
+<td>Canonical</td>
+<td><span class="m">T,V,N</span></td>
+<td><span class="m">e^{-\beta E_{i}}/Z</span></td>
+<td><span class="m">Z=\sum_{i}e^{-\beta E_{i}}</span></td>
+<td><span class="m">F=-k_{B}T\,\ln\,Z</span></td>
+</tr>
+<tr>
+<td>Grand canonical</td>
+<td><span class="m">T,V,\mu</span></td>
+<td><span class="m">e^{-\beta(E_{i}-\mu N_{i})}/\Xi</span></td>
+<td><span class="m">\Xi=\sum e^{-\beta(E_{i}-\mu N_{i})}</span></td>
+<td><span class="m">pV=k_{B}T\,\ln\,\Xi</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>With <span class="m">\beta=1/k_{B}T</span>: <span class="m">\langle E\rangle=-\partial\,\ln\,Z/\partial\beta</span>, <span class="m">C_{V}=\partial\langle E\rangle/\partial T</span>, <span class="m">S=-\partial F/\partial T</span>. The <strong>Boltzmann factor</strong> <span class="m">e^{-E/k_{B}T}</span> gives the relative population of levels: it explains the Arrhenius law of reaction rates and the barometric atmosphere <span class="m">n(h)=n_{0}e^{-mgh/k_{B}T}</span>.</p></section>
+<section id="equiparticao-e-capacidade-termica"><h2 class="st np"><span class="n">21.3</span><span class="t">Equipartition and heat capacity</span></h2><p>In the classical limit, each quadratic degree of freedom contributes <span class="m">\frac{1}{2}k_{B}T</span>. But degrees of freedom whose energy quanta are large compared with <span class="m">k_{B}T</span> stay “frozen”: in hydrogen, <span class="m">C_{V}</span> goes from <span class="m">\frac{3}{2}R</span> (translation only, below ~80 K) to <span class="m">\frac{5}{2}R</span> (with rotation, room temperature) and moves toward <span class="m">\frac{7}{2}R</span> when vibrations are excited, at a few thousand kelvins. In solids, the <strong>Dulong–Petit</strong> law (<span class="m">C\approx 3R\approx 25</span> J/mol·K) fails at low temperatures, where <span class="m">C\propto T^{3}</span> (Debye). These failures of classical physics were decisive clues for quantum theory.</p></section>
+<section id="estatisticas-quanticas"><h2 class="st np"><span class="n">21.4</span><span class="t">Quantum statistics</span></h2><p>Identical particles obey different statistics depending on their spin. Mean occupation number of a state of energy <span class="m">\varepsilon</span>:</p>
+<div class="tw"><table class="stack">
+<thead>
+<tr>
+<th>Statistics</th>
+<th>Particles</th>
+<th><span class="m">\bar{n}(\varepsilon)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-l="Statistics">Maxwell–Boltzmann</td>
+<td data-l="Particles">classical, distinguishable or dilute</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">e^{-(\varepsilon-\mu)/k_{B}T}</span></td>
+</tr>
+<tr>
+<td data-l="Statistics">Fermi–Dirac</td>
+<td data-l="Particles">fermions (half-integer spin): electrons, protons, neutrons, ³He</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">\dfrac{1}{e^{(\varepsilon-\mu)/k_{B}T}+1}</span></td>
+</tr>
+<tr>
+<td data-l="Statistics">Bose–Einstein</td>
+<td data-l="Particles">bosons (integer spin): photons, phonons, ⁴He, gluons</td>
+<td data-l="<span class="m">\bar{n}(\varepsilon)</span>"><span class="m">\dfrac{1}{e^{(\varepsilon-\mu)/k_{B}T}-1}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The three coincide when <span class="m">\bar{n}\ll 1</span> (dilute, hot gas). The criterion is to compare the distance between particles with the <strong>thermal de Broglie wavelength</strong> <span class="m">\lambda_{T}=h/\sqrt{2\pi mk_{B}T}</span>: quantum effects appear when <span class="m">n\lambda_{T}^{3}\gtrsim 1</span>.</p></section>
+<section id="radiacao-de-corpo-negro"><h2 class="st np"><span class="n">21.5</span><span class="t">Blackbody radiation</span></h2><p>A photon gas in equilibrium at temperature <span class="m">T</span> has a spectral energy density given by <strong>Planck’s law</strong> (1900):</p>
+<div class="eq"><span class="md">u(\nu,T)=\frac{8\pi h\nu^{3}}{c^{3}}\,\frac{1}{e^{h\nu/k_{B}T}-1}</span></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Consequence</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wien’s displacement law</td>
+<td><span class="m">\lambda_{\max}T=2.898\times 10^{-3}</span> m·K</td>
+</tr>
+<tr>
+<td>Stefan–Boltzmann law (emittance)</td>
+<td><span class="m">M=\sigma T^{4}</span>, <span class="m">\sigma=\dfrac{2\pi^{5}k_{B}^{4}}{15h^{3}c^{2}}</span></td>
+</tr>
+<tr>
+<td>Energy density</td>
+<td><span class="m">u=\dfrac{4\sigma}{c}T^{4}</span></td>
+</tr>
+<tr>
+<td>Radiation pressure</td>
+<td><span class="m">p=u/3</span></td>
+</tr>
+<tr>
+<td>Number of photons per volume</td>
+<td><span class="m">n\approx 2.03\times 10^{7}\,T^{3}</span> m⁻³ (T in K)</td>
+</tr>
+<tr>
+<td>Classical Rayleigh–Jeans limit (<span class="m">h\nu\ll k_{B}T</span>)</td>
+<td><span class="m">u=8\pi\nu^{2}k_{B}T/c^{3}</span> (diverges in the ultraviolet)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Sun (5,772 K) peaks at ~500 nm, in the blue-green; the human body (310 K), at ~9.3 μm, in the infrared; the cosmic microwave background (2.7255 K), at ~1.06 mm (microwaves), with about 411 photons per cm³.</p></section>
+<section id="gas-de-fermi-e-pressao-de-degenerescencia"><h2 class="st np"><span class="n">21.6</span><span class="t">Fermi gas and degeneracy pressure</span></h2><p>At <span class="m">T=0</span>, fermions fill all the states up to the <strong>Fermi energy</strong>:</p>
+<div class="eq"><span class="md">E_{F}=\frac{\hbar^{2}}{2m}\left(3\pi^{2}n\right)^{2/3},\qquad T_{F}=E_{F}/k_{B}</span></div>
+<p>In metals, <span class="m">E_{F}\approx 2</span>–12 eV and <span class="m">T_{F}\sim 10^{4}</span>–<span class="m">10^{5}</span> K: the conduction electrons are a quantum gas even at room temperature, and only a fraction <span class="m">\sim T/T_{F}</span> of them takes part in thermal processes (which is why their contribution to the specific heat is small and <span class="m">\propto T</span>). <strong>Degeneracy pressure</strong>, a consequence of the exclusion principle, holds up white dwarfs (electrons) and neutron stars (neutrons).</p></section>
+<section id="condensacao-de-bose-einstein"><h2 class="st np"><span class="n">21.7</span><span class="t">Bose–Einstein condensation</span></h2><p>Below a critical temperature, a macroscopic fraction of the bosons occupies the lowest-energy state:</p>
+<div class="eq"><span class="md">T_{c}=\frac{2\pi\hbar^{2}}{mk_{B}}\left(\frac{n}{\zeta(3/2)}\right)^{2/3},\qquad \zeta(3/2)\approx 2.612</span></div>
+<p>Predicted by Bose and Einstein in 1924–25, it was obtained in atomic gases in 1995 (rubidium-87 at ~170 nK, by Cornell and Wieman; sodium, by Ketterle; 2001 Nobel Prize). The superfluidity of helium-4, below 2.17 K (the λ point), is a close relative of this phenomenon.</p></section>
+<section id="flutuacoes-e-movimento-browniano"><h2 class="st np"><span class="n">21.8</span><span class="t">Fluctuations and Brownian motion</span></h2><p>Relative fluctuations of extensive quantities fall as <span class="m">1/\sqrt{N}</span>, which is why thermodynamics is deterministic on the macroscopic scale. Suspended particles undergo <strong>Brownian motion</strong> (observed by Robert Brown in 1827, explained by Einstein in 1905 and Smoluchowski in 1906):</p>
+<div class="eq"><span class="md">\langle x^{2}\rangle=2Dt\;\;\text{(per~dimension)},\qquad D=\frac{k_{B}T}{6\pi\eta r}\;\;\text{(Stokes–Einstein~relation)}</span></div>
+<p>By measuring <span class="m">D</span>, Jean Perrin determined Avogadro’s number and confirmed the existence of atoms (1926 Nobel Prize). <strong>Fluctuation–dissipation theorem</strong>: the same physics that causes dissipation causes fluctuations. Example: the Johnson–Nyquist thermal noise in a resistor, <span class="m">\langle V^{2}\rangle=4k_{B}TR\,\Delta f</span>.</p></section>
+<section id="transicoes-de-fase-e-fenomenos-criticos"><h2 class="st np"><span class="n">21.9</span><span class="t">Phase transitions and critical phenomena</span></h2><p>Near a critical point, the <strong>order parameter</strong> (magnetization, difference in densities) goes to zero and the correlation length diverges. The quantities follow power laws with <strong>critical exponents</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Exponent</th>
+<th>Defines</th>
+<th style="text-align:right">Mean field (Landau)</th>
+<th style="text-align:right">2D Ising (exact)</th>
+<th style="text-align:right">3D Ising</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\alpha</span></td>
+<td><span class="m">C\sim\left|t\right|^{-\alpha}</span></td>
+<td style="text-align:right">0 (jump)</td>
+<td style="text-align:right">0 (log)</td>
+<td style="text-align:right">0.110</td>
+</tr>
+<tr>
+<td><span class="m">\beta</span></td>
+<td><span class="m">m\sim{(-t)}^{\beta}</span></td>
+<td style="text-align:right">1/2</td>
+<td style="text-align:right">1/8</td>
+<td style="text-align:right">0.326</td>
+</tr>
+<tr>
+<td><span class="m">\gamma</span></td>
+<td><span class="m">\chi\sim\left|t\right|^{-\gamma}</span></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7/4</td>
+<td style="text-align:right">1.237</td>
+</tr>
+<tr>
+<td><span class="m">\delta</span></td>
+<td><span class="m">m\sim h^{1/\delta}</span> at <span class="m">T_{c}</span></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">4.79</td>
+</tr>
+<tr>
+<td><span class="m">\nu</span></td>
+<td><span class="m">\xi\sim\left|t\right|^{-\nu}</span></td>
+<td style="text-align:right">1/2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.630</td>
+</tr>
+</tbody>
+</table></div>
+<p>(<span class="m">t=(T-T_{c})/T_{c}</span>.) <strong>Universality</strong>: very different systems (uniaxial magnets, the liquid–gas critical point, binary mixtures) have the same exponents if they share the dimension and the symmetry of the order parameter. The explanation came from Kenneth Wilson’s <strong>renormalization group</strong> (1982 Nobel Prize).</p>
+<p><strong>Ising model</strong>: spins <span class="m">s_{i}=\pm 1</span> on a lattice, with <span class="m">H=-J\sum_{\langle ij\rangle}s_{i}s_{j}-h\sum_{i}s_{i}</span>. Lars Onsager solved it exactly in 2D in 1944; on the square lattice, <span class="m">k_{B}T_{c}/J=2/\,\ln(1+\sqrt{2})\approx 2.269</span>. <strong>Landau theory</strong>: near <span class="m">T_{c}</span>, the free energy is expanded in powers of the order parameter, <span class="m">F=F_{0}+a(T-T_{c})m^{2}+bm^{4}</span>, which gives the mean-field exponents.</p></section>
+<section id="informacao-e-termodinamica"><h2 class="st np"><span class="n">21.10</span><span class="t">Information and thermodynamics</span></h2><p>The Gibbs entropy <span class="m">S=-k_{B}\sum p_{i}\ln\,p_{i}</span> has the same form as Shannon’s information entropy, <span class="m">H=-\sum p_{i}\log_{2}\,p_{i}</span> (in bits). <strong>Landauer’s principle</strong> (1961): erasing 1 bit of information dissipates at least</p>
+<div class="eq"><span class="md">E_{\min}=k_{B}T\,\ln\,2\approx 2.9\times 10^{-21}\,\mathrm{J}\;\;\text{at~300~K}</span></div>
+<p>This resolves the paradox of <strong>Maxwell’s demon</strong>: the demon that separates fast and slow molecules needs to record and then erase information, and the cost of erasure makes up for the entropy it would reduce. The limit was verified experimentally in 2012.</p></section>
+<section id="fisica-fora-do-equilibrio"><h2 class="st np"><span class="n">21.11</span><span class="t">Physics out of equilibrium</span></h2><ul>
+<li><strong>Onsager reciprocal relations</strong> (1968 Nobel Prize in Chemistry): near equilibrium, the coefficients that couple flows and forces (heat and electricity in the Seebeck and Peltier effects, for example) are symmetric.</li>
+<li><strong>Fluctuation theorems</strong>: the Jarzynski equality, <span class="m">\langle e^{-W/k_{B}T}\rangle=e^{-\Delta F/k_{B}T}</span>, and the Crooks relation hold even far from equilibrium and make it possible to measure free energies from irreversible processes, such as the unfolding of RNA molecules.</li>
+<li><strong>Dissipative structures</strong> (Prigogine, 1977 Nobel Prize in Chemistry): open systems kept far from equilibrium can organize themselves (Bénard convection cells, oscillating Belousov–Zhabotinsky reactions, Turing patterns), exporting entropy to the surroundings.</li>
+</ul></section>
