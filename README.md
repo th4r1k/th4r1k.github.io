@@ -8,7 +8,7 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 **Comece por aqui: [th4r1k.github.io](https://th4r1k.github.io/)**. Se preferir ir direto, [abra a lista](https://th4r1k.github.io/#lista).
 
-**Idiomas:** o site está se tornando multi-idioma. O conteúdo começou em português, e outros idiomas estão a caminho.
+**Idiomas:** o site está se tornando multi-idioma. Em inglês já estão a [página principal](https://th4r1k.github.io/en/), a [biblioteca](https://th4r1k.github.io/en/biblioteca/) e a [calistenia](https://th4r1k.github.io/en/calistenia/). Os outros cursos e jogos estão a caminho.
 
 ## O que tem aqui
 
@@ -88,7 +88,7 @@ O `sw.js` de cada app guarda os arquivos no aparelho para abrir sem internet (a 
 
 - **Matemática, física, química, biologia e japonês:** rode `python3 <pasta>/ferramentas/versao.py`.
 - **Xadrez:** monte de novo a partir de `xadrez/fonte/`.
-- **Calistenia:** basta subir o `index.html` novo. Quem estiver conectado recebe na próxima vez que abrir.
+- **Calistenia:** suba o `index.html` novo e rode `python3 idiomas/apps.py`, que refaz a versão em inglês com as traduções de `idiomas/en/calistenia.json`. O que ainda não tiver tradução sai em português e aparece no aviso. Quem estiver conectado recebe na próxima vez que abrir.
 - **Página inicial e biblioteca:** são geradas; siga o README de cada uma.
 
 </details>
@@ -107,7 +107,7 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 **Start here: [th4r1k.github.io](https://th4r1k.github.io/)**, or [go straight to the list](https://th4r1k.github.io/#lista).
 
-**Languages:** the site is becoming multilingual. The content started out in Portuguese, and more languages are on the way.
+**Languages:** the site is becoming multilingual. The [home page](https://th4r1k.github.io/en/), the [library](https://th4r1k.github.io/en/biblioteca/) and [calisthenics](https://th4r1k.github.io/en/calistenia/) are already in English. The other courses and games are on the way.
 
 ## What's inside
 
@@ -127,7 +127,7 @@ Free courses, games, training apps and books, made to spread and share knowledge
 | --- | --- |
 | **[Chess](https://th4r1k.github.io/xadrez/)** | Opponents at several levels, tactics puzzles, endgames, openings and analysis of your games |
 | **[Poker](https://th4r1k.github.io/poker/)** | Practice against five opponents, with a grade for every decision and no money involved |
-| **[Calisthenics](https://th4r1k.github.io/calistenia/)** | Guided bodyweight training at your level, with animated exercises |
+| **[Calisthenics](https://th4r1k.github.io/en/calistenia/)** | Guided bodyweight training at your level, with animated exercises |
 | **[Holidays](https://th4r1k.github.io/ferias/)** | 84 activities and a six-week plan for holidays with a small child |
 
 ### Read and look things up
