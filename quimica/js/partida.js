@@ -6,6 +6,7 @@ $('#b-ajustes').onclick = () => ajustes();
 $('#b-tabela').onclick = () => { const c = abreFolha('Tabela rápida', '<p class="sub">Abrindo…</p>'); let fim = null, morto = false; folhaFim = () => { morto = true; if (fim) fim(); }; trazQuimica().then(() => { if (morto) return; c.innerHTML = ''; fim = montaTabela(c); }, () => { c.innerHTML = '<p>Os dados não abriram. Confira a conexão.</p>'; }); };
 document.addEventListener('click', e => { const b = e.target.closest('[data-prof]'); if (b) professor.abre(b.dataset.prof); const a = e.target.closest('#folha a[href^="#"]'); if (a) fechaFolha(); });
 { const T0 = $('#topo'), f = () => T0.classList.toggle('rolou', scrollY > 6); addEventListener('scroll', f, {passive: true}); f(); }
+document.addEventListener('click', e => { const a = e.target.closest('[data-lingua]'); if (a) a.href = a.getAttribute('href').split('#')[0] + location.hash; }, true);
 nuvem.liga();
 /* Quando a página recarrega (saiu uma versão nova, ou o celular a descartou enquanto estava em segundo plano), voltam os campos
    preenchidos, a posição dos controles e a altura da leitura. Nos exercícios sorteados não: a questão já seria outra.

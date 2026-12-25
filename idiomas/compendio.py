@@ -33,7 +33,7 @@ def celulas(p, o):
     def troca(t):
         if t not in PT: return t
         t = re.sub(r'(?<=\d)\.(?=\d{3}(?!\d))', '\x00', t); t = re.sub(r'(?<=\d),(?=\d)', '\x04', t); t = t.replace('\x00', '\x05')
-        return re.sub(r'(?<![\d\x04\x05])(\d{1,3})[\u00a0\u202f\u2009 ](\d{3})(?!\d)', '\\1\x05\\2', t)   # \x04 e \x05: ponto e vírgula já resolvidos
+        return re.sub(r'(?<![\d\x04\x05])(?<!\d[\u00a0\u202f\u2009 ])(\d{1,3})[\u00a0\u202f\u2009 ](\d{3})(?!\d)', '\\1\x05\\2', t)   # \x04 e \x05: ponto e vírgula já resolvidos
     F = []; p = FORM.sub(lambda m: F.append(m[0]) or f'<\x01{len(F) - 1}>', p); p = re.sub(r'(?<=>)[^<>]+(?=<)', lambda m: troca(m[0]), p)
     return re.sub('<\x01(\\d+)>', lambda m: F[int(m[1])], p)
 
@@ -86,6 +86,9 @@ def guarda(O, S, l, nome):
 def glossario(p):
     """Verbetes <li><strong>Nome</strong>: …</li> agrupados por letra em <h4>: refaz a ordem alfabética na outra língua."""
     import unicodedata as u
+    if '<li><strong>' not in p:   # glossário em tabela: ordena as linhas pela primeira célula
+        i, f = p.index('<tbody>') + 7, p.index('</tbody>'); nome = lambda x: ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<td[^>]*>(.*?)</td>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
+        return p[:i] + ''.join(sorted(re.findall(r'<tr>.*?</tr>', p[i:f], re.S), key=nome)) + p[f:]
     chave = lambda x: ''.join(c for c in u.normalize('NFD', re.sub(r'<[^>]+>', '', re.search(r'<strong>(.*?)</strong>', x, re.S)[1])).lower() if c.isalnum() or c == ' ')
     L = sorted(re.findall(r'<li><strong>.*?</li>', p, re.S), key=chave); G = {}
     for x in L: G.setdefault(chave(x)[0].upper(), []).append(x)
@@ -101,7 +104,7 @@ def partes(p):
         c=p[i]
         if modo=='c':
             if c=='/' and p[i+1:i+2]=='*': i=p.find('*/',i)+2; continue
-            if c=='/' and re.search(r'[(,=:[!&|?{};]\s*$|return\s*$',p[max(0,i-8):i]):
+            if c=='/' and re.search(r'[(,=:[!&|?{};]\s*$|=>\s*$|return\s*$',p[max(0,i-8):i]):
                 m=re.match(r'/(?:\\.|\[(?:\\.|[^\]\\])*\]|[^/\\\n])+/[a-z]*',p[i:])
                 if m: i+=len(m[0]); continue
             if c in '\'"':
@@ -127,7 +130,7 @@ def compendio(l, nome):
         if js:
             for a, b in D.get('js', []): p = p.replace(a, b)
             for a, b in D.get('js_re', []): p = re.sub(a, b, p)
-        if js: p = re.sub(r'([\'"`])(?=(?:css|katex|fontes|icones|abertura|img)/|dados/(?!busca))', rf'\1/{nome}/', p[8:-9])
+        if js: p = re.sub(r'([\'"`])(?=(?:css|katex|fontes|icones|abertura|img)/|dados/(?!busca' + ''.join('|' + re.escape(x) for x in D.get('dados', {})) + '))', rf'\1/{nome}/', p[8:-9])
         else: p = FORM.sub(lambda m: m[1] + formula(m[3], D, f.stem) + m[4], NUM.sub(numero, celulas(p, f.read_text(encoding='utf8')) if '/livro/' in f.as_posix() else p)).replace('\x04', '.').replace('\x05', ',')
         if js: p = re.sub(r'(\.\d+(?:\\\\,\d+)*)|(?<![\d.,}])(\d{1,3}(?:\\\\,\d{3})+)(?!\d)', lambda m: m[1] or m[2].replace('\\\\,', '{,}'), p)
         for a, b in D.get('depois', {}).get(f.name, []):
@@ -143,6 +146,10 @@ def compendio(l, nome):
         if f.name == 'index.html': p = p.replace('<html lang="pt-BR">', f'<html lang="{l}">'); p = re.sub(r'((?:href|src)=")(?=(?:css|katex|fontes|icones|abertura|img)/)', rf'\1/{nome}/', p)
         d = S / f.relative_to(O); d.parent.mkdir(parents=True, exist_ok=True); d.write_text(p, encoding='utf8')
         n = sum(map(precisa, fl)); falta.update({f.name: n} if n else {})
+    # dados traduzidos: cada texto igual ao da chave vira o da outra língua; o resto do arquivo fica como está
+    for a, M in D.get('dados', {}).items():
+        troca = lambda x: M.get(x, x) if isinstance(x, str) else [troca(y) for y in x] if isinstance(x, list) else {k: troca(y) for k, y in x.items()} if isinstance(x, dict) else x
+        (S / 'dados').mkdir(exist_ok=True); (S / 'dados' / a).write_text(json.dumps(troca(json.loads((O / 'dados' / a).read_text(encoding='utf8'))), ensure_ascii=False, separators=(',', ':')), encoding='utf8')
     # página: endereços, língua e o que vem do original
     f = S / 'index.html'; p = f.read_text(encoding='utf8')
     for a, b in D.get('pagina', []):
