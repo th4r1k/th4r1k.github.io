@@ -1,0 +1,222 @@
+<div class="intro">
+<p>Linear algebra studies vector spaces and linear transformations: the mathematics of what is “proportional and additive”. It is the most widely used tool of applied mathematics, present in differential equations, quantum mechanics, computer graphics, multivariate statistics, optimization and machine learning.</p>
+</div><section class="sub"><h3 class="st" id="algebra-linear-espacos-vetoriais"><span class="n">20.1</span><span>Vector spaces</span></h3>
+<p>A <strong>vector space</strong> over a field <span class="m">\K</span> (<span class="m">\R</span> or <span class="m">\C</span>) is a set <span class="m">V</span> with addition and scalar multiplication satisfying: associativity and commutativity of addition, zero vector, opposites, <span class="m">1\mathbf v = \mathbf v</span>, <span class="m">(\alpha\beta)\mathbf v = \alpha(\beta\mathbf v)</span> and the two distributive laws.</p>
+<p>Examples: <span class="m">\K^n</span>; matrices <span class="m">M_{m\times n}(\K)</span>; polynomials of degree <span class="m">\le n</span>, <span class="m">P_n</span>; all functions <span class="m">\R \to \R</span>; continuous functions <span class="m">C[a, b]</span>; sequences; solutions of a homogeneous linear ODE.</p>
+<p><strong>Subspace</strong>: a nonempty subset closed under addition and scalar multiplication (it’s enough to test <span class="m">\alpha\mathbf u + \beta\mathbf v \in W</span>). Examples: lines and planes through the origin in <span class="m">\R^3</span>; symmetric matrices; polynomials with <span class="m">p(1) = 0</span>; the solution set of <span class="m">A\mathbf x = \mathbf 0</span>. The intersection of subspaces is a subspace; the union in general isn’t.</p>
+<ul>
+<li><strong>Span</strong>: <span class="m">[\mathbf v_1, \dots, \mathbf v_k]</span> = all the linear combinations <span class="m">\alpha_1\mathbf v_1 + \cdots + \alpha_k\mathbf v_k</span>.</li>
+<li><strong>Sum</strong> <span class="m">U + W = \{\mathbf u + \mathbf w\}</span>; it is <strong>direct</strong> (<span class="m">U \oplus W</span>) if <span class="m">U \cap W = \{\mathbf 0\}</span>, and then each vector of the sum can be written in a unique way.</li>
+<li><strong>Grassmann’s formula</strong>: <span class="m">\dim(U + W) = \dim U + \dim W - \dim(U \cap W)</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-independencia-linear-base-e-dimensao"><span class="n">20.2</span><span>Linear independence, basis and dimension</span></h3>
+<p><span class="m">\mathbf v_1, \dots, \mathbf v_k</span> are <strong>linearly independent</strong> (LI) if <span class="m">\alpha_1\mathbf v_1 + \cdots + \alpha_k\mathbf v_k = \mathbf 0</span> implies that all <span class="m">\alpha_i = 0</span>; otherwise, <strong>dependent</strong> (LD): one of them is a combination of the others.</p>
+<p>A <strong>basis</strong> is an LI set that spans <span class="m">V</span>. All bases have the same number of elements, the <strong>dimension</strong> of <span class="m">V</span>. In dimension <span class="m">n</span>: any LI set has at most <span class="m">n</span> vectors and can be completed to a basis; <span class="m">n</span> LI vectors form a basis; <span class="m">n</span> spanning vectors form a basis. The <strong>coordinates</strong> of <span class="m">\mathbf v</span> in a basis <span class="m">B</span>, <span class="m">[\mathbf v]_B</span>, are unique.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Space</th>
+<th>Standard basis</th>
+<th>Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\K^n</span></td>
+<td><span class="m">\mathbf e_1, \dots, \mathbf e_n</span></td>
+<td><span class="m">n</span></td>
+</tr>
+<tr>
+<td><span class="m">M_{m\times n}</span></td>
+<td>matrices <span class="m">E_{ij}</span> with a single 1</td>
+<td><span class="m">mn</span></td>
+</tr>
+<tr>
+<td><span class="m">P_n</span></td>
+<td><span class="m">1, x, x^2, \dots, x^n</span></td>
+<td><span class="m">n + 1</span></td>
+</tr>
+<tr>
+<td>Symmetric matrices <span class="m">n \times n</span></td>
+<td>—</td>
+<td><span class="m">\frac{n(n+1)}{2}</span></td>
+</tr>
+<tr>
+<td>Antisymmetric <span class="m">n \times n</span></td>
+<td>—</td>
+<td><span class="m">\frac{n(n-1)}{2}</span></td>
+</tr>
+<tr>
+<td>Solutions of a homogeneous linear ODE of order <span class="m">n</span></td>
+<td>—</td>
+<td><span class="m">n</span></td>
+</tr>
+<tr>
+<td><span class="m">C[a, b]</span>, polynomials of any degree</td>
+<td>—</td>
+<td>infinite</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Change of basis</strong>: if the columns of <span class="m">P</span> are the vectors of basis <span class="m">B'</span> written in basis <span class="m">B</span>, then <span class="m">[\mathbf v]_B = P\,[\mathbf v]_{B'}</span> and <span class="m">[\mathbf v]_{B'} = P^{-1}[\mathbf v]_B</span>.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-transformacoes-lineares"><span class="n">20.3</span><span>Linear transformations</span></h3>
+<p><span class="m">T\colon V \to W</span> is <strong>linear</strong> if <span class="m">T(\mathbf u + \mathbf v) = T(\mathbf u) + T(\mathbf v)</span> and <span class="m">T(\alpha\mathbf u) = \alpha T(\mathbf u)</span>. So <span class="m">T(\mathbf 0) = \mathbf 0</span>. With bases fixed, <span class="m">T</span> is given by a matrix whose columns are the images of the basis vectors: <span class="m">[T(\mathbf v)] = [T][\mathbf v]</span>. Composition corresponds to the product of matrices.</p>
+<p>Examples: rotations, reflections, projections, homotheties; differentiation <span class="m">D\colon P_n \to P_{n-1}</span>; integration; transposition of matrices; the Fourier transform.</p>
+<ul>
+<li><strong>Kernel</strong>: <span class="m">\Ker T = \{\mathbf v \mid T(\mathbf v) = \mathbf 0\}</span>; <strong>image</strong>: <span class="m">\Img T = \{T(\mathbf v)\}</span>. Both are subspaces.</li>
+<li><span class="m">T</span> is injective <span class="m">\iff \Ker T = \{\mathbf 0\}</span>. An <strong>isomorphism</strong> is linear and bijective; spaces of the same finite dimension over <span class="m">\K</span> are isomorphic (<span class="m">V \cong \K^n</span>).</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Rank–nullity theorem</b></p>
+<p>For linear <span class="m">T\colon V \to W</span> with finite <span class="m">\dim V</span>: <span class="md">\dim V = \dim\Ker T + \dim\Img T.</span> For matrices: <span class="m">n = \text{nullity}(A) + \posto(A)</span>. Consequence: a linear transformation between spaces of the same finite dimension is injective if and only if it is surjective.</p>
+</div>
+<p><strong>Rank</strong> = dimension of the column space = dimension of the row space = number of pivots in row reduction. <strong>Similar matrices</strong> <span class="m">B = P^{-1}AP</span> represent the same transformation in different bases; they have the same determinant, trace, rank, characteristic polynomial and eigenvalues.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-autovalores-e-autovetores"><span class="n">20.4</span><span>Eigenvalues and eigenvectors</span></h3>
+<p><span class="m">\mathbf v \ne \mathbf 0</span> is an <strong>eigenvector</strong> of <span class="m">A</span> with <strong>eigenvalue</strong> <span class="m">\lambda</span> if <span class="m">A\mathbf v = \lambda\mathbf v</span>: the transformation only stretches (or flips) <span class="m">\mathbf v</span>. The eigenvalues are the roots of the <strong>characteristic polynomial</strong> <span class="md">p(\lambda) = \det(A - \lambda I) = 0;\qquad\text{for } 2 \times 2:\ \ \lambda^2 - (\tr A)\lambda + \det A = 0.</span></p>
+<div class="bx bx-prop"><p class="bx-t"><b>Properties</b></p>
+<ul>
+<li><span class="m">\sum\lambda_i = \tr A</span> and <span class="m">\prod\lambda_i = \det A</span> (counting multiplicities, in <span class="m">\C</span>).</li>
+<li>Triangular matrix: the eigenvalues are the diagonal entries.</li>
+<li><span class="m">A^k</span> has eigenvalues <span class="m">\lambda^k</span>; <span class="m">A^{-1}</span> has <span class="m">1/\lambda</span>; <span class="m">A + cI</span> has <span class="m">\lambda + c</span>; <span class="m">A</span> and <span class="m">A^T</span> have the same eigenvalues.</li>
+<li>Eigenvectors of distinct eigenvalues are LI.</li>
+<li><strong>Geometric multiplicity</strong> (dimension of the eigenspace <span class="m">\Ker(A - \lambda I)</span>) <span class="m">\le</span> <strong>algebraic multiplicity</strong> (multiplicity as a root of <span class="m">p</span>).</li>
+<li>Real matrices can have complex eigenvalues (in conjugate pairs): a rotation by <span class="m">\theta</span> has <span class="m">e^{\pm i\theta}</span>.</li>
+<li><strong>Gershgorin</strong>: each eigenvalue lies in some disk with center <span class="m">a_{ii}</span> and radius <span class="m">\sum_{j \ne i}\abs{a_{ij}}</span>.</li>
+<li><strong>Perron–Frobenius</strong>: a matrix with positive entries has a dominant positive real eigenvalue, with an eigenvector of positive entries (the basis of PageRank and of population models).</li>
+</ul>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Diagonalization</b></p>
+<p><span class="m">A</span> (<span class="m">n \times n</span>) is diagonalizable, <span class="m">A = PDP^{-1}</span> with diagonal <span class="m">D</span>, if and only if it has <span class="m">n</span> LI eigenvectors (the columns of <span class="m">P</span>; the eigenvalues form <span class="m">D</span>). Having <span class="m">n</span> distinct eigenvalues is enough. Then <span class="m">A^k = PD^kP^{-1}</span> and <span class="m">f(A) = P f(D) P^{-1}</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Example</b></p>
+<p><span class="m">A = \begin{pmatrix} 4 &amp; 1 \\ 2 &amp; 3 \end{pmatrix}</span>: <span class="m">\ \lambda^2 - 7\lambda + 10 = 0</span>, <span class="m">\lambda = 5</span> and <span class="m">\lambda = 2</span>, with eigenvectors <span class="m">(1, 1)</span> and <span class="m">(1, -2)</span>. So <span class="m">A = \begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}\begin{pmatrix} 5 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; -2 \end{pmatrix}^{-1}</span>, and <span class="m">A^{k}</span> grows like <span class="m">5^k</span> in the direction <span class="m">(1, 1)</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Cayley–Hamilton</b></p>
+<p>Every square matrix annihilates its own characteristic polynomial: <span class="m">p(A) = 0</span>. For <span class="m">2 \times 2</span>: <span class="m">A^2 - (\tr A)A + (\det A)I = 0</span>. It is useful for computing powers and inverses: <span class="m">A^{-1} = \frac{1}{\det A}\big((\tr A)I - A\big)</span>.</p>
+</div>
+<p>The <strong>minimal polynomial</strong> is the monic one of lowest degree that annihilates <span class="m">A</span>; it divides the characteristic polynomial and has the same roots. <span class="m">A</span> is diagonalizable if and only if the minimal polynomial has no repeated roots. When it isn’t, the <strong>Jordan form</strong> <span class="m">A = PJP^{-1}</span> uses blocks <span class="m">\lambda I + N</span> (<span class="m">N</span> with 1s above the diagonal) and always exists over <span class="m">\C</span>.</p>
+<p><strong>Matrix Fibonacci</strong>: <span class="m">\begin{pmatrix} 1 &amp; 1 \\ 1 &amp; 0 \end{pmatrix}^n = \begin{pmatrix} F_{n+1} &amp; F_n \\ F_n &amp; F_{n-1} \end{pmatrix}</span>; the eigenvalues <span class="m">\varphi</span> and <span class="m">\psi</span> give Binet’s formula, and fast exponentiation computes <span class="m">F_n</span> in <span class="m">O(\log n)</span> multiplications.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-produto-interno-ortogonalidade-e-projecoes"><span class="n">20.5</span><span>Inner product, orthogonality and projections</span></h3>
+<p>An <strong>inner product</strong> <span class="m">\langle\cdot, \cdot\rangle</span> is bilinear (sesquilinear over <span class="m">\C</span>), symmetric (Hermitian) and positive definite. Examples: <span class="m">\mathbf u \cdot \mathbf v</span> on <span class="m">\R^n</span>; <span class="m">\langle f, g\rangle = \int_a^b f(x)g(x)\,dx</span>; <span class="m">\langle A, B\rangle = \tr(A^TB)</span>. It induces the norm <span class="m">\norm{\mathbf v} = \sqrt{\langle\mathbf v, \mathbf v\rangle}</span>, with Cauchy–Schwarz <span class="m">\abs{\langle\mathbf u, \mathbf v\rangle} \le \norm{\mathbf u}\norm{\mathbf v}</span> and Pythagoras (<span class="m">\mathbf u \perp \mathbf v \Rightarrow \norm{\mathbf u + \mathbf v}^2 = \norm{\mathbf u}^2 + \norm{\mathbf v}^2</span>).</p>
+<p>In an <strong>orthonormal</strong> basis <span class="m">\{\mathbf e_i\}</span>, the coordinates are inner products: <span class="m">\mathbf v = \sum\langle\mathbf v, \mathbf e_i\rangle\mathbf e_i</span> (this is how Fourier coefficients are computed).</p>
+<div class="bx bx-form"><p class="bx-t"><b>Gram–Schmidt process</b></p>
+<p>From a basis <span class="m">\mathbf v_1, \dots, \mathbf v_n</span> you get an orthogonal basis: <span class="md">\mathbf u_1 = \mathbf v_1,\qquad \mathbf u_k = \mathbf v_k - \sum_{j&lt;k}\frac{\langle\mathbf v_k, \mathbf u_j\rangle}{\langle\mathbf u_j, \mathbf u_j\rangle}\,\mathbf u_j,\qquad \mathbf e_k = \frac{\mathbf u_k}{\norm{\mathbf u_k}}.</span> Applied to <span class="m">1, x, x^2, \dots</span> with <span class="m">\int_{-1}^1 fg\,dx</span>, it produces the Legendre polynomials.</p>
+</div>
+<ul>
+<li><strong>Orthogonal projection</strong> onto the subspace <span class="m">W</span> with orthonormal basis <span class="m">\mathbf e_1, \dots, \mathbf e_k</span>: <span class="m">\proj_W\mathbf v = \sum\langle\mathbf v, \mathbf e_i\rangle\mathbf e_i</span>; it is the point of <span class="m">W</span> closest to <span class="m">\mathbf v</span>. If the columns of <span class="m">A</span> form any basis of <span class="m">W</span>: projection matrix <span class="m">P = A(A^TA)^{-1}A^T</span> (<span class="m">P^2 = P = P^T</span>).</li>
+<li><strong>Orthogonal complement</strong>: <span class="m">W^\perp = \{\mathbf v \mid \mathbf v \perp W\}</span>; <span class="m">V = W \oplus W^\perp</span>. For matrices: <span class="m">\Ker A = (\text{row space})^\perp</span> and <span class="m">\Ker A^T = (\text{column space})^\perp</span> (the four fundamental subspaces).</li>
+<li><strong>Least squares</strong>: if <span class="m">A\mathbf x = \mathbf b</span> has no solution, the vector that minimizes <span class="m">\norm{A\mathbf x - \mathbf b}</span> solves the <strong>normal equations</strong> <span class="m">A^TA\,\hat{\mathbf x} = A^T\mathbf b</span> (numerically, prefer QR or SVD). This is linear regression.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-teorema-espectral-e-formas-quadraticas"><span class="n">20.6</span><span>Spectral theorem and quadratic forms</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Spectral theorem</b></p>
+<p>Every real <strong>symmetric</strong> matrix is diagonalizable by an <strong>orthogonal</strong> matrix: <span class="m">A = Q\Lambda Q^T</span>, with real eigenvalues and orthonormal eigenvectors. In the complex case, the <strong>normal</strong> matrices (<span class="m">AA^* = A^*A</span>; they include Hermitian and unitary ones) are exactly the unitarily diagonalizable ones.</p>
+</div>
+<p><strong>Orthogonal</strong> matrices preserve lengths and angles; they have <span class="m">\det = \pm1</span> (rotations <span class="m">+1</span>, with reflection <span class="m">-1</span>) and eigenvalues of modulus 1.</p>
+<p>A <strong>quadratic form</strong> is <span class="m">q(\mathbf x) = \mathbf x^TA\mathbf x</span> with symmetric <span class="m">A</span>. By the spectral theorem, in the coordinates of the eigenvectors it becomes <span class="m">\sum\lambda_iy_i^2</span> (principal axes). Classification:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">A</span> is</th>
+<th>Eigenvalues</th>
+<th>Sylvester’s criterion (leading principal minors <span class="m">\Delta_k</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positive definite</td>
+<td>all <span class="m">&gt; 0</span></td>
+<td>all <span class="m">\Delta_k &gt; 0</span></td>
+</tr>
+<tr>
+<td>Negative definite</td>
+<td>all <span class="m">&lt; 0</span></td>
+<td>alternating signs starting with <span class="m">\Delta_1 &lt; 0</span></td>
+</tr>
+<tr>
+<td>Semidefinite</td>
+<td><span class="m">\ge 0</span> (or <span class="m">\le 0</span>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Indefinite</td>
+<td>of both signs</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Applications: second derivative test (Hessian), conics and quadrics, energy in mechanics, covariance matrices (always positive semidefinite). <strong>Rayleigh quotient</strong>: <span class="m">\max_{\mathbf x \ne 0}\frac{\mathbf x^TA\mathbf x}{\mathbf x^T\mathbf x} = \lambda_{\max}</span>.</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-decomposicoes-de-matrizes"><span class="n">20.7</span><span>Matrix decompositions</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Decomposition</th>
+<th>Form</th>
+<th>Exists when</th>
+<th>What it’s for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LU (with pivoting: <span class="m">PA = LU</span>)</td>
+<td><span class="m">L</span> lower triangular, <span class="m">U</span> upper</td>
+<td>always (with a permutation)</td>
+<td>solving systems with several <span class="m">\mathbf b</span>; determinants</td>
+</tr>
+<tr>
+<td>Cholesky</td>
+<td><span class="m">A = LL^T</span></td>
+<td><span class="m">A</span> symmetric positive definite</td>
+<td>systems and simulation of correlated normals (half the cost of LU)</td>
+</tr>
+<tr>
+<td>QR</td>
+<td><span class="m">Q</span> orthogonal, <span class="m">R</span> triangular</td>
+<td>always</td>
+<td>least squares; QR algorithm for eigenvalues</td>
+</tr>
+<tr>
+<td>Spectral</td>
+<td><span class="m">A = Q\Lambda Q^T</span></td>
+<td><span class="m">A</span> symmetric</td>
+<td>analysis of quadratic forms</td>
+</tr>
+<tr>
+<td>Eigendecomposition</td>
+<td><span class="m">A = PDP^{-1}</span></td>
+<td><span class="m">A</span> diagonalizable</td>
+<td>powers, dynamical systems</td>
+</tr>
+<tr>
+<td>Schur</td>
+<td><span class="m">A = QTQ^*</span>, <span class="m">T</span> triangular</td>
+<td>always (over <span class="m">\C</span>)</td>
+<td>basis of numerical algorithms</td>
+</tr>
+<tr>
+<td>Jordan</td>
+<td><span class="m">A = PJP^{-1}</span></td>
+<td>always (over <span class="m">\C</span>)</td>
+<td>theory; numerically unstable</td>
+</tr>
+<tr>
+<td><strong>SVD</strong> (singular values)</td>
+<td><span class="m">A = U\Sigma V^T</span></td>
+<td><strong>always</strong>, for any <span class="m">m \times n</span></td>
+<td>rank, pseudoinverse, compression, PCA</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Singular value decomposition (SVD)</b></p>
+<p>Every matrix <span class="m">A</span> (<span class="m">m \times n</span>) can be written <span class="m">A = U\Sigma V^T</span>, with <span class="m">U</span> and <span class="m">V</span> orthogonal and <span class="m">\Sigma</span> “diagonal” with the <strong>singular values</strong> <span class="m">\sigma_1 \ge \sigma_2 \ge \cdots \ge 0</span> (square roots of the eigenvalues of <span class="m">A^TA</span>). The rank is the number of <span class="m">\sigma_i &gt; 0</span>. Geometrically: every linear transformation is a rotation, then a scaling along axes, then another rotation.</p>
+</div>
+<ul>
+<li>Moore–Penrose <strong>pseudoinverse</strong>: <span class="m">A^+ = V\Sigma^+U^T</span> (<span class="m">\Sigma^+</span> inverts the nonzero <span class="m">\sigma_i</span>); <span class="m">A^+\mathbf b</span> is the least-squares solution of smallest norm.</li>
+<li><strong>Eckart–Young</strong>: the best approximation of rank <span class="m">k</span> (in the 2-norm or Frobenius norm) is <span class="m">A_k = \sum_{i=1}^{k}\sigma_i\mathbf u_i\mathbf v_i^T</span>. The basis of image compression and of recommendation systems.</li>
+<li><strong>Principal component analysis (PCA)</strong>: the directions of greatest variance of the centered data are the right singular vectors (eigenvectors of the covariance matrix).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="algebra-linear-normas-e-condicionamento"><span class="n">20.8</span><span>Norms and conditioning</span></h3>
+<p>Vector norms: <span class="m">\norm{\mathbf x}_1 = \sum\abs{x_i}</span>, <span class="m">\ \norm{\mathbf x}_2 = \sqrt{\sum x_i^2}</span>, <span class="m">\ \norm{\mathbf x}_\infty = \max\abs{x_i}</span>. Matrix norms: induced <span class="m">\norm A = \max_{\mathbf x \ne 0}\frac{\norm{A\mathbf x}}{\norm{\mathbf x}}</span> (the 2-norm is <span class="m">\sigma_1</span>); Frobenius <span class="m">\norm A_F = \sqrt{\sum a_{ij}^2} = \sqrt{\sum\sigma_i^2}</span>.</p>
+<p><strong>Condition number</strong>: <span class="m">\kappa(A) = \norm A\,\norm{A^{-1}} = \sigma_{\max}/\sigma_{\min}</span>. When solving <span class="m">A\mathbf x = \mathbf b</span>, relative errors in the data can be amplified up to <span class="m">\kappa</span> times; about <span class="m">\log_{10}\kappa</span> digits of precision are lost. Hilbert matrices <span class="m">h_{ij} = \frac{1}{i + j - 1}</span> are the classic example of ill-conditioning (<span class="m">\kappa \approx 1.6 \times 10^{13}</span> already for <span class="m">n = 10</span>).</p>
+</section><section class="sub"><h3 class="st" id="algebra-linear-exponencial-de-matriz"><span class="n">20.9</span><span>Matrix exponential</span></h3>
+<p><span class="md">e^{A} = \sum_{k=0}^{\infty}\frac{A^k}{k!},\qquad \frac{d}{dt}e^{At} = Ae^{At},\qquad \det e^A = e^{\tr A}.</span></p>
+<p>The solution of <span class="m">\mathbf x' = A\mathbf x</span>, <span class="m">\mathbf x(0) = \mathbf x_0</span>, is <span class="m">\mathbf x(t) = e^{At}\mathbf x_0</span>; if <span class="m">A = PDP^{-1}</span>, then <span class="m">e^{At} = Pe^{Dt}P^{-1}</span>, and the behavior is dictated by the eigenvalues (stable if all have negative real part). Careful: <span class="m">e^{A+B} = e^Ae^B</span> holds only if <span class="m">AB = BA</span>.</p>
+</section>

@@ -1,0 +1,308 @@
+<div class="intro">
+<p>Analysis gives calculus rigorous foundations: what a real number is, when limits can swap order, which functions can be integrated. Functional analysis generalizes everything to infinite-dimensional spaces, where functions are “points” and operators are “matrices”; it is the mathematical basis of quantum mechanics, PDEs and modern optimization.</p>
+</div><section class="sub"><h3 class="st" id="analise-real-e-funcional-completude-dos-reais"><span class="n">28.1</span><span>Completeness of the reals</span></h3>
+<p><span class="m">\R</span> is a <strong>complete</strong> ordered field: every nonempty subset bounded above has a <strong>supremum</strong> (least upper bound). Equivalent forms, all false in <span class="m">\Q</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formulation</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Supremum</td>
+<td>every <span class="m">A \ne \varnothing</span> bounded above has <span class="m">\sup A</span></td>
+</tr>
+<tr>
+<td>Nested intervals</td>
+<td><span class="m">[a_1, b_1] \supseteq [a_2, b_2] \supseteq \cdots</span> have nonempty intersection</td>
+</tr>
+<tr>
+<td>Bounded monotone</td>
+<td>every bounded monotone sequence converges</td>
+</tr>
+<tr>
+<td>Cauchy</td>
+<td>every Cauchy sequence converges</td>
+</tr>
+<tr>
+<td>Bolzano–Weierstrass</td>
+<td>every bounded sequence has a convergent subsequence</td>
+</tr>
+<tr>
+<td>Dedekind</td>
+<td>every cut of <span class="m">\R</span> is determined by a real number</td>
+</tr>
+</tbody>
+</table></div>
+<p>Characterization of the supremum: <span class="m">s = \sup A</span> if and only if <span class="m">s</span> is an upper bound and, for every <span class="m">\varepsilon &gt; 0</span>, there is <span class="m">a \in A</span> with <span class="m">a &gt; s - \varepsilon</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-espacos-metricos-e-topologia"><span class="n">28.2</span><span>Metric spaces and topology</span></h3>
+<p>A <strong>metric</strong> on <span class="m">X</span> is <span class="m">d\colon X \times X \to [0, \infty)</span> with <span class="m">d(x, y) = 0 \iff x = y</span>, symmetry and the triangle inequality. Examples: <span class="m">\abs{x - y}</span> on <span class="m">\R</span>; Euclidean, taxicab (<span class="m">\sum\abs{x_i - y_i}</span>) and maximum distances on <span class="m">\R^n</span>; <span class="m">d(f, g) = \sup\abs{f - g}</span> on <span class="m">C[a, b]</span>; Hamming distance between binary words; discrete metric.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Open ball</td>
+<td><span class="m">B(x, r) = \{y \mid d(x, y) &lt; r\}</span></td>
+</tr>
+<tr>
+<td>Open set</td>
+<td>contains a ball around each of its points</td>
+</tr>
+<tr>
+<td>Closed set</td>
+<td>open complement; equivalently, contains the limits of its convergent sequences</td>
+</tr>
+<tr>
+<td>Interior, closure, boundary</td>
+<td>largest open set contained in it; smallest closed set containing it; closure minus interior</td>
+</tr>
+<tr>
+<td>Accumulation point</td>
+<td>every ball around it contains points of the set other than itself</td>
+</tr>
+<tr>
+<td>Dense</td>
+<td>its closure is the whole space (<span class="m">\Q</span> is dense in <span class="m">\R</span>)</td>
+</tr>
+<tr>
+<td>Complete</td>
+<td>every Cauchy sequence converges (<span class="m">\R</span> yes, <span class="m">\Q</span> no)</td>
+</tr>
+<tr>
+<td>Compact</td>
+<td>every open cover has a finite subcover; in metric spaces, equivalent to every sequence having a convergent subsequence</td>
+</tr>
+<tr>
+<td>Connected</td>
+<td>is not the union of two disjoint nonempty open sets</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Heine–Borel</b></p>
+<p>In <span class="m">\R^n</span>, a set is compact if and only if it is closed and bounded. (In infinite dimension this fails: the closed unit ball of <span class="m">\ell^2</span> is not compact.)</p>
+</div>
+<p>Arbitrary unions and finite intersections of open sets are open. The continuous image of a compact set is compact (hence Weierstrass: a continuous function on a compact set attains its maximum); the continuous image of a connected set is connected (hence the intermediate value theorem). The connected subsets of <span class="m">\R</span> are exactly the intervals.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>The Cantor set</b></p>
+<p>Remove the open middle third of <span class="m">[0, 1]</span> and repeat on each piece. What is left, <span class="m">K</span>, is compact, uncountable (the numbers in <span class="m">[0, 1]</span> whose base-3 expansion uses only the digits 0 and 2), has measure (length) zero, contains no interval at all and is self-similar, with fractal dimension <span class="m">\log 2/\log 3 \approx 0.631</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-sequencias-e-series-de-funcoes"><span class="n">28.3</span><span>Sequences and series of functions</span></h3>
+<p><span class="m">f_n \to f</span> <strong>pointwise</strong> if <span class="m">f_n(x) \to f(x)</span> for each <span class="m">x</span>; <strong>uniformly</strong> if <span class="m">\sup_x\abs{f_n(x) - f(x)} \to 0</span>. Key example: <span class="m">f_n(x) = x^n</span> on <span class="m">[0, 1]</span> converges pointwise to a <strong>discontinuous</strong> function (0 on <span class="m">[0, 1)</span> and 1 at <span class="m">x = 1</span>); the convergence is not uniform.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>What uniform convergence preserves</b></p>
+<ul>
+<li><strong>Continuity</strong>: a uniform limit of continuous functions is continuous.</li>
+<li><strong>Integral</strong>: if <span class="m">f_n \to f</span> uniformly on <span class="m">[a, b]</span>, then <span class="m">\int_a^b f_n \to \int_a^b f</span>.</li>
+<li><strong>Derivative</strong>: if <span class="m">f_n'</span> converges uniformly and <span class="m">f_n(x_0)</span> converges, then <span class="m">f_n \to f</span> uniformly and <span class="m">f' = \lim f_n'</span>.</li>
+</ul>
+</div>
+<ul>
+<li><strong>Weierstrass M-test</strong>: <span class="m">\abs{f_n(x)} \le M_n</span> with <span class="m">\sum M_n &lt; \infty</span> ⇒ <span class="m">\sum f_n</span> converges uniformly.</li>
+<li><strong>Dini</strong>: on a compact set, monotone pointwise convergence of continuous functions to a continuous one is uniform.</li>
+<li><strong>Weierstrass approximation</strong>: every continuous function on <span class="m">[a, b]</span> is a uniform limit of polynomials (Bernstein gave a constructive proof with <span class="m">B_n(f)(x) = \sum_k f\!\left(\frac kn\right)\binom nk x^k(1 - x)^{n-k}</span>). <strong>Stone–Weierstrass</strong> generalizes this to algebras that separate points.</li>
+<li><strong>Arzelà–Ascoli</strong>: a uniformly bounded and equicontinuous family of functions on a compact set has a uniformly convergent subsequence.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-integral-de-riemann-e-integral-de-lebesgue"><span class="n">28.4</span><span>Riemann integral and Lebesgue integral</span></h3>
+<p><strong>Riemann (Darboux)</strong>: a bounded <span class="m">f</span> on <span class="m">[a, b]</span> is integrable if the upper and lower sums get arbitrarily close. <strong>Lebesgue’s criterion</strong>: a bounded <span class="m">f</span> is Riemann integrable if and only if the set of its discontinuities has measure zero. The Dirichlet function (<span class="m">1</span> on the rationals, <span class="m">0</span> on the irrationals) is not Riemann integrable.</p>
+<p><strong>Lebesgue</strong> (1902) partitions the <strong>range</strong> instead of the domain: he measures the set <span class="m">\{x \mid f(x) \in [y_i, y_{i+1})\}</span>. For that you need a <strong>measure</strong>.</p>
+<div class="bx bx-def"><p class="bx-t"><b>σ-algebra and measure</b></p>
+<p>A <strong>σ-algebra</strong> on <span class="m">X</span> is a family of subsets that contains <span class="m">X</span> and is closed under complements and countable unions. A <strong>measure</strong> <span class="m">\mu</span> is a function from the measurable sets to <span class="m">[0, \infty]</span> with <span class="m">\mu(\varnothing) = 0</span> and countable additivity: <span class="m">\mu\left(\bigsqcup A_i\right) = \sum\mu(A_i)</span> for disjoint sets.</p>
+</div>
+<ul>
+<li><strong>Lebesgue measure</strong> on <span class="m">\R</span> extends the length of intervals. Countable sets have measure 0 (so <span class="m">\Q</span> has measure 0 and “almost every” real number is irrational). Properties hold <strong>almost everywhere</strong> (a.e.) if they fail only on a set of measure zero.</li>
+<li>With the axiom of choice there exist <strong>non-measurable</strong> sets (Vitali).</li>
+<li>The Lebesgue integral integrates the Dirichlet function (result 0) and has much stronger convergence theorems.</li>
+</ul>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monotone convergence (Beppo Levi)</td>
+<td><span class="m">0 \le f_n \uparrow f</span> ⇒ <span class="m">\int f_n \to \int f</span></td>
+</tr>
+<tr>
+<td>Fatou’s lemma</td>
+<td><span class="m">f_n \ge 0</span> ⇒ <span class="m">\int\liminf f_n \le \liminf\int f_n</span></td>
+</tr>
+<tr>
+<td>Dominated convergence (Lebesgue)</td>
+<td><span class="m">f_n \to f</span> a.e. and <span class="m">\abs{f_n} \le g</span> integrable ⇒ <span class="m">\int f_n \to \int f</span></td>
+</tr>
+<tr>
+<td>Fubini–Tonelli</td>
+<td>iterated integrals commute if <span class="m">f \ge 0</span> (Tonelli) or if <span class="m">\int\abs f &lt; \infty</span> (Fubini)</td>
+</tr>
+<tr>
+<td>Radon–Nikodym</td>
+<td>if <span class="m">\nu \ll \mu</span>, there is a density <span class="m">f</span> with <span class="m">\nu(A) = \int_A f\,d\mu</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Modern probability is measure theory with <span class="m">\mu(\Omega) = 1</span>: events are measurable sets, random variables are measurable functions and expectation is the Lebesgue integral.</p>
+<p><strong><span class="m">L^p</span> spaces</strong>: <span class="m">\norm f_p = \left(\int\abs f^p\right)^{1/p}</span> (<span class="m">1 \le p &lt; \infty</span>) and <span class="m">\norm f_\infty</span> = essential supremum. Hölder’s inequality (<span class="m">\norm{fg}_1 \le \norm f_p\norm g_q</span>, <span class="m">\frac1p + \frac1q = 1</span>) and Minkowski’s (triangle inequality) hold; <span class="m">L^p</span> is complete (Riesz–Fischer).</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-espacos-de-banach-e-de-hilbert"><span class="n">28.5</span><span>Banach and Hilbert spaces</span></h3>
+<p>A <strong>normed space</strong> is a vector space with a norm <span class="m">\norm{\cdot}</span>; if it is complete, it is a <strong>Banach space</strong>. A complete inner product space is a <strong>Hilbert space</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Space</th>
+<th>Norm</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\R^n</span>, <span class="m">\C^n</span></td>
+<td>any (all equivalent)</td>
+<td>Hilbert with the Euclidean norm</td>
+</tr>
+<tr>
+<td><span class="m">C[a, b]</span></td>
+<td><span class="m">\norm f_\infty = \max\abs f</span></td>
+<td>Banach</td>
+</tr>
+<tr>
+<td><span class="m">\ell^p</span> (sequences with <span class="m">\sum\abs{x_n}^p &lt; \infty</span>)</td>
+<td><span class="m">\left(\sum\abs{x_n}^p\right)^{1/p}</span></td>
+<td>Banach; Hilbert for <span class="m">p = 2</span></td>
+</tr>
+<tr>
+<td><span class="m">L^p(\Omega)</span></td>
+<td><span class="m">\left(\int\abs f^p\right)^{1/p}</span></td>
+<td>Banach; Hilbert for <span class="m">p = 2</span></td>
+</tr>
+<tr>
+<td>Sobolev <span class="m">H^k</span></td>
+<td><span class="m">L^2</span> norms of the function and of its weak derivatives up to order <span class="m">k</span></td>
+<td>Hilbert; basis of the modern theory of PDEs</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-teo"><p class="bx-t"><b>Banach fixed point (contraction)</b></p>
+<p>If <span class="m">X</span> is a complete metric space and <span class="m">T\colon X \to X</span> satisfies <span class="m">d(Tx, Ty) \le k\,d(x, y)</span> with <span class="m">k &lt; 1</span>, then <span class="m">T</span> has a <strong>unique</strong> fixed point <span class="m">x^*</span>, and the iterations <span class="m">x_{n+1} = Tx_n</span> converge to it from any <span class="m">x_0</span>, with <span class="m">d(x_n, x^*) \le \frac{k^n}{1 - k}d(x_1, x_0)</span>. It proves the existence and uniqueness of solutions of ODEs (Picard) and the convergence of many iterative methods.</p>
+</div>
+<p><strong>In Hilbert spaces</strong>: every orthonormal basis <span class="m">\{e_n\}</span> gives <span class="m">x = \sum\langle x, e_n\rangle e_n</span> with <span class="m">\norm x^2 = \sum\abs{\langle x, e_n\rangle}^2</span> (Parseval); Bessel’s inequality <span class="m">\sum\abs{\langle x, e_n\rangle}^2 \le \norm x^2</span> holds for any orthonormal family. <strong>Projection theorem</strong>: for a closed subspace <span class="m">M</span>, every <span class="m">x</span> decomposes as <span class="m">m + m^\perp</span>, and <span class="m">m</span> is the closest point of <span class="m">M</span>. <strong>Riesz representation</strong>: every continuous linear functional is <span class="m">f(x) = \langle x, y\rangle</span> for a unique <span class="m">y</span>. Fourier series are the expansion in an orthonormal basis of <span class="m">L^2</span>.</p>
+<h4>Operators and the great theorems</h4>
+<p>A linear operator <span class="m">T</span> between normed spaces is <strong>continuous</strong> if and only if it is <strong>bounded</strong> (<span class="m">\norm{Tx} \le C\norm x</span>); the norm of the operator is the smallest such <span class="m">C</span>. The <strong>dual</strong> <span class="m">X^*</span> is the space of continuous linear functionals.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hahn–Banach</td>
+<td>bounded linear functionals extend while preserving the norm; the dual separates points</td>
+</tr>
+<tr>
+<td>Banach–Steinhaus (uniform boundedness)</td>
+<td>a pointwise bounded family of operators on a Banach space is uniformly bounded</td>
+</tr>
+<tr>
+<td>Open mapping</td>
+<td>a surjective bounded operator between Banach spaces maps open sets to open sets; a bijective one has a continuous inverse</td>
+</tr>
+<tr>
+<td>Closed graph</td>
+<td>an operator with closed graph between Banach spaces is bounded</td>
+</tr>
+<tr>
+<td>Spectral (compact self-adjoint)</td>
+<td>they have an orthonormal basis of eigenvectors with real eigenvalues tending to zero</td>
+</tr>
+</tbody>
+</table></div>
+<p>In infinite dimension, operators can be injective without being surjective (the shift <span class="m">(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)</span>), and differential operators are <strong>unbounded</strong>. <strong>Distributions</strong> (Schwartz) make objects such as the Dirac delta rigorous, defined as the functional <span class="m">\varphi \mapsto \varphi(0)</span>, and allow any locally integrable function to be differentiated.</p>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-teoremas-de-ponto-fixo"><span class="n">28.6</span><span>Fixed point theorems</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Theorem</th>
+<th>Statement</th>
+<th>Application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Banach</td>
+<td>contraction on a complete space: unique fixed point</td>
+<td>ODEs, iterative methods</td>
+</tr>
+<tr>
+<td>Brouwer</td>
+<td>every continuous function from the closed ball of <span class="m">\R^n</span> to itself has a fixed point</td>
+<td>existence of equilibria; stirring your coffee leaves some point where it was</td>
+</tr>
+<tr>
+<td>Schauder</td>
+<td>version for compact convex sets in Banach spaces</td>
+<td>nonlinear PDEs</td>
+</tr>
+<tr>
+<td>Kakutani</td>
+<td>version for correspondences</td>
+<td>Nash equilibrium</td>
+</tr>
+<tr>
+<td>Tarski</td>
+<td>every monotone function on a complete lattice has a fixed point</td>
+<td>semantics of programming languages</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="analise-real-e-funcional-contraexemplos-classicos"><span class="n">28.7</span><span>Classic counterexamples</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>What it shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weierstrass function <span class="m">\sum a^n\cos(b^n\pi x)</span> (<span class="m">0 &lt; a &lt; 1</span>, <span class="m">ab &gt; 1 + \frac{3\pi}{2}</span>, <span class="m">b</span> odd)</td>
+<td>continuous everywhere and differentiable nowhere</td>
+</tr>
+<tr>
+<td>Devil’s staircase (Cantor function)</td>
+<td>continuous, increasing from 0 to 1, with zero derivative almost everywhere</td>
+</tr>
+<tr>
+<td>Peano / Hilbert curve</td>
+<td>a continuous curve can fill a square</td>
+</tr>
+<tr>
+<td><span class="m">x^2\sen\frac1x</span> (with <span class="m">f(0) = 0</span>)</td>
+<td>differentiable with discontinuous derivative</td>
+</tr>
+<tr>
+<td><span class="m">e^{-1/x^2}</span></td>
+<td>infinitely differentiable but not analytic</td>
+</tr>
+<tr>
+<td>Dirichlet function</td>
+<td>not Riemann integrable, but Lebesgue integrable</td>
+</tr>
+<tr>
+<td>Topologist’s sine curve <span class="m">\{(x, \sen\frac1x)\} \cup (\{0\}\times[-1, 1])</span></td>
+<td>connected but not path-connected</td>
+</tr>
+<tr>
+<td>Hilbert’s hotel / shift on <span class="m">\ell^2</span></td>
+<td>in infinite dimension, injective doesn’t imply surjective</td>
+</tr>
+</tbody>
+</table></div>
+</section>

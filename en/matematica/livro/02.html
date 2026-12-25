@@ -1,0 +1,346 @@
+<div class="intro">
+<p>Almost all of modern mathematics is written in the language of sets: numbers, functions, relations, spaces and structures are, formally, sets with properties. This chapter covers the “naive” theory used every day, relations and functions, Cantor’s theory of cardinals and ordinals, and the Zermelo–Fraenkel axioms that support it.</p>
+</div><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-nocoes-basicas"><span class="n">2.1</span><span>Basic notions</span></h3>
+<p>A set is determined by its elements. We write <span class="m">a \in A</span> (<span class="m">a</span> belongs to <span class="m">A</span>) or <span class="m">a \notin A</span>.</p>
+<ul>
+<li><strong>By listing</strong>: <span class="m">A = \{1, 2, 3\}</span>. <strong>By description</strong>: <span class="m">A = \{x \in \N \mid 1 \le x \le 3\}</span>.</li>
+<li><strong>Empty</strong>: <span class="m">\varnothing = \{\}</span>, the only set with no elements. <strong>Singleton</strong>: just one element. <strong>Universe</strong> <span class="m">U</span>: the set containing all the objects under discussion.</li>
+<li><strong>Equality</strong> (extensionality): <span class="m">A = B \iff \forall x\,(x \in A \leftrightarrow x \in B)</span>. Order and repetition don’t matter: <span class="m">\{1, 2, 2\} = \{2, 1\}</span>.</li>
+<li><strong>Inclusion</strong>: <span class="m">A \subseteq B \iff \forall x\,(x \in A \to x \in B)</span>. Proper inclusion <span class="m">A \subsetneq B</span>: <span class="m">A \subseteq B</span> and <span class="m">A \ne B</span>. For every <span class="m">A</span>: <span class="m">\varnothing \subseteq A</span> and <span class="m">A \subseteq A</span>.</li>
+<li><span class="m">A = B \iff (A \subseteq B \text{ and } B \subseteq A)</span> (this is how equalities are proved).</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Membership vs. inclusion</b></p>
+<p><span class="m">\in</span> relates an element and a set; <span class="m">\subseteq</span> relates two sets. If <span class="m">A = \{1, \{2\}\}</span>, then <span class="m">1 \in A</span>, <span class="m">\{2\} \in A</span>, <span class="m">\{1\} \subseteq A</span>, <span class="m">\{\{2\}\} \subseteq A</span>, but <span class="m">2 \notin A</span> and <span class="m">\{2\} \not\subseteq A</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-operacoes-entre-conjuntos"><span class="n">2.2</span><span>Set operations</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Notation</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Union</td>
+<td><span class="m">A \cup B</span></td>
+<td><span class="m">\{x \mid x \in A \vee x \in B\}</span></td>
+</tr>
+<tr>
+<td>Intersection</td>
+<td><span class="m">A \cap B</span></td>
+<td><span class="m">\{x \mid x \in A \wedge x \in B\}</span></td>
+</tr>
+<tr>
+<td>Difference</td>
+<td><span class="m">A \setminus B</span> or <span class="m">A - B</span></td>
+<td><span class="m">\{x \mid x \in A \wedge x \notin B\}</span></td>
+</tr>
+<tr>
+<td>Complement</td>
+<td><span class="m">A^c</span>, <span class="m">\bar A</span> or <span class="m">\complement_U A</span></td>
+<td><span class="m">U \setminus A</span></td>
+</tr>
+<tr>
+<td>Symmetric difference</td>
+<td><span class="m">A \,\triangle\, B</span></td>
+<td><span class="m">(A \setminus B) \cup (B \setminus A) = (A \cup B) \setminus (A \cap B)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Disjoint</strong> sets: <span class="m">A \cap B = \varnothing</span>. Indexed unions and intersections: <span class="m">\bigcup_{i \in I} A_i = \{x \mid \exists i,\ x \in A_i\}</span> and <span class="m">\bigcap_{i \in I} A_i = \{x \mid \forall i,\ x \in A_i\}</span>.</p>
+<div class="bx bx-prop"><p class="bx-t"><b>Laws of the algebra of sets</b></p>
+<ul>
+<li>Commutative and associative for <span class="m">\cup</span> and <span class="m">\cap</span>.</li>
+<li>Distributive: <span class="m">A \cap (B \cup C) = (A \cap B) \cup (A \cap C)</span> and <span class="m">A \cup (B \cap C) = (A \cup B) \cap (A \cup C)</span>.</li>
+<li>De Morgan: <span class="m">(A \cup B)^c = A^c \cap B^c</span> and <span class="m">(A \cap B)^c = A^c \cup B^c</span>; in general, <span class="m">\big(\bigcup A_i\big)^c = \bigcap A_i^c</span>.</li>
+<li>Absorption: <span class="m">A \cup (A \cap B) = A</span>, <span class="m">A \cap (A \cup B) = A</span>.</li>
+<li><span class="m">A \setminus B = A \cap B^c</span>; <span class="m">\ (A^c)^c = A</span>; <span class="m">\ A \subseteq B \iff B^c \subseteq A^c \iff A \cap B = A \iff A \cup B = B</span>.</li>
+<li><span class="m">\triangle</span> is associative and commutative, with <span class="m">A \triangle \varnothing = A</span> and <span class="m">A \triangle A = \varnothing</span>; <span class="m">(\mathcal P(U), \triangle, \cap)</span> is a Boolean ring.</li>
+</ul>
+</div>
+<h4>Counting elements (inclusion–exclusion principle)</h4>
+<p><span class="md">|A \cup B| = |A| + |B| - |A \cap B|</span></p>
+<p><span class="md">|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|</span></p>
+<p><span class="md">\Big|\bigcup_{i=1}^{n} A_i\Big| = \sum_{k=1}^{n} (-1)^{k+1} \sum_{1 \le i_1 &lt; \cdots &lt; i_k \le n} |A_{i_1} \cap \cdots \cap A_{i_k}|</span></p>
+<div class="bx bx-ex"><p class="bx-t"><b>A survey with two products</b></p>
+<p>Out of 100 people, 60 use product A, 50 use B and 20 use both. At least one: <span class="m">60 + 50 - 20 = 90</span>; none: <span class="m">10</span>; only A: <span class="m">40</span>; only B: <span class="m">30</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-conjunto-das-partes-e-produto-cartesiano"><span class="n">2.3</span><span>Power set and Cartesian product</span></h3>
+<p><strong>Power set</strong>: <span class="m">\mathcal P(A) = \{X \mid X \subseteq A\}</span>. If <span class="m">|A| = n</span>, then <span class="m">|\mathcal P(A)| = 2^n</span> (each element either is or isn’t in the subset). E.g., <span class="m">\mathcal P(\{a, b\}) = \{\varnothing, \{a\}, \{b\}, \{a, b\}\}</span>.</p>
+<p><strong>Ordered pair</strong>: <span class="m">(a, b) = (c, d) \iff a = c</span> and <span class="m">b = d</span>. Kuratowski’s definition: <span class="m">(a, b) = \{\{a\}, \{a, b\}\}</span>.</p>
+<p><strong>Cartesian product</strong>: <span class="m">A \times B = \{(a, b) \mid a \in A,\ b \in B\}</span>; <span class="m">|A \times B| = |A| \cdot |B|</span>. In general <span class="m">A \times B \ne B \times A</span>. <span class="m">A^n = A \times \cdots \times A</span> (<span class="m">n</span> times). Properties: <span class="m">A \times (B \cup C) = (A \times B) \cup (A \times C)</span>; <span class="m">A \times (B \cap C) = (A \times B) \cap (A \times C)</span>; <span class="m">A \times \varnothing = \varnothing</span>.</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-relacoes"><span class="n">2.4</span><span>Relations</span></h3>
+<p>A <strong>relation</strong> from <span class="m">A</span> to <span class="m">B</span> is a subset <span class="m">R \subseteq A \times B</span>; we write <span class="m">a\,R\,b</span> for <span class="m">(a, b) \in R</span>. Domain, range, <strong>inverse</strong> <span class="m">R^{-1} = \{(b, a) \mid (a, b) \in R\}</span> and <strong>composition</strong> <span class="m">S \circ R = \{(a, c) \mid \exists b,\ a R b \wedge b S c\}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property (relation on <span class="m">A</span>)</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflexive</td>
+<td><span class="m">\forall a:\ a R a</span></td>
+</tr>
+<tr>
+<td>Irreflexive</td>
+<td><span class="m">\forall a:\ \neg(a R a)</span></td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td><span class="m">a R b \Rightarrow b R a</span></td>
+</tr>
+<tr>
+<td>Antisymmetric</td>
+<td><span class="m">a R b \wedge b R a \Rightarrow a = b</span></td>
+</tr>
+<tr>
+<td>Asymmetric</td>
+<td><span class="m">a R b \Rightarrow \neg(b R a)</span></td>
+</tr>
+<tr>
+<td>Transitive</td>
+<td><span class="m">a R b \wedge b R c \Rightarrow a R c</span></td>
+</tr>
+<tr>
+<td>Total (connected)</td>
+<td><span class="m">\forall a, b:\ a R b \vee b R a</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>There are <span class="m">2^{n^2}</span> relations on a set of <span class="m">n</span> elements; <span class="m">2^{n(n-1)}</span> of them are reflexive and <span class="m">2^{n(n+1)/2}</span> are symmetric.</p>
+<h4>Equivalence relations</h4>
+<div class="bx bx-def"><p class="bx-t"><b>Equivalence, class and quotient</b></p>
+<p>A reflexive, symmetric and transitive relation is an <strong>equivalence</strong> (notation <span class="m">\sim</span>). The <strong>class</strong> of <span class="m">a</span> is <span class="m">[a] = \{x \mid x \sim a\}</span>; the <strong>quotient set</strong> is <span class="m">A/{\sim} = \{[a] \mid a \in A\}</span>.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Equivalences and partitions</b></p>
+<p>The equivalence classes form a <strong>partition</strong> of <span class="m">A</span> (nonempty, pairwise disjoint subsets whose union is <span class="m">A</span>). Conversely, every partition defines an equivalence (“being in the same block”). The number of partitions of a set of <span class="m">n</span> elements is the Bell number <span class="m">B_n</span>.</p>
+</div>
+<p>Examples: congruence modulo <span class="m">n</span> on <span class="m">\Z</span> (classes <span class="m">\bar 0, \dots, \overline{n-1}</span>); equivalent fractions (<span class="m">a/b \sim c/d \iff ad = bc</span>), which construct <span class="m">\Q</span>; parallel lines; equipollent vectors; similar triangles.</p>
+<h4>Order relations</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Properties</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Partial order (<span class="m">\preceq</span>)</td>
+<td>reflexive, antisymmetric and transitive</td>
+</tr>
+<tr>
+<td>Strict order (<span class="m">\prec</span>)</td>
+<td>irreflexive and transitive</td>
+</tr>
+<tr>
+<td>Total (linear) order</td>
+<td>partial and total: any two elements are comparable</td>
+</tr>
+<tr>
+<td>Well-order</td>
+<td>total, and every nonempty subset has a minimum</td>
+</tr>
+</tbody>
+</table></div>
+<p>Examples: <span class="m">\le</span> on <span class="m">\R</span> (total, not a well-order); <span class="m">\le</span> on <span class="m">\N</span> (well-order); divisibility on <span class="m">\N^*</span> (partial); <span class="m">\subseteq</span> on <span class="m">\mathcal P(A)</span> (partial); lexicographic order (dictionary).</p>
+<p>In a partially ordered set: <strong>maximum</strong> (greater than all others) vs. <strong>maximal</strong> (none is greater); <strong>upper bound</strong>; <strong>supremum</strong> = least upper bound; <strong>infimum</strong> = greatest lower bound. A <strong>lattice</strong> is a partial order in which every pair has a supremum and an infimum (e.g., divisors of <span class="m">n</span> with <span class="m">\sup = \mmc</span> and <span class="m">\inf = \mdc</span>). A <strong>Hasse diagram</strong> draws the order by joining each element to its immediate successors.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Zorn’s lemma</b></p>
+<p>If every chain (totally ordered subset) of a nonempty partially ordered set has an upper bound, then the set has a maximal element. It is equivalent to the axiom of choice and guarantees, for example, that every vector space has a basis and every ring with unity has a maximal ideal.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-funcoes-do-ponto-de-vista-dos-conjuntos"><span class="n">2.5</span><span>Functions from the point of view of sets</span></h3>
+<p>A <strong>function</strong> <span class="m">f\colon A \to B</span> is a relation in which each <span class="m">a \in A</span> is related to <strong>exactly one</strong> <span class="m">b \in B</span>, written <span class="m">b = f(a)</span>. <span class="m">A</span> is the domain, <span class="m">B</span> the codomain, <span class="m">f(A)</span> the range (image).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Condition</th>
+<th>Equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injective</td>
+<td><span class="m">f(a_1) = f(a_2) \Rightarrow a_1 = a_2</span></td>
+<td>has a left inverse</td>
+</tr>
+<tr>
+<td>Surjective</td>
+<td><span class="m">f(A) = B</span></td>
+<td>has a right inverse (with the axiom of choice)</td>
+</tr>
+<tr>
+<td>Bijective</td>
+<td>injective and surjective</td>
+<td>has an inverse <span class="m">f^{-1}\colon B \to A</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Composition <span class="m">(g \circ f)(x) = g(f(x))</span>, associative and in general not commutative. A composition of injective functions is injective, of surjective ones is surjective; if <span class="m">g \circ f</span> is injective, <span class="m">f</span> is injective; if <span class="m">g \circ f</span> is surjective, <span class="m">g</span> is surjective. <span class="m">(g \circ f)^{-1} = f^{-1} \circ g^{-1}</span>.</p>
+<p><strong>Image and preimage</strong>: <span class="m">f(X) = \{f(x) \mid x \in X\}</span> and <span class="m">f^{-1}(Y) = \{a \mid f(a) \in Y\}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Always true?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">f(X \cup Y) = f(X) \cup f(Y)</span></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><span class="m">f(X \cap Y) \subseteq f(X) \cap f(Y)</span></td>
+<td>yes; equality if <span class="m">f</span> is injective</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y \cup Z) = f^{-1}(Y) \cup f^{-1}(Z)</span></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y \cap Z) = f^{-1}(Y) \cap f^{-1}(Z)</span></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><span class="m">f^{-1}(Y^c) = (f^{-1}(Y))^c</span></td>
+<td>yes</td>
+</tr>
+<tr>
+<td><span class="m">X \subseteq f^{-1}(f(X))</span></td>
+<td>yes; equality if injective</td>
+</tr>
+<tr>
+<td><span class="m">f(f^{-1}(Y)) \subseteq Y</span></td>
+<td>yes; equality if surjective</td>
+</tr>
+</tbody>
+</table></div>
+<h4>How many functions are there? (<span class="m">|A| = m</span>, <span class="m">|B| = n</span>)</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type of function <span class="m">A \to B</span></th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All</td>
+<td><span class="m">n^m</span></td>
+</tr>
+<tr>
+<td>Injective (<span class="m">m \le n</span>)</td>
+<td><span class="m">\dfrac{n!}{(n-m)!}</span></td>
+</tr>
+<tr>
+<td>Bijective (<span class="m">m = n</span>)</td>
+<td><span class="m">n!</span></td>
+</tr>
+<tr>
+<td>Surjective</td>
+<td><span class="m">n!\,S(m, n) = \displaystyle\sum_{j=0}^{n} (-1)^j \binom{n}{j} (n-j)^m</span></td>
+</tr>
+<tr>
+<td>Nondecreasing functions from <span class="m">\{1..m\}</span> to <span class="m">\{1..n\}</span></td>
+<td><span class="m">\binom{n+m-1}{m}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Here <span class="m">S(m, n)</span> is the Stirling number of the second kind (partitions of <span class="m">m</span> objects into <span class="m">n</span> nonempty blocks).</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-cardinalidade-e-infinito"><span class="n">2.6</span><span>Cardinality and infinity</span></h3>
+<p>Two sets are <strong>equinumerous</strong> (<span class="m">|A| = |B|</span>) if there is a bijection between them; <span class="m">|A| \le |B|</span> if there is an injection <span class="m">A \to B</span>. A set is <strong>finite</strong> if it is equinumerous with <span class="m">\{1, \dots, n\}</span>; <strong>infinite</strong> (after Dedekind) if it is equinumerous with a proper part of itself, as in <span class="m">\N \to 2\N</span>, <span class="m">n \mapsto 2n</span> (“Hilbert’s hotel”).</p>
+<ul>
+<li><strong>Countable</strong>: equinumerous with <span class="m">\N</span>, cardinal <span class="m">\aleph_0</span>. These are countable: <span class="m">\Z</span>, <span class="m">\N \times \N</span>, <span class="m">\Q</span>, the algebraic numbers, the finite words over a finite alphabet, computer programs, a countable union of countable sets.</li>
+<li>Cantor’s bijection <span class="m">\N \times \N \to \N</span>: <span class="m">\ \pi(a, b) = \dfrac{(a+b)(a+b+1)}{2} + b</span>.</li>
+<li><strong>Uncountable</strong>: <span class="m">\R</span>, any interval <span class="m">(a, b)</span>, <span class="m">\mathcal P(\N)</span>, the Cantor set, the irrationals, the transcendentals.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Diagonal argument (Cantor, 1891)</b></p>
+<p><span class="m">(0, 1)</span> is not countable. Given any list <span class="m">x_1, x_2, \dots</span> of reals in <span class="m">(0, 1)</span> written in decimal, build <span class="m">y = 0.d_1 d_2 \ldots</span> with <span class="m">d_n</span> different from the <span class="m">n</span>-th digit of <span class="m">x_n</span> (and different from 0 and 9). Then <span class="m">y</span> differs from every <span class="m">x_n</span> and isn’t on the list.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Cantor’s theorem</b></p>
+<p>For every set <span class="m">A</span>, <span class="m">|A| &lt; |\mathcal P(A)|</span>. So there is no “largest cardinal”: <span class="m">\aleph_0 &lt; 2^{\aleph_0} &lt; 2^{2^{\aleph_0}} &lt; \cdots</span></p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Cantor–Schröder–Bernstein</b></p>
+<p>If there are injections <span class="m">A \to B</span> and <span class="m">B \to A</span>, then there is a bijection <span class="m">A \to B</span>.</p>
+</div>
+<p><strong>Cardinal arithmetic</strong> (<span class="m">\mathfrak c = 2^{\aleph_0} = |\R|</span>, the “cardinality of the continuum”): <span class="m">\aleph_0 + \aleph_0 = \aleph_0 \cdot \aleph_0 = \aleph_0</span>; <span class="m">\ \mathfrak c + \mathfrak c = \mathfrak c \cdot \mathfrak c = \mathfrak c^{\aleph_0} = \mathfrak c</span>; <span class="m">\ |\R^n| = |\C| = \mathfrak c</span>; the set of functions <span class="m">\R \to \R</span> has cardinal <span class="m">2^{\mathfrak c}</span>, but the continuous ones are only <span class="m">\mathfrak c</span>.</p>
+<div class="bx bx-obs"><p class="bx-t"><b>Continuum hypothesis</b></p>
+<p>The continuum hypothesis (CH) states that there is no cardinal strictly between <span class="m">\aleph_0</span> and <span class="m">\mathfrak c</span>, that is, <span class="m">2^{\aleph_0} = \aleph_1</span>. Gödel (1940) showed that CH can’t be refuted in ZFC, and Cohen (1963) that it can’t be proved (the method of <em>forcing</em>). It is independent of the usual axioms.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-ordinais"><span class="n">2.7</span><span>Ordinals</span></h3>
+<p>Ordinals measure “position” in well-orders. In von Neumann’s construction, each ordinal is the set of the previous ones: <span class="m">0 = \varnothing</span>, <span class="m">1 = \{0\}</span>, <span class="m">2 = \{0, 1\}</span>, …, <span class="m">\omega = \{0, 1, 2, \dots\}</span>, <span class="m">\omega + 1 = \omega \cup \{\omega\}</span>, …, <span class="m">\omega \cdot 2</span>, …, <span class="m">\omega^2</span>, …, <span class="m">\omega^\omega</span>, …, <span class="m">\varepsilon_0 = \omega^{\omega^{\omega^{\cdots}}}</span>.</p>
+<ul>
+<li><strong>Successor</strong> ordinal (<span class="m">\alpha + 1</span>) vs. <strong>limit</strong> ordinal (<span class="m">\omega</span>, <span class="m">\omega \cdot 2</span>, …). Transfinite induction and recursion hold.</li>
+<li>Ordinal arithmetic <strong>is not commutative</strong>: <span class="m">1 + \omega = \omega \ne \omega + 1</span> and <span class="m">2 \cdot \omega = \omega \ne \omega \cdot 2</span>.</li>
+<li>Every well-ordered set is isomorphic to a unique ordinal. Cardinals are initial ordinals: <span class="m">\aleph_0 = \omega</span>, <span class="m">\aleph_1 = \omega_1</span> (the first uncountable ordinal).</li>
+<li><span class="m">\varepsilon_0</span> measures the strength of Peano arithmetic: Gentzen proved the consistency of Peano using induction up to <span class="m">\varepsilon_0</span>; Goodstein’s theorem is true but not provable in Peano.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-axiomas-de-zermelo-fraenkel-com-escolha-zfc"><span class="n">2.8</span><span>Zermelo–Fraenkel axioms with choice (ZFC)</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Axiom</th>
+<th>Informal statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extensionality</td>
+<td>sets with the same elements are equal</td>
+</tr>
+<tr>
+<td>Empty set</td>
+<td>there is a set with no elements</td>
+</tr>
+<tr>
+<td>Pairing</td>
+<td>given <span class="m">a, b</span>, there is <span class="m">\{a, b\}</span></td>
+</tr>
+<tr>
+<td>Union</td>
+<td>given a family <span class="m">F</span>, there is <span class="m">\bigcup F</span></td>
+</tr>
+<tr>
+<td>Power set</td>
+<td>given <span class="m">A</span>, there is <span class="m">\mathcal P(A)</span></td>
+</tr>
+<tr>
+<td>Separation (schema)</td>
+<td>given <span class="m">A</span> and a property <span class="m">\varphi</span>, there is <span class="m">\{x \in A \mid \varphi(x)\}</span></td>
+</tr>
+<tr>
+<td>Replacement (schema)</td>
+<td>the image of a set under a “definable function” is a set</td>
+</tr>
+<tr>
+<td>Infinity</td>
+<td>there is an inductive set (one that contains <span class="m">\varnothing</span> and, with <span class="m">x</span>, contains <span class="m">x \cup \{x\}</span>)</td>
+</tr>
+<tr>
+<td>Regularity (foundation)</td>
+<td>every nonempty set has an element disjoint from it; there is no <span class="m">x \in x</span></td>
+</tr>
+<tr>
+<td>Choice (AC)</td>
+<td>every family of nonempty sets has a choice function</td>
+</tr>
+</tbody>
+</table></div>
+<p>Equivalent forms of the axiom of choice: Zorn’s lemma; the well-ordering theorem (Zermelo: every set can be well-ordered); every product of nonempty sets is nonempty; Tychonoff’s theorem (a product of compact spaces is compact); every vector space has a basis. Counterintuitive consequences: Vitali’s non-measurable sets and the <strong>Banach–Tarski paradox</strong> (a ball can be cut into finitely many pieces and reassembled into two balls identical to the original).</p>
+</section><section class="sub"><h3 class="st" id="teoria-dos-conjuntos-paradoxos"><span class="n">2.9</span><span>Paradoxes</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Russell’s paradox (1901)</b></p>
+<p>Consider <span class="m">R = \{x \mid x \notin x\}</span>. If <span class="m">R \in R</span>, then <span class="m">R \notin R</span>; if <span class="m">R \notin R</span>, then <span class="m">R \in R</span>. Contradiction. Conclusion: not every property defines a set. ZFC avoids the paradox because separation only forms subsets of a set that is already given.</p>
+</div>
+<ul>
+<li><strong>Barber</strong>: the barber who shaves all those, and only those, who don’t shave themselves (he can’t exist).</li>
+<li><strong>Cantor</strong>: the “set of all sets” <span class="m">V</span> would satisfy <span class="m">|\mathcal P(V)| \le |V|</span>, against Cantor’s theorem.</li>
+<li><strong>Burali-Forti</strong>: the set of all ordinals would be an ordinal greater than all ordinals.</li>
+<li><strong>Berry</strong>: “the smallest positive integer not definable in under twenty words” (a semantic paradox, linked to Kolmogorov complexity).</li>
+</ul>
+<p>Collections that are “too big”, such as that of all sets, are treated as <strong>proper classes</strong> (von Neumann–Bernays–Gödel theory).</p>
+</section>

@@ -1,0 +1,229 @@
+<div class="intro">
+<p>The limit is the concept on which calculus is founded: it describes where a function “tends” when the variable approaches a value, without requiring it to get there. Continuity, derivative, integral and sum of series are defined with it. The rigorous formulation with <span class="m">\varepsilon</span> and <span class="m">\delta</span> is due to Cauchy and Weierstrass (19th century).</p>
+</div><section class="sub"><h3 class="st" id="limites-e-continuidade-definicao-de-limite"><span class="n">21.1</span><span>Definition of limit</span></h3>
+<p>Intuitively, <span class="m">\displaystyle\lim_{x \to a} f(x) = L</span> means that <span class="m">f(x)</span> stays as close to <span class="m">L</span> as you like, as long as <span class="m">x</span> is close enough to <span class="m">a</span> (with <span class="m">x \ne a</span>; the value <span class="m">f(a)</span>, if it exists, doesn’t matter).</p>
+<div class="bx bx-def"><p class="bx-t"><b>Cauchy–Weierstrass definition</b></p>
+<p><span class="m">\displaystyle\lim_{x \to a} f(x) = L</span> if, for every <span class="m">\varepsilon &gt; 0</span>, there exists <span class="m">\delta &gt; 0</span> such that <span class="m">0 &lt; \abs{x - a} &lt; \delta \Rightarrow \abs{f(x) - L} &lt; \varepsilon</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>A proof with <span class="m">\varepsilon</span>–<span class="m">\delta</span></b></p>
+<p><span class="m">\lim_{x\to3}(2x + 1) = 7</span>: given <span class="m">\varepsilon &gt; 0</span>, take <span class="m">\delta = \varepsilon/2</span>. If <span class="m">\abs{x - 3} &lt; \delta</span>, then <span class="m">\abs{(2x + 1) - 7} = 2\abs{x - 3} &lt; \varepsilon</span>.</p>
+</div>
+<ul>
+<li><strong>One-sided limits</strong>: <span class="m">\lim_{x\to a^-}</span> (from the left) and <span class="m">\lim_{x\to a^+}</span> (from the right). The limit exists if and only if the one-sided limits exist and are equal. E.g., <span class="m">\lim_{x\to0}\frac{\abs x}{x}</span> doesn’t exist (<span class="m">-1</span> and <span class="m">1</span>).</li>
+<li>The limit, when it exists, is <strong>unique</strong>.</li>
+<li><strong>Sequential criterion</strong> (Heine): <span class="m">\lim_{x\to a}f(x) = L</span> if and only if <span class="m">f(x_n) \to L</span> for every sequence <span class="m">x_n \to a</span> with <span class="m">x_n \ne a</span>. Useful for proving that a limit doesn’t exist (<span class="m">\sen\frac1x</span> at 0).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-propriedades-e-teorema-do-confronto"><span class="n">21.2</span><span>Properties and the squeeze theorem</span></h3>
+<p>If <span class="m">\lim f = L</span> and <span class="m">\lim g = M</span>: <span class="m">\lim(f \pm g) = L \pm M</span>; <span class="m">\lim(fg) = LM</span>; <span class="m">\lim\frac fg = \frac LM</span> (<span class="m">M \ne 0</span>); <span class="m">\lim f^n = L^n</span>; <span class="m">\lim\sqrt[n]f = \sqrt[n]L</span>; and for <span class="m">g</span> continuous at <span class="m">L</span>, <span class="m">\lim g(f(x)) = g(L)</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Squeeze (sandwich) theorem</b></p>
+<p>If <span class="m">g(x) \le f(x) \le h(x)</span> near <span class="m">a</span> and <span class="m">\lim g = \lim h = L</span>, then <span class="m">\lim f = L</span>. Consequence: if <span class="m">f \to 0</span> and <span class="m">g</span> is bounded, then <span class="m">fg \to 0</span>. E.g., <span class="m">\lim_{x\to0}x\sen\frac1x = 0</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-limites-infinitos-e-no-infinito"><span class="n">21.3</span><span>Infinite limits and limits at infinity</span></h3>
+<ul>
+<li><span class="m">\lim_{x\to a}f(x) = +\infty</span>: <span class="m">f</span> exceeds any value near <span class="m">a</span> (vertical asymptote <span class="m">x = a</span>). E.g., <span class="m">\lim_{x\to0}\frac{1}{x^2} = +\infty</span>.</li>
+<li><span class="m">\lim_{x\to+\infty}f(x) = L</span>: horizontal asymptote <span class="m">y = L</span>. Oblique asymptote <span class="m">y = mx + n</span>: <span class="m">m = \lim\frac{f(x)}{x}</span>, <span class="m">n = \lim(f(x) - mx)</span>.</li>
+<li><strong>Rational functions at infinity</strong>: only the highest-degree terms matter. <span class="m">\lim_{x\to\infty}\frac{3x^2 + 1}{2x^2 - x} = \frac32</span>.</li>
+<li><strong>Hierarchy of growth</strong> (<span class="m">x \to +\infty</span>, <span class="m">a &gt; 0</span>, <span class="m">b &gt; 1</span>): <span class="md">\ln x \ll x^a \ll b^x \ll x! \ll x^x,\qquad\text{that is,}\quad \lim\frac{\ln x}{x^a} = \lim\frac{x^a}{b^x} = 0.</span></li>
+</ul>
+<p>Arithmetic at infinity (for limits, not numbers): <span class="m">\infty + \infty = \infty</span>; <span class="m">\infty \cdot \infty = \infty</span>; <span class="m">c \cdot \infty = \pm\infty</span> (<span class="m">c \ne 0</span>); <span class="m">\frac{c}{\pm\infty} = 0</span>; <span class="m">\frac{c}{0^+} = +\infty</span> (<span class="m">c &gt; 0</span>).</p>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-indeterminacoes-e-tecnicas"><span class="n">21.4</span><span>Indeterminate forms and techniques</span></h3>
+<p>The forms <span class="m">\dfrac00</span>, <span class="m">\dfrac\infty\infty</span>, <span class="m">\infty - \infty</span>, <span class="m">0 \cdot \infty</span>, <span class="m">1^\infty</span>, <span class="m">0^0</span>, <span class="m">\infty^0</span> have no fixed value: they depend on the function.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Factor and simplify</td>
+<td><span class="m">\lim_{x\to2}\frac{x^2 - 4}{x - 2} = \lim_{x\to2}(x + 2) = 4</span></td>
+</tr>
+<tr>
+<td>Rationalize</td>
+<td><span class="m">\lim_{x\to0}\frac{\sqrt{x + 1} - 1}{x} = \lim_{x\to0}\frac{1}{\sqrt{x + 1} + 1} = \frac12</span></td>
+</tr>
+<tr>
+<td>Divide by the highest power</td>
+<td><span class="m">\lim_{x\to\infty}\frac{5x^3 - x}{2x^3 + 7} = \frac52</span></td>
+</tr>
+<tr>
+<td>Conjugate in <span class="m">\infty - \infty</span></td>
+<td><span class="m">\lim_{x\to\infty}\left(\sqrt{x^2 + x} - x\right) = \lim\frac{x}{\sqrt{x^2 + x} + x} = \frac12</span></td>
+</tr>
+<tr>
+<td>Fundamental limits</td>
+<td><span class="m">\lim_{x\to0}\frac{\sen 5x}{3x} = \frac53</span></td>
+</tr>
+<tr>
+<td>L’Hôpital’s rule</td>
+<td><span class="m">\lim_{x\to0}\frac{e^x - 1 - x}{x^2} = \lim\frac{e^x - 1}{2x} = \lim\frac{e^x}{2} = \frac12</span></td>
+</tr>
+<tr>
+<td>Exponential and logarithm (<span class="m">1^\infty</span>, <span class="m">0^0</span>, <span class="m">\infty^0</span>)</td>
+<td>write <span class="m">f^g = e^{g\ln f}</span>; for <span class="m">1^\infty</span>: <span class="m">\lim f^g = e^{\lim g\,(f - 1)}</span></td>
+</tr>
+<tr>
+<td>Taylor expansions</td>
+<td><span class="m">\lim_{x\to0}\frac{\sen x - x}{x^3} = \lim\frac{-x^3/6 + \cdots}{x^3} = -\frac16</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-limites-fundamentais"><span class="n">21.5</span><span>Fundamental limits</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\sen x}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\tg x}{x}</span>, <span class="m">\ \lim_{x\to0}\dfrac{\arcsen x}{x}</span>, <span class="m">\ \lim_{x\to0}\dfrac{\arctg x}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{1 - \cos x}{x^2}</span></td>
+<td><span class="m">\dfrac12</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to\pm\infty}\left(1 + \dfrac1x\right)^x</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to\infty}\left(1 + \dfrac ax\right)^{bx}</span></td>
+<td><span class="m">e^{ab}</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}(1 + x)^{1/x}</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{a^x - 1}{x}</span></td>
+<td><span class="m">\ln a</span> (in particular <span class="m">\frac{e^x - 1}{x} \to 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{\ln(1 + x)}{x}</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0}\dfrac{(1 + x)^r - 1}{x}</span></td>
+<td><span class="m">r</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0^+}x\ln x</span></td>
+<td><span class="m">0</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{x\to0^+}x^x</span></td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\sqrt[n]{n}</span> and <span class="m">\lim_{n\to\infty}\sqrt[n]{a}</span> (<span class="m">a &gt; 0</span>)</td>
+<td><span class="m">1</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\dfrac{n}{\sqrt[n]{n!}}</span></td>
+<td><span class="m">e</span></td>
+</tr>
+<tr>
+<td><span class="m">\lim_{n\to\infty}\left(1 + \dfrac12 + \cdots + \dfrac1n - \ln n\right)</span></td>
+<td><span class="m">\gamma \approx 0.5772</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-dem"><p class="bx-t"><b>Why <span class="m">\frac{\sen x}{x} \to 1</span></b></p>
+<p>For <span class="m">0 &lt; x &lt; \frac\pi2</span>, comparing areas on the unit circle (inscribed triangle, sector, triangle with the tangent): <span class="m">\sen x &lt; x &lt; \tg x</span>. Dividing by <span class="m">\sen x</span>: <span class="m">1 &lt; \frac{x}{\sen x} &lt; \frac{1}{\cos x}</span>; since <span class="m">\cos x \to 1</span>, the squeeze theorem gives the result (and parity takes care of <span class="m">x &lt; 0</span>).</p>
+</div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-continuidade"><span class="n">21.6</span><span>Continuity</span></h3>
+<p><span class="m">f</span> is <strong>continuous at <span class="m">a</span></strong> if (i) <span class="m">f(a)</span> exists, (ii) <span class="m">\lim_{x\to a}f(x)</span> exists and (iii) they are equal. It is continuous on an interval if it is continuous at each point (with one-sided limits at the endpoints). These are continuous on their domains: polynomials, rational functions, roots, exponentials, logarithms, trigonometric functions and their inverses, and sums, products, quotients and compositions of them.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Discontinuity</th>
+<th>Example</th>
+<th>Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Removable</td>
+<td><span class="m">\frac{\sen x}{x}</span> at 0</td>
+<td>the limit exists but differs from <span class="m">f(a)</span> or <span class="m">f(a)</span> doesn’t exist; redefining <span class="m">f(a)</span> fixes it</td>
+</tr>
+<tr>
+<td>Jump</td>
+<td><span class="m">\lfloor x \rfloor</span> at the integers</td>
+<td>finite, different one-sided limits</td>
+</tr>
+<tr>
+<td>Infinite</td>
+<td><span class="m">\frac1x</span> at 0</td>
+<td>some one-sided limit is infinite</td>
+</tr>
+<tr>
+<td>Oscillating (essential)</td>
+<td><span class="m">\sen\frac1x</span> at 0</td>
+<td>there is no one-sided limit</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-teoremas-sobre-funcoes-continuas"><span class="n">21.7</span><span>Theorems on continuous functions</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Intermediate value theorem (Bolzano)</b></p>
+<p>If <span class="m">f</span> is continuous on <span class="m">[a, b]</span> and <span class="m">k</span> is between <span class="m">f(a)</span> and <span class="m">f(b)</span>, there is <span class="m">c \in [a, b]</span> with <span class="m">f(c) = k</span>. In particular, if <span class="m">f(a)</span> and <span class="m">f(b)</span> have opposite signs, <span class="m">f</span> has a root in <span class="m">(a, b)</span> (this is what justifies the <strong>bisection method</strong>).</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Curious consequences</b></p>
+<ul>
+<li>Every real polynomial of odd degree has a real root.</li>
+<li>At any instant, there are two antipodal points on the equator with the same temperature (apply the IVT to <span class="m">T(\theta) - T(\theta + \pi)</span>).</li>
+<li>A table with four equal legs on a continuous floor can be rotated until it stands firm.</li>
+</ul>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Weierstrass’s theorem (extreme values)</b></p>
+<p>Every continuous function on a <strong>closed and bounded</strong> interval <span class="m">[a, b]</span> is bounded and attains an absolute maximum and minimum. (It fails on open intervals: <span class="m">\frac1x</span> on <span class="m">(0, 1]</span>.)</p>
+</div>
+<ul>
+<li>The inverse of a continuous, strictly monotone function on an interval is continuous.</li>
+<li><strong>Uniform continuity</strong>: a <span class="m">\forall\varepsilon\ \exists\delta</span> that works for all points at once. <strong>Heine–Cantor</strong>: continuous on <span class="m">[a, b]</span> implies uniformly continuous. (<span class="m">x^2</span> on <span class="m">\R</span> and <span class="m">\frac1x</span> on <span class="m">(0, 1]</span> are continuous but not uniformly.)</li>
+<li><strong>Lipschitz</strong>: <span class="m">\abs{f(x) - f(y)} \le K\abs{x - y}</span>; implies uniform continuity.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="limites-e-continuidade-notacao-assintotica"><span class="n">21.8</span><span>Asymptotic notation</span></h3>
+<p>When <span class="m">x \to a</span> (or <span class="m">\infty</span>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Notation</th>
+<th>Meaning</th>
+<th>Example (<span class="m">x \to 0</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">f = o(g)</span></td>
+<td><span class="m">f/g \to 0</span> (<span class="m">f</span> is negligible compared with <span class="m">g</span>)</td>
+<td><span class="m">x^2 = o(x)</span></td>
+</tr>
+<tr>
+<td><span class="m">f = O(g)</span></td>
+<td><span class="m">\abs{f/g}</span> bounded</td>
+<td><span class="m">\sen x = O(x)</span></td>
+</tr>
+<tr>
+<td><span class="m">f \sim g</span></td>
+<td><span class="m">f/g \to 1</span> (equivalent)</td>
+<td><span class="m">\sen x \sim x</span>, <span class="m">\ \ln(1 + x) \sim x</span>, <span class="m">\ 1 - \cos x \sim \frac{x^2}{2}</span></td>
+</tr>
+<tr>
+<td><span class="m">f = \Theta(g)</span></td>
+<td><span class="m">f = O(g)</span> and <span class="m">g = O(f)</span></td>
+<td><span class="m">2x + x^2 = \Theta(x)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In products and quotients you can replace a function by an equivalent one; in sums, not without care (<span class="m">\sen x - x \not\sim x - x</span>). In computing, <span class="m">O(n\log n)</span> describes the growth of an algorithm’s cost as <span class="m">n \to \infty</span>.</p>
+</section>

@@ -1,0 +1,365 @@
+<div class="intro">
+<p>Sequences put values in order; arithmetic and geometric progressions are the two simplest models of growth (always adding the same value, always multiplying by the same factor). Financial mathematics is, to a large extent, the application of geometric progressions to money over time.</p>
+</div><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-sequencias"><span class="n">8.1</span><span>Sequences</span></h3>
+<p>A <strong>sequence</strong> is a function <span class="m">a\colon \N^* \to \R</span>, written <span class="m">(a_1, a_2, a_3, \dots)</span> or <span class="m">(a_n)</span>. It can be given by a <strong>general term</strong> (<span class="m">a_n = n^2</span>) or by a <strong>recurrence</strong> (<span class="m">a_1 = 1</span>, <span class="m">a_{n+1} = 2a_n + 1</span>, which gives <span class="m">a_n = 2^n - 1</span>). It is <strong>increasing</strong> if <span class="m">a_{n+1} &gt; a_n</span>, <strong>decreasing</strong> if <span class="m">a_{n+1} &lt; a_n</span>, <strong>bounded</strong> if <span class="m">\abs{a_n} \le M</span> for every <span class="m">n</span>. Convergence and limits are in the chapter on series.</p>
+<p><strong>Finite differences</strong>: <span class="m">\Delta a_n = a_{n+1} - a_n</span>. If the differences of order <span class="m">k</span> are constant, the general term is a polynomial of degree <span class="m">k</span> in <span class="m">n</span> (an AP has constant <span class="m">\Delta</span>; a “2nd-order AP”, such as <span class="m">1, 3, 6, 10, 15</span>, has constant <span class="m">\Delta^2</span> and a quadratic general term).</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-progressao-aritmetica-pa"><span class="n">8.2</span><span>Arithmetic progressions (AP)</span></h3>
+<p>Each term is the previous one plus a constant <span class="m">r</span> (the <strong>common difference</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General term</td>
+<td><span class="m">a_n = a_1 + (n - 1)r = a_k + (n - k)r</span></td>
+</tr>
+<tr>
+<td>Sum of the first <span class="m">n</span></td>
+<td><span class="m">S_n = \dfrac{(a_1 + a_n)\,n}{2} = n a_1 + \dfrac{n(n-1)}{2}r</span></td>
+</tr>
+<tr>
+<td>Middle term</td>
+<td><span class="m">a_k = \dfrac{a_{k-1} + a_{k+1}}{2}</span> (arithmetic mean of the neighbors)</td>
+</tr>
+<tr>
+<td>Terms equidistant from the ends</td>
+<td><span class="m">a_1 + a_n = a_2 + a_{n-1} = \cdots</span></td>
+</tr>
+<tr>
+<td>Three terms in AP</td>
+<td><span class="m">x - r,\ x,\ x + r</span></td>
+</tr>
+<tr>
+<td>Inserting <span class="m">k</span> means between <span class="m">a</span> and <span class="m">b</span></td>
+<td><span class="m">r = \dfrac{b - a}{k + 1}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><span class="m">r &gt; 0</span>: increasing; <span class="m">r &lt; 0</span>: decreasing; <span class="m">r = 0</span>: constant. Gauss’s sum: <span class="m">1 + 2 + \cdots + 100 = \frac{101 \cdot 100}{2} = 5050</span>.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-progressao-geometrica-pg"><span class="n">8.3</span><span>Geometric progressions (GP)</span></h3>
+<p>Each term is the previous one times a constant <span class="m">q</span> (the <strong>common ratio</strong>).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General term</td>
+<td><span class="m">a_n = a_1\,q^{n-1} = a_k\,q^{n-k}</span></td>
+</tr>
+<tr>
+<td>Sum of the first <span class="m">n</span> (<span class="m">q \ne 1</span>)</td>
+<td><span class="m">S_n = a_1\,\dfrac{q^n - 1}{q - 1} = \dfrac{a_n q - a_1}{q - 1}</span></td>
+</tr>
+<tr>
+<td>Infinite sum (<span class="m">\abs q &lt; 1</span>)</td>
+<td><span class="m">S_\infty = \dfrac{a_1}{1 - q}</span></td>
+</tr>
+<tr>
+<td>Product of the first <span class="m">n</span></td>
+<td><span class="m">P_n = a_1^n\, q^{n(n-1)/2}</span>, <span class="m">\quad \abs{P_n} = \sqrt{(a_1 a_n)^n}</span></td>
+</tr>
+<tr>
+<td>Middle term</td>
+<td><span class="m">a_k^2 = a_{k-1}\,a_{k+1}</span> (geometric mean of the neighbors)</td>
+</tr>
+<tr>
+<td>Three terms in GP</td>
+<td><span class="m">\dfrac xq,\ x,\ xq</span></td>
+</tr>
+<tr>
+<td>Inserting <span class="m">k</span> means between <span class="m">a</span> and <span class="m">b</span></td>
+<td><span class="m">q = \sqrt[k+1]{b/a}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Classification: increasing (<span class="m">a_1 &gt; 0</span> and <span class="m">q &gt; 1</span>, or <span class="m">a_1 &lt; 0</span> and <span class="m">0 &lt; q &lt; 1</span>), decreasing, constant (<span class="m">q = 1</span>), alternating (<span class="m">q &lt; 0</span>), stationary (<span class="m">q = 0</span>).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Infinite sum and repeating decimal</b></p>
+<p><span class="m">0.\overline{6} = \frac{6}{10} + \frac{6}{100} + \cdots = \dfrac{6/10}{1 - 1/10} = \dfrac23</span>. And Zeno’s paradox: <span class="m">\frac12 + \frac14 + \frac18 + \cdots = 1</span>.</p>
+</div>
+<p><strong>AP vs. GP</strong>: the logarithms of the terms of a positive GP form an AP; applying <span class="m">2^x</span> to the terms of an AP gives a GP.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-somatorios-e-produtorios"><span class="n">8.4</span><span>Sums and products</span></h3>
+<p><span class="m">\displaystyle\sum_{k=1}^{n} a_k = a_1 + \cdots + a_n</span> and <span class="m">\displaystyle\prod_{k=1}^{n} a_k = a_1 \cdots a_n</span>. Properties: <span class="m">\sum (a_k + b_k) = \sum a_k + \sum b_k</span>; <span class="m">\ \sum c\,a_k = c\sum a_k</span>; <span class="m">\ \sum_{k=1}^n c = nc</span>; change of index <span class="m">\sum_{k=1}^{n} a_k = \sum_{j=0}^{n-1} a_{j+1}</span>; <strong>telescoping</strong> <span class="m">\sum_{k=1}^{n} (b_{k+1} - b_k) = b_{n+1} - b_1</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sum</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k</span></td>
+<td><span class="m">\dfrac{n(n+1)}{2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^2</span></td>
+<td><span class="m">\dfrac{n(n+1)(2n+1)}{6}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^3</span></td>
+<td><span class="m">\left(\dfrac{n(n+1)}{2}\right)^2</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k^4</span></td>
+<td><span class="m">\dfrac{n(n+1)(2n+1)(3n^2 + 3n - 1)}{30}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} (2k - 1)</span></td>
+<td><span class="m">n^2</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k(k+1)</span></td>
+<td><span class="m">\dfrac{n(n+1)(n+2)}{3}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} \dfrac{1}{k(k+1)}</span></td>
+<td><span class="m">1 - \dfrac{1}{n+1} = \dfrac{n}{n+1}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=0}^{n} x^k</span></td>
+<td><span class="m">\dfrac{x^{n+1} - 1}{x - 1}</span> (<span class="m">x \ne 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{n} k\,x^{k}</span></td>
+<td><span class="m">\dfrac{x - (n+1)x^{n+1} + n x^{n+2}}{(1 - x)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=1}^{\infty} k\,x^{k}</span></td>
+<td><span class="m">\dfrac{x}{(1-x)^2}</span> (<span class="m">\abs x &lt; 1</span>)</td>
+</tr>
+<tr>
+<td><span class="m">\sum_{k=0}^{n} \binom nk</span></td>
+<td><span class="m">2^n</span></td>
+</tr>
+<tr>
+<td><span class="m">H_n = \sum_{k=1}^{n} \dfrac1k</span></td>
+<td><span class="m">\approx \ln n + \gamma + \dfrac{1}{2n}</span>, <span class="m">\ \gamma \approx 0.5772</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Faulhaber’s formula</strong>: <span class="m">\displaystyle\sum_{k=1}^{n} k^p = \frac{1}{p+1}\sum_{j=0}^{p} \binom{p+1}{j} B_j\, n^{p+1-j}</span>, with the Bernoulli numbers in the convention <span class="m">B_1 = +\frac12</span> (the table of <span class="m">B_n</span> is in the chapter on special functions).</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-juros-simples-e-compostos"><span class="n">8.5</span><span>Simple and compound interest</span></h3>
+<p>Notation: <span class="m">C</span> (principal or present value), <span class="m">i</span> (rate per period, as a decimal), <span class="m">t</span> or <span class="m">n</span> (number of periods), <span class="m">J</span> (interest), <span class="m">M</span> (amount or future value). Rate and term must be in the <strong>same unit of time</strong>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Interest</th>
+<th>Amount</th>
+<th>Growth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple</td>
+<td><span class="m">J = C\,i\,t</span></td>
+<td><span class="m">M = C(1 + it)</span></td>
+<td>linear (AP)</td>
+</tr>
+<tr>
+<td>Compound</td>
+<td><span class="m">J = M - C</span></td>
+<td><span class="m">M = C(1 + i)^t</span></td>
+<td>exponential (GP)</td>
+</tr>
+<tr>
+<td>Continuous</td>
+<td>—</td>
+<td><span class="m">M = C\,e^{rt}</span></td>
+<td>limit of ever more frequent compounding</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Compound interest</b></p>
+<p>R$ 1,000.00 at 2% a month for 12 months: <span class="m">M = 1000 \cdot 1.02^{12} \approx</span> R$ 1,268.24 (interest of R$ 268.24; with simple interest it would be R$ 240.00).</p>
+</div>
+<p><strong>Time needed</strong>: <span class="m">t = \dfrac{\ln(M/C)}{\ln(1 + i)}</span>. To double the principal: <span class="m">t = \dfrac{\ln 2}{\ln(1 + i)} \approx \dfrac{72}{100\,i}</span> (<strong>rule of 72</strong>; at 1% a month, 69.7 months).</p>
+<h4>Rates</h4>
+<ul>
+<li><strong>Proportional</strong> (simple interest): <span class="m">i_{\text{year}} = 12\,i_{\text{month}}</span>.</li>
+<li><strong>Equivalent</strong> (compound interest): they produce the same amount. <span class="m">(1 + i_{\text{year}}) = (1 + i_{\text{month}})^{12} = (1 + i_{\text{day}})^{360}</span> (360-day year) or <span class="m">^{252}</span> (business days, used in the Brazilian market). E.g., 1% a month is equivalent to 12.68% a year; 12% a year is equivalent to 0.9489% a month.</li>
+<li><strong>Nominal vs. effective</strong>: “12% a year compounded monthly” is a nominal rate; the effective monthly rate is 1% and the effective annual rate is <span class="m">1.01^{12} - 1 \approx 12.68\,\%</span>. With continuous compounding the nominal rate <span class="m">r</span> becomes the effective <span class="m">e^r - 1</span>.</li>
+<li><strong>Real rate (Fisher equation)</strong>: <span class="m">(1 + i_{\text{nominal}}) = (1 + i_{\text{real}})(1 + i_{\text{inflation}})</span>. Earning 10% with 4% inflation gives a real gain of <span class="m">\frac{1.10}{1.04} - 1 \approx 5.77\,\%</span>, not 6%.</li>
+<li><strong>Accumulated inflation</strong>: <span class="m">(1 + i_1)(1 + i_2)\cdots(1 + i_n) - 1</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-descontos-e-valor-do-dinheiro-no-tempo"><span class="n">8.6</span><span>Discounts and the time value of money</span></h3>
+<p>Paying an amount of face value <span class="m">N</span> in advance by <span class="m">t</span> periods gives present value <span class="m">A</span> and discount <span class="m">D = N - A</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Present value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple bank discount (rate <span class="m">d</span> on <span class="m">N</span>)</td>
+<td><span class="m">A = N(1 - dt)</span></td>
+</tr>
+<tr>
+<td>Simple true discount</td>
+<td><span class="m">A = \dfrac{N}{1 + it}</span></td>
+</tr>
+<tr>
+<td>Compound true discount</td>
+<td><span class="m">A = \dfrac{N}{(1 + i)^t}</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>A R$ 5,000 note cashed 3 months early at 2% a month</b></p>
+<p>Simple bank: <span class="m">D = 5000 \cdot 0.02 \cdot 3 = 300</span>, <span class="m">A = 4700</span>. Simple true: <span class="m">A = 5000/1.06 \approx 4716.98</span>. Compound: <span class="m">A = 5000/1.02^3 \approx 4711.61</span>. The simple bank discount corresponds to an effective rate higher than <span class="m">d</span>: here, <span class="m">\frac{300}{4700} \approx 6.38\,\%</span> over the quarter.</p>
+</div>
+<p><strong>Equivalence of capital</strong>: at focal date <span class="m">0</span>, a value <span class="m">V</span> at date <span class="m">t</span> is worth <span class="m">V/(1 + i)^t</span>; cash flows are always compared (added) at the same date.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-series-uniformes-de-pagamentos-rendas"><span class="n">8.7</span><span>Uniform payment series (annuities)</span></h3>
+<p>Equal payments <span class="m">P</span> (installment, PMT) over <span class="m">n</span> consecutive periods, rate <span class="m">i</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Present value, ordinary annuity (1st payment at the end of the 1st period)</td>
+<td><span class="m">PV = P\,\dfrac{1 - (1 + i)^{-n}}{i}</span></td>
+</tr>
+<tr>
+<td>Payment from the present value</td>
+<td><span class="m">P = PV\,\dfrac{i}{1 - (1 + i)^{-n}} = PV\,\dfrac{i(1+i)^n}{(1+i)^n - 1}</span></td>
+</tr>
+<tr>
+<td>Future value (accumulated deposits)</td>
+<td><span class="m">FV = P\,\dfrac{(1 + i)^n - 1}{i}</span></td>
+</tr>
+<tr>
+<td>Annuity due (1st payment up front)</td>
+<td>multiply the ordinary <span class="m">PV</span> or <span class="m">FV</span> by <span class="m">(1 + i)</span></td>
+</tr>
+<tr>
+<td>Deferred by <span class="m">k</span> grace periods</td>
+<td>divide the <span class="m">PV</span> by <span class="m">(1 + i)^k</span></td>
+</tr>
+<tr>
+<td>Perpetuity</td>
+<td><span class="m">PV = \dfrac{P}{i}</span></td>
+</tr>
+<tr>
+<td>Growing perpetuity (rate <span class="m">g &lt; i</span>)</td>
+<td><span class="m">PV = \dfrac{P_1}{i - g}</span> (Gordon model)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Monthly savings</b></p>
+<p>Depositing R$ 500 a month for 10 years at 0.8% a month: <span class="m">FV = 500\,\frac{1.008^{120} - 1}{0.008} \approx</span> R$ 100,109, for R$ 60,000 deposited.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-sistemas-de-amortizacao"><span class="n">8.8</span><span>Loan amortization systems</span></h3>
+<p>Initial balance <span class="m">PV</span>, rate <span class="m">i</span>, <span class="m">n</span> payments. In each period, <strong>interest</strong> <span class="m">J_k = i \cdot B_{k-1}</span> and <strong>principal repaid</strong> <span class="m">A_k = P_k - J_k</span>; the balance falls to <span class="m">B_k = B_{k-1} - A_k</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Payment</th>
+<th>Principal repaid</th>
+<th>Interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price (French)</td>
+<td>constant: <span class="m">P = PV\frac{i}{1-(1+i)^{-n}}</span></td>
+<td>increasing as a GP: <span class="m">A_k = A_1(1 + i)^{k-1}</span></td>
+<td>decreasing</td>
+</tr>
+<tr>
+<td>SAC (constant principal)</td>
+<td>decreasing as an AP: <span class="m">P_k = \frac{PV}{n}\,[1 + i(n - k + 1)]</span></td>
+<td>constant: <span class="m">A = PV/n</span></td>
+<td>decreasing as an AP</td>
+</tr>
+<tr>
+<td>American</td>
+<td>interest only, <span class="m">PV \cdot i</span>; in the last one, <span class="m">PV(1 + i)</span></td>
+<td>all at the end</td>
+<td>constant</td>
+</tr>
+<tr>
+<td>SACRE / mixed</td>
+<td>combinations used in Brazilian home loans</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>R$ 10,000 in 5 monthly payments at 1% a month</b></p>
+<p><strong>Price</strong>: payment <span class="m">\approx</span> R$ 2,060.40.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th style="text-align:center"><span class="m">k</span></th>
+<th style="text-align:right">Interest</th>
+<th style="text-align:right">Principal repaid</th>
+<th style="text-align:right">Payment</th>
+<th style="text-align:right">Balance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">1</td>
+<td style="text-align:right">100.00</td>
+<td style="text-align:right">1,960.40</td>
+<td style="text-align:right">2,060.40</td>
+<td style="text-align:right">8,039.60</td>
+</tr>
+<tr>
+<td style="text-align:center">2</td>
+<td style="text-align:right">80.40</td>
+<td style="text-align:right">1,980.00</td>
+<td style="text-align:right">2,060.40</td>
+<td style="text-align:right">6,059.60</td>
+</tr>
+<tr>
+<td style="text-align:center">3</td>
+<td style="text-align:right">60.60</td>
+<td style="text-align:right">1,999.80</td>
+<td style="text-align:right">2,060.40</td>
+<td style="text-align:right">4,059.80</td>
+</tr>
+<tr>
+<td style="text-align:center">4</td>
+<td style="text-align:right">40.60</td>
+<td style="text-align:right">2,019.80</td>
+<td style="text-align:right">2,060.40</td>
+<td style="text-align:right">2,040.00</td>
+</tr>
+<tr>
+<td style="text-align:center">5</td>
+<td style="text-align:right">20.40</td>
+<td style="text-align:right">2,040.00</td>
+<td style="text-align:right">2,060.40</td>
+<td style="text-align:right">0.00</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total interest: R$ 301.99. <strong>SAC</strong>: R$ 2,000 of principal each time; payments of 2,100, 2,080, 2,060, 2,040 and 2,020; total interest R$ 300.00. With SAC the first payment is larger, but you pay less interest overall because the balance falls faster.</p>
+</div>
+<p>On a home loan of R$ 200,000 over 360 months at 0.9% a month, the Price payment is about R$ 1,874 (total paid ≈ R$ 674,800); with SAC the first payment is about R$ 2,356 and the last, R$ 561.</p>
+</section><section class="sub"><h3 class="st" id="sequencias-somatorios-e-matematica-financeira-analise-de-investimentos"><span class="n">8.9</span><span>Investment analysis</span></h3>
+<ul>
+<li><strong>Net present value</strong>: <span class="m">NPV = \displaystyle\sum_{t=0}^{n} \frac{CF_t}{(1 + i)^t}</span>, with <span class="m">CF_0</span> usually negative (investment) and <span class="m">i</span> the minimum acceptable rate of return (MARR). Accept the project if <span class="m">NPV &gt; 0</span>.</li>
+<li><strong>Internal rate of return (IRR)</strong>: the rate that makes the NPV zero; computed numerically. Unconventional cash flows (several sign changes) can have more than one IRR.</li>
+<li><strong>Payback</strong>: time until the investment is recovered (simple or discounted).</li>
+<li><strong>Total effective cost</strong> (<em>CET</em>, on Brazilian loans; similar to the APR): the IRR of the loan’s cash flow including fees, insurance and taxes; it’s what lets you compare credit offers.</li>
+</ul>
+<div class="bx bx-ex"><p class="bx-t"><b>NPV and IRR</b></p>
+<p>Invest R$ 1,000 today to receive R$ 400 at the end of each of the next 3 years. With an MARR of 10% a year, <span class="m">NPV = -1000 + \frac{400}{1.1} + \frac{400}{1.1^2} + \frac{400}{1.1^3} \approx -5.26</span> (reject). The IRR is about 9.70% a year, slightly below the MARR.</p>
+</div>
+</section>

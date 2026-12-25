@@ -1,0 +1,301 @@
+<div class="intro">
+<p>Statistics turns data into conclusions with controlled uncertainty. <strong>Descriptive</strong> statistics summarizes and displays the data; <strong>inferential</strong> statistics uses a sample to draw conclusions about the population, with margins of error and confidence levels calculated through probability.</p>
+</div><section class="sub"><h3 class="st" id="estatistica-conceitos-basicos"><span class="n">18.1</span><span>Basic concepts</span></h3>
+<ul>
+<li><strong>Population</strong>: the set of interest; <strong>sample</strong>: the part observed. A <strong>parameter</strong> describes the population (<span class="m">\mu</span>, <span class="m">\sigma</span>, <span class="m">p</span>); a <strong>statistic</strong> is computed from the sample (<span class="m">\bar x</span>, <span class="m">s</span>, <span class="m">\hat p</span>).</li>
+<li><strong>Variables</strong>: qualitative (nominal, such as color; ordinal, such as level of education) and quantitative (discrete, such as number of children; continuous, such as height).</li>
+<li><strong>Probability sampling</strong>: simple random; systematic (every <span class="m">k</span> elements); stratified (random draws within homogeneous groups); cluster (entire groups are drawn).</li>
+<li>Common <strong>biases</strong>: selection (unrepresentative sample), survivorship (only those who “survived” are observed), response (loaded question), non-response, confirmation.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="estatistica-distribuicoes-de-frequencia-e-graficos"><span class="n">18.2</span><span>Frequency distributions and charts</span></h3>
+<p>Absolute frequency <span class="m">f_i</span>, relative <span class="m">f_i/n</span>, cumulative <span class="m">F_i</span>. Continuous data are grouped into classes; <strong>Sturges’ rule</strong> suggests <span class="m">k \approx 1 + 3.322\log n</span> classes of width <span class="m">h \approx \frac{\text{range}}{k}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Chart</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bar / column</td>
+<td>compare categories</td>
+</tr>
+<tr>
+<td>Pie</td>
+<td>parts of a whole, few categories</td>
+</tr>
+<tr>
+<td>Histogram</td>
+<td>distribution of a continuous variable (areas proportional to the frequencies)</td>
+</tr>
+<tr>
+<td>Frequency polygon and ogive</td>
+<td>shape of the distribution and cumulative frequencies</td>
+</tr>
+<tr>
+<td>Line</td>
+<td>change over time</td>
+</tr>
+<tr>
+<td>Scatter</td>
+<td>relation between two quantitative variables</td>
+</tr>
+<tr>
+<td>Box plot</td>
+<td>five-number summary and outliers</td>
+</tr>
+<tr>
+<td>Stem and leaf</td>
+<td>small samples, keeping the values</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="estatistica-medidas-de-tendencia-central"><span class="n">18.3</span><span>Measures of central tendency</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Raw data</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td><span class="m">\bar x = \dfrac{1}{n}\sum x_i</span> (grouped: <span class="m">\frac{\sum f_i x_i}{n}</span>, with <span class="m">x_i</span> the class midpoint)</td>
+<td>sensitive to extreme values</td>
+</tr>
+<tr>
+<td>Median</td>
+<td>central value of the sorted data: position <span class="m">\frac{n + 1}{2}</span> (mean of the two central ones if <span class="m">n</span> is even)</td>
+<td>robust</td>
+</tr>
+<tr>
+<td>Mode</td>
+<td>most frequent value (there can be several or none)</td>
+<td>the only one for nominal data</td>
+</tr>
+<tr>
+<td>Trimmed mean</td>
+<td>mean after discarding a percentage at each end</td>
+<td>a compromise</td>
+</tr>
+</tbody>
+</table></div>
+<p>For grouped data: median <span class="m">Md = \ell + \dfrac{n/2 - F_{\text{prev}}}{f_{Md}}\,h</span>; Czuber mode <span class="m">Mo = \ell + \dfrac{\Delta_1}{\Delta_1 + \Delta_2}\,h</span> (<span class="m">\ell</span> = lower limit of the class, <span class="m">\Delta_1, \Delta_2</span> = frequency differences from the neighboring classes).</p>
+<p>In right-skewed distributions (income, for example), usually <span class="m">Mo &lt; Md &lt; \bar x</span>; in left-skewed ones, the opposite. The mean minimizes <span class="m">\sum(x_i - c)^2</span>; the median minimizes <span class="m">\sum\abs{x_i - c}</span>.</p>
+</section><section class="sub"><h3 class="st" id="estatistica-separatrizes-e-diagrama-de-caixa"><span class="n">18.4</span><span>Quantiles and box plots</span></h3>
+<p>Quartiles <span class="m">Q_1, Q_2 = Md, Q_3</span> split the sorted data into four parts; deciles into ten; percentiles into a hundred. There are several interpolation methods (spreadsheets and languages differ slightly). <strong>Five-number summary</strong>: minimum, <span class="m">Q_1</span>, median, <span class="m">Q_3</span>, maximum. <strong>Interquartile range</strong>: <span class="m">\text{IQR} = Q_3 - Q_1</span>. Tukey’s rule: values outside <span class="m">[Q_1 - 1.5\,\text{IQR},\ Q_3 + 1.5\,\text{IQR}]</span> are <em>outliers</em>.</p>
+<figure class="fig"><svg aria-label="Anatomy of a box plot" class="fg" role="img" viewbox="0 0 400 170"><defs><marker id="box-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ck" x1="63.2" x2="128" y1="80" y2="80"></line><line class="ck" x1="207.2" x2="300.8" y1="80" y2="80"></line><line class="ck" x1="63.2" x2="63.2" y1="70" y2="90"></line><line class="ck" x1="300.8" x2="300.8" y1="70" y2="90"></line><rect class="fy sk" height="36" width="79.2" x="128" y="62"></rect><line class="cr w3" x1="164" x2="164" y1="62" y2="98"></line><circle class="ck w2" cx="365.6" cy="80" fill="none" r="5"></circle><text class="tx" text-anchor="middle" x="128" y="53">Q₁</text><text class="tx" text-anchor="middle" x="207.2" y="53">Q₃</text><text class="lr" text-anchor="middle" x="164" y="32">median</text><line class="cr thin" x1="164" x2="164" y1="36" y2="60"></line><text class="tm" text-anchor="middle" x="63.2" y="118">minimum</text><text class="tm" text-anchor="middle" x="300.8" y="118">maximum</text><text class="tm" text-anchor="middle" x="365.6" y="118">outlier</text><line class="ck thin" x1="128" x2="207.2" y1="134" y2="134"></line><line class="ck thin" x1="128" x2="128" y1="129" y2="139"></line><line class="ck thin" x1="207.2" x2="207.2" y1="129" y2="139"></line><text class="tm" text-anchor="middle" x="167.6" y="154">IQR = Q₃ − Q₁</text></svg><figcaption>Box plot. The box goes from <span class="m">Q_1</span> to <span class="m">Q_3</span> and holds the central half of the data; the whiskers reach the most extreme values within <span class="m">[Q_1 - 1.5\,\text{IQR},\ Q_3 + 1.5\,\text{IQR}]</span>; anything outside is marked as an outlier.</figcaption></figure>
+</section><section class="sub"><h3 class="st" id="estatistica-medidas-de-dispersao"><span class="n">18.5</span><span>Measures of dispersion</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Measure</th>
+<th>Formula</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Range</td>
+<td><span class="m">x_{\max} - x_{\min}</span></td>
+</tr>
+<tr>
+<td>Mean absolute deviation</td>
+<td><span class="m">\frac1n\sum\abs{x_i - \bar x}</span></td>
+</tr>
+<tr>
+<td>Population variance</td>
+<td><span class="m">\sigma^2 = \frac1N\sum(x_i - \mu)^2</span></td>
+</tr>
+<tr>
+<td>Sample variance</td>
+<td><span class="m">s^2 = \frac{1}{n - 1}\sum(x_i - \bar x)^2 = \dfrac{\sum x_i^2 - n\bar x^2}{n - 1}</span></td>
+</tr>
+<tr>
+<td>Standard deviation</td>
+<td><span class="m">s = \sqrt{s^2}</span> (in the unit of the data)</td>
+</tr>
+<tr>
+<td>Coefficient of variation</td>
+<td><span class="m">CV = \dfrac{s}{\bar x}</span> (dimensionless; compares relative dispersions)</td>
+</tr>
+<tr>
+<td>Standard error of the mean</td>
+<td><span class="m">\dfrac{s}{\sqrt n}</span></td>
+</tr>
+<tr>
+<td>Standard score</td>
+<td><span class="m">z = \dfrac{x - \bar x}{s}</span> (how many standard deviations above the mean)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The divisor <span class="m">n - 1</span> (<strong>Bessel’s correction</strong>) makes <span class="m">s^2</span> an unbiased estimator of <span class="m">\sigma^2</span>: deviations are measured from <span class="m">\bar x</span>, which has already “used up” one degree of freedom. Adding a constant to all the data doesn’t change the variance; multiplying them by <span class="m">k</span> multiplies the standard deviation by <span class="m">\abs k</span>.</p>
+<p><strong>Shape</strong>: Pearson’s skewness <span class="m">\frac{\bar x - Mo}{s}</span> or <span class="m">\frac{3(\bar x - Md)}{s}</span>; moment coefficient of skewness <span class="m">\frac{m_3}{s^3}</span>. <strong>Kurtosis</strong> <span class="m">\frac{m_4}{s^4}</span> equals 3 for the normal; the excess <span class="m">\frac{m_4}{s^4} - 3</span> is positive in leptokurtic distributions (heavy tails) and negative in platykurtic ones.</p>
+</section><section class="sub"><h3 class="st" id="estatistica-estimacao"><span class="n">18.6</span><span>Estimation</span></h3>
+<p>An <strong>estimator</strong> <span class="m">\hat\theta</span> of a parameter <span class="m">\theta</span> is <strong>unbiased</strong> if <span class="m">\E[\hat\theta] = \theta</span>, <strong>consistent</strong> if it converges to <span class="m">\theta</span> as <span class="m">n \to \infty</span>, and <strong>efficient</strong> if it has minimum variance. The mean squared error decomposes as <span class="m">\text{MSE} = \Var(\hat\theta) + \text{bias}^2</span>.</p>
+<ul>
+<li><strong>Maximum likelihood</strong>: chooses the <span class="m">\theta</span> that maximizes <span class="m">L(\theta) = \prod f(x_i; \theta)</span> (in practice, <span class="m">\ln L</span>). For the normal, <span class="m">\hat\mu = \bar x</span> and <span class="m">\hat\sigma^2 = \frac1n\sum(x_i - \bar x)^2</span> (biased, but consistent).</li>
+<li><strong>Method of moments</strong>: sets sample moments equal to theoretical ones.</li>
+</ul>
+<p><strong>Sampling distributions</strong> (normal population or large <span class="m">n</span>):</p>
+<p><span class="md">\bar X \sim N\!\left(\mu, \frac{\sigma^2}{n}\right),\qquad \frac{\bar X - \mu}{S/\sqrt n} \sim t_{n-1},\qquad \frac{(n - 1)S^2}{\sigma^2} \sim \chi^2_{n-1},\qquad \hat p \approx N\!\left(p, \frac{p(1 - p)}{n}\right).</span></p>
+</section><section class="sub"><h3 class="st" id="estatistica-intervalos-de-confianca"><span class="n">18.7</span><span>Confidence intervals</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th><span class="m">1 - \alpha</span> confidence interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean, <span class="m">\sigma</span> known</td>
+<td><span class="m">\bar x \pm z_{\alpha/2}\dfrac{\sigma}{\sqrt n}</span></td>
+</tr>
+<tr>
+<td>Mean, <span class="m">\sigma</span> unknown</td>
+<td><span class="m">\bar x \pm t_{\alpha/2,\,n-1}\dfrac{s}{\sqrt n}</span></td>
+</tr>
+<tr>
+<td>Proportion</td>
+<td><span class="m">\hat p \pm z_{\alpha/2}\sqrt{\dfrac{\hat p(1 - \hat p)}{n}}</span> (with <span class="m">n\hat p \ge 5</span> and <span class="m">n(1 - \hat p) \ge 5</span>; the Wilson interval is more accurate)</td>
+</tr>
+<tr>
+<td>Variance</td>
+<td><span class="m">\left[\dfrac{(n - 1)s^2}{\chi^2_{\alpha/2}},\ \dfrac{(n - 1)s^2}{\chi^2_{1-\alpha/2}}\right]</span> (upper quantiles with <span class="m">n - 1</span> d.f.)</td>
+</tr>
+<tr>
+<td>Difference of means (Welch)</td>
+<td><span class="m">(\bar x_1 - \bar x_2) \pm t\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-obs"><p class="bx-t"><b>What “95% confidence” means</b></p>
+<p>The procedure is right for 95% of the possible samples: if we repeated the sampling many times, about 95% of the intervals built would contain the parameter. It doesn’t mean that the parameter has a 95% probability of being in this specific interval (that reading belongs to the Bayesian credible interval).</p>
+</div>
+<p><strong>Sample size</strong> for margin of error <span class="m">E</span>: mean, <span class="m">n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2</span>; proportion, <span class="m">n = \dfrac{z_{\alpha/2}^2\,p(1 - p)}{E^2}</span>, in the worst case (<span class="m">p = \frac12</span>) <span class="m">n = \dfrac{z^2}{4E^2}</span>. Election poll with 95% confidence and a 2-point margin: <span class="m">n = 2401</span>; with 3 points: <span class="m">n = 1068</span>. This <span class="m">n</span> doesn’t depend on the size of the population (if it is much larger than the sample).</p>
+<div class="tw"><table class="num"><thead><tr><th>confidence</th><th><span class="m">\alpha</span></th><th><span class="m">z_{\alpha/2}</span> (two-tailed)</th><th><span class="m">z_{\alpha}</span> (one-tailed)</th></tr></thead><tbody><tr><td>80 %</td><td>0.2</td><td>1.2816</td><td>0.8416</td></tr><tr><td>90 %</td><td>0.1</td><td>1.6449</td><td>1.2816</td></tr><tr><td>95 %</td><td>0.05</td><td>1.9600</td><td>1.6449</td></tr><tr><td>98 %</td><td>0.02</td><td>2.3263</td><td>2.0537</td></tr><tr><td>99 %</td><td>0.01</td><td>2.5758</td><td>2.3263</td></tr><tr><td>99.5 %</td><td>0.005</td><td>2.8070</td><td>2.5758</td></tr><tr><td>99.9 %</td><td>0.001</td><td>3.2905</td><td>3.0902</td></tr></tbody></table></div>
+</section><section class="sub"><h3 class="st" id="estatistica-testes-de-hipoteses"><span class="n">18.8</span><span>Hypothesis tests</span></h3>
+<p>State the <strong>null hypothesis</strong> <span class="m">H_0</span> (no effect, equality) and the <strong>alternative</strong> <span class="m">H_1</span>. From the data compute a test statistic and the <strong>p-value</strong>: the probability, assuming <span class="m">H_0</span> is true, of getting a result as extreme as the observed one or more so. Reject <span class="m">H_0</span> if <span class="m">p &lt; \alpha</span> (significance level, typically 5%).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><span class="m">H_0</span> true</th>
+<th><span class="m">H_0</span> false</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reject <span class="m">H_0</span></td>
+<td><strong>type I error</strong> (probability <span class="m">\alpha</span>)</td>
+<td>correct decision (<strong>power</strong> <span class="m">1 - \beta</span>)</td>
+</tr>
+<tr>
+<td>Don’t reject <span class="m">H_0</span></td>
+<td>correct decision</td>
+<td><strong>type II error</strong> (probability <span class="m">\beta</span>)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Statistics</th>
+<th>Distribution under <span class="m">H_0</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean, <span class="m">\sigma</span> known</td>
+<td><span class="m">z = \dfrac{\bar x - \mu_0}{\sigma/\sqrt n}</span></td>
+<td><span class="m">N(0, 1)</span></td>
+</tr>
+<tr>
+<td>Mean, <span class="m">\sigma</span> unknown</td>
+<td><span class="m">t = \dfrac{\bar x - \mu_0}{s/\sqrt n}</span></td>
+<td><span class="m">t_{n-1}</span></td>
+</tr>
+<tr>
+<td>Two independent means (Welch)</td>
+<td><span class="m">t = \dfrac{\bar x_1 - \bar x_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}</span></td>
+<td><span class="m">t</span> (Welch–Satterthwaite d.f.)</td>
+</tr>
+<tr>
+<td>Paired data (before/after)</td>
+<td><span class="m">t = \dfrac{\bar d}{s_d/\sqrt n}</span></td>
+<td><span class="m">t_{n-1}</span></td>
+</tr>
+<tr>
+<td>Proportion</td>
+<td><span class="m">z = \dfrac{\hat p - p_0}{\sqrt{p_0(1 - p_0)/n}}</span></td>
+<td><span class="m">N(0, 1)</span></td>
+</tr>
+<tr>
+<td>Goodness of fit (<span class="m">k</span> categories)</td>
+<td><span class="m">\chi^2 = \sum\dfrac{(O_i - E_i)^2}{E_i}</span></td>
+<td><span class="m">\chi^2_{k-1-m}</span> (<span class="m">m</span> estimated parameters)</td>
+</tr>
+<tr>
+<td>Independence (<span class="m">r \times c</span> table)</td>
+<td><span class="m">\chi^2 = \sum\dfrac{(O - E)^2}{E}</span>, <span class="m">\ E = \frac{(\text{row total})(\text{column total})}{n}</span></td>
+<td><span class="m">\chi^2_{(r-1)(c-1)}</span></td>
+</tr>
+<tr>
+<td>Two variances</td>
+<td><span class="m">F = s_1^2/s_2^2</span></td>
+<td><span class="m">F_{n_1 - 1,\,n_2 - 1}</span></td>
+</tr>
+<tr>
+<td>Several means (one-way ANOVA)</td>
+<td><span class="m">F = \dfrac{QM_{\text{between}}}{QM_{\text{within}}}</span></td>
+<td><span class="m">F_{k-1,\,n-k}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nonparametric</strong> (without assuming normality): Mann–Whitney (two independent samples), Wilcoxon (paired), Kruskal–Wallis (several samples), Spearman (rank correlation). Normality: Shapiro–Wilk, Kolmogorov–Smirnov, Q-Q plot.</p>
+<div class="bx bx-alerta"><p class="bx-t"><b>Responsible use</b></p>
+<ul>
+<li>“Not rejecting <span class="m">H_0</span>” doesn’t prove <span class="m">H_0</span>; there may be too little power (small sample).</li>
+<li>Statistical significance isn’t practical relevance: with a huge <span class="m">n</span>, tiny effects give a small <span class="m">p</span>. Report the <strong>effect size</strong> and the confidence interval.</li>
+<li>Testing many hypotheses inflates false positives: with 20 tests at 5%, one “finding” is expected by chance. Correct for it (Bonferroni: use <span class="m">\alpha/m</span>; or control the false discovery rate, Benjamini–Hochberg).</li>
+<li>Choosing the analysis after seeing the data (<em>p-hacking</em>) invalidates the p-value.</li>
+<li>Correlation doesn’t imply causation; for causation, use randomized experiments or causal methods.</li>
+</ul>
+</div>
+</section><section class="sub"><h3 class="st" id="estatistica-correlacao-e-regressao"><span class="n">18.9</span><span>Correlation and regression</span></h3>
+<p><strong>Pearson correlation coefficient</strong> (linear association): <span class="md">r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}},\qquad S_{xy} = \sum(x_i - \bar x)(y_i - \bar y) = \sum x_iy_i - n\bar x\bar y,\qquad S_{xx} = \sum(x_i - \bar x)^2.</span> <span class="m">-1 \le r \le 1</span>; values near <span class="m">\pm1</span> indicate a strong linear relation; <span class="m">r \approx 0</span> doesn’t rule out a nonlinear one (Anscombe’s quartet shows four data sets with the same <span class="m">r</span> and completely different shapes: always draw the plot). Spearman applies Pearson to the ranks (monotone relations).</p>
+<p><strong>Simple linear regression</strong> <span class="m">\hat y = a + bx</span> by <strong>least squares</strong>: <span class="md">b = \frac{S_{xy}}{S_{xx}},\qquad a = \bar y - b\bar x,\qquad R^2 = 1 - \frac{SQ_{\text{res}}}{SQ_{\text{tot}}} = r^2.</span></p>
+<figure class="fig"><svg aria-label="Points and least-squares line" class="fg" role="img" viewbox="0 0 380 260"><defs><marker id="reg-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="92.15" x2="92.15" y1="236" y2="10"></line><line class="gr" x1="158.31" x2="158.31" y1="236" y2="10"></line><line class="gr" x1="224.46" x2="224.46" y1="236" y2="10"></line><line class="gr" x1="290.62" x2="290.62" y1="236" y2="10"></line><line class="gr" x1="356.77" x2="356.77" y1="236" y2="10"></line><line class="gr" x1="26" x2="370" y1="194.91" y2="194.91"></line><line class="gr" x1="26" x2="370" y1="153.82" y2="153.82"></line><line class="gr" x1="26" x2="370" y1="112.73" y2="112.73"></line><line class="gr" x1="26" x2="370" y1="71.64" y2="71.64"></line><line class="gr" x1="26" x2="370" y1="30.55" y2="30.55"></line><line class="ax" marker-end="url(#reg-ah)" x1="26" x2="370" y1="236" y2="236"></line><line class="ax" marker-end="url(#reg-ah)" x1="26" x2="26" y1="236" y2="10"></line><text class="tm" text-anchor="middle" x="92.15" y="253">2</text><text class="tm" text-anchor="middle" x="158.31" y="253">4</text><text class="tm" text-anchor="middle" x="224.46" y="253">6</text><text class="tm" text-anchor="middle" x="290.62" y="253">8</text><text class="tm" text-anchor="middle" x="356.77" y="253">10</text><text class="tm" text-anchor="end" x="20" y="199.41">2</text><text class="tm" text-anchor="end" x="20" y="158.32">4</text><text class="tm" text-anchor="end" x="20" y="117.23">6</text><text class="tm" text-anchor="end" x="20" y="76.14">8</text><text class="tm" text-anchor="end" x="20" y="35.05">10</text><text class="it" text-anchor="end" x="368" y="227">x</text><text class="it" text-anchor="start" x="35" y="23">y</text><line class="cm thin" x1="42.55" x2="42.55" y1="203.32" y2="193.81"></line><line class="cm thin" x1="266.42" x2="266.42" y1="81.64" y2="96.71"></line><line class="cm thin" x1="153.94" x2="153.94" y1="137.78" y2="145.49"></line><line class="cm thin" x1="282.9" x2="282.9" y1="79.41" y2="89.56"></line><line class="cm thin" x1="314.03" x2="314.03" y1="78.79" y2="76.05"></line><line class="cm thin" x1="131.14" x2="131.14" y1="140.79" y2="155.38"></line><line class="cm thin" x1="59.99" x2="59.99" y1="199.01" y2="186.25"></line><line class="cm thin" x1="58.88" x2="58.88" y1="196.59" y2="186.73"></line><line class="cm thin" x1="163.29" x2="163.29" y1="159.15" y2="141.44"></line><line class="cm thin" x1="111.97" x2="111.97" y1="144.8" y2="163.7"></line><line class="cm thin" x1="192.86" x2="192.86" y1="118.67" y2="128.61"></line><line class="cm thin" x1="146.91" x2="146.91" y1="146.53" y2="148.55"></line><line class="cm thin" x1="65.68" x2="65.68" y1="206.28" y2="183.78"></line><line class="cm thin" x1="85.48" x2="85.48" y1="160.5" y2="175.19"></line><line class="cm thin" x1="306.06" x2="306.06" y1="99.73" y2="79.51"></line><line class="cm thin" x1="43.01" x2="43.01" y1="203.31" y2="193.61"></line><line class="cm thin" x1="305.13" x2="305.13" y1="104.48" y2="79.91"></line><line class="cm thin" x1="314.33" x2="314.33" y1="60.37" y2="75.92"></line><line class="cm thin" x1="210.82" x2="210.82" y1="151.55" y2="120.82"></line><line class="cm thin" x1="271.59" x2="271.59" y1="97.59" y2="94.46"></line><line class="cm thin" x1="81.46" x2="81.46" y1="150.07" y2="176.93"></line><line class="cm thin" x1="326.62" x2="326.62" y1="59.77" y2="70.59"></line><line class="cm thin" x1="112.42" x2="112.42" y1="156.48" y2="163.5"></line><line class="cm thin" x1="142.27" x2="142.27" y1="140.5" y2="150.56"></line><line class="cb w25" x1="32.62" x2="363.38" y1="198.12" y2="54.64"></line><circle class="fr" cx="42.55" cy="203.32" r="3.6"></circle><circle class="fr" cx="266.42" cy="81.64" r="3.6"></circle><circle class="fr" cx="153.94" cy="137.78" r="3.6"></circle><circle class="fr" cx="282.9" cy="79.41" r="3.6"></circle><circle class="fr" cx="314.03" cy="78.79" r="3.6"></circle><circle class="fr" cx="131.14" cy="140.79" r="3.6"></circle><circle class="fr" cx="59.99" cy="199.01" r="3.6"></circle><circle class="fr" cx="58.88" cy="196.59" r="3.6"></circle><circle class="fr" cx="163.29" cy="159.15" r="3.6"></circle><circle class="fr" cx="111.97" cy="144.8" r="3.6"></circle><circle class="fr" cx="192.86" cy="118.67" r="3.6"></circle><circle class="fr" cx="146.91" cy="146.53" r="3.6"></circle><circle class="fr" cx="65.68" cy="206.28" r="3.6"></circle><circle class="fr" cx="85.48" cy="160.5" r="3.6"></circle><circle class="fr" cx="306.06" cy="99.73" r="3.6"></circle><circle class="fr" cx="43.01" cy="203.31" r="3.6"></circle><circle class="fr" cx="305.13" cy="104.48" r="3.6"></circle><circle class="fr" cx="314.33" cy="60.37" r="3.6"></circle><circle class="fr" cx="210.82" cy="151.55" r="3.6"></circle><circle class="fr" cx="271.59" cy="97.59" r="3.6"></circle><circle class="fr" cx="81.46" cy="150.07" r="3.6"></circle><circle class="fr" cx="326.62" cy="59.77" r="3.6"></circle><circle class="fr" cx="112.42" cy="156.48" r="3.6"></circle><circle class="fr" cx="142.27" cy="140.5" r="3.6"></circle><text class="lb" text-anchor="start" x="45.85" y="26.44">ŷ = 1,70 + 0,70·x</text><text class="tm" text-anchor="start" x="45.85" y="49.04">r = 0,94</text></svg><figcaption>Least-squares line: it minimizes the sum of the squares of the residuals (vertical segments). Illustrative data generated around <span class="m">y = 1.2 + 0.75x</span>.</figcaption></figure>
+<ul>
+<li><span class="m">R^2</span> is the fraction of the variability of <span class="m">y</span> explained by the model.</li>
+<li>Test of the slope: <span class="m">t = b/\text{EP}(b)</span> with <span class="m">\text{EP}(b) = \frac{s}{\sqrt{S_{xx}}}</span>, <span class="m">s^2 = \frac{SQ_{\text{res}}}{n - 2}</span>, and <span class="m">n - 2</span> d.f.</li>
+<li>Assumptions (LINE): <strong>L</strong>inearity, <strong>I</strong>ndependence of the errors, <strong>N</strong>ormality of the residuals, <strong>E</strong>qual variance (homoscedasticity). Check them with residual plots.</li>
+<li><strong>Multiple regression</strong> <span class="m">\mathbf y = X\boldsymbol\beta + \boldsymbol\varepsilon</span>: <span class="m">\hat{\boldsymbol\beta} = (X^TX)^{-1}X^T\mathbf y</span> (normal equations). Use adjusted <span class="m">R^2</span> and watch out for multicollinearity and overfitting.</li>
+<li><strong>Logistic regression</strong> for binary responses: <span class="m">\ln\frac{p}{1 - p} = \beta_0 + \beta_1x_1 + \cdots</span>; <span class="m">e^{\beta_j}</span> is the odds ratio.</li>
+<li>Don’t extrapolate beyond the observed range; <strong>regression to the mean</strong>: extreme values tend to be followed by values closer to the mean.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="estatistica-estatistica-bayesiana"><span class="n">18.10</span><span>Bayesian statistics</span></h3>
+<p>Bayes’ theorem applied to parameters: <span class="m">\ p(\theta \mid \text{data}) \propto p(\text{data} \mid \theta)\,p(\theta)</span> (posterior ∝ likelihood × prior). The result is a distribution for the parameter, from which you get estimates (mean, mode) and <strong>credible intervals</strong>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Beta–Binomial conjugate prior</b></p>
+<p>With a Beta<span class="m">(\alpha, \beta)</span> prior for a proportion <span class="m">p</span> and <span class="m">k</span> successes in <span class="m">n</span> trials, the posterior is Beta<span class="m">(\alpha + k,\ \beta + n - k)</span>, with mean <span class="m">\frac{\alpha + k}{\alpha + \beta + n}</span>. With a uniform prior (Beta(1, 1)) and 7 successes in 10, the posterior is Beta(8, 4), mean <span class="m">8/12 \approx 0.67</span> (Laplace’s “rule of succession”).</p>
+</div>
+<p>Other conjugates: Normal–Normal (mean), Gamma–Poisson (rate). Complex models use simulation (MCMC: Metropolis–Hastings, Gibbs sampler, Hamiltonian Monte Carlo).</p>
+</section><section class="sub"><h3 class="st" id="estatistica-tabelas-estatisticas"><span class="n">18.11</span><span>Statistical tables</span></h3>
+<details><summary>Standard normal distribution: <span class="m">\Phi(z) = P(Z \le z)</span></summary>
+<p>Row: units and first decimal of <span class="m">z</span>; column: second decimal. For <span class="m">z &lt; 0</span>, use <span class="m">\Phi(-z) = 1 - \Phi(z)</span>.</p>
+<div class="tw"><table class="num ztab"><thead><tr><th><span class="m">z</span></th><th>0.00</th><th>0.01</th><th>0.02</th><th>0.03</th><th>0.04</th><th>0.05</th><th>0.06</th><th>0.07</th><th>0.08</th><th>0.09</th></tr></thead><tbody><tr><td>0.0</td><td>0.5000</td><td>0.5040</td><td>0.5080</td><td>0.5120</td><td>0.5160</td><td>0.5199</td><td>0.5239</td><td>0.5279</td><td>0.5319</td><td>0.5359</td></tr><tr><td>0.1</td><td>0.5398</td><td>0.5438</td><td>0.5478</td><td>0.5517</td><td>0.5557</td><td>0.5596</td><td>0.5636</td><td>0.5675</td><td>0.5714</td><td>0.5753</td></tr><tr><td>0.2</td><td>0.5793</td><td>0.5832</td><td>0.5871</td><td>0.5910</td><td>0.5948</td><td>0.5987</td><td>0.6026</td><td>0.6064</td><td>0.6103</td><td>0.6141</td></tr><tr><td>0.3</td><td>0.6179</td><td>0.6217</td><td>0.6255</td><td>0.6293</td><td>0.6331</td><td>0.6368</td><td>0.6406</td><td>0.6443</td><td>0.6480</td><td>0.6517</td></tr><tr><td>0.4</td><td>0.6554</td><td>0.6591</td><td>0.6628</td><td>0.6664</td><td>0.6700</td><td>0.6736</td><td>0.6772</td><td>0.6808</td><td>0.6844</td><td>0.6879</td></tr><tr><td>0.5</td><td>0.6915</td><td>0.6950</td><td>0.6985</td><td>0.7019</td><td>0.7054</td><td>0.7088</td><td>0.7123</td><td>0.7157</td><td>0.7190</td><td>0.7224</td></tr><tr><td>0.6</td><td>0.7257</td><td>0.7291</td><td>0.7324</td><td>0.7357</td><td>0.7389</td><td>0.7422</td><td>0.7454</td><td>0.7486</td><td>0.7517</td><td>0.7549</td></tr><tr><td>0.7</td><td>0.7580</td><td>0.7611</td><td>0.7642</td><td>0.7673</td><td>0.7704</td><td>0.7734</td><td>0.7764</td><td>0.7794</td><td>0.7823</td><td>0.7852</td></tr><tr><td>0.8</td><td>0.7881</td><td>0.7910</td><td>0.7939</td><td>0.7967</td><td>0.7995</td><td>0.8023</td><td>0.8051</td><td>0.8078</td><td>0.8106</td><td>0.8133</td></tr><tr><td>0.9</td><td>0.8159</td><td>0.8186</td><td>0.8212</td><td>0.8238</td><td>0.8264</td><td>0.8289</td><td>0.8315</td><td>0.8340</td><td>0.8365</td><td>0.8389</td></tr><tr><td>1.0</td><td>0.8413</td><td>0.8438</td><td>0.8461</td><td>0.8485</td><td>0.8508</td><td>0.8531</td><td>0.8554</td><td>0.8577</td><td>0.8599</td><td>0.8621</td></tr><tr><td>1.1</td><td>0.8643</td><td>0.8665</td><td>0.8686</td><td>0.8708</td><td>0.8729</td><td>0.8749</td><td>0.8770</td><td>0.8790</td><td>0.8810</td><td>0.8830</td></tr><tr><td>1.2</td><td>0.8849</td><td>0.8869</td><td>0.8888</td><td>0.8907</td><td>0.8925</td><td>0.8944</td><td>0.8962</td><td>0.8980</td><td>0.8997</td><td>0.9015</td></tr><tr><td>1.3</td><td>0.9032</td><td>0.9049</td><td>0.9066</td><td>0.9082</td><td>0.9099</td><td>0.9115</td><td>0.9131</td><td>0.9147</td><td>0.9162</td><td>0.9177</td></tr><tr><td>1.4</td><td>0.9192</td><td>0.9207</td><td>0.9222</td><td>0.9236</td><td>0.9251</td><td>0.9265</td><td>0.9279</td><td>0.9292</td><td>0.9306</td><td>0.9319</td></tr><tr><td>1.5</td><td>0.9332</td><td>0.9345</td><td>0.9357</td><td>0.9370</td><td>0.9382</td><td>0.9394</td><td>0.9406</td><td>0.9418</td><td>0.9429</td><td>0.9441</td></tr><tr><td>1.6</td><td>0.9452</td><td>0.9463</td><td>0.9474</td><td>0.9484</td><td>0.9495</td><td>0.9505</td><td>0.9515</td><td>0.9525</td><td>0.9535</td><td>0.9545</td></tr><tr><td>1.7</td><td>0.9554</td><td>0.9564</td><td>0.9573</td><td>0.9582</td><td>0.9591</td><td>0.9599</td><td>0.9608</td><td>0.9616</td><td>0.9625</td><td>0.9633</td></tr><tr><td>1.8</td><td>0.9641</td><td>0.9649</td><td>0.9656</td><td>0.9664</td><td>0.9671</td><td>0.9678</td><td>0.9686</td><td>0.9693</td><td>0.9699</td><td>0.9706</td></tr><tr><td>1.9</td><td>0.9713</td><td>0.9719</td><td>0.9726</td><td>0.9732</td><td>0.9738</td><td>0.9744</td><td>0.9750</td><td>0.9756</td><td>0.9761</td><td>0.9767</td></tr><tr><td>2.0</td><td>0.9772</td><td>0.9778</td><td>0.9783</td><td>0.9788</td><td>0.9793</td><td>0.9798</td><td>0.9803</td><td>0.9808</td><td>0.9812</td><td>0.9817</td></tr><tr><td>2.1</td><td>0.9821</td><td>0.9826</td><td>0.9830</td><td>0.9834</td><td>0.9838</td><td>0.9842</td><td>0.9846</td><td>0.9850</td><td>0.9854</td><td>0.9857</td></tr><tr><td>2.2</td><td>0.9861</td><td>0.9864</td><td>0.9868</td><td>0.9871</td><td>0.9875</td><td>0.9878</td><td>0.9881</td><td>0.9884</td><td>0.9887</td><td>0.9890</td></tr><tr><td>2.3</td><td>0.9893</td><td>0.9896</td><td>0.9898</td><td>0.9901</td><td>0.9904</td><td>0.9906</td><td>0.9909</td><td>0.9911</td><td>0.9913</td><td>0.9916</td></tr><tr><td>2.4</td><td>0.9918</td><td>0.9920</td><td>0.9922</td><td>0.9925</td><td>0.9927</td><td>0.9929</td><td>0.9931</td><td>0.9932</td><td>0.9934</td><td>0.9936</td></tr><tr><td>2.5</td><td>0.9938</td><td>0.9940</td><td>0.9941</td><td>0.9943</td><td>0.9945</td><td>0.9946</td><td>0.9948</td><td>0.9949</td><td>0.9951</td><td>0.9952</td></tr><tr><td>2.6</td><td>0.9953</td><td>0.9955</td><td>0.9956</td><td>0.9957</td><td>0.9959</td><td>0.9960</td><td>0.9961</td><td>0.9962</td><td>0.9963</td><td>0.9964</td></tr><tr><td>2.7</td><td>0.9965</td><td>0.9966</td><td>0.9967</td><td>0.9968</td><td>0.9969</td><td>0.9970</td><td>0.9971</td><td>0.9972</td><td>0.9973</td><td>0.9974</td></tr><tr><td>2.8</td><td>0.9974</td><td>0.9975</td><td>0.9976</td><td>0.9977</td><td>0.9977</td><td>0.9978</td><td>0.9979</td><td>0.9979</td><td>0.9980</td><td>0.9981</td></tr><tr><td>2.9</td><td>0.9981</td><td>0.9982</td><td>0.9982</td><td>0.9983</td><td>0.9984</td><td>0.9984</td><td>0.9985</td><td>0.9985</td><td>0.9986</td><td>0.9986</td></tr><tr><td>3.0</td><td>0.9987</td><td>0.9987</td><td>0.9987</td><td>0.9988</td><td>0.9988</td><td>0.9989</td><td>0.9989</td><td>0.9989</td><td>0.9990</td><td>0.9990</td></tr><tr><td>3.1</td><td>0.9990</td><td>0.9991</td><td>0.9991</td><td>0.9991</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9992</td><td>0.9993</td><td>0.9993</td></tr><tr><td>3.2</td><td>0.9993</td><td>0.9993</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9994</td><td>0.9995</td><td>0.9995</td><td>0.9995</td></tr><tr><td>3.3</td><td>0.9995</td><td>0.9995</td><td>0.9995</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9996</td><td>0.9997</td></tr><tr><td>3.4</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9997</td><td>0.9998</td></tr><tr><td>3.5</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td><td>0.9998</td></tr><tr><td>3.6</td><td>0.9998</td><td>0.9998</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td></tr><tr><td>3.7</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td></tr><tr><td>3.8</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td><td>0.9999</td></tr><tr><td>3.9</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td></tr></tbody></table></div>
+</details>
+<details><summary>Student’s <span class="m">t</span> distribution: critical values <span class="m">t_{\alpha,\nu}</span> with <span class="m">P(T &gt; t) = \alpha</span></summary>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">\nu</span> (g.l.)</th><th>α = 0,25</th><th>α = 0,1</th><th>α = 0,05</th><th>α = 0,025</th><th>α = 0,01</th><th>α = 0,005</th><th>α = 0,001</th><th>α = 0,0005</th></tr><tr><th>two-tailed</th><th>0.5</th><th>0.2</th><th>0.1</th><th>0.05</th><th>0.02</th><th>0.01</th><th>0.002</th><th>0.001</th></tr></thead><tbody><tr><td>1</td><td>1.000</td><td>3.078</td><td>6.314</td><td>12.706</td><td>31.821</td><td>63.657</td><td>318.309</td><td>636.619</td></tr><tr><td>2</td><td>0.816</td><td>1.886</td><td>2.920</td><td>4.303</td><td>6.965</td><td>9.925</td><td>22.327</td><td>31.599</td></tr><tr><td>3</td><td>0.765</td><td>1.638</td><td>2.353</td><td>3.182</td><td>4.541</td><td>5.841</td><td>10.215</td><td>12.924</td></tr><tr><td>4</td><td>0.741</td><td>1.533</td><td>2.132</td><td>2.776</td><td>3.747</td><td>4.604</td><td>7.173</td><td>8.610</td></tr><tr><td>5</td><td>0.727</td><td>1.476</td><td>2.015</td><td>2.571</td><td>3.365</td><td>4.032</td><td>5.893</td><td>6.869</td></tr><tr><td>6</td><td>0.718</td><td>1.440</td><td>1.943</td><td>2.447</td><td>3.143</td><td>3.707</td><td>5.208</td><td>5.959</td></tr><tr><td>7</td><td>0.711</td><td>1.415</td><td>1.895</td><td>2.365</td><td>2.998</td><td>3.499</td><td>4.785</td><td>5.408</td></tr><tr><td>8</td><td>0.706</td><td>1.397</td><td>1.860</td><td>2.306</td><td>2.896</td><td>3.355</td><td>4.501</td><td>5.041</td></tr><tr><td>9</td><td>0.703</td><td>1.383</td><td>1.833</td><td>2.262</td><td>2.821</td><td>3.250</td><td>4.297</td><td>4.781</td></tr><tr><td>10</td><td>0.700</td><td>1.372</td><td>1.812</td><td>2.228</td><td>2.764</td><td>3.169</td><td>4.144</td><td>4.587</td></tr><tr><td>11</td><td>0.697</td><td>1.363</td><td>1.796</td><td>2.201</td><td>2.718</td><td>3.106</td><td>4.025</td><td>4.437</td></tr><tr><td>12</td><td>0.695</td><td>1.356</td><td>1.782</td><td>2.179</td><td>2.681</td><td>3.055</td><td>3.930</td><td>4.318</td></tr><tr><td>13</td><td>0.694</td><td>1.350</td><td>1.771</td><td>2.160</td><td>2.650</td><td>3.012</td><td>3.852</td><td>4.221</td></tr><tr><td>14</td><td>0.692</td><td>1.345</td><td>1.761</td><td>2.145</td><td>2.624</td><td>2.977</td><td>3.787</td><td>4.140</td></tr><tr><td>15</td><td>0.691</td><td>1.341</td><td>1.753</td><td>2.131</td><td>2.602</td><td>2.947</td><td>3.733</td><td>4.073</td></tr><tr><td>16</td><td>0.690</td><td>1.337</td><td>1.746</td><td>2.120</td><td>2.583</td><td>2.921</td><td>3.686</td><td>4.015</td></tr><tr><td>17</td><td>0.689</td><td>1.333</td><td>1.740</td><td>2.110</td><td>2.567</td><td>2.898</td><td>3.646</td><td>3.965</td></tr><tr><td>18</td><td>0.688</td><td>1.330</td><td>1.734</td><td>2.101</td><td>2.552</td><td>2.878</td><td>3.610</td><td>3.922</td></tr><tr><td>19</td><td>0.688</td><td>1.328</td><td>1.729</td><td>2.093</td><td>2.539</td><td>2.861</td><td>3.579</td><td>3.883</td></tr><tr><td>20</td><td>0.687</td><td>1.325</td><td>1.725</td><td>2.086</td><td>2.528</td><td>2.845</td><td>3.552</td><td>3.850</td></tr><tr><td>21</td><td>0.686</td><td>1.323</td><td>1.721</td><td>2.080</td><td>2.518</td><td>2.831</td><td>3.527</td><td>3.819</td></tr><tr><td>22</td><td>0.686</td><td>1.321</td><td>1.717</td><td>2.074</td><td>2.508</td><td>2.819</td><td>3.505</td><td>3.792</td></tr><tr><td>23</td><td>0.685</td><td>1.319</td><td>1.714</td><td>2.069</td><td>2.500</td><td>2.807</td><td>3.485</td><td>3.768</td></tr><tr><td>24</td><td>0.685</td><td>1.318</td><td>1.711</td><td>2.064</td><td>2.492</td><td>2.797</td><td>3.467</td><td>3.745</td></tr><tr><td>25</td><td>0.684</td><td>1.316</td><td>1.708</td><td>2.060</td><td>2.485</td><td>2.787</td><td>3.450</td><td>3.725</td></tr><tr><td>26</td><td>0.684</td><td>1.315</td><td>1.706</td><td>2.056</td><td>2.479</td><td>2.779</td><td>3.435</td><td>3.707</td></tr><tr><td>27</td><td>0.684</td><td>1.314</td><td>1.703</td><td>2.052</td><td>2.473</td><td>2.771</td><td>3.421</td><td>3.690</td></tr><tr><td>28</td><td>0.683</td><td>1.313</td><td>1.701</td><td>2.048</td><td>2.467</td><td>2.763</td><td>3.408</td><td>3.674</td></tr><tr><td>29</td><td>0.683</td><td>1.311</td><td>1.699</td><td>2.045</td><td>2.462</td><td>2.756</td><td>3.396</td><td>3.659</td></tr><tr><td>30</td><td>0.683</td><td>1.310</td><td>1.697</td><td>2.042</td><td>2.457</td><td>2.750</td><td>3.385</td><td>3.646</td></tr><tr><td>40</td><td>0.681</td><td>1.303</td><td>1.684</td><td>2.021</td><td>2.423</td><td>2.704</td><td>3.307</td><td>3.551</td></tr><tr><td>50</td><td>0.679</td><td>1.299</td><td>1.676</td><td>2.009</td><td>2.403</td><td>2.678</td><td>3.261</td><td>3.496</td></tr><tr><td>60</td><td>0.679</td><td>1.296</td><td>1.671</td><td>2.000</td><td>2.390</td><td>2.660</td><td>3.232</td><td>3.460</td></tr><tr><td>80</td><td>0.678</td><td>1.292</td><td>1.664</td><td>1.990</td><td>2.374</td><td>2.639</td><td>3.195</td><td>3.416</td></tr><tr><td>100</td><td>0.677</td><td>1.290</td><td>1.660</td><td>1.984</td><td>2.364</td><td>2.626</td><td>3.174</td><td>3.390</td></tr><tr><td>120</td><td>0.677</td><td>1.289</td><td>1.658</td><td>1.980</td><td>2.358</td><td>2.617</td><td>3.160</td><td>3.373</td></tr><tr><td><span class="m">\infty</span></td><td>0.674</td><td>1.282</td><td>1.645</td><td>1.960</td><td>2.326</td><td>2.576</td><td>3.090</td><td>3.291</td></tr></tbody></table></div>
+</details>
+<details><summary>Chi-squared distribution: values with <span class="m">P(\chi^2_\nu &gt; x) = \alpha</span></summary>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">\nu</span></th><th>α = 0,995</th><th>α = 0,99</th><th>α = 0,975</th><th>α = 0,95</th><th>α = 0,9</th><th>α = 0,1</th><th>α = 0,05</th><th>α = 0,025</th><th>α = 0,01</th><th>α = 0,005</th></tr></thead><tbody><tr><td>1</td><td>0.000</td><td>0.000</td><td>0.001</td><td>0.004</td><td>0.016</td><td>2.706</td><td>3.841</td><td>5.024</td><td>6.635</td><td>7.879</td></tr><tr><td>2</td><td>0.010</td><td>0.020</td><td>0.051</td><td>0.103</td><td>0.211</td><td>4.605</td><td>5.991</td><td>7.378</td><td>9.210</td><td>10.597</td></tr><tr><td>3</td><td>0.072</td><td>0.115</td><td>0.216</td><td>0.352</td><td>0.584</td><td>6.251</td><td>7.815</td><td>9.348</td><td>11.345</td><td>12.838</td></tr><tr><td>4</td><td>0.207</td><td>0.297</td><td>0.484</td><td>0.711</td><td>1.064</td><td>7.779</td><td>9.488</td><td>11.143</td><td>13.277</td><td>14.860</td></tr><tr><td>5</td><td>0.412</td><td>0.554</td><td>0.831</td><td>1.145</td><td>1.610</td><td>9.236</td><td>11.070</td><td>12.833</td><td>15.086</td><td>16.750</td></tr><tr><td>6</td><td>0.676</td><td>0.872</td><td>1.237</td><td>1.635</td><td>2.204</td><td>10.645</td><td>12.592</td><td>14.449</td><td>16.812</td><td>18.548</td></tr><tr><td>7</td><td>0.989</td><td>1.239</td><td>1.690</td><td>2.167</td><td>2.833</td><td>12.017</td><td>14.067</td><td>16.013</td><td>18.475</td><td>20.278</td></tr><tr><td>8</td><td>1.344</td><td>1.646</td><td>2.180</td><td>2.733</td><td>3.490</td><td>13.362</td><td>15.507</td><td>17.535</td><td>20.090</td><td>21.955</td></tr><tr><td>9</td><td>1.735</td><td>2.088</td><td>2.700</td><td>3.325</td><td>4.168</td><td>14.684</td><td>16.919</td><td>19.023</td><td>21.666</td><td>23.589</td></tr><tr><td>10</td><td>2.156</td><td>2.558</td><td>3.247</td><td>3.940</td><td>4.865</td><td>15.987</td><td>18.307</td><td>20.483</td><td>23.209</td><td>25.188</td></tr><tr><td>11</td><td>2.603</td><td>3.053</td><td>3.816</td><td>4.575</td><td>5.578</td><td>17.275</td><td>19.675</td><td>21.920</td><td>24.725</td><td>26.757</td></tr><tr><td>12</td><td>3.074</td><td>3.571</td><td>4.404</td><td>5.226</td><td>6.304</td><td>18.549</td><td>21.026</td><td>23.337</td><td>26.217</td><td>28.300</td></tr><tr><td>13</td><td>3.565</td><td>4.107</td><td>5.009</td><td>5.892</td><td>7.042</td><td>19.812</td><td>22.362</td><td>24.736</td><td>27.688</td><td>29.819</td></tr><tr><td>14</td><td>4.075</td><td>4.660</td><td>5.629</td><td>6.571</td><td>7.790</td><td>21.064</td><td>23.685</td><td>26.119</td><td>29.141</td><td>31.319</td></tr><tr><td>15</td><td>4.601</td><td>5.229</td><td>6.262</td><td>7.261</td><td>8.547</td><td>22.307</td><td>24.996</td><td>27.488</td><td>30.578</td><td>32.801</td></tr><tr><td>16</td><td>5.142</td><td>5.812</td><td>6.908</td><td>7.962</td><td>9.312</td><td>23.542</td><td>26.296</td><td>28.845</td><td>32.000</td><td>34.267</td></tr><tr><td>17</td><td>5.697</td><td>6.408</td><td>7.564</td><td>8.672</td><td>10.085</td><td>24.769</td><td>27.587</td><td>30.191</td><td>33.409</td><td>35.718</td></tr><tr><td>18</td><td>6.265</td><td>7.015</td><td>8.231</td><td>9.390</td><td>10.865</td><td>25.989</td><td>28.869</td><td>31.526</td><td>34.805</td><td>37.156</td></tr><tr><td>19</td><td>6.844</td><td>7.633</td><td>8.907</td><td>10.117</td><td>11.651</td><td>27.204</td><td>30.144</td><td>32.852</td><td>36.191</td><td>38.582</td></tr><tr><td>20</td><td>7.434</td><td>8.260</td><td>9.591</td><td>10.851</td><td>12.443</td><td>28.412</td><td>31.410</td><td>34.170</td><td>37.566</td><td>39.997</td></tr><tr><td>21</td><td>8.034</td><td>8.897</td><td>10.283</td><td>11.591</td><td>13.240</td><td>29.615</td><td>32.671</td><td>35.479</td><td>38.932</td><td>41.401</td></tr><tr><td>22</td><td>8.643</td><td>9.542</td><td>10.982</td><td>12.338</td><td>14.041</td><td>30.813</td><td>33.924</td><td>36.781</td><td>40.289</td><td>42.796</td></tr><tr><td>23</td><td>9.260</td><td>10.196</td><td>11.689</td><td>13.091</td><td>14.848</td><td>32.007</td><td>35.172</td><td>38.076</td><td>41.638</td><td>44.181</td></tr><tr><td>24</td><td>9.886</td><td>10.856</td><td>12.401</td><td>13.848</td><td>15.659</td><td>33.196</td><td>36.415</td><td>39.364</td><td>42.980</td><td>45.559</td></tr><tr><td>25</td><td>10.520</td><td>11.524</td><td>13.120</td><td>14.611</td><td>16.473</td><td>34.382</td><td>37.652</td><td>40.646</td><td>44.314</td><td>46.928</td></tr><tr><td>26</td><td>11.160</td><td>12.198</td><td>13.844</td><td>15.379</td><td>17.292</td><td>35.563</td><td>38.885</td><td>41.923</td><td>45.642</td><td>48.290</td></tr><tr><td>27</td><td>11.808</td><td>12.879</td><td>14.573</td><td>16.151</td><td>18.114</td><td>36.741</td><td>40.113</td><td>43.195</td><td>46.963</td><td>49.645</td></tr><tr><td>28</td><td>12.461</td><td>13.565</td><td>15.308</td><td>16.928</td><td>18.939</td><td>37.916</td><td>41.337</td><td>44.461</td><td>48.278</td><td>50.993</td></tr><tr><td>29</td><td>13.121</td><td>14.256</td><td>16.047</td><td>17.708</td><td>19.768</td><td>39.087</td><td>42.557</td><td>45.722</td><td>49.588</td><td>52.336</td></tr><tr><td>30</td><td>13.787</td><td>14.953</td><td>16.791</td><td>18.493</td><td>20.599</td><td>40.256</td><td>43.773</td><td>46.979</td><td>50.892</td><td>53.672</td></tr><tr><td>40</td><td>20.707</td><td>22.164</td><td>24.433</td><td>26.509</td><td>29.051</td><td>51.805</td><td>55.758</td><td>59.342</td><td>63.691</td><td>66.766</td></tr><tr><td>50</td><td>27.991</td><td>29.707</td><td>32.357</td><td>34.764</td><td>37.689</td><td>63.167</td><td>67.505</td><td>71.420</td><td>76.154</td><td>79.490</td></tr><tr><td>60</td><td>35.534</td><td>37.485</td><td>40.482</td><td>43.188</td><td>46.459</td><td>74.397</td><td>79.082</td><td>83.298</td><td>88.379</td><td>91.952</td></tr><tr><td>70</td><td>43.275</td><td>45.442</td><td>48.758</td><td>51.739</td><td>55.329</td><td>85.527</td><td>90.531</td><td>95.023</td><td>100.425</td><td>104.215</td></tr><tr><td>80</td><td>51.172</td><td>53.540</td><td>57.153</td><td>60.391</td><td>64.278</td><td>96.578</td><td>101.879</td><td>106.629</td><td>112.329</td><td>116.321</td></tr><tr><td>90</td><td>59.196</td><td>61.754</td><td>65.647</td><td>69.126</td><td>73.291</td><td>107.565</td><td>113.145</td><td>118.136</td><td>124.116</td><td>128.299</td></tr><tr><td>100</td><td>67.328</td><td>70.065</td><td>74.222</td><td>77.929</td><td>82.358</td><td>118.498</td><td>124.342</td><td>129.561</td><td>135.807</td><td>140.169</td></tr></tbody></table></div>
+</details>
+<details><summary><span class="m">F</span> distribution: critical values for <span class="m">\alpha = 0.05</span> (<span class="m">\nu_1</span> in the numerator, <span class="m">\nu_2</span> in the denominator)</summary>
+<div class="tw"><table class="num"><thead><tr><th><span class="m">\nu_2 \backslash \nu_1</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>12</th><th>15</th><th>20</th><th>30</th><th>60</th><th><span class="m">\infty</span></th></tr></thead><tbody><tr><td>1</td><td>161.45</td><td>199.50</td><td>215.71</td><td>224.58</td><td>230.16</td><td>233.99</td><td>236.77</td><td>238.88</td><td>240.54</td><td>241.88</td><td>243.91</td><td>245.95</td><td>248.01</td><td>250.10</td><td>252.20</td><td>254.31</td></tr><tr><td>2</td><td>18.51</td><td>19.00</td><td>19.16</td><td>19.25</td><td>19.30</td><td>19.33</td><td>19.35</td><td>19.37</td><td>19.38</td><td>19.40</td><td>19.41</td><td>19.43</td><td>19.45</td><td>19.46</td><td>19.48</td><td>19.50</td></tr><tr><td>3</td><td>10.13</td><td>9.55</td><td>9.28</td><td>9.12</td><td>9.01</td><td>8.94</td><td>8.89</td><td>8.85</td><td>8.81</td><td>8.79</td><td>8.74</td><td>8.70</td><td>8.66</td><td>8.62</td><td>8.57</td><td>8.53</td></tr><tr><td>4</td><td>7.71</td><td>6.94</td><td>6.59</td><td>6.39</td><td>6.26</td><td>6.16</td><td>6.09</td><td>6.04</td><td>6.00</td><td>5.96</td><td>5.91</td><td>5.86</td><td>5.80</td><td>5.75</td><td>5.69</td><td>5.63</td></tr><tr><td>5</td><td>6.61</td><td>5.79</td><td>5.41</td><td>5.19</td><td>5.05</td><td>4.95</td><td>4.88</td><td>4.82</td><td>4.77</td><td>4.74</td><td>4.68</td><td>4.62</td><td>4.56</td><td>4.50</td><td>4.43</td><td>4.36</td></tr><tr><td>6</td><td>5.99</td><td>5.14</td><td>4.76</td><td>4.53</td><td>4.39</td><td>4.28</td><td>4.21</td><td>4.15</td><td>4.10</td><td>4.06</td><td>4.00</td><td>3.94</td><td>3.87</td><td>3.81</td><td>3.74</td><td>3.67</td></tr><tr><td>7</td><td>5.59</td><td>4.74</td><td>4.35</td><td>4.12</td><td>3.97</td><td>3.87</td><td>3.79</td><td>3.73</td><td>3.68</td><td>3.64</td><td>3.57</td><td>3.51</td><td>3.44</td><td>3.38</td><td>3.30</td><td>3.23</td></tr><tr><td>8</td><td>5.32</td><td>4.46</td><td>4.07</td><td>3.84</td><td>3.69</td><td>3.58</td><td>3.50</td><td>3.44</td><td>3.39</td><td>3.35</td><td>3.28</td><td>3.22</td><td>3.15</td><td>3.08</td><td>3.01</td><td>2.93</td></tr><tr><td>9</td><td>5.12</td><td>4.26</td><td>3.86</td><td>3.63</td><td>3.48</td><td>3.37</td><td>3.29</td><td>3.23</td><td>3.18</td><td>3.14</td><td>3.07</td><td>3.01</td><td>2.94</td><td>2.86</td><td>2.79</td><td>2.71</td></tr><tr><td>10</td><td>4.96</td><td>4.10</td><td>3.71</td><td>3.48</td><td>3.33</td><td>3.22</td><td>3.14</td><td>3.07</td><td>3.02</td><td>2.98</td><td>2.91</td><td>2.85</td><td>2.77</td><td>2.70</td><td>2.62</td><td>2.54</td></tr><tr><td>11</td><td>4.84</td><td>3.98</td><td>3.59</td><td>3.36</td><td>3.20</td><td>3.09</td><td>3.01</td><td>2.95</td><td>2.90</td><td>2.85</td><td>2.79</td><td>2.72</td><td>2.65</td><td>2.57</td><td>2.49</td><td>2.40</td></tr><tr><td>12</td><td>4.75</td><td>3.89</td><td>3.49</td><td>3.26</td><td>3.11</td><td>3.00</td><td>2.91</td><td>2.85</td><td>2.80</td><td>2.75</td><td>2.69</td><td>2.62</td><td>2.54</td><td>2.47</td><td>2.38</td><td>2.30</td></tr><tr><td>13</td><td>4.67</td><td>3.81</td><td>3.41</td><td>3.18</td><td>3.03</td><td>2.92</td><td>2.83</td><td>2.77</td><td>2.71</td><td>2.67</td><td>2.60</td><td>2.53</td><td>2.46</td><td>2.38</td><td>2.30</td><td>2.21</td></tr><tr><td>14</td><td>4.60</td><td>3.74</td><td>3.34</td><td>3.11</td><td>2.96</td><td>2.85</td><td>2.76</td><td>2.70</td><td>2.65</td><td>2.60</td><td>2.53</td><td>2.46</td><td>2.39</td><td>2.31</td><td>2.22</td><td>2.13</td></tr><tr><td>15</td><td>4.54</td><td>3.68</td><td>3.29</td><td>3.06</td><td>2.90</td><td>2.79</td><td>2.71</td><td>2.64</td><td>2.59</td><td>2.54</td><td>2.48</td><td>2.40</td><td>2.33</td><td>2.25</td><td>2.16</td><td>2.07</td></tr><tr><td>16</td><td>4.49</td><td>3.63</td><td>3.24</td><td>3.01</td><td>2.85</td><td>2.74</td><td>2.66</td><td>2.59</td><td>2.54</td><td>2.49</td><td>2.42</td><td>2.35</td><td>2.28</td><td>2.19</td><td>2.11</td><td>2.01</td></tr><tr><td>17</td><td>4.45</td><td>3.59</td><td>3.20</td><td>2.96</td><td>2.81</td><td>2.70</td><td>2.61</td><td>2.55</td><td>2.49</td><td>2.45</td><td>2.38</td><td>2.31</td><td>2.23</td><td>2.15</td><td>2.06</td><td>1.96</td></tr><tr><td>18</td><td>4.41</td><td>3.55</td><td>3.16</td><td>2.93</td><td>2.77</td><td>2.66</td><td>2.58</td><td>2.51</td><td>2.46</td><td>2.41</td><td>2.34</td><td>2.27</td><td>2.19</td><td>2.11</td><td>2.02</td><td>1.92</td></tr><tr><td>19</td><td>4.38</td><td>3.52</td><td>3.13</td><td>2.90</td><td>2.74</td><td>2.63</td><td>2.54</td><td>2.48</td><td>2.42</td><td>2.38</td><td>2.31</td><td>2.23</td><td>2.16</td><td>2.07</td><td>1.98</td><td>1.88</td></tr><tr><td>20</td><td>4.35</td><td>3.49</td><td>3.10</td><td>2.87</td><td>2.71</td><td>2.60</td><td>2.51</td><td>2.45</td><td>2.39</td><td>2.35</td><td>2.28</td><td>2.20</td><td>2.12</td><td>2.04</td><td>1.95</td><td>1.84</td></tr><tr><td>21</td><td>4.32</td><td>3.47</td><td>3.07</td><td>2.84</td><td>2.68</td><td>2.57</td><td>2.49</td><td>2.42</td><td>2.37</td><td>2.32</td><td>2.25</td><td>2.18</td><td>2.10</td><td>2.01</td><td>1.92</td><td>1.81</td></tr><tr><td>22</td><td>4.30</td><td>3.44</td><td>3.05</td><td>2.82</td><td>2.66</td><td>2.55</td><td>2.46</td><td>2.40</td><td>2.34</td><td>2.30</td><td>2.23</td><td>2.15</td><td>2.07</td><td>1.98</td><td>1.89</td><td>1.78</td></tr><tr><td>23</td><td>4.28</td><td>3.42</td><td>3.03</td><td>2.80</td><td>2.64</td><td>2.53</td><td>2.44</td><td>2.37</td><td>2.32</td><td>2.27</td><td>2.20</td><td>2.13</td><td>2.05</td><td>1.96</td><td>1.86</td><td>1.76</td></tr><tr><td>24</td><td>4.26</td><td>3.40</td><td>3.01</td><td>2.78</td><td>2.62</td><td>2.51</td><td>2.42</td><td>2.36</td><td>2.30</td><td>2.25</td><td>2.18</td><td>2.11</td><td>2.03</td><td>1.94</td><td>1.84</td><td>1.73</td></tr><tr><td>25</td><td>4.24</td><td>3.39</td><td>2.99</td><td>2.76</td><td>2.60</td><td>2.49</td><td>2.40</td><td>2.34</td><td>2.28</td><td>2.24</td><td>2.16</td><td>2.09</td><td>2.01</td><td>1.92</td><td>1.82</td><td>1.71</td></tr><tr><td>26</td><td>4.23</td><td>3.37</td><td>2.98</td><td>2.74</td><td>2.59</td><td>2.47</td><td>2.39</td><td>2.32</td><td>2.27</td><td>2.22</td><td>2.15</td><td>2.07</td><td>1.99</td><td>1.90</td><td>1.80</td><td>1.69</td></tr><tr><td>27</td><td>4.21</td><td>3.35</td><td>2.96</td><td>2.73</td><td>2.57</td><td>2.46</td><td>2.37</td><td>2.31</td><td>2.25</td><td>2.20</td><td>2.13</td><td>2.06</td><td>1.97</td><td>1.88</td><td>1.79</td><td>1.67</td></tr><tr><td>28</td><td>4.20</td><td>3.34</td><td>2.95</td><td>2.71</td><td>2.56</td><td>2.45</td><td>2.36</td><td>2.29</td><td>2.24</td><td>2.19</td><td>2.12</td><td>2.04</td><td>1.96</td><td>1.87</td><td>1.77</td><td>1.65</td></tr><tr><td>29</td><td>4.18</td><td>3.33</td><td>2.93</td><td>2.70</td><td>2.55</td><td>2.43</td><td>2.35</td><td>2.28</td><td>2.22</td><td>2.18</td><td>2.10</td><td>2.03</td><td>1.94</td><td>1.85</td><td>1.75</td><td>1.64</td></tr><tr><td>30</td><td>4.17</td><td>3.32</td><td>2.92</td><td>2.69</td><td>2.53</td><td>2.42</td><td>2.33</td><td>2.27</td><td>2.21</td><td>2.16</td><td>2.09</td><td>2.01</td><td>1.93</td><td>1.84</td><td>1.74</td><td>1.62</td></tr><tr><td>40</td><td>4.08</td><td>3.23</td><td>2.84</td><td>2.61</td><td>2.45</td><td>2.34</td><td>2.25</td><td>2.18</td><td>2.12</td><td>2.08</td><td>2.00</td><td>1.92</td><td>1.84</td><td>1.74</td><td>1.64</td><td>1.51</td></tr><tr><td>60</td><td>4.00</td><td>3.15</td><td>2.76</td><td>2.53</td><td>2.37</td><td>2.25</td><td>2.17</td><td>2.10</td><td>2.04</td><td>1.99</td><td>1.92</td><td>1.84</td><td>1.75</td><td>1.65</td><td>1.53</td><td>1.39</td></tr><tr><td>120</td><td>3.92</td><td>3.07</td><td>2.68</td><td>2.45</td><td>2.29</td><td>2.18</td><td>2.09</td><td>2.02</td><td>1.96</td><td>1.91</td><td>1.83</td><td>1.75</td><td>1.66</td><td>1.55</td><td>1.43</td><td>1.25</td></tr><tr><td><span class="m">\infty</span></td><td>3.84</td><td>3.00</td><td>2.60</td><td>2.37</td><td>2.21</td><td>2.10</td><td>2.01</td><td>1.94</td><td>1.88</td><td>1.83</td><td>1.75</td><td>1.67</td><td>1.57</td><td>1.46</td><td>1.32</td><td>1.00</td></tr></tbody></table></div>
+</details>
+</section>

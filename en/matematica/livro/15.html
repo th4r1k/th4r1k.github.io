@@ -1,0 +1,185 @@
+<div class="intro">
+<p>Vectors bring together magnitude, direction and sense in a single object and turn the geometry of space into a matter of calculation. They are the language of physics (force, velocity, field), of computer graphics and, in high dimensions, of machine learning.</p>
+</div><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-vetores-e-operacoes"><span class="n">15.1</span><span>Vectors and operations</span></h3>
+<p>A <strong>vector</strong> is the class of equipollent directed segments (same length, direction and sense). In coordinates, <span class="m">\vec u = (u_1, u_2, u_3) = u_1\vec\imath + u_2\vec\jmath + u_3\vec k</span>, where <span class="m">\vec\imath = (1, 0, 0)</span>, <span class="m">\vec\jmath = (0, 1, 0)</span>, <span class="m">\vec k = (0, 0, 1)</span>. The vector from <span class="m">A</span> to <span class="m">B</span> is <span class="m">\overrightarrow{AB} = B - A</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum</td>
+<td><span class="m">\vec u + \vec v = (u_1 + v_1, u_2 + v_2, u_3 + v_3)</span> (parallelogram rule)</td>
+</tr>
+<tr>
+<td>Scalar multiplication</td>
+<td><span class="m">\lambda\vec u = (\lambda u_1, \lambda u_2, \lambda u_3)</span></td>
+</tr>
+<tr>
+<td>Norm (magnitude)</td>
+<td><span class="m">\norm{\vec u} = \sqrt{u_1^2 + u_2^2 + u_3^2}</span></td>
+</tr>
+<tr>
+<td>Unit vector</td>
+<td><span class="m">\hat u = \vec u / \norm{\vec u}</span></td>
+</tr>
+<tr>
+<td>Linear combination</td>
+<td><span class="m">\alpha\vec u + \beta\vec v + \cdots</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Two vectors are <strong>parallel</strong> (collinear) if one is a multiple of the other; three are <strong>coplanar</strong> if one is a linear combination of the other two. Three non-coplanar vectors form a <strong>basis</strong> of space.</p>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-produto-escalar"><span class="n">15.2</span><span>Dot product</span></h3>
+<p><span class="md">\vec u \cdot \vec v = u_1v_1 + u_2v_2 + u_3v_3 = \norm{\vec u}\norm{\vec v}\cos\theta.</span></p>
+<ul>
+<li>Commutative, distributive, <span class="m">\vec u \cdot \vec u = \norm{\vec u}^2</span>.</li>
+<li><span class="m">\vec u \perp \vec v \iff \vec u \cdot \vec v = 0</span>. The angle is acute if the product is positive, obtuse if negative.</li>
+<li><strong>Orthogonal projection</strong> of <span class="m">\vec u</span> on <span class="m">\vec v</span>: <span class="m">\ \proj_{\vec v}\vec u = \dfrac{\vec u \cdot \vec v}{\norm{\vec v}^2}\,\vec v</span>; scalar component <span class="m">\dfrac{\vec u \cdot \vec v}{\norm{\vec v}}</span>.</li>
+<li><strong>Direction cosines</strong>: <span class="m">\cos\alpha = \frac{u_1}{\norm u}</span>, <span class="m">\cos\beta = \frac{u_2}{\norm u}</span>, <span class="m">\cos\gamma = \frac{u_3}{\norm u}</span>, with <span class="m">\cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1</span>.</li>
+<li><strong>Cauchy–Schwarz inequality</strong>: <span class="m">\abs{\vec u \cdot \vec v} \le \norm{\vec u}\norm{\vec v}</span>. <strong>Triangle</strong>: <span class="m">\norm{\vec u + \vec v} \le \norm{\vec u} + \norm{\vec v}</span>.</li>
+<li>In physics, work <span class="m">W = \vec F \cdot \vec d</span>. In data, the <strong>cosine similarity</strong> <span class="m">\frac{\vec u \cdot \vec v}{\norm u\norm v}</span> compares documents and <em>embedding</em> vectors.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-produto-vetorial"><span class="n">15.3</span><span>Cross product</span></h3>
+<p><span class="md">\vec u \times \vec v = \begin{vmatrix} \vec\imath &amp; \vec\jmath &amp; \vec k \\ u_1 &amp; u_2 &amp; u_3 \\ v_1 &amp; v_2 &amp; v_3 \end{vmatrix} = (u_2v_3 - u_3v_2,\ u_3v_1 - u_1v_3,\ u_1v_2 - u_2v_1).</span></p>
+<div class="bx bx-prop"><p class="bx-t"><b>Properties</b></p>
+<ul>
+<li><span class="m">\vec u \times \vec v</span> is perpendicular to <span class="m">\vec u</span> and to <span class="m">\vec v</span>, with its sense given by the <strong>right-hand rule</strong>.</li>
+<li><span class="m">\norm{\vec u \times \vec v} = \norm{\vec u}\norm{\vec v}\sen\theta</span> = area of the parallelogram with sides <span class="m">\vec u, \vec v</span> (half of it is the area of the triangle).</li>
+<li>Anticommutative: <span class="m">\vec v \times \vec u = -\vec u \times \vec v</span>; <span class="m">\ \vec u \times \vec u = \vec 0</span>; <span class="m">\ \vec u \times \vec v = \vec 0 \iff</span> parallel.</li>
+<li>Distributive, <strong>not associative</strong>. <span class="m">\vec\imath \times \vec\jmath = \vec k</span>, <span class="m">\ \vec\jmath \times \vec k = \vec\imath</span>, <span class="m">\ \vec k \times \vec\imath = \vec\jmath</span>.</li>
+<li>Lagrange’s identity: <span class="m">\norm{\vec u \times \vec v}^2 = \norm{\vec u}^2\norm{\vec v}^2 - (\vec u \cdot \vec v)^2</span>.</li>
+<li>Vector triple product: <span class="m">\vec u \times (\vec v \times \vec w) = \vec v(\vec u \cdot \vec w) - \vec w(\vec u \cdot \vec v)</span> (“BAC minus CAB”).</li>
+</ul>
+</div>
+<p>Uses: torque <span class="m">\vec\tau = \vec r \times \vec F</span>, angular momentum, Lorentz force <span class="m">q\,\vec v \times \vec B</span>, surface normals in computer graphics.</p>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-produto-misto"><span class="n">15.4</span><span>Scalar triple product</span></h3>
+<p><span class="md">[\vec u, \vec v, \vec w] = \vec u \cdot (\vec v \times \vec w) = \begin{vmatrix} u_1 &amp; u_2 &amp; u_3 \\ v_1 &amp; v_2 &amp; v_3 \\ w_1 &amp; w_2 &amp; w_3 \end{vmatrix}.</span></p>
+<ul>
+<li><span class="m">\abs{[\vec u, \vec v, \vec w]}</span> is the volume of the parallelepiped determined by the three vectors; the corresponding tetrahedron has volume <span class="m">\frac16\abs{[\vec u, \vec v, \vec w]}</span>.</li>
+<li><span class="m">[\vec u, \vec v, \vec w] = 0 \iff</span> the vectors are coplanar (and the four points <span class="m">A</span>, <span class="m">A + \vec u</span>, … lie in a plane).</li>
+<li>Invariant under cyclic permutation; it changes sign if two vectors trade places. The sign gives the orientation (positive basis if <span class="m">&gt; 0</span>).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-retas-no-espaco"><span class="n">15.5</span><span>Lines in space</span></h3>
+<p>Line through <span class="m">A = (x_0, y_0, z_0)</span> with direction vector <span class="m">\vec v = (a, b, c)</span>:</p>
+<p><span class="md">\text{vector: } P = A + t\vec v;\qquad \text{parametric: } \begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases};\qquad \text{symmetric: } \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}.</span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Position of <span class="m">r_1</span> (<span class="m">A</span>, <span class="m">\vec u</span>) and <span class="m">r_2</span> (<span class="m">B</span>, <span class="m">\vec v</span>)</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parallel or coincident</td>
+<td><span class="m">\vec u \parallel \vec v</span> (coincident if, in addition, <span class="m">B \in r_1</span>)</td>
+</tr>
+<tr>
+<td>Intersecting</td>
+<td>not parallel and <span class="m">[\overrightarrow{AB}, \vec u, \vec v] = 0</span></td>
+</tr>
+<tr>
+<td>Skew</td>
+<td><span class="m">[\overrightarrow{AB}, \vec u, \vec v] \ne 0</span></td>
+</tr>
+<tr>
+<td>Orthogonal</td>
+<td><span class="m">\vec u \cdot \vec v = 0</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-form"><p class="bx-t"><b>Distances and angles with lines</b></p>
+<p><span class="md">d(P, r) = \frac{\norm{\overrightarrow{AP} \times \vec u}}{\norm{\vec u}},\qquad d(r_1, r_2)_{\text{skew}} = \frac{\abs{[\overrightarrow{AB}, \vec u, \vec v]}}{\norm{\vec u \times \vec v}},\qquad \cos\theta = \frac{\abs{\vec u \cdot \vec v}}{\norm{\vec u}\norm{\vec v}}.</span></p>
+</div>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-planos"><span class="n">15.6</span><span>Planes</span></h3>
+<p>Plane through <span class="m">P_0</span> with normal vector <span class="m">\vec n = (a, b, c)</span>: <span class="m">\ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0</span>, or in general form <span class="m">ax + by + cz + d = 0</span>.</p>
+<ul>
+<li><strong>Through three points</strong> <span class="m">A, B, C</span> not collinear: normal <span class="m">\vec n = \overrightarrow{AB} \times \overrightarrow{AC}</span>; or <span class="m">[\overrightarrow{AP}, \overrightarrow{AB}, \overrightarrow{AC}] = 0</span>.</li>
+<li><strong>Vector form</strong>: <span class="m">P = A + s\vec u + t\vec v</span> (<span class="m">\vec u, \vec v</span> not parallel).</li>
+<li><strong>Intercept form</strong>: <span class="m">\frac xp + \frac yq + \frac zr = 1</span> (meets the axes at <span class="m">p</span>, <span class="m">q</span>, <span class="m">r</span>).</li>
+<li>Parallel planes have parallel normals; perpendicular ones, orthogonal normals. Angle between planes: <span class="m">\cos\theta = \frac{\abs{\vec n_1 \cdot \vec n_2}}{\norm{\vec n_1}\norm{\vec n_2}}</span>.</li>
+<li>Intersection of two secant planes: a line with direction <span class="m">\vec n_1 \times \vec n_2</span>.</li>
+<li>Angle between a line (direction <span class="m">\vec v</span>) and a plane (normal <span class="m">\vec n</span>): <span class="m">\sen\theta = \frac{\abs{\vec n \cdot \vec v}}{\norm{\vec n}\norm{\vec v}}</span>. The line is parallel to the plane if <span class="m">\vec n \cdot \vec v = 0</span>.</li>
+</ul>
+<p><span class="md">d(P_0, \pi) = \frac{\abs{ax_0 + by_0 + cz_0 + d}}{\sqrt{a^2 + b^2 + c^2}},\qquad d(\pi_1, \pi_2) = \frac{\abs{d_1 - d_2}}{\sqrt{a^2 + b^2 + c^2}}\ \ (\text{parallel}).</span></p>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-esfera-e-quadricas"><span class="n">15.7</span><span>Spheres and quadrics</span></h3>
+<p><strong>Sphere</strong>: <span class="m">(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2</span>; general form <span class="m">x^2 + y^2 + z^2 + Dx + Ey + Fz + G = 0</span>, center <span class="m">\left(-\frac D2, -\frac E2, -\frac F2\right)</span>. A plane at distance <span class="m">d &lt; R</span> from the center cuts it in a circle of radius <span class="m">\sqrt{R^2 - d^2}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quadric</th>
+<th>Standard equation</th>
+<th>Sections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ellipsoid</td>
+<td><span class="m">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1</span></td>
+<td>ellipses</td>
+</tr>
+<tr>
+<td>Hyperboloid of one sheet</td>
+<td><span class="m">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} - \dfrac{z^2}{c^2} = 1</span></td>
+<td>ellipses and hyperbolas; doubly ruled (cooling towers)</td>
+</tr>
+<tr>
+<td>Hyperboloid of two sheets</td>
+<td><span class="m">-\dfrac{x^2}{a^2} - \dfrac{y^2}{b^2} + \dfrac{z^2}{c^2} = 1</span></td>
+<td>two components</td>
+</tr>
+<tr>
+<td>Elliptic cone</td>
+<td><span class="m">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = \dfrac{z^2}{c^2}</span></td>
+<td>conics</td>
+</tr>
+<tr>
+<td>Elliptic paraboloid</td>
+<td><span class="m">z = \dfrac{x^2}{a^2} + \dfrac{y^2}{b^2}</span></td>
+<td>ellipses and parabolas (antennas)</td>
+</tr>
+<tr>
+<td>Hyperbolic paraboloid (saddle)</td>
+<td><span class="m">z = \dfrac{x^2}{a^2} - \dfrac{y^2}{b^2}</span></td>
+<td>hyperbolas and parabolas; doubly ruled (Pringles chip)</td>
+</tr>
+<tr>
+<td>Cylinders</td>
+<td>one variable missing, e.g., <span class="m">\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} = 1</span></td>
+<td>the curve repeats along the axis</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-coordenadas-cilindricas-e-esfericas"><span class="n">15.8</span><span>Cylindrical and spherical coordinates</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>To Cartesian</th>
+<th>Inverses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cylindrical <span class="m">(r, \theta, z)</span></td>
+<td><span class="m">x = r\cos\theta</span>, <span class="m">\ y = r\sen\theta</span>, <span class="m">\ z = z</span></td>
+<td><span class="m">r = \sqrt{x^2 + y^2}</span></td>
+</tr>
+<tr>
+<td>Spherical <span class="m">(\rho, \theta, \varphi)</span>, <span class="m">\varphi \in [0, \pi]</span> measured from the <span class="m">z</span>-axis</td>
+<td><span class="m">x = \rho\sen\varphi\cos\theta</span>, <span class="m">\ y = \rho\sen\varphi\sen\theta</span>, <span class="m">\ z = \rho\cos\varphi</span></td>
+<td><span class="m">\rho = \sqrt{x^2 + y^2 + z^2}</span>, <span class="m">\ \cos\varphi = z/\rho</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In physics the names are often swapped (<span class="m">\theta</span> polar, <span class="m">\varphi</span> azimuthal); always check the convention of the text. Latitude <span class="m">= 90° - \varphi</span>; longitude <span class="m">= \theta</span>.</p>
+</section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-rotacoes-no-espaco"><span class="n">15.9</span><span>Rotations in space</span></h3>
+<p>Rotations by angle <span class="m">\theta</span> about the coordinate axes:</p>
+<p><span class="md">R_x = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sen\theta \\ 0 &amp; \sen\theta &amp; \cos\theta \end{pmatrix},\quad R_y = \begin{pmatrix} \cos\theta &amp; 0 &amp; \sen\theta \\ 0 &amp; 1 &amp; 0 \\ -\sen\theta &amp; 0 &amp; \cos\theta \end{pmatrix},\quad R_z = \begin{pmatrix} \cos\theta &amp; -\sen\theta &amp; 0 \\ \sen\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.</span></p>
+<p><strong>Rodrigues’ formula</strong> (rotation of <span class="m">\vec v</span> by <span class="m">\theta</span> about the unit axis <span class="m">\hat k</span>): <span class="md">\vec v_{\text{rot}} = \vec v\cos\theta + (\hat k \times \vec v)\sen\theta + \hat k(\hat k \cdot \vec v)(1 - \cos\theta).</span></p>
+<p>Every rotation of space has a fixed axis (Euler’s theorem). Composition of rotations is not commutative. To interpolate orientations in animation, unit quaternions are used (see Complex Numbers).</p>
+</section>

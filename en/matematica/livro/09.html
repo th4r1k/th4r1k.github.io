@@ -1,0 +1,135 @@
+<div class="intro">
+<p>Polynomials are the simplest functions after linear ones: sums of integer powers of the variable. Solving polynomial equations drove algebra for four thousand years, from the Babylonian tablets to Cardano’s formulas and Galois theory, which explained why there is no general formula from the fifth degree on.</p>
+</div><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-definicoes"><span class="n">9.1</span><span>Definitions</span></h3>
+<p><span class="md">P(x) = a_n x^n + a_{n-1} x^{n-1} + \cdots + a_1 x + a_0,\qquad a_n \ne 0.</span></p>
+<p><span class="m">n = \deg P</span> is the <strong>degree</strong>, <span class="m">a_n</span> the <strong>leading coefficient</strong>, <span class="m">a_0</span> the <strong>constant term</strong>; <span class="m">P</span> is <strong>monic</strong> if <span class="m">a_n = 1</span>. The zero polynomial has no defined degree (or degree <span class="m">-\infty</span>).</p>
+<ul>
+<li><strong>Polynomial identity</strong>: <span class="m">P \equiv Q</span> (equal for every <span class="m">x</span>) if and only if they have the same coefficients. A polynomial of degree <span class="m">\le n</span> that vanishes at <span class="m">n + 1</span> distinct points is the zero polynomial.</li>
+<li><span class="m">P(1)</span> is the sum of the coefficients; <span class="m">P(0) = a_0</span>; <span class="m">P(-1)</span> is the alternating sum.</li>
+<li><span class="m">\deg(P + Q) \le \max(\deg P, \deg Q)</span>; <span class="m">\deg(PQ) = \deg P + \deg Q</span>.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-divisao-de-polinomios"><span class="n">9.2</span><span>Polynomial division</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Euclidean division</b></p>
+<p>For <span class="m">A</span> and <span class="m">B \ne 0</span> there are unique <span class="m">Q</span> (quotient) and <span class="m">R</span> (remainder) with <span class="m">A = B\,Q + R</span> and <span class="m">R = 0</span> or <span class="m">\deg R &lt; \deg B</span>. Also, <span class="m">\deg Q = \deg A - \deg B</span>.</p>
+</div>
+<p>Methods: <strong>long division</strong> (as with numbers, eliminating the highest-degree term at each step) and <strong>Descartes</strong> (undetermined coefficients: write <span class="m">Q</span> and <span class="m">R</span> with unknown coefficients and set <span class="m">A \equiv BQ + R</span>).</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Remainder theorem and D’Alembert’s theorem</b></p>
+<p>The remainder of dividing <span class="m">P(x)</span> by <span class="m">x - a</span> is <span class="m">P(a)</span>. So <span class="m">P</span> is divisible by <span class="m">x - a</span> if and only if <span class="m">P(a) = 0</span>. For <span class="m">ax + b</span>, the remainder is <span class="m">P(-b/a)</span>.</p>
+</div>
+<p><strong>Synthetic division (Briot–Ruffini)</strong> (division by <span class="m">x - a</span>): bring down the first coefficient; multiply by <span class="m">a</span> and add to the next coefficient; repeat. The numbers obtained are the coefficients of <span class="m">Q</span>, and the last one is the remainder.</p>
+<div class="bx bx-ex"><p class="bx-t"><b><span class="m">P(x) = 2x^3 - 3x^2 + 5</span> divided by <span class="m">x - 2</span></b></p>
+<p>Coefficients <span class="m">2, -3, 0, 5</span> and <span class="m">a = 2</span>: <span class="m">\ 2 \to 2 \cdot 2 - 3 = 1 \to 1 \cdot 2 + 0 = 2 \to 2 \cdot 2 + 5 = 9</span>. Quotient <span class="m">2x^2 + x + 2</span> and remainder <span class="m">9 = P(2)</span>.</p>
+</div>
+<p><strong>Division by <span class="m">(x - a)(x - b)</span></strong>, <span class="m">a \ne b</span>: the remainder is <span class="m">R(x) = \alpha x + \beta</span> with <span class="m">R(a) = P(a)</span> and <span class="m">R(b) = P(b)</span>. If <span class="m">P</span> is divisible by <span class="m">x - a</span> and by <span class="m">x - b</span>, it is divisible by the product.</p>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-raizes"><span class="n">9.3</span><span>Roots</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Fundamental theorem of algebra (Gauss, 1799)</b></p>
+<p>Every polynomial of degree <span class="m">n \ge 1</span> with complex coefficients has at least one complex root. Consequently, it has exactly <span class="m">n</span> roots counted with multiplicity, and factors as <span class="md">P(x) = a_n (x - r_1)(x - r_2)\cdots(x - r_n).</span></p>
+</div>
+<ul>
+<li><span class="m">r</span> is a root of <strong>multiplicity</strong> <span class="m">m</span> if <span class="m">(x - r)^m \mid P</span> and <span class="m">(x - r)^{m+1} \nmid P</span>; equivalently, <span class="m">P(r) = P'(r) = \cdots = P^{(m-1)}(r) = 0 \ne P^{(m)}(r)</span>.</li>
+<li><strong>Real coefficients</strong>: non-real roots come in conjugate pairs <span class="m">a \pm bi</span>, with the same multiplicity. So every real polynomial of odd degree has a real root, and every real polynomial factors into real factors of degree 1 and 2.</li>
+<li><strong>Rational coefficients</strong>: if <span class="m">a + b\sqrt c</span> is a root (<span class="m">\sqrt c</span> irrational), so is <span class="m">a - b\sqrt c</span>.</li>
+<li>Graph of a real polynomial: at a root of odd multiplicity it <strong>crosses</strong> the <span class="m">x</span>-axis; at one of even multiplicity, it <strong>touches</strong> it.</li>
+</ul>
+<h4>Girard’s (Vieta’s) relations</h4>
+<p>For roots <span class="m">r_1, \dots, r_n</span> of <span class="m">a_n x^n + \cdots + a_0</span>:</p>
+<p><span class="md">\begin{gathered}\sigma_1 = \sum r_i = -\frac{a_{n-1}}{a_n},\qquad \sigma_2 = \sum_{i&lt;j} r_i r_j = \frac{a_{n-2}}{a_n}, \\ \sigma_3 = \sum_{i&lt;j&lt;k} r_i r_j r_k = -\frac{a_{n-3}}{a_n},\qquad\dots,\qquad \sigma_n = r_1 \cdots r_n = (-1)^n\frac{a_0}{a_n}.\end{gathered}</span></p>
+<p>For the cubic <span class="m">ax^3 + bx^2 + cx + d</span>: <span class="m">\ r_1 + r_2 + r_3 = -\frac ba</span>, <span class="m">\ r_1r_2 + r_1r_3 + r_2r_3 = \frac ca</span>, <span class="m">\ r_1r_2r_3 = -\frac da</span>.</p>
+<p><strong>Power sums</strong> <span class="m">p_k = \sum r_i^k</span> (Newton’s identities): <span class="m">p_1 = \sigma_1</span>; <span class="m">\ p_2 = \sigma_1 p_1 - 2\sigma_2</span>; <span class="m">\ p_3 = \sigma_1 p_2 - \sigma_2 p_1 + 3\sigma_3</span>; in general <span class="m">p_k = \sigma_1 p_{k-1} - \sigma_2 p_{k-2} + \cdots + (-1)^{k-1} k\,\sigma_k</span> for <span class="m">k \le n</span>.</p>
+<h4>Locating roots</h4>
+<div class="bx bx-teo"><p class="bx-t"><b>Rational roots</b></p>
+<p>If <span class="m">\frac pq</span> (in lowest terms) is a root of a polynomial with <strong>integer</strong> coefficients, then <span class="m">p \mid a_0</span> and <span class="m">q \mid a_n</span>. In particular, rational roots of monic integer polynomials are integers and divide <span class="m">a_0</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b><span class="m">2x^3 - 3x^2 - 11x + 6 = 0</span></b></p>
+<p>Candidates: <span class="m">\pm 1, \pm 2, \pm 3, \pm 6, \pm\frac12, \pm\frac32</span>. Since <span class="m">P(3) = 54 - 27 - 33 + 6 = 0</span>, Briot–Ruffini gives <span class="m">2x^2 + 3x - 2 = (2x - 1)(x + 2)</span>. Roots: <span class="m">3</span>, <span class="m">\frac12</span>, <span class="m">-2</span> (sum <span class="m">\frac32</span> and product <span class="m">-3</span>, as Girard’s relations predict).</p>
+</div>
+<ul>
+<li><strong>Descartes’ rule of signs</strong>: the number of positive real roots equals the number of sign changes in the sequence of coefficients, or is less than it by an even number. For negative roots, apply it to <span class="m">P(-x)</span>.</li>
+<li><strong>Bolzano’s theorem</strong>: if <span class="m">P(a)</span> and <span class="m">P(b)</span> have opposite signs, there is a root (an odd number of them, with multiplicity) between <span class="m">a</span> and <span class="m">b</span>.</li>
+<li><strong>Cauchy’s bound</strong>: every root satisfies <span class="m">\abs r \le 1 + \max_{i&lt;n} \abs{a_i/a_n}</span>.</li>
+<li><strong>Sturm sequence</strong>: counts exactly the distinct real roots in an interval.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-de-3-e-4-graus"><span class="n">9.4</span><span>Cubic and quartic equations</span></h3>
+<p>Every cubic <span class="m">ax^3 + bx^2 + cx + d = 0</span> reduces, with <span class="m">x = y - \frac{b}{3a}</span>, to the <strong>depressed</strong> form <span class="m">y^3 + py + q = 0</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Cardano–Tartaglia formula (1545)</b></p>
+<p><span class="md">y = \sqrt[3]{-\frac q2 + \sqrt{\frac{q^2}{4} + \frac{p^3}{27}}} \;+\; \sqrt[3]{-\frac q2 - \sqrt{\frac{q^2}{4} + \frac{p^3}{27}}},</span> choosing the cube roots with product <span class="m">-p/3</span>.</p>
+</div>
+<p>The <strong>discriminant</strong> of the depressed cubic is <span class="m">\Delta = -(4p^3 + 27q^2)</span>; for the general cubic, <span class="m">\Delta = 18abcd - 4b^3d + b^2c^2 - 4ac^3 - 27a^2d^2</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Sign of <span class="m">\Delta</span></th>
+<th>Roots</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\Delta &gt; 0</span></td>
+<td>three distinct real roots (the formula goes through complex numbers: <em>casus irreducibilis</em>)</td>
+</tr>
+<tr>
+<td><span class="m">\Delta = 0</span></td>
+<td>a multiple root, all real</td>
+</tr>
+<tr>
+<td><span class="m">\Delta &lt; 0</span></td>
+<td>one real and two complex conjugates</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Two classic cases</b></p>
+<p><span class="m">y^3 - 6y - 9 = 0</span>: <span class="m">\frac{q^2}4 + \frac{p^3}{27} = \frac{81}{4} - 8 = \frac{49}{4}</span>, so <span class="m">y = \sqrt[3]{8} + \sqrt[3]{1} = 3</span>. In <span class="m">y^3 - 15y - 4 = 0</span> (Bombelli, 1572), on the other hand, <span class="m">\sqrt{-121}</span> appears: <span class="m">y = \sqrt[3]{2 + 11i} + \sqrt[3]{2 - 11i} = (2 + i) + (2 - i) = 4</span>. This was the case that forced mathematicians to accept complex numbers.</p>
+</div>
+<p><strong>Trigonometric solution</strong> (Viète), when there are three real roots (<span class="m">p &lt; 0</span> and <span class="m">4p^3 + 27q^2 &lt; 0</span>): <span class="md">y_k = 2\sqrt{-\frac p3}\,\cos\!\left[\frac13\arccos\!\left(\frac{3q}{2p}\sqrt{-\frac3p}\right) - \frac{2\pi k}{3}\right],\qquad k = 0, 1, 2.</span></p>
+<p><strong>Quartic (Ferrari, 1545)</strong>: reduce it to <span class="m">y^4 + py^2 + qy + r = 0</span>; introducing a parameter <span class="m">m</span>, write the left side as a difference of squares; the condition for this is a cubic in <span class="m">m</span> (the <strong>resolvent</strong>). Once the cubic is solved, the quartic becomes a product of two quadratics.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Abel–Ruffini (1824) and Galois (1832)</b></p>
+<p>There is no general formula by radicals for equations of degree <span class="m">\ge 5</span>. Galois characterized exactly which equations are solvable by radicals: those whose Galois group is solvable. E.g., <span class="m">x^5 - x - 1 = 0</span> is not solvable by radicals; <span class="m">x^5 - 2 = 0</span> is.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-e-polinomios-especiais"><span class="n">9.5</span><span>Special equations and polynomials</span></h3>
+<p><strong>Reciprocal equations</strong>: coefficients equidistant from the ends are equal (1st kind) or opposite (2nd kind). If <span class="m">r</span> is a root, so is <span class="m">1/r</span>. Those of odd degree and 1st kind have the root <span class="m">-1</span>; those of the 2nd kind have the root <span class="m">1</span>. After dividing by these factors, those of even degree <span class="m">2m</span> reduce to degree <span class="m">m</span> with <span class="m">y = x + \frac1x</span>.</p>
+<p><strong>Roots of unity and cyclotomic polynomials</strong>: the roots of <span class="m">x^n - 1</span> are <span class="m">e^{2\pi i k/n}</span>, vertices of a regular <span class="m">n</span>-gon. <span class="m">x^n - 1 = \prod_{d \mid n} \Phi_d(x)</span>, where <span class="m">\Phi_d</span> (of degree <span class="m">\varphi(d)</span>, with integer coefficients, irreducible over <span class="m">\Q</span>) has as its roots the primitive <span class="m">d</span>-th roots:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">n</span></th>
+<th><span class="m">\Phi_n(x)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><span class="m">x - 1</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span class="m">x + 1</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span class="m">x^2 + x + 1</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span class="m">x^2 + 1</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span class="m">x^4 + x^3 + x^2 + x + 1</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td><span class="m">x^2 - x + 1</span></td>
+</tr>
+<tr>
+<td>8</td>
+<td><span class="m">x^4 + 1</span></td>
+</tr>
+<tr>
+<td>12</td>
+<td><span class="m">x^4 - x^2 + 1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpolation</strong>: through <span class="m">n + 1</span> points with distinct x-coordinates there passes a unique polynomial of degree <span class="m">\le n</span> (Lagrange’s and Newton’s formulas are in the chapter on numerical analysis).</p>
+<p><strong>Lcm and gcd of polynomials</strong>: computed with the Euclidean algorithm (repeated division) or by factoring. <span class="m">P</span> has a multiple root if and only if <span class="m">\mdc(P, P') \ne 1</span>.</p>
+</section>

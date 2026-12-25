@@ -1,0 +1,355 @@
+<div class="intro">
+<p>Discrete mathematics studies countable objects: graphs, trees, networks, recurrences, algorithms and formal languages. It is the mathematics of computing: GPS routes, social networks, compilers, databases and the million-dollar question, does P = NP?</p>
+</div><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-grafos-definicoes"><span class="n">33.1</span><span>Graphs: definitions</span></h3>
+<p>A <strong>graph</strong> <span class="m">G = (V, E)</span> has vertices <span class="m">V</span> and edges <span class="m">E</span> (pairs of vertices). It can be <strong>simple</strong> (no loops or multiple edges), a <strong>multigraph</strong>, <strong>directed</strong> (arcs with a direction), <strong>weighted</strong> (edges with weights). The <strong>degree</strong> <span class="m">d(v)</span> is the number of edges incident to <span class="m">v</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Handshaking lemma</b></p>
+<p><span class="m">\sum_{v\in V}d(v) = 2\abs E</span>. Consequence: the number of vertices of odd degree is even (at a party, the number of people who shook an odd number of hands is even).</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>Vertices</th>
+<th>Edges</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complete <span class="m">K_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">\binom n2 = \frac{n(n-1)}{2}</span></td>
+<td>all connected to all</td>
+</tr>
+<tr>
+<td>Complete bipartite <span class="m">K_{m,n}</span></td>
+<td><span class="m">m + n</span></td>
+<td><span class="m">mn</span></td>
+<td>two classes, edges only between them</td>
+</tr>
+<tr>
+<td>Cycle <span class="m">C_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">n</span></td>
+<td>bipartite if and only if <span class="m">n</span> is even</td>
+</tr>
+<tr>
+<td>Path <span class="m">P_n</span></td>
+<td><span class="m">n</span></td>
+<td><span class="m">n - 1</span></td>
+<td></td>
+</tr>
+<tr>
+<td>Tree</td>
+<td><span class="m">n</span></td>
+<td><span class="m">n - 1</span></td>
+<td>connected and without cycles</td>
+</tr>
+<tr>
+<td>Hypercube <span class="m">Q_n</span></td>
+<td><span class="m">2^n</span></td>
+<td><span class="m">n\,2^{n-1}</span></td>
+<td>binary words that differ in 1 bit</td>
+</tr>
+<tr>
+<td>Petersen</td>
+<td>10</td>
+<td>15</td>
+<td>universal counterexample of graph theory</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Representations</strong>: adjacency matrix (<span class="m">\abs V^2</span> memory; <span class="m">(A^k)_{ij}</span> counts walks of length <span class="m">k</span>) or adjacency lists (<span class="m">\abs V + \abs E</span>; better for sparse graphs). <strong>Isomorphism</strong>: a bijection between vertices that preserves adjacency; deciding whether two graphs are isomorphic is a famous problem, solved in quasi-polynomial time by Babai (2015).</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-caminhos-euler-e-hamilton"><span class="n">33.2</span><span>Paths, Euler and Hamilton</span></h3>
+<p>Walk (can repeat anything), trail (doesn’t repeat edges), path (doesn’t repeat vertices), cycle. The graph is <strong>connected</strong> if there is a path between any two vertices. <strong>Bridge</strong>: an edge whose removal disconnects it; <strong>cut vertex</strong>: likewise for a vertex.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Euler (bridges of Königsberg, 1736)</b></p>
+<p>A connected graph has an <strong>Eulerian circuit</strong> (passes once along each edge and returns to the start) if and only if all vertices have even degree; it has an <strong>Eulerian trail</strong> if and only if it has exactly 0 or 2 vertices of odd degree. The seven bridges of Königsberg linked four regions of odd degree: the desired walk was impossible. This was the first theorem of graph theory.</p>
+</div>
+<p>A <strong>Hamiltonian cycle</strong> passes once through each <strong>vertex</strong>. No efficient criterion is known (the problem is NP-complete). Sufficient conditions: <strong>Dirac</strong> (every vertex with degree <span class="m">\ge n/2</span>, <span class="m">n \ge 3</span>) and <strong>Ore</strong> (<span class="m">d(u) + d(v) \ge n</span> for non-adjacent vertices). The <strong>traveling salesman problem</strong> (shortest weighted Hamiltonian cycle) is the most studied combinatorial optimization problem.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-arvores"><span class="n">33.3</span><span>Trees</span></h3>
+<p>The following are equivalent, for <span class="m">G</span> with <span class="m">n</span> vertices: <span class="m">G</span> is connected and acyclic; connected with <span class="m">n - 1</span> edges; acyclic with <span class="m">n - 1</span> edges; between any two vertices there is exactly one path; connected and every edge is a bridge.</p>
+<ul>
+<li><strong>Cayley’s formula</strong>: there are <span class="m">n^{n-2}</span> labeled trees with <span class="m">n</span> vertices (bijection through the Prüfer code).</li>
+<li><strong>Matrix-tree theorem (Kirchhoff)</strong>: the number of spanning trees of <span class="m">G</span> is any cofactor of the Laplacian matrix <span class="m">L = D - A</span>.</li>
+<li><strong>Binary trees</strong> with <span class="m">n</span> nodes: <span class="m">C_n</span> (Catalan number). A binary tree of height <span class="m">h</span> has at most <span class="m">2^{h+1} - 1</span> nodes; a balanced one with <span class="m">n</span> nodes has height <span class="m">\sim\log_2 n</span>, which guarantees searches in <span class="m">O(\log n)</span> (AVL trees, red-black trees, database B-trees).</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-grafos-planares"><span class="n">33.4</span><span>Planar graphs</span></h3>
+<p>A graph is <strong>planar</strong> if it can be drawn in the plane without crossings.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Euler’s formula and consequences</b></p>
+<p>For a connected planar graph: <span class="m">V - E + F = 2</span> (<span class="m">F</span> also counts the outer face). If it is simple with <span class="m">V \ge 3</span>: <span class="m">E \le 3V - 6</span>; if in addition it has no triangles: <span class="m">E \le 2V - 4</span>. So <span class="m">K_5</span> (<span class="m">E = 10 &gt; 9</span>) and <span class="m">K_{3.3}</span> (<span class="m">E = 9 &gt; 8</span>) are not planar.</p>
+</div>
+<figure class="fig duo"><div class="cell"><svg aria-label="Complete graph K5" class="fg" role="img" viewbox="0 0 220 200"><defs><marker id="k5-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ck" x1="110" x2="35.82" y1="28" y2="81.9"></line><line class="ck" x1="110" x2="64.15" y1="28" y2="169.1"></line><line class="ck" x1="110" x2="155.85" y1="28" y2="169.1"></line><line class="ck" x1="110" x2="184.18" y1="28" y2="81.9"></line><line class="ck" x1="35.82" x2="64.15" y1="81.9" y2="169.1"></line><line class="ck" x1="35.82" x2="155.85" y1="81.9" y2="169.1"></line><line class="ck" x1="35.82" x2="184.18" y1="81.9" y2="81.9"></line><line class="ck" x1="64.15" x2="155.85" y1="169.1" y2="169.1"></line><line class="ck" x1="64.15" x2="184.18" y1="169.1" y2="81.9"></line><line class="ck" x1="155.85" x2="184.18" y1="169.1" y2="81.9"></line><circle class="fr nd" cx="110" cy="28" r="7"></circle><circle class="fr nd" cx="35.82" cy="81.9" r="7"></circle><circle class="fr nd" cx="64.15" cy="169.1" r="7"></circle><circle class="fr nd" cx="155.85" cy="169.1" r="7"></circle><circle class="fr nd" cx="184.18" cy="81.9" r="7"></circle></svg><p class="cap">Complete graph <span class="m">K_5</span>: 5 vertices, 10 edges</p></div><div class="cell"><svg aria-label="Complete bipartite graph K3,3" class="fg" role="img" viewbox="0 0 220 200"><defs><marker id="k33-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ck" x1="40" x2="40" y1="40" y2="166"></line><line class="ck" x1="40" x2="110" y1="40" y2="166"></line><line class="ck" x1="40" x2="180" y1="40" y2="166"></line><line class="ck" x1="110" x2="40" y1="40" y2="166"></line><line class="ck" x1="110" x2="110" y1="40" y2="166"></line><line class="ck" x1="110" x2="180" y1="40" y2="166"></line><line class="ck" x1="180" x2="40" y1="40" y2="166"></line><line class="ck" x1="180" x2="110" y1="40" y2="166"></line><line class="ck" x1="180" x2="180" y1="40" y2="166"></line><circle class="fb nd" cx="40" cy="40" r="7"></circle><circle class="fb nd" cx="110" cy="40" r="7"></circle><circle class="fb nd" cx="180" cy="40" r="7"></circle><circle class="fy nd" cx="40" cy="166" r="7"></circle><circle class="fy nd" cx="110" cy="166" r="7"></circle><circle class="fy nd" cx="180" cy="166" r="7"></circle></svg><p class="cap">Complete bipartite <span class="m">K_{3.3}</span>: 6 vertices, 9 edges</p></div><figcaption>The two minimal non-planar graphs. By Kuratowski’s theorem, a graph is planar if and only if it contains no subdivision of <span class="m">K_5</span> or of <span class="m">K_{3.3}</span>.</figcaption></figure>
+<p><strong>Kuratowski / Wagner</strong>: <span class="m">G</span> is planar if and only if it contains no subdivision (or minor) of <span class="m">K_5</span> or of <span class="m">K_{3.3}</span>. The “three houses and three utilities” problem (water, electricity and gas without crossings) is impossible in the plane but possible on a torus.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-coloracao"><span class="n">33.5</span><span>Coloring</span></h3>
+<p>The <strong>chromatic number</strong> <span class="m">\chi(G)</span> is the smallest number of colors for the vertices such that no neighbors share a color.</p>
+<ul>
+<li><span class="m">\chi(G) \le 2</span> if and only if <span class="m">G</span> is bipartite, if and only if it has no odd cycle.</li>
+<li>Greedy: <span class="m">\chi \le \Delta + 1</span> (<span class="m">\Delta</span> = maximum degree); <strong>Brooks</strong>: <span class="m">\chi \le \Delta</span>, except for complete graphs and odd cycles.</li>
+<li><strong>Four color theorem</strong>: every plane map can be colored with 4 colors. Proved by Appel and Haken (1976) with the aid of a computer (about 1,900 configurations) and formally verified in the Coq proof assistant (Gonthier, 2005). Five colors have a short proof (Heawood).</li>
+<li><strong>Edges</strong> (Vizing): the chromatic index is <span class="m">\Delta</span> or <span class="m">\Delta + 1</span>.</li>
+<li>Deciding whether <span class="m">\chi \le 3</span> is NP-complete. Applications: timetables, register allocation in compilers, radio frequencies, sudoku.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-emparelhamentos-e-fluxos"><span class="n">33.6</span><span>Matchings and flows</span></h3>
+<div class="bx bx-teo"><p class="bx-t"><b>Marriage theorem (Hall, 1935)</b></p>
+<p>In a bipartite graph with sides <span class="m">X</span> and <span class="m">Y</span>, there is a matching that covers <span class="m">X</span> if and only if every <span class="m">S \subseteq X</span> has at least <span class="m">\abs S</span> neighbors. <strong>König</strong>: in bipartite graphs, the maximum matching has the size of the minimum vertex cover.</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Maximum flow, minimum cut (Ford–Fulkerson, 1956)</b></p>
+<p>In a network with capacities, the value of the maximum flow from source to sink equals the minimum capacity of a cut that separates them. Augmenting path algorithms (Edmonds–Karp) compute it; the problem models flow, allocation, matchings and image segmentation.</p>
+</div>
+<p><strong>Stable marriages</strong> (Gale–Shapley, 1962): there is always a matching with no “dissatisfied” pair; the deferred acceptance algorithm finds it and is used for medical residencies and school enrollment.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-algoritmos-em-grafos"><span class="n">33.7</span><span>Graph algorithms</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Algorithm</th>
+<th>Complexity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traversal / reachability</td>
+<td>breadth-first search (BFS), depth-first search (DFS)</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Unweighted shortest path</td>
+<td>BFS</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Shortest path, weights <span class="m">\ge 0</span></td>
+<td>Dijkstra (with binary heap)</td>
+<td><span class="m">O((V + E)\log V)</span></td>
+</tr>
+<tr>
+<td>Shortest path with negative weights</td>
+<td>Bellman–Ford (detects negative cycles)</td>
+<td><span class="m">O(VE)</span></td>
+</tr>
+<tr>
+<td>All pairs</td>
+<td>Floyd–Warshall</td>
+<td><span class="m">O(V^3)</span></td>
+</tr>
+<tr>
+<td>Heuristic search</td>
+<td>A* (with an admissible heuristic)</td>
+<td>depends on the heuristic</td>
+</tr>
+<tr>
+<td>Minimum spanning tree</td>
+<td>Kruskal (with union-find), Prim</td>
+<td><span class="m">O(E\log V)</span></td>
+</tr>
+<tr>
+<td>Topological sorting (directed acyclic graph)</td>
+<td>DFS or Kahn’s algorithm</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Strongly connected components</td>
+<td>Tarjan, Kosaraju</td>
+<td><span class="m">O(V + E)</span></td>
+</tr>
+<tr>
+<td>Maximum flow</td>
+<td>Edmonds–Karp; Dinic</td>
+<td><span class="m">O(VE^2)</span>; <span class="m">O(V^2E)</span></td>
+</tr>
+<tr>
+<td>Maximum bipartite matching</td>
+<td>Hopcroft–Karp</td>
+<td><span class="m">O(E\sqrt V)</span></td>
+</tr>
+<tr>
+<td>Importance of nodes</td>
+<td>PageRank (power iteration)</td>
+<td><span class="m">O(E)</span> per iteration</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-analise-de-algoritmos-e-recorrencias"><span class="n">33.8</span><span>Analysis of algorithms and recurrences</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Name</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">O(1)</span></td>
+<td>constant</td>
+<td>array access, hash table (on average)</td>
+</tr>
+<tr>
+<td><span class="m">O(\log n)</span></td>
+<td>logarithmic</td>
+<td>binary search</td>
+</tr>
+<tr>
+<td><span class="m">O(n)</span></td>
+<td>linear</td>
+<td>traversing a list</td>
+</tr>
+<tr>
+<td><span class="m">O(n\log n)</span></td>
+<td>linearithmic</td>
+<td>mergesort, heapsort, FFT</td>
+</tr>
+<tr>
+<td><span class="m">O(n^2)</span></td>
+<td>quadratic</td>
+<td>insertion sort, two nested loops</td>
+</tr>
+<tr>
+<td><span class="m">O(n^3)</span></td>
+<td>cubic</td>
+<td>naive matrix multiplication, Floyd–Warshall</td>
+</tr>
+<tr>
+<td><span class="m">O(2^n)</span></td>
+<td>exponential</td>
+<td>brute force over subsets</td>
+</tr>
+<tr>
+<td><span class="m">O(n!)</span></td>
+<td>factorial</td>
+<td>all permutations (naive traveling salesman)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Lower bound for sorting</strong>: any comparison-based algorithm makes <span class="m">\Omega(n\log n)</span> comparisons in the worst case, since it has to distinguish <span class="m">n!</span> orders and <span class="m">\log_2 n! \approx n\log_2 n</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Master theorem</b></p>
+<p>For <span class="m">T(n) = a\,T(n/b) + f(n)</span>, with <span class="m">a \ge 1</span>, <span class="m">b &gt; 1</span>, let <span class="m">c = \log_b a</span>:</p>
+<ol>
+<li>if <span class="m">f(n) = O(n^{c - \varepsilon})</span>, then <span class="m">T(n) = \Theta(n^c)</span>;</li>
+<li>if <span class="m">f(n) = \Theta(n^c\log^kn)</span>, then <span class="m">T(n) = \Theta(n^c\log^{k+1}n)</span>;</li>
+<li>if <span class="m">f(n) = \Omega(n^{c + \varepsilon})</span> (and <span class="m">af(n/b) \le kf(n)</span> with <span class="m">k &lt; 1</span>), then <span class="m">T(n) = \Theta(f(n))</span>.</li>
+</ol>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Recurrence</th>
+<th>Algorithm</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">T(n) = T(n/2) + O(1)</span></td>
+<td>binary search</td>
+<td><span class="m">\Theta(\log n)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 2T(n/2) + O(n)</span></td>
+<td>mergesort</td>
+<td><span class="m">\Theta(n\log n)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 3T(n/2) + O(n)</span></td>
+<td>Karatsuba multiplication</td>
+<td><span class="m">\Theta(n^{\log_2 3}) \approx \Theta(n^{1.585})</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 7T(n/2) + O(n^2)</span></td>
+<td>Strassen</td>
+<td><span class="m">\Theta(n^{\log_2 7}) \approx \Theta(n^{2.807})</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = T(n - 1) + O(n)</span></td>
+<td>selection sort</td>
+<td><span class="m">\Theta(n^2)</span></td>
+</tr>
+<tr>
+<td><span class="m">T(n) = 2T(n - 1) + O(1)</span></td>
+<td>Tower of Hanoi</td>
+<td><span class="m">\Theta(2^n)</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-complexidade-computacional"><span class="n">33.9</span><span>Computational complexity</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Meaning</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P</td>
+<td>solvable in polynomial time</td>
+<td>sorting, shortest path, matching, linear programming, primality (AKS)</td>
+</tr>
+<tr>
+<td>NP</td>
+<td>solutions <strong>verifiable</strong> in polynomial time</td>
+<td>all those in P and the ones below</td>
+</tr>
+<tr>
+<td>NP-complete</td>
+<td>the “hardest” in NP: every NP problem reduces to them</td>
+<td>SAT, 3-SAT, clique, vertex cover, Hamiltonian cycle, 3-coloring, subset sum, knapsack (decision), traveling salesman (decision)</td>
+</tr>
+<tr>
+<td>NP-hard</td>
+<td>at least as hard as the NP-complete ones (they may be outside NP)</td>
+<td>traveling salesman (optimization), halting problem</td>
+</tr>
+<tr>
+<td>PSPACE, EXP</td>
+<td>polynomial memory; exponential time</td>
+<td>chess generalized to an <span class="m">n \times n</span> board</td>
+</tr>
+<tr>
+<td>Undecidable</td>
+<td>no algorithm solves them</td>
+<td>halting problem, Hilbert’s tenth problem</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>P = NP?</strong> It is one of the Millennium Problems. If P = NP, finding solutions would be as easy as verifying them, and today’s cryptography would collapse. Most experts believe that P ≠ NP. In practice, NP-hard problems are tackled with approximation algorithms (the metric traveling salesman has a factor-1.5 approximation by Christofides), heuristics, integer programming and SAT solvers, which solve industrial instances with millions of variables.</p>
+</section><section class="sub"><h3 class="st" id="matematica-discreta-grafos-e-algoritmos-automatos-e-linguagens-formais"><span class="n">33.10</span><span>Automata and formal languages</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Chomsky hierarchy</th>
+<th>Grammar</th>
+<th>Recognized by</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type 3: regular</td>
+<td><span class="m">A \to aB</span> or <span class="m">A \to a</span></td>
+<td>finite automaton; regular expressions</td>
+<td>identifiers, numbers, <span class="m">a^*b^*</span></td>
+</tr>
+<tr>
+<td>Type 2: context-free</td>
+<td><span class="m">A \to \gamma</span></td>
+<td>pushdown automaton</td>
+<td>balanced parentheses, syntax of programming languages, <span class="m">a^nb^n</span></td>
+</tr>
+<tr>
+<td>Type 1: context-sensitive</td>
+<td><span class="m">\alpha A\beta \to \alpha\gamma\beta</span></td>
+<td>linear bounded automaton</td>
+<td><span class="m">a^nb^nc^n</span></td>
+</tr>
+<tr>
+<td>Type 0: recursively enumerable</td>
+<td>unrestricted</td>
+<td>Turing machine</td>
+<td>everything computable</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>pumping lemma</strong> shows that <span class="m">\{a^nb^n\}</span> is not regular (a finite automaton can’t count without limit); that’s why regular expressions can’t validate nested HTML. Deterministic and nondeterministic finite automata recognize the same languages (subset construction), and every automaton has a unique minimal equivalent.</p>
+</section>

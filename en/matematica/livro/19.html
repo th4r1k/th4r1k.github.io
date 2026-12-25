@@ -1,0 +1,236 @@
+<div class="intro">
+<p>Matrices are tables of numbers with their own arithmetic. They encode systems of equations, geometric transformations, graphs, digital images and neural networks. This chapter covers matrix calculation, determinants and the solution of linear systems; the abstract theory is in the next chapter.</p>
+</div><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-matrizes-e-tipos-especiais"><span class="n">19.1</span><span>Matrices and special types</span></h3>
+<p>An <span class="m">m \times n</span> matrix has <span class="m">m</span> rows and <span class="m">n</span> columns: <span class="m">A = (a_{ij})</span>, with <span class="m">a_{ij}</span> in row <span class="m">i</span> and column <span class="m">j</span>. It can be given by a <strong>rule</strong>, such as <span class="m">a_{ij} = i + 2j</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Square of order <span class="m">n</span></td>
+<td><span class="m">m = n</span>; main diagonal <span class="m">a_{11}, \dots, a_{nn}</span></td>
+</tr>
+<tr>
+<td>Zero</td>
+<td>all elements are zero</td>
+</tr>
+<tr>
+<td>Diagonal</td>
+<td><span class="m">a_{ij} = 0</span> for <span class="m">i \ne j</span></td>
+</tr>
+<tr>
+<td>Identity <span class="m">I_n</span></td>
+<td>diagonal with 1s on the diagonal</td>
+</tr>
+<tr>
+<td>Upper / lower triangular</td>
+<td>zeros below / above the diagonal</td>
+</tr>
+<tr>
+<td>Symmetric</td>
+<td><span class="m">A^T = A</span></td>
+</tr>
+<tr>
+<td>Antisymmetric</td>
+<td><span class="m">A^T = -A</span> (zero diagonal)</td>
+</tr>
+<tr>
+<td>Orthogonal</td>
+<td><span class="m">A^TA = I</span> (orthonormal columns; <span class="m">A^{-1} = A^T</span>)</td>
+</tr>
+<tr>
+<td>Idempotent</td>
+<td><span class="m">A^2 = A</span> (projections)</td>
+</tr>
+<tr>
+<td>Nilpotent</td>
+<td><span class="m">A^k = 0</span> for some <span class="m">k</span></td>
+</tr>
+<tr>
+<td>Involutory</td>
+<td><span class="m">A^2 = I</span> (reflections)</td>
+</tr>
+<tr>
+<td>Hermitian (complex)</td>
+<td><span class="m">A^* = \bar A^T = A</span></td>
+</tr>
+<tr>
+<td>Unitary (complex)</td>
+<td><span class="m">A^*A = I</span></td>
+</tr>
+<tr>
+<td>Normal</td>
+<td><span class="m">AA^* = A^*A</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-operacoes"><span class="n">19.2</span><span>Operations</span></h3>
+<ul>
+<li><strong>Sum</strong> (same order): <span class="m">(A + B)_{ij} = a_{ij} + b_{ij}</span>. <strong>Scalar multiplication</strong>: <span class="m">(kA)_{ij} = k\,a_{ij}</span>.</li>
+<li><strong>Product</strong>: if <span class="m">A</span> is <span class="m">m \times n</span> and <span class="m">B</span> is <span class="m">n \times p</span>, then <span class="m">AB</span> is <span class="m">m \times p</span> with <span class="md">(AB)_{ij} = \sum_{k=1}^{n} a_{ik}b_{kj}\qquad\text{(row } i \text{ of } A \text{ “times” column } j \text{ of } B\text{)}.</span></li>
+<li><strong>Transpose</strong>: <span class="m">(A^T)_{ij} = a_{ji}</span>. <strong>Trace</strong>: <span class="m">\tr A = \sum a_{ii}</span>.</li>
+</ul>
+<div class="bx bx-prop"><p class="bx-t"><b>Properties</b></p>
+<ul>
+<li>The product is associative and distributive, but <strong>not commutative</strong>: in general <span class="m">AB \ne BA</span>.</li>
+<li><span class="m">AB = 0</span> can happen with <span class="m">A \ne 0</span> and <span class="m">B \ne 0</span>; and <span class="m">AB = AC</span> doesn’t imply <span class="m">B = C</span>.</li>
+<li><span class="m">(A + B)^2 = A^2 + AB + BA + B^2</span> (it’s <span class="m">A^2 + 2AB + B^2</span> only if <span class="m">A</span> and <span class="m">B</span> commute).</li>
+<li><span class="m">(A^T)^T = A</span>; <span class="m">\ (A + B)^T = A^T + B^T</span>; <span class="m">\ (AB)^T = B^TA^T</span> (reversed order).</li>
+<li><span class="m">\tr(A + B) = \tr A + \tr B</span>; <span class="m">\ \tr(AB) = \tr(BA)</span>; <span class="m">\ \tr(ABC) = \tr(BCA) = \tr(CAB)</span>.</li>
+<li>Every square matrix is the sum of a symmetric and an antisymmetric one: <span class="m">A = \frac{A + A^T}{2} + \frac{A - A^T}{2}</span>.</li>
+</ul>
+</div>
+<p>Cost: the naive product of <span class="m">n \times n</span> matrices uses <span class="m">n^3</span> multiplications; Strassen (1969) lowered the exponent to <span class="m">\log_2 7 \approx 2.807</span>, and the best theoretical algorithms today are below <span class="m">2.372</span>.</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-determinantes"><span class="n">19.3</span><span>Determinants</span></h3>
+<p>The determinant assigns to each square matrix a number that measures the (signed) factor by which area/volume changes under the transformation it represents.</p>
+<p><span class="md">\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc,\qquad \det\begin{pmatrix} a &amp; b &amp; c \\ d &amp; e &amp; f \\ g &amp; h &amp; i \end{pmatrix} = aei + bfg + cdh - ceg - bdi - afh\ \ \text{(Sarrus)}.</span></p>
+<p><strong>Laplace expansion</strong> along any row <span class="m">i</span> (or column): <span class="m">\det A = \sum_j a_{ij}C_{ij}</span>, where the <strong>cofactor</strong> is <span class="m">C_{ij} = (-1)^{i+j}M_{ij}</span> and <span class="m">M_{ij}</span> is the determinant of the matrix without row <span class="m">i</span> and column <span class="m">j</span> (the minor). Choose the row with the most zeros.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Effect on the determinant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero row or column, or two equal/proportional rows</td>
+<td><span class="m">\det = 0</span></td>
+</tr>
+<tr>
+<td>Swapping two rows</td>
+<td>changes the sign</td>
+</tr>
+<tr>
+<td>Multiplying a row by <span class="m">k</span></td>
+<td>multiplies it by <span class="m">k</span></td>
+</tr>
+<tr>
+<td>Adding to a row a multiple of another (Jacobi)</td>
+<td>no change</td>
+</tr>
+<tr>
+<td>Transpose</td>
+<td><span class="m">\det A^T = \det A</span></td>
+</tr>
+<tr>
+<td>Triangular or diagonal matrix</td>
+<td>product of the diagonal</td>
+</tr>
+<tr>
+<td>Product (Binet)</td>
+<td><span class="m">\det(AB) = \det A \cdot \det B</span></td>
+</tr>
+<tr>
+<td>Scalar</td>
+<td><span class="m">\det(kA) = k^n\det A</span> (<span class="m">A</span> of order <span class="m">n</span>)</td>
+</tr>
+<tr>
+<td>Inverse</td>
+<td><span class="m">\det(A^{-1}) = \dfrac{1}{\det A}</span></td>
+</tr>
+<tr>
+<td>Linearity</td>
+<td>it is linear in each row separately (not in <span class="m">A</span>: <span class="m">\det(A + B) \ne \det A + \det B</span>)</td>
+</tr>
+<tr>
+<td>Block triangular matrix</td>
+<td><span class="m">\det\begin{pmatrix} A &amp; B \\ 0 &amp; D \end{pmatrix} = \det A\det D</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chió’s rule</strong>: if <span class="m">a_{11} = 1</span>, <span class="m">\det A</span> is the determinant of order <span class="m">n - 1</span> with elements <span class="m">a_{ij} - a_{i1}a_{1j}</span> (<span class="m">i, j \ge 2</span>). <strong>Vandermonde</strong>: <span class="md">\det\begin{pmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ x_1 &amp; x_2 &amp; \cdots &amp; x_n \\ \vdots &amp; &amp; &amp; \vdots \\ x_1^{n-1} &amp; x_2^{n-1} &amp; \cdots &amp; x_n^{n-1} \end{pmatrix} = \prod_{1 \le i &lt; j \le n}(x_j - x_i).</span></p>
+<p>Geometric interpretation: <span class="m">\abs{\det}</span> is the area (in 2D) or volume (in 3D) of the parallelogram or parallelepiped spanned by the columns; the sign tells whether orientation is preserved. In practical computing, determinants are found by row reduction (cost <span class="m">\sim n^3</span>), never by Laplace (cost <span class="m">\sim n!</span>).</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-matriz-inversa"><span class="n">19.4</span><span>Inverse matrix</span></h3>
+<p><span class="m">A</span> (square) is <strong>invertible</strong> if there is <span class="m">A^{-1}</span> with <span class="m">AA^{-1} = A^{-1}A = I</span>; this happens if and only if <span class="m">\det A \ne 0</span>.</p>
+<p><span class="md">\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix},\qquad A^{-1} = \frac{1}{\det A}\adj(A),\ \ \adj(A) = (\text{cofactor matrix})^T.</span></p>
+<p><strong>Gauss–Jordan</strong>: row-reduce <span class="m">[A \mid I]</span> until you get <span class="m">[I \mid A^{-1}]</span>. Properties: <span class="m">(AB)^{-1} = B^{-1}A^{-1}</span>; <span class="m">\ (A^T)^{-1} = (A^{-1})^T</span>; <span class="m">\ (kA)^{-1} = \frac1k A^{-1}</span>.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Invertible matrix theorem</b></p>
+<p>For <span class="m">A</span> of order <span class="m">n</span>, the following are equivalent: <span class="m">A</span> is invertible; <span class="m">\det A \ne 0</span>; <span class="m">A\mathbf x = \mathbf 0</span> has only the trivial solution; <span class="m">A\mathbf x = \mathbf b</span> has a unique solution for every <span class="m">\mathbf b</span>; the columns (and the rows) are linearly independent; <span class="m">\posto A = n</span>; <span class="m">0</span> is not an eigenvalue of <span class="m">A</span>; <span class="m">A</span> is a product of elementary matrices.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-sistemas-lineares"><span class="n">19.5</span><span>Linear systems</span></h3>
+<p>Matrix form <span class="m">A\mathbf x = \mathbf b</span>, with coefficient matrix <span class="m">A</span> (<span class="m">m \times n</span>) and <strong>augmented matrix</strong> <span class="m">[A \mid \mathbf b]</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Classification</th>
+<th>Solutions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consistent, independent</td>
+<td>exactly one</td>
+</tr>
+<tr>
+<td>Consistent, dependent</td>
+<td>infinitely many (with free variables)</td>
+</tr>
+<tr>
+<td>Inconsistent</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Row reduction (Gaussian elimination)</strong>: with the elementary operations (swapping rows, multiplying a row by a nonzero constant, adding to a row a multiple of another), which don’t change the solutions, you reach <strong>echelon form</strong> (each pivot to the right of the pivot in the row above, zeros below the pivots); then solve from bottom to top (back substitution). In <strong>reduced</strong> echelon form (Gauss–Jordan) the pivots are 1 and are the only nonzero entries in their columns.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>A 3 × 3 system</b></p>
+<p><span class="md">\begin{cases} x + y + z = 6 \\ 2x - y + z = 3 \\ x + 2y - z = 2 \end{cases} \xrightarrow{\substack{R_2 - 2L_1 \\ R_3 - R_1}} \begin{cases} x + y + z = 6 \\ -3y - z = -9 \\ y - 2z = -4 \end{cases} \xrightarrow{3L_3 + R_2} \begin{cases} x + y + z = 6 \\ -3y - z = -9 \\ -7z = -21 \end{cases}</span> So <span class="m">z = 3</span>, <span class="m">y = 2</span>, <span class="m">x = 1</span> (a unique solution; <span class="m">\det A = 7 \ne 0</span>).</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Rouché–Capelli</b></p>
+<p>The system <span class="m">A\mathbf x = \mathbf b</span> with <span class="m">n</span> unknowns is consistent if and only if <span class="m">\posto A = \posto[A \mid \mathbf b] = r</span>. If <span class="m">r = n</span>, the solution is unique; if <span class="m">r &lt; n</span>, there are infinitely many, with <span class="m">n - r</span> free variables (degrees of freedom).</p>
+</div>
+<p><strong>Cramer’s rule</strong> (<span class="m">n \times n</span> system with <span class="m">D = \det A \ne 0</span>): <span class="m">x_i = \dfrac{D_i}{D}</span>, where <span class="m">D_i</span> is the determinant of <span class="m">A</span> with column <span class="m">i</span> replaced by <span class="m">\mathbf b</span>. If <span class="m">D = 0</span>, the system has infinitely many solutions or none (never exactly one). Cramer is elegant but expensive for large <span class="m">n</span>.</p>
+<p><strong>Homogeneous systems</strong> <span class="m">A\mathbf x = \mathbf 0</span>: always consistent (trivial solution <span class="m">\mathbf x = \mathbf 0</span>); they have nontrivial solutions if and only if <span class="m">\posto A &lt; n</span> (for square <span class="m">A</span>, <span class="m">\det A = 0</span>). The solutions form a subspace (the kernel of <span class="m">A</span>); the general solution of <span class="m">A\mathbf x = \mathbf b</span> is a particular solution plus the kernel.</p>
+<p><strong>Geometry</strong>: each equation in 3 unknowns is a plane; one solution = three planes with a single common point; infinitely many = planes with a common line (or plane); none = no point common to all three (parallel planes, or pairwise parallel intersections forming a “prism”).</p>
+</section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-aplicacoes"><span class="n">19.6</span><span>Applications</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Use of matrices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformations of the plane</td>
+<td>rotation <span class="m">\begin{pmatrix}\cos\theta &amp; -\sen\theta \\ \sen\theta &amp; \cos\theta\end{pmatrix}</span>; scaling <span class="m">\begin{pmatrix} k_1 &amp; 0 \\ 0 &amp; k_2 \end{pmatrix}</span>; shear <span class="m">\begin{pmatrix} 1 &amp; k \\ 0 &amp; 1 \end{pmatrix}</span>; reflection across the line at angle <span class="m">\theta</span>: <span class="m">\begin{pmatrix}\cos2\theta &amp; \sen2\theta \\ \sen2\theta &amp; -\cos2\theta\end{pmatrix}</span>; projection onto it: <span class="m">\begin{pmatrix}\cos^2\theta &amp; \cos\theta\sen\theta \\ \cos\theta\sen\theta &amp; \sen^2\theta\end{pmatrix}</span></td>
+</tr>
+<tr>
+<td>Computer graphics</td>
+<td><strong>homogeneous coordinates</strong> <span class="m">(x, y, 1)</span> turn translation into multiplication by a <span class="m">3 \times 3</span> matrix; in 3D, <span class="m">4 \times 4</span> matrices do translation, rotation and perspective projection</td>
+</tr>
+<tr>
+<td>Graphs</td>
+<td>the adjacency matrix <span class="m">A</span> has in <span class="m">(A^k)_{ij}</span> the number of walks of length <span class="m">k</span> from <span class="m">i</span> to <span class="m">j</span></td>
+</tr>
+<tr>
+<td>Economics</td>
+<td>Leontief’s input–output model: production <span class="m">\mathbf x = (I - A)^{-1}\mathbf d</span></td>
+</tr>
+<tr>
+<td>Chemistry</td>
+<td>balancing equations is a homogeneous system</td>
+</tr>
+<tr>
+<td>Circuits and structures</td>
+<td>Kirchhoff’s laws and truss equilibrium give linear systems</td>
+</tr>
+<tr>
+<td>Classical cryptography</td>
+<td>Hill cipher: blocks of letters multiplied by an invertible matrix modulo 26</td>
+</tr>
+<tr>
+<td>Images</td>
+<td>a grayscale image is a matrix; filters (blur, edges) are convolutions</td>
+</tr>
+<tr>
+<td>Probability</td>
+<td>transition matrices of Markov chains</td>
+</tr>
+</tbody>
+</table></div>
+</section>

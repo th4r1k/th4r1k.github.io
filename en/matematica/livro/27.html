@@ -1,0 +1,237 @@
+<div class="intro">
+<p>Fourier (1807) claimed that any periodic function is a sum of sines and cosines. The idea revolutionized mathematics (it forced the rigorous definition of function, integral and convergence) and engineering: audio, images, telecommunications, magnetic resonance and data compression live in the “frequency domain”. It also solves the classical partial differential equations of physics.</p>
+</div><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-series-de-fourier"><span class="n">27.1</span><span>Fourier series</span></h3>
+<p>For <span class="m">f</span> of period <span class="m">2L</span>: <span class="md">f(x) \sim \frac{a_0}{2} + \sum_{n=1}^{\infty}\left(a_n\cos\frac{n\pi x}{L} + b_n\sen\frac{n\pi x}{L}\right),</span> <span class="md">a_n = \frac1L\int_{-L}^{L}f(x)\cos\frac{n\pi x}{L}\,dx,\qquad b_n = \frac1L\int_{-L}^{L}f(x)\sen\frac{n\pi x}{L}\,dx.</span></p>
+<p>The coefficients come from <strong>orthogonality</strong>: <span class="m">\int_{-L}^{L}\cos\frac{m\pi x}{L}\cos\frac{n\pi x}{L}dx = 0</span> for <span class="m">m \ne n</span>, and so on. <strong>Complex form</strong>: <span class="m">f(x) \sim \sum_{n\in\Z}c_ne^{in\pi x/L}</span>, with <span class="m">c_n = \frac{1}{2L}\int_{-L}^{L}f(x)e^{-in\pi x/L}dx</span>.</p>
+<ul>
+<li><span class="m">f</span> <strong>even</strong> ⇒ cosines only (<span class="m">b_n = 0</span>); <span class="m">f</span> <strong>odd</strong> ⇒ sines only (<span class="m">a_n = 0</span>). A function on <span class="m">[0, L]</span> can be extended as even (cosine series) or odd (sine series).</li>
+<li><strong>Convergence (Dirichlet)</strong>: if <span class="m">f</span> is piecewise smooth, the series converges to <span class="m">f(x)</span> where <span class="m">f</span> is continuous and to the <strong>average</strong> <span class="m">\frac{f(x^-) + f(x^+)}{2}</span> at jumps.</li>
+<li><strong>Gibbs phenomenon</strong>: near a jump, the partial sums overshoot the value by about 9% of the jump, no matter how many terms are used.</li>
+<li>The smoother <span class="m">f</span> is, the faster the coefficients decay (<span class="m">f</span> with jumps: <span class="m">\sim 1/n</span>; continuous with jumps in the derivative: <span class="m">\sim 1/n^2</span>).</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Parseval’s identity</b></p>
+<p>For period <span class="m">2\pi</span>: <span class="m">\displaystyle\frac1\pi\int_{-\pi}^{\pi}f(x)^2dx = \frac{a_0^2}{2} + \sum_{n\ge1}(a_n^2 + b_n^2)</span>. The energy of the signal is the sum of the energies of the harmonics.</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function on <span class="m">(-\pi, \pi)</span>, extended with period <span class="m">2\pi</span></th>
+<th>Fourier series</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Square wave (<span class="m">-1</span> on <span class="m">(-\pi, 0)</span>, <span class="m">1</span> on <span class="m">(0, \pi)</span>)</td>
+<td><span class="m">\dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\sen(2k - 1)x}{2k - 1}</span></td>
+</tr>
+<tr>
+<td>Sawtooth <span class="m">f(x) = x</span></td>
+<td><span class="m">2\displaystyle\sum_{n\ge1}\frac{(-1)^{n+1}\sen nx}{n}</span></td>
+</tr>
+<tr>
+<td>Triangle wave <span class="m">f(x) = \abs x</span></td>
+<td><span class="m">\dfrac\pi2 - \dfrac4\pi\displaystyle\sum_{k\ge1}\frac{\cos(2k - 1)x}{(2k - 1)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">f(x) = x^2</span></td>
+<td><span class="m">\dfrac{\pi^2}{3} + 4\displaystyle\sum_{n\ge1}\frac{(-1)^n\cos nx}{n^2}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>At <span class="m">x = \pi</span>, the last one gives <span class="m">\pi^2 = \frac{\pi^2}{3} + 4\sum\frac{1}{n^2}</span>, that is, <span class="m">\sum\frac1{n^2} = \frac{\pi^2}{6}</span>; Parseval applied to <span class="m">f(x) = x</span> gives <span class="m">\sum\frac{1}{n^2}</span> again, and applied to <span class="m">x^2</span>, <span class="m">\sum\frac{1}{n^4} = \frac{\pi^4}{90}</span>. At <span class="m">x = \frac\pi2</span>, the square wave gives the Leibniz series <span class="m">1 - \frac13 + \frac15 - \cdots = \frac\pi4</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-transformada-de-fourier"><span class="n">27.2</span><span>Fourier transform</span></h3>
+<p>For non-periodic functions on <span class="m">\R</span> (convention with ordinary frequency <span class="m">\xi</span>): <span class="md">\hat f(\xi) = \int_{-\infty}^{\infty}f(x)\,e^{-2\pi ix\xi}\,dx,\qquad f(x) = \int_{-\infty}^{\infty}\hat f(\xi)\,e^{2\pi ix\xi}\,d\xi.</span></p>
+<p>(Another common convention, with angular frequency <span class="m">\omega</span>: <span class="m">\hat f(\omega) = \int f(x)e^{-i\omega x}dx</span> and <span class="m">f(x) = \frac{1}{2\pi}\int\hat f(\omega)e^{i\omega x}d\omega</span>.)</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th><span class="m">f(x)</span></th>
+<th><span class="m">\hat f(\xi)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linearity</td>
+<td><span class="m">af + bg</span></td>
+<td><span class="m">a\hat f + b\hat g</span></td>
+</tr>
+<tr>
+<td>Translation</td>
+<td><span class="m">f(x - x_0)</span></td>
+<td><span class="m">e^{-2\pi ix_0\xi}\hat f(\xi)</span></td>
+</tr>
+<tr>
+<td>Modulation</td>
+<td><span class="m">e^{2\pi i\xi_0x}f(x)</span></td>
+<td><span class="m">\hat f(\xi - \xi_0)</span></td>
+</tr>
+<tr>
+<td>Scaling</td>
+<td><span class="m">f(ax)</span></td>
+<td><span class="m">\frac{1}{\abs a}\hat f\!\left(\frac\xi a\right)</span></td>
+</tr>
+<tr>
+<td>Derivative</td>
+<td><span class="m">f'(x)</span></td>
+<td><span class="m">2\pi i\xi\,\hat f(\xi)</span></td>
+</tr>
+<tr>
+<td>Multiplication by <span class="m">x</span></td>
+<td><span class="m">x\,f(x)</span></td>
+<td><span class="m">\frac{i}{2\pi}\hat f'(\xi)</span></td>
+</tr>
+<tr>
+<td>Convolution</td>
+<td><span class="m">(f * g)(x) = \int f(y)g(x - y)\,dy</span></td>
+<td><span class="m">\hat f(\xi)\,\hat g(\xi)</span></td>
+</tr>
+<tr>
+<td>Product</td>
+<td><span class="m">f\,g</span></td>
+<td><span class="m">\hat f * \hat g</span></td>
+</tr>
+<tr>
+<td>Plancherel</td>
+<td><span class="m">\int\abs f^2</span></td>
+<td><span class="m">= \int\abs{\hat f}^2</span></td>
+</tr>
+<tr>
+<td>Gaussian</td>
+<td><span class="m">e^{-\pi x^2}</span></td>
+<td><span class="m">e^{-\pi\xi^2}</span> (it is its own transform)</td>
+</tr>
+<tr>
+<td>Rectangle <span class="m">\mathbf 1_{\abs x &lt; 1/2}</span></td>
+<td></td>
+<td><span class="m">\operatorname{sinc}\xi = \dfrac{\sen\pi\xi}{\pi\xi}</span></td>
+</tr>
+<tr>
+<td>Two-sided exponential</td>
+<td><span class="m">e^{-a\abs x}</span></td>
+<td><span class="m">\dfrac{2a}{a^2 + 4\pi^2\xi^2}</span></td>
+</tr>
+<tr>
+<td>Impulse</td>
+<td><span class="m">\delta(x)</span></td>
+<td><span class="m">1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Uncertainty principle</strong>: a function and its transform can’t both be highly concentrated: <span class="m">\sigma_x\,\sigma_\xi \ge \frac{1}{4\pi}</span> (equality for Gaussians). In quantum mechanics, this is Heisenberg’s inequality <span class="m">\Delta x\,\Delta p \ge \frac\hbar2</span>.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-transformada-discreta-e-fft"><span class="n">27.3</span><span>Discrete transform and the FFT</span></h3>
+<p>For <span class="m">N</span> samples <span class="m">x_0, \dots, x_{N-1}</span>: <span class="md">X_k = \sum_{n=0}^{N-1}x_n\,e^{-2\pi ikn/N},\qquad x_n = \frac1N\sum_{k=0}^{N-1}X_k\,e^{2\pi ikn/N}.</span></p>
+<p>Direct computation costs <span class="m">O(N^2)</span>; the <strong>fast Fourier transform</strong> (FFT, Cooley–Tukey, 1965, with roots in Gauss) costs <span class="m">O(N\log N)</span>, by exploiting the factorization of <span class="m">N</span>. Uses: audio spectra, filters, convolutions and multiplication of huge integers (Schönhage–Strassen algorithm), solving PDEs, image processing. JPEG compression uses the discrete cosine transform (DCT) in <span class="m">8 \times 8</span> blocks; MP3 uses a modified DCT.</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Sampling theorem (Nyquist–Shannon)</b></p>
+<p>A signal with no components above the frequency <span class="m">f_{\max}</span> is reconstructed exactly from samples taken at a rate greater than <span class="m">2f_{\max}</span>. Below that, <em>aliasing</em> occurs (high frequencies disguise themselves as low ones). That’s why audio CDs use 44.1 kHz to cover human hearing up to about 20 kHz.</p>
+</div>
+<p><strong>Wavelets</strong> localize in time and in frequency at once; they are used in JPEG 2000 and in the analysis of non-stationary signals.</p>
+</section><section class="sub"><h3 class="st" id="analise-de-fourier-e-equacoes-diferenciais-parciais-equacoes-diferenciais-parciais"><span class="n">27.4</span><span>Partial differential equations</span></h3>
+<p>A linear 2nd-order PDE in two variables <span class="m">Au_{xx} + Bu_{xy} + Cu_{yy} + \cdots = 0</span> is classified by the discriminant:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">B^2 - 4AC</span></th>
+<th>Type</th>
+<th>Prototype</th>
+<th>Phenomenon</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">&lt; 0</span></td>
+<td>elliptic</td>
+<td>Laplace <span class="m">u_{xx} + u_{yy} = 0</span></td>
+<td>equilibrium, potential</td>
+</tr>
+<tr>
+<td><span class="m">= 0</span></td>
+<td>parabolic</td>
+<td>heat <span class="m">u_t = k\,u_{xx}</span></td>
+<td>diffusion</td>
+</tr>
+<tr>
+<td><span class="m">&gt; 0</span></td>
+<td>hyperbolic</td>
+<td>wave <span class="m">u_{tt} = c^2u_{xx}</span></td>
+<td>propagation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Boundary conditions: <strong>Dirichlet</strong> (value of <span class="m">u</span> on the boundary), <strong>Neumann</strong> (normal derivative), <strong>Robin</strong> (combination). A problem is <strong>well-posed</strong> (Hadamard) if it has a solution, the solution is unique and it depends continuously on the data.</p>
+<h4>Separation of variables</h4>
+<p>Look for <span class="m">u(x, t) = X(x)T(t)</span>; the PDE separates into two ODEs linked by a constant, and the boundary conditions select the eigenvalues. The general solution is a Fourier series.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Heat equation in a rod</b></p>
+<p><span class="m">u_t = k\,u_{xx}</span>, <span class="m">0 &lt; x &lt; L</span>, ends at zero degrees (<span class="m">u(0, t) = u(L, t) = 0</span>), initial temperature <span class="m">u(x, 0) = f(x)</span>: <span class="md">u(x, t) = \sum_{n\ge1}b_n\,e^{-k(n\pi/L)^2t}\sen\frac{n\pi x}{L},\qquad b_n = \frac2L\int_0^L f(x)\sen\frac{n\pi x}{L}\,dx.</span> The high harmonics decay much faster: heat “smooths” the profile.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Vibrating string</b></p>
+<p><span class="m">u_{tt} = c^2u_{xx}</span> with fixed ends: <span class="m">u = \sum_{n\ge1}\left(A_n\cos\frac{n\pi ct}{L} + B_n\sen\frac{n\pi ct}{L}\right)\sen\frac{n\pi x}{L}</span>. The frequencies <span class="m">f_n = \frac{nc}{2L}</span> are the harmonics of the string (the harmonic series of music).</p>
+</div>
+<p><strong>D’Alembert’s solution</strong> (infinite string, <span class="m">u(x, 0) = f</span>, <span class="m">u_t(x, 0) = g</span>): <span class="md">u(x, t) = \frac{f(x - ct) + f(x + ct)}{2} + \frac{1}{2c}\int_{x - ct}^{x + ct}g(s)\,ds:</span> two waves traveling in opposite directions at speed <span class="m">c</span>.</p>
+<p><strong>Heat on the line</strong>: the solution is the convolution of the initial data with the <strong>heat kernel</strong> <span class="m">\Phi(x, t) = \frac{1}{\sqrt{4\pi kt}}e^{-x^2/(4kt)}</span> (a Gaussian that widens), and heat propagates with infinite speed.</p>
+<p><strong>Laplace on the disk</strong> of radius <span class="m">R</span> with <span class="m">u = f</span> on the edge (Poisson’s integral formula): <span class="md">u(r, \theta) = \frac{1}{2\pi}\int_0^{2\pi}\frac{R^2 - r^2}{R^2 - 2Rr\cos(\theta - \phi) + r^2}\,f(\phi)\,d\phi.</span></p>
+<p><strong>Harmonic functions</strong> (<span class="m">\nabla^2u = 0</span>) have the <strong>mean value property</strong> (the value at the center is the average over a sphere), satisfy the <strong>maximum principle</strong> (maximum and minimum on the boundary) and, if bounded on all of <span class="m">\R^n</span>, are constant (Liouville).</p>
+<h4>Other important PDEs</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Equation</th>
+<th>Form</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport</td>
+<td><span class="m">u_t + c\,u_x = 0</span>, solution <span class="m">f(x - ct)</span></td>
+<td>advection</td>
+</tr>
+<tr>
+<td>Poisson</td>
+<td><span class="m">\nabla^2u = f</span></td>
+<td>gravitation, electrostatics</td>
+</tr>
+<tr>
+<td>Helmholtz</td>
+<td><span class="m">\nabla^2u + k^2u = 0</span></td>
+<td>waves at fixed frequency, acoustics</td>
+</tr>
+<tr>
+<td>Schrödinger</td>
+<td><span class="m">i\hbar\,\psi_t = -\frac{\hbar^2}{2m}\nabla^2\psi + V\psi</span></td>
+<td>quantum mechanics</td>
+</tr>
+<tr>
+<td>Burgers</td>
+<td><span class="m">u_t + u\,u_x = \nu\,u_{xx}</span></td>
+<td>shock waves, traffic</td>
+</tr>
+<tr>
+<td>Korteweg–de Vries</td>
+<td><span class="m">u_t + 6u\,u_x + u_{xxx} = 0</span></td>
+<td>solitons</td>
+</tr>
+<tr>
+<td>Navier–Stokes</td>
+<td><span class="m">\rho(\mathbf u_t + \mathbf u\cdot\nabla\mathbf u) = -\nabla p + \mu\nabla^2\mathbf u + \mathbf f</span>, <span class="m">\ \nabla\cdot\mathbf u = 0</span></td>
+<td>fluids; global regularity in 3D, without external force, is an open Millennium Problem (<a href="#problemas-famosos-recordes-e-premios-provas-com-inteligencia-artificial-em-2026">section 42.7</a>)</td>
+</tr>
+<tr>
+<td>Black–Scholes</td>
+<td><span class="m">V_t + \frac12\sigma^2S^2V_{SS} + rSV_S - rV = 0</span></td>
+<td>option pricing</td>
+</tr>
+<tr>
+<td>Eikonal</td>
+<td><span class="m">\abs{\nabla u} = 1</span></td>
+<td>geometrical optics, distances</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Numerical methods for PDEs</h4>
+<ul>
+<li><strong>Finite differences</strong>: replace derivatives by quotients, such as <span class="m">u_{xx} \approx \frac{u_{i+1} - 2u_i + u_{i-1}}{\Delta x^2}</span>. The explicit scheme for heat is stable if <span class="m">\frac{k\,\Delta t}{\Delta x^2} \le \frac12</span>; for the wave, the CFL condition <span class="m">\frac{c\,\Delta t}{\Delta x} \le 1</span> applies.</li>
+<li><strong>Finite elements</strong>: weak (variational) formulation and meshes adapted to the geometry; standard in structural engineering.</li>
+<li><strong>Finite volumes</strong> (conservation, fluids) and <strong>spectral methods</strong> (high precision with Fourier or Chebyshev).</li>
+</ul>
+</section>

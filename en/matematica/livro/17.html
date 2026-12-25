@@ -1,0 +1,325 @@
+<div class="intro">
+<p>Probability measures uncertainty. It was born from games of chance (Pascal and Fermat, 1654), gained axioms with Kolmogorov (1933) and today is found in insurance, medicine, finance, quantum physics, cryptography and machine learning.</p>
+</div><section class="sub"><h3 class="st" id="probabilidade-espaco-amostral-e-eventos"><span class="n">17.1</span><span>Sample space and events</span></h3>
+<p>A <strong>random experiment</strong> can be repeated under equal conditions with unpredictable results. The <strong>sample space</strong> <span class="m">\Omega</span> is the set of possible results; an <strong>event</strong> is a subset of <span class="m">\Omega</span>. Events: certain (<span class="m">\Omega</span>), impossible (<span class="m">\varnothing</span>), complementary (<span class="m">A^c</span>: “not <span class="m">A</span>”), union (<span class="m">A \cup B</span>: “<span class="m">A</span> or <span class="m">B</span>”), intersection (<span class="m">A \cap B</span>: “<span class="m">A</span> and <span class="m">B</span>”); <strong>mutually exclusive</strong> if <span class="m">A \cap B = \varnothing</span>.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-definicoes-e-axiomas"><span class="n">17.2</span><span>Definitions and axioms</span></h3>
+<ul>
+<li><strong>Classical (Laplace)</strong>: if the results are equally likely, <span class="m">P(A) = \dfrac{\abs A}{\abs\Omega} = \dfrac{\text{favorable cases}}{\text{possible cases}}</span>.</li>
+<li><strong>Frequentist</strong>: <span class="m">P(A)</span> is the limit of the relative frequency of <span class="m">A</span> over many repetitions.</li>
+<li><strong>Geometric</strong>: in continuous regions, a ratio of measures (lengths, areas). E.g., a point drawn at random in a square of side 2 falls in the inscribed circle with probability <span class="m">\pi/4</span> (the basis of the Monte Carlo method).</li>
+<li><strong>Subjective (Bayesian)</strong>: a coherent degree of belief, updated by evidence.</li>
+</ul>
+<div class="bx bx-axi"><p class="bx-t"><b>Kolmogorov axioms</b></p>
+<p>(1) <span class="m">P(A) \ge 0</span>; (2) <span class="m">P(\Omega) = 1</span>; (3) for pairwise disjoint events <span class="m">A_1, A_2, \dots</span>: <span class="m">P\left(\bigcup A_i\right) = \sum P(A_i)</span>.</p>
+</div>
+<p>Consequences: <span class="m">P(\varnothing) = 0</span>; <span class="m">\ P(A^c) = 1 - P(A)</span>; <span class="m">\ A \subseteq B \Rightarrow P(A) \le P(B)</span>; <span class="m">\ P(A \cup B) = P(A) + P(B) - P(A \cap B)</span>; Boole’s inequality <span class="m">P(\bigcup A_i) \le \sum P(A_i)</span>.</p>
+<div class="bx bx-dica"><p class="bx-t"><b>“At least one”</b></p>
+<p>It’s almost always easier through the complement: <span class="m">P(\text{at least one}) = 1 - P(\text{none})</span>. The Chevalier de Méré’s problem: rolling at least one 6 in 4 rolls of a die has probability <span class="m">1 - (5/6)^4 \approx 51.8\,\%</span>; at least one double 6 in 24 rolls of two dice, <span class="m">1 - (35/36)^{24} \approx 49.1\,\%</span>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="probabilidade-probabilidade-condicional-e-independencia"><span class="n">17.3</span><span>Conditional probability and independence</span></h3>
+<p><span class="md">P(A \mid B) = \frac{P(A \cap B)}{P(B)}\quad (P(B) &gt; 0),\qquad P(A \cap B) = P(B)\,P(A \mid B) = P(A)\,P(B \mid A).</span></p>
+<p>Chain rule: <span class="m">P(A_1 \cap \cdots \cap A_n) = P(A_1)P(A_2 \mid A_1)\cdots P(A_n \mid A_1 \cap \cdots \cap A_{n-1})</span>.</p>
+<p><strong>Independence</strong>: <span class="m">A</span> and <span class="m">B</span> are independent if <span class="m">P(A \cap B) = P(A)P(B)</span>, that is, <span class="m">P(A \mid B) = P(A)</span>. For more events, the factorization is required for <strong>all</strong> subfamilies (pairwise independence isn’t enough).</p>
+<div class="bx bx-alerta"><p class="bx-t"><b>Independent vs. mutually exclusive</b></p>
+<p>These are different notions: two mutually exclusive events of positive probability are <strong>never</strong> independent (if one occurs, the other certainly doesn’t).</p>
+</div>
+<div class="bx bx-teo"><p class="bx-t"><b>Total probability and Bayes’ theorem</b></p>
+<p>If <span class="m">B_1, \dots, B_n</span> partition <span class="m">\Omega</span>: <span class="md">P(A) = \sum_{i=1}^{n} P(A \mid B_i)\,P(B_i),\qquad P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{\sum_i P(A \mid B_i)\,P(B_i)}.</span> In odds form: <em>posterior</em> odds = likelihood ratio × <em>prior</em> odds.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>The false positive</b></p>
+<p>A disease affects 1% of the population. A test detects 99% of the sick (sensitivity) and comes back positive for 5% of the healthy (95% specificity). For someone with a positive test: <span class="md">P(D \mid +) = \frac{0.99 \cdot 0.01}{0.99 \cdot 0.01 + 0.05 \cdot 0.99} = \frac{0.0099}{0.0594} \approx 16.7\,\%.</span> Even with a “99% accurate” test, most positives are false, because the disease is rare. Ignoring the base rate is the <strong>base rate fallacy</strong>.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="probabilidade-paradoxos-e-problemas-classicos"><span class="n">17.4</span><span>Classic paradoxes and problems</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monty Hall</strong>: three doors, one car; you choose, the host (who knows where the car is) opens an empty door and offers a switch</td>
+<td>switching wins with probability <span class="m">2/3</span>; staying, <span class="m">1/3</span></td>
+</tr>
+<tr>
+<td><strong>Birthdays</strong>: how many people are needed for two to share a birthday with a chance above 50%?</td>
+<td>23 people (<span class="m">\approx 50.7\,\%</span>); with 50, <span class="m">\approx 97\,\%</span>; with 70, <span class="m">\approx 99.9\,\%</span></td>
+</tr>
+<tr>
+<td><strong>Bertrand’s boxes</strong>: boxes with two gold coins, two silver coins and one of each; you drew gold, what is the chance that the other coin in the box is gold?</td>
+<td><span class="m">2/3</span> (not <span class="m">1/2</span>)</td>
+</tr>
+<tr>
+<td><strong>Gambler’s fallacy</strong></td>
+<td>in independent tosses, a run of heads doesn’t make tails “more likely”</td>
+</tr>
+<tr>
+<td><strong>Simpson’s paradox</strong></td>
+<td>a trend present in every group can reverse when the groups are combined</td>
+</tr>
+<tr>
+<td><strong>Gambler’s ruin</strong>: starting with <span class="m">i</span>, winning 1 with prob. <span class="m">p</span> and losing 1 with <span class="m">q = 1 - p</span>, until reaching 0 or <span class="m">N</span></td>
+<td><span class="m">P(\text{reach } N) = \dfrac{1 - (q/p)^i}{1 - (q/p)^N}</span> if <span class="m">p \ne \frac12</span>; <span class="m">\ \dfrac iN</span> if <span class="m">p = \frac12</span></td>
+</tr>
+<tr>
+<td><strong>Buffon’s needle</strong>: a needle of length <span class="m">\ell</span> on a floor with boards of width <span class="m">d \ge \ell</span></td>
+<td>crosses a joint with probability <span class="m">\dfrac{2\ell}{\pi d}</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="probabilidade-variaveis-aleatorias"><span class="n">17.5</span><span>Random variables</span></h3>
+<p>A <strong>random variable</strong> (r.v.) is a function <span class="m">X\colon \Omega \to \R</span>. The <strong>cumulative distribution function</strong> is <span class="m">F(x) = P(X \le x)</span> (nondecreasing, right-continuous, from 0 to 1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Discrete</th>
+<th>Continuous</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Description</td>
+<td>probability mass function <span class="m">p(x) = P(X = x)</span></td>
+<td>density <span class="m">f(x) \ge 0</span>, <span class="m">\ P(a \le X \le b) = \int_a^b f(x)\,dx</span></td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td><span class="m">\sum p(x) = 1</span></td>
+<td><span class="m">\int_{-\infty}^{\infty} f(x)\,dx = 1</span></td>
+</tr>
+<tr>
+<td>Expected value</td>
+<td><span class="m">\E[X] = \sum x\,p(x)</span></td>
+<td><span class="m">\E[X] = \int x\,f(x)\,dx</span></td>
+</tr>
+<tr>
+<td>Expected value of <span class="m">g(X)</span></td>
+<td><span class="m">\sum g(x)\,p(x)</span></td>
+<td><span class="m">\int g(x)\,f(x)\,dx</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-prop"><p class="bx-t"><b>Expected value and variance</b></p>
+<ul>
+<li>Linearity: <span class="m">\E[aX + bY + c] = a\E[X] + b\E[Y] + c</span> (always, even without independence).</li>
+<li><span class="m">\Var(X) = \E[(X - \mu)^2] = \E[X^2] - (\E[X])^2</span>; standard deviation <span class="m">\sigma = \sqrt{\Var X}</span>.</li>
+<li><span class="m">\Var(aX + b) = a^2\Var(X)</span>.</li>
+<li>If <span class="m">X</span> and <span class="m">Y</span> are independent: <span class="m">\E[XY] = \E[X]\E[Y]</span> and <span class="m">\Var(X \pm Y) = \Var X + \Var Y</span>.</li>
+<li>In general: <span class="m">\Var(X + Y) = \Var X + \Var Y + 2\Cov(X, Y)</span>.</li>
+<li>For integer <span class="m">X \ge 0</span>: <span class="m">\E[X] = \sum_{k \ge 1}P(X \ge k)</span>.</li>
+<li>Total expectation: <span class="m">\E[X] = \E[\E[X \mid Y]]</span>; total variance: <span class="m">\Var X = \E[\Var(X \mid Y)] + \Var(\E[X \mid Y])</span>.</li>
+</ul>
+</div>
+<p><strong>Moment generating function</strong>: <span class="m">M_X(t) = \E[e^{tX}]</span>, with <span class="m">\E[X^n] = M_X^{(n)}(0)</span>; it characterizes the distribution (when it exists in a neighborhood of 0) and turns independent sums into products. The <strong>characteristic function</strong> <span class="m">\varphi_X(t) = \E[e^{itX}]</span> always exists.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-distribuicoes-discretas"><span class="n">17.6</span><span>Discrete distributions</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th><span class="m">P(X = k)</span></th>
+<th>Mean</th>
+<th>Variance</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernoulli<span class="m">(p)</span></td>
+<td><span class="m">p^k(1 - p)^{1-k}</span>, <span class="m">k \in \{0, 1\}</span></td>
+<td><span class="m">p</span></td>
+<td><span class="m">p(1 - p)</span></td>
+<td>one success/failure trial</td>
+</tr>
+<tr>
+<td>Binomial<span class="m">(n, p)</span></td>
+<td><span class="m">\binom nk p^k(1 - p)^{n-k}</span></td>
+<td><span class="m">np</span></td>
+<td><span class="m">np(1 - p)</span></td>
+<td>number of successes in <span class="m">n</span> independent trials</td>
+</tr>
+<tr>
+<td>Geometric<span class="m">(p)</span></td>
+<td><span class="m">(1 - p)^{k-1}p</span>, <span class="m">k \ge 1</span></td>
+<td><span class="m">\frac1p</span></td>
+<td><span class="m">\frac{1 - p}{p^2}</span></td>
+<td>number of trials until the 1st success; memoryless</td>
+</tr>
+<tr>
+<td>Negative binomial<span class="m">(r, p)</span></td>
+<td><span class="m">\binom{k - 1}{r - 1}p^r(1 - p)^{k-r}</span>, <span class="m">k \ge r</span></td>
+<td><span class="m">\frac rp</span></td>
+<td><span class="m">\frac{r(1 - p)}{p^2}</span></td>
+<td>trials until the <span class="m">r</span>-th success</td>
+</tr>
+<tr>
+<td>Poisson<span class="m">(\lambda)</span></td>
+<td><span class="m">e^{-\lambda}\dfrac{\lambda^k}{k!}</span></td>
+<td><span class="m">\lambda</span></td>
+<td><span class="m">\lambda</span></td>
+<td>count of rare events in an interval</td>
+</tr>
+<tr>
+<td>Hypergeometric<span class="m">(N, K, n)</span></td>
+<td><span class="m">\dfrac{\binom Kk\binom{N - K}{n - k}}{\binom Nn}</span></td>
+<td><span class="m">n\frac KN</span></td>
+<td><span class="m">n\frac KN\left(1 - \frac KN\right)\frac{N - n}{N - 1}</span></td>
+<td>sampling without replacement</td>
+</tr>
+<tr>
+<td>Uniform <span class="m">\{a, \dots, b\}</span></td>
+<td><span class="m">\frac{1}{b - a + 1}</span></td>
+<td><span class="m">\frac{a + b}{2}</span></td>
+<td><span class="m">\frac{(b - a + 1)^2 - 1}{12}</span></td>
+<td>fair die</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Poisson approximation</strong>: if <span class="m">n</span> is large and <span class="m">p</span> small, Binomial<span class="m">(n, p) \approx</span> Poisson<span class="m">(np)</span>.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-distribuicoes-continuas"><span class="n">17.7</span><span>Continuous distributions</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>Density</th>
+<th>Mean</th>
+<th>Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uniform<span class="m">(a, b)</span></td>
+<td><span class="m">\frac{1}{b - a}</span> on <span class="m">[a, b]</span></td>
+<td><span class="m">\frac{a + b}{2}</span></td>
+<td><span class="m">\frac{(b - a)^2}{12}</span></td>
+</tr>
+<tr>
+<td>Exponential<span class="m">(\lambda)</span></td>
+<td><span class="m">\lambda e^{-\lambda x}</span>, <span class="m">x \ge 0</span></td>
+<td><span class="m">\frac1\lambda</span></td>
+<td><span class="m">\frac{1}{\lambda^2}</span></td>
+</tr>
+<tr>
+<td>Normal<span class="m">(\mu, \sigma^2)</span></td>
+<td><span class="m">\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x - \mu)^2}{2\sigma^2}}</span></td>
+<td><span class="m">\mu</span></td>
+<td><span class="m">\sigma^2</span></td>
+</tr>
+<tr>
+<td>Gamma<span class="m">(k, \theta)</span></td>
+<td><span class="m">\frac{x^{k-1}e^{-x/\theta}}{\Gamma(k)\theta^k}</span>, <span class="m">x &gt; 0</span></td>
+<td><span class="m">k\theta</span></td>
+<td><span class="m">k\theta^2</span></td>
+</tr>
+<tr>
+<td>Beta<span class="m">(\alpha, \beta)</span></td>
+<td><span class="m">\frac{x^{\alpha-1}(1 - x)^{\beta-1}}{B(\alpha, \beta)}</span> on <span class="m">[0, 1]</span></td>
+<td><span class="m">\frac{\alpha}{\alpha + \beta}</span></td>
+<td><span class="m">\frac{\alpha\beta}{(\alpha + \beta)^2(\alpha + \beta + 1)}</span></td>
+</tr>
+<tr>
+<td>Chi-squared <span class="m">\chi^2_k</span></td>
+<td>Gamma<span class="m">(k/2, 2)</span></td>
+<td><span class="m">k</span></td>
+<td><span class="m">2k</span></td>
+</tr>
+<tr>
+<td>Student’s <span class="m">t</span> (<span class="m">\nu</span> d.f.)</td>
+<td><span class="m">\propto\left(1 + \frac{x^2}{\nu}\right)^{-(\nu + 1)/2}</span></td>
+<td><span class="m">0</span> (<span class="m">\nu &gt; 1</span>)</td>
+<td><span class="m">\frac{\nu}{\nu - 2}</span> (<span class="m">\nu &gt; 2</span>)</td>
+</tr>
+<tr>
+<td>Snedecor’s <span class="m">F</span> <span class="m">(d_1, d_2)</span></td>
+<td>ratio of chi-squareds divided by their d.f.</td>
+<td><span class="m">\frac{d_2}{d_2 - 2}</span> (<span class="m">d_2 &gt; 2</span>)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lognormal<span class="m">(\mu, \sigma^2)</span></td>
+<td><span class="m">\ln X \sim N(\mu, \sigma^2)</span></td>
+<td><span class="m">e^{\mu + \sigma^2/2}</span></td>
+<td><span class="m">(e^{\sigma^2} - 1)e^{2\mu + \sigma^2}</span></td>
+</tr>
+<tr>
+<td>Weibull<span class="m">(k, \lambda)</span></td>
+<td><span class="m">\frac k\lambda\left(\frac x\lambda\right)^{k-1}e^{-(x/\lambda)^k}</span></td>
+<td><span class="m">\lambda\,\Gamma(1 + 1/k)</span></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Pareto<span class="m">(x_m, \alpha)</span></td>
+<td><span class="m">\frac{\alpha x_m^\alpha}{x^{\alpha+1}}</span>, <span class="m">x \ge x_m</span></td>
+<td><span class="m">\frac{\alpha x_m}{\alpha - 1}</span> (<span class="m">\alpha &gt; 1</span>)</td>
+<td>— (heavy tail)</td>
+</tr>
+<tr>
+<td>Cauchy</td>
+<td><span class="m">\frac{1}{\pi(1 + x^2)}</span></td>
+<td>undefined</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>exponential</strong> is the only <strong>memoryless</strong> continuous distribution: <span class="m">P(X &gt; s + t \mid X &gt; s) = P(X &gt; t)</span>; it models waiting times between Poisson events. Moment generating functions: binomial <span class="m">(1 - p + pe^t)^n</span>; Poisson <span class="m">e^{\lambda(e^t - 1)}</span>; exponential <span class="m">\frac{\lambda}{\lambda - t}</span>; normal <span class="m">e^{\mu t + \sigma^2t^2/2}</span>.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-a-distribuicao-normal"><span class="n">17.8</span><span>The normal distribution</span></h3>
+<figure class="fig"><svg aria-label="Normal curve with the bands of one, two and three standard deviations" class="fg" role="img" viewbox="0 0 420 300"><defs><marker id="nor-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><path class="fb" d="M63,192L63,190.14L65.45,189.85L67.9,189.51L70.35,189.12L72.8,188.69L75.25,188.19L77.7,187.64L80.15,187.01L82.6,186.31L85.05,185.53L87.5,184.66L89.95,183.7L92.4,182.63L94.85,181.44L97.3,180.14L99.75,178.71L102.2,177.15L104.65,175.44L107.1,173.59L109.55,171.58L112,169.4L114.45,167.05L116.9,164.53L119.35,161.83L121.8,158.95L124.25,155.88L126.7,152.63L129.15,149.19L131.6,145.57L134.05,141.76L136.5,137.78L138.95,133.63L141.4,129.32L143.85,124.86L146.3,120.26L148.75,115.54L151.2,110.71L153.65,105.79L156.1,100.81L158.55,95.77L161,90.71L163.45,85.65L165.9,80.62L168.35,75.63L170.8,70.73L173.25,65.94L175.7,61.29L178.15,56.8L180.6,52.51L183.05,48.44L185.5,44.62L187.95,41.08L190.4,37.84L192.85,34.92L195.3,32.35L197.75,30.14L200.2,28.31L202.65,26.87L205.1,25.83L207.55,25.21L210,25L212.45,25.21L214.9,25.83L217.35,26.87L219.8,28.31L222.25,30.14L224.7,32.35L227.15,34.92L229.6,37.84L232.05,41.08L234.5,44.62L236.95,48.44L239.4,52.51L241.85,56.8L244.3,61.29L246.75,65.94L249.2,70.73L251.65,75.63L254.1,80.62L256.55,85.65L259,90.71L261.45,95.77L263.9,100.81L266.35,105.79L268.8,110.71L271.25,115.54L273.7,120.26L276.15,124.86L278.6,129.32L281.05,133.63L283.5,137.78L285.95,141.76L288.4,145.57L290.85,149.19L293.3,152.63L295.75,155.88L298.2,158.95L300.65,161.83L303.1,164.53L305.55,167.05L308,169.4L310.45,171.58L312.9,173.59L315.35,175.44L317.8,177.15L320.25,178.71L322.7,180.14L325.15,181.44L327.6,182.63L330.05,183.7L332.5,184.66L334.95,185.53L337.4,186.31L339.85,187.01L342.3,187.64L344.75,188.19L347.2,188.69L349.65,189.12L352.1,189.51L354.55,189.85L357,190.14L357,192Z" fill-opacity=".16"></path><path class="fb" d="M112,192L112,169.4L113.63,167.85L115.27,166.23L116.9,164.53L118.53,162.75L120.17,160.89L121.8,158.95L123.43,156.93L125.07,154.82L126.7,152.63L128.33,150.36L129.97,148L131.6,145.57L133.23,143.05L134.87,140.46L136.5,137.78L138.13,135.04L139.77,132.21L141.4,129.32L143.03,126.37L144.67,123.34L146.3,120.26L147.93,117.13L149.57,113.94L151.2,110.71L152.83,107.44L154.47,104.14L156.1,100.81L157.73,97.45L159.37,94.09L161,90.71L162.63,87.33L164.27,83.97L165.9,80.62L167.53,77.29L169.17,73.99L170.8,70.73L172.43,67.53L174.07,64.37L175.7,61.29L177.33,58.28L178.97,55.35L180.6,52.51L182.23,49.77L183.87,47.14L185.5,44.62L187.13,42.23L188.77,39.97L190.4,37.84L192.03,35.86L193.67,34.03L195.3,32.35L196.93,30.83L198.57,29.49L200.2,28.31L201.83,27.3L203.47,26.48L205.1,25.83L206.73,25.37L208.37,25.09L210,25L211.63,25.09L213.27,25.37L214.9,25.83L216.53,26.48L218.17,27.3L219.8,28.31L221.43,29.49L223.07,30.83L224.7,32.35L226.33,34.03L227.97,35.86L229.6,37.84L231.23,39.97L232.87,42.23L234.5,44.62L236.13,47.14L237.77,49.77L239.4,52.51L241.03,55.35L242.67,58.28L244.3,61.29L245.93,64.37L247.57,67.53L249.2,70.73L250.83,73.99L252.47,77.29L254.1,80.62L255.73,83.97L257.37,87.33L259,90.71L260.63,94.09L262.27,97.45L263.9,100.81L265.53,104.14L267.17,107.44L268.8,110.71L270.43,113.94L272.07,117.13L273.7,120.26L275.33,123.34L276.97,126.37L278.6,129.32L280.23,132.21L281.87,135.04L283.5,137.78L285.13,140.46L286.77,143.05L288.4,145.57L290.03,148L291.67,150.36L293.3,152.63L294.93,154.82L296.57,156.93L298.2,158.95L299.83,160.89L301.47,162.75L303.1,164.53L304.73,166.23L306.37,167.85L308,169.4L308,192Z" fill-opacity=".22"></path><path class="fb" d="M161,192L161,90.71L161.82,89.02L162.63,87.33L163.45,85.65L164.27,83.97L165.08,82.29L165.9,80.62L166.72,78.95L167.53,77.29L168.35,75.63L169.17,73.99L169.98,72.36L170.8,70.73L171.62,69.12L172.43,67.53L173.25,65.94L174.07,64.37L174.88,62.82L175.7,61.29L176.52,59.77L177.33,58.28L178.15,56.8L178.97,55.35L179.78,53.92L180.6,52.51L181.42,51.13L182.23,49.77L183.05,48.44L183.87,47.14L184.68,45.87L185.5,44.62L186.32,43.41L187.13,42.23L187.95,41.08L188.77,39.97L189.58,38.89L190.4,37.84L191.22,36.83L192.03,35.86L192.85,34.92L193.67,34.03L194.48,33.17L195.3,32.35L196.12,31.57L196.93,30.83L197.75,30.14L198.57,29.49L199.38,28.88L200.2,28.31L201.02,27.78L201.83,27.3L202.65,26.87L203.47,26.48L204.28,26.13L205.1,25.83L205.92,25.58L206.73,25.37L207.55,25.21L208.37,25.09L209.18,25.02L210,25L210.82,25.02L211.63,25.09L212.45,25.21L213.27,25.37L214.08,25.58L214.9,25.83L215.72,26.13L216.53,26.48L217.35,26.87L218.17,27.3L218.98,27.78L219.8,28.31L220.62,28.88L221.43,29.49L222.25,30.14L223.07,30.83L223.88,31.57L224.7,32.35L225.52,33.17L226.33,34.03L227.15,34.92L227.97,35.86L228.78,36.83L229.6,37.84L230.42,38.89L231.23,39.97L232.05,41.08L232.87,42.23L233.68,43.41L234.5,44.62L235.32,45.87L236.13,47.14L236.95,48.44L237.77,49.77L238.58,51.13L239.4,52.51L240.22,53.92L241.03,55.35L241.85,56.8L242.67,58.28L243.48,59.77L244.3,61.29L245.12,62.82L245.93,64.37L246.75,65.94L247.57,67.53L248.38,69.12L249.2,70.73L250.02,72.36L250.83,73.99L251.65,75.63L252.47,77.29L253.28,78.95L254.1,80.62L254.92,82.29L255.73,83.97L256.55,85.65L257.37,87.33L258.18,89.02L259,90.71L259,192Z" fill-opacity=".38"></path><line class="ax" x1="14" x2="406" y1="192" y2="192"></line><line class="ax" x1="63" x2="63" y1="192" y2="197"></line><line class="ax" x1="112" x2="112" y1="192" y2="197"></line><line class="ax" x1="161" x2="161" y1="192" y2="197"></line><line class="ax" x1="210" x2="210" y1="192" y2="197"></line><line class="ax" x1="259" x2="259" y1="192" y2="197"></line><line class="ax" x1="308" x2="308" y1="192" y2="197"></line><line class="ax" x1="357" x2="357" y1="192" y2="197"></line><path class="ck w25" d="M14,191.94L14.78,191.94L15.57,191.94L16.35,191.93L17.14,191.93L17.92,191.92L18.7,191.92L19.49,191.91L20.27,191.91L21.06,191.9L21.84,191.9L22.62,191.89L23.41,191.88L24.19,191.87L24.98,191.87L25.76,191.86L26.54,191.85L27.33,191.84L28.11,191.83L28.9,191.82L29.68,191.81L30.46,191.8L31.25,191.78L32.03,191.77L32.82,191.76L33.6,191.74L34.38,191.73L35.17,191.71L35.95,191.7L36.74,191.68L37.52,191.66L38.3,191.64L39.09,191.62L39.87,191.6L40.66,191.57L41.44,191.55L42.22,191.52L43.01,191.5L43.79,191.47L44.58,191.44L45.36,191.41L46.14,191.38L46.93,191.34L47.71,191.31L48.5,191.27L49.28,191.23L50.06,191.19L50.85,191.15L51.63,191.1L52.42,191.05L53.2,191L53.98,190.95L54.77,190.89L55.55,190.84L56.34,190.78L57.12,190.71L57.9,190.65L58.69,190.58L59.47,190.51L60.26,190.43L61.04,190.36L61.82,190.27L62.61,190.19L63.39,190.1L64.18,190.01L64.96,189.91L65.74,189.81L66.53,189.7L67.31,189.59L68.1,189.48L68.88,189.36L69.66,189.24L70.45,189.11L71.23,188.97L72.02,188.83L72.8,188.69L73.58,188.54L74.37,188.38L75.15,188.21L75.94,188.04L76.72,187.87L77.5,187.68L78.29,187.49L79.07,187.3L79.86,187.09L80.64,186.88L81.42,186.66L82.21,186.43L82.99,186.19L83.78,185.95L84.56,185.7L85.34,185.43L86.13,185.16L86.91,184.88L87.7,184.59L88.48,184.29L89.26,183.98L90.05,183.66L90.83,183.32L91.62,182.98L92.4,182.63L93.18,182.26L93.97,181.88L94.75,181.49L95.54,181.09L96.32,180.68L97.1,180.25L97.89,179.81L98.67,179.36L99.46,178.89L100.24,178.41L101.02,177.92L101.81,177.41L102.59,176.89L103.38,176.35L104.16,175.8L104.94,175.23L105.73,174.65L106.51,174.05L107.3,173.43L108.08,172.8L108.86,172.16L109.65,171.49L110.43,170.81L111.22,170.11L112,169.4L112.78,168.67L113.57,167.92L114.35,167.15L115.14,166.37L115.92,165.56L116.7,164.74L117.49,163.9L118.27,163.04L119.06,162.17L119.84,161.27L120.62,160.36L121.41,159.42L122.19,158.47L122.98,157.5L123.76,156.51L124.54,155.5L125.33,154.48L126.11,153.43L126.9,152.36L127.68,151.28L128.46,150.17L129.25,149.05L130.03,147.91L130.82,146.75L131.6,145.57L132.38,144.37L133.17,143.15L133.95,141.92L134.74,140.67L135.52,139.4L136.3,138.11L137.09,136.8L137.87,135.48L138.66,134.14L139.44,132.78L140.22,131.41L141.01,130.02L141.79,128.62L142.58,127.2L143.36,125.77L144.14,124.32L144.93,122.86L145.71,121.38L146.5,119.89L147.28,118.39L148.06,116.88L148.85,115.35L149.63,113.82L150.42,112.27L151.2,110.71L151.98,109.15L152.77,107.57L153.55,105.99L154.34,104.4L155.12,102.81L155.9,101.21L156.69,99.6L157.47,97.99L158.26,96.38L159.04,94.76L159.82,93.14L160.61,91.52L161.39,89.9L162.18,88.28L162.96,86.66L163.74,85.04L164.53,83.43L165.31,81.82L166.1,80.21L166.88,78.62L167.66,77.02L168.45,75.44L169.23,73.86L170.02,72.29L170.8,70.73L171.58,69.19L172.37,67.65L173.15,66.13L173.94,64.62L174.72,63.13L175.5,61.66L176.29,60.2L177.07,58.75L177.86,57.33L178.64,55.93L179.42,54.54L180.21,53.18L180.99,51.84L181.78,50.53L182.56,49.24L183.34,47.97L184.13,46.73L184.91,45.52L185.7,44.33L186.48,43.17L187.26,42.04L188.05,40.95L188.83,39.88L189.62,38.84L190.4,37.84L191.18,36.87L191.97,35.93L192.75,35.03L193.54,34.17L194.32,33.34L195.1,32.54L195.89,31.79L196.67,31.07L197.46,30.38L198.24,29.74L199.02,29.14L199.81,28.57L200.59,28.05L201.38,27.57L202.16,27.12L202.94,26.72L203.73,26.36L204.51,26.05L205.3,25.77L206.08,25.53L206.86,25.34L207.65,25.19L208.43,25.09L209.22,25.02L210,25L210.78,25.02L211.57,25.09L212.35,25.19L213.14,25.34L213.92,25.53L214.7,25.77L215.49,26.05L216.27,26.36L217.06,26.72L217.84,27.12L218.62,27.57L219.41,28.05L220.19,28.57L220.98,29.14L221.76,29.74L222.54,30.38L223.33,31.07L224.11,31.79L224.9,32.54L225.68,33.34L226.46,34.17L227.25,35.03L228.03,35.93L228.82,36.87L229.6,37.84L230.38,38.84L231.17,39.88L231.95,40.95L232.74,42.04L233.52,43.17L234.3,44.33L235.09,45.52L235.87,46.73L236.66,47.97L237.44,49.24L238.22,50.53L239.01,51.84L239.79,53.18L240.58,54.54L241.36,55.93L242.14,57.33L242.93,58.75L243.71,60.2L244.5,61.66L245.28,63.13L246.06,64.62L246.85,66.13L247.63,67.65L248.42,69.19L249.2,70.73L249.98,72.29L250.77,73.86L251.55,75.44L252.34,77.02L253.12,78.62L253.9,80.21L254.69,81.82L255.47,83.43L256.26,85.04L257.04,86.66L257.82,88.28L258.61,89.9L259.39,91.52L260.18,93.14L260.96,94.76L261.74,96.38L262.53,97.99L263.31,99.6L264.1,101.21L264.88,102.81L265.66,104.4L266.45,105.99L267.23,107.57L268.02,109.15L268.8,110.71L269.58,112.27L270.37,113.82L271.15,115.35L271.94,116.88L272.72,118.39L273.5,119.89L274.29,121.38L275.07,122.86L275.86,124.32L276.64,125.77L277.42,127.2L278.21,128.62L278.99,130.02L279.78,131.41L280.56,132.78L281.34,134.14L282.13,135.48L282.91,136.8L283.7,138.11L284.48,139.4L285.26,140.67L286.05,141.92L286.83,143.15L287.62,144.37L288.4,145.57L289.18,146.75L289.97,147.91L290.75,149.05L291.54,150.17L292.32,151.28L293.1,152.36L293.89,153.43L294.67,154.48L295.46,155.5L296.24,156.51L297.02,157.5L297.81,158.47L298.59,159.42L299.38,160.36L300.16,161.27L300.94,162.17L301.73,163.04L302.51,163.9L303.3,164.74L304.08,165.56L304.86,166.37L305.65,167.15L306.43,167.92L307.22,168.67L308,169.4L308.78,170.11L309.57,170.81L310.35,171.49L311.14,172.16L311.92,172.8L312.7,173.43L313.49,174.05L314.27,174.65L315.06,175.23L315.84,175.8L316.62,176.35L317.41,176.89L318.19,177.41L318.98,177.92L319.76,178.41L320.54,178.89L321.33,179.36L322.11,179.81L322.9,180.25L323.68,180.68L324.46,181.09L325.25,181.49L326.03,181.88L326.82,182.26L327.6,182.63L328.38,182.98L329.17,183.32L329.95,183.66L330.74,183.98L331.52,184.29L332.3,184.59L333.09,184.88L333.87,185.16L334.66,185.43L335.44,185.7L336.22,185.95L337.01,186.19L337.79,186.43L338.58,186.66L339.36,186.88L340.14,187.09L340.93,187.3L341.71,187.49L342.5,187.68L343.28,187.87L344.06,188.04L344.85,188.21L345.63,188.38L346.42,188.54L347.2,188.69L347.98,188.83L348.77,188.97L349.55,189.11L350.34,189.24L351.12,189.36L351.9,189.48L352.69,189.59L353.47,189.7L354.26,189.81L355.04,189.91L355.82,190.01L356.61,190.1L357.39,190.19L358.18,190.27L358.96,190.36L359.74,190.43L360.53,190.51L361.31,190.58L362.1,190.65L362.88,190.71L363.66,190.78L364.45,190.84L365.23,190.89L366.02,190.95L366.8,191L367.58,191.05L368.37,191.1L369.15,191.15L369.94,191.19L370.72,191.23L371.5,191.27L372.29,191.31L373.07,191.34L373.86,191.38L374.64,191.41L375.42,191.44L376.21,191.47L376.99,191.5L377.78,191.52L378.56,191.55L379.34,191.57L380.13,191.6L380.91,191.62L381.7,191.64L382.48,191.66L383.26,191.68L384.05,191.7L384.83,191.71L385.62,191.73L386.4,191.74L387.18,191.76L387.97,191.77L388.75,191.78L389.54,191.8L390.32,191.81L391.1,191.82L391.89,191.83L392.67,191.84L393.46,191.85L394.24,191.86L395.02,191.87L395.81,191.87L396.59,191.88L397.38,191.89L398.16,191.9L398.94,191.9L399.73,191.91L400.51,191.91L401.3,191.92L402.08,191.92L402.86,191.93L403.65,191.93L404.43,191.94L405.22,191.94L406,191.94"></path><text class="tm" text-anchor="middle" x="63" y="212">μ−3σ</text><text class="tm" text-anchor="middle" x="112" y="212">μ−2σ</text><text class="tm" text-anchor="middle" x="161" y="212">μ−σ</text><text class="tm" text-anchor="middle" x="210" y="212">μ</text><text class="tm" text-anchor="middle" x="259" y="212">μ+σ</text><text class="tm" text-anchor="middle" x="308" y="212">μ+2σ</text><text class="tm" text-anchor="middle" x="357" y="212">μ+3σ</text><line class="ck thin" x1="161" x2="259" y1="234" y2="234"></line><line class="ck thin" x1="161" x2="161" y1="229" y2="239"></line><line class="ck thin" x1="259" x2="259" y1="229" y2="239"></line><text class="tx" text-anchor="middle" x="210" y="239">68.27 %</text><line class="ck thin" x1="112" x2="308" y1="258" y2="258"></line><line class="ck thin" x1="112" x2="112" y1="253" y2="263"></line><line class="ck thin" x1="308" x2="308" y1="253" y2="263"></line><text class="tx" text-anchor="middle" x="210" y="263">95.45 %</text><line class="ck thin" x1="63" x2="357" y1="282" y2="282"></line><line class="ck thin" x1="63" x2="63" y1="277" y2="287"></line><line class="ck thin" x1="357" x2="357" y1="277" y2="287"></line><text class="tx" text-anchor="middle" x="210" y="287">99.73 %</text><text class="tx" text-anchor="middle" x="234.5" y="120.84">34.13 %</text><text class="tx" text-anchor="middle" x="185.5" y="120.84">34.13 %</text></svg><figcaption>Normal distribution <span class="m">N(\mu, \sigma^2)</span>: the 68–95–99.7 rule. About 68.27% of the values lie within <span class="m">1\sigma</span> of the mean, 95.45% within <span class="m">2\sigma</span> and 99.73% within <span class="m">3\sigma</span>.</figcaption></figure>
+<ul>
+<li><strong>Standardization</strong>: if <span class="m">X \sim N(\mu, \sigma^2)</span>, then <span class="m">Z = \dfrac{X - \mu}{\sigma} \sim N(0, 1)</span> and <span class="m">P(X \le x) = \Phi\!\left(\frac{x - \mu}{\sigma}\right)</span>, with <span class="m">\Phi</span> tabulated in the chapter on Statistics. <span class="m">\Phi(-z) = 1 - \Phi(z)</span>.</li>
+<li>Sums of independent normals are normal: <span class="m">X + Y \sim N(\mu_1 + \mu_2, \sigma_1^2 + \sigma_2^2)</span>.</li>
+<li><strong>Normal approximation to the binomial</strong> (de Moivre–Laplace): if <span class="m">np \ge 5</span> and <span class="m">n(1 - p) \ge 5</span>, <span class="m">X \approx N(np, np(1 - p))</span>; use the <strong>continuity correction</strong>: <span class="m">P(X \le k) \approx \Phi\!\left(\frac{k + 0.5 - np}{\sqrt{np(1 - p)}}\right)</span>.</li>
+<li>The density has inflection points at <span class="m">\mu \pm \sigma</span>; <span class="m">\int e^{-x^2}dx = \sqrt\pi</span> guarantees the normalization.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="probabilidade-distribuicoes-conjuntas-covariancia-e-correlacao"><span class="n">17.9</span><span>Joint distributions, covariance and correlation</span></h3>
+<p>For a vector <span class="m">(X, Y)</span>: joint density (or probability function) <span class="m">f(x, y)</span>; <strong>marginals</strong> <span class="m">f_X(x) = \int f(x, y)\,dy</span>; <strong>conditional</strong> <span class="m">f(y \mid x) = f(x, y)/f_X(x)</span>. <span class="m">X</span> and <span class="m">Y</span> are independent if <span class="m">f(x, y) = f_X(x)f_Y(y)</span>.</p>
+<p><span class="md">\Cov(X, Y) = \E[(X - \mu_X)(Y - \mu_Y)] = \E[XY] - \E[X]\E[Y],\qquad \rho = \frac{\Cov(X, Y)}{\sigma_X\sigma_Y} \in [-1, 1].</span></p>
+<p><span class="m">\abs\rho = 1</span> if and only if <span class="m">Y = aX + b</span>. Independence implies <span class="m">\rho = 0</span>, but not the converse: with <span class="m">X</span> uniform on <span class="m">[-1, 1]</span> and <span class="m">Y = X^2</span>, <span class="m">\rho = 0</span> although <span class="m">Y</span> depends entirely on <span class="m">X</span>. For normal vectors, however, zero correlation is equivalent to independence. The <strong>multivariate normal</strong> <span class="m">N(\boldsymbol\mu, \Sigma)</span> has density <span class="m">\dfrac{1}{(2\pi)^{n/2}\sqrt{\det\Sigma}}\exp\!\left(-\tfrac12(\mathbf x - \boldsymbol\mu)^T\Sigma^{-1}(\mathbf x - \boldsymbol\mu)\right)</span>.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-desigualdades-e-teoremas-limite"><span class="n">17.10</span><span>Inequalities and limit theorems</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Markov</td>
+<td><span class="m">X \ge 0</span>: <span class="m">\ P(X \ge a) \le \dfrac{\E[X]}{a}</span></td>
+</tr>
+<tr>
+<td>Chebyshev</td>
+<td><span class="m">P(\abs{X - \mu} \ge k\sigma) \le \dfrac{1}{k^2}</span> (at least 75% of the values within <span class="m">2\sigma</span>, 89% within <span class="m">3\sigma</span>, for any distribution)</td>
+</tr>
+<tr>
+<td>Chernoff</td>
+<td><span class="m">P(X \ge a) \le \min_{t &gt; 0} e^{-ta}M_X(t)</span> (exponential tails)</td>
+</tr>
+<tr>
+<td>Jensen</td>
+<td><span class="m">g</span> convex: <span class="m">\ g(\E X) \le \E[g(X)]</span></td>
+</tr>
+<tr>
+<td>(Weak) law of large numbers</td>
+<td>the sample mean <span class="m">\bar X_n</span> converges in probability to <span class="m">\mu</span></td>
+</tr>
+<tr>
+<td>Strong law</td>
+<td><span class="m">\bar X_n \to \mu</span> with probability 1</td>
+</tr>
+<tr>
+<td>Central limit theorem</td>
+<td>for i.i.d. <span class="m">X_i</span> with finite variance: <span class="m">\dfrac{\bar X_n - \mu}{\sigma/\sqrt n} \xrightarrow{d} N(0, 1)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>central limit theorem</strong> explains why the normal is everywhere: sums of many small, independent effects are approximately normal, whatever the distribution of each term. The error of the mean falls like <span class="m">1/\sqrt n</span>: to divide the error by 10, you need 100 times as much data.</p>
+</section><section class="sub"><h3 class="st" id="probabilidade-cadeias-de-markov-e-processos"><span class="n">17.11</span><span>Markov chains and processes</span></h3>
+<p>A <strong>Markov chain</strong> is a sequence of states in which the next depends only on the current one: <span class="m">P(X_{n+1} = j \mid X_n = i) = p_{ij}</span>. The transition matrix <span class="m">P</span> (rows add up to 1) gives the <span class="m">n</span>-step probabilities through <span class="m">P^n</span>. A <strong>stationary distribution</strong> satisfies <span class="m">\pi P = \pi</span>; for irreducible, aperiodic chains, the distribution converges to it from any initial state. Google’s PageRank is the stationary distribution of a random walk on the Web.</p>
+<ul>
+<li>A <strong>simple random walk</strong> on the line or the plane returns to the origin with probability 1; in three-dimensional space, only with probability <span class="m">\approx 0.34</span> (Pólya).</li>
+<li><strong>Poisson process</strong> with rate <span class="m">\lambda</span>: the number of events in <span class="m">[0, t]</span> is Poisson<span class="m">(\lambda t)</span> and the intervals between events are independent Exponentials<span class="m">(\lambda)</span>.</li>
+<li><strong>Brownian motion</strong>: the continuous limit of the random walk; independent normal increments, <span class="m">B_t \sim N(0, t)</span>; the basis of the Black–Scholes model in finance.</li>
+</ul>
+</section>

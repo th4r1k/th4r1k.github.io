@@ -1,0 +1,225 @@
+<div class="intro">
+<p>To optimize is to choose the best among many alternatives: lowest cost, highest profit, smallest error. Operations research turned this into methods (linear, integer and dynamic programming) used in logistics, finance and machine learning. Game theory studies what happens when several agents optimize at the same time, each considering the others’ reactions.</p>
+</div><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-formulacao-e-convexidade"><span class="n">35.1</span><span>Formulation and convexity</span></h3>
+<p>An optimization problem: <span class="m">\min f(\mathbf x)</span> subject to <span class="m">g_i(\mathbf x) \le 0</span> and <span class="m">h_j(\mathbf x) = 0</span>. The set that satisfies the constraints is the <strong>feasible region</strong>. <strong>Local</strong> minimum (better than its neighbors) vs. <strong>global</strong> (best of all).</p>
+<div class="bx bx-def"><p class="bx-t"><b>Convexity</b></p>
+<p>A set <span class="m">C</span> is <strong>convex</strong> if it contains the segment between any two of its points. A function <span class="m">f</span> is <strong>convex</strong> if <span class="m">f(\lambda\mathbf x + (1 - \lambda)\mathbf y) \le \lambda f(\mathbf x) + (1 - \lambda)f(\mathbf y)</span> for <span class="m">\lambda \in [0, 1]</span>; for twice-differentiable <span class="m">f</span>, this is equivalent to <span class="m">f'' \ge 0</span> (positive semidefinite Hessian).</p>
+</div>
+<p><strong>Why convexity matters</strong>: in a convex problem (convex objective function, convex feasible region), <strong>every local minimum is global</strong>, and there are efficient, reliable algorithms. Sums with positive weights, maxima and compositions with affine functions preserve convexity. Examples: norms, <span class="m">e^x</span>, <span class="m">x^2</span>, <span class="m">-\ln x</span>, <span class="m">\max(0, 1 - x)</span> (<em>hinge</em> loss), the negative log-likelihood of logistic regression.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-otimizacao-sem-restricoes"><span class="n">35.2</span><span>Unconstrained optimization</span></h3>
+<p>Conditions: <span class="m">\nabla f(\mathbf x^*) = \mathbf 0</span> (1st order); positive semidefinite Hessian (2nd order, necessary) or positive definite (sufficient for a strict local minimum).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Update</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gradient descent</td>
+<td><span class="m">\mathbf x_{k+1} = \mathbf x_k - \alpha\nabla f(\mathbf x_k)</span></td>
+<td>rate <span class="m">O(1/k)</span> for smooth convex with step <span class="m">1/L</span>; linear for strongly convex</td>
+</tr>
+<tr>
+<td>Line search (Armijo)</td>
+<td>reduces <span class="m">\alpha</span> until <span class="m">f</span> decreases enough</td>
+<td>avoids steps that are too large</td>
+</tr>
+<tr>
+<td>Newton</td>
+<td><span class="m">\mathbf x_{k+1} = \mathbf x_k - H^{-1}\nabla f</span></td>
+<td>quadratic convergence near the optimum; expensive in high dimension</td>
+</tr>
+<tr>
+<td>Quasi-Newton (BFGS, L-BFGS)</td>
+<td>approximates <span class="m">H^{-1}</span> with gradients</td>
+<td>standard for smooth medium-sized problems</td>
+</tr>
+<tr>
+<td>Stochastic gradient (SGD)</td>
+<td>uses the gradient of a random batch of data</td>
+<td>basis of neural network training</td>
+</tr>
+<tr>
+<td>Momentum, Nesterov</td>
+<td>accumulates the previous direction</td>
+<td>speeds up in narrow valleys</td>
+</tr>
+<tr>
+<td>Adam</td>
+<td><span class="m">\mathbf m \leftarrow \beta_1\mathbf m + (1 - \beta_1)\mathbf g</span>, <span class="m">\ \mathbf v \leftarrow \beta_2\mathbf v + (1 - \beta_2)\mathbf g^2</span>, <span class="m">\ \mathbf x \leftarrow \mathbf x - \alpha\frac{\hat{\mathbf m}}{\sqrt{\hat{\mathbf v}} + \varepsilon}</span></td>
+<td>adaptive step per coordinate</td>
+</tr>
+<tr>
+<td>Derivative-free (Nelder–Mead, pattern search)</td>
+<td>compares values of <span class="m">f</span></td>
+<td>for noisy or black-box functions</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-otimizacao-com-restricoes"><span class="n">35.3</span><span>Constrained optimization</span></h3>
+<p>Equalities: Lagrange multipliers (Multivariable Calculus). Inequalities:</p>
+<div class="bx bx-teo"><p class="bx-t"><b>Karush–Kuhn–Tucker (KKT) conditions</b></p>
+<p>At a local minimum <span class="m">\mathbf x^*</span> (under a regularity condition), there exist <span class="m">\mu_i \ge 0</span> and <span class="m">\lambda_j</span> such that: <span class="md">\nabla f + \sum\mu_i\nabla g_i + \sum\lambda_j\nabla h_j = \mathbf 0,\qquad g_i \le 0,\quad h_j = 0,\qquad \mu_i\,g_i = 0\ \ (\text{complementary slackness}).</span> In convex problems, the KKT conditions are also sufficient.</p>
+</div>
+<p><strong>Duality</strong>: the dual function <span class="m">q(\boldsymbol\mu, \boldsymbol\lambda) = \inf_{\mathbf x}L(\mathbf x, \boldsymbol\mu, \boldsymbol\lambda)</span> gives lower bounds for the optimum (<strong>weak duality</strong>); in convex problems with a strictly feasible point (Slater’s condition) there is <strong>strong duality</strong> (equal optima). Practical methods: penalties, logarithmic barriers (interior point), augmented Lagrangian, projected gradient.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-programacao-linear"><span class="n">35.4</span><span>Linear programming</span></h3>
+<p><span class="md">\max\ \mathbf c^T\mathbf x\quad\text{subject to}\quad A\mathbf x \le \mathbf b,\ \ \mathbf x \ge \mathbf 0.</span></p>
+<p>The feasible region is a convex polyhedron and, if there is an optimum, <strong>some vertex is optimal</strong>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Production mix</b></p>
+<p>A factory makes <span class="m">x</span> units of A (profit $40) and <span class="m">y</span> of B (profit $30). Labor: <span class="m">x + y \le 40</span> hours; raw material: <span class="m">2x + y \le 60</span> kg. Vertices of the feasible region: <span class="m">(0, 0)</span>, <span class="m">(30, 0)</span>, <span class="m">(20, 20)</span>, <span class="m">(0, 40)</span>, with profits 0, 1,200, <strong>1.400</strong> and 1,200. Optimum: 20 of each, profit $1,400.</p>
+<p>The <strong>dual problem</strong> (<span class="m">\min 40u + 60v</span> with <span class="m">u + 2v \ge 40</span>, <span class="m">u + v \ge 30</span>, <span class="m">u, v \ge 0</span>) has solution <span class="m">u = 20</span>, <span class="m">v = 10</span> and the same value, 1,400. The dual values are <strong>shadow prices</strong>: one more hour of labor is worth $20; one more kilo of raw material, $10.</p>
+</div>
+<ul>
+<li><strong>Simplex</strong> (Dantzig, 1947): walks from vertex to vertex improving the objective. Exponential in the worst case (Klee–Minty cube), but very fast in practice.</li>
+<li><strong>Interior point</strong> (Karmarkar, 1984): crosses the interior; guaranteed polynomial time (Khachiyan, 1979, proved that LP is in P with the ellipsoid method).</li>
+<li><strong>Duality theorem</strong>: if the primal has a finite optimum, so does the dual, with the same value; and complementary slackness holds.</li>
+<li>Applications: minimum-cost diet, transportation, network flows, staff scheduling, portfolios, fuel blending.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-programacao-inteira-combinatoria-e-dinamica"><span class="n">35.5</span><span>Integer, combinatorial and dynamic programming</span></h3>
+<p>Requiring integer variables makes the problem NP-hard in general. Techniques: <strong>branch and bound</strong> (divide and bound with linear relaxations), <strong>cutting planes</strong>, heuristics. Cases with special structure are easy: the <strong>assignment problem</strong> (allocating <span class="m">n</span> tasks to <span class="m">n</span> people) is solved by the Hungarian algorithm in <span class="m">O(n^3)</span>; transportation and flows have integer solutions automatically (totally unimodular matrices).</p>
+<p><strong>Dynamic programming</strong> (Bellman, 1950): a problem with <strong>optimal substructure</strong> and repeated subproblems is solved by storing the solutions of the subproblems. <strong>Principle of optimality</strong>: every subpolicy of an optimal policy is optimal.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Recurrence</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0/1 knapsack (capacity <span class="m">W</span>)</td>
+<td><span class="m">V(i, w) = \max\{V(i - 1, w),\ v_i + V(i - 1, w - w_i)\}</span></td>
+<td><span class="m">O(nW)</span> (pseudo-polynomial)</td>
+</tr>
+<tr>
+<td>Edit distance (Levenshtein)</td>
+<td><span class="m">D(i, j) = \min\{D(i - 1, j) + 1,\ D(i, j - 1) + 1,\ D(i - 1, j - 1) + [a_i \ne b_j]\}</span></td>
+<td><span class="m">O(mn)</span></td>
+</tr>
+<tr>
+<td>Longest common subsequence</td>
+<td><span class="m">L(i, j) = L(i - 1, j - 1) + 1</span> if <span class="m">a_i = b_j</span>; otherwise <span class="m">\max\{L(i - 1, j), L(i, j - 1)\}</span></td>
+<td><span class="m">O(mn)</span> (basis of <code>diff</code>)</td>
+</tr>
+<tr>
+<td>Shortest paths</td>
+<td>Bellman–Ford, Floyd–Warshall</td>
+<td><span class="m">O(VE)</span>, <span class="m">O(V^3)</span></td>
+</tr>
+<tr>
+<td>Matrix chain multiplication</td>
+<td>best parenthesization</td>
+<td><span class="m">O(n^3)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Metaheuristics</strong> for hard problems: simulated annealing (accepts worse moves with probability <span class="m">e^{-\Delta/T}</span>, with <span class="m">T</span> decreasing), genetic algorithms, tabu search, ant colony, particle swarm.</p>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-calculo-das-variacoes"><span class="n">35.6</span><span>Calculus of variations</span></h3>
+<p>It looks for functions (not numbers) that make an integral <span class="m">J[y] = \int_a^b L(x, y, y')\,dx</span> extreme. The necessary condition is the <strong>Euler–Lagrange equation</strong>: <span class="md">\frac{\partial L}{\partial y} - \frac{d}{dx}\frac{\partial L}{\partial y'} = 0.</span></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shortest path between two points in the plane</td>
+<td>line segment</td>
+</tr>
+<tr>
+<td>Brachistochrone (fastest descent under gravity, Johann Bernoulli, 1696)</td>
+<td>arc of a cycloid</td>
+</tr>
+<tr>
+<td>Hanging chain (minimum potential energy)</td>
+<td>catenary</td>
+</tr>
+<tr>
+<td>Surface of revolution of minimum area</td>
+<td>catenoid</td>
+</tr>
+<tr>
+<td>Isoperimetric (maximum area with given perimeter)</td>
+<td>circle</td>
+</tr>
+<tr>
+<td>Mechanics: Hamilton’s principle <span class="m">\delta\int(T - V)\,dt = 0</span></td>
+<td>Newton–Lagrange equations</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="otimizacao-e-teoria-dos-jogos-teoria-dos-jogos"><span class="n">35.7</span><span>Game theory</span></h3>
+<p>A game has <strong>players</strong>, <strong>strategies</strong> and <strong>payoffs</strong>. A strategy is <strong>dominant</strong> if it is the best whatever the others choose.</p>
+<div class="bx bx-def"><p class="bx-t"><b>Nash equilibrium</b></p>
+<p>A strategy profile in which no player gains by changing strategy alone. <strong>Nash’s theorem (1950)</strong>: every finite game has at least one equilibrium, possibly in <strong>mixed strategies</strong> (drawn with certain probabilities).</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Prisoner’s dilemma (years in prison: fewer is better)</b></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>B stays silent</th>
+<th>B confesses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A stays silent</strong></td>
+<td>1 year, 1 year</td>
+<td>10 years, 0</td>
+</tr>
+<tr>
+<td><strong>A confesses</strong></td>
+<td>0, 10 years</td>
+<td>5 years, 5 years</td>
+</tr>
+</tbody>
+</table></div>
+<p>Confessing is dominant for each one, and the Nash equilibrium is (confess, confess), with 5 years each, even though both would be better off staying silent (1 year). Individual interest leads to a collectively worse result; it is the model for arms races, cartels and environmental problems.</p>
+</div>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Game</th>
+<th>Structure</th>
+<th>Equilibria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odds and evens / matching pennies</td>
+<td>zero-sum, no pure equilibrium</td>
+<td>mixed: each option with probability <span class="m">\frac12</span></td>
+</tr>
+<tr>
+<td>Battle of the sexes</td>
+<td>coordination with opposite preferences</td>
+<td>two pure and one mixed</td>
+</tr>
+<tr>
+<td>Stag hunt</td>
+<td>coordination with risk</td>
+<td>two pure (safe vs. ambitious)</td>
+</tr>
+<tr>
+<td>Chicken</td>
+<td>anti-coordination</td>
+<td>two pure and one mixed</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Zero-sum games and the minimax theorem</strong> (von Neumann, 1928): <span class="m">\max_x\min_y x^TAy = \min_y\max_x x^TAy</span>; the game has a value, and there are optimal strategies, computable by linear programming.</li>
+<li><strong>Repeated games</strong>: cooperating can be an equilibrium; in Axelrod’s tournaments (1980), the <em>tit for tat</em> strategy (start by cooperating, then repeat the opponent’s last move) performed extremely well.</li>
+<li><strong>Sequential games</strong>: solved by backward induction (subgame perfect equilibrium). <strong>Zermelo’s theorem</strong>: in chess, either White can force a win, or Black can force a win, or both can force a draw (nobody knows which).</li>
+<li><strong>Auctions</strong>: in the second-price (Vickrey) auction, bidding your own value is a dominant strategy; under standard assumptions, the usual formats yield the same expected revenue (revenue equivalence). Online ad auctions and telephone spectrum auctions use variants of these designs.</li>
+<li><strong>Cooperative games</strong>: the <strong>Shapley value</strong> splits a coalition’s gain by average marginal contribution: <span class="m">\phi_i = \sum_{S\subseteq N\setminus\{i\}}\frac{\abs S!\,(n - \abs S - 1)!}{n!}\left[v(S \cup \{i\}) - v(S)\right]</span>. It is even used to explain the predictions of machine learning models (SHAP).</li>
+<li><strong>Social choice</strong>: the <strong>Condorcet paradox</strong> shows that collective majority preferences can be cyclic (A beats B, B beats C, C beats A); <strong>Arrow’s theorem</strong> (1951) shows that no ranked voting system with three or more candidates simultaneously satisfies a small set of reasonable criteria (unanimity, independence of irrelevant alternatives and absence of a dictator).</li>
+</ul>
+</section>

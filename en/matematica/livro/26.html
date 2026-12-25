@@ -1,0 +1,402 @@
+<div class="intro">
+<p>A differential equation relates a function to its derivatives. It is the language of the laws of nature (Newton: <span class="m">F = ma</span> is a 2nd-order ODE) and of models in biology, economics, engineering and epidemiology. “Ordinary” means a single independent variable; with several, they are partial (next chapter).</p>
+</div><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-conceitos-basicos"><span class="n">26.1</span><span>Basic concepts</span></h3>
+<ul>
+<li><strong>Order</strong>: that of the highest derivative. <strong>Linear</strong>: <span class="m">a_n(x)y^{(n)} + \cdots + a_1(x)y' + a_0(x)y = g(x)</span> (the unknown and its derivatives appear only to the first power); otherwise, nonlinear. <strong>Homogeneous</strong> (in the linear sense): <span class="m">g = 0</span>.</li>
+<li><strong>General solution</strong>: a family with <span class="m">n</span> arbitrary constants (for order <span class="m">n</span>); <strong>initial value problem</strong> (IVP): fixes <span class="m">y(x_0), y'(x_0), \dots</span>; <strong>boundary value problem</strong>: conditions at different points.</li>
+<li><strong>Direction field</strong>: at each point <span class="m">(x, y)</span>, a segment of slope <span class="m">f(x, y)</span> for <span class="m">y' = f(x, y)</span>; the solutions are curves tangent to it.</li>
+</ul>
+<div class="bx bx-teo"><p class="bx-t"><b>Existence and uniqueness (Picard–Lindelöf)</b></p>
+<p>If <span class="m">f</span> and <span class="m">\frac{\partial f}{\partial y}</span> are continuous near <span class="m">(x_0, y_0)</span>, the IVP <span class="m">y' = f(x, y)</span>, <span class="m">y(x_0) = y_0</span>, has a unique solution on an interval around <span class="m">x_0</span>. Without the condition on <span class="m">\partial f/\partial y</span> there may be several: <span class="m">y' = 3y^{2/3}</span>, <span class="m">y(0) = 0</span> has <span class="m">y = 0</span> and <span class="m">y = x^3</span>.</p>
+</div>
+<p><strong>Autonomous equations</strong> <span class="m">y' = f(y)</span>: the zeros of <span class="m">f</span> are <strong>equilibria</strong>; an equilibrium <span class="m">y^*</span> is stable if <span class="m">f'(y^*) &lt; 0</span> and unstable if <span class="m">f'(y^*) &gt; 0</span> (“phase line” analysis).</p>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-equacoes-de-primeira-ordem"><span class="n">26.2</span><span>First-order equations</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Form</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Separable</td>
+<td><span class="m">y' = g(x)h(y)</span></td>
+<td><span class="m">\int\frac{dy}{h(y)} = \int g(x)\,dx</span> (watch out for solutions <span class="m">h(y) = 0</span>)</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td><span class="m">y' + p(x)y = q(x)</span></td>
+<td>integrating factor <span class="m">\mu = e^{\int p\,dx}</span>; <span class="m">\ y = \frac{1}{\mu}\left(\int\mu q\,dx + C\right)</span></td>
+</tr>
+<tr>
+<td>Exact</td>
+<td><span class="m">M\,dx + N\,dy = 0</span> with <span class="m">M_y = N_x</span></td>
+<td>find <span class="m">F</span> with <span class="m">F_x = M</span>, <span class="m">F_y = N</span>; solution <span class="m">F(x, y) = C</span></td>
+</tr>
+<tr>
+<td>Reducible to exact</td>
+<td><span class="m">M_y \ne N_x</span></td>
+<td>factor <span class="m">\mu(x)</span> if <span class="m">\frac{M_y - N_x}{N}</span> depends only on <span class="m">x</span> (or <span class="m">\mu(y)</span> similarly)</td>
+</tr>
+<tr>
+<td>Homogeneous</td>
+<td><span class="m">y' = F\!\left(\frac yx\right)</span></td>
+<td><span class="m">v = \frac yx</span>, <span class="m">y = vx</span>: becomes separable</td>
+</tr>
+<tr>
+<td>Bernoulli</td>
+<td><span class="m">y' + p(x)y = q(x)y^n</span></td>
+<td><span class="m">v = y^{1-n}</span>: becomes linear</td>
+</tr>
+<tr>
+<td>Riccati</td>
+<td><span class="m">y' = q_0 + q_1y + q_2y^2</span></td>
+<td>given one solution <span class="m">y_1</span>, <span class="m">y = y_1 + \frac1v</span> becomes linear in <span class="m">v</span></td>
+</tr>
+<tr>
+<td>Clairaut</td>
+<td><span class="m">y = xy' + f(y')</span></td>
+<td>family of lines <span class="m">y = Cx + f(C)</span> and a singular solution (envelope)</td>
+</tr>
+</tbody>
+</table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Linear</b></p>
+<p><span class="m">y' + 2y = e^{-x}</span>: <span class="m">\mu = e^{2x}</span>, <span class="m">(e^{2x}y)' = e^{x}</span>, so <span class="m">e^{2x}y = e^x + C</span> and <span class="m">y = e^{-x} + Ce^{-2x}</span>.</p>
+</div>
+<h4>First-order models</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Equation</th>
+<th>Solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exponential growth / decay</td>
+<td><span class="m">y' = ky</span></td>
+<td><span class="m">y = y_0e^{kt}</span></td>
+</tr>
+<tr>
+<td>Logistic (Verhulst)</td>
+<td><span class="m">P' = rP\left(1 - \frac PK\right)</span></td>
+<td><span class="m">P(t) = \dfrac{K}{1 + Ae^{-rt}}</span>, <span class="m">\ A = \frac{K - P_0}{P_0}</span></td>
+</tr>
+<tr>
+<td>Newton’s cooling</td>
+<td><span class="m">T' = -k(T - T_a)</span></td>
+<td><span class="m">T = T_a + (T_0 - T_a)e^{-kt}</span></td>
+</tr>
+<tr>
+<td>Fall with linear drag</td>
+<td><span class="m">mv' = mg - cv</span></td>
+<td><span class="m">v = \frac{mg}{c}\left(1 - e^{-ct/m}\right)</span>; terminal velocity <span class="m">\frac{mg}{c}</span></td>
+</tr>
+<tr>
+<td>RC circuit (charging a capacitor)</td>
+<td><span class="m">RQ' + \frac QC = E</span></td>
+<td><span class="m">Q = CE\left(1 - e^{-t/RC}\right)</span>; time constant <span class="m">RC</span></td>
+</tr>
+<tr>
+<td>Mixing in a tank</td>
+<td><span class="m">Q' = (\text{in}) - \frac{Q}{V}\cdot(\text{outflow})</span></td>
+<td>linear</td>
+</tr>
+<tr>
+<td>Carbon-14 dating</td>
+<td><span class="m">N' = -\lambda N</span>, half-life 5,730 years</td>
+<td><span class="m">t = \frac{5730}{\ln 2}\ln\frac{N_0}{N}</span></td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-lineares-de-segunda-ordem"><span class="n">26.3</span><span>Second-order linear equations</span></h3>
+<p><strong>Superposition principle</strong>: linear combinations of solutions of the homogeneous equation are solutions. Two solutions <span class="m">y_1, y_2</span> form a <strong>fundamental set</strong> if the <strong>Wronskian</strong> <span class="m">W = y_1y_2' - y_1'y_2 \ne 0</span>; then <span class="m">y_h = c_1y_1 + c_2y_2</span>. The solution of the non-homogeneous equation is <span class="m">y = y_h + y_p</span>.</p>
+<p><strong>Constant coefficients</strong> <span class="m">ay'' + by' + cy = 0</span>: try <span class="m">y = e^{rx}</span>, which gives the <strong>characteristic equation</strong> <span class="m">ar^2 + br + c = 0</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Roots</th>
+<th>General solution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct real <span class="m">r_1 \ne r_2</span></td>
+<td><span class="m">y = c_1e^{r_1x} + c_2e^{r_2x}</span></td>
+</tr>
+<tr>
+<td>Double real <span class="m">r</span></td>
+<td><span class="m">y = (c_1 + c_2x)e^{rx}</span></td>
+</tr>
+<tr>
+<td>Complex <span class="m">\alpha \pm i\beta</span></td>
+<td><span class="m">y = e^{\alpha x}(c_1\cos\beta x + c_2\sen\beta x)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The same holds for order <span class="m">n</span> (a root of multiplicity <span class="m">m</span> contributes <span class="m">x^ke^{rx}</span>, <span class="m">k &lt; m</span>). <strong>Euler–Cauchy</strong> <span class="m">x^2y'' + axy' + by = 0</span>: try <span class="m">y = x^r</span>, <span class="m">r(r - 1) + ar + b = 0</span> (double root: <span class="m">x^r\ln x</span>; complex: <span class="m">x^\alpha\cos(\beta\ln x)</span>, …).</p>
+<p><strong>Undetermined coefficients</strong> (for polynomial, exponential, sine/cosine <span class="m">g</span> and products):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">g(x)</span></th>
+<th>Trial form for <span class="m">y_p</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>polynomial of degree <span class="m">n</span></td>
+<td>general polynomial of degree <span class="m">n</span></td>
+</tr>
+<tr>
+<td><span class="m">e^{\alpha x}</span></td>
+<td><span class="m">Ae^{\alpha x}</span></td>
+</tr>
+<tr>
+<td><span class="m">\cos\beta x</span> or <span class="m">\sen\beta x</span></td>
+<td><span class="m">A\cos\beta x + B\sen\beta x</span></td>
+</tr>
+<tr>
+<td><span class="m">P_n(x)e^{\alpha x}\cos\beta x</span> (or <span class="m">\sen</span>)</td>
+<td><span class="m">e^{\alpha x}\left[Q_n(x)\cos\beta x + R_n(x)\sen\beta x\right]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>If the trial form already solves the homogeneous equation (<strong>resonance</strong>), multiply by <span class="m">x^s</span>, with <span class="m">s</span> = multiplicity of <span class="m">\alpha + i\beta</span> as a characteristic root.</p>
+<p><strong>Variation of parameters</strong> (any <span class="m">g</span>, for <span class="m">y'' + p(x)y' + q(x)y = g(x)</span>): <span class="md">y_p = -y_1\int\frac{y_2\,g}{W}\,dx + y_2\int\frac{y_1\,g}{W}\,dx.</span></p>
+<p><strong>Reduction of order</strong>: given <span class="m">y_1</span>, look for <span class="m">y_2 = v\,y_1</span>; for <span class="m">y'' + py' + qy = 0</span> you get <span class="m">y_2 = y_1\int\frac{e^{-\int p}}{y_1^2}dx</span>.</p>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-osciladores-e-ressonancia"><span class="n">26.4</span><span>Oscillators and resonance</span></h3>
+<p><strong>Damped mass–spring</strong>: <span class="m">mx'' + cx' + kx = F(t)</span>. Natural frequency <span class="m">\omega_0 = \sqrt{k/m}</span>.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Regime (no force)</th>
+<th>Condition</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Undamped</td>
+<td><span class="m">c = 0</span></td>
+<td><span class="m">x = A\cos(\omega_0t - \phi)</span>, simple harmonic motion</td>
+</tr>
+<tr>
+<td>Underdamped</td>
+<td><span class="m">c^2 &lt; 4mk</span></td>
+<td>oscillates with amplitude decaying as <span class="m">e^{-ct/2m}</span>, frequency <span class="m">\omega_d = \sqrt{\omega_0^2 - (c/2m)^2}</span></td>
+</tr>
+<tr>
+<td>Critically damped</td>
+<td><span class="m">c^2 = 4mk</span></td>
+<td>returns to equilibrium as fast as possible, without oscillating</td>
+</tr>
+<tr>
+<td>Overdamped</td>
+<td><span class="m">c^2 &gt; 4mk</span></td>
+<td>returns slowly, without oscillating</td>
+</tr>
+</tbody>
+</table></div>
+<p>With force <span class="m">F_0\cos\omega t</span> and <span class="m">c = 0</span>, if <span class="m">\omega = \omega_0</span> there is <strong>resonance</strong>: <span class="m">x_p = \frac{F_0}{2m\omega_0}t\sen\omega_0t</span> grows without bound. With damping, the amplitude is largest near <span class="m">\omega_0</span>. The <strong>RLC</strong> circuit obeys the same equation: <span class="m">Lq'' + Rq' + \frac{q}{C} = E(t)</span> (inductance ↔ mass, resistance ↔ friction, <span class="m">1/C</span> ↔ stiffness). The <strong>pendulum</strong> <span class="m">\theta'' + \frac gL\sen\theta = 0</span> is nonlinear; for small angles, <span class="m">\sen\theta \approx \theta</span> and the period is <span class="m">2\pi\sqrt{L/g}</span>.</p>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-sistemas-e-retratos-de-fase"><span class="n">26.5</span><span>Systems and phase portraits</span></h3>
+<p>A linear system <span class="m">\mathbf x' = A\mathbf x</span> has solution <span class="m">\mathbf x = e^{At}\mathbf x_0</span>; if <span class="m">A</span> has eigenvalues <span class="m">\lambda_i</span> and independent eigenvectors <span class="m">\mathbf v_i</span>, <span class="m">\mathbf x = \sum c_ie^{\lambda_it}\mathbf v_i</span>. Every ODE of order <span class="m">n</span> becomes a 1st-order system (with <span class="m">x_1 = y</span>, <span class="m">x_2 = y'</span>, …), which is how numerical methods treat it.</p>
+<p><strong>Classification of the origin</strong> for <span class="m">2 \times 2</span>, with <span class="m">\tau = \tr A</span>, <span class="m">\Delta = \det A</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Type of equilibrium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">\Delta &lt; 0</span></td>
+<td>saddle (unstable)</td>
+</tr>
+<tr>
+<td><span class="m">\Delta &gt; 0</span>, <span class="m">\tau^2 &gt; 4\Delta</span></td>
+<td>node: stable if <span class="m">\tau &lt; 0</span>, unstable if <span class="m">\tau &gt; 0</span></td>
+</tr>
+<tr>
+<td><span class="m">\Delta &gt; 0</span>, <span class="m">\tau^2 &lt; 4\Delta</span>, <span class="m">\tau \ne 0</span></td>
+<td>spiral (focus): stable if <span class="m">\tau &lt; 0</span></td>
+</tr>
+<tr>
+<td><span class="m">\Delta &gt; 0</span>, <span class="m">\tau = 0</span></td>
+<td>center (closed orbits)</td>
+</tr>
+<tr>
+<td><span class="m">\tau^2 = 4\Delta</span></td>
+<td>degenerate node or star</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nonlinear systems</strong> <span class="m">\mathbf x' = \mathbf F(\mathbf x)</span>: near a hyperbolic equilibrium, the behavior is that of the <strong>linearization</strong> by the Jacobian matrix (Hartman–Grobman theorem).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Equations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Predator–prey (Lotka–Volterra)</td>
+<td><span class="m">x' = ax - bxy</span>, <span class="m">\ y' = -cy + dxy</span>: closed orbits around <span class="m">\left(\frac cd, \frac ab\right)</span></td>
+</tr>
+<tr>
+<td>SIR epidemic (fractions <span class="m">s + i + r = 1</span>)</td>
+<td><span class="m">s' = -\beta si</span>, <span class="m">\ i' = \beta si - \gamma i</span>, <span class="m">\ r' = \gamma i</span>; the epidemic grows if <span class="m">R_0 s &gt; 1</span>, with <span class="m">R_0 = \beta/\gamma</span></td>
+</tr>
+<tr>
+<td>Competition between species</td>
+<td><span class="m">x' = x(a - bx - cy)</span>, <span class="m">\ y' = y(d - ex - fy)</span></td>
+</tr>
+<tr>
+<td>Van der Pol oscillator</td>
+<td><span class="m">x'' - \mu(1 - x^2)x' + x = 0</span>: limit cycle</td>
+</tr>
+<tr>
+<td>Lorenz (chaos)</td>
+<td>see Dynamical Systems</td>
+</tr>
+</tbody>
+</table></div>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-transformada-de-laplace"><span class="n">26.6</span><span>Laplace transform</span></h3>
+<p><span class="md">\mathcal L\{f\}(s) = F(s) = \int_0^\infty e^{-st}f(t)\,dt.</span></p>
+<p>It trades differentiation for multiplication by <span class="m">s</span>, turning linear IVPs into algebra; widely used in control and circuits.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th><span class="m">f(t)</span></th>
+<th><span class="m">F(s)</span></th>
+<th></th>
+<th><span class="m">f(t)</span></th>
+<th><span class="m">F(s)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="m">1</span></td>
+<td><span class="m">\frac1s</span></td>
+<td></td>
+<td><span class="m">e^{at}\sen bt</span></td>
+<td><span class="m">\frac{b}{(s - a)^2 + b^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">t^n</span></td>
+<td><span class="m">\frac{n!}{s^{n+1}}</span></td>
+<td></td>
+<td><span class="m">e^{at}\cos bt</span></td>
+<td><span class="m">\frac{s - a}{(s - a)^2 + b^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">t^a</span> (<span class="m">a &gt; -1</span>)</td>
+<td><span class="m">\frac{\Gamma(a + 1)}{s^{a+1}}</span></td>
+<td></td>
+<td><span class="m">t\sen bt</span></td>
+<td><span class="m">\frac{2bs}{(s^2 + b^2)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">e^{at}</span></td>
+<td><span class="m">\frac{1}{s - a}</span></td>
+<td></td>
+<td><span class="m">t\cos bt</span></td>
+<td><span class="m">\frac{s^2 - b^2}{(s^2 + b^2)^2}</span></td>
+</tr>
+<tr>
+<td><span class="m">t^ne^{at}</span></td>
+<td><span class="m">\frac{n!}{(s - a)^{n+1}}</span></td>
+<td></td>
+<td><span class="m">u(t - a)</span> (step)</td>
+<td><span class="m">\frac{e^{-as}}{s}</span></td>
+</tr>
+<tr>
+<td><span class="m">\sen bt</span></td>
+<td><span class="m">\frac{b}{s^2 + b^2}</span></td>
+<td></td>
+<td><span class="m">\delta(t - a)</span> (impulse)</td>
+<td><span class="m">e^{-as}</span></td>
+</tr>
+<tr>
+<td><span class="m">\cos bt</span></td>
+<td><span class="m">\frac{s}{s^2 + b^2}</span></td>
+<td></td>
+<td><span class="m">f(t - a)\,u(t - a)</span></td>
+<td><span class="m">e^{-as}F(s)</span></td>
+</tr>
+<tr>
+<td><span class="m">\senh bt</span></td>
+<td><span class="m">\frac{b}{s^2 - b^2}</span></td>
+<td></td>
+<td><span class="m">e^{at}f(t)</span></td>
+<td><span class="m">F(s - a)</span></td>
+</tr>
+<tr>
+<td><span class="m">\cosh bt</span></td>
+<td><span class="m">\frac{s}{s^2 - b^2}</span></td>
+<td></td>
+<td><span class="m">t\,f(t)</span></td>
+<td><span class="m">-F'(s)</span></td>
+</tr>
+<tr>
+<td><span class="m">f'(t)</span></td>
+<td><span class="m">sF(s) - f(0)</span></td>
+<td></td>
+<td><span class="m">\int_0^t f(\tau)\,d\tau</span></td>
+<td><span class="m">\frac{F(s)}{s}</span></td>
+</tr>
+<tr>
+<td><span class="m">f''(t)</span></td>
+<td><span class="m">s^2F(s) - sf(0) - f'(0)</span></td>
+<td></td>
+<td><span class="m">(f*g)(t) = \int_0^t f(\tau)g(t - \tau)\,d\tau</span></td>
+<td><span class="m">F(s)\,G(s)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Initial and final value theorems</strong>: <span class="m">f(0^+) = \lim_{s\to\infty}sF(s)</span>; <span class="m">\ \lim_{t\to\infty}f(t) = \lim_{s\to0}sF(s)</span> (if this limit exists, that is, the poles of <span class="m">sF</span> are in the left half-plane).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>An IVP by Laplace</b></p>
+<p><span class="m">y'' + y = 0</span>, <span class="m">y(0) = 0</span>, <span class="m">y'(0) = 1</span>: <span class="m">s^2Y - 1 + Y = 0</span>, <span class="m">Y = \frac{1}{s^2 + 1}</span>, so <span class="m">y = \sen t</span>. To invert larger fractions, decompose them into partial fractions and use the table.</p>
+</div>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-solucoes-em-series"><span class="n">26.7</span><span>Series solutions</span></h3>
+<p>Near an <strong>ordinary point</strong>, <span class="m">y = \sum a_n(x - x_0)^n</span>; substitute into the equation and you get a recurrence for the <span class="m">a_n</span>. E.g., Airy’s equation <span class="m">y'' = xy</span> gives <span class="m">a_{n+2} = \frac{a_{n-1}}{(n + 2)(n + 1)}</span>. Near a <strong>regular singular point</strong>, the <strong>Frobenius method</strong> uses <span class="m">y = x^r\sum a_nx^n</span>, with <span class="m">r</span> a root of the indicial equation. That is how the Bessel functions (<span class="m">x^2y'' + xy' + (x^2 - \nu^2)y = 0</span>) and the Legendre polynomials (<span class="m">(1 - x^2)y'' - 2xy' + n(n + 1)y = 0</span>) arise; see Special Functions.</p>
+</section><section class="sub"><h3 class="st" id="equacoes-diferenciais-ordinarias-metodos-numericos-para-edos"><span class="n">26.8</span><span>Numerical methods for ODEs</span></h3>
+<p>For <span class="m">y' = f(t, y)</span>, step <span class="m">h</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Formula</th>
+<th>Global error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Explicit Euler</td>
+<td><span class="m">y_{n+1} = y_n + h\,f(t_n, y_n)</span></td>
+<td><span class="m">O(h)</span></td>
+</tr>
+<tr>
+<td>Implicit Euler</td>
+<td><span class="m">y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1})</span></td>
+<td><span class="m">O(h)</span>, stable for stiff problems</td>
+</tr>
+<tr>
+<td>Heun (improved Euler)</td>
+<td><span class="m">y_{n+1} = y_n + \frac h2\left[f(t_n, y_n) + f(t_{n+1}, y_n + hf(t_n, y_n))\right]</span></td>
+<td><span class="m">O(h^2)</span></td>
+</tr>
+<tr>
+<td>Classical Runge–Kutta (RK4)</td>
+<td><span class="m">k_1 = f(t_n, y_n)</span>, <span class="m">\ k_2 = f(t_n + \frac h2, y_n + \frac h2k_1)</span>, <span class="m">\ k_3 = f(t_n + \frac h2, y_n + \frac h2k_2)</span>, <span class="m">\ k_4 = f(t_n + h, y_n + hk_3)</span>; <span class="m">\ y_{n+1} = y_n + \frac h6(k_1 + 2k_2 + 2k_3 + k_4)</span></td>
+<td><span class="m">O(h^4)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In practice, adaptive-step methods are used (Runge–Kutta–Fehlberg, Dormand–Prince: MATLAB’s <code>ode45</code> and the default of SciPy’s <code>solve_ivp</code>) and, for <strong>stiff</strong> problems (very different time scales), implicit methods (BDF). For mechanics with energy conservation, <strong>symplectic</strong> integrators (Verlet, leapfrog).</p>
+</section>

@@ -1,0 +1,262 @@
+<div class="intro">
+<p>Numerical analysis creates and studies algorithms that produce approximate answers, with controlled error, for problems that have no closed-form solution or are too large to solve by hand: roots of equations, integrals, systems with millions of unknowns, differential equations. Its central concern is error: where it comes from, how it propagates and how to keep it small.</p>
+</div><section class="sub"><h3 class="st" id="analise-numerica-erros-e-aritmetica-de-ponto-flutuante"><span class="n">34.1</span><span>Errors and floating-point arithmetic</span></h3>
+<p><strong>Absolute</strong> error <span class="m">\abs{x - \tilde x}</span> and <strong>relative</strong> error <span class="m">\frac{\abs{x - \tilde x}}{\abs x}</span>. Sources: modeling, measured data, <strong>truncation</strong> (cutting off a series or an infinite process) and <strong>rounding</strong> (finite representation).</p>
+<p><strong>IEEE 754</strong> represents <span class="m">x = (-1)^s \cdot 1.f \cdot 2^{e - \text{bias}}</span> in binary:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Bits (sign / exponent / fraction)</th>
+<th>Machine epsilon</th>
+<th>Largest value</th>
+<th>Decimal digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>float32</code> (single precision)</td>
+<td>1 / 8 / 23</td>
+<td><span class="m">2^{-23} \approx 1.19 \times 10^{-7}</span></td>
+<td><span class="m">\approx 3.40 \times 10^{38}</span></td>
+<td><span class="m">\approx 7</span></td>
+</tr>
+<tr>
+<td><code>float64</code> (double)</td>
+<td>1 / 11 / 52</td>
+<td><span class="m">2^{-52} \approx 2.22 \times 10^{-16}</span></td>
+<td><span class="m">\approx 1.80 \times 10^{308}</span></td>
+<td><span class="m">\approx 15</span> a <span class="m">17</span></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Special values: <span class="m">\pm0</span>, <span class="m">\pm\infty</span>, NaN (“not a number”, different from itself) and subnormals (near zero).</li>
+<li>Integers are exact in <code>float64</code> up to <span class="m">2^{53} = 9\,007\,199\,254\,740\,992</span> (that’s why <code>Number.MAX_SAFE_INTEGER</code> in JavaScript is <span class="m">2^{53} - 1</span>); for money, use integers in cents or exact decimals.</li>
+<li><span class="m">0.1 + 0.2 = 0.300\,000\,000\,000\,000\,04</span> in <code>float64</code>: compare real numbers with a tolerance, never with <code>==</code>.</li>
+<li>Floating-point addition is not associative; the order of the terms changes the result. <strong>Kahan compensated summation</strong> reduces the accumulated error.</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Catastrophic cancellation</b></p>
+<p>Subtracting nearly equal numbers destroys significant digits. E.g., <span class="m">\sqrt{x + 1} - \sqrt x</span> for <span class="m">x = 10^{12}</span> loses almost everything; rewrite it as <span class="m">\frac{1}{\sqrt{x + 1} + \sqrt x}</span>. Likewise, <span class="m">1 - \cos x</span> for small <span class="m">x</span> should be computed as <span class="m">2\sen^2\frac x2</span>, and <span class="m">e^x - 1</span> with the function <code>expm1</code>.</p>
+</div>
+<p><strong>Conditioning</strong> is the sensitivity of the <strong>problem</strong> to the data (condition number); <strong>stability</strong> is that of the <strong>algorithm</strong> to rounding. A stable algorithm on an ill-conditioned problem still gives a bad result; the Wilkinson polynomial <span class="m">\prod_{k=1}^{20}(x - k)</span> has roots that change drastically with perturbations of <span class="m">10^{-10}</span> in one coefficient.</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-raizes-de-equacoes"><span class="n">34.2</span><span>Roots of equations <span class="m">f(x) = 0</span></span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Iteration</th>
+<th>Convergence</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bisection</td>
+<td>midpoint of the interval with a sign change</td>
+<td>linear (error <span class="m">\le \frac{b - a}{2^{n+1}}</span>)</td>
+<td>always converges; slow and safe</td>
+</tr>
+<tr>
+<td>False position</td>
+<td>intersection of the secant with the axis, keeping the sign change</td>
+<td>linear (superlinear in variants)</td>
+<td></td>
+</tr>
+<tr>
+<td>Fixed point</td>
+<td><span class="m">x_{n+1} = g(x_n)</span></td>
+<td>linear if <span class="m">\abs{g'(r)} &lt; 1</span></td>
+<td>converges if <span class="m">g</span> is a contraction</td>
+</tr>
+<tr>
+<td>Newton–Raphson</td>
+<td><span class="m">x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}</span></td>
+<td>quadratic (simple root)</td>
+<td>needs <span class="m">f'</span> and a good initial guess; linear at multiple roots</td>
+</tr>
+<tr>
+<td>Secant</td>
+<td><span class="m">x_{n+1} = x_n - f(x_n)\dfrac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}</span></td>
+<td>order <span class="m">\varphi \approx 1.618</span></td>
+<td>needs no derivative</td>
+</tr>
+<tr>
+<td>Brent</td>
+<td>combines bisection, secant and inverse quadratic interpolation</td>
+<td>robust and fast</td>
+<td>standard in libraries (<code>brentq</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Roots of polynomials: eigenvalues of the <strong>companion matrix</strong> (that’s what <code>numpy.roots</code> does). Nonlinear systems <span class="m">\mathbf F(\mathbf x) = \mathbf 0</span>: multidimensional Newton <span class="m">\mathbf x_{n+1} = \mathbf x_n - J(\mathbf x_n)^{-1}\mathbf F(\mathbf x_n)</span> (solving a linear system at each step, without inverting <span class="m">J</span>).</p>
+<pre><code class="language-python">def newton(f, df, x, tol=1e-12, maxit=50):
+for _ in range(maxit):
+dx = f(x) / df(x)
+x -= dx
+if abs(dx) &lt; tol * max(1.0, abs(x)):
+return x
+raise RuntimeError("did not converge")
+def bisection(f, a, b, tol=1e-12):
+fa = f(a)
+while b - a &gt; tol:
+m = (a + b) / 2
+if fa * f(m) &lt;= 0:
+b = m
+else:
+a, fa = m, f(m)
+return (a + b) / 2
+# root of x^3 - 2x - 5 (Newton’s historical example): 2.0945514815...
+print(newton(lambda x: x**3 - 2*x - 5, lambda x: 3*x**2 - 2, 2.0))
+</code></pre>
+</section><section class="sub"><h3 class="st" id="analise-numerica-interpolacao"><span class="n">34.3</span><span>Interpolation</span></h3>
+<p>Through <span class="m">n + 1</span> points <span class="m">(x_i, y_i)</span> with distinct abscissas passes a unique polynomial of degree <span class="m">\le n</span>.</p>
+<ul>
+<li><strong>Lagrange</strong>: <span class="m">p(x) = \sum_{i=0}^{n}y_i\,\ell_i(x)</span>, with <span class="m">\ell_i(x) = \prod_{j\ne i}\dfrac{x - x_j}{x_i - x_j}</span>.</li>
+<li><strong>Newton</strong> (divided differences): <span class="m">p(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \cdots</span>, with <span class="m">f[x_i, \dots, x_{i+k}] = \frac{f[x_{i+1}, \dots, x_{i+k}] - f[x_i, \dots, x_{i+k-1}]}{x_{i+k} - x_i}</span>. Adding a point only adds one term.</li>
+<li><strong>Error</strong>: <span class="m">f(x) - p(x) = \dfrac{f^{(n+1)}(\xi)}{(n + 1)!}\prod_{i=0}^{n}(x - x_i)</span>.</li>
+</ul>
+<div class="bx bx-alerta"><p class="bx-t"><b>Runge phenomenon</b></p>
+<p>Interpolating <span class="m">\frac{1}{1 + 25x^2}</span> at equally spaced points of <span class="m">[-1, 1]</span> with high degree produces huge oscillations at the edges. Solutions: use the <strong>Chebyshev nodes</strong> <span class="m">x_k = \cos\frac{(2k + 1)\pi}{2(n + 1)}</span> or interpolate piecewise.</p>
+</div>
+<p><strong>Cubic splines</strong>: piecewise cubic polynomials with continuous first and second derivatives at the nodes (natural: <span class="m">s'' = 0</span> at the ends). They are the draftsman’s “flexible ruler” and the basis of Bézier curves and B-splines in design and typefaces.</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-derivacao-numerica"><span class="n">34.4</span><span>Numerical differentiation</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Truncation error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forward: <span class="m">\dfrac{f(x + h) - f(x)}{h}</span></td>
+<td><span class="m">O(h)</span></td>
+</tr>
+<tr>
+<td>Central: <span class="m">\dfrac{f(x + h) - f(x - h)}{2h}</span></td>
+<td><span class="m">O(h^2)</span></td>
+</tr>
+<tr>
+<td>Second derivative: <span class="m">\dfrac{f(x + h) - 2f(x) + f(x - h)}{h^2}</span></td>
+<td><span class="m">O(h^2)</span></td>
+</tr>
+<tr>
+<td>Five points: <span class="m">\dfrac{-f(x + 2h) + 8f(x + h) - 8f(x - h) + f(x - 2h)}{12h}</span></td>
+<td><span class="m">O(h^4)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Decreasing <span class="m">h</span> reduces truncation but increases rounding: in <code>float64</code>, the best <span class="m">h</span> is about <span class="m">\sqrt\varepsilon \approx 10^{-8}</span> (forward) or <span class="m">\varepsilon^{1/3} \approx 10^{-5}</span> (central). <strong>Richardson extrapolation</strong> combines steps <span class="m">h</span> and <span class="m">h/2</span> to cancel the dominant term of the error. <strong>Automatic differentiation</strong> (the chain rule applied to code) gives derivatives that are exact up to rounding, and is the engine of neural network training (<em>backpropagation</em>).</p>
+</section><section class="sub"><h3 class="st" id="analise-numerica-integracao-numerica-quadratura"><span class="n">34.5</span><span>Numerical integration (quadrature)</span></h3>
+<p>With <span class="m">n</span> subintervals of width <span class="m">h = \frac{b - a}{n}</span> and <span class="m">f_i = f(a + ih)</span>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Formula</th>
+<th>Error</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Midpoint</td>
+<td><span class="m">h\sum f\!\left(a + (i - \tfrac12)h\right)</span></td>
+<td><span class="m">\frac{(b - a)h^2}{24}f''(\xi)</span></td>
+</tr>
+<tr>
+<td>Trapezoidal</td>
+<td><span class="m">\frac h2\left[f_0 + 2f_1 + 2f_2 + \cdots + 2f_{n-1} + f_n\right]</span></td>
+<td><span class="m">-\frac{(b - a)h^2}{12}f''(\xi)</span></td>
+</tr>
+<tr>
+<td>Simpson’s 1/3 (<span class="m">n</span> even)</td>
+<td><span class="m">\frac h3\left[f_0 + 4f_1 + 2f_2 + 4f_3 + \cdots + 4f_{n-1} + f_n\right]</span></td>
+<td><span class="m">-\frac{(b - a)h^4}{180}f^{(4)}(\xi)</span></td>
+</tr>
+<tr>
+<td>Simpson’s 3/8 (every 3 subintervals)</td>
+<td><span class="m">\frac{3h}{8}\left[f_0 + 3f_1 + 3f_2 + f_3\right]</span></td>
+<td><span class="m">O(h^4)</span></td>
+</tr>
+<tr>
+<td>Gauss–Legendre, 2 points on <span class="m">[-1, 1]</span></td>
+<td><span class="m">f\!\left(-\tfrac{1}{\sqrt3}\right) + f\!\left(\tfrac{1}{\sqrt3}\right)</span></td>
+<td>exact up to degree 3</td>
+</tr>
+<tr>
+<td>Gauss–Legendre, 3 points</td>
+<td><span class="m">\frac59f\!\left(-\sqrt{\tfrac35}\right) + \frac89f(0) + \frac59f\!\left(\sqrt{\tfrac35}\right)</span></td>
+<td>exact up to degree 5</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Gaussian quadrature with <span class="m">n</span> points is exact for polynomials of degree up to <span class="m">2n - 1</span> (the maximum possible). Change the interval with <span class="m">x = \frac{a + b}{2} + \frac{b - a}{2}t</span>.</li>
+<li><strong>Romberg</strong>: trapezoidal rule with successive Richardson. <strong>Adaptive</strong>: refines only where the integrand varies a lot.</li>
+<li><strong>Monte Carlo</strong>: average of <span class="m">f</span> at random points, with error <span class="m">\sim\sigma/\sqrt N</span> <strong>independent of the dimension</strong>; it is the method for integrals in many dimensions (finance, statistical physics, image rendering). Quasi-Monte Carlo (low-discrepancy sequences, such as Sobol) converges faster.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-numerica-sistemas-lineares"><span class="n">34.6</span><span>Linear systems</span></h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Type</th>
+<th>Cost (dense <span class="m">n \times n</span> matrix)</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gaussian elimination with partial pivoting (LU)</td>
+<td>direct</td>
+<td><span class="m">\approx\frac23n^3</span></td>
+<td>general systems of moderate size</td>
+</tr>
+<tr>
+<td>Cholesky</td>
+<td>direct</td>
+<td><span class="m">\approx\frac13n^3</span></td>
+<td>symmetric positive definite</td>
+</tr>
+<tr>
+<td>QR</td>
+<td>direct</td>
+<td><span class="m">\approx\frac43n^3</span></td>
+<td>least squares</td>
+</tr>
+<tr>
+<td>Jacobi, Gauss–Seidel, SOR</td>
+<td>iterative</td>
+<td><span class="m">O(n^2)</span> per iteration (less if sparse)</td>
+<td>large and sparse, diagonally dominant</td>
+</tr>
+<tr>
+<td>Conjugate gradient</td>
+<td>iterative (Krylov)</td>
+<td><span class="m">O(\text{nonzero})</span> per iteration</td>
+<td>large symmetric positive definite</td>
+</tr>
+<tr>
+<td>GMRES, BiCGSTAB</td>
+<td>iterative (Krylov)</td>
+<td>same</td>
+<td>large non-symmetric</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Partial pivoting</strong> (swapping to use the largest pivot in the column) is indispensable for stability.</li>
+<li>Never compute <span class="m">A^{-1}</span> to solve <span class="m">A\mathbf x = \mathbf b</span>: factoring and solving is cheaper and more accurate.</li>
+<li>Jacobi: <span class="m">x_i^{(k+1)} = \frac{1}{a_{ii}}\left(b_i - \sum_{j\ne i}a_{ij}x_j^{(k)}\right)</span>; Gauss–Seidel uses the new values as soon as they are available. They converge if <span class="m">A</span> is <strong>strictly diagonally dominant</strong>.</li>
+<li><strong>Preconditioning</strong> (solving <span class="m">M^{-1}A\mathbf x = M^{-1}\mathbf b</span> with an easily inverted <span class="m">M \approx A</span>) speeds up iterative methods.</li>
+</ul>
+</section><section class="sub"><h3 class="st" id="analise-numerica-autovalores-numericos"><span class="n">34.7</span><span>Numerical eigenvalues</span></h3>
+<ul>
+<li><strong>Power method</strong>: <span class="m">\mathbf x_{k+1} = \frac{A\mathbf x_k}{\norm{A\mathbf x_k}}</span> converges to the eigenvector of the dominant eigenvalue, at the rate <span class="m">\abs{\lambda_2/\lambda_1}</span>; the <strong>Rayleigh quotient</strong> <span class="m">\frac{\mathbf x^TA\mathbf x}{\mathbf x^T\mathbf x}</span> estimates the eigenvalue. It is the original PageRank algorithm.</li>
+<li><strong>Shifted inverse power</strong>: applying the power method to <span class="m">(A - \mu I)^{-1}</span> finds the eigenvalue closest to <span class="m">\mu</span>.</li>
+<li><strong>QR algorithm</strong> (Francis, 1961): <span class="m">A_k = Q_kR_k</span>, <span class="m">A_{k+1} = R_kQ_k</span>, with prior reduction to Hessenberg form and shifts; it is the standard method for dense matrices (LAPACK).</li>
+<li><strong>Lanczos and Arnoldi</strong>: a few eigenvalues of huge sparse matrices.</li>
+</ul>
+<p>Reference libraries: BLAS and LAPACK (linear algebra), FFTW (Fourier), and their wrappers in NumPy/SciPy, MATLAB, Julia and R. For numerical ODEs, see the chapter on differential equations.</p>
+</section>
