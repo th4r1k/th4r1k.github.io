@@ -10,6 +10,7 @@ import hashlib, json, re, shutil, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(RAIZ / 'biblioteca/ferramentas'))
 import idiomas as I
+from compendio import compendio
 SITE = 'https://th4r1k.github.io'
 
 
@@ -50,4 +51,4 @@ def app(lingua, nome):
 
 if __name__ == '__main__':
     for f in sorted((RAIZ / 'idiomas').glob('*/*.json')):
-        if len(sys.argv) < 2 or f.stem in sys.argv[1:]: app(f.parent.name, f.stem)
+        if len(sys.argv) < 2 or f.stem in sys.argv[1:]: (compendio if (RAIZ / f.stem / 'livro').is_dir() else app)(f.parent.name, f.stem)   # os compêndios têm muitos arquivos

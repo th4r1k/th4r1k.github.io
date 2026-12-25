@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'matematica-1';
 const ARQUIVOS = {
- "index.html": "e8d86b538ba3",
+ "index.html": "71d84509bdf4",
  "manifest.webmanifest": "9bdeffa35596",
  "css/aparelho.css": "5d7de27d2808",
  "css/app.css": "32a140ef9ee2",
@@ -26,7 +26,7 @@ const ARQUIVOS = {
  "js/base.js": "3137df507cbd",
  "js/calcular.js": "587665b6dc83",
  "js/figura.js": "b0a28a96e203",
- "js/hoje.js": "1b35b55a4d5f",
+ "js/hoje.js": "b5d67b9bc38d",
  "js/lab-acaso.js": "26d9acb2472e",
  "js/lab-calculo.js": "c3e2df0e82d1",
  "js/lab-estruturas.js": "3bcebf3d88d0",

@@ -18,6 +18,7 @@ TELAS.hoje = (r, t) => {
     ${sec ? `<section class="bloco campo c-k"><h2>Continuar lendo</h2><p>${esc(semTex(nomeSec(sec)))}</p><a class="bt f" href="#${esc(o.h)}">Abrir o livro</a></section>` : `<section class="bloco campo c-k"><h2>O livro</h2><p>${CAPS.length} capítulos, da lógica aos problemas em aberto. Cada um abre com o essencial em poucas linhas.</p><a class="bt f" href="#livro">Ver os capítulos</a></section>`}
     <section class="bloco campo c-r"><h2>${lb.nome}</h2><p>${lb.d}</p><a class="bt f" href="#lab-${lb.id}">Abrir o laboratório</a></section></div>`));
   if (ch.due.length) t.append(el(`<div class="faixa dentro"><a class="bt g" href="#cartoes">Rever ${plural(ch.due.length, 'cartão', 'cartões')}</a></div>`));
+  t.append(el(`<p class="dentro nota" style="text-align:center"><a class="lk" href="/en/matematica/" lang="en" hreflang="en" data-lingua>English</a></p>`));
   if (window.convite) convite(t); /* só na versão instalável: aparelho.js */
   t.addEventListener('click', toque); function toque(e) { const b = e.target.closest('.niv [data-f]'); if (!b) return; estado.poe('faixa', +b.dataset.f); $$('.niv [data-f]', t).forEach(z => z.setAttribute('aria-pressed', z === b)); } return () => { p.fim(); t.removeEventListener('click', toque); };
 };
@@ -49,6 +50,7 @@ function abreAjustes() {
     <h3>Áreas na série do dia</h3><div class="areas">${AREAS.map(a => `<label class="ch"><input type="checkbox" data-ar="${a.id}"${fora.has(a.id) ? '' : ' checked'}>${a.n}</label>`).join('')}</div>
     <h3>Tamanho do texto do livro</h3><div class="seg" role="group" aria-label="Tamanho do texto">${ZOOMS.map(([k, n]) => `<button type="button" data-zm="${k}" aria-pressed="${Z === k}">${n}</button>`).join('')}</div>
     ${window.ajustesAparelho ? ajustesAparelho() : `<h3>Onde fica salvo</h3><p class="nota">${nuvem.onde === 'conta' ? 'Na sua conta do Claude. O progresso aparece em qualquer aparelho em que você abrir esta página.' : 'Neste aparelho. Para levar a outro, copie o código aqui e cole lá.'}</p><p style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="bt" data-cp>Copiar código</button><button type="button" class="bt" data-rs>Usar um código</button></p>`}<div class="rst" hidden><textarea class="txt" rows="3" id="aj-cod" aria-label="Código de progresso" placeholder="Cole o código"></textarea><p style="margin-top:8px"><button type="button" class="bt f" data-ok>Juntar ao meu progresso</button></p></div>
+    <h3>Idioma</h3><p><a class="lk" href="/en/matematica/" lang="en" hreflang="en" data-lingua>English</a></p>
     <p style="margin-top:22px"><button type="button" class="lk" data-zr style="color:var(--errado)">Apagar todo o progresso</button></p>`);
   let zr = 0; c.onchange = e => { const i = e.target.closest('[data-ar]'); if (!i) return; const l = $$('[data-ar]', c).filter(z => !z.checked).map(z => z.dataset.ar); if (l.length === AREAS.length) { i.checked = true; avisa('Deixe pelo menos uma área.'); return; } estado.poe('fora', l); estado.poe('serie', null); };
   c.onclick = e => {
@@ -58,6 +60,8 @@ function abreAjustes() {
     const b = e.target.closest('[data-zr]'); if (b) { if (!zr) { zr = 1; b.textContent = 'Toque de novo para apagar. Não dá para desfazer.'; return; } const n = Date.now(); DOCS.forEach(d => { for (const k in banco[d]) banco[d][k] = [d === 'dias' ? [0, 0] : null, n]; nuvem.muda(d); }); poeZoom(); fechaFolha(); mostra(); avisa('Progresso apagado.'); }
   };
 }
+/* a outra língua abre na mesma tela */
+document.addEventListener('click', e => { const a = e.target.closest('[data-lingua]'); if (a) a.href = a.getAttribute('href').split('#')[0] + location.hash; }, true);
 $('#b-ajustes').onclick = abreAjustes; $('#b-busca').onclick = () => { voltando = false; vai('busca'); };
 
 /* ---------- partida ----------
