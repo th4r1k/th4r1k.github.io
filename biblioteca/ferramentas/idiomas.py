@@ -8,6 +8,7 @@ deixa de casar, a montagem avisa e a página traduzida mostra o português daque
 As frases que se repetem em todo livro ficam em idiomas/<língua>/_comum.json. Tradução “=” repete o original.
 Os nomes, a busca e as frases da biblioteca ficam em idiomas/<língua>.json."""
 import json, re, sys
+import sys; sys.setrecursionlimit(20000)   # livros com blocos muito aninhados
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent; BIB = AQUI.parent
