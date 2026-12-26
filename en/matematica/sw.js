@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-matematica-1';
 const ARQUIVOS = {
- "index.html": "5f0e36dae0f7",
+ "index.html": "711514996185",
  "manifest.webmanifest": "8b2c99550278",
  "/matematica/css/aparelho.css": "496e60dc4e0a",
  "/matematica/css/app.css": "32a140ef9ee2",

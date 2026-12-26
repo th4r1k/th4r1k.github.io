@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-quimica-1';
 const ARQUIVOS = {
- "index.html": "a241074ff34a",
+ "index.html": "a34ef4c56ce6",
  "manifest.webmanifest": "91c3a93305c1",
  "/quimica/css/aparelho.css": "3f47f59ab48f",
  "/quimica/css/app.css": "b0ea60a03b15",

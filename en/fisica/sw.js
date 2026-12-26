@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-fisica-1';
 const ARQUIVOS = {
- "index.html": "3c0d0a444a11",
+ "index.html": "556fe1a997a7",
  "manifest.webmanifest": "bb12c8ff6e1e",
  "/fisica/css/aparelho.css": "2e5c9f767216",
  "/fisica/css/app.css": "33bc80c79c01",
