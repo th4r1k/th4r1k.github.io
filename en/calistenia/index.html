@@ -189,6 +189,14 @@ dialog{border:0;border-top:8px solid var(--cano);padding:0;background:var(--bg);
 html{overscroll-behavior-y:contain}
 .guardado{background:var(--tin);padding:16px;margin:20px 0 0}.w .guardado h2{margin:0 0 6px;font:700 17.5px/1.3 var(--tx1);letter-spacing:0}.guardado p{margin:0;line-height:1.45}.guardado p+p{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;margin-top:12px}.guardado.alerta{box-shadow:inset 0 0 0 3px var(--tijolo)}
 .arq{position:relative;cursor:pointer}.arq input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.arq:has(:focus-visible){outline:3px solid var(--lnk);outline-offset:2px}.erro{font-weight:700}.erro:empty{display:none}
+/* a ilha deste app, na página principal: o barco na barra de cima e os botões no fim de Hoje */
+#barco{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:52px;min-height:42px;margin:-3px -4px -3px -9px;color:#fff;text-decoration:none;white-space:nowrap}:is(#barco,#ilhas)[hidden]{display:none!important}@media(display-mode:standalone){#barco{display:none!important}}
+#barco::after{content:"";position:absolute;right:-1px;top:50%;height:24px;margin-top:-12px;border-right:1px solid;opacity:.3}#barco b{display:none;font-weight:600;font-size:16px}
+#barco svg,#ilhas svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}#barco svg{width:36px;height:26px}:is(#barco,#ilhas) .v{fill:currentColor;stroke:none}
+#ilhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:26px 0 4px}#ilhas svg{width:30px;height:30px}#ilhas small{display:block;font-size:14px;font-weight:400}
+#ilhas a{display:flex;align-items:center;gap:10px;min-height:76px;padding:10px 14px;box-shadow:inset 0 0 0 2px;color:var(--ink);font-weight:700;font-size:17px;line-height:1.2;text-decoration:none}
+#ilhas a+a{justify-content:space-between;background:#efb11d;color:#171410;box-shadow:none}#ilhas a+a svg{width:12px;height:28px}@media(max-width:389px){#ilhas a{gap:8px;padding-inline:12px;font-size:16px}}
+@media(min-width:760px) and (max-width:899px),(min-width:1080px){#barco{width:auto;margin-right:0;padding:0 14px 0 9px}#barco b{display:block}}@media(max-width:339px){.marca{font-size:14.5px}}@media(min-width:900px) and (max-width:999px){.marca{font-size:16.5px}}
 .js #semjs{display:none}#semjs{background:var(--ink);color:var(--bg);padding:22px 0 18px;margin-top:8px}#semjs h1{margin:0 0 10px;font-size:26px}#semjs p{max-width:60ch}#semjs li{margin-block:8px}#semjs .velho{display:none}.antigo #semjs .velho{display:list-item}
 html:not(.js) #topo::after{display:block!important}
 html:not(.js) #v-guia,html:not(.js) .cap{display:block!important}
@@ -196,7 +204,8 @@ html:not(.js) :is(#tela,.abas-pe,.abas-topo,.pend,.busca,.volta,.vizinhos,.peso,
 html:not(.js) :has(>[data-fig],>[data-viva]){display:block!important}
 </style></head>
 <body data-tela="hoje">
-<header id="topo"><a class="marca" href="#hoje">Calisthenics from scratch</a><nav class="abas-topo" data-abas aria-label="Sections"></nav></header>
+<header id="topo"><a id="barco" href="/en/#calistenia" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg><b>Island</b></a><a class="marca" href="#hoje">Calisthenics from scratch</a><nav class="abas-topo" data-abas aria-label="Sections"></nav></header>
+<nav id="ilhas" aria-label="Islands" hidden><a href="/en/#calistenia"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></svg>Back to the island</a><a href="/en/#matematica"><span><small>Next island</small>Mathematics</span><svg viewBox="0 0 10 24" aria-hidden="true"><path d="m2 5 5.2 7L2 19"/></svg></a></nav>
 <section id="semjs"><div class="w"><h1>Turn on JavaScript to train</h1><p>The guided workout, the figures and the saved workouts need it.</p><ul class="li"><li class="velho">If you're already on Chrome, update the app and open it again.</li></ul><p>The written guide works here and begins just below.</p></div></section>
 <main>
 <div id="tela"></div>
@@ -1482,6 +1491,10 @@ function cartaoInstala(){
   return `<section class="guardado"><h2>${p[0]}</h2><p>${p[1]}</p><p><button class="bt vazado" data-a="entendi">Got it</button></p></section>`;
 }
 const avisoSafari=()=>ehIOS&&!noApp()?' On iPhone, open it from the Home Screen icon: in the browser, your workouts may be erased when you go 7 days without opening the site.':'';
+/* ---- a ilha deste app, na página principal ---- */
+const ILHAS=$('#ilhas');
+/* se a página das ilhas ficou aberta antes desta, volta para ela como estava, sem carregar de novo */
+document.addEventListener('click',ev=>{const a=ev.target.closest('#barco,#ilhas a');if(!a||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;try{const n=navigation,v=n.entries().slice(0,n.currentEntry.index).reverse().find(x=>x.url===a.href);if(v){ev.preventDefault();n.traverseTo(v.key)}}catch{}});
 /* guarda o app para abrir sem internet */
 if('serviceWorker'in navigator&&naWeb)navigator.serviceWorker.register('sw.js').catch(()=>{});
 function blocoDados(n){
@@ -1928,11 +1941,11 @@ const rolagem=new Map();let agora=null,clicou=false;
 function mostra(nova){
   const [t,a,sub]=rota(),chave=location.hash||'#hoje';
   const app=$('#tela'),guia=$('#v-guia');paraVivas(app);paraVivas(guia);
-  document.body.dataset.tela=t;
+  document.body.dataset.tela=t;$('#barco').hidden=!naWeb||noApp()||t in ABA||t==='guia'&&!!a;
   if(t==='guia'){
     app.hidden=true;app.innerHTML='';guia.hidden=false;const cap=a?$('#cap-'+a):null;
     $('#guia-casa').hidden=!!cap;for(const c of $$('.cap'))c.hidden=c!==cap;if(cap){prepara(cap);contaPeso()}
-  }else{guia.hidden=true;app.hidden=false;app.innerHTML=TELAS[t](a);prepara(app)}
+  }else{guia.hidden=true;app.hidden=false;app.innerHTML=TELAS[t](a);prepara(app);if(t==='hoje'&&naWeb&&!noApp()){ILHAS.hidden=false;$('.pe-hoje').after(ILHAS)}}
   const n=ABA[t]||t;for(const l of $$('[data-aba]'))l.dataset.aba===n?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current');
   if(nova){
     const y=clicou?0:rolagem.get(chave)||0;clicou=false;
