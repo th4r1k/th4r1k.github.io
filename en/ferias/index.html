@@ -263,8 +263,10 @@ input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 .tel a{color:inherit;text-decoration-thickness:2px;text-underline-offset:5px}
 .idioma{text-align:center;max-width:none}.idioma a{display:inline-block;padding:10px 14px}
 
-/* a ilha deste app, na página principal: no celular o barco fica ao lado do título de cada aba; no computador, na barra de cima */
-.cabo{display:flex;gap:12px}.cabo>:is(div,h1){flex:1;min-width:0}
+/* a ilha deste app, na página principal: no celular o barco fica no canto de cima de cada aba (em Hoje, logo acima da engrenagem); no computador, na barra de cima */
+.cabo{display:flex;gap:12px}.cabo>:first-child{flex:1;min-width:0}.botoes{flex:none;display:grid;gap:8px}
+/* os botões passam um pouco da altura do título, para o cartão de baixo não descer tanto */
+@media(max-width:899px){html:not(.inst) .cabo>:is(.botoes,.barco){position:relative;z-index:1;align-self:flex-start;margin-block:-14px}html:not(.inst) .cabo>.barco{margin-bottom:-1px}}
 .barco{flex:none;color:var(--ink);text-decoration:none;white-space:nowrap}.barco svg,#ilhas svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}:is(.barco,#ilhas) .v{fill:currentColor;stroke:none}.barco.icone svg{width:35px;height:25px;fill:none}
 :is(.f-b,.f-v) .barco.icone{background:#fff;color:#14204a}@media(max-width:899px){html:not(.inst) #v-brincar h1{font-size:clamp(26px,7.8vw,52px)}}
 #ilhas{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin-inline:auto}#ilhas svg{width:30px;height:30px}#ilhas small{display:block;font:400 15px/1.3 var(--t)}
@@ -292,8 +294,8 @@ input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
       <div class="acoes" style="margin-top:12px"><button type="button" class="bt dois" id="bt-endereco">Copy the address</button></div></div>
   </div></div>
   <div class="band eva f-y">
-    <div class="cabo"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><div><h1 id="h-dia">Holidays at two and&nbsp;a&nbsp;half</h1><p id="h-sub">Two activities a day, a routine and two plans without a fight: pacifier and potty.</p></div>
-      <button type="button" class="icone abre-ajustes" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L1.4 13.700V10.300l2.6-.5.8-1.900L3.300 5.700l2.400-2.400 2.200 1.500 1.900-.8ZM12 8.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600Z"/></svg></button></div>
+    <div class="cabo"><div><h1 id="h-dia">Holidays at two and&nbsp;a&nbsp;half</h1><p id="h-sub">Two activities a day, a routine and two plans without a fight: pacifier and potty.</p></div>
+      <div class="botoes"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><button type="button" class="icone abre-ajustes" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L1.4 13.700V10.300l2.6-.5.8-1.900L3.300 5.700l2.400-2.400 2.200 1.500 1.900-.8ZM12 8.200a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600Z"/></svg></button></div></div>
     <div class="dia" id="dia" data-l="alto"></div>
     <div class="momento" id="momento"></div>
   </div>
@@ -309,7 +311,7 @@ input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 
 <!-- BRINCAR -->
 <section id="v-brincar" hidden>
-  <div class="band eva f-b"><div class="cabo"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><h1>84 activities with what you already have at home</h1></div>
+  <div class="band eva f-b"><div class="cabo"><h1>84 activities with what you already have at home</h1><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a></div>
     <label class="busca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="7"/><path d="M16 16l5.500 5.500"/></svg><span class="so">Search for an activity or a material</span><input type="search" id="busca" placeholder="Search: box, water, sock" autocomplete="off"></label>
     <div class="chips" id="chips-fil" role="group" aria-label="Situation"></div>
     <div class="chips" id="chips-area" role="group" aria-label="Field of experience"></div>
@@ -319,13 +321,13 @@ input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 
 <!-- PLANO -->
 <section id="v-plano" hidden>
-  <div class="band eva f-s"><div class="cabo"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><h1>Holiday plan</h1></div><p id="p-sub"></p><div class="barra" id="p-barra"><i style="width:0"></i></div><p id="p-conta"></p><div class="acoes"><button type="button" class="bt dois abre-ajustes">Change dates</button></div></div>
+  <div class="band eva f-s"><div class="cabo"><h1>Holiday plan</h1><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a></div><p id="p-sub"></p><div class="barra" id="p-barra"><i style="width:0"></i></div><p id="p-conta"></p><div class="acoes"><button type="button" class="bt dois abre-ajustes">Change dates</button></div></div>
   <div class="band" style="padding-top:8px"><p>Tap an activity to see how it works or to swap it for another. Did the plan fall apart? Carry on from the day you are on.</p><div id="semanas"></div></div>
 </section>
 
 <!-- GUIA -->
 <section id="v-guia" hidden>
-  <div id="g-capas"><div class="band eva f-y"><div class="cabo"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><h1>Guide</h1></div><p>What is behind the activities, and what helps on the days when nothing works.</p></div><div class="band" style="padding-top:8px"><nav class="capas" id="capas" aria-label="Chapters"></nav></div></div>
+  <div id="g-capas"><div class="band eva f-y"><div class="cabo"><h1>Guide</h1><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a></div><p>What is behind the activities, and what helps on the days when nothing works.</p></div><div class="band" style="padding-top:8px"><nav class="capas" id="capas" aria-label="Chapters"></nav></div></div>
   <div id="g-cap" hidden><div class="band eva f-b" id="g-faixa"><a class="volta" href="#guia">‹ All chapters</a><div class="tit"><h1 id="g-tit"></h1><span id="g-ic"></span></div></div>
   <div class="band">
 <article class="cap" hidden id="g-rotina" data-n="Routine and how to play" data-r="A predictable day, few toys, screens in measure" data-i="relogio" data-c="b">
@@ -749,7 +751,7 @@ input::-webkit-date-and-time-value{text-align:left;min-height:1.4em}
 
 <!-- DIÁRIO -->
 <section id="v-diario" hidden>
-  <div class="band eva f-v"><div class="cabo"><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a><h1>Holiday diary</h1></div><p id="d-conta"></p><div class="barra" id="d-barra" style="background:rgba(255,255,255,.28)"><i style="width:0;background:#ffcf24"></i></div></div>
+  <div class="band eva f-v"><div class="cabo"><h1>Holiday diary</h1><a class="barco icone" href="/en/#ferias" aria-label="Back to the island"><svg viewBox="0 0 33 24" aria-hidden="true"><path d="M7 5 1.8 12 7 19"/><g transform="translate(9 0)"><path class="v" d="M12 1.7 7.5 11.3l4.5 1.5zM1.1 9.1l4.2 8h13.4l4.2-8L12 13.9z"/><path class="v" d="M12 1.7v11.1l4.5-1.5z" opacity=".5"/><path d="M.9 20.6c1.85 0 1.85-1.3 3.7-1.3s1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3 1.85-1.3 3.7-1.3 1.85 1.3 3.7 1.3"/></g></svg></a></div><p id="d-conta"></p><div class="barra" id="d-barra" style="background:rgba(255,255,255,.28)"><i style="width:0;background:#ffcf24"></i></div></div>
   <div class="band sec" style="padding-top:12px"><h2>Sticker album</h2><div class="album" id="album"></div></div>
   <div class="band sec"><h2>Latest activities</h2><div id="ultimas"></div></div>
   <div class="band sec"><h2>What showed up most</h2><div id="equilibrio"></div></div>
