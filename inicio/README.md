@@ -52,3 +52,21 @@ Para uma ilha nova, crie `fonte/arte/nome.py` com uma função `faz()` como as o
 Cada app também é um livro na pilha do farol (`LIVROS`, em `fonte/arte/farol.py`). Livro novo pede luz nova para o farol, o de português (`farol`) e o de inglês (`farol_en`), e `python3 fonte/web/capa.py` refaz a imagem de compartilhar. A biblioteca lê os títulos e as cores da prateleira em `biblioteca/acervo.json`. A biologia usa `fonte/arte/pranchas.json`, que `fonte/arte/pranchas.py` recorta das pranchas do app (`biologia/img/pr/`).
 
 `fonte/arte/estrelas.py` e `fonte/arte/letras.py` geram o céu e as fontes. `fonte/nuvem/nuvem.c` desenha as nuvens.
+
+## Ícones dos apps
+
+O desenho que fica na tela do celular depois de instalar também é papel recortado por código, em `fonte/arte/icones/`, e iluminado no Blender como as ilhas:
+
+```
+cd inicio/fonte/arte/icones
+pip install imagequant               # além do que as ilhas pedem
+python gera.py quimica rascunho      # prova pequena, sai em /tmp/icones
+python gera.py quimica               # todos os tamanhos, direto na pasta do app, uns 4 minutos
+python aberturas.py quimica          # telas que o iPhone mostra enquanto o app abre
+```
+
+- `desenhos.py` tem uma função por app; `base.py` cuida do papel, da luz e da câmera. O contorno do buraco negro da física é calculado por `buraco.py`, com a luz dobrada pela gravidade, e fica em `buraco.json`.
+- `icone-180.png` é o do iPhone, que arredonda os cantos sozinho. `icone-192.png` e `icone-512.png` já vêm com os cantos. O `icone-mascara` é o que o Android recorta em círculo ou em outra forma, por isso tem mais folga em volta.
+- Férias e Poker moram em outros repositórios. Deixe os dois ao lado deste (`../ferias` e `../poker`) e o `gera.py` guarda os ícones lá.
+- O Android só troca o ícone de quem já instalou quando o endereço da imagem muda. A cada desenho novo, aumente o `?v=2` no `index.html` e no `manifest.webmanifest` do app; no xadrez, em `fonte/tools/monta_pwa.py`; na página inicial, em `fonte/web/pagina.html`; na biblioteca, em `ferramentas/pagina.html` e `ferramentas/monta.py`.
+- No iPhone o ícone fica como estava no dia da instalação. Para ver o novo é preciso adicionar o app de novo.

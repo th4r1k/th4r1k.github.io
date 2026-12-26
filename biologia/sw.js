@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'biologia-1';
 const ARQUIVOS = {
- "index.html": "a8190f8650de",
- "manifest.webmanifest": "bb9453765ba4",
+ "index.html": "2975acddab45",
+ "manifest.webmanifest": "fbe397c53926",
  "css/aparelho.css": "5ac953dcd513",
  "css/app.css": "119700968306",
  "dados/busca.json": "a3909ad7e808",
@@ -25,10 +25,10 @@ const ARQUIVOS = {
  "fontes/ave-i.woff2": "e101c232af64",
  "fontes/ave.woff2": "820155e45c76",
  "fontes/avs.woff2": "23166bf0013b",
- "icones/icone-180.png": "d0080c7d2cef",
- "icones/icone-192.png": "3db3614419ad",
- "icones/icone-512.png": "d78c73bb9cef",
- "icones/icone-mascara-512.png": "9850bdb1197a",
+ "icones/icone-180.png": "0a9bcbfcebee",
+ "icones/icone-192.png": "541bcd31907d",
+ "icones/icone-512.png": "3720e079e8d4",
+ "icones/icone-mascara-512.png": "794ff0baa63a",
  "img/borda.webp": "264dc31ab8ca",
  "img/en/lab-altitude.webp": "2b550cba2d3e",
  "img/en/lab-amostra.webp": "3340d7574f81",

@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'japones-1';
 const ARQUIVOS = {
- "index.html": "9b4292a650e0",
- "manifest.webmanifest": "ff1fad530b5c",
+ "index.html": "7bbd34cc935e",
+ "manifest.webmanifest": "b00b56818daf",
  "conteudo/c.html": "55c6b4d6bca4",
  "conteudo/e.html": "d3c5ea33e733",
  "conteudo/f.html": "82d1feb2f418",
@@ -42,10 +42,10 @@ const ARQUIVOS = {
  "fontes/zen-500.woff2": "4f93d62124ff",
  "fontes/zen-700.woff2": "08e51ad4ccbb",
  "fontes/zen-900.woff2": "07e13f31707e",
- "icones/icone-180.png": "ce621f8a3249",
- "icones/icone-192.png": "2ea94302a3fd",
- "icones/icone-512.png": "b40f52dc6399",
- "icones/icone-mascara-512.png": "d2ee8dd8ce44",
+ "icones/icone-180.png": "69fe9379843f",
+ "icones/icone-192.png": "399d18796ebe",
+ "icones/icone-512.png": "1d02648e20ba",
+ "icones/icone-mascara-512.png": "f9c3d4ef5766",
  "js/antes.js": "4f935b3d958d",
  "js/aparelho.js": "177a4d5b207c",
  "js/dicionario.js": "2b1ccc4c329c",

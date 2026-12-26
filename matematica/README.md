@@ -32,7 +32,7 @@ Não há dependências nem etapa de compilação. Para testar, rode `python3 -m 
 | `livro/` | os 42 capítulos, um arquivo por capítulo |
 | `dados/busca.json` | texto usado na busca |
 | `katex/`, `fontes/` | fórmulas e letras, dentro do app |
-| `icones/`, `abertura/` | ícones e telas de abertura do iPhone |
+| `icones/`, `abertura/` | ícones e telas de abertura do iPhone, desenhados em [`inicio/fonte/arte/icones/`](../inicio/fonte/arte/icones/) |
 
 Depois de mudar qualquer arquivo, e antes do commit, rode:
 

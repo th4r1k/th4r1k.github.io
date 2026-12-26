@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'matematica-1';
 const ARQUIVOS = {
- "index.html": "71d84509bdf4",
- "manifest.webmanifest": "9bdeffa35596",
+ "index.html": "21bb2701745f",
+ "manifest.webmanifest": "e3d6d39070cb",
  "css/aparelho.css": "5d7de27d2808",
  "css/app.css": "32a140ef9ee2",
  "dados/busca.json": "fab3131d90f8",
@@ -16,10 +16,10 @@ const ARQUIVOS = {
  "fontes/source-serif-4-latin-ext-opsz-normal.woff2": "155f6e701097",
  "fontes/source-serif-4-latin-opsz-italic.woff2": "96e639320972",
  "fontes/source-serif-4-latin-opsz-normal.woff2": "f2ea9c12d2fe",
- "icones/icone-180.png": "dd4d13582f32",
- "icones/icone-192.png": "a7b9d3b3f3a1",
- "icones/icone-512.png": "263b75401afe",
- "icones/icone-mascara-512.png": "6c027df0e8c0",
+ "icones/icone-180.png": "a933c4e4cbf5",
+ "icones/icone-192.png": "04433878ae77",
+ "icones/icone-512.png": "01896479b5b7",
+ "icones/icone-mascara-512.png": "13284e9b3fca",
  "js/algebra.js": "f0bd95a4946d",
  "js/antes.js": "42ae701e8e43",
  "js/aparelho.js": "57487c740d27",

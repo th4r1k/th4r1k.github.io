@@ -32,7 +32,7 @@ def app(lingua, nome):
         p = p.replace(a, b)
     p = re.sub(r'(data-n=")([^"]+)"', lambda m: m[1] + D['trechos'].get(m[2], m[2]) + '"', p)   # nomes que os scripts leem
     p = p.replace('<html lang="pt-BR">', f'<html lang="{lingua}">').replace('content="pt_BR"', 'content="en_US"').replace(f'{SITE}/{nome}/"', f'{SITE}/{lingua}/{nome}/"', 1)
-    p = re.sub(r'(<link rel="(?:icon|apple-touch-icon)"[^>]*href=")(?!/)', rf'\1/{nome}/', p)
+    p = re.sub(r'(<link rel="(?:icon|apple-touch-icon|apple-touch-startup-image)"[^>]*href=")(?!/)', rf'\1/{nome}/', p)
     s = RAIZ / lingua / nome; s.mkdir(parents=True, exist_ok=True); (s / 'index.html').write_text(p, encoding='utf8')
     m = json.loads((RAIZ / nome / 'manifest.webmanifest').read_text(encoding='utf8')); m.update(D['manifesto']); m['lang'] = lingua; m['id'] = f'/{lingua}/{nome}/'
     for i in m['icons']: i['src'] = f'/{nome}/' + i['src']

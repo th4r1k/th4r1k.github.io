@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'fisica-1';
 const ARQUIVOS = {
- "index.html": "d94660534946",
- "manifest.webmanifest": "fd1281dad513",
+ "index.html": "a09c1c798719",
+ "manifest.webmanifest": "3eab6202fbba",
  "css/aparelho.css": "0362b2953938",
  "css/app.css": "33bc80c79c01",
  "dados/busca.json": "6e26cdbdbc78",
@@ -15,10 +15,10 @@ const ARQUIVOS = {
  "fontes/np.woff2": "7af7d69dcba7",
  "fontes/stix-i.woff2": "dddd9e310097",
  "fontes/stix.woff2": "281f36ffec26",
- "icones/icone-180.png": "b307e43cd7cc",
- "icones/icone-192.png": "1d175c2e0079",
- "icones/icone-512.png": "9a139b85a3e0",
- "icones/icone-mascara-512.png": "c2fbcf5fe725",
+ "icones/icone-180.png": "cea162aca869",
+ "icones/icone-192.png": "d4ee65c55941",
+ "icones/icone-512.png": "0fc9596b31de",
+ "icones/icone-mascara-512.png": "ba9d14c7002e",
  "img/lab-bell.webp": "602ed29b1b38",
  "img/lab-bobina.webp": "80622d4ae99d",
  "img/lab-bolhas.webp": "bdebd9c7345f",

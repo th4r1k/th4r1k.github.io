@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'quimica-1';
 const ARQUIVOS = {
- "index.html": "fc014912ff36",
- "manifest.webmanifest": "45e3c4e32057",
+ "index.html": "f04f47912bbc",
+ "manifest.webmanifest": "fedcdea50278",
  "css/aparelho.css": "793dd875e772",
  "css/app.css": "b0ea60a03b15",
  "dados/busca.json": "dc769cd57cdc",
@@ -19,10 +19,10 @@ const ARQUIVOS = {
  "fontes/tex.woff2": "8567976528bf",
  "fontes/ysa-i.woff2": "030a3f4477c2",
  "fontes/ysa.woff2": "91513964c27c",
- "icones/icone-180.png": "52ffdfb4a7e0",
- "icones/icone-192.png": "d9b18daf873a",
- "icones/icone-512.png": "56798c86d1d6",
- "icones/icone-mascara-512.png": "b8208d711a3b",
+ "icones/icone-180.png": "e189dfc50597",
+ "icones/icone-192.png": "401edb569e12",
+ "icones/icone-512.png": "2fb381fcbf0f",
+ "icones/icone-mascara-512.png": "a8e021941538",
  "img/en/lab-alambique-e.webp": "5140c2e72cb8",
  "img/en/lab-alambique.webp": "70ea6fbaa8da",
  "img/en/lab-atomo-e.webp": "eccdca4666a2",

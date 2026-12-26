@@ -27,7 +27,8 @@ Depois do push, quem já tem o app instalado vê "Chegou uma versão nova" e esc
 | `fonte/src/js/pwa.js` | só na versão instalada: uso sem internet, aviso de versão nova, convite para instalar |
 | `fonte/src/js/d_*.js` | conteúdo: aberturas, finais, partidas clássicas, guia, desenhos das peças |
 | `fonte/letras/` | fontes que vão dentro da página, com as licenças |
-| `fonte/tools/gera_icones.py` | ícones, capa e telas de abertura do iPhone |
+| `fonte/tools/gera_capa.py` | a imagem de quando se compartilha o link |
+| `icone-*.png`, `abertura/` | ícones e telas de abertura do iPhone, desenhados em [`inicio/fonte/arte/icones/`](../inicio/fonte/arte/icones/) |
 | `dados/` | problemas de tática e nomes das aberturas |
 | `motor/` | Stockfish 10 e a licença dele |
 

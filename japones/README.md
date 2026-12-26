@@ -32,7 +32,7 @@ Não há dependências nem etapa de compilação. Para testar, rode `python3 -m 
 | `data/` | palavras, kanji, textos, radicais e traços |
 | `voz/` | a voz que lê as palavras e as frases: motor, rede e leituras com entonação |
 | `fontes/` | fontes reduzidas aos caracteres usados |
-| `icones/`, `abertura/` | ícones e telas de abertura do iPhone |
+| `icones/`, `abertura/` | ícones e telas de abertura do iPhone, desenhados em [`inicio/fonte/arte/icones/`](../inicio/fonte/arte/icones/) |
 
 Depois de mudar qualquer arquivo, e antes do commit, rode:
 
