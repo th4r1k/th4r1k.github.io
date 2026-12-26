@@ -68,6 +68,7 @@ python aberturas.py quimica          # telas que o iPhone mostra enquanto o app 
 ```
 
 - `desenhos.py` tem uma função por app; `base.py` cuida do papel, da luz e da câmera. O contorno do buraco negro da física é calculado por `buraco.py`, com a luz dobrada pela gravidade, e fica em `buraco.json`.
+- `capas.py` faz as imagens de compartilhar de Férias e Poker. As versões em inglês das outras saem de `idiomas/capas.py`.
 - `icone-180.png` é o do iPhone, que arredonda os cantos sozinho. `icone-192.png` e `icone-512.png` já vêm com os cantos. O `icone-mascara` é o que o Android recorta em círculo ou em outra forma, por isso tem mais folga em volta.
 - Férias e Poker moram em outros repositórios. Deixe os dois ao lado deste (`../ferias` e `../poker`) e o `gera.py` guarda os ícones lá.
 - O Android só troca o ícone de quem já instalou quando o endereço da imagem muda. A cada desenho novo, aumente o `?v=2` no `index.html` e no `manifest.webmanifest` do app; no xadrez, em `fonte/tools/monta_pwa.py`; na página inicial, em `fonte/web/pagina.html`; na biblioteca, em `ferramentas/pagina.html` e `ferramentas/monta.py`.

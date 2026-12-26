@@ -78,7 +78,7 @@ def livro(k, x, S=PT, base=None):
     cab = ''.join([
         '' if tem(r'<meta[^>]+name=["\']robots') else '<meta name="robots" content="noindex">',
         '' if tem(r'<meta[^>]+name=["\']description') else f'<meta name="description" content="{x_(txt)}">',
-        f'<link rel="canonical" href="{u}">' + (f'<link rel="alternate" hreflang="pt" href="{SITE}{end(i_, PT)}"><link rel="alternate" hreflang="en" href="{SITE}{end(i_, EN)}">' if dois else '') + f'<meta property="og:type" content="article"><meta property="og:locale" content="{S["og"]}"><meta property="og:url" content="{u}"><meta property="og:title" content="{x_(nome)}"><meta property="og:description" content="{x_(txt)}"><meta property="og:image" content="{SITE}/biblioteca/capas/{i_}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',
+        f'<link rel="canonical" href="{u}">' + (f'<link rel="alternate" hreflang="pt" href="{SITE}{end(i_, PT)}"><link rel="alternate" hreflang="en" href="{SITE}{end(i_, EN)}">' if dois else '') + f'<meta property="og:type" content="article"><meta property="og:locale" content="{S["og"]}"><meta property="og:url" content="{u}"><meta property="og:title" content="{x_(nome)}"><meta property="og:description" content="{x_(txt)}"><meta property="og:image" content="{SITE}/biblioteca/capas/{"" if S is PT else "en/"}{i_}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',
         '' if tem(r'<link[^>]+rel=["\'](?:shortcut )?icon') else f'<link rel="icon" type="image/png" sizes="192x192" href="{r_}icone-192.png?v=2"><link rel="apple-touch-icon" href="{r_}icone-180.png?v=2">',
         f'<style>{letras}:where(h2[id],h3[id]){{scroll-margin-top:84px}}</style>', AJUSTE.get(i_, ''), CSSLEITOR.replace('/*LIVRO*/', LEITURA.get(i_, '')) if x.get('leitor', True) else '', f'<link rel="stylesheet" href="{r_}pecas.css?v={PECAS["pecas.css"]}">' if tem_pecas else ''])
     p = bloco(p, 'cabeca', cab, lambda p: re.search(r'</head>', p, re.I).start()); b_ = S['raiz'] + '/biblioteca/'; O = EN if pt else PT
@@ -122,6 +122,7 @@ def casa(S, casa_, paginas, minutos=None):
     (casa_ / 'lista.html').write_text(lista, encoding='utf8'); pag = (AQUI / 'pagina.html').read_text(encoding='utf8')
     if S is not PT:
         falta = []; pag = idiomas.traduz(pag, idiomas.mapa(S['lang'], '_pagina'), falta).replace('/*T*/', str(len(PRONTOS[S['lang']]))); pag = re.sub(r'((?:href|src)="|url\(|from \')\.?/?(icone|ilha|estante\.js)', r'\1/biblioteca/\2', pag)
+        pag = pag.replace('/biblioteca/capa.jpg', '/biblioteca/capa-en.jpg')
         if falta: print(f'   {S["lang"]}: a página da biblioteca tem {len(falta)} trechos sem tradução: {falta[:5]}')
     O = EN if S is PT else PT
     for a, b in {'/*ESTANTE*/': CSS, '<!--BUSCA-->': busca('q'), '/*N*/': str(n), '/*VER*/': ver, '<!--IDIOMA-->': f'{TROCA(S, O["raiz"] + "/biblioteca/")}{S["outro"][1]}</a>', '<!--ALT-->': f'<link rel="alternate" hreflang="pt" href="{SITE}/biblioteca/"><link rel="alternate" hreflang="en" href="{SITE}/en/biblioteca/">',
