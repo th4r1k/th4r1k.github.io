@@ -24,7 +24,7 @@ Depois do push, quem já tem o app instalado vê "Chegou uma versão nova" e esc
 | --- | --- |
 | `fonte/src/js/regras.js`, `busca.js`, `bots.js`, `operario.js` | regras, motor próprio e adversários |
 | `fonte/src/js/base.js` | estado, gravação no aparelho e na conta, código e arquivo de cópia |
-| `fonte/src/js/pwa.js` | só na versão instalada: uso sem internet, aviso de versão nova, convite para instalar |
+| `fonte/src/js/pwa.js` | só na versão instalada: uso sem internet, aviso de versão nova, convite para instalar e o barco que volta para a ilha na página principal (com `src/css/pwa.css`) |
 | `fonte/src/js/d_*.js` | conteúdo: aberturas, finais, partidas clássicas, guia, desenhos das peças |
 | `fonte/letras/` | fontes que vão dentro da página, com as licenças |
 | `fonte/tools/gera_capa.py` | a imagem de quando se compartilha o link |
