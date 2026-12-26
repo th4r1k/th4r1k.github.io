@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-biologia-1';
 const ARQUIVOS = {
- "index.html": "b51722dc08dd",
- "manifest.webmanifest": "1522e21d9c43",
+ "index.html": "d5013d10c9a8",
+ "manifest.webmanifest": "3f5f74520055",
  "/biologia/css/aparelho.css": "5ac953dcd513",
  "/biologia/css/app.css": "119700968306",
  "dados/busca.json": "cf9ea6662a34",
@@ -25,10 +25,10 @@ const ARQUIVOS = {
  "/biologia/fontes/ave-i.woff2": "e101c232af64",
  "/biologia/fontes/ave.woff2": "820155e45c76",
  "/biologia/fontes/avs.woff2": "23166bf0013b",
- "/biologia/icones/icone-180.png": "d0080c7d2cef",
- "/biologia/icones/icone-192.png": "3db3614419ad",
- "/biologia/icones/icone-512.png": "d78c73bb9cef",
- "/biologia/icones/icone-mascara-512.png": "9850bdb1197a",
+ "/biologia/icones/icone-180.png": "0a9bcbfcebee",
+ "/biologia/icones/icone-192.png": "541bcd31907d",
+ "/biologia/icones/icone-512.png": "3720e079e8d4",
+ "/biologia/icones/icone-mascara-512.png": "794ff0baa63a",
  "/biologia/img/borda.webp": "264dc31ab8ca",
  "/biologia/img/en/lab-altitude.webp": "2b550cba2d3e",
  "/biologia/img/en/lab-amostra.webp": "3340d7574f81",

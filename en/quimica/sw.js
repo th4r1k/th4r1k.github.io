@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-quimica-1';
 const ARQUIVOS = {
- "index.html": "913a23921c3a",
- "manifest.webmanifest": "a3547ebc0564",
+ "index.html": "c224553a9514",
+ "manifest.webmanifest": "91c3a93305c1",
  "/quimica/css/aparelho.css": "793dd875e772",
  "/quimica/css/app.css": "b0ea60a03b15",
  "dados/busca.json": "4694f64bbdab",
@@ -19,10 +19,10 @@ const ARQUIVOS = {
  "/quimica/fontes/tex.woff2": "8567976528bf",
  "/quimica/fontes/ysa-i.woff2": "030a3f4477c2",
  "/quimica/fontes/ysa.woff2": "91513964c27c",
- "/quimica/icones/icone-180.png": "52ffdfb4a7e0",
- "/quimica/icones/icone-192.png": "d9b18daf873a",
- "/quimica/icones/icone-512.png": "56798c86d1d6",
- "/quimica/icones/icone-mascara-512.png": "b8208d711a3b",
+ "/quimica/icones/icone-180.png": "e189dfc50597",
+ "/quimica/icones/icone-192.png": "401edb569e12",
+ "/quimica/icones/icone-512.png": "2fb381fcbf0f",
+ "/quimica/icones/icone-mascara-512.png": "a8e021941538",
  "/quimica/img/en/lab-alambique-e.webp": "5140c2e72cb8",
  "/quimica/img/en/lab-alambique.webp": "70ea6fbaa8da",
  "/quimica/img/en/lab-atomo-e.webp": "eccdca4666a2",

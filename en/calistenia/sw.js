@@ -1,5 +1,5 @@
 /* Guarda o app no aparelho. Com internet, usa sempre a versão nova; sem sinal ou com rede lenta, abre a guardada. */
-const C='en-calistenia-1',TUDO=['./','manifest.webmanifest','/calistenia/icone.svg','/calistenia/icone-180.png','/calistenia/icone-192.png','/calistenia/icone-512.png'];
+const C='en-calistenia-1',TUDO=['./','manifest.webmanifest','/calistenia/icone-180.png','/calistenia/icone-192.png','/calistenia/icone-512.png'];
 addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(TUDO)).then(()=>skipWaiting())));
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('en-calistenia-')&&n!==C).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{

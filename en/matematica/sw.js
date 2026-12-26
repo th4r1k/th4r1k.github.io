@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-matematica-1';
 const ARQUIVOS = {
- "index.html": "820a5160f396",
- "manifest.webmanifest": "9ae22897766a",
+ "index.html": "865e48451f82",
+ "manifest.webmanifest": "8b2c99550278",
  "/matematica/css/aparelho.css": "5d7de27d2808",
  "/matematica/css/app.css": "32a140ef9ee2",
  "dados/busca.json": "faf67987623b",
@@ -16,10 +16,10 @@ const ARQUIVOS = {
  "/matematica/fontes/source-serif-4-latin-ext-opsz-normal.woff2": "155f6e701097",
  "/matematica/fontes/source-serif-4-latin-opsz-italic.woff2": "96e639320972",
  "/matematica/fontes/source-serif-4-latin-opsz-normal.woff2": "f2ea9c12d2fe",
- "/matematica/icones/icone-180.png": "dd4d13582f32",
- "/matematica/icones/icone-192.png": "a7b9d3b3f3a1",
- "/matematica/icones/icone-512.png": "263b75401afe",
- "/matematica/icones/icone-mascara-512.png": "6c027df0e8c0",
+ "/matematica/icones/icone-180.png": "a933c4e4cbf5",
+ "/matematica/icones/icone-192.png": "04433878ae77",
+ "/matematica/icones/icone-512.png": "01896479b5b7",
+ "/matematica/icones/icone-mascara-512.png": "13284e9b3fca",
  "js/algebra.js": "58336eb13fb8",
  "js/antes.js": "69e130919c33",
  "js/aparelho.js": "1f8324b43fe1",

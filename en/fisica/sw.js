@@ -3,8 +3,8 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-fisica-1';
 const ARQUIVOS = {
- "index.html": "3d5ad8a98ccf",
- "manifest.webmanifest": "10fb8c589690",
+ "index.html": "5524a3913df9",
+ "manifest.webmanifest": "bb12c8ff6e1e",
  "/fisica/css/aparelho.css": "0362b2953938",
  "/fisica/css/app.css": "33bc80c79c01",
  "dados/busca.json": "82fd0ea2cf35",
@@ -15,10 +15,10 @@ const ARQUIVOS = {
  "/fisica/fontes/np.woff2": "7af7d69dcba7",
  "/fisica/fontes/stix-i.woff2": "dddd9e310097",
  "/fisica/fontes/stix.woff2": "281f36ffec26",
- "/fisica/icones/icone-180.png": "b307e43cd7cc",
- "/fisica/icones/icone-192.png": "1d175c2e0079",
- "/fisica/icones/icone-512.png": "9a139b85a3e0",
- "/fisica/icones/icone-mascara-512.png": "c2fbcf5fe725",
+ "/fisica/icones/icone-180.png": "cea162aca869",
+ "/fisica/icones/icone-192.png": "d4ee65c55941",
+ "/fisica/icones/icone-512.png": "0fc9596b31de",
+ "/fisica/icones/icone-mascara-512.png": "ba9d14c7002e",
  "/fisica/img/lab-bell.webp": "602ed29b1b38",
  "/fisica/img/lab-bobina.webp": "80622d4ae99d",
  "/fisica/img/lab-bolhas.webp": "bdebd9c7345f",
