@@ -19,7 +19,7 @@ TELAS.hoje = (r, t) => {
     <section class="bloco campo c-r"><h2>${lb.nome}</h2><p>${lb.d}</p><a class="bt f" href="#lab-${lb.id}">Abrir o laboratório</a></section></div>`));
   if (ch.due.length) t.append(el(`<div class="faixa dentro"><a class="bt g" href="#cartoes">Rever ${plural(ch.due.length, 'cartão', 'cartões')}</a></div>`));
   t.append(el(`<p class="dentro nota" style="text-align:center"><a class="lk" href="/en/matematica/" lang="en" hreflang="en" data-lingua>English</a></p>`));
-  if (window.convite) convite(t); /* só na versão instalável: aparelho.js */
+  if (window.convite) { convite(t); fimIlhas(t); } /* só na versão instalável: aparelho.js */
   t.addEventListener('click', toque); function toque(e) { const b = e.target.closest('.niv [data-f]'); if (!b) return; estado.poe('faixa', +b.dataset.f); $$('.niv [data-f]', t).forEach(z => z.setAttribute('aria-pressed', z === b)); } return () => { p.fim(); t.removeEventListener('click', toque); };
 };
 

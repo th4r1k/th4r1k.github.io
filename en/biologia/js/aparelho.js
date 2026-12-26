@@ -135,6 +135,22 @@ if (instalado && !location.hash) {
 /* a barra do navegador acompanha a aparência escolhida nos ajustes, e não só a do aparelho */
 { const pinta = e => $$('meta[name=theme-color]').forEach(m => { m.content = e ? '#06111f' : '#ffffff'; }); aoTema.add(pinta); pinta(escuro()); }
 
+/* ---------- a ilha deste app, na página principal ----------
+   O barco na barra de cima e os botões no fim de Hoje voltam para ela. No app instalado não aparecem. */
+const barco = $('#barco'), ilhas = $('#ilhas'), nomeApp = $('#topo .marca span'), nomeCheio = nomeApp.textContent, nomeCurto = nomeApp.innerHTML;
+function fimIlhas(t) { if (instalado) return; ilhas.hidden = false; t.append(ilhas); }
+if (!instalado) {
+  new MutationObserver(() => {
+    barco.hidden = !$$('#abas a').some(a => a.dataset.a === rota); /* só nas telas das abas: num capítulo ou exercício, voltar é voltar no app */
+    if (nomeApp.textContent === nomeCheio) nomeApp.innerHTML = nomeCurto; /* com o barco ao lado, o celular só mostra o nome da matéria */
+  }).observe(tela, {childList: true});
+  /* se a página das ilhas ficou aberta antes desta, volta para ela como estava, sem carregar de novo */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#barco,#ilhas a'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    try { const n = navigation, v = n.entries().slice(0, n.currentEntry.index).reverse().find(x => x.url === a.href); if (v) { e.preventDefault(); n.traverseTo(v.key); } } catch (x) {}
+  });
+}
+
 /* ---------- parte dos ajustes que só existe aqui ---------- */
 function ajustesAparelho() {
   return `<p class="nota" style="margin-top:8px">It stays only on this device. If you delete the app, it goes too: save a copy from time to time.</p>

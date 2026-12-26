@@ -3,9 +3,9 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-matematica-1';
 const ARQUIVOS = {
- "index.html": "865e48451f82",
+ "index.html": "5f0e36dae0f7",
  "manifest.webmanifest": "8b2c99550278",
- "/matematica/css/aparelho.css": "5d7de27d2808",
+ "/matematica/css/aparelho.css": "496e60dc4e0a",
  "/matematica/css/app.css": "32a140ef9ee2",
  "dados/busca.json": "faf67987623b",
  "/matematica/fontes/libre-caslon-display-latin-400-normal.woff2": "84267e937417",
@@ -22,11 +22,11 @@ const ARQUIVOS = {
  "/matematica/icones/icone-mascara-512.png": "13284e9b3fca",
  "js/algebra.js": "58336eb13fb8",
  "js/antes.js": "69e130919c33",
- "js/aparelho.js": "1f8324b43fe1",
+ "js/aparelho.js": "f697bc25cb38",
  "js/base.js": "fc0d3485a5d3",
  "js/calcular.js": "62b443a6532b",
  "js/figura.js": "145d84a0cc53",
- "js/hoje.js": "93dcd10cc47c",
+ "js/hoje.js": "dc82c8cbdd5d",
  "js/lab-acaso.js": "073bfebfc35d",
  "js/lab-calculo.js": "5b9cc6df1b64",
  "js/lab-estruturas.js": "826601bcbb15",

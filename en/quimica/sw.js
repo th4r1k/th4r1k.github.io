@@ -3,9 +3,9 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-quimica-1';
 const ARQUIVOS = {
- "index.html": "c224553a9514",
+ "index.html": "a241074ff34a",
  "manifest.webmanifest": "91c3a93305c1",
- "/quimica/css/aparelho.css": "793dd875e772",
+ "/quimica/css/aparelho.css": "3f47f59ab48f",
  "/quimica/css/app.css": "b0ea60a03b15",
  "dados/busca.json": "4694f64bbdab",
  "dados/desafios.json": "aec4672f0bf5",
@@ -133,7 +133,7 @@ const ARQUIVOS = {
  "/quimica/img/lab-vsepr.webp": "e307bc18a35d",
  "js/aberturas.js": "651c4f8cef3d",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "eb4dd61e2f90",
+ "js/aparelho.js": "f262d12e470d",
  "js/bancada.js": "c4f0c8027629",
  "js/base.js": "fbed543bf88f",
  "js/calcular.js": "8b05850f907f",
@@ -141,7 +141,7 @@ const ARQUIVOS = {
  "js/cena.js": "68bc19bf0b66",
  "js/cor.js": "00a794b792dc",
  "js/elementos.js": "c5a91723f64e",
- "js/hoje.js": "1bd5c33a0ff5",
+ "js/hoje.js": "c5982cf3ea9d",
  "js/lab-acido.js": "bfb955315778",
  "js/lab-atomo.js": "709fe4bf2aea",
  "js/lab-eletro.js": "02cd1990ecbe",

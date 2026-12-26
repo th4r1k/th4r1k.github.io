@@ -3,9 +3,9 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'fisica-1';
 const ARQUIVOS = {
- "index.html": "a09c1c798719",
+ "index.html": "ba8878b1594c",
  "manifest.webmanifest": "3eab6202fbba",
- "css/aparelho.css": "0362b2953938",
+ "css/aparelho.css": "2e5c9f767216",
  "css/app.css": "33bc80c79c01",
  "dados/busca.json": "6e26cdbdbc78",
  "dados/estrelas.json": "b1b4a5af7115",
@@ -61,7 +61,7 @@ const ARQUIVOS = {
  "img/lab-vira.webp": "7e276bf1fbfb",
  "js/aberturas.js": "8dc6655441c4",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "0d2bdc2deae4",
+ "js/aparelho.js": "263f5e1cb4d5",
  "js/base.js": "83393e5f18a1",
  "js/calcular.js": "60ff6b15b333",
  "js/cartoes.js": "2d9742b03304",
@@ -70,7 +70,7 @@ const ARQUIVOS = {
  "js/escalas.js": "fe56cd530c8b",
  "js/estimativas.js": "089b0876fbff",
  "js/formulas.js": "864642a35f99",
- "js/hoje.js": "018d462f3b87",
+ "js/hoje.js": "b8ec6878fe3a",
  "js/lab-calor.js": "76feca4b7855",
  "js/lab-eletro.js": "71b68b88bf59",
  "js/lab-luz.js": "2faa6a2acf17",

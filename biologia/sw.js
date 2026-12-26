@@ -3,9 +3,9 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'biologia-1';
 const ARQUIVOS = {
- "index.html": "2975acddab45",
+ "index.html": "2c763dc308fe",
  "manifest.webmanifest": "fbe397c53926",
- "css/aparelho.css": "5ac953dcd513",
+ "css/aparelho.css": "53c38b094551",
  "css/app.css": "119700968306",
  "dados/busca.json": "a3909ad7e808",
  "dados/corpo/agua.txt": "c179c4876e65",
@@ -189,7 +189,7 @@ const ARQUIVOS = {
  "img/vida-pranchas.webp": "e9d5d4e47109",
  "js/aberturas.js": "3c43eaa1e78b",
  "js/antes.js": "fee9bfbec804",
- "js/aparelho.js": "d32d15a54871",
+ "js/aparelho.js": "04e20dc8f6a7",
  "js/arvore.js": "532e6954ee45",
  "js/base.js": "8d3d3d525399",
  "js/broto.js": "32e1a6ce3d16",
@@ -201,7 +201,7 @@ const ARQUIVOS = {
  "js/contas.js": "14e1b2bbaef8",
  "js/cor.js": "00a794b792dc",
  "js/desenhos.js": "09a902da6080",
- "js/hoje.js": "2706f65eb0b3",
+ "js/hoje.js": "104f15be53b7",
  "js/lab-celula.js": "5ae7a73bca56",
  "js/lab-corpo.js": "11c18cc6288c",
  "js/lab-eco.js": "705d883a1f5c",
