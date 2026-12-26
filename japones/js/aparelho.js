@@ -148,6 +148,20 @@ if (instalado) {
   if (ehIOS) { const mede = () => { r.style.removeProperty('--st'); if (!f.offsetHeight && innerHeight > innerWidth && screen.height > 800 && innerHeight > screen.height - 3) r.style.setProperty('--st', '59px'); }; mede(); setTimeout(mede, 600); addEventListener('resize', mede); }
 }
 
+/* ---------- a ilha deste app, na página principal ----------
+   O barco na barra de cima fica só nas telas das abas: numa estação, num treino ou num texto, voltar é voltar no guia.
+   Ele e os botões no fim do mapa não aparecem no app instalado. */
+const rema = () => { $('#barco').hidden = vista === 'estacao' || /^(praticar|ler)-|^nivel/.test(hashAntes); };
+addEventListener('hashchange', rema); addEventListener('DOMContentLoaded', rema);
+/* o guia só existe em português: quem veio da página em inglês volta para ela */
+let deEN = /\/en\/$/.test(document.referrer); try { deEN = deEN || localStorage.idioma === 'en'; } catch (e) {}
+if (deEN) $$('#barco,#ilhas a').forEach(a => { a.href = '/en/' + a.hash; });
+/* se a página das ilhas ficou aberta antes desta, volta para ela como estava, sem carregar de novo */
+document.addEventListener('click', e => {
+  const a = e.target.closest('#barco,#ilhas a'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  try { const n = navigation, v = n.entries().slice(0, n.currentEntry.index).reverse().find(x => x.url === a.href); if (v) { e.preventDefault(); n.traverseTo(v.key); } } catch (x) {}
+});
+
 /* ---------- professor com chave da API ----------
    A chave é digitada pela pessoa, fica só neste aparelho e só vai para api.anthropic.com. */
 const MODELOS = [['claude-haiku-5-5', 'Haiku 5.5, o mais barato'], ['claude-sonnet-5-6', 'Sonnet 5.6, equilibrado'], ['claude-opus-5-6', 'Opus 5.6, o mais cuidadoso']];

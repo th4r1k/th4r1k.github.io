@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'japones-1';
 const ARQUIVOS = {
- "index.html": "7bbd34cc935e",
+ "index.html": "87dfa2bb46a1",
  "manifest.webmanifest": "b00b56818daf",
  "conteudo/c.html": "55c6b4d6bca4",
  "conteudo/e.html": "d3c5ea33e733",
@@ -11,7 +11,7 @@ const ARQUIVOS = {
  "conteudo/g.html": "0b29273669c4",
  "conteudo/r.html": "34d409684365",
  "conteudo/v.html": "525a76a3c506",
- "css/aparelho.css": "dc1e98b7fa3c",
+ "css/aparelho.css": "24e3d95fcf62",
  "css/estilo.css": "71791a2a887d",
  "data/kanji.json": "3dc431b18ee5",
  "data/palavras.json": "5004b6e97051",
@@ -47,7 +47,7 @@ const ARQUIVOS = {
  "icones/icone-512.png": "1d02648e20ba",
  "icones/icone-mascara-512.png": "f9c3d4ef5766",
  "js/antes.js": "4f935b3d958d",
- "js/aparelho.js": "177a4d5b207c",
+ "js/aparelho.js": "2200ad670fdb",
  "js/dicionario.js": "2b1ccc4c329c",
  "js/guia.js": "ea01108b6f96",
  "js/inicio.js": "c82b9f5393a2",
