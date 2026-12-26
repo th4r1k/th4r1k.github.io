@@ -29,6 +29,8 @@ export const EN = {
 export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'biologia', 'calistenia', 'xadrez', 'ferias'], SO_PT = ' In Portuguese for now.';
 /** o app no idioma da página */
 export const no = (a, l) => l !== 'en' ? a : { ...a, nome: EN[a.id][0], curto: EN[a.id][1], txt: EN[a.id][2] + (TRADUZIDOS.includes(a.id) ? '' : SO_PT), url: (TRADUZIDOS.includes(a.id) ? '/en' : '') + a.url };
+/** o cartão de uma ilha: [estilo, html]. monta.mjs também o põe pronto na página, para quem volta de um app não esperar o código */
+export const cartao = (a, l) => [`--c:${a.cor};--t:${a.tinta};--f:${a.faixa}`, `<h2 class="f-${a.fonte}">${a.nome}</h2><p>${a.txt}</p><div class="bts"><a class="bt" href="${a.url}">${l === 'en' ? 'Open' : 'Abrir'}</a></div>`];
 // x é a abertura do canal (cresce em tela larga), z é o avanço rumo ao poente. az: de onde a câmera olha, em graus
 // meia e alto: meia largura e altura que a câmera precisa enquadrar
 export const ILHAS = [

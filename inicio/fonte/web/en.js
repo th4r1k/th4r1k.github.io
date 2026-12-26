@@ -12,6 +12,7 @@ export default [
   ['<h1>Tudo aqui é de&nbsp;graça</h1>', '<h1>Everything here is&nbsp;free</h1>'],
   ['Cursos, jogos, treinos e livros para divulgar e compartilhar conhecimento.<span class="i"> Cada ilha é um deles.</span>', 'Courses, games, training and books to spread and share knowledge.<span class="i"> Each island is one of them.</span>'],
   ['disabled>Carregando<', 'disabled>Loading<'], ['>Ver a lista<', '>See the list<'], ['aria-label="Ilha anterior"', 'aria-label="Previous island"'], ['aria-label="Próxima ilha"', 'aria-label="Next island"'],
+  ['aria-label="Voltar ao mar"', 'aria-label="Back to the sea"'], ['>Chegando à ilha<', '>Arriving at the island<'],
   ['aria-label="Fechar a lista"', 'aria-label="Close the list"'], ['>O que tem aqui<', '>What is here<'], ['Todo o conteúdo é gratuito. A ideia é divulgar e compartilhar conhecimento.', 'All content is free. The idea is to spread and share knowledge. The translation into English is under way.'],
   ['<h2>Pedidos, sugestões e correções</h2>', '<h2>Requests, suggestions and corrections</h2>'],
   ['Quer pedir um assunto, sugerir uma melhoria ou avisar de um erro? Escreva para', 'Want to request a topic, suggest an improvement or report an error? Write to'],

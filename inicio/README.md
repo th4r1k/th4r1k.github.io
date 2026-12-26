@@ -6,6 +6,8 @@ Quem não quer navegar abre a lista. Nela, a Biblioteca se abre ali mesmo, com b
 
 Endereços que abrem num lugar certo: `/#fisica` (ou o nome de qualquer ilha), `/#farol`, `/#lista`, `/#livros` (a lista com a Biblioteca aberta), `/#contato`, `/#pix`.
 
+Quem chega pelo endereço de uma ilha já vê o cartão dela enquanto o mar carrega. É assim que se volta de um app: cada um tem um barco na barra de cima, que leva à sua ilha, e no fim da tela inicial os botões “Voltar à ilha” e “Próxima ilha”. O barco some dentro de um capítulo ou exercício e no app instalado. Se a página das ilhas ficou aberta antes, o app volta para ela como estava, sem carregar de novo.
+
 ## O que tem aqui
 
 - `../index.html`: a página com o texto, a lista, o contato e o QR code do Pix. É gerada; não edite à mão.
@@ -47,7 +49,7 @@ python exporta.py xadrez
 cd ../web && node empacota.mjs xadrez && node monta.mjs
 ```
 
-Para uma ilha nova, crie `fonte/arte/nome.py` com uma função `faz()` como as outras e acrescente o app em `dados.js`, em `APPS` e em `ILHAS`. O que se mexe na ilha fica em `fonte/web/src/vida.js`.
+Para uma ilha nova, crie `fonte/arte/nome.py` com uma função `faz()` como as outras e acrescente o app em `dados.js`, em `APPS` e em `ILHAS`. No app novo, ponha o barco e os botões do fim como nos outros (procure por `barco`) e troque a “Próxima ilha” do vizinho: a ordem é a de `ILHAS`, sem o farol, e a última volta para Férias. O que se mexe na ilha fica em `fonte/web/src/vida.js`.
 
 Cada app também é um livro na pilha do farol (`LIVROS`, em `fonte/arte/farol.py`). Livro novo pede luz nova para o farol, o de português (`farol`) e o de inglês (`farol_en`), e `python3 fonte/web/capa.py` refaz a imagem de compartilhar. A biblioteca lê os títulos e as cores da prateleira em `biblioteca/acervo.json`. A biologia usa `fonte/arte/pranchas.json`, que `fonte/arte/pranchas.py` recorta das pranchas do app (`biologia/img/pr/`).
 
