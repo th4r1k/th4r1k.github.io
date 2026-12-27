@@ -336,6 +336,92 @@ figcaption { font-size: .93rem; color: var(--muted); margin-top: 8px; }
 
 footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; max-width: 74ch; }
 
+
+/* ---------- Laboratórios ---------- */
+.lab { margin: 28px 0; padding: 18px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.lab:empty { height: 0; padding: 0; border-width: 0; margin: 0; overflow: hidden; } /* sem JS some, e o observador ainda enxerga */
+.lab [hidden] { display: none !important; }
+.lab > .lt { font-family: var(--font-display); font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+.lab p { margin: 0 0 12px; max-width: none; }
+.lab .ls { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.lab .rot { font-family: var(--font-display); font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+.lab > :last-child { margin-bottom: 0; }
+.lab .lr { font-size: 16px; }
+.lab .lr .bom, .lab b.bom { color: var(--ok); } .lab .mau, .lab b.mau { color: var(--bad); } .lab .meio, .lab b.meio { color: var(--warn); }
+.lab label { display: block; font-size: 14.5px; margin: 0 0 12px; }
+.lab label > span { display: block; font-weight: 700; margin: 0 0 4px; }
+.lab select, .lab input[type=text], .lab input[type=number], .lab textarea {
+  width: 100%; font: 16px var(--font-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; min-height: 44px; }
+.lab textarea { font-size: 15px; line-height: 1.45; resize: vertical; }
+.lab .lc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 22px; }
+.lab .lf { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.lab .lb { font: 700 14.5px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.lab .lb:hover { border-color: var(--accent); }
+.lab .pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lab .lb:disabled { opacity: .45; cursor: default; }
+.lab pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; margin: 0 0 12px; }
+.lab pre code { font: 13.5px/1.6 var(--font-mono); white-space: pre; }
+.lab .lcab { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.lab .lcab b { font-family: var(--font-display); font-size: 16px; }
+.lab .lcab span { font: 13px var(--font-mono); color: var(--muted); }
+.lab .lcab2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0 6px; }
+.lab .lcab2 b { font: 700 14px var(--font-mono); }
+/* ache o defeito */
+.lab .cod { list-style: none; counter-reset: ln; margin: 0 0 12px; padding: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lab .cod { overflow-x: auto; }
+.lab .cod li { min-width: max-content; counter-increment: ln; margin: 0; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: stretch; }
+.lab .cod li::before { content: counter(ln); font: 12px/2.3 var(--font-mono); color: var(--muted); text-align: right; padding-right: 8px; border-right: 1px solid var(--line); }
+.lab .cod button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid transparent; padding: 3px 10px; cursor: pointer; color: inherit; font: inherit; min-height: 30px; }
+.lab .cod code { font: 13.5px/1.75 var(--font-mono); white-space: pre; }
+.lab .cod button:disabled { cursor: default; }
+.lab .cod li.on button { background: var(--accent-soft); border-left-color: var(--accent); }
+.lab .cod li.def button { background: var(--bad-soft); border-left-color: var(--bad); }
+.lab .cod li.nao button { background: var(--warn-soft); border-left-color: var(--warn); }
+.lab .ach { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.lab .ach li { margin: 0; border-left: 4px solid var(--bad); background: var(--bad-soft); border-radius: 0 6px 6px 0; padding: 9px 12px; }
+.lab .ach li.ok { border-color: var(--ok); background: var(--ok-soft); }
+.lab .ach b { display: block; }
+.lab .ach i { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 2px; }
+/* autonomia */
+.lab .lg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 6px; margin: 0 0 14px; }
+.lab .lg div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; line-height: 1.3; }
+.lab .lg div.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.lab .lg b { display: block; font-family: var(--font-mono); }
+.lab .lr ul { margin: 4px 0 0; padding-left: 18px; }
+.lab .lr li { font-size: 14.5px; }
+/* tríade */
+.lab .tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin: 0 0 14px; }
+.lab .tri button { text-align: left; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); border-radius: var(--radius); padding: 11px 13px; cursor: pointer; font: inherit; }
+.lab .tri button.on { border-style: solid; border-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+.lab .tri b { display: block; font-family: var(--font-display); font-size: 15.5px; margin-bottom: 2px; }
+.lab .tri span { font-size: 13px; line-height: 1.35; }
+/* checkboxes */
+.lab .chk { display: grid; gap: 2px; margin: 0 0 12px; }
+.lab .ck { display: flex; gap: 10px; align-items: center; min-height: 40px; margin: 0; font-weight: 400; }
+.lab .ck input { width: 19px; height: 19px; flex: none; accent-color: var(--accent); }
+/* migração */
+.lab .mgb { margin: 0 0 12px; }
+.lab .mgb div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; border-left: 6px solid var(--muted); background: var(--bg); border-radius: 0 6px 6px 0; padding: 9px 12px; }
+.lab .mgb span { font-size: 13px; color: var(--muted); }
+.lab .mgb b { font: 700 15px var(--font-mono); grid-row: 2; }
+.lab .mgb i { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 14px; text-align: right; }
+.lab .mgb .b1 { border-color: var(--bad); background: var(--bad-soft); }
+.lab .mgb .b2 { border-color: var(--warn); background: var(--warn-soft); }
+.lab .mgb .b3, .lab .mgb .b0 { border-color: var(--ok); background: var(--ok-soft); }
+.lab .fix { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; padding: 10px 13px; margin: 0 0 12px; }
+.lab .fix b { display: block; font-family: var(--font-display); font-size: 14px; }
+/* experimento */
+.lab svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 0 10px; }
+.lab svg .curva { fill: none; stroke: var(--muted); stroke-width: 2; }
+.lab svg .eixo { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.lab svg .lim { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.lab svg .aqui { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.lab svg text { font: 11px var(--font-mono); fill: var(--muted); }
+.lab svg .rot { fill: var(--accent); font-weight: 700; }
+@media print { .lab { display: none; } }
+
 @media print {
   .toc-side, .toc-fab, .progress, .copy, .btn-ghost { display: none !important; }
   .shell { display: block; }
@@ -411,7 +497,7 @@ footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--li
       </div>
     </header>
 
-    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Writing is no longer the bottleneck.</strong> Deciding, giving context and verifying is the job.</span></li><li><span><strong>You answer for the code.</strong> If you can't explain the line, it doesn't go in.</span></li><li><span><strong>Context before prompt.</strong> The model only knows what is in the session.</span></li><li><span><strong>The test is the contract.</strong> Write it or approve it before asking for the implementation.</span></li><li><span><strong>Autonomy according to risk.</strong> The higher the cost of an error, the closer you stay.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#prompts"><b>I want ready-made prompts</b>Library to copy from</a></li><li><a href="#legado"><b>My system is old</b>AI in legacy systems</a></li><li><a href="#sql"><b>I use it with a database</b>What is and isn't allowed</a></li><li><a href="#revisao"><b>I'm about to review an AI PR</b>Where to look for defects</a></li><li><a href="#exemplo"><b>I want to see a whole case</b>From exploration to deploy</a></li><li><a href="#checklists"><b>I want pocket lists</b>Before, during and after</a></li></ul></div></section><!--/abre-->
+    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Writing is no longer the bottleneck.</strong> Deciding, giving context and verifying is the job.</span></li><li><span><strong>You answer for the code.</strong> If you can't explain the line, it doesn't go in.</span></li><li><span><strong>Context before prompt.</strong> The model only knows what is in the session.</span></li><li><span><strong>The test is the contract.</strong> Write it or approve it before asking for the implementation.</span></li><li><span><strong>Autonomy according to risk.</strong> The higher the cost of an error, the closer you stay.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#prompts"><b>I want ready-made prompts</b>Library to copy from</a></li><li><a href="#legado"><b>My system is old</b>AI in legacy systems</a></li><li><a href="#lab-migracao"><b>I use it with a database</b>Rehearse the migration before running it</a></li><li><a href="#lab-revisao"><b>I have an AI pull request to review</b>Find the defect in five snippets</a></li><li><a href="#exemplo"><b>I want to see a whole case</b>From exploration to deploy</a></li><li><a href="#checklists"><b>I want pocket lists</b>Before, during and after</a></li></ul></div></section><!--/abre-->
 <section id="muda" aria-labelledby="h-muda">
       <h2 id="h-muda"><span class="n">01</span>What changes for the senior</h2>
       <p>With AI, writing code stops being the bottleneck. The hard work becomes deciding what to build, giving the model the right context, verifying what it produced and keeping the system understandable for whoever will maintain it. An agent generates more code per hour than anyone can review carefully. That is why the senior's value moves to specification, judgment and verification.</p>
@@ -520,7 +606,9 @@ footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--li
       </ol>
       <p>If being wrong is expensive, if verifying is hard or if the task is vague, stay between N0 and N2. If it is cheap, verifiable and well specified, N3 and N4 pay off.</p>
       <div class="callout caution"><span class="label">CAUTION</span><p>Agents in parallel multiply the volume of review. Limit simultaneous tasks to what you can review carefully on the same day.</p></div>
-    </section>
+    <div class="lab" id="lab-autonomia"></div>
+
+      </section>
 
     <section id="fluxo" aria-labelledby="h-fluxo">
       <h2 id="h-fluxo"><span class="n">06</span>Workflow</h2>
@@ -646,6 +734,8 @@ read docs/arquitetura.md.
         <li>Every error the agent repeats twice becomes a line in the file.</li>
         <li>Tested commands. A broken command teaches the agent to improvise.</li>
       </ul>
+
+      <div class="lab" id="lab-agents"></div>
 
       <h3 id="s-gestao-da-sessao">Managing the session</h3>
       <ul>
@@ -835,6 +925,8 @@ files. Mark everything that is an inference as "TO BE CONFIRMED".</code></pre>
         <li>A confident explanation without evidence: “this solves the problem”.</li>
       </ul>
 
+      <div class="lab" id="lab-revisao"></div>
+
       <h3 id="s-segunda-opiniao-sem-se-enganar">A second opinion without fooling yourself</h3>
       <ul>
         <li>New session, without the implementation history. The same context tends to defend the same choices.</li>
@@ -935,6 +1027,8 @@ files. Mark everything that is an inference as "TO BE CONFIRMED".</code></pre>
         <li><strong>Always:</strong> human approval for actions with external effects and a record of what the agent executed.</li>
       </ul>
 
+      <div class="lab" id="lab-triade"></div>
+
       <h3 id="s-owasp-top-10-para-llm-2026-na-pratica-do-dev">OWASP Top 10 for LLMs 2026, in the dev's practice</h3>
       <p>The 2026 edition of the OWASP Top 10 for LLM applications came out in August 2026 and, for the first time, used data from real incidents in the ranking. The list is aimed at those who build applications with LLMs, but seven items apply to those who use agents to program:</p>
       <div class="table-wrap stack-wrap">
@@ -1031,6 +1125,8 @@ WITH lote AS (
 DELETE FROM evento e
  USING lote
  WHERE e.id = lote.id;</code></pre>
+      <div class="lab" id="lab-migracao"></div>
+
       <h3 id="s-muitos-bancos-uma-migracao">Many databases, one migration</h3>
       <p>In environments with dozens or hundreds of databases, one per customer or per application, the script is the smallest problem. The risk is in the orchestration:</p>
       <ul>
@@ -1134,7 +1230,9 @@ Generated parts: [files or excerpts]
         <li>A qualitative retrospective with the team, because a number without context misleads.</li>
       </ol>
       <div class="callout"><span class="label">NOTE</span><p>If lead time and deployment frequency don't improve, generating code faster hasn't turned into results. Look for the bottleneck after the writing: review, tests, deploy and approvals.</p></div>
-    </section>
+    <div class="lab" id="lab-experimento"></div>
+
+      </section>
 
     <section id="antipadroes" aria-labelledby="h-antipadroes">
       <h2 id="h-antipadroes"><span class="n">17</span>Antipatterns</h2>
@@ -1398,6 +1496,130 @@ Generated parts: [files or excerpts]
     });
     update();
   });
+})();
+</script>
+<script>/* Laboratórios do livro. Tudo roda no aparelho; nada é enviado. */
+(function(){
+var T={loc:"en-US",copia:"Copy",copiado:"Copied",ncopia:"Could not copy",limpa:"Clear",rv:"Find the defect",rvi:"Five snippets in the style of what an agent hands you: they compile and look clean. Tap the lines you would not let through and check.",rvb:"Check",rvn:"Next snippet",rvm:"Mark at least one line, or say everything is fine.",rvok:"Everything is fine",rv1:"You found # of @.",rv2:" You marked # line with no defect.",rv3:" You marked # lines with no defect.",rvz:"Nothing to mark here: the snippet is correct.",rvy:"This snippet has a defect.",rvw:"Snippet # of @.",rvp:"Item # of the review list.",rvc:[ {t:"Billing report",g:"Groovy, Grails 2.x, Java 7",L:[  "def report(Date start) {",  "  def rows = []",  "  Order.findAllByCreatedAtGreaterThan(start).each { o ->",  "    def customer = Customer.get(o.customerId)",  "    rows << [customer.name, o.total]",  "  }",  "  try {",  "    file.write(rows.join('\\n'))",  "  } catch (Exception e) { }",  "  return rows.stream().limit(100).toList()",  "}"],  d:{3:["N+1 queries","One query per order inside the loop. With 10 thousand orders that is 10 thousand trips to the database. Fetch the customers at once, by a list of ids, or join.",15],     8:["Swallowed exception","If the write fails, nobody finds out: the method returns the rows as if it had saved them. Handle it or let it bubble up.",3],     9:["API that does not exist in this version","stream() is Java 8 and toList() is Java 16. The project is Java 7: this does not even compile. It is the most common mistake in legacy code.",4]}}, {t:"Invoice search",g:"Groovy, Grails 2.x",L:[  "def search(String filter, Map params) {",  "  def sql = \"select * from invoice where status = '\" + filter + \"'\"",  "  if (params.admin == 'true') {",  "    sql += \" and company_id is not null\"",  "  }",  "  return sessionFactory.currentSession.createSQLQuery(sql).list()",  "}"],  d:{1:["SQL concatenated with external input","A filter with a quote changes the query. Use a named parameter and let the driver escape it.",8],     2:["Authorization coming from the client","The server decides who is an admin, from the session, never a field that arrives in the request.",9]}}, {t:"Interest calculation test",g:"Spock",L:[  "void \"calculates the late interest\"() {",  "  given:",  "  def service = Mock(CalculationService)",  "  service.interest(_) >> 10",  "",  "  expect:",  "  service.interest(100) != null",  "}"],  d:{2:["Mock of what is under test","The mock replaces the very class that should be verified. The test passes even with the calculation wrong.",7],     6:["An assertion that verifies nothing","“not null” passes with any return value. Compare it with the expected value.",5]}}, {t:"Invoice table migration",g:"SQL, PostgreSQL",L:[  "ALTER TABLE invoice",  "  ADD COLUMN uid uuid NOT NULL DEFAULT gen_random_uuid();",  "",  "CREATE INDEX idx_invoice_period ON invoice (period);",  "",  "UPDATE invoice SET status = 'CLOSED';"],  d:{1:["A volatile default rewrites the whole table","With a constant default nothing is rewritten, since PostgreSQL 11. With gen_random_uuid(), every row is written again, with the table locked from start to finish.",16],     3:["Index without CONCURRENTLY","A plain CREATE INDEX holds writes until it finishes. Use CREATE INDEX CONCURRENTLY, outside a transaction.",16],     5:["UPDATE with no WHERE and no batches","It rewrites every row in a single transaction, bloats the table and holds up whoever arrives next. Go in batches.",15]},  f:"And SET lock_timeout is missing at the top: without it, the migration waits behind any long transaction and blocks the whole queue."}, {t:"Health plan integration",g:"Groovy",L:[  "class HealthPlanService {",  "  static final String TOKEN = 'sk-live-7f2a9c41b0'",  "",  "  def send(Patient p) {",  "    log.info(\"sending ${p.name}, ID ${p.taxId}\")",  "    def body = [name: p.name, taxId: p.taxId]",  "    return http.post(URL, body, [Authorization: TOKEN])",  "  }",  "}"],  d:{1:["Secret in the code","A token in the repository leaks into the Git history and into the agent's context. It comes from an environment variable or the vault.",10],     4:["Personal data in the log","Name and tax ID become a permanent record, and logs travel. Log the internal id.",10]}}],au:"How much autonomy for this task",aui:"The three questions from the chapter, answered in ten seconds.",au1:"How much does a mistake cost?",au1o:["A few minutes","A day of rework","Money, data or reputation"],au2:"Can it be checked automatically?",au2o:["Tests, types and CI catch the error","Partly","Only by looking, or only in production"],au3:"Is the task well specified?",au3o:["Definition of done and examples","More or less","Vague, still figuring it out"],aun:["N0 Chat","N1 Autocomplete","N2 Assisted editing","N3 Supervised agent","N4 Background agent"],aur:"Stay at # for this task.",aux:"Minimum safeguards",aus:[["Nothing sensitive in the prompt","Facts confirmed in the official documentation"],["Read before accepting; Tab is not review"],["Review the diff","Run the local tests"],["Its own branch","Approval for commands","No production credentials","One commit per step"],["Isolated environment","Least privilege","CI required","Human review","Never auto-merge"]],aue:["Mistakes are expensive here: stay close, approving every change.","With no automatic check, you are the check.","A vague task turns into rework at any level: specify it before letting the agent loose.","Cheap, checkable and well specified: this is where the agent pays off."],tr:"Build the lethal trifecta",tri:"Switch on your agent's capabilities and see when the leak door opens.",trc:[["Access to private data","Repository with .env, staging database, credentials on the machine"],["Untrusted content","Issues, web pages, dependency READMEs, PR comments"],["External communication","Open network, push, opening a PR, commenting, calling an API"]],trr:"All three together: the door is open.",trr2:"An instruction hidden in an issue tells the agent to read the .env and send the contents out, and it all looks like ordinary work.",trn:"# still missing for the trifecta to close.",trn2:"Without all three at once, a hidden instruction has no way to become a leak.",tr0:"None switched on: this agent will not get far, but it will not leak either.",trq:"Which of the three is easiest to drop in your task? That is the answer.",trx:["Ready-made examples",["Agent that reads issues and opens PRs","PR reviewer with no network","Local refactoring agent","Web research with synthetic data"]],tre:["All three. It is the classic case: anyone can write the issue.","It reads the company's code, but does not go out and does not read third-party content.","Only the repository, no network and no outside material.","It reads the web and talks to the web, but there is nothing private to leak."],ag:"Build your AGENTS.md",agi:"Fill in what the agent needs to know. Out comes a file to put at the root of the repository. It stays in this browser.",agp:"The project, in one line",agpv:"Billing system (monolith)",ags:"Stack and versions",agsv:"Java 7, Grails 2.5, PostgreSQL 13, Spock",agt:"Command that runs the tests",agtv:"./grailsw test-app unit:",agu:"Build or analysis command",aguv:"./grailsw codenarc",agc:"Project conventions",agcv:"Business rules in services; controllers only orchestrate. Errors: domain exceptions, never swallowed. Logs without personal data.",agx:"Ask before",agxo:["Adding or updating dependencies","Changing migrations already applied","Changing or deleting existing tests","Touching credentials and configuration","Running anything on the database"],agv:"Version warnings (generated from the stack)",agd:"How to deliver",agdo:["Small steps, one commit per step","Green tests before saying you are done","At the end: what changed, what was tested and what is left"],agr:"# lines, about @ words.",agr2:" Good size: one to two pages.",agr3:" It is getting long; cut whatever is vague.",agn:"A vague rule, like “write clean code”, does not change behavior. Every mistake the agent repeats twice becomes a line here.",agw:{java7:"Java 7: no lambdas, streams, Optional, java.time or default methods. Allowed: try-with-resources, diamond and multi-catch.",java8:"Java 8: no var, records, text blocks, switch expressions or List.of/toList().",java11:"Java 11: no records, text blocks, switch expressions, sealed types or pattern matching.",java17:"Java 17: no final pattern matching for switch, no virtual threads.",grails2:"Grails 2.x: configuration in grails-app/conf/*.groovy. Do not use application.yml, build.gradle or Interceptors (Grails 3+). Use Filters.",grails3:"Grails 3+: configuration in application.yml and build.gradle; Interceptors instead of Filters.",spring:"Spring Boot: check the version before suggesting properties and starters.",node:"Node: check what exists in this version before using a new API.",python:"Python: check the version before using recent syntax (match, | in types, nested f-strings).",postgres:"PostgreSQL: the SQL has to run on the production version. No syntax from newer versions."},mg:"Rehearse the migration",mgi:"Pick the operation and see what it locks, measured on PostgreSQL 19.",mgn3:["10 thousand","1 million","100 million"],mgn2:["10 thousand","1 million","100 million"],mgo:"Operation",mgt:"Table size",mglk:"Lock on the table",mgL:["Nothing","Reads and writes stop","Writes stop; reads carry on","Nobody stops"],mgs:["Instant: it only touches the catalog","Scans # rows","Rewrites # rows"],mgr:"#. @",mgf:"The safe way",mge:"The queue: while this operation waits, every SELECT that arrives after it waits too. That is what takes the system down, not the operation itself.",mgn:"Locks and rewrites measured by running each command on PostgreSQL 19 and reading pg_locks and the table's relfilenode. How long the scan or rewrite takes depends on the machine, the disk and how wide the row is: count seconds for millions of rows and minutes for hundreds of millions.",mgc:[{n:"ADD COLUMN with no default",s:"ALTER TABLE invoice ADD COLUMN notes text;",l:"AccessExclusive",b:1,c:0,f:"Already safe: it is instant. With lock_timeout it will not even sit in the queue."}, {n:"ADD COLUMN with a constant default",s:"ALTER TABLE invoice\n  ADD COLUMN paid boolean NOT NULL DEFAULT false;",l:"AccessExclusive",b:1,c:0,f:"Safe since PostgreSQL 11: the default goes in the catalog and the old rows are not touched."}, {n:"ADD COLUMN with a volatile default",s:"ALTER TABLE invoice\n  ADD COLUMN uid uuid NOT NULL DEFAULT gen_random_uuid();",l:"AccessExclusive",b:1,c:2,f:"In three steps: add the column with no default; fill it in batches; only then set the default. If you need NOT NULL, use CHECK ... NOT VALID and then VALIDATE."}, {n:"SET NOT NULL",s:"ALTER TABLE invoice ALTER COLUMN status SET NOT NULL;",l:"AccessExclusive",b:1,c:1,f:"First ADD CONSTRAINT ... CHECK (status IS NOT NULL) NOT VALID, then VALIDATE CONSTRAINT (which does not lock), and then SET NOT NULL is instant."}, {n:"ADD CHECK",s:"ALTER TABLE invoice ADD CONSTRAINT c_amount CHECK (amount >= 0);",l:"AccessExclusive",b:1,c:1,f:"Create it with NOT VALID and validate later, in another transaction."}, {n:"ADD CHECK NOT VALID",s:"ALTER TABLE invoice\n  ADD CONSTRAINT c_amount CHECK (amount >= 0) NOT VALID;",l:"AccessExclusive",b:1,c:0,f:"This is already the safe way. It applies to new rows right away; the old ones wait for the VALIDATE."}, {n:"VALIDATE CONSTRAINT",s:"ALTER TABLE invoice VALIDATE CONSTRAINT c_amount;",l:"ShareUpdateExclusive",b:3,c:1,f:"Already the safe way: it scans the table without locking reads or writes."}, {n:"CREATE INDEX",s:"CREATE INDEX idx_invoice_period ON invoice (period);",l:"Share",b:2,c:1,f:"Use CREATE INDEX CONCURRENTLY, outside a transaction. If it fails, the index is left INVALID: drop it and repeat."}, {n:"CREATE INDEX CONCURRENTLY",s:"CREATE INDEX CONCURRENTLY idx_invoice_period\n  ON invoice (period);",l:"ShareUpdateExclusive",b:3,c:1,f:"Already the safe way. It does not run inside a transaction and goes through the table twice, so it takes longer."}, {n:"Change the column type",s:"ALTER TABLE invoice ALTER COLUMN amount TYPE bigint;",l:"AccessExclusive",b:1,c:2,f:"New column, double write, backfill in batches, switch the reads and only then drop the old one."}, {n:"Widen the varchar",s:"ALTER TABLE invoice ALTER COLUMN status TYPE varchar(20);",l:"AccessExclusive",b:1,c:0,f:"Raising the limit does not rewrite. Lowering it does."}, {n:"ADD FOREIGN KEY",s:"ALTER TABLE invoice ADD CONSTRAINT fk_cust\n  FOREIGN KEY (customer_id) REFERENCES customer (id);",l:"ShareRowExclusive",b:2,c:1,f:"Create it with NOT VALID and validate later. Remember it also locks writes on the referenced table."}, {n:"DROP COLUMN",s:"ALTER TABLE invoice DROP COLUMN notes;",l:"AccessExclusive",b:1,c:0,f:"Instant, but it breaks whoever still uses the column: first stop reading, then stop writing, only then drop."}, {n:"Bulk UPDATE",s:"UPDATE invoice SET status = 'CLOSED'\n WHERE period = '2026-10-01';",l:"RowExclusive",b:0,c:1,f:"In batches of a few thousand, with a pause between them. It does not lock the table, but it locks every row and bloats the file."}, {n:"TRUNCATE",s:"TRUNCATE invoice;",l:"AccessExclusive",b:1,c:0,f:"Instant, and it deletes everything. In production, confirm the environment twice."}, {n:"VACUUM FULL",s:"VACUUM FULL invoice;",l:"AccessExclusive",b:1,c:2,f:"The table is offline while it runs. Prefer REPACK on 19, or pg_repack on earlier versions."}],ex:"Is your experiment fooling you?",exi:"You measured lead time before and after the AI. Does that difference mean anything?",exa:"Weeks of baseline",exb:"Deliveries per week",exc:"Lead time before",exd:"Lead time after",exv:"Variation between deliveries",exr:"A # drop in lead time.",exs:"With # deliveries measured and that much variation, a difference like this shows up in @ of cases even when the AI changed nothing.",exok:"Hardly just luck: # chance of showing up with no effect at all.",exbad:"This is still noise.",exmed:"It is borderline.",exh:"To decide, you would need about # deliveries, or a bigger difference.",exn:"Two-sample t test, two-tailed. It does not say the AI caused the difference: for that you need the same kind of task in both periods, and you also have to look at the change failure rate and rework.",exd2:"days",exw:"Fill in the fields with numbers."};
+function h(tag,a){var e=document.createElement(tag),k;for(k in a||{}){if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),a[k]);else if(k==="cls")e.className=a[k];else if(k in e)e[k]=a[k];else e.setAttribute(k,a[k])}for(var i=2;i<arguments.length;i++)if(arguments[i]!=null&&arguments[i]!==false)e.append(arguments[i]);return e}
+function caixa(id,t,s){var c=document.getElementById("lab-"+id);if(c)c.append(h("h3",{cls:"lt"},t),h("p",{cls:"ls"},s));return c}
+function bot(t,f,c){return h("button",{type:"button",cls:c||"lb",onclick:f},t)}
+function num(n,d){return n.toLocaleString(T.loc,{maximumFractionDigits:d===undefined?0:d})}
+function pct(x,d){return num(x*100,d||0)+"%"}
+function sub(t,a,b){return t.replace("#",function(){return a}).replace("@",function(){return b})}
+function vivo(cls){return h("p",{cls:"lr "+(cls||""),"aria-live":"polite"})}
+function copia(b,s){function f(m){return function(){b.textContent=m;setTimeout(function(){b.textContent=T.copia},1800)}}try{navigator.clipboard.writeText(s).then(f(T.copiado),f(T.ncopia))}catch(e){f(T.ncopia)()}}
+function sel(rot,ops,v,f){var s=h("select",{onchange:f});ops.forEach(function(o,i){s.append(h("option",{value:i},o))});s.value=v;var l=h("label",{},h("span",{},rot),s);l.v=function(){return+s.value};l.poe=function(k){s.value=k};return l}
+function campo(rot,v,f,n){var i=h("input",{type:n?"number":"text",value:v,inputMode:n?"decimal":null,min:n?0:null,step:"any",oninput:f});var l=h("label",{},h("span",{},rot),i);l.v=function(){return i.value};l.poe=function(x){i.value=x};return l}
+function area(rot,v,f){var i=h("textarea",{rows:3,value:v,oninput:f});var l=h("label",{},h("span",{},rot),i);l.v=function(){return i.value};l.poe=function(x){i.value=x};return l}
+function guarda(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function monta(id,f){var c=document.getElementById("lab-"+id);if(c)f(c)}
+
+/* ---------- ache o defeito ---------- */
+monta("revisao",function(c){caixa("revisao",T.rv,T.rvi);var n=0,M={},visto=false,
+  tit=h("p",{cls:"lcab"}),cod=h("ol",{cls:"cod"}),r=h("div",{"aria-live":"polite"}),pass=h("p",{cls:"ls"});
+  function pinta(){var k=T.rvc[n],D=k.d||{};pass.textContent=sub(T.rvw,n+1,T.rvc.length);
+    tit.replaceChildren(h("b",{},k.t),h("span",{},k.g));
+    cod.replaceChildren.apply(cod,k.L.map(function(l,i){var on=M[i],achou=visto&&D[i],erro=visto&&on&&!D[i];
+      return h("li",{cls:(on?"on ":"")+(visto?(D[i]?"def ":on?"nao ":""):""),},h("button",{type:"button","aria-pressed":String(!!on),disabled:visto||!l.trim(),onclick:function(){M[i]=!M[i];pinta()}},h("code",{},l||" ")))}));
+    bc.disabled=visto;bz.disabled=visto;bn.hidden=!visto;
+    if(!visto){r.replaceChildren();return}
+    var ach=Object.keys(D).filter(function(i){return M[i]}).length,tot=Object.keys(D).length,fp=Object.keys(M).filter(function(i){return M[i]&&!D[i]}).length;
+    var p=h("p",{cls:"lr "+(ach===tot&&!fp?"bom":ach?"meio":"mau")},tot?sub(T.rv1,ach,tot):(fp?T.rvy:T.rvz),fp?(fp===1?T.rv2:T.rv3).replace("#",fp):"");
+    var u=h("ul",{cls:"ach"});Object.keys(D).forEach(function(i){var x=D[i];u.append(h("li",{cls:M[i]?"ok":""},h("b",{},x[0]),h("span",{},x[1]),h("i",{},T.rvp.replace("#",x[2]))))});
+    r.replaceChildren(p,u,k.f?h("p",{cls:"ls"},k.f):"")}
+  var bc=bot(T.rvb,function(){visto=true;pinta()},"lb pri"),bz=bot(T.rvok,function(){M={};visto=true;pinta()}),
+      bn=bot(T.rvn,function(){n=(n+1)%T.rvc.length;M={};visto=false;pinta();c.scrollIntoView({block:"nearest"})},"lb pri");
+  c.append(tit,cod,h("p",{cls:"ls"},T.rvm),h("div",{cls:"lf"},bc,bz,bn),r,pass);pinta()});
+
+/* ---------- nível de autonomia ---------- */
+monta("autonomia",function(c){caixa("autonomia",T.au,T.aui);var r=vivo(),cx=h("div",{cls:"lg"}),
+  A=sel(T.au1,T.au1o,0,p),B=sel(T.au2,T.au2o,0,p),C=sel(T.au3,T.au3o,0,p);
+  function p(){var a=A.v(),b=B.v(),d=C.v(),n=4-(a*1.5+b+d);n=Math.max(0,Math.min(4,Math.round(n)));
+    var m=a===2?T.aue[0]:b===2?T.aue[1]:d===2?T.aue[2]:a+b+d===0?T.aue[3]:"";
+    cx.replaceChildren.apply(cx,T.aun.map(function(x,i){return h("div",{cls:i===n?"on":""},h("b",{},x.split(" ")[0]),h("span",{},x.split(" ").slice(1).join(" ")))}));
+    var u=h("ul");T.aus[n].forEach(function(x){u.append(h("li",{},x))});
+    r.replaceChildren(h("b",{},T.aur.replace("#",T.aun[n])),m?" "+m:"",h("p",{cls:"rot"},T.aux),u)}
+  c.append(h("div",{cls:"lc"},A,B,C),cx,r);p()});
+
+/* ---------- tríade ---------- */
+monta("triade",function(c){caixa("triade",T.tr,T.tri);var S=[false,false,false],r=vivo(),cx=h("div",{cls:"tri"}),
+  EX=[[1,1,1],[1,0,0],[1,0,0],[0,1,1]];
+  function p(){cx.replaceChildren.apply(cx,T.trc.map(function(x,i){return h("button",{type:"button",cls:S[i]?"on":"","aria-pressed":String(S[i]),onclick:function(){S[i]=!S[i];p()}},h("b",{},x[0]),h("span",{},x[1]))}));
+    var k=S.filter(Boolean).length;
+    r.replaceChildren(h("b",{cls:k===3?"mau":k?"":"bom"},k===3?T.trr:k===0?T.tr0:T.trn.replace("#",3-k)),
+      " ",k===3?T.trr2+" "+T.trq:k===0?"":T.trn2)}
+  var e=h("div",{cls:"lf"});T.trx[1].forEach(function(x,i){e.append(bot(x,function(){S=EX[i].map(Boolean);p();r.append(h("p",{cls:"ls"},T.tre[i]))}))});
+  c.append(cx,r,h("p",{cls:"rot"},T.trx[0]),e);p()});
+
+/* ---------- AGENTS.md ---------- */
+monta("agents",function(c){caixa("agents",T.ag,T.agi);var pre=h("pre",{},h("code")),r=vivo(),X=[],D=[],
+  g=guarda("pia-agents")||{},
+  P=campo(T.agp,g.p!==undefined?g.p:T.agpv,p),S=campo(T.ags,g.s!==undefined?g.s:T.agsv,p),
+  TT=campo(T.agt,g.t!==undefined?g.t:T.agtv,p),U=campo(T.agu,g.u!==undefined?g.u:T.aguv,p),CV=area(T.agc,g.c!==undefined?g.c:T.agcv,p);
+  function chk(L,sel,f){var d=h("div",{cls:"chk"});var st=L.map(function(_,i){return sel?sel.indexOf(i)>=0:true});
+    L.forEach(function(x,i){var b=h("input",{type:"checkbox",checked:st[i],onchange:function(){st[i]=b.checked;f()}});d.append(h("label",{cls:"ck"},b,x))});d.v=function(){return L.filter(function(_,i){return st[i]})};return d}
+  var XB=chk(T.agxo,g.x,function(){p()}),DB=chk(T.agdo,g.d,function(){p()});
+  function avisos(s){var k=s.toLowerCase(),o=[],W=T.agw;
+    if(/java\s*7|jdk\s*7|1\.7/.test(k))o.push(W.java7);else if(/java\s*8|1\.8/.test(k))o.push(W.java8);else if(/java\s*(9|10|11)\b/.test(k))o.push(W.java11);else if(/java\s*(1[2-7])\b/.test(k))o.push(W.java17);
+    if(/grails\s*2/.test(k))o.push(W.grails2);else if(/grails\s*([3-9]|1[0-9])/.test(k))o.push(W.grails3);
+    if(/spring/.test(k))o.push(W.spring);if(/node|express|typescript|javascript/.test(k))o.push(W.node);if(/python|django|flask/.test(k))o.push(W.python);if(/postgres|mysql|oracle|sql server|mariadb/.test(k))o.push(W.postgres);
+    return o}
+  function texto(){var L=["# AGENTS.md",""];
+    if(P.v().trim())L.push("## "+T.agp.split(",")[0],P.v().trim(),"");
+    if(S.v().trim()){L.push("## "+T.ags,"- "+S.v().trim());avisos(S.v()).forEach(function(x){L.push("- "+x)});L.push("")}
+    var cm=[];if(TT.v().trim())cm.push("- "+T.agt+": `"+TT.v().trim()+"`");if(U.v().trim())cm.push("- "+T.agu+": `"+U.v().trim()+"`");
+    if(cm.length){L.push("## "+(T.loc==="pt-BR"?"Comandos":"Commands"));L=L.concat(cm,[""])}
+    if(CV.v().trim()){L.push("## "+T.agc);CV.v().split(/\n|(?<=\.)\s+(?=[A-ZÀ-Ú])/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){L.push("- "+x)});L.push("")}
+    if(XB.v().length){L.push("## "+T.agx);XB.v().forEach(function(x){L.push("- "+x)});L.push("")}
+    if(DB.v().length){L.push("## "+T.agd);DB.v().forEach(function(x){L.push("- "+x)});L.push("")}
+    return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()+"\n"}
+  function p(){var t=texto();pre.firstChild.textContent=t;var li=t.split("\n").length,pa=(t.match(/\S+/g)||[]).length;
+    r.replaceChildren(h("b",{},sub(T.agr,num(li),num(pa))),pa<260?T.agr2:T.agr3);
+    guarda("pia-agents",{p:P.v(),s:S.v(),t:TT.v(),u:U.v(),c:CV.v(),x:T.agxo.map(function(_,i){return i}).filter(function(i){return XB.v().indexOf(T.agxo[i])>=0}),d:T.agdo.map(function(_,i){return i}).filter(function(i){return DB.v().indexOf(T.agdo[i])>=0})})}
+  var bc=bot(T.copia,function(){copia(bc,texto())},"lb pri");
+  c.append(h("div",{cls:"lc"},P,S,TT,U),CV,h("p",{cls:"rot"},T.agx),XB,h("p",{cls:"rot"},T.agd),DB,h("div",{cls:"lcab2"},h("b",{},"AGENTS.md"),bc),pre,r,h("p",{cls:"ls"},T.agn));p()});
+
+/* ---------- migração ---------- */
+monta("migracao",function(c){caixa("migracao",T.mg,T.mgi);var r=vivo(),pre=h("pre",{},h("code")),bars=h("div",{cls:"mgb"}),fix=h("div",{cls:"fix"}),
+  O=sel(T.mgo,T.mgc.map(function(x){return x.n}),2,p),N=sel(T.mgt,T.mgn2,1,p);
+  function p(){var k=T.mgc[O.v()],n=N.v();pre.firstChild.textContent=k.s;
+    var tempo=k.c===0?T.mgs[0]:T.mgs[k.c].replace("#",T.mgn3[n]);
+    bars.replaceChildren(h("div",{cls:"b"+k.b},h("span",{},T.mglk),h("b",{},k.l+"Lock"),h("i",{},T.mgL[k.b])));
+    var risco=k.b===1&&k.c>0?"mau":k.b===1||k.b===2?"meio":"bom";
+    r.replaceChildren(h("b",{cls:risco},sub(T.mgr,k.l+"Lock",tempo+".")),k.b===1?" "+T.mge:"");
+    fix.replaceChildren(h("b",{},T.mgf),h("span",{},k.f));N.hidden=k.c===0}
+  c.append(h("div",{cls:"lc"},O,N),pre,bars,r,fix,h("p",{cls:"ls"},T.mgn));p()});
+
+/* ---------- experimento ---------- */
+monta("experimento",function(c){caixa("experimento",T.ex,T.exi);var r=vivo(),v=h("div"),
+  A=campo(T.exa,"5",p,1),B=campo(T.exb,"6",p,1),C=campo(T.exc,"9",p,1),D=campo(T.exd,"7",p,1),E=campo(T.exv,"4",p,1);
+  /* t de Student bilateral: Lentz (1976) para a incompleta beta, suficiente aqui */
+  function lgam(x){var g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7],s=.99999999999980993,i;for(i=0;i<8;i++)s+=g[i]/(x+i+1);return Math.log(2.5066282746310005*s/x)+(x+.5)*Math.log(x+7.5)-(x+7.5)}
+  function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,cc=1,d=1-qab*x/qap,m,m2,aa,del,hh;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;hh=d;
+    for(m=1;m<200;m++){m2=2*m;aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;cc=1+aa/cc;if(Math.abs(cc)<1e-30)cc=1e-30;d=1/d;hh*=d*cc;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;cc=1+aa/cc;if(Math.abs(cc)<1e-30)cc=1e-30;d=1/d;del=d*cc;hh*=del;if(Math.abs(del-1)<3e-12)break}return hh}
+  function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;var f=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?f*betacf(a,b,x)/a:1-f*betacf(b,a,1-x)/b}
+  function pval(t,df){return ibeta(df/2,.5,df/(df+t*t))}
+  function tcrit(df){var a=0,b=20,i;for(i=0;i<60;i++){var m=(a+b)/2;if(pval(m,df)>.05)a=m;else b=m}return(a+b)/2}
+  function p(){var sem=+A.v(),pw=+B.v(),m1=+C.v(),m2=+D.v(),sd=+E.v();
+    if(![sem,pw,m1,m2,sd].every(function(x){return isFinite(x)&&x>0})||m1<=0){r.textContent=T.exw;v.replaceChildren();return}
+    var n=Math.max(2,Math.round(sem*pw)),dif=m1-m2,df=2*n-2,se=sd*Math.sqrt(2/n),t=Math.abs(dif)/se,pv=Math.min(1,pval(t,df)),
+      nec=2*Math.pow((1.959964+.841621)*sd/Math.abs(dif||1e-9),2);
+    var X=function(x){return 30+(x+4)/8*300},Y=function(y){return 96-y*74},g="",i,L=[],mx=0,s2=se;
+    for(i=-4;i<=4;i+=.08){var y=Math.exp(-i*i/2);mx=Math.max(mx,y);L.push([X(i),y])}
+    L=L.map(function(q){return[q[0],Y(q[1]/mx)]});
+    g='<path class="eixo" d="M30 96H330"/><path class="curva" d="M'+L.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join("L")+'"/>';
+    var tc=tcrit(df),zz=Math.max(-4,Math.min(4,dif/se*(dif<0?-1:1)));
+    [[-tc,"c"],[tc,"c"]].forEach(function(o){if(Math.abs(o[0])<=4)g+='<path class="lim" d="M'+X(o[0])+' 14V96"/>'});
+    g+='<path class="aqui" d="M'+X(zz)+' 8V96"/><text class="rot" x="'+Math.min(300,X(zz))+'" y="6" text-anchor="middle">t = '+num(t,1)+"</text>";
+    [-4,-2,0,2,4].forEach(function(x){g+='<text class="ts" x="'+X(x)+'" y="110" text-anchor="middle">'+num(x)+"</text>"});
+    v.innerHTML='<svg viewBox="0 0 356 116" role="img" aria-label="'+T.ex+'">'+g+"</svg>";
+    var bom=pv<.05,meio=pv<.15;
+    r.replaceChildren(h("b",{},T.exr.replace("#",pct(Math.abs(dif)/m1))+" "),
+      h("span",{cls:bom?"bom":meio?"meio":"mau"},bom?T.exok.replace("#",pv<.001?"<0,1%":pct(pv,1)):(meio?T.exmed:T.exbad)+" "),
+      " "+sub(T.exs,num(2*n),pct(pv,pv<.1?1:0)),bom?"":" "+T.exh.replace("#",num(Math.ceil(nec*2/10)*10)))}
+  c.append(h("div",{cls:"lc"},A,B),h("div",{cls:"lc"},C,D,E),v,r,h("p",{cls:"ls"},T.exn));p()});
 })();
 </script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#2264cf" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/programacao-competitiva/" style="--c:#e7e4df;--t:#121110;--f:#c8371e"><b style="font-family:l-schg8">150 problems in Groovy</b><span>From ad hoc to max flow: each one explained, with code ready to submit.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M29 56C30 72 46 78 50 96M58 47C58 66 52 78 50 96M76 70C72 82 56 84 50 96" stroke-width="2.6"/><ellipse class="b" cx="29" cy="33" rx="18" ry="22"/><path d="M29 53.9l-4.5 6.5h9z" style="fill:var(--f)"/><ellipse style="fill:#2f6fd6" cx="58" cy="25" rx="17" ry="20.7"/><path d="M58 44.7l-4.5 6.5h9z" style="fill:#2f6fd6"/><ellipse style="fill:#e8a317" cx="76" cy="50" rx="15.5" ry="18.9"/><path d="M76 68l-4.5 6.5h9z" style="fill:#e8a317"/></svg></a><a class="l" href="/en/biblioteca/postgresql/" style="--c:#fff1a8;--t:#1240e0;--f:#d8402a"><b style="font-family:l-spag7">PostgreSQL inside out</b><span>Processes, pages, MVCC, VACUUM, WAL and the planner, down to the bytes.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="12" y="7" width="76" height="86" rx="5" stroke-width="6"/><rect x="23" y="18" width="54" height="8" rx="1.5"/><rect class="b" x="23" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="34.6" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="46.2" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="57.8" y="32" width="7.6" height="7.6" rx="1.2"/><rect x="59" y="47" width="18" height="9" rx="1.5" opacity=".45"/><rect x="41" y="60" width="36" height="9" rx="1.5" opacity=".70"/><rect x="23" y="73" width="54" height="9" rx="1.5"/></svg></a><a class="l" href="/en/biblioteca/lean/" style="--c:#00a862;--t:#07130d;--f:#ffffff"><b style="font-family:l-spag7">Proving theorems with Lean</b><span>From installation to tactics: programs and proofs that the computer checks.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M15 14V86M15 50H42" stroke-width="12"/><path class="d" d="M56 57L69 72L94 34" stroke-width="11"/></svg></a><p><a href="/en/biblioteca/#computacao">Computing and AI</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=f1cb06dd"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
