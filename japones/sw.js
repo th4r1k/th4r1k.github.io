@@ -12,7 +12,7 @@ const ARQUIVOS = {
  "conteudo/r.html": "34d409684365",
  "conteudo/v.html": "525a76a3c506",
  "css/aparelho.css": "24e3d95fcf62",
- "css/estilo.css": "71791a2a887d",
+ "css/estilo.css": "368e5683e365",
  "data/kanji.json": "3dc431b18ee5",
  "data/palavras.json": "5004b6e97051",
  "data/radicais.json": "b6d6a948eb97",
