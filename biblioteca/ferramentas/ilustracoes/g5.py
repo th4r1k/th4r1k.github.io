@@ -188,7 +188,8 @@ def P_corte():
     for k,(x,z,r) in enumerate(((-.6,.7,.036),(-.596,.765,.03),(-.584,.825,.025),(-.565,.88,.02),(-.541,.93,.014))): cel((x,-.03,z),(r,r,.04-.002*k),tr,.75,.1*k+.03)
     for n_,p in dict(tri=(-.585,0,.86),cut=(.97,0,.65),eps=(.96,0,.572),pal=(.96,0,.33),lac=(.93,0,-.05),xil=(.1,0,-.06),flo=(.06,0,-.22),epi=(.95,0,-.545),est=(.236,0,-.545),poro=(2/13,0,-.62)).items(): marca(n_,*p)
     estudio(1300,1080,56,centro=(0,0,.15),tam=2.12); grava('P_corte',1300,1080,.15,2.12)
-for n in (A_ or C5):
-    limpa(); g3.ANC.clear(); M_.clear()
-    try: C5[n](); faz(n)
-    except Exception as e: import traceback; print('ERRO',n,traceback.format_exc()[-700:],flush=True)
+if __name__=='__main__':
+  for n in (A_ or C5):
+      limpa(); g3.ANC.clear(); M_.clear()
+      try: C5[n](); faz(n)
+      except Exception as e: import traceback; print('ERRO',n,traceback.format_exc()[-700:],flush=True)
