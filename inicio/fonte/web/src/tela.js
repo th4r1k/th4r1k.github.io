@@ -21,7 +21,7 @@ export class Tela {
   pronto() { raiz.classList.add('pronto'); const b = $('#navegar'); b.disabled = false; b.textContent = t_('Navegar', 'Set sail') }
   liga(cb) {
     this.cb = cb; $('#navegar').addEventListener('click', () => cb.comeca());
-    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : t_('Contato', 'Contact'); b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0 } }
+    const c = $('#rotulos'); for (const id of ROTA) { const a = app(id), b = document.createElement('button'); b.className = 'rot'; b.tabIndex = -1; b.textContent = a ? a.curto : t_('Contato', 'Contact'); b.style.cssText = a ? `--c:${a.cor};--t:${a.tinta}` : '--c:#fff;--t:#14213f'; b.addEventListener('click', () => cb.vai(id)); c.append(b); this.rot[id] = { el: b, v: 0, vis: null, w: 0, n: 0, o: 0, quer: 0 } }
   }
   /** enquanto o mar carrega, trocar de ilha só muda o destino */
   ir(id) { if (!this.destino) return this.cb.vai(id); try { history.replaceState(history.state, '', '#' + id) } catch { } this.espera(id) }
@@ -46,10 +46,27 @@ export class Tela {
     const l = $('#lista'); if (abre === this.aberta) return; this.aberta = abre; raiz.classList.toggle('lista', abre); l.inert = !abre; for (const q of ['#pe', '#topo', '#rotulos']) $(q).inert = abre; if (!raiz.classList.contains('dentro')) $('#abertura').inert = abre;
     if (abre) { this.estantes(); if (onde === 'livros') $('#livros').open = true; this.foco = document.activeElement; l.scrollTop = 0; const a = onde && onde !== 'topo' ? l.querySelector('#' + onde) : null; (a || l.querySelector('h2')).focus({ preventScroll: true }); if (a) a.scrollIntoView({ block: 'start' }) } else this.foco?.focus?.({ preventScroll: true });
   }
-  rotulos(l, cam, modo, W, H, ilha, b) {
-    const v = this._v ||= new T.Vector3(), topo = W < 760 ? 118 : 96; for (const i of l) { const r = this.rot[i.id]; if (!r) continue; let a = 0; if (i.pronta && i.rot && modo !== 'abertura' && i !== ilha) { v.copy(i.rot).project(cam); const d = cam.position.distanceTo(i.rot); if (v.z < 1 && Math.abs(v.x) < 1.02 && v.y < .98 && v.y > -.6) { a = Math.min(1, Math.max(0, (d - 12) / 14)) * (d > 330 ? Math.max(0, 1 - (d - 330) / 60) : 1); if (modo === 'ilha') a *= W < H || Math.abs(r.x - W * .63) < W * .15 ? 0 : .92; if (r.tapa) a = 0; r.x = (v.x * .5 + .5) * W; r.y = (.5 - v.y * .5) * H; r.s = Math.min(1, .74 + 26 / d) } }
-      r.v += ((a > .1 ? a : 0) - r.v) * .16; const vis = r.v > .03; if (vis !== r.vis) { r.vis = vis; r.el.style.visibility = vis ? 'visible' : 'hidden' } if (vis) { r.w ||= r.el.offsetWidth; const m = r.w * r.s / 2 + 8, x = Math.min(W - m, Math.max(m, r.x)), y = Math.max(topo, r.y); r.cx = x; r.cy = y; r.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%) scale(${r.s.toFixed(3)})`; r.el.style.opacity = r.v.toFixed(2); r.d = cam.position.distanceTo(i.rot); r.el.style.zIndex = 1000 - Math.round(r.d) } }
-    // etiquetas que se atropelam: a mais perto fica
-    const o = l.map(i => this.rot[i.id]).filter(r => r && r.vis && r.d).sort((a, b) => a.d - b.d); o.forEach((r, k) => { r.tapa = o.slice(0, k).some(q => !q.tapa && Math.abs(q.cx - r.cx) < (q.w * q.s + r.w * r.s) / 2 + 6 && Math.abs(q.cy - r.cy) < 34) })
+  rotulos(l, cam, modo, W, H, ilha) {
+    if (!this.letras) { this.letras = 1; document.fonts?.ready.then(() => { for (const k in this.rot) this.rot[k].w = 0 }) }      // a largura muda quando a letra do site chega
+    const v = this._v ||= new T.Vector3(), topo = W < 760 ? 118 : 96, meio = Math.tan(cam.fov * Math.PI / 360) * cam.aspect, farol = l.find(i => i.id === 'farol'), o = [];
+    for (const i of l) {
+      const r = this.rot[i.id]; if (!r) continue; r.quer = 0; if (!i.pronta || !i.rot || modo === 'abertura' || i === ilha) continue;
+      // a placa vale enquanto algum pedaço da ilha aparece: perto da borda ela encosta no lado da tela
+      v.copy(i.rot).project(cam); const d = cam.position.distanceTo(i.rot), folga = Math.min(.6, i.r / (d * meio)); if (v.z >= 1 || Math.abs(v.x) > 1 + folga || v.y > 3 || v.y < -.6) continue;
+      // ilha inteira escondida atrás da torre do farol: o nome dela em cima dos livros só confunde
+      if (i !== farol) { const cx = cam.position.x - farol.px, cz = cam.position.z - farol.pz, dx = i.px - cam.position.x, dz = i.pz - cam.position.z, u = -(cx * dx + cz * dz) / (dx * dx + dz * dz); if (u > 0 && u < 1 && Math.hypot(cx + dx * u, cz + dz * u) + i.r * u * .8 < 11) continue }
+      let a = Math.min(1, Math.max(0, (d - 5) / 8)) * (d > 330 ? Math.max(0, 1 - (d - 330) / 60) : 1); r.x = (v.x * .5 + .5) * W; if (modo === 'ilha') a *= W < H || Math.abs(r.x - W * .63) < W * .15 ? 0 : .92; if (a <= .1) continue;
+      r.w ||= r.el.offsetWidth; r.d = d; r.s = Math.min(1, .74 + 26 / d); const m = r.w * r.s / 2 + 8; r.cx = Math.min(W - m, Math.max(m, r.x)); r.cy = Math.max(topo, (.5 - v.y * .5) * H); r.quer = a; o.push(r);
+    }
+    // placas que se atropelam: a mais perto fica no lugar e a de trás sobe um andar, com a haste mais comprida. Só some, naquele quadro, a que não achar lugar
+    o.sort((p, q) => p.d - q.d); const posto = [];
+    for (const r of o) {
+      const cabe = (n, f) => { const y = r.cy - n * 40; return y >= topo && !posto.some(q => Math.abs(q.cx - r.cx) < (q.w * q.s + r.w * r.s) / 2 + f && Math.abs(q.cy - q.n * 40 - y) < 36 + f / 3) };
+      const antes = r.n, n = [0, 1, 2, 3, -1, -2].find(n => cabe(n, n === antes ? 4 : 14)); if (n === undefined) r.quer = 0; else { if (r.v < .03) r.o = n * 40; r.n = n; posto.push(r) }
+    }
+    for (const i of l) {
+      const r = this.rot[i.id]; if (!r) continue; r.v += (r.quer - r.v) * .16; const vis = r.v > .03; if (vis !== r.vis) { r.vis = vis; r.el.style.visibility = vis ? 'visible' : 'hidden' } if (!vis) continue;
+      r.o += ((r.n || 0) * 40 - r.o) * .18; r.el.style.transform = `translate(${r.cx.toFixed(1)}px,${(r.cy - r.o).toFixed(1)}px) translate(-50%,-100%) scale(${r.s.toFixed(3)})`; r.el.style.setProperty('--h', (22 + Math.max(0, r.o) / r.s).toFixed(0) + 'px'); r.el.style.opacity = r.v.toFixed(2); r.el.style.zIndex = 1000 - Math.round(r.d);
+    }
   }
 }
