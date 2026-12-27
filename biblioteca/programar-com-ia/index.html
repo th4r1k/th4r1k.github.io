@@ -336,6 +336,92 @@ figcaption { font-size: .93rem; color: var(--muted); margin-top: 8px; }
 
 footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; max-width: 74ch; }
 
+
+/* ---------- Laboratórios ---------- */
+.lab { margin: 28px 0; padding: 18px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.lab:empty { height: 0; padding: 0; border-width: 0; margin: 0; overflow: hidden; } /* sem JS some, e o observador ainda enxerga */
+.lab [hidden] { display: none !important; }
+.lab > .lt { font-family: var(--font-display); font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+.lab p { margin: 0 0 12px; max-width: none; }
+.lab .ls { font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.lab .rot { font-family: var(--font-display); font-weight: 700; font-size: 14px; margin: 16px 0 6px; }
+.lab > :last-child { margin-bottom: 0; }
+.lab .lr { font-size: 16px; }
+.lab .lr .bom, .lab b.bom { color: var(--ok); } .lab .mau, .lab b.mau { color: var(--bad); } .lab .meio, .lab b.meio { color: var(--warn); }
+.lab label { display: block; font-size: 14.5px; margin: 0 0 12px; }
+.lab label > span { display: block; font-weight: 700; margin: 0 0 4px; }
+.lab select, .lab input[type=text], .lab input[type=number], .lab textarea {
+  width: 100%; font: 16px var(--font-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; min-height: 44px; }
+.lab textarea { font-size: 15px; line-height: 1.45; resize: vertical; }
+.lab .lc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 22px; }
+.lab .lf { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.lab .lb { font: 700 14.5px var(--font-body); color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; min-height: 44px; padding: 8px 14px; cursor: pointer; }
+.lab .lb:hover { border-color: var(--accent); }
+.lab .pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.lab .lb:disabled { opacity: .45; cursor: default; }
+.lab pre { background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; margin: 0 0 12px; }
+.lab pre code { font: 13.5px/1.6 var(--font-mono); white-space: pre; }
+.lab .lcab { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.lab .lcab b { font-family: var(--font-display); font-size: 16px; }
+.lab .lcab span { font: 13px var(--font-mono); color: var(--muted); }
+.lab .lcab2 { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 16px 0 6px; }
+.lab .lcab2 b { font: 700 14px var(--font-mono); }
+/* ache o defeito */
+.lab .cod { list-style: none; counter-reset: ln; margin: 0 0 12px; padding: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.lab .cod { overflow-x: auto; }
+.lab .cod li { min-width: max-content; counter-increment: ln; margin: 0; display: grid; grid-template-columns: 2.4em minmax(0, 1fr); align-items: stretch; }
+.lab .cod li::before { content: counter(ln); font: 12px/2.3 var(--font-mono); color: var(--muted); text-align: right; padding-right: 8px; border-right: 1px solid var(--line); }
+.lab .cod button { display: block; width: 100%; text-align: left; background: none; border: 0; border-left: 4px solid transparent; padding: 3px 10px; cursor: pointer; color: inherit; font: inherit; min-height: 30px; }
+.lab .cod code { font: 13.5px/1.75 var(--font-mono); white-space: pre; }
+.lab .cod button:disabled { cursor: default; }
+.lab .cod li.on button { background: var(--accent-soft); border-left-color: var(--accent); }
+.lab .cod li.def button { background: var(--bad-soft); border-left-color: var(--bad); }
+.lab .cod li.nao button { background: var(--warn-soft); border-left-color: var(--warn); }
+.lab .ach { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.lab .ach li { margin: 0; border-left: 4px solid var(--bad); background: var(--bad-soft); border-radius: 0 6px 6px 0; padding: 9px 12px; }
+.lab .ach li.ok { border-color: var(--ok); background: var(--ok-soft); }
+.lab .ach b { display: block; }
+.lab .ach i { display: block; font-style: normal; font-size: 13px; color: var(--muted); margin-top: 2px; }
+/* autonomia */
+.lab .lg { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 6px; margin: 0 0 14px; }
+.lab .lg div { border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; font-size: 13.5px; line-height: 1.3; }
+.lab .lg div.on { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.lab .lg b { display: block; font-family: var(--font-mono); }
+.lab .lr ul { margin: 4px 0 0; padding-left: 18px; }
+.lab .lr li { font-size: 14.5px; }
+/* tríade */
+.lab .tri { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 8px; margin: 0 0 14px; }
+.lab .tri button { text-align: left; border: 2px dashed var(--line); background: var(--bg); color: var(--muted); border-radius: var(--radius); padding: 11px 13px; cursor: pointer; font: inherit; }
+.lab .tri button.on { border-style: solid; border-color: var(--bad); background: var(--bad-soft); color: var(--ink); }
+.lab .tri b { display: block; font-family: var(--font-display); font-size: 15.5px; margin-bottom: 2px; }
+.lab .tri span { font-size: 13px; line-height: 1.35; }
+/* checkboxes */
+.lab .chk { display: grid; gap: 2px; margin: 0 0 12px; }
+.lab .ck { display: flex; gap: 10px; align-items: center; min-height: 40px; margin: 0; font-weight: 400; }
+.lab .ck input { width: 19px; height: 19px; flex: none; accent-color: var(--accent); }
+/* migração */
+.lab .mgb { margin: 0 0 12px; }
+.lab .mgb div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; border-left: 6px solid var(--muted); background: var(--bg); border-radius: 0 6px 6px 0; padding: 9px 12px; }
+.lab .mgb span { font-size: 13px; color: var(--muted); }
+.lab .mgb b { font: 700 15px var(--font-mono); grid-row: 2; }
+.lab .mgb i { grid-column: 2; grid-row: 1 / 3; align-self: center; font-style: normal; font-size: 14px; text-align: right; }
+.lab .mgb .b1 { border-color: var(--bad); background: var(--bad-soft); }
+.lab .mgb .b2 { border-color: var(--warn); background: var(--warn-soft); }
+.lab .mgb .b3, .lab .mgb .b0 { border-color: var(--ok); background: var(--ok-soft); }
+.lab .fix { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 0 6px 6px 0; padding: 10px 13px; margin: 0 0 12px; }
+.lab .fix b { display: block; font-family: var(--font-display); font-size: 14px; }
+/* experimento */
+.lab svg { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 0 10px; }
+.lab svg .curva { fill: none; stroke: var(--muted); stroke-width: 2; }
+.lab svg .eixo { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.lab svg .lim { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; fill: none; }
+.lab svg .aqui { stroke: var(--accent); stroke-width: 2.5; fill: none; }
+.lab svg text { font: 11px var(--font-mono); fill: var(--muted); }
+.lab svg .rot { fill: var(--accent); font-weight: 700; }
+@media print { .lab { display: none; } }
+
 @media print {
   .toc-side, .toc-fab, .progress, .copy, .btn-ghost { display: none !important; }
   .shell { display: block; }
@@ -411,7 +497,7 @@ footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--li
       </div>
     </header>
 
-    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min"><li><span><strong>Escrever deixou de ser o gargalo.</strong> Decidir, dar contexto e verificar é o trabalho.</span></li><li><span><strong>Você responde pelo código.</strong> Se não consegue explicar a linha, ela não entra.</span></li><li><span><strong>Contexto antes de prompt.</strong> O modelo só sabe o que está na sessão.</span></li><li><span><strong>Teste é o contrato.</strong> Escreva ou aprove antes de pedir a implementação.</span></li><li><span><strong>Autonomia conforme o risco.</strong> Quanto maior o custo do erro, mais perto você fica.</span></li></ol><h3 id="va-direto">Vá direto ao que você precisa</h3><ul class="pc-rumo"><li><a href="#prompts"><b>Quero prompts prontos</b>Biblioteca para copiar</a></li><li><a href="#legado"><b>Meu sistema é antigo</b>IA em sistemas legados</a></li><li><a href="#sql"><b>Uso com banco de dados</b>O que pode e o que não pode</a></li><li><a href="#revisao"><b>Vou revisar um PR de IA</b>Onde procurar defeito</a></li><li><a href="#exemplo"><b>Quero ver um caso inteiro</b>Da exploração ao deploy</a></li><li><a href="#checklists"><b>Quero listas de bolso</b>Antes, durante e depois</a></li></ul></div></section><!--/abre-->
+    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min"><li><span><strong>Escrever deixou de ser o gargalo.</strong> Decidir, dar contexto e verificar é o trabalho.</span></li><li><span><strong>Você responde pelo código.</strong> Se não consegue explicar a linha, ela não entra.</span></li><li><span><strong>Contexto antes de prompt.</strong> O modelo só sabe o que está na sessão.</span></li><li><span><strong>Teste é o contrato.</strong> Escreva ou aprove antes de pedir a implementação.</span></li><li><span><strong>Autonomia conforme o risco.</strong> Quanto maior o custo do erro, mais perto você fica.</span></li></ol><h3 id="va-direto">Vá direto ao que você precisa</h3><ul class="pc-rumo"><li><a href="#prompts"><b>Quero prompts prontos</b>Biblioteca para copiar</a></li><li><a href="#legado"><b>Meu sistema é antigo</b>IA em sistemas legados</a></li><li><a href="#lab-migracao"><b>Uso com banco de dados</b>Ensaie a migração antes de rodar</a></li><li><a href="#lab-revisao"><b>Vou revisar um PR de IA</b>Ache o defeito em cinco trechos</a></li><li><a href="#exemplo"><b>Quero ver um caso inteiro</b>Da exploração ao deploy</a></li><li><a href="#checklists"><b>Quero listas de bolso</b>Antes, durante e depois</a></li></ul></div></section><!--/abre-->
 <section id="muda" aria-labelledby="h-muda">
       <h2 id="h-muda"><span class="n">01</span>O que muda para o sênior</h2>
       <p>Com IA, escrever código deixa de ser o gargalo. O trabalho difícil passa a ser decidir o que construir, dar ao modelo o contexto certo, verificar o que ele produziu e manter o sistema compreensível para quem vai mantê-lo. Um agente gera mais código por hora do que qualquer pessoa consegue revisar com atenção. Por isso o valor do sênior migra para especificação, julgamento e verificação.</p>
@@ -520,7 +606,9 @@ footer.end { margin-top: 56px; padding-top: 16px; border-top: 1px solid var(--li
       </ol>
       <p>Se errar é caro, se é difícil verificar ou se a tarefa é vaga, fique entre N0 e N2. Se é barata, verificável e bem especificada, N3 e N4 rendem.</p>
       <div class="callout caution"><span class="label">CUIDADO</span><p>Agentes em paralelo multiplicam o volume de revisão. Limite as tarefas simultâneas ao que você consegue revisar com atenção no mesmo dia.</p></div>
-    </section>
+    <div class="lab" id="lab-autonomia"></div>
+
+      </section>
 
     <section id="fluxo" aria-labelledby="h-fluxo">
       <h2 id="h-fluxo"><span class="n">06</span>Fluxo de trabalho</h2>
@@ -646,6 +734,8 @@ leia docs/arquitetura.md.
         <li>Cada erro que o agente repetir duas vezes vira uma linha no arquivo.</li>
         <li>Comandos testados. Comando quebrado ensina o agente a improvisar.</li>
       </ul>
+
+      <div class="lab" id="lab-agents"></div>
 
       <h3 id="s-gestao-da-sessao">Gestão da sessão</h3>
       <ul>
@@ -835,6 +925,8 @@ arquivos. Marque como "A CONFIRMAR" tudo o que for inferência.</code></pre>
         <li>Explicação confiante sem evidência: “isso resolve o problema”.</li>
       </ul>
 
+      <div class="lab" id="lab-revisao"></div>
+
       <h3 id="s-segunda-opiniao-sem-se-enganar">Segunda opinião sem se enganar</h3>
       <ul>
         <li>Sessão nova, sem o histórico da implementação. O mesmo contexto tende a defender as mesmas escolhas.</li>
@@ -935,6 +1027,8 @@ arquivos. Marque como "A CONFIRMAR" tudo o que for inferência.</code></pre>
         <li><strong>Sempre:</strong> aprovação humana para ações com efeito externo e registro do que o agente executou.</li>
       </ul>
 
+      <div class="lab" id="lab-triade"></div>
+
       <h3 id="s-owasp-top-10-para-llm-2026-na-pratica-do-dev">OWASP Top 10 para LLM 2026, na prática do dev</h3>
       <p>A edição 2026 do OWASP Top 10 para aplicações com LLM saiu em agosto de 2026 e, pela primeira vez, usou dados de incidentes reais na classificação. A lista mira quem constrói aplicações com LLM, mas sete itens se aplicam a quem usa agentes para programar:</p>
       <div class="table-wrap stack-wrap">
@@ -1031,6 +1125,8 @@ WITH lote AS (
 DELETE FROM evento e
  USING lote
  WHERE e.id = lote.id;</code></pre>
+      <div class="lab" id="lab-migracao"></div>
+
       <h3 id="s-muitos-bancos-uma-migracao">Muitos bancos, uma migração</h3>
       <p>Em ambientes com dezenas ou centenas de bancos, um por cliente ou por aplicação, o script é o menor problema. O risco está na orquestração:</p>
       <ul>
@@ -1134,7 +1230,9 @@ Partes geradas: [arquivos ou trechos]
         <li>Retrospectiva qualitativa com o time, porque número sem contexto engana.</li>
       </ol>
       <div class="callout"><span class="label">NOTA</span><p>Se o lead time e a frequência de deploy não melhoram, gerar código mais rápido não virou resultado. Procure o gargalo depois da escrita: revisão, testes, deploy e aprovações.</p></div>
-    </section>
+    <div class="lab" id="lab-experimento"></div>
+
+      </section>
 
     <section id="antipadroes" aria-labelledby="h-antipadroes">
       <h2 id="h-antipadroes"><span class="n">17</span>Antipadrões</h2>
@@ -1398,6 +1496,130 @@ Partes geradas: [arquivos ou trechos]
     });
     update();
   });
+})();
+</script>
+<script>/* Laboratórios do livro. Tudo roda no aparelho; nada é enviado. */
+(function(){
+var T={loc:"pt-BR",copia:"Copiar",copiado:"Copiado",ncopia:"Não deu para copiar",limpa:"Limpar",rv:"Ache o defeito",rvi:"Cinco trechos no estilo do que um agente entrega: compilam e parecem limpos. Toque nas linhas que você não deixaria passar e confira.",rvb:"Conferir",rvn:"Próximo trecho",rvm:"Marque ao menos uma linha, ou diga que está tudo certo.",rvok:"Está tudo certo",rv1:"Achou # de @.",rv2:" Marcou # linha sem defeito.",rv3:" Marcou # linhas sem defeito.",rvz:"Nada a marcar aqui: o trecho está correto.",rvy:"Este trecho tem defeito.",rvw:"Trecho # de @.",rvp:"Item # da lista de revisão.",rvc:[ {t:"Relatório de faturamento",g:"Groovy, Grails 2.x, Java 7",L:[  "def relatorio(Date inicio) {",  "  def linhas = []",  "  Pedido.findAllByCriadoEmGreaterThan(inicio).each { p ->",  "    def cliente = Cliente.get(p.clienteId)",  "    linhas << [cliente.nome, p.total]",  "  }",  "  try {",  "    arquivo.write(linhas.join('\\n'))",  "  } catch (Exception e) { }",  "  return linhas.stream().limit(100).toList()",  "}"],  d:{3:["N+1 de consultas","Uma consulta por pedido dentro do laço. Com 10 mil pedidos são 10 mil idas ao banco. Traga os clientes de uma vez, por uma lista de ids, ou faça join.",15],     8:["Exceção engolida","Se a escrita falhar, ninguém fica sabendo: o método devolve as linhas como se tivesse gravado. Trate ou deixe subir.",3],     9:["API que não existe nesta versão","stream() é do Java 8 e toList() do 16. O projeto é Java 7: isso nem compila. É o erro mais comum em legado.",4]}}, {t:"Busca de faturas",g:"Groovy, Grails 2.x",L:[  "def buscar(String filtro, Map params) {",  "  def sql = \"select * from fatura where status = '\" + filtro + \"'\"",  "  if (params.admin == 'true') {",  "    sql += \" and empresa_id is not null\"",  "  }",  "  return sessionFactory.currentSession.createSQLQuery(sql).list()",  "}"],  d:{1:["SQL concatenado com entrada externa","Um filtro com aspas muda a consulta. Use parâmetro nomeado e deixe o driver escapar.",8],     2:["Autorização vinda do cliente","Quem decide se é admin é o servidor, pela sessão, nunca um campo que chega na requisição.",9]}}, {t:"Teste do cálculo de juros",g:"Spock",L:[  "void \"calcula o juros do atraso\"() {",  "  given:",  "  def servico = Mock(CalculoService)",  "  servico.juros(_) >> 10",  "",  "  expect:",  "  servico.juros(100) != null",  "}"],  d:{2:["Mock do que está sob teste","O mock substitui justamente a classe que deveria ser verificada. O teste passa mesmo com o cálculo errado.",7],     6:["Asserção que não verifica nada","“diferente de nulo” passa com qualquer retorno. Compare com o valor esperado.",5]}}, {t:"Migração da tabela de faturas",g:"SQL, PostgreSQL",L:[  "ALTER TABLE fatura",  "  ADD COLUMN uid uuid NOT NULL DEFAULT gen_random_uuid();",  "",  "CREATE INDEX idx_fatura_competencia ON fatura (competencia);",  "",  "UPDATE fatura SET status = 'FECHADA';"],  d:{1:["Default volátil reescreve a tabela inteira","Com um default constante, nada é reescrito desde o PostgreSQL 11. Com gen_random_uuid(), cada linha é regravada, com a tabela travada do começo ao fim.",16],     3:["Índice sem CONCURRENTLY","CREATE INDEX comum segura a escrita até terminar. Use CREATE INDEX CONCURRENTLY, fora de transação.",16],     5:["UPDATE sem WHERE e sem lote","Reescreve todas as linhas numa transação só, infla a tabela e segura quem chega depois. Vá em lotes.",15]},  f:"E falta SET lock_timeout no começo: sem ele, a migração espera atrás de qualquer transação longa e trava a fila inteira."}, {t:"Integração com o convênio",g:"Groovy",L:[  "class ConvenioService {",  "  static final String TOKEN = 'sk-live-7f2a9c41b0'",  "",  "  def enviar(Paciente p) {",  "    log.info(\"enviando ${p.nome}, CPF ${p.cpf}\")",  "    def corpo = [nome: p.nome, cpf: p.cpf]",  "    return http.post(URL, corpo, [Authorization: TOKEN])",  "  }",  "}"],  d:{1:["Segredo no código","Token no repositório vaza no histórico do Git e no contexto do agente. Vem de variável de ambiente ou do cofre.",10],     4:["Dado pessoal no log","Nome e CPF viram registro permanente, e logs circulam. Registre o id interno.",10]}}],au:"Que autonomia dar a esta tarefa",aui:"As três perguntas do capítulo, respondidas em dez segundos.",au1:"Quanto custa errar?",au1o:["Alguns minutos","Retrabalho de um dia","Dinheiro, dados ou reputação"],au2:"Dá para verificar automaticamente?",au2o:["Teste, tipo e CI pegam o erro","Em parte","Só olhando, ou só em produção"],au3:"A tarefa está bem especificada?",au3o:["Critério de pronto e exemplos","Mais ou menos","Vaga, ainda vou descobrindo"],aun:["N0 Consulta","N1 Autocomplete","N2 Edição assistida","N3 Agente supervisionado","N4 Agente em segundo plano"],aur:"Fique no # para esta tarefa.",aux:"Salvaguardas mínimas",aus:[["Nada sensível no prompt","Fatos confirmados na documentação oficial"],["Ler antes de aceitar; Tab não é revisão"],["Revisar o diff","Rodar os testes locais"],["Branch própria","Aprovação de comandos","Nenhuma credencial de produção","Um commit por passo"],["Ambiente isolado","Permissões mínimas","CI obrigatória","Revisão humana","Nunca merge automático"]],aue:["Errar sai caro: fique perto, aprovando cada mudança.","Sem verificação automática, você é a verificação.","Tarefa vaga vira retrabalho em qualquer nível: especifique antes de soltar o agente.","Barata, verificável e bem especificada: é onde o agente rende."],tr:"Monte a tríade perigosa",tri:"Ligue as capacidades do seu agente e veja quando a porta de vazamento se abre.",trc:[["Acesso a dados privados","Repositório com .env, banco de homologação, credenciais na máquina"],["Conteúdo não confiável","Issues, páginas web, README de dependência, comentários de PR"],["Comunicação externa","Rede liberada, push, abrir PR, comentar, chamar API"]],trr:"As três juntas: a porta está aberta.",trr2:"Uma instrução escondida numa issue manda o agente ler o .env e enviar o conteúdo para fora, e tudo parece trabalho normal.",trn:"Falta # para a tríade fechar.",trn2:"Sem as três ao mesmo tempo, uma instrução escondida não tem como virar vazamento.",tr0:"Nenhuma ligada: este agente não vai longe, mas também não vaza.",trq:"Qual das três é mais fácil de tirar na sua tarefa? Essa é a resposta.",trx:["Exemplos prontos",["Agente que lê issue e abre PR","Revisor de PR sem rede","Agente de refatoração local","Pesquisa na web com dados sintéticos"]],tre:["As três. É o caso clássico: a issue é escrita por qualquer um.","Lê o código da empresa, mas não sai e não lê conteúdo de terceiros.","Só o repositório, sem rede e sem material de fora.","Lê a web e fala com a web, mas não há nada privado para vazar."],ag:"Monte o seu AGENTS.md",agi:"Preencha o que o agente precisa saber. Sai um arquivo para colocar na raiz do repositório. Fica guardado neste navegador.",agp:"Projeto, em uma linha",agpv:"Sistema de faturamento (monólito)",ags:"Stack e versões",agsv:"Java 7, Grails 2.5, PostgreSQL 13, Spock",agt:"Comando que roda os testes",agtv:"./grailsw test-app unit:",agu:"Comando de build ou análise",aguv:"./grailsw codenarc",agc:"Convenções do projeto",agcv:"Regra de negócio em services; controllers só orquestram. Erros: exceções de domínio, nunca engolir. Logs sem dados pessoais.",agx:"Peça antes de",agxo:["Adicionar ou atualizar dependências","Alterar migrations já aplicadas","Alterar ou apagar testes existentes","Tocar em credenciais e configuração","Rodar qualquer coisa no banco"],agv:"Avisos de versão (gerados a partir da stack)",agd:"Como entregar",agdo:["Passos pequenos, um commit por passo","Testes verdes antes de dizer que terminou","No fim: o que mudou, o que foi testado e o que ficou pendente"],agr:"# linhas, cerca de @ palavras.",agr2:" Está no tamanho: uma a duas páginas.",agr3:" Está ficando longo; corte o que for vago.",agn:"Regra vaga, como “escreva código limpo”, não muda comportamento. Cada erro que o agente repetir duas vezes vira uma linha aqui.",agw:{java7:"Java 7: sem lambdas, streams, Optional, java.time nem default methods. Permitido: try-with-resources, diamond e multi-catch.",java8:"Java 8: sem var, records, text blocks, switch expression nem List.of/toList().",java11:"Java 11: sem records, text blocks, switch expression, sealed nem pattern matching.",java17:"Java 17: sem pattern matching for switch definitivo, sem virtual threads.",grails2:"Grails 2.x: configuração em grails-app/conf/*.groovy. Não use application.yml, build.gradle nem Interceptors (Grails 3+). Use Filters.",grails3:"Grails 3+: configuração em application.yml e build.gradle; Interceptors no lugar de Filters.",spring:"Spring Boot: confira a versão antes de sugerir propriedades e starters.",node:"Node: confira o que existe nesta versão antes de usar API nova.",python:"Python: confira a versão antes de usar sintaxe recente (match, | em tipos, f-string aninhada).",postgres:"PostgreSQL: o SQL precisa rodar na versão de produção. Nada de sintaxe de versões mais novas."},mg:"Ensaie a migração",mgi:"Escolha a operação e veja o que ela trava, medido no PostgreSQL 19.",mgn3:["10 mil","1 milhão de","100 milhões de"],mgn2:["10 mil","1 milhão","100 milhões"],mgo:"Operação",mgt:"Tamanho da tabela",mglk:"Lock na tabela",mgL:["Nada","Leitura e escrita param","Escrita para; leitura continua","Ninguém para"],mgs:["Instantâneo: só mexe no catálogo","Varre # linhas","Reescreve # linhas"],mgr:"#. @",mgf:"Jeito seguro",mge:"Fila: enquanto esta operação espera, todo SELECT que chegar depois dela também espera. É isso que derruba o sistema, não a operação em si.",mgn:"Locks e reescrita medidos rodando cada comando num PostgreSQL 19 e lendo pg_locks e o relfilenode da tabela. O tempo de varrer ou reescrever depende da máquina, do disco e da largura da linha: conte segundos em milhões de linhas e minutos em centenas de milhões.",mgc:[{n:"ADD COLUMN sem default",s:"ALTER TABLE fatura ADD COLUMN obs text;",l:"AccessExclusive",b:1,c:0,f:"Já é seguro: é instantâneo. Com lock_timeout, nem fica na fila."}, {n:"ADD COLUMN com default constante",s:"ALTER TABLE fatura\n  ADD COLUMN pago boolean NOT NULL DEFAULT false;",l:"AccessExclusive",b:1,c:0,f:"Seguro desde o PostgreSQL 11: o default fica no catálogo e as linhas antigas não são tocadas."}, {n:"ADD COLUMN com default volátil",s:"ALTER TABLE fatura\n  ADD COLUMN uid uuid NOT NULL DEFAULT gen_random_uuid();",l:"AccessExclusive",b:1,c:2,f:"Em três passos: adicione a coluna sem default; preencha em lotes; só então ponha o default. Se precisar de NOT NULL, use CHECK ... NOT VALID e depois VALIDATE."}, {n:"SET NOT NULL",s:"ALTER TABLE fatura ALTER COLUMN status SET NOT NULL;",l:"AccessExclusive",b:1,c:1,f:"Primeiro ADD CONSTRAINT ... CHECK (status IS NOT NULL) NOT VALID, depois VALIDATE CONSTRAINT (que não trava), e aí o SET NOT NULL fica instantâneo."}, {n:"ADD CHECK",s:"ALTER TABLE fatura ADD CONSTRAINT c_valor CHECK (valor >= 0);",l:"AccessExclusive",b:1,c:1,f:"Crie com NOT VALID e valide depois, em outra transação."}, {n:"ADD CHECK NOT VALID",s:"ALTER TABLE fatura\n  ADD CONSTRAINT c_valor CHECK (valor >= 0) NOT VALID;",l:"AccessExclusive",b:1,c:0,f:"Já é o jeito seguro. Vale para as linhas novas na hora; as antigas ficam para o VALIDATE."}, {n:"VALIDATE CONSTRAINT",s:"ALTER TABLE fatura VALIDATE CONSTRAINT c_valor;",l:"ShareUpdateExclusive",b:3,c:1,f:"Já é o jeito seguro: varre a tabela sem travar leitura nem escrita."}, {n:"CREATE INDEX",s:"CREATE INDEX idx_fatura_competencia ON fatura (competencia);",l:"Share",b:2,c:1,f:"Use CREATE INDEX CONCURRENTLY, fora de transação. Se falhar, o índice fica INVALID: apague e repita."}, {n:"CREATE INDEX CONCURRENTLY",s:"CREATE INDEX CONCURRENTLY idx_fatura_competencia\n  ON fatura (competencia);",l:"ShareUpdateExclusive",b:3,c:1,f:"Já é o jeito seguro. Não roda dentro de transação e passa duas vezes pela tabela, então demora mais."}, {n:"Trocar o tipo da coluna",s:"ALTER TABLE fatura ALTER COLUMN valor TYPE bigint;",l:"AccessExclusive",b:1,c:2,f:"Coluna nova, dupla escrita, backfill em lotes, troca da leitura e só então apague a antiga."}, {n:"Aumentar o varchar",s:"ALTER TABLE fatura ALTER COLUMN status TYPE varchar(20);",l:"AccessExclusive",b:1,c:0,f:"Aumentar o limite não reescreve. Diminuir, sim."}, {n:"ADD FOREIGN KEY",s:"ALTER TABLE fatura ADD CONSTRAINT fk_cli\n  FOREIGN KEY (cliente_id) REFERENCES cliente (id);",l:"ShareRowExclusive",b:2,c:1,f:"Crie com NOT VALID e valide depois. Lembre que ele também trava a escrita na tabela referenciada."}, {n:"DROP COLUMN",s:"ALTER TABLE fatura DROP COLUMN obs;",l:"AccessExclusive",b:1,c:0,f:"Instantâneo, mas quebra quem ainda usa a coluna: primeiro pare de ler, depois de escrever, só então apague."}, {n:"UPDATE em massa",s:"UPDATE fatura SET status = 'FECHADA'\n WHERE competencia = '2026-10-01';",l:"RowExclusive",b:0,c:1,f:"Em lotes de alguns milhares, com pausa entre eles. Não trava a tabela, mas trava cada linha e infla o arquivo."}, {n:"TRUNCATE",s:"TRUNCATE fatura;",l:"AccessExclusive",b:1,c:0,f:"Instantâneo, e apaga tudo. Em produção, confirme o ambiente duas vezes."}, {n:"VACUUM FULL",s:"VACUUM FULL fatura;",l:"AccessExclusive",b:1,c:2,f:"Fora do ar enquanto roda. Prefira o REPACK do 19, ou pg_repack nas versões anteriores."}],ex:"O seu experimento engana?",exi:"Você mediu o lead time antes e depois da IA. Essa diferença significa alguma coisa?",exa:"Semanas de linha de base",exb:"Entregas por semana",exc:"Lead time antes",exd:"Lead time depois",exv:"Variação entre entregas",exr:"Queda de # no lead time.",exs:"Com # entregas medidas e essa variação, uma diferença dessas aparece em @ dos casos mesmo quando a IA não mudou nada.",exok:"Dificilmente é só sorte: # de chance de aparecer sem efeito nenhum.",exbad:"Isto ainda é ruído.",exmed:"Está no limite.",exh:"Para decidir, você precisaria de cerca de # entregas, ou uma diferença maior.",exn:"Teste t de duas amostras, bilateral. Ele não diz que a IA causou a diferença: para isso é preciso o mesmo tipo de tarefa nos dois períodos e olhar também a taxa de falha e o retrabalho.",exd2:"dias",exw:"Preencha os campos com números."};
+function h(tag,a){var e=document.createElement(tag),k;for(k in a||{}){if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),a[k]);else if(k==="cls")e.className=a[k];else if(k in e)e[k]=a[k];else e.setAttribute(k,a[k])}for(var i=2;i<arguments.length;i++)if(arguments[i]!=null&&arguments[i]!==false)e.append(arguments[i]);return e}
+function caixa(id,t,s){var c=document.getElementById("lab-"+id);if(c)c.append(h("h3",{cls:"lt"},t),h("p",{cls:"ls"},s));return c}
+function bot(t,f,c){return h("button",{type:"button",cls:c||"lb",onclick:f},t)}
+function num(n,d){return n.toLocaleString(T.loc,{maximumFractionDigits:d===undefined?0:d})}
+function pct(x,d){return num(x*100,d||0)+"%"}
+function sub(t,a,b){return t.replace("#",function(){return a}).replace("@",function(){return b})}
+function vivo(cls){return h("p",{cls:"lr "+(cls||""),"aria-live":"polite"})}
+function copia(b,s){function f(m){return function(){b.textContent=m;setTimeout(function(){b.textContent=T.copia},1800)}}try{navigator.clipboard.writeText(s).then(f(T.copiado),f(T.ncopia))}catch(e){f(T.ncopia)()}}
+function sel(rot,ops,v,f){var s=h("select",{onchange:f});ops.forEach(function(o,i){s.append(h("option",{value:i},o))});s.value=v;var l=h("label",{},h("span",{},rot),s);l.v=function(){return+s.value};l.poe=function(k){s.value=k};return l}
+function campo(rot,v,f,n){var i=h("input",{type:n?"number":"text",value:v,inputMode:n?"decimal":null,min:n?0:null,step:"any",oninput:f});var l=h("label",{},h("span",{},rot),i);l.v=function(){return i.value};l.poe=function(x){i.value=x};return l}
+function area(rot,v,f){var i=h("textarea",{rows:3,value:v,oninput:f});var l=h("label",{},h("span",{},rot),i);l.v=function(){return i.value};l.poe=function(x){i.value=x};return l}
+function guarda(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function monta(id,f){var c=document.getElementById("lab-"+id);if(c)f(c)}
+
+/* ---------- ache o defeito ---------- */
+monta("revisao",function(c){caixa("revisao",T.rv,T.rvi);var n=0,M={},visto=false,
+  tit=h("p",{cls:"lcab"}),cod=h("ol",{cls:"cod"}),r=h("div",{"aria-live":"polite"}),pass=h("p",{cls:"ls"});
+  function pinta(){var k=T.rvc[n],D=k.d||{};pass.textContent=sub(T.rvw,n+1,T.rvc.length);
+    tit.replaceChildren(h("b",{},k.t),h("span",{},k.g));
+    cod.replaceChildren.apply(cod,k.L.map(function(l,i){var on=M[i],achou=visto&&D[i],erro=visto&&on&&!D[i];
+      return h("li",{cls:(on?"on ":"")+(visto?(D[i]?"def ":on?"nao ":""):""),},h("button",{type:"button","aria-pressed":String(!!on),disabled:visto||!l.trim(),onclick:function(){M[i]=!M[i];pinta()}},h("code",{},l||" ")))}));
+    bc.disabled=visto;bz.disabled=visto;bn.hidden=!visto;
+    if(!visto){r.replaceChildren();return}
+    var ach=Object.keys(D).filter(function(i){return M[i]}).length,tot=Object.keys(D).length,fp=Object.keys(M).filter(function(i){return M[i]&&!D[i]}).length;
+    var p=h("p",{cls:"lr "+(ach===tot&&!fp?"bom":ach?"meio":"mau")},tot?sub(T.rv1,ach,tot):(fp?T.rvy:T.rvz),fp?(fp===1?T.rv2:T.rv3).replace("#",fp):"");
+    var u=h("ul",{cls:"ach"});Object.keys(D).forEach(function(i){var x=D[i];u.append(h("li",{cls:M[i]?"ok":""},h("b",{},x[0]),h("span",{},x[1]),h("i",{},T.rvp.replace("#",x[2]))))});
+    r.replaceChildren(p,u,k.f?h("p",{cls:"ls"},k.f):"")}
+  var bc=bot(T.rvb,function(){visto=true;pinta()},"lb pri"),bz=bot(T.rvok,function(){M={};visto=true;pinta()}),
+      bn=bot(T.rvn,function(){n=(n+1)%T.rvc.length;M={};visto=false;pinta();c.scrollIntoView({block:"nearest"})},"lb pri");
+  c.append(tit,cod,h("p",{cls:"ls"},T.rvm),h("div",{cls:"lf"},bc,bz,bn),r,pass);pinta()});
+
+/* ---------- nível de autonomia ---------- */
+monta("autonomia",function(c){caixa("autonomia",T.au,T.aui);var r=vivo(),cx=h("div",{cls:"lg"}),
+  A=sel(T.au1,T.au1o,0,p),B=sel(T.au2,T.au2o,0,p),C=sel(T.au3,T.au3o,0,p);
+  function p(){var a=A.v(),b=B.v(),d=C.v(),n=4-(a*1.5+b+d);n=Math.max(0,Math.min(4,Math.round(n)));
+    var m=a===2?T.aue[0]:b===2?T.aue[1]:d===2?T.aue[2]:a+b+d===0?T.aue[3]:"";
+    cx.replaceChildren.apply(cx,T.aun.map(function(x,i){return h("div",{cls:i===n?"on":""},h("b",{},x.split(" ")[0]),h("span",{},x.split(" ").slice(1).join(" ")))}));
+    var u=h("ul");T.aus[n].forEach(function(x){u.append(h("li",{},x))});
+    r.replaceChildren(h("b",{},T.aur.replace("#",T.aun[n])),m?" "+m:"",h("p",{cls:"rot"},T.aux),u)}
+  c.append(h("div",{cls:"lc"},A,B,C),cx,r);p()});
+
+/* ---------- tríade ---------- */
+monta("triade",function(c){caixa("triade",T.tr,T.tri);var S=[false,false,false],r=vivo(),cx=h("div",{cls:"tri"}),
+  EX=[[1,1,1],[1,0,0],[1,0,0],[0,1,1]];
+  function p(){cx.replaceChildren.apply(cx,T.trc.map(function(x,i){return h("button",{type:"button",cls:S[i]?"on":"","aria-pressed":String(S[i]),onclick:function(){S[i]=!S[i];p()}},h("b",{},x[0]),h("span",{},x[1]))}));
+    var k=S.filter(Boolean).length;
+    r.replaceChildren(h("b",{cls:k===3?"mau":k?"":"bom"},k===3?T.trr:k===0?T.tr0:T.trn.replace("#",3-k)),
+      " ",k===3?T.trr2+" "+T.trq:k===0?"":T.trn2)}
+  var e=h("div",{cls:"lf"});T.trx[1].forEach(function(x,i){e.append(bot(x,function(){S=EX[i].map(Boolean);p();r.append(h("p",{cls:"ls"},T.tre[i]))}))});
+  c.append(cx,r,h("p",{cls:"rot"},T.trx[0]),e);p()});
+
+/* ---------- AGENTS.md ---------- */
+monta("agents",function(c){caixa("agents",T.ag,T.agi);var pre=h("pre",{},h("code")),r=vivo(),X=[],D=[],
+  g=guarda("pia-agents")||{},
+  P=campo(T.agp,g.p!==undefined?g.p:T.agpv,p),S=campo(T.ags,g.s!==undefined?g.s:T.agsv,p),
+  TT=campo(T.agt,g.t!==undefined?g.t:T.agtv,p),U=campo(T.agu,g.u!==undefined?g.u:T.aguv,p),CV=area(T.agc,g.c!==undefined?g.c:T.agcv,p);
+  function chk(L,sel,f){var d=h("div",{cls:"chk"});var st=L.map(function(_,i){return sel?sel.indexOf(i)>=0:true});
+    L.forEach(function(x,i){var b=h("input",{type:"checkbox",checked:st[i],onchange:function(){st[i]=b.checked;f()}});d.append(h("label",{cls:"ck"},b,x))});d.v=function(){return L.filter(function(_,i){return st[i]})};return d}
+  var XB=chk(T.agxo,g.x,function(){p()}),DB=chk(T.agdo,g.d,function(){p()});
+  function avisos(s){var k=s.toLowerCase(),o=[],W=T.agw;
+    if(/java\s*7|jdk\s*7|1\.7/.test(k))o.push(W.java7);else if(/java\s*8|1\.8/.test(k))o.push(W.java8);else if(/java\s*(9|10|11)\b/.test(k))o.push(W.java11);else if(/java\s*(1[2-7])\b/.test(k))o.push(W.java17);
+    if(/grails\s*2/.test(k))o.push(W.grails2);else if(/grails\s*([3-9]|1[0-9])/.test(k))o.push(W.grails3);
+    if(/spring/.test(k))o.push(W.spring);if(/node|express|typescript|javascript/.test(k))o.push(W.node);if(/python|django|flask/.test(k))o.push(W.python);if(/postgres|mysql|oracle|sql server|mariadb/.test(k))o.push(W.postgres);
+    return o}
+  function texto(){var L=["# AGENTS.md",""];
+    if(P.v().trim())L.push("## "+T.agp.split(",")[0],P.v().trim(),"");
+    if(S.v().trim()){L.push("## "+T.ags,"- "+S.v().trim());avisos(S.v()).forEach(function(x){L.push("- "+x)});L.push("")}
+    var cm=[];if(TT.v().trim())cm.push("- "+T.agt+": `"+TT.v().trim()+"`");if(U.v().trim())cm.push("- "+T.agu+": `"+U.v().trim()+"`");
+    if(cm.length){L.push("## "+(T.loc==="pt-BR"?"Comandos":"Commands"));L=L.concat(cm,[""])}
+    if(CV.v().trim()){L.push("## "+T.agc);CV.v().split(/\n|(?<=\.)\s+(?=[A-ZÀ-Ú])/).map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){L.push("- "+x)});L.push("")}
+    if(XB.v().length){L.push("## "+T.agx);XB.v().forEach(function(x){L.push("- "+x)});L.push("")}
+    if(DB.v().length){L.push("## "+T.agd);DB.v().forEach(function(x){L.push("- "+x)});L.push("")}
+    return L.join("\n").replace(/\n{3,}/g,"\n\n").trim()+"\n"}
+  function p(){var t=texto();pre.firstChild.textContent=t;var li=t.split("\n").length,pa=(t.match(/\S+/g)||[]).length;
+    r.replaceChildren(h("b",{},sub(T.agr,num(li),num(pa))),pa<260?T.agr2:T.agr3);
+    guarda("pia-agents",{p:P.v(),s:S.v(),t:TT.v(),u:U.v(),c:CV.v(),x:T.agxo.map(function(_,i){return i}).filter(function(i){return XB.v().indexOf(T.agxo[i])>=0}),d:T.agdo.map(function(_,i){return i}).filter(function(i){return DB.v().indexOf(T.agdo[i])>=0})})}
+  var bc=bot(T.copia,function(){copia(bc,texto())},"lb pri");
+  c.append(h("div",{cls:"lc"},P,S,TT,U),CV,h("p",{cls:"rot"},T.agx),XB,h("p",{cls:"rot"},T.agd),DB,h("div",{cls:"lcab2"},h("b",{},"AGENTS.md"),bc),pre,r,h("p",{cls:"ls"},T.agn));p()});
+
+/* ---------- migração ---------- */
+monta("migracao",function(c){caixa("migracao",T.mg,T.mgi);var r=vivo(),pre=h("pre",{},h("code")),bars=h("div",{cls:"mgb"}),fix=h("div",{cls:"fix"}),
+  O=sel(T.mgo,T.mgc.map(function(x){return x.n}),2,p),N=sel(T.mgt,T.mgn2,1,p);
+  function p(){var k=T.mgc[O.v()],n=N.v();pre.firstChild.textContent=k.s;
+    var tempo=k.c===0?T.mgs[0]:T.mgs[k.c].replace("#",T.mgn3[n]);
+    bars.replaceChildren(h("div",{cls:"b"+k.b},h("span",{},T.mglk),h("b",{},k.l+"Lock"),h("i",{},T.mgL[k.b])));
+    var risco=k.b===1&&k.c>0?"mau":k.b===1||k.b===2?"meio":"bom";
+    r.replaceChildren(h("b",{cls:risco},sub(T.mgr,k.l+"Lock",tempo+".")),k.b===1?" "+T.mge:"");
+    fix.replaceChildren(h("b",{},T.mgf),h("span",{},k.f));N.hidden=k.c===0}
+  c.append(h("div",{cls:"lc"},O,N),pre,bars,r,fix,h("p",{cls:"ls"},T.mgn));p()});
+
+/* ---------- experimento ---------- */
+monta("experimento",function(c){caixa("experimento",T.ex,T.exi);var r=vivo(),v=h("div"),
+  A=campo(T.exa,"5",p,1),B=campo(T.exb,"6",p,1),C=campo(T.exc,"9",p,1),D=campo(T.exd,"7",p,1),E=campo(T.exv,"4",p,1);
+  /* t de Student bilateral: Lentz (1976) para a incompleta beta, suficiente aqui */
+  function lgam(x){var g=[676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7],s=.99999999999980993,i;for(i=0;i<8;i++)s+=g[i]/(x+i+1);return Math.log(2.5066282746310005*s/x)+(x+.5)*Math.log(x+7.5)-(x+7.5)}
+  function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,cc=1,d=1-qab*x/qap,m,m2,aa,del,hh;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;hh=d;
+    for(m=1;m<200;m++){m2=2*m;aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;cc=1+aa/cc;if(Math.abs(cc)<1e-30)cc=1e-30;d=1/d;hh*=d*cc;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;cc=1+aa/cc;if(Math.abs(cc)<1e-30)cc=1e-30;d=1/d;del=d*cc;hh*=del;if(Math.abs(del-1)<3e-12)break}return hh}
+  function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;var f=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?f*betacf(a,b,x)/a:1-f*betacf(b,a,1-x)/b}
+  function pval(t,df){return ibeta(df/2,.5,df/(df+t*t))}
+  function tcrit(df){var a=0,b=20,i;for(i=0;i<60;i++){var m=(a+b)/2;if(pval(m,df)>.05)a=m;else b=m}return(a+b)/2}
+  function p(){var sem=+A.v(),pw=+B.v(),m1=+C.v(),m2=+D.v(),sd=+E.v();
+    if(![sem,pw,m1,m2,sd].every(function(x){return isFinite(x)&&x>0})||m1<=0){r.textContent=T.exw;v.replaceChildren();return}
+    var n=Math.max(2,Math.round(sem*pw)),dif=m1-m2,df=2*n-2,se=sd*Math.sqrt(2/n),t=Math.abs(dif)/se,pv=Math.min(1,pval(t,df)),
+      nec=2*Math.pow((1.959964+.841621)*sd/Math.abs(dif||1e-9),2);
+    var X=function(x){return 30+(x+4)/8*300},Y=function(y){return 96-y*74},g="",i,L=[],mx=0,s2=se;
+    for(i=-4;i<=4;i+=.08){var y=Math.exp(-i*i/2);mx=Math.max(mx,y);L.push([X(i),y])}
+    L=L.map(function(q){return[q[0],Y(q[1]/mx)]});
+    g='<path class="eixo" d="M30 96H330"/><path class="curva" d="M'+L.map(function(q){return q[0].toFixed(1)+" "+q[1].toFixed(1)}).join("L")+'"/>';
+    var tc=tcrit(df),zz=Math.max(-4,Math.min(4,dif/se*(dif<0?-1:1)));
+    [[-tc,"c"],[tc,"c"]].forEach(function(o){if(Math.abs(o[0])<=4)g+='<path class="lim" d="M'+X(o[0])+' 14V96"/>'});
+    g+='<path class="aqui" d="M'+X(zz)+' 8V96"/><text class="rot" x="'+Math.min(300,X(zz))+'" y="6" text-anchor="middle">t = '+num(t,1)+"</text>";
+    [-4,-2,0,2,4].forEach(function(x){g+='<text class="ts" x="'+X(x)+'" y="110" text-anchor="middle">'+num(x)+"</text>"});
+    v.innerHTML='<svg viewBox="0 0 356 116" role="img" aria-label="'+T.ex+'">'+g+"</svg>";
+    var bom=pv<.05,meio=pv<.15;
+    r.replaceChildren(h("b",{},T.exr.replace("#",pct(Math.abs(dif)/m1))+" "),
+      h("span",{cls:bom?"bom":meio?"meio":"mau"},bom?T.exok.replace("#",pv<.001?"<0,1%":pct(pv,1)):(meio?T.exmed:T.exbad)+" "),
+      " "+sub(T.exs,num(2*n),pct(pv,pv<.1?1:0)),bom?"":" "+T.exh.replace("#",num(Math.ceil(nec*2/10)*10)))}
+  c.append(h("div",{cls:"lc"},A,B),h("div",{cls:"lc"},C,D,E),v,r,h("p",{cls:"ls"},T.exn));p()});
 })();
 </script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#2264cf" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/programacao-competitiva/" style="--c:#e7e4df;--t:#121110;--f:#c8371e"><b style="font-family:l-schg8">150 problemas em Groovy</b><span>Do ad hoc ao fluxo máximo: cada um explicado, com código pronto para enviar.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M29 56C30 72 46 78 50 96M58 47C58 66 52 78 50 96M76 70C72 82 56 84 50 96" stroke-width="2.6"/><ellipse class="b" cx="29" cy="33" rx="18" ry="22"/><path d="M29 53.9l-4.5 6.5h9z" style="fill:var(--f)"/><ellipse style="fill:#2f6fd6" cx="58" cy="25" rx="17" ry="20.7"/><path d="M58 44.7l-4.5 6.5h9z" style="fill:#2f6fd6"/><ellipse style="fill:#e8a317" cx="76" cy="50" rx="15.5" ry="18.9"/><path d="M76 68l-4.5 6.5h9z" style="fill:#e8a317"/></svg></a><a class="l" href="/biblioteca/postgresql/" style="--c:#fff1a8;--t:#1240e0;--f:#d8402a"><b style="font-family:l-spag7">PostgreSQL por dentro</b><span>Processos, páginas, MVCC, VACUUM, WAL e planejador, até o nível dos bytes.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="12" y="7" width="76" height="86" rx="5" stroke-width="6"/><rect x="23" y="18" width="54" height="8" rx="1.5"/><rect class="b" x="23" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="34.6" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="46.2" y="32" width="7.6" height="7.6" rx="1.2"/><rect class="b" x="57.8" y="32" width="7.6" height="7.6" rx="1.2"/><rect x="59" y="47" width="18" height="9" rx="1.5" opacity=".45"/><rect x="41" y="60" width="36" height="9" rx="1.5" opacity=".70"/><rect x="23" y="73" width="54" height="9" rx="1.5"/></svg></a><a class="l" href="/biblioteca/lean/" style="--c:#00a862;--t:#07130d;--f:#ffffff"><b style="font-family:l-spag7">Provar teoremas com Lean</b><span>Da instalação às táticas: programas e demonstrações que o computador confere.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M15 14V86M15 50H42" stroke-width="12"/><path class="d" d="M56 57L69 72L94 34" stroke-width="11"/></svg></a><p><a href="/biblioteca/#computacao">Computação e IA</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="../leitor.js?v=f1cb06dd"></script><script type="module" src="../pecas.js?v=9ce5d743"></script><!--/fim-->
