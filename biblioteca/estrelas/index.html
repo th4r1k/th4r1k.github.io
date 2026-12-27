@@ -266,7 +266,7 @@
   .campo-visual { width: 8.5rem; height: 8.5rem; flex: none; }
   .campo-fundo { fill: var(--ceu); }
   .campo-borda { fill: none; stroke: var(--texto-2); stroke-width: 1.5; }
-  .lua { fill: var(--texto-2); opacity: .5; }
+  .lua { fill: url(#lua-real); }
   .numero-grande { font-family: var(--fonte-titulo); font-weight: 600; font-size: 2.6rem; line-height: 1; margin: 0 0 .25rem; }
   .resultados dl { display: grid; grid-template-columns: auto auto; gap: .45rem 1rem; margin: 0; }
   .resultados dt { color: var(--texto-2); }
@@ -339,6 +339,68 @@
   .rodape-in p { max-width: 46rem; }
   .rodape-in ul { padding-left: 1.1rem; max-width: 46rem; }
 
+  /* Ilustrações */
+  .ilu { margin: 1.5rem 0 1.9rem; }
+  .ilu figcaption { color: var(--texto-2); font-size: .92rem; line-height: 1.55; margin-top: .7rem; }
+  .ilu figcaption strong { color: var(--texto); }
+  .ilu img { display: block; width: 100%; height: auto; }
+  .cena { position: relative; }
+  .cena svg { display: block; width: 100%; height: auto; }
+  .ceu-foto { border-radius: 10px; overflow: hidden; }
+  .ceu-foto svg { position: absolute; inset: 0; height: 100%; }
+  .ceu-foto .figura { fill: none; stroke: #b9c8ee; stroke-width: 1; opacity: .5; }
+  .ilu text { font: 700 14px var(--fonte-texto); fill: #eef2ff; paint-order: stroke; stroke: #0a1026; stroke-width: 3.5px; stroke-linejoin: round; }
+  .ilu .r-c { fill: #ffd9a0; font-size: 15.5px; }
+  .ilu .r-s { font-weight: 400; fill: #c3cdea; font-size: 13px; }
+  .tel + .tel { margin-top: 0; }
+  .tel text { font-size: 15px; }
+  .raio, .raio-b { fill: none; stroke-linejoin: round; }
+  .raio { stroke: #ffd76e; stroke-width: 1.7; }
+  .raio-b { stroke: #ffb52e; stroke-width: 5; opacity: .2; }
+  .leva { stroke: #a9b2ce; stroke-width: 1; fill: none; }
+  .monts, .ocs { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .monts li, .ocs li { margin: 0; }
+  .monts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .monts svg { display: block; width: 100%; height: auto; }
+  .monts p { margin: .5rem 0 0; font-size: .95rem; line-height: 1.5; color: var(--texto-2); }
+  .monts strong, .ocs strong { display: block; color: var(--texto); }
+  .monts text { font-size: 17px; }
+  .giro, .giro-b, .eixo, .eixo-h, .ang { fill: none; }
+  .giro { stroke: #ffd76e; stroke-width: 3; }
+  .giro-b { stroke: #0a1026; stroke-width: 6; opacity: .5; }
+  #seta-g path { fill: #ffd76e; }
+  .eixo { stroke: var(--rigel); stroke-width: 2; stroke-dasharray: 7 5; }
+  .eixo-h, .ang { stroke: var(--rigel); stroke-width: 1.4; }
+  .defs { position: absolute; }
+  .ocs { grid-template-columns: repeat(auto-fit, minmax(9.2rem, 1fr)); }
+  .ocs strong { margin-top: .5rem; line-height: 1.3; font-size: .98rem; }
+  .ocs span { display: block; color: var(--texto-2); font-size: .88rem; line-height: 1.45; }
+  .ocs.lua3, .ocs.tres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foto-carta { display: inline; }
+  .antigo { display: none; }
+  html[data-visao="noturna"] .foto-carta { display: none; }
+  html[data-visao="noturna"] .antigo { display: inline; }
+  html[data-visao="noturna"] .ilu img, html[data-visao="noturna"] .ilu svg, html[data-visao="noturna"] .campo-visual { filter: grayscale(1) brightness(.42) sepia(1) hue-rotate(-50deg) saturate(9); }
+  html[data-visao="noturna"] .ceu-foto { filter: grayscale(1) brightness(.42) sepia(1) hue-rotate(-50deg) saturate(9); }
+  html[data-visao="noturna"] .ilu .ceu-foto img, html[data-visao="noturna"] .ilu .ceu-foto svg { filter: none; }
+  @media (max-width: 560px) {
+    .ceu-foto .r-s { display: none; }
+    .ceu-foto .r-n { font-size: 24px; stroke-width: 5px; }
+    .ceu-foto .r-c { font-size: 26px; stroke-width: 5px; }
+    .ceu-foto .figura { stroke-width: 1.8; }
+    .tel text { font-size: 23px; }
+    .raio { stroke-width: 2.2; }
+    .monts { grid-template-columns: 1fr; gap: 1.3rem; }
+    .monts li { display: grid; grid-template-columns: 44% 1fr; gap: 1rem; align-items: center; }
+    .monts text { font-size: 24px; }
+    .ocs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ocs.lua3, .ocs.tres { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ocs li:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 1fr auto auto 1fr; column-gap: 1.1rem; }
+    .ocs li:last-child:nth-child(odd) img { grid-row: 1 / 5; }
+    .ocs li:last-child:nth-child(odd) strong { grid-column: 2; grid-row: 2; }
+    .ocs li:last-child:nth-child(odd) span { grid-column: 2; grid-row: 3; }
+  }
+
   /* Impressão */
   @media print {
     :root, html[data-visao="noturna"] {
@@ -347,6 +409,10 @@
       --st-b: #000; --st-a: #000; --st-f: #000; --st-g: #000; --st-k: #000; --st-m: #000;
     }
     body { font-size: 11pt; }
+    .foto-carta { display: none; }
+    .antigo { display: inline; }
+    .ilu, .monts li, .ocs li { break-inside: avoid; }
+    .ocs { grid-template-columns: repeat(4, 1fr) !important; }
     .barra, .indice, .sumario-movel, .calc, .nao-imprimir, .pular { display: none !important; }
     .corpo { display: block; }
     a { color: #000; text-decoration: none; }
@@ -408,11 +474,11 @@
       <circle class="fundo-carta" cx="230" cy="230" r="207"/>
 
       <g clip-path="url(#recorte-carta)">
-        <path class="via-lactea" filter="url(#desfoque-largo)" d="M461.6,91.7 L437.5,89.5 L413.8,87.8 L390.6,86.6 L367.8,85.8 L345.4,85.4 L323.3,85.5 L301.4,85.9 L279.7,86.6 L258.2,87.7 L236.8,89.2 L215.5,91.1 L194.2,93.3 L173.0,95.8 L151.6,98.8 L130.2,102.1 L108.6,105.8 L86.8,110.0 L64.8,114.6 L42.5,119.7 L19.9,125.3 L-3.1,131.4"/>
+        <image class="foto-carta" href="../estrelas/fig/carta.webp" x="0" y="0" width="460" height="460"/><g class="antigo"><path class="via-lactea" filter="url(#desfoque-largo)" d="M461.6,91.7 L437.5,89.5 L413.8,87.8 L390.6,86.6 L367.8,85.8 L345.4,85.4 L323.3,85.5 L301.4,85.9 L279.7,86.6 L258.2,87.7 L236.8,89.2 L215.5,91.1 L194.2,93.3 L173.0,95.8 L151.6,98.8 L130.2,102.1 L108.6,105.8 L86.8,110.0 L64.8,114.6 L42.5,119.7 L19.9,125.3 L-3.1,131.4"/>
         <path class="via-lactea-nucleo" filter="url(#desfoque)" d="M461.6,91.7 L437.5,89.5 L413.8,87.8 L390.6,86.6 L367.8,85.8 L345.4,85.4 L323.3,85.5 L301.4,85.9 L279.7,86.6 L258.2,87.7 L236.8,89.2 L215.5,91.1 L194.2,93.3 L173.0,95.8 L151.6,98.8 L130.2,102.1 L108.6,105.8 L86.8,110.0 L64.8,114.6 L42.5,119.7 L19.9,125.3 L-3.1,131.4"/>
         <ellipse class="saco" filter="url(#desfoque)" cx="212" cy="93" rx="15" ry="11"/>
         <ellipse class="nuvem" filter="url(#desfoque)" cx="329" cy="259.5" rx="27" ry="21" transform="rotate(-25 329 259.5)"/>
-        <ellipse class="nuvem" filter="url(#desfoque)" cx="238.7" cy="317" rx="13" ry="8" transform="rotate(35 238.7 317)"/>
+        <ellipse class="nuvem" filter="url(#desfoque)" cx="238.7" cy="317" rx="13" ry="8" transform="rotate(35 238.7 317)"/></g>
         <circle class="anel" cx="230" cy="230" r="50.6"/>
         <circle class="anel" cx="230" cy="230" r="102.1"/>
         <circle class="anel" cx="230" cy="230" r="155.1"/>
@@ -547,6 +613,9 @@
       </ul>
 
       <h3 id="s-tipos-de-telescopio">Tipos de telescópio</h3>
+      <figure class="ilu tel"><div class="cena"><svg viewBox="0 8 640 200" role="img" aria-label="Refrator em corte: a lente na frente do tubo junta os raios no foco, e a ocular os leva ao olho."><image href="../estrelas/fig/t-refrator.webp" x="0" y="0" width="640" height="200"/><path class="raio-b" d="M4 63H100L522 100L560 103.3"/><path class="raio" d="M4 63H100L522 100L560 103.3"/><path class="raio-b" d="M4 81H100L522 100L560 101.7"/><path class="raio" d="M4 81H100L522 100L560 101.7"/><path class="raio-b" d="M4 119H100L522 100L560 98.3"/><path class="raio" d="M4 119H100L522 100L560 98.3"/><path class="raio-b" d="M4 137H100L522 100L560 96.7"/><path class="raio" d="M4 137H100L522 100L560 96.7"/><path class="raio-b" d="M592 97H636"/><path class="raio" d="M592 97H636"/><path class="raio-b" d="M592 103H636"/><path class="raio" d="M592 103H636"/><path class="leva" d="M101 148V172"/><text x="101" y="192" text-anchor="middle">Lente objetiva</text><path class="leva" d="M522 100V60"/><text x="522" y="50" text-anchor="middle">Foco</text><path class="leva" d="M566 114V172"/><text x="566" y="192" text-anchor="middle">Ocular</text></svg></div><figcaption><strong>Refrator.</strong> A lente da frente junta a luz no foco; a ocular amplia a imagem formada ali.</figcaption></figure>
+<figure class="ilu tel"><div class="cena"><svg viewBox="0 -28 640 304" role="img" aria-label="Newtoniano em corte: o espelho do fundo devolve a luz, e um espelho pequeno a desvia para a ocular na lateral."><image href="../estrelas/fig/t-newtoniano.webp" x="0" y="0" width="640" height="250"/><path class="raio-b" d="M10 116H535L139.0 161.0L148 82L153.4 60"/><path class="raio" d="M10 116H535L139.0 161.0L148 82L153.4 60"/><path class="raio-b" d="M10 140H537L142.8 164.8L148 82L151.0 60"/><path class="raio" d="M10 140H537L142.8 164.8L148 82L151.0 60"/><path class="raio-b" d="M10 200H537L153.9 175.9L148 82L145.0 60"/><path class="raio" d="M10 200H537L153.9 175.9L148 82L145.0 60"/><path class="raio-b" d="M10 224H535L159.3 181.3L148 82L142.6 60"/><path class="raio" d="M10 224H535L159.3 181.3L148 82L142.6 60"/><path class="raio-b" d="M147 6V-26"/><path class="raio" d="M147 6V-26"/><path class="raio-b" d="M153 6V-26"/><path class="raio" d="M153 6V-26"/><path class="leva" d="M540 222V250"/><text x="540" y="268" text-anchor="middle">Espelho principal</text><path class="leva" d="M150 190V250"/><text x="150" y="268" text-anchor="middle">Espelho secundário</text><path class="leva" d="M168 30H200"/><text x="206" y="35" text-anchor="start">Ocular</text></svg></div><figcaption><strong>Newtoniano.</strong> A luz entra pela boca aberta, bate no espelho do fundo e sai pela lateral, onde fica a ocular.</figcaption></figure>
+<figure class="ilu tel"><div class="cena"><svg viewBox="56 4 584 240" role="img" aria-label="Schmidt-Cassegrain em corte: a luz passa pela lente corretora, vai ao espelho do fundo, volta ao espelho da frente e sai por um furo atrás."><image href="../estrelas/fig/t-cassegrain.webp" x="0" y="0" width="640" height="220"/><path class="raio-b" d="M96 44H456L221 95.0L535 110"/><path class="raio" d="M96 44H456L221 95.0L535 110"/><path class="raio-b" d="M96 70H458L221 100.9L535 110"/><path class="raio" d="M96 70H458L221 100.9L535 110"/><path class="raio-b" d="M96 150H458L221 119.1L535 110"/><path class="raio" d="M96 150H458L221 119.1L535 110"/><path class="raio-b" d="M96 176H456L221 125.0L535 110"/><path class="raio" d="M96 176H456L221 125.0L535 110"/><path class="raio-b" d="M582 107H636"/><path class="raio" d="M582 107H636"/><path class="raio-b" d="M582 113H636"/><path class="raio" d="M582 113H636"/><path class="leva" d="M208 190V212"/><text x="208" y="232" text-anchor="middle">Lente corretora</text><path class="leva" d="M460 190V212"/><text x="452" y="232" text-anchor="middle">Espelho principal</text><path class="leva" d="M560 128V168"/><text x="560" y="186" text-anchor="middle">Ocular</text></svg></div><figcaption><strong>Schmidt-Cassegrain.</strong> A luz vai ao fundo, volta para a frente e sai por um furo no espelho principal. Por isso o tubo é curto.</figcaption></figure>
       <div class="tabela">
         <table class="resp">
           <thead><tr><th scope="col">Tipo</th><th scope="col">Como funciona</th><th scope="col">A favor</th><th scope="col">Contra</th><th scope="col">Melhor para</th></tr></thead>
@@ -577,6 +646,7 @@
       </div>
 
       <h3 id="s-montagens">Montagens</h3>
+      <figure class="ilu"><svg width="0" height="0" class="defs" aria-hidden="true"><defs><marker id="seta-g" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z"/></marker></defs></svg><ul class="monts"><li><svg viewBox="0 0 300 330" role="img" aria-label="Refrator sobre tripé, com setas nos dois movimentos: para os lados e para cima e para baixo."><image href="../estrelas/fig/t-m_altaz.webp" width="300" height="320"/><path class="giro-b" d="M104 158C116 176 184 176 196 158"/><path class="giro" marker-start="url(#seta-g)" marker-end="url(#seta-g)" d="M104 158C116 176 184 176 196 158"/><path class="giro-b" d="M232 14C254 36 262 62 260 88"/><path class="giro" marker-start="url(#seta-g)" marker-end="url(#seta-g)" d="M232 14C254 36 262 62 260 88"/></svg><p><strong>Altazimutal</strong> Gira para os lados e para cima e para baixo.</p></li><li><svg viewBox="0 0 300 330" role="img" aria-label="Telescópio dobsoniano em caixa de madeira, com setas nos dois movimentos."><image href="../estrelas/fig/t-m_dob.webp" width="300" height="320"/><path class="giro-b" d="M92 312C120 326 180 326 208 312"/><path class="giro" marker-start="url(#seta-g)" marker-end="url(#seta-g)" d="M92 312C120 326 180 326 208 312"/><path class="giro-b" d="M222 14C250 32 268 60 274 92"/><path class="giro" marker-start="url(#seta-g)" marker-end="url(#seta-g)" d="M222 14C250 32 268 60 274 92"/></svg><p><strong>Dobsoniana</strong> Os mesmos dois movimentos, numa caixa apoiada no chão.</p></li><li><svg viewBox="0 0 300 330" role="img" aria-label="Montagem equatorial com contrapeso: o eixo polar, inclinado 23 graus, aponta para o polo sul celeste."><image href="../estrelas/fig/t-m_eq.webp" width="300" height="320"/><path class="eixo" d="M41 193L290 87"/><path class="eixo-h" d="M41 193H112"/><path class="ang" d="M91 193A50 50 0 0 0 87 173.500"/><text x="60" y="216" text-anchor="start">23°</text><text x="298" y="134" text-anchor="end">Polo sul</text><path class="giro-b" d="M196 152C214 144 218 124 208 108"/><path class="giro" marker-start="url(#seta-g)" marker-end="url(#seta-g)" d="M196 152C214 144 218 124 208 108"/></svg><p><strong>Equatorial</strong> Um eixo aponta para o polo sul celeste, a 23° de altura no norte do Paraná. Girar só esse eixo acompanha o céu.</p></li></ul></figure>
       <ul>
         <li><strong>Altazimutal:</strong> move para cima e para baixo e para os lados, como um tripé de foto. É a mais intuitiva.</li>
         <li><strong>Dobsoniana:</strong> uma altazimutal em forma de caixa, apoiada no chão. Estável e rápida de montar.</li>
@@ -691,6 +761,7 @@
                 <svg class="campo-visual" viewBox="0 0 160 160" aria-hidden="true">
                   <defs><clipPath id="clip-campo"><circle cx="80" cy="80" r="64"/></clipPath></defs>
                   <circle class="campo-fundo" cx="80" cy="80" r="64"/>
+                  <defs><pattern id="lua-real" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="../estrelas/fig/lua-cheia.webp" x="-.01" y="-.01" width="1.02" height="1.02"/></pattern></defs>
                   <g clip-path="url(#clip-campo)"><circle class="lua" id="lua-campo" cx="80" cy="80" r="22"/></g>
                   <circle class="campo-borda" cx="80" cy="80" r="64"/>
                 </svg>
@@ -746,6 +817,7 @@
         <li>Para nebulosas, galáxias e aglomerados fracos, observe sem Lua: do quarto minguante até uns três dias depois da Lua nova.</li>
         <li>A própria Lua rende mais perto dos quartos crescente e minguante. Ao longo do terminador, a linha que separa o dia da noite lunar, as sombras revelam crateras e montanhas. A Lua cheia é ofuscante e parece achatada, sem sombras.</li>
       </ul>
+      <figure class="ilu"><ul class="ocs lua3"><li><img src="../estrelas/fig/lua-quarto.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Quarto crescente</strong><span>Luz de lado: as sombras desenham o relevo ao longo do terminador.</span></li><li><img src="../estrelas/fig/lua-terminador.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>O terminador de perto</strong><span>Crateras do sul com o fundo ainda no escuro e a borda já ao sol.</span></li><li><img src="../estrelas/fig/lua-cheia.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Lua cheia</strong><span>Luz de frente: sem sombras, o relevo some e aparecem os raios de Tycho.</span></li></ul><figcaption>Imagens calculadas com o mapa de cor e o relevo medidos pela sonda LRO, da NASA. O sul está para cima, como se vê daqui ao olhar para a Lua no norte.</figcaption></figure>
 
       <h3 id="s-no-local-antes-de-olhar">No local, antes de olhar</h3>
       <ol class="passos">
@@ -761,6 +833,7 @@
 
       <h3 id="s-primeiro-o-ceu-a-olho-nu">Primeiro, o céu a olho nu</h3>
       <p>Aprenda três ou quatro figuras de referência, e o resto vem por vizinhança. No verão, Órion com as Três Marias, Sírius e Canopus. No outono e no inverno, o Cruzeiro do Sul, Alfa e Beta Centauri e o Escorpião.</p>
+      <p>No <a href="#roteiro">roteiro</a>, cada estação abre com uma vista do céu às 21h, com os nomes.</p>
 
       <h3 id="s-cartas-e-apps">Cartas e apps</h3>
       <ul>
@@ -803,6 +876,7 @@
       <p>As épocas indicam quando o objeto está bem posicionado no início da noite, por volta das 21h. Fora delas, ele pode estar visível mais tarde, de madrugada. Todos passam de 25° de altura em algum momento da noite, vistos do norte do Paraná.</p>
 
       <h3 id="s-verao-dezembro-a-fevereiro">Verão (dezembro a fevereiro)</h3>
+      <figure class="ilu"><div class="cena ceu-foto"><img src="../estrelas/fig/ceu-verao.webp" width="1440" height="960" alt="Céu de verão olhando para o leste: Órion de lado, com Sírius abaixo à direita, Canopus à direita, Aldebarã e as Plêiades à esquerda." loading="lazy" decoding="async"><svg viewBox="0 0 720 480" aria-hidden="true"><path class="figura" d="M251 263.3L296.4 223.7L343.1 218L318.9 174.8L282.8 214.7L241.5 218.6L251 263.3"/><path class="figura" d="M282.8 214.7L290 218.9L296.4 223.7"/><path class="figura" d="M241.5 218.6L226.1 240.2L251 263.3"/><path class="figura" d="M155.5 157.9L155.7 169.9L161.5 268.4"/><path class="figura" d="M151.9 144.3L142 153.4L135.2 165.7L109.5 270.2"/><path class="figura" d="M155.5 157.9L151.9 144.3"/><path class="figura" d="M406.7 247.4L412.1 279.7L479 285L504.8 295.9"/><path class="figura" d="M479 285L487.4 266.1"/><text class="r-n" x="290" y="207.9" text-anchor="middle">Três Marias</text><text class="r-c" x="203.5" y="182.6" text-anchor="middle">Órion</text><text class="r-s" x="239" y="291.3" text-anchor="end">Betelgeuse</text><text class="r-n" x="332.9" y="170.8">Rigel</text><text class="r-n" x="426.1" y="271.7">Sírius</text><text class="r-n" x="592.5" y="173.2" text-anchor="end">Canopus</text><text class="r-n" x="143.7" y="193.9" text-anchor="end">Aldebarã</text><text class="r-n" x="79" y="106.5" text-anchor="middle">Plêiades</text></svg></div><figcaption>Olhando para o leste, às 21h de meados de dezembro. As Três Marias levam a Sírius de um lado e a Aldebarã do outro. As posições são calculadas para o norte do Paraná.</figcaption></figure>
       <div class="tabela">
         <table class="resp estacao">
           <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
@@ -817,8 +891,10 @@
           </tbody>
         </table>
       </div>
+      <figure class="ilu"><ul class="ocs"><li><img src="../estrelas/fig/oc-orion.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Nebulosa de Órion</strong><span>50×, com o Trapézio no centro</span></li><li><img src="../estrelas/fig/oc-pleiades.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Plêiades</strong><span>25×, campo de 2°</span></li><li><img src="../estrelas/fig/oc-tarantula.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Tarântula</strong><span>80×, na Grande Nuvem</span></li><li><img src="../estrelas/fig/oc-tucanae.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>47 Tucanae</strong><span>100×, com núcleo brilhante</span></li></ul><figcaption>Simulação do que se vê pela ocular de um telescópio de uns 150 mm, em céu escuro. O olho quase não vê cor em nebulosas: elas aparecem cinzentas. A imagem pode surgir invertida ou espelhada, conforme o telescópio.</figcaption></figure>
 
       <h3 id="s-outono-marco-a-maio">Outono (março a maio)</h3>
+      <figure class="ilu"><div class="cena ceu-foto"><img src="../estrelas/fig/ceu-outono.webp" width="1440" height="960" alt="Céu de outono olhando para o sul: o Cruzeiro do Sul no alto, Alfa e Beta Centauri à esquerda e o Falso Cruzeiro à direita." loading="lazy" decoding="async"><svg viewBox="0 0 720 480" aria-hidden="true"><path class="figura" d="M341.2 121.4L347.9 160.1"/><path class="figura" d="M355.7 131.4L329.1 139.9"/><path class="figura" d="M247.9 180.1L271.2 162.8L272.9 112.2L241.6 79.8L181.2 71.4"/><path class="figura" d="M272.9 112.2L325.3 68.6L361.9 78.3"/><path class="figura" d="M241.6 79.8L235.4 46.3L233.5 41.1L196.5 15.8"/><path class="figura" d="M524.7 218.7L493.9 183.8"/><path class="figura" d="M536.6 182.1L508.5 158.8"/><path class="figura" d="M231.7 282.6L217.6 232.9L259.7 237.3L231.7 282.6"/><text class="r-c" x="357.2" y="121.4">Cruzeiro do Sul</text><text class="r-n" x="233.9" y="202.1" text-anchor="end">Alfa Centauri</text><text class="r-n" x="265.2" y="150.8" text-anchor="end">Beta Centauri</text><text class="r-s" x="509.9" y="217.8">Falso Cruzeiro</text><text class="r-s" x="347.3" y="200">Saco de Carvão</text><text class="r-n" x="597.9" y="315.2" text-anchor="end">Canopus</text><text class="r-s" x="444.9" y="147.5">Nebulosa de Eta Carinae</text><text class="r-s" x="201.6" y="250.9" text-anchor="end">Triângulo Austral</text><text class="r-s" x="495.3" y="395.7" text-anchor="middle">Grande Nuvem</text></svg></div><figcaption>Olhando para o sul, às 21h de meados de maio. O Cruzeiro está em pé, no alto, com a mancha escura do Saco de Carvão ao lado de Acrux.</figcaption></figure>
       <div class="tabela">
         <table class="resp estacao">
           <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
@@ -830,8 +906,10 @@
           </tbody>
         </table>
       </div>
+      <figure class="ilu"><ul class="ocs"><li><img src="../estrelas/fig/oc-carina.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Eta Carinae</strong><span>40×, com as faixas escuras</span></li><li><img src="../estrelas/fig/oc-joias.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Caixinha de Joias</strong><span>80×, com a estrela alaranjada no meio</span></li><li><img src="../estrelas/fig/oc-omega.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Ômega Centauri</strong><span>80×, milhares de pontinhos</span></li></ul></figure>
 
       <h3 id="s-inverno-junho-a-agosto">Inverno (junho a agosto)</h3>
+      <figure class="ilu"><div class="cena ceu-foto"><img src="../estrelas/fig/ceu-inverno.webp" width="1440" height="960" alt="Céu de inverno olhando para o leste: o Escorpião no alto e Sagitário abaixo, com o centro da Via Láctea entre os dois." loading="lazy" decoding="async"><svg viewBox="0 0 720 480" aria-hidden="true"><path class="figura" d="M289.7 86.5L309.5 81.1L333 82.3"/><path class="figura" d="M309.5 81.1L325.2 114.9L329.4 127.6L340.3 138L378.3 160.7L402.5 164.4L430.4 169.5L435.3 190.8L434.3 220.7L416.5 234.3L408.9 228.5L395.9 217.8"/><path class="figura" d="M356.4 264.3L355.4 285.9L385.3 285.6L356.4 264.3"/><path class="figura" d="M355.4 285.9L328.6 300.2L343.3 323.9L355.4 285.9"/><path class="figura" d="M343.3 323.9L367.2 343.7L385.3 285.6"/><path class="figura" d="M343.3 323.9L341.8 338.6L354.6 353.3L367.2 343.7"/><path class="figura" d="M589.4 68.9L605.1 40"/><text class="r-n" x="316.4" y="121.6" text-anchor="end">Antares</text><text class="r-c" x="428.5" y="134.4">Escorpião</text><text class="r-s" x="381.9" y="237.8" text-anchor="end">Ferrão</text><text class="r-n" x="317.3" y="353.9" text-anchor="end">Sagitário, o Bule</text><text class="r-s" x="328.7" y="231" text-anchor="end">Centro da Via Láctea</text><text class="r-n" x="575.4" y="70.9" text-anchor="end">Alfa Centauri</text><text class="r-s" x="617.1" y="34">Beta Centauri</text></svg></div><figcaption>Olhando para o leste e sudeste, às 21h de meados de junho. O centro da Via Láctea fica entre o ferrão do Escorpião e o bico do Bule.</figcaption></figure>
       <div class="tabela">
         <table class="resp estacao">
           <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
@@ -843,8 +921,10 @@
           </tbody>
         </table>
       </div>
+      <figure class="ilu"><ul class="ocs"><li><img src="../estrelas/fig/oc-m4.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>M4</strong><span>80×, espalhado e fraco</span></li><li><img src="../estrelas/fig/oc-m7.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>M7</strong><span>25×, ou um binóculo</span></li><li><img src="../estrelas/fig/oc-lagoa.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Lagoa</strong><span>40×, nebulosa e aglomerado juntos</span></li><li><img src="../estrelas/fig/oc-m22.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>M22</strong><span>80×, estrelas até o centro</span></li></ul></figure>
 
       <h3 id="s-primavera-setembro-a-novembro">Primavera (setembro a novembro)</h3>
+      <figure class="ilu"><div class="cena ceu-foto"><img src="../estrelas/fig/ceu-primavera.webp" width="1440" height="960" alt="Céu de primavera olhando para o sul: Fomalhaut no topo, a constelação do Grou, Achernar e as duas Nuvens de Magalhães." loading="lazy" decoding="async"><svg viewBox="0 0 720 480" aria-hidden="true"><path class="figura" d="M387 86L347.6 120.5L335.5 140.6"/><path class="figura" d="M347.6 120.5L368.7 140.1"/><path class="figura" d="M335.5 140.6L332.6 166"/><path class="figura" d="M226.9 144.4L204.2 188L173.1 186.1L226.9 144.4"/><path class="figura" d="M321.7 319.5L229.1 282.2L268.3 367.2L321.7 319.5"/><text class="r-n" x="321.1" y="60.6">Fomalhaut</text><text class="r-c" x="319.5" y="134.6" text-anchor="end">Grou</text><text class="r-n" x="207.3" y="249.5" text-anchor="end">Achernar</text><text class="r-n" x="323.5" y="321.9">Pequena Nuvem</text><text class="r-n" x="265.3" y="419.3">Grande Nuvem</text><text class="r-s" x="457.1" y="221.5">Pavão</text></svg></div><figcaption>Olhando para o sul, às 21h de meados de outubro. É a parte do céu com menos estrelas brilhantes; Achernar e Fomalhaut servem de guia.</figcaption></figure>
       <div class="tabela">
         <table class="resp estacao">
           <thead><tr><th scope="col">Objeto</th><th scope="col">Tipo</th><th scope="col">Onde</th><th scope="col">Época</th><th scope="col">Dica</th></tr></thead>
@@ -855,6 +935,7 @@
           </tbody>
         </table>
       </div>
+      <figure class="ilu"><ul class="ocs"><li><img src="../estrelas/fig/oc-helice.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Hélice</strong><span>40×, um anel muito apagado</span></li><li><img src="../estrelas/fig/oc-escultor.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>NGC 253</strong><span>60×, fuso comprido e manchado</span></li><li><img src="../estrelas/fig/oc-andromeda.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Andrômeda</strong><span>25×, núcleo claro e bordas difusas</span></li></ul></figure>
     </section>
 
     <section id="duplas">
@@ -885,6 +966,7 @@
           </tbody>
         </table>
       </div>
+      <figure class="ilu"><ul class="ocs tres"><li><img src="../estrelas/fig/oc-d-alfa.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Alfa Centauri</strong><span>Amarela e alaranjada</span></li><li><img src="../estrelas/fig/oc-d-acrux.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Acrux</strong><span>Duas branco-azuladas</span></li><li><img src="../estrelas/fig/oc-d-beta-mon.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Beta Monocerotis</strong><span>Uma tripla</span></li><li><img src="../estrelas/fig/oc-d-rigel.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Rigel</strong><span>A companheira some no brilho</span></li><li><img src="../estrelas/fig/oc-d-antares.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Antares</strong><span>A companheira quase colada</span></li><li><img src="../estrelas/fig/oc-d-albireo.webp" width="420" height="420" alt="" loading="lazy" decoding="async"><strong>Albireo</strong><span>Dourada e azul</span></li></ul><figcaption>Simulação com aumento alto e ar estável. Cada quadro tem uma escala própria. Os anéis finos em volta das estrelas vêm da óptica do telescópio, não das estrelas.</figcaption></figure>
     </section>
 
     <section id="registro">
