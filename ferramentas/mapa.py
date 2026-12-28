@@ -10,6 +10,10 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SITE = 'https://th4r1k.github.io'
 FRAGMENTOS = ['/biblioteca/lista.html']        # pedaços de página, não páginas
+VIZINHAS = [                                   # ilhas que moram em outro repositório
+    ('/ferias/', [('x-default', '/ferias/'), ('pt', '/ferias/'), ('en', '/en/ferias/')]),
+    ('/poker/', []),
+]
 
 
 def versionados():
@@ -51,7 +55,8 @@ def peso(u):
 
 
 def main():
-    ps = sorted(paginas(), key=lambda p: (p['peso'] != '1.0', p['url']))
+    fora = [{'url': SITE + u, 'alt': [(l, SITE + x) for l, x in a], 'dia': '', 'peso': peso(SITE + u)} for u, a in VIZINHAS]
+    ps = sorted(list(paginas()) + fora, key=lambda p: (p['peso'] != '1.0', p['url']))
     L = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for p in ps:
