@@ -3,7 +3,7 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-biologia-1';
 const ARQUIVOS = {
- "index.html": "84f5723bfd9d",
+ "index.html": "5d67a2891271",
  "manifest.webmanifest": "3f5f74520055",
  "/biologia/css/aparelho.css": "53c38b094551",
  "/biologia/css/app.css": "119700968306",

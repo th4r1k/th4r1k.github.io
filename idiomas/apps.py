@@ -10,7 +10,6 @@ import hashlib, json, re, shutil, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(RAIZ / 'biblioteca/ferramentas'))
 import idiomas as I
-import seo
 from compendio import compendio
 SITE = 'https://th4r1k.github.io'
 
@@ -32,8 +31,7 @@ def app(lingua, nome):
         if a not in p: print('   não achei depois:', a[:90])
         p = p.replace(a, b)
     p = re.sub(r'(data-n=")([^"]+)"', lambda m: m[1] + D['trechos'].get(m[2], m[2]) + '"', p)   # nomes que os scripts leem
-    p = p.replace('<html lang="pt-BR">', f'<html lang="{lingua}">').replace('content="pt_BR"', 'content="en_US"').replace(f'{SITE}/{nome}/capa.jpg', f'{SITE}/{nome}/capa-{lingua}.jpg').replace(f'property="og:url" content="{SITE}/{nome}/"', f'property="og:url" content="{SITE}/{lingua}/{nome}/"').replace(f'rel="canonical" href="{SITE}/{nome}/"', f'rel="canonical" href="{SITE}/{lingua}/{nome}/"')
-    p = seo.app(p, lingua, nome)
+    p = p.replace('<html lang="pt-BR">', f'<html lang="{lingua}">').replace('content="pt_BR"', 'content="en_US"').replace(f'{SITE}/{nome}/capa.jpg', f'{SITE}/{nome}/capa-{lingua}.jpg').replace(f'{SITE}/{nome}/"', f'{SITE}/{lingua}/{nome}/"', 1)
     p = re.sub(r'(<link rel="(?:icon|apple-touch-icon|apple-touch-startup-image)"[^>]*href=")(?!/)', rf'\1/{nome}/', p)
     s = RAIZ / lingua / nome; s.mkdir(parents=True, exist_ok=True); (s / 'index.html').write_text(p, encoding='utf8')
     m = json.loads((RAIZ / nome / 'manifest.webmanifest').read_text(encoding='utf8')); m.update(D['manifesto']); m['lang'] = lingua; m['id'] = f'/{lingua}/{nome}/'

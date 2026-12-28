@@ -10,7 +10,6 @@ import hashlib, html, json, re, subprocess, sys
 from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent; sys.path.insert(0, str(RAIZ / 'biblioteca/ferramentas'))
 import idiomas as I
-import seo
 SITE = 'https://th4r1k.github.io'
 FORM = re.compile(r'(<(span|div|p) class="(?:m|md)"[^>]*>)(.*?)(</\2>)', re.S)
 # ]a, b[ do português vira (a, b)
@@ -174,8 +173,7 @@ def compendio(l, nome):
     for a, b in D.get('pagina', []):
         if a not in p: print('   index.html: não achei', a[:80])
         p = p.replace(a, b)
-    p = p.replace(f'rel="canonical" href="{SITE}/{nome}/"', f'rel="canonical" href="{SITE}/{l}/{nome}/"').replace('content="pt_BR"', 'content="en_US"').replace(f'{SITE}/{nome}/capa.jpg', f'{SITE}/{nome}/capa-{l}.jpg').replace(f'property="og:url" content="{SITE}/{nome}/"', f'property="og:url" content="{SITE}/{l}/{nome}/"')
-    p = seo.app(p, l, nome)
+    p = p.replace('content="pt_BR"', 'content="en_US"').replace(f'{SITE}/{nome}/capa.jpg', f'{SITE}/{nome}/capa-{l}.jpg').replace(f'property="og:url" content="{SITE}/{nome}/"', f'property="og:url" content="{SITE}/{l}/{nome}/"')
     if D.get('macros'):      # nomes das funções nas fórmulas
         p = re.sub(r'(id="macros">)(.*?)(</script>)', lambda m: m[1] + json.dumps(json.loads(m[2]) | D['macros'], ensure_ascii=False, separators=(',', ':')) + m[3], p, flags=re.S)
     f.write_text(p, encoding='utf8')

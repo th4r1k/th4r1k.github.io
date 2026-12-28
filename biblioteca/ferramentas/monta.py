@@ -7,7 +7,7 @@
 
 Prepara cada livro (../<id>/index.html), escreve ../index.html, ../lista.html, ../estante.css e ../busca/.
 Depois rode a montagem da página principal, que embute a lista: node inicio/fonte/web/monta.mjs"""
-import hashlib, html, json, re, shutil, subprocess
+import hashlib, html, json, re, shutil
 from pathlib import Path
 import desenhos, fontes, idiomas, pecas, texto, titulos
 
@@ -22,34 +22,6 @@ EN = dict(lang='en', og='en_US', raiz='/en', bib='Library', busca='Search the li
     resumo='{n} books to read and look things up, on eight shelves.' + ('' if len(PRONTOS['en']) >= 53 else ' ' + str(len(PRONTOS['en'])) + ' in English so far; the others open in Portuguese.'), leitura=' read', so=', in Portuguese', outro=('pt', 'Português', 'PT'), nome=lambda x: _en['livros'][x['id']], estante=lambda e: _en['estantes'][e['id']], tem=lambda i: i in PRONTOS['en'])
 end = lambda i, S: f"{S['raiz'] if S['tem'](i) else ''}/biblioteca/{i}/"
 TROCA = lambda S, para: f'<a class="i" href="{para}" lang="{S["outro"][0]}" hreflang="{S["outro"][0]}" onclick="try{{localStorage.idioma=\'{S["outro"][0]}\'}}catch(e){{}}">'
-# ---------------------------------------------------------------- dados estruturados (Google)
-AUTOR = {'@type': 'Person', 'name': 'Tharik', 'url': SITE + '/'}
-LICENCA = 'https://creativecommons.org/licenses/by-nc-sa/4.0/'
-def datas():
-    """Publicação e última mudança de cada livro, do próprio histórico do Git. O que está mudado agora conta como hoje."""
-    try:
-        g = lambda *a: subprocess.run(['git', *a], cwd=BIB.parent, capture_output=True, text=True, timeout=30).stdout
-        o = g('log', '--format=c|%cI', '--name-only', '--diff-filter=AM', '--', 'biblioteca/*/index.html'); D = {}; q = None
-        for l in o.split('\n'):
-            if l.startswith('c|'): q = l[2:12]
-            elif l.endswith('/index.html') and q:
-                i = l.split('/')[1]
-                if i in D: D[i][1] = q
-                else: D[i] = [q, q]
-        hoje = (g('log', '-1', '--format=%cI') or '2026-01-01')[:10]
-        for l in g('status', '--porcelain', '--', 'biblioteca').split('\n'):
-            if l[3:].endswith('/index.html'):
-                i = l[3:].split('/')[1]
-                if i in D: D[i][0] = hoje
-        return D
-    except Exception: return {}
-DATAS = datas()
-def ld(o):
-    """<script> com JSON-LD, escapado para não fechar a tag."""
-    return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + '</script>'
-def trilha(itens):
-    return {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': k + 1, 'name': n, **({'item': i} if i else {})} for k, (n, i) in enumerate(itens)]}
-
 cores = lambda x: f"--c:{x['cor']};--t:{x['tinta']}" + (f";--f:{x['faixa']}" if 'faixa' in x else '')
 
 
@@ -104,15 +76,9 @@ def livro(k, x, S=PT, base=None):
     letras = ''.join(REGRA[c] for c in dict.fromkeys(['l-bib', *(LETRA[y['id']] for y in perto)])).replace('/biblioteca/fontes/', f_)
     tem = lambda pad: re.search(pad, re.sub(r'<!--cabeca-->.*?<!--/cabeca-->', '', p, flags=re.S), re.I)
     cab = ''.join([
+        '' if tem(r'<meta[^>]+name=["\']robots') else '<meta name="robots" content="noindex">',
         '' if tem(r'<meta[^>]+name=["\']description') else f'<meta name="description" content="{x_(txt)}">',
-        f'<link rel="canonical" href="{u}">' + (f'<link rel="alternate" hreflang="x-default" href="{SITE}{end(i_, PT)}"><link rel="alternate" hreflang="pt" href="{SITE}{end(i_, PT)}"><link rel="alternate" hreflang="en" href="{SITE}{end(i_, EN)}">' if dois else '') + f'<meta property="og:type" content="article"><meta property="og:locale" content="{S["og"]}"><meta property="og:url" content="{u}"><meta property="og:title" content="{x_(nome)}"><meta property="og:description" content="{x_(txt)}"><meta property="og:image" content="{SITE}/biblioteca/capas/{"" if S is PT else "en/"}{i_}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',
-        ld({'@context': 'https://schema.org', '@graph': [
-            {'@type': 'Article', '@id': u + '#livro', 'headline': nome, 'name': nome, 'description': txt, 'url': u,
-             'image': f'{SITE}/biblioteca/capas/{"" if S is PT else "en/"}{i_}.jpg', 'inLanguage': S['lang'], 'isAccessibleForFree': True,
-             'isPartOf': {'@type': 'CollectionPage', '@id': f'{SITE}{S["raiz"]}/biblioteca/#acervo'}, 'license': LICENCA,
-             'author': AUTOR, 'publisher': AUTOR, 'mainEntityOfPage': {'@type': 'WebPage', '@id': u},
-             **({'datePublished': DATAS[i_][1], 'dateModified': DATAS[i_][0]} if i_ in DATAS else {})},
-            trilha([(S['bib'], f'{SITE}{S["raiz"]}/biblioteca/'), (nome_e, f'{SITE}{S["raiz"]}/biblioteca/#{e["id"]}'), (nome, None)])]}),
+        f'<link rel="canonical" href="{u}">' + (f'<link rel="alternate" hreflang="pt" href="{SITE}{end(i_, PT)}"><link rel="alternate" hreflang="en" href="{SITE}{end(i_, EN)}">' if dois else '') + f'<meta property="og:type" content="article"><meta property="og:locale" content="{S["og"]}"><meta property="og:url" content="{u}"><meta property="og:title" content="{x_(nome)}"><meta property="og:description" content="{x_(txt)}"><meta property="og:image" content="{SITE}/biblioteca/capas/{"" if S is PT else "en/"}{i_}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">',
         '' if tem(r'<link[^>]+rel=["\'](?:shortcut )?icon') else f'<link rel="icon" type="image/png" sizes="192x192" href="{r_}icone-192.png?v=2"><link rel="apple-touch-icon" href="{r_}icone-180.png?v=2">',
         f'<style>{letras}:where(h2[id],h3[id]){{scroll-margin-top:84px}}</style>', AJUSTE.get(i_, ''), CSSLEITOR.replace('/*LIVRO*/', LEITURA.get(i_, '')) if x.get('leitor', True) else '', f'<link rel="stylesheet" href="{r_}pecas.css?v={PECAS["pecas.css"]}">' if tem_pecas else ''])
     p = bloco(p, 'cabeca', cab, lambda p: re.search(r'</head>', p, re.I).start()); b_ = S['raiz'] + '/biblioteca/'; O = EN if pt else PT
@@ -159,13 +125,7 @@ def casa(S, casa_, paginas, minutos=None):
         pag = pag.replace('/biblioteca/capa.jpg', '/biblioteca/capa-en.jpg')
         if falta: print(f'   {S["lang"]}: a página da biblioteca tem {len(falta)} trechos sem tradução: {falta[:5]}')
     O = EN if S is PT else PT
-    acervo = ld({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'CollectionPage', '@id': f'{SITE}{S["raiz"]}/biblioteca/#acervo', 'name': S['bib'], 'description': S['resumo'].format(n=n),
-         'url': f'{SITE}{S["raiz"]}/biblioteca/', 'inLanguage': S['lang'], 'isAccessibleForFree': True, 'license': LICENCA, 'author': AUTOR, 'publisher': AUTOR,
-         'mainEntity': {'@type': 'ItemList', 'numberOfItems': n, 'itemListElement': [
-            {'@type': 'ListItem', 'position': k + 1, 'url': f'{SITE}{end(x["id"], S)}', 'name': S['nome'](x)[0]} for k, x in enumerate(L)]}},
-        trilha([(S['bib'], None)])]})
-    for a, b in {'<!--DADOS-->': acervo, '/*ESTANTE*/': CSS, '<!--BUSCA-->': busca('q'), '/*N*/': str(n), '/*VER*/': ver, '<!--IDIOMA-->': f'{TROCA(S, O["raiz"] + "/biblioteca/")}{S["outro"][1]}</a>', '<!--ALT-->': f'<link rel="alternate" hreflang="x-default" href="{SITE}/biblioteca/"><link rel="alternate" hreflang="pt" href="{SITE}/biblioteca/"><link rel="alternate" hreflang="en" href="{SITE}/en/biblioteca/">',
+    for a, b in {'/*ESTANTE*/': CSS, '<!--BUSCA-->': busca('q'), '/*N*/': str(n), '/*VER*/': ver, '<!--IDIOMA-->': f'{TROCA(S, O["raiz"] + "/biblioteca/")}{S["outro"][1]}</a>', '<!--ALT-->': f'<link rel="alternate" hreflang="pt" href="{SITE}/biblioteca/"><link rel="alternate" hreflang="en" href="{SITE}/en/biblioteca/">',
                  '<!--TEMAS-->': f'<nav class="bib-temas" data-modo="links" aria-label="{S["est"]}">{"".join(f"""<a data-e="{e["id"]}" href="#{e["id"]}" style="{cores(e)}"><span>{a}</span></a>""" for e, a, _ in est)}</nav>',
                  '<!--ESTANTES-->': '\n'.join(f'<section class="bib-painel estante" id="{e["id"]}" data-e="{e["id"]}" style="{cores(e)};--n:{len(ch(e))}"><h2>{b}</h2><ul class="capas">{"".join(map(item, ch(e)))}</ul></section>' for e, _, b in est)}.items(): assert a in pag, a; pag = pag.replace(a, b)
     (casa_ / 'index.html').write_text(pag, encoding='utf8'); return MIN, ver, ns, lista, pag
