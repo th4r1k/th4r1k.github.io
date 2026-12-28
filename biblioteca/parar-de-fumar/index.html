@@ -352,6 +352,97 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
   html.imprimindo-plano #preparacao{border:0;margin:0;padding:0}
   html.imprimindo-plano #meu-plano{border:0;margin:0;padding:0}
 }
+
+/* Partes para usar: desenhos, questionário, planos */
+:root { --quente: #b4482f; --paper: var(--superficie); --surface: var(--superficie); --ink: var(--tinta); --muted: var(--tinta-2); --line: var(--linha); --accent: var(--oxi); --accent-soft: var(--oxi-claro); --tint: var(--oxi-claro); --font-body: var(--fonte-texto); --font-display: var(--fonte-titulo); }
+@media (prefers-color-scheme: dark) { :root { --quente: #ef9a7d; } }
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+main h4 { max-width: 68ch; margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; line-height: 1.3; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #0b3d55; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #0b3d55, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #0b3d55; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.uso .fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+#conv .opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+.uso li { max-width: none; }
+.ht { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .ht i { display: block; height: 100%; background: var(--accent); }
+.uso > h3 { margin: 0 0 0.75rem; } .uso h3 + .aviso { margin-top: -0.4rem; }
+.cena { margin-bottom: 0.75rem; }
+.duplo { display: grid; gap: 0 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: end; }
+.uso :is(input[type="number"], input[type="time"], input[type="date"]) { display: block; margin-top: 0.3rem; min-height: 46px; }
+.semana { list-style: none; margin: 0 0 1rem; padding: 0; } .semana li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.55rem 0; border-top: 1px solid var(--line); } .semana li:last-child { border-top: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+.dias { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 3px; margin-bottom: 0.5rem; } .dias small { display: block; text-align: center; font-size: 0.75rem; color: var(--muted); }
+.pilha2 { display: flex; flex-direction: column; justify-content: flex-end; height: 5.5rem; border-bottom: 1px solid var(--line); } .pilha2 i { display: block; } i.sim { background: var(--accent); } i.nao { background: var(--quente); }
+.lg { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; font-size: 0.875rem; } .lg i { width: 12px; height: 12px; border-radius: 3px; } .lg span { margin-right: 0.8rem; }
+#nico svg { width: 100%; height: auto; margin-bottom: 0.75rem; } #nico .fa { fill: var(--accent-soft); } #nico .ei { fill: none; stroke: var(--muted); } #nico text { font: 11px var(--font-body); fill: var(--muted); }
+#nico .cu { fill: none; stroke: var(--line); stroke-width: 1.5; } #nico .cu.on { stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; } #nico .cu.on[data-v="cig"] { stroke: var(--quente); } #n-t { min-height: 6.4em; } @media (min-width: 640px) { #n-t { min-height: 3.4em; } }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao.cartao { width: 90mm; padding: 5mm; border: 1.5px solid #000; border-radius: 3mm; } #impressao.cartao h1 { font-size: 15pt; } #impressao.cartao h1 + p { display: none; } #impressao.cartao h2 { margin: 5pt 0 0; font-size: 8pt; } #impressao.cartao p { font-size: 11pt; } #impressao.cartao p:last-child { margin-top: 6pt; font-size: 9pt; }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+
+
+@media (max-width: 480px) { #vespera .pino { width: 1.35rem; height: 1.35rem; margin: -0.675rem; font-size: 0.8125rem; } }
+.botao[hidden] { display: none; }
 </style>
 <!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/biblioteca/parar-de-fumar/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/parar-de-fumar/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/parar-de-fumar/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/parar-de-fumar/"><meta property="og:title" content="Parar de fumar"><meta property="og:description" content="O que fazer quando a vontade vem e como conseguir tratamento pelo SUS."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/parar-de-fumar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png?v=2"><link rel="apple-touch-icon" href="../icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-lit6;src:url(../fontes/titulos/l-lit6.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(../fontes/titulos/l-lit7.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){nav.toc{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="../pecas.css?v=2dba0e25"><!--/cabeca-->
 </head>
@@ -437,7 +528,14 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <p class="ajuda pequeno">A conta considera maços de 20 cigarros. O que você digita fica guardado só neste aparelho.</p>
   </div>
 
-  <h3 id="t-linha">O que muda com o tempo</h3>
+  <div class="uso" id="meta">
+<h3 id="s-o-que-esse-dinheiro-compra">O que esse dinheiro compra</h3>
+<p class="aviso">Usa os cigarros por dia e o preço do maço que você pôs acima.</p>
+<div class="duplo"><label>Uma coisa que você quer<input type="text" id="g-n" maxlength="60" autocomplete="off" placeholder="Ex.: uma viagem"></label><label>Quanto custa<input type="text" id="g-p" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1200"></label></div>
+<div id="g-r" aria-live="polite"></div>
+</div>
+
+<h3 id="t-linha">O que muda com o tempo</h3>
   <ol class="linha-tempo" aria-labelledby="t-linha">
     <li data-horas="0.3333"><span class="marca" aria-hidden="true"></span><p class="quando">20 minutos</p><p class="oque">A pressão arterial e a pulsação voltam ao normal.</p></li>
     <li data-horas="2"><span class="marca" aria-hidden="true"></span><p class="quando">2 horas</p><p class="oque">A nicotina deixa de circular no sangue.</p></li>
@@ -451,7 +549,34 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <li data-horas="131490"><span class="marca" aria-hidden="true"></span><p class="quando">15 anos</p><p class="oque">Os riscos de câncer de boca, de esôfago e de pâncreas ficam iguais aos de quem nunca fumou.</p></li>
     <li data-horas="175320"><span class="marca" aria-hidden="true"></span><p class="quando">20 anos</p><p class="oque">O risco de câncer de pulmão fica quase igual ao de quem nunca fumou.</p></li>
   </ol>
-  <p>O tabagismo é a principal causa de morte evitável no mundo. No Brasil, está ligado a cerca de 174 mil mortes por ano, ou 477 por dia, segundo o INCA.</p>
+  <h3 id="s-dentro-do-pulmao">Dentro do pulmão, mês a mês</h3>
+<p>Os tubos que levam o ar são forrados de cílios, fios minúsculos que varrem a sujeira para fora. A fumaça paralisa e destrói boa parte deles. Quando você para, eles voltam a crescer e a trabalhar.</p>
+<figure class="cenario" id="bronquio">
+<div class="abas" role="group" aria-label="Momento"><button type="button" aria-pressed="true" data-m="fumando">Fumando</button><button type="button" aria-pressed="false" data-m="semanas">Semanas depois</button><button type="button" aria-pressed="false" data-m="meses">Meses depois</button></div>
+<div class="cena" style="aspect-ratio:1400/924">
+<img data-m="fumando" class="on" src="fig/bronquio-fumando.webp" width="1400" height="924" loading="lazy" alt="Tubo do pulmão aberto ao meio, de quem fuma: parede vermelha e inchada, poucos cílios, muco grosso e grãos escuros.">
+<img data-m="semanas" src="fig/bronquio-semanas.webp" width="1400" height="924" loading="lazy" alt="O mesmo tubo semanas depois de parar: parede mais clara, cílios voltando em quase toda parte e menos muco.">
+<img data-m="meses" src="fig/bronquio-meses.webp" width="1400" height="924" loading="lazy" alt="O mesmo tubo meses depois: parede rosada, coberta de cílios, com uma película fina e clara de muco.">
+</div>
+<ol class="achados" data-m="fumando">
+<li data-p="cilios"><strong>Quase sem cílios.</strong> Os que restam não dão conta de varrer.</li>
+<li data-p="muco"><strong>Muco grosso e parado.</strong> Prende sujeira e micróbios. Daí o pigarro e a tosse da manhã.</li>
+<li data-p="parede"><strong>Parede inchada.</strong> Sobra menos espaço para o ar passar.</li>
+</ol>
+<ol class="achados" data-m="semanas" hidden>
+<li data-p="cilios"><strong>Cílios de volta.</strong> Crescem aos poucos e recomeçam a varrer.</li>
+<li data-p="muco"><strong>Muco em movimento.</strong> Você pode tossir mais por um tempo. É a limpeza funcionando.</li>
+<li data-p="parede"><strong>Parede menos inchada.</strong> Subir uma escada começa a cansar menos.</li>
+</ol>
+<ol class="achados" data-m="meses" hidden>
+<li data-p="cilios"><strong>Tapete completo.</strong> Empurra o muco sem você perceber.</li>
+<li data-p="muco"><strong>Película fina.</strong> É o normal: protege, sem entupir.</li>
+<li data-p="parede"><strong>Mais espaço para o ar.</strong> Menos tosse e menos infecções. O que já virou enfisema não se desfaz, mas para de piorar tão depressa.</li>
+</ol>
+<figcaption>Modelo em 3D feito para este livro, sem escala e com o ritmo simplificado: cada corpo tem o seu tempo. Tosse com sangue, dor no peito ou falta de ar forte pedem consulta logo.</figcaption>
+</figure>
+
+<p>O tabagismo é a principal causa de morte evitável no mundo. No Brasil, está ligado a cerca de 174 mil mortes por ano, ou 477 por dia, segundo o INCA.</p>
   <p class="fonte">Fontes: INCA, manual “Deixando de fumar sem mistérios” (sessão 4) e estudo “O tabagismo no Brasil”.</p>
 </section>
 
@@ -558,6 +683,14 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
           <tr><td>7º</td><td>Dia de parar</td></tr>
         </tbody>
       </table>
+<div class="uso" id="ritmo">
+<h3 id="s-monte-a-sua-semana">Monte a sua semana</h3>
+<div class="abas" role="group" aria-label="Método"><button type="button" aria-pressed="true" data-m="0">De uma vez</button><button type="button" aria-pressed="false" data-m="1">Reduzindo</button><button type="button" aria-pressed="false" data-m="2">Adiando</button></div>
+<div class="duplo"><label>Cigarros por dia<input type="number" id="w-n" inputmode="numeric" min="1" max="100" value="20"></label><label>Hora do primeiro<input type="time" id="w-h" value="07:00"></label><label>Dia de parar<input type="date" id="w-d"></label></div>
+<ol class="semana" id="w-l"></ol>
+<p class="aviso" id="w-m" aria-live="polite"></p>
+<div class="bts"><button type="button" id="w-imp">Imprimir</button><button type="button" class="sec" id="w-cop">Copiar</button></div>
+</div>
     </li>
     <li>
       <h3 id="s-descubra-seus-gatilhos">Descubra seus gatilhos</h3>
@@ -585,7 +718,36 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     </li>
   </ol>
 
-  <form class="ferramenta plano" id="meu-plano" aria-labelledby="t-plano">
+  <h3 id="s-o-que-sai-e-o-que-entra">O que sai e o que entra</h3>
+<p>O mesmo canto da casa, hoje e na véspera. Tirar o que lembra o cigarro é metade do trabalho. A outra metade é deixar as trocas ao alcance da mão.</p>
+<figure class="cenario" id="vespera">
+<div class="abas" role="group" aria-label="Quando"><button type="button" aria-pressed="true" data-m="hoje">Hoje</button><button type="button" aria-pressed="false" data-m="vespera">Na véspera</button></div>
+<div class="cena" style="aspect-ratio:1500/1140">
+<img data-m="hoje" class="on" src="fig/canto-hoje.webp" width="1500" height="1140" loading="lazy" alt="Canto de casa com mesa: cinzeiro cheio, cigarro aceso, maços, isqueiro, café, garrafa de bebida e outro cinzeiro ao lado.">
+<img data-m="vespera" src="fig/canto-vespera.webp" width="1500" height="1140" loading="lazy" alt="O mesmo canto arrumado: água, palitos de cenoura, frutas, adesivo e goma, celular, tênis, motivos na parede, data marcada no calendário e um saco de lixo fechado.">
+</div>
+<ol class="achados" data-m="hoje">
+<li data-p="cinzeiro"><strong>Cinzeiro à vista.</strong> Ver e sentir o cheiro já acende a vontade.</li>
+<li data-p="maco"><strong>Maço de reserva.</strong> “Só para emergência” é o caminho mais curto para voltar.</li>
+<li data-p="isqueiro"><strong>Isqueiro no bolso.</strong> Sem ele, sobra tempo para pensar.</li>
+<li data-p="cafe"><strong>Café e cigarro juntos.</strong> O hábito puxa o outro.</li>
+<li data-p="garrafa"><strong>Bebida.</strong> Baixa a guarda bem na hora difícil.</li>
+<li data-p="outro"><strong>O segundo cinzeiro.</strong> Procure também no carro, na bolsa e na área de serviço.</li>
+</ol>
+<ol class="achados" data-m="vespera" hidden>
+<li data-p="lixo"><strong>Tudo no lixo, fora de casa.</strong> Saco fechado e já na rua.</li>
+<li data-p="agua"><strong>Água gelada.</strong> Um gole a cada vontade.</li>
+<li data-p="boca"><strong>Algo para mastigar.</strong> Cenoura em palitos, fruta, gengibre.</li>
+<li data-p="remedio"><strong>Tratamento separado.</strong> Adesivo ou goma, se foi o que o profissional indicou.</li>
+<li data-p="apoio"><strong>Alguém avisado.</strong> Uma mensagem pronta: “É amanhã. Posso te chamar?”</li>
+<li data-p="tenis"><strong>Tênis na porta.</strong> Uma volta no quarteirão dura mais que a vontade.</li>
+<li data-p="motivos"><strong>Seus motivos na parede.</strong> Na sua letra, onde você passa.</li>
+<li data-p="data"><strong>A data marcada.</strong> Conte a quem mora com você.</li>
+</ol>
+<figcaption>Cena imaginada. Cada casa tem os seus cantos: ande pela sua e procure os do cigarro.</figcaption>
+</figure>
+
+<form class="ferramenta plano" id="meu-plano" aria-labelledby="t-plano">
     <h3 id="t-plano">Meu plano para parar de fumar</h3>
     <div class="campos">
       <div class="campo"><label for="m-data">Minha data para parar</label><input type="date" id="m-data"></div>
@@ -670,7 +832,20 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <li><strong>Fale com alguém</strong> do seu apoio, por telefone ou mensagem.</li>
     <li><strong>Releia seus motivos</strong> para parar.</li>
   </ul>
-  <blockquote class="lema">
+  <h3 id="s-registro-de-vontades">Registro de vontades</h3>
+<p>Leva dez segundos. Depois de alguns dias, você enxerga em que hora a vontade aperta e o que mais funciona com você. Dá para começar antes de parar, anotando também os cigarros que fumou.</p>
+<div class="uso" id="reg">
+<p class="pergunta" id="e-a">O que puxou a vontade?</p><div class="fichas" id="e-g" role="group" aria-labelledby="e-a"></div>
+<label for="e-f">Força da vontade: <output id="e-fo">5</output> de 10</label><input type="range" id="e-f" min="1" max="10" value="5">
+<p class="pergunta" id="e-b">O que você fez?</p><div class="fichas" id="e-o" role="group" aria-labelledby="e-b"></div>
+<div class="bts"><button type="button" id="e-v">Passou sem fumar</button><button type="button" class="sec" id="e-c">Fumei</button></div>
+<p id="e-m" aria-live="polite"></p>
+<div id="e-h"></div>
+<div class="bts" id="e-bb" hidden><button type="button" class="sec" id="e-imp">Imprimir o resumo</button><button type="button" class="sec" id="e-cop">Copiar</button></div>
+<button type="button" class="link" id="e-apaga" hidden>Apagar o registro</button>
+</div>
+
+<blockquote class="lema">
     <p>“Vontade é coisa que dá e passa.”</p>
     <footer>Manual do participante do INCA</footer>
   </blockquote>
@@ -694,7 +869,15 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <p>A reposição começa no dia em que você para de fumar e não deve ser usada junto com cigarro ou outros produtos de tabaco.</p>
     <p><strong>Os dois juntos funcionam melhor.</strong> Uma revisão da Cochrane com 16 estudos e mais de 12 mil pessoas concluiu que o adesivo somado a uma forma rápida, como a goma, dá cerca de 27% mais chance de parar do que uma forma só.</p>
     <p class="disponibilidade"><strong>No SUS:</strong> adesivos de 21, 14 e 7 mg e goma de mascar de 2 mg.</p>
-    <h3 id="s-como-usar-direito">Como usar direito</h3>
+    <h3 id="s-por-que-adesivo-e-goma-juntos">Por que adesivo e goma juntos</h3>
+<figure class="uso" id="nico">
+<div class="abas" role="group" aria-label="Fonte da nicotina"><button type="button" aria-pressed="true" data-v="cig">Cigarro</button><button type="button" aria-pressed="false" data-v="ade">Adesivo</button><button type="button" aria-pressed="false" data-v="gom">Adesivo e goma</button></div>
+<svg viewBox="0 0 340 178" role="img" aria-label="Nicotina no sangue ao longo de um dia: com o cigarro, sobe e desce em picos; com o adesivo, fica baixa e estável; com adesivo e goma, estável com pequenas subidas."><path class="fa" d="M34 69H330V111H34z"/><path class="ei" d="M34 14V150H330"/><path class="cu" data-v="cig" d="M34.0 137.0L36.1 137.7L38.1 138.4L40.2 139.0L42.2 139.6L44.3 140.2L46.3 140.7L48.4 141.2L50.4 141.7L52.5 142.1L54.6 142.5L56.6 142.9L58.7 143.3L60.7 143.7L62.8 144.0L64.8 144.4L66.9 144.7L68.9 144.9L71.0 145.2L73.1 145.5L75.1 145.7L77.2 146.0L79.2 146.2L81.3 146.4L83.3 146.6L85.4 146.8L87.4 146.9L89.5 147.1L91.6 147.3L93.6 147.4L95.7 147.5L97.7 147.7L99.8 147.8L101.8 147.9L103.9 148.0L105.9 148.1L108.0 148.2L110.1 148.3L112.1 148.4L114.2 148.5L116.2 148.6L118.3 148.7L120.3 106.7L122.4 121.0L124.4 127.2L126.5 130.3L128.6 132.3L130.6 95.7L132.7 108.9L134.7 115.2L136.8 119.0L138.8 121.7L140.9 89.1L142.9 101.1L145.0 107.4L147.1 111.5L149.1 114.7L151.2 85.4L153.2 96.2L155.3 102.4L157.3 106.7L159.4 110.1L161.4 83.4L163.5 93.3L165.6 99.3L167.6 103.7L169.7 65.3L171.7 82.7L173.8 91.7L175.8 97.5L177.9 101.9L179.9 67.5L182.0 82.7L184.1 91.0L186.1 96.5L188.2 100.9L190.2 69.9L192.3 83.2L194.3 90.9L196.4 96.2L198.4 100.5L200.5 72.2L202.6 84.0L204.6 91.1L206.7 96.2L208.7 100.5L210.8 74.5L212.8 85.0L214.9 91.6L216.9 96.5L219.0 58.7L221.1 76.6L223.1 86.1L225.2 92.2L227.2 97.0L229.3 63.0L231.3 78.6L233.4 87.1L235.4 93.0L237.5 97.6L239.6 66.8L241.6 80.4L243.7 88.2L245.7 93.8L247.8 98.2L249.8 70.1L251.9 82.1L253.9 89.3L256.0 94.6L258.1 98.9L260.1 73.0L262.2 83.7L264.2 90.4L266.3 95.4L268.3 57.6L270.4 75.6L272.4 85.2L274.5 91.4L276.6 96.2L278.6 62.3L280.7 77.9L282.7 86.5L284.8 92.4L286.8 97.1L288.9 66.3L290.9 79.9L293.0 87.8L295.1 93.4L297.1 97.9L299.2 69.8L301.2 81.8L303.3 89.0L305.3 94.3L307.4 98.7L309.4 72.8L311.5 83.5L313.6 90.2L315.6 95.2L317.7 99.5L319.7 103.2L321.8 106.7L323.8 109.9L325.9 112.8L327.9 115.5L330.0 118.0"/><path class="cu" data-v="ade" d="M34.0 118.8L36.1 119.2L38.1 119.7L40.2 120.1L42.2 120.5L44.3 121.0L46.3 121.4L48.4 121.8L50.4 122.3L52.5 122.7L54.6 123.1L56.6 123.6L58.7 124.0L60.7 124.4L62.8 124.9L64.8 125.3L66.9 125.7L68.9 126.2L71.0 126.6L73.1 127.0L75.1 127.5L77.2 127.9L79.2 128.3L81.3 128.8L83.3 129.2L85.4 129.6L87.4 130.1L89.5 130.5L91.6 130.9L93.6 131.4L95.7 131.8L97.7 132.2L99.8 132.7L101.8 133.1L103.9 133.5L105.9 134.0L108.0 134.4L110.1 134.8L112.1 135.3L114.2 135.7L116.2 136.1L118.3 136.6L120.3 138.5L122.4 137.9L124.4 137.2L126.5 136.4L128.6 135.4L130.6 134.3L132.7 133.0L134.7 131.4L136.8 129.7L138.8 127.8L140.9 125.7L142.9 123.5L145.0 121.2L147.1 118.8L149.1 116.4L151.2 114.0L153.2 111.7L155.3 109.5L157.3 107.6L159.4 105.8L161.4 104.1L163.5 102.7L165.6 101.5L167.6 100.4L169.7 99.5L171.7 98.8L173.8 98.1L175.8 97.6L177.9 97.2L179.9 96.8L182.0 96.5L184.1 96.3L186.1 96.1L188.2 95.9L190.2 95.8L192.3 95.7L194.3 95.6L196.4 95.5L198.4 95.5L200.5 95.4L202.6 95.4L204.6 95.4L206.7 95.4L208.7 95.3L210.8 95.3L212.8 95.3L214.9 95.3L216.9 95.3L219.0 95.3L221.1 95.3L223.1 95.3L225.2 95.3L227.2 95.3L229.3 95.3L231.3 95.3L233.4 95.3L235.4 95.3L237.5 95.3L239.6 95.3L241.6 95.3L243.7 95.3L245.7 95.3L247.8 95.3L249.8 95.3L251.9 95.3L253.9 95.3L256.0 95.3L258.1 95.3L260.1 95.3L262.2 95.3L264.2 95.4L266.3 95.4L268.3 95.4L270.4 95.4L272.4 95.4L274.5 95.4L276.6 95.4L278.6 95.4L280.7 95.4L282.7 95.4L284.8 95.4L286.8 95.4L288.9 95.4L290.9 95.4L293.0 95.4L295.1 95.4L297.1 95.4L299.2 95.4L301.2 95.4L303.3 95.4L305.3 95.4L307.4 95.4L309.4 95.4L311.5 95.4L313.6 95.4L315.6 95.4L317.7 95.4L319.7 95.4L321.8 95.4L323.8 95.4L325.9 95.4L327.9 95.4L330.0 95.4"/><path class="cu" data-v="gom" d="M34.0 118.8L36.1 119.2L38.1 119.7L40.2 120.1L42.2 120.5L44.3 121.0L46.3 121.4L48.4 121.8L50.4 122.3L52.5 122.7L54.6 123.1L56.6 123.6L58.7 124.0L60.7 124.4L62.8 124.9L64.8 125.3L66.9 125.7L68.9 126.2L71.0 126.6L73.1 127.0L75.1 127.5L77.2 127.9L79.2 128.3L81.3 128.8L83.3 129.2L85.4 129.6L87.4 130.1L89.5 130.5L91.6 130.9L93.6 131.4L95.7 131.8L97.7 132.2L99.8 132.7L101.8 133.1L103.9 133.5L105.9 134.0L108.0 134.4L110.1 134.8L112.1 135.3L114.2 135.7L116.2 136.1L118.3 136.6L120.3 138.5L122.4 137.9L124.4 137.2L126.5 136.4L128.6 135.4L130.6 134.3L132.7 133.0L134.7 131.4L136.8 129.7L138.8 127.8L140.9 125.7L142.9 123.5L145.0 121.2L147.1 118.8L149.1 116.4L151.2 114.0L153.2 111.7L155.3 109.5L157.3 107.6L159.4 91.4L161.4 83.6L163.5 80.6L165.6 80.4L167.6 81.5L169.7 83.3L171.7 85.2L173.8 87.0L175.8 88.6L177.9 90.0L179.9 91.2L182.0 92.1L184.1 92.9L186.1 93.4L188.2 93.9L190.2 94.2L192.3 94.5L194.3 94.7L196.4 94.9L198.4 95.0L200.5 95.1L202.6 80.8L204.6 74.6L206.7 73.1L208.7 74.1L210.8 76.3L212.8 79.0L214.9 81.7L216.9 84.1L219.0 86.3L221.1 88.1L223.1 89.7L225.2 90.9L227.2 91.9L229.3 92.7L231.3 93.3L233.4 93.8L235.4 94.1L237.5 94.4L239.6 94.6L241.6 94.8L243.7 94.9L245.7 80.7L247.8 74.6L249.8 73.1L251.9 74.1L253.9 76.3L256.0 79.0L258.1 81.7L260.1 84.2L262.2 86.3L264.2 88.2L266.3 89.7L268.3 90.9L270.4 91.9L272.4 92.7L274.5 93.3L276.6 93.8L278.6 94.2L280.7 94.5L282.7 94.7L284.8 94.9L286.8 95.0L288.9 80.7L290.9 74.6L293.0 73.1L295.1 74.1L297.1 76.4L299.2 79.0L301.2 81.7L303.3 84.2L305.3 86.4L307.4 88.2L309.4 89.7L311.5 91.0L313.6 92.0L315.6 92.7L317.7 93.4L319.7 93.8L321.8 94.2L323.8 94.5L325.9 94.7L327.9 94.9L330.0 95.0"/><text x="34" y="170" text-anchor="middle">0 h</text><text x="108" y="170" text-anchor="middle">6 h</text><text x="182" y="170" text-anchor="middle">12 h</text><text x="256" y="170" text-anchor="middle">18 h</text><text x="330" y="170" text-anchor="middle">24 h</text></svg>
+<p id="n-t" aria-live="polite"></p>
+<figcaption>Curvas ilustrativas da nicotina no sangue em um dia, sem escala. A faixa clara é a zona de conforto: abaixo dela, a falta incomoda.</figcaption>
+</figure>
+
+<h3 id="s-como-usar-direito">Como usar direito</h3>
     <p>Usar do jeito errado é um motivo comum para achar que não funcionou. A quantidade e o tempo quem define é o profissional.</p>
     <dl class="lados">
       <div><dt>Adesivo</dt><dd>Cole de manhã, em pele coberta pela roupa: parte de cima do peito ou do braço. Troque todo dia no mesmo horário e mude o lugar, para não irritar a pele. Não exponha ao sol.</dd></div>
@@ -751,7 +934,24 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <p>Ligue para o Disque Saúde, do Ministério da Saúde, no 136. A ligação é gratuita, e o atendimento informa quais unidades oferecem o tratamento na sua cidade.</p>
     <a class="botao botao-principal" href="tel:136">Ligar para o 136</a>
   </div>
-  <p class="fonte">Fontes: Agência Gov (2026); Conselho Federal de Farmácia (2026); Prefeitura de São Paulo; Governo de Minas Gerais; INCA.</p>
+  <h3 id="s-folha-para-levar-a-ubs">Folha para levar à UBS</h3>
+<p>São as perguntas que a equipe costuma fazer. Chegar com elas respondidas adianta a consulta.</p>
+<div class="uso" id="ubs">
+<div class="duplo"><label>Idade<input type="number" id="u-i" inputmode="numeric" min="10" max="110"></label><label>Cigarros por dia, em média<input type="number" id="u-c" inputmode="numeric" min="1" max="100"></label><label>Anos fumando<input type="number" id="u-a" inputmode="numeric" min="1" max="90"></label><label>Já parou? Há quantos anos<input type="number" id="u-p" inputmode="numeric" min="0" max="80" placeholder="Vazio se ainda fuma"></label></div>
+<div id="u-r" aria-live="polite"></div>
+<p class="pergunta" id="u-q">Marque o que vale para você</p><div class="fichas" id="u-l" role="group" aria-labelledby="u-q"></div>
+<label>Tentativas anteriores<small>O que usou, quanto tempo ficou sem fumar, por que voltou</small><textarea rows="2" data-u="0"></textarea></label>
+<label>Remédios que toma e alergias<textarea rows="2" data-u="1"></textarea></label>
+<label>O que quero perguntar<textarea rows="2" data-u="2"></textarea></label>
+<div class="bts"><button type="button" id="u-imp">Imprimir</button><button type="button" class="sec" id="u-cop">Copiar</button></div>
+<p class="aviso" id="u-m" aria-live="polite">Fica guardada só neste aparelho. Se você respondeu o teste de Fagerström, o resultado entra na folha.</p>
+<button type="button" class="link" id="u-apaga">Apagar a folha</button>
+</div>
+<h3 id="s-tomografia-para-quem-fumou-muito">Tomografia para quem fumou muito</h3>
+<p>Quem tem de 50 a 80 anos, carga de 20 maços-ano ou mais e fuma, ou parou há menos de 15 anos, pode se beneficiar de uma tomografia de baixa dose por ano. Ela encontra o câncer de pulmão mais cedo, quando há mais chance de cura. É o que recomenda a Sociedade Brasileira de Oncologia Clínica (2026). O SUS ainda não tem um programa para todos, e a indicação é feita caso a caso: pergunte na consulta. Para quem está fora desse grupo, o exame não é recomendado.</p>
+<p class="aviso">Maços-ano é o número de maços por dia multiplicado pelos anos de fumo. Um maço por dia durante 20 anos são 20 maços-ano; dois maços por dia durante 10 anos também.</p>
+
+<p class="fonte">Fontes: Agência Gov (2026); Conselho Federal de Farmácia (2026); Prefeitura de São Paulo; Governo de Minas Gerais; INCA.</p>
 </section>
 
 <section id="cada-caso" aria-labelledby="t-cada-caso">
@@ -773,7 +973,9 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
   <p>Para o Ministério da Saúde, parar de fumar significa deixar de usar qualquer produto com nicotina.</p>
   <h3 id="s-cigarro-eletronico-e-tabaco-aquecido">Cigarro eletrônico e tabaco aquecido</h3>
   <p>Vapes, pods e aparelhos de tabaco aquecido são proibidos no Brasil. A Anvisa veta a fabricação, a importação, a venda e a propaganda desde 2009 e manteve a proibição em 2024, com a resolução RDC 855/2024. Esses produtos não estão entre os tratamentos recomendados pela OMS, e os que contêm nicotina mantêm a dependência. Quem usa o eletrônico e o cigarro comum ao mesmo tempo continua exposto à fumaça.</p>
-  <p>O tema está em debate: alguns países permitem a venda regulamentada, e um projeto de lei que regulamenta esses produtos no Brasil (PL 5008/2023) tramita no Senado. Por enquanto, a proibição continua valendo.</p>
+  <p>O projeto de lei que liberaria a venda (PL 5008/2023) foi retirado pela autora e arquivado no Senado em 15 de dezembro de 2026. A proibição continua valendo. Usar não é crime, mas é proibido em lugares coletivos fechados, como o cigarro.</p>
+<h4>E os estudos que dizem que o vape ajuda a parar?</h4>
+<p>Eles existem. A revisão da Cochrane, atualizada em novembro de 2025, concluiu que mais gente deixou o cigarro por pelo menos seis meses com o cigarro eletrônico com nicotina do que com adesivo ou goma. A mesma revisão mostra o outro lado: cerca de metade de quem usou o aparelho para parar continuava com ele seis meses depois, e ainda faltam dados sobre os efeitos de longo prazo. Esses estudos usam produtos controlados, em países que permitem a venda. No Brasil, o que circula é contrabando, sem controle do que há dentro. Por isso, aqui, o caminho com tratamento e acompanhamento é o do SUS.</p>
   <h3 id="s-narguile-cigarro-de-palha-charuto-e-fumo-de-ro">Narguilé, cigarro de palha, charuto e fumo de rolo</h3>
   <p>Todos os derivados do tabaco têm nicotina e causam dependência. Não existe nível seguro para fumar.</p>
   <p class="fonte">Fontes: Anvisa (2026); Senado Federal; INCA; OMS; Ministério da Saúde.</p>
@@ -792,7 +994,11 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <li><h3 id="s-descubra-o-que-aconteceu">Descubra o que aconteceu</h3><p>Onde você estava, com quem e o que sentia? Escolha uma troca para a próxima vez que isso acontecer.</p></li>
     <li><h3 id="s-siga-o-tratamento">Siga o tratamento</h3><p>Não largue o acompanhamento por vergonha. Se usa adesivo, goma ou outro remédio, ligue para a equipe e conte o que houve.</p></li>
   </ol>
-  <p class="regra">A regra que vale para sempre: evite o primeiro cigarro.</p>
+  <h3 id="s-treine-a-recusa">Treine a recusa</h3>
+<p>Ter a frase pronta evita decidir na hora. Escolha o que você faria em cada cena.</p>
+<div class="uso" id="conv"><p class="aviso" id="c-n"></p><p class="fala" id="c-f"></p><div class="opcoes" id="c-o"></div><div id="c-r" aria-live="polite"></div></div>
+
+<p class="regra">A regra que vale para sempre: evite o primeiro cigarro.</p>
   <p class="fonte">Fontes: INCA, manual “Deixando de fumar sem mistérios” (sessão 4); Metrópoles (2026).</p>
 </section>
 
@@ -812,7 +1018,7 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <details><summary>“Fumo há muitos anos, não adianta mais parar.”</summary><p>Adianta. Os benefícios começam em minutos e valem para qualquer idade, inclusive para quem fuma há décadas.</p></details>
     <details><summary>“Fumar poucos cigarros por dia não faz mal.”</summary><p>Não existe nível seguro para fumar. Reduzir pode ser um passo até a data de parada, mas não substitui parar.</p></details>
     <details><summary>“Narguilé e cigarro de palha são mais leves.”</summary><p>Todos os derivados do tabaco têm nicotina e causam dependência.</p></details>
-    <details><summary>“O cigarro eletrônico ajuda a parar.”</summary><p>No Brasil, ele é proibido e não faz parte do tratamento. A OMS não o inclui entre os tratamentos recomendados, e as versões com nicotina mantêm a dependência.</p></details>
+    <details><summary>“O cigarro eletrônico ajuda a parar.”</summary><p>Em estudos de outros países, com produtos controlados, ele ajudou parte das pessoas a largar o cigarro, e muitas continuaram usando o aparelho. No Brasil, ele é proibido, vem de contrabando e não faz parte do tratamento. A OMS também não o inclui entre os recomendados. <a href="#outros-produtos">Veja os detalhes</a>.</p></details>
     <details><summary>“O adesivo de nicotina faz tão mal quanto o cigarro.”</summary><p>A reposição de nicotina é um dos tratamentos recomendados pela OMS e é oferecida pelo SUS. Ela fornece nicotina sem a fumaça, em doses que vão diminuindo, sempre com acompanhamento.</p></details>
     <details><summary>“Usar adesivo e goma juntos é perigoso.”</summary><p>A combinação é prevista no protocolo do SUS e, nos estudos, aumentou a chance de parar. A quantidade é definida pela equipe de saúde, e não se fuma durante o uso.</p></details>
     <details><summary>“Vou engordar muito.”</summary><p>Pode haver algum ganho de peso, que traz bem menos risco do que continuar fumando. Refeições regulares e atividade física ajudam a controlar.</p></details>
@@ -820,10 +1026,10 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
   </div>
 </section>
 
-<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>6 perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Quanto costuma durar uma vontade forte de fumar?","o":["Cerca de cinco minutos","Cerca de uma hora","Até a pessoa fumar"],"r":"Ela sobe, chega ao pico e desce, mesmo sem o cigarro.","i":"#vontade"},{"p":"Quando os sintomas da falta de nicotina são mais fortes?","o":["Nos primeiros quatro dias","No segundo mês","Depois de seis meses"],"r":"Em geral eles somem em duas a quatro semanas.","i":"#primeiros-dias"},{"p":"Como usar a goma de nicotina?","o":["Mastigar até formigar e parar com ela na bochecha","Mastigar sem parar, como chiclete","Engolir depois de alguns minutos"],"r":"A nicotina entra pela mucosa da boca, aos poucos.","i":"#medicamentos"},{"p":"Você fumou um cigarro depois de duas semanas parado. O que fazer?","o":["Voltar ao plano no mesmo dia","Terminar o maço e marcar nova data","Esperar o mês que vem"],"r":"Um lapso não apaga o que você conquistou.","i":"#recaida"},{"p":"Onde conseguir tratamento de graça?","o":["No posto de saúde ou ligando 136","Só em hospitais particulares","Só em farmácias credenciadas"],"r":"O SUS oferece acompanhamento e, quando indicado, remédio.","i":"#sus"},{"p":"O que o protocolo brasileiro recomenda na gravidez?","o":["Acompanhamento, sem remédio","Adesivo de nicotina em dose baixa","Trocar pelo cigarro eletrônico"],"r":"Faltam provas de eficácia e segurança dos remédios nessa fase.","i":"#cada-caso"}]</script></div></section><!--/treino-->
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>8 perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Quanto costuma durar uma vontade forte de fumar?","o":["Cerca de cinco minutos","Cerca de uma hora","Até a pessoa fumar"],"r":"Ela sobe, chega ao pico e desce, mesmo sem o cigarro.","i":"#vontade"},{"p":"Quando os sintomas da falta de nicotina são mais fortes?","o":["Nos primeiros quatro dias","No segundo mês","Depois de seis meses"],"r":"Em geral eles somem em duas a quatro semanas.","i":"#primeiros-dias"},{"p":"Como usar a goma de nicotina?","o":["Mastigar até formigar e parar com ela na bochecha","Mastigar sem parar, como chiclete","Engolir depois de alguns minutos"],"r":"A nicotina entra pela mucosa da boca, aos poucos.","i":"#medicamentos"},{"p":"Você fumou um cigarro depois de duas semanas parado. O que fazer?","o":["Voltar ao plano no mesmo dia","Terminar o maço e marcar nova data","Esperar o mês que vem"],"r":"Um lapso não apaga o que você conquistou.","i":"#recaida"},{"p":"Onde conseguir tratamento de graça?","o":["No posto de saúde ou ligando 136","Só em hospitais particulares","Só em farmácias credenciadas"],"r":"O SUS oferece acompanhamento e, quando indicado, remédio.","i":"#sus"},{"p":"O que o protocolo brasileiro recomenda na gravidez?","o":["Acompanhamento, sem remédio","Adesivo de nicotina em dose baixa","Trocar pelo cigarro eletrônico"],"r":"Faltam provas de eficácia e segurança dos remédios nessa fase.","i":"#cada-caso"},{"p":"Alguém oferece um cigarro. Qual resposta protege mais?","o":["“Não, obrigado. Não fumo mais.”","“Só um, para não fazer desfeita.”","“Agora não, mais tarde quem sabe.”"],"r":"Resposta curta e fechada evita a insistência.","i":"#s-treine-a-recusa"},{"p":"A tosse aumentou depois que você parou. O que costuma ser?","o":["Os cílios voltando a limpar o pulmão","Sinal de que parar fez mal","Falta de nicotina no pulmão"],"r":"Costuma passar. Tosse com sangue ou dor pede consulta.","i":"#s-dentro-do-pulmao"}]</script></div></section><!--/treino-->
 <section id="fontes" aria-labelledby="t-fontes">
   <h2 id="t-fontes">Fontes</h2>
-  <p>Informações conferidas em 23 de novembro de 2026; protocolo, remédios e situações especiais revistos em dezembro de 2026.</p>
+  <p>Informações conferidas em 23 de novembro de 2026; protocolo, remédios e situações especiais revistos em 28 de dezembro de 2026.</p>
   <ul class="lista-fontes">
     <li><a target="_blank" rel="noopener" href="https://ninho.inca.gov.br/jspui/bitstream/123456789/18241/1/Manual%20do%20participante_2%c2%aaedi%c3%a7%c3%a3o_web.pdf">INCA. Deixando de fumar sem mistérios: manual do participante, 2ª edição.</a></li>
     <li><a target="_blank" rel="noopener" href="https://ninho.inca.gov.br/jspui/bitstream/123456789/15986/1/O%20tabagismo%20no%20Brasil%3a%20morte%2c%20doen%C3%A7a%20e%20pol%C3%ADtica%20de%20pre%C3%A7os%20e%20impostos.pdf">INCA. O tabagismo no Brasil: morte, doença e política de preços e impostos.</a></li>
@@ -846,7 +1052,12 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
   <li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/arquivos/2020/pcdt_tabagismo.pdf">Protocolo Clínico e Diretrizes Terapêuticas do Tabagismo</a> (2020).</li>
     <li>Cochrane. <a href="https://pubmed.ncbi.nlm.nih.gov/37335995/">Different doses, durations and modes of delivery of nicotine replacement therapy for smoking cessation</a> (2023).</li>
     <li>O Joio e o Trigo. <a href="https://ojoioeotrigo.com.br/2025/05/as-pedras-no-caminho-de-quem-tenta-parar-de-fumar-no-brasil/">As pedras no caminho de quem tenta parar de fumar no Brasil</a> (maio 2025).</li>
-  </ul>
+<li>Cochrane. <a href="https://www.cochrane.org/CD010216">Electronic cigarettes for smoking cessation</a> (novembro de 2025).</li>
+<li>Sociedade Brasileira de Oncologia Clínica. <a href="https://sboc.org.br/wp-content/uploads/2026/05/Diretrizes-SBOC-2026-Pulmao-NPC-localizado-v8-VERSAO-FINAL.pdf">Diretrizes 2026: câncer de pulmão localizado</a>, com a recomendação de rastreamento.</li>
+<li>Jurissimples. <a href="https://jurissimples.com.br/administrativo/cigarro-eletronico-proibido/">Vape é proibido no Brasil? O que diz a lei</a> (dezembro de 2026).</li>
+<li>Mayo Clinic. <a href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/expert-answers/sensitive-skin/faq-20057818">Coughing more after quitting smoking</a> (2023).</li>
+<li>Utiyama DMO e outros. <a href="https://www.scielo.br/j/clin/a/QyBTcg6KqxZP44fPB46Z9CP/">The effects of smoking and smoking cessation on nasal mucociliary clearance</a>. Clinics (2016), estudo feito em São Paulo.</li>
+</ul>
 </section>
 
 <footer class="rodape">
@@ -875,7 +1086,8 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     <p class="relogio so-andamento"><span id="sos-relogio">5:00</span> <span class="relogio-rotulo">restantes</span></p>
     <div class="sos-acoes">
       <button type="button" class="botao botao-contorno so-andamento" id="sos-pausar">Pausar</button>
-      <button type="button" class="botao botao-contorno so-fim" id="sos-repetir">Respirar mais 5 minutos</button>
+      <a class="botao botao-contorno so-fim" href="#s-registro-de-vontades" data-fechar-sos>Anotar esta vontade</a>
+<button type="button" class="botao botao-contorno so-fim" id="sos-repetir">Respirar mais 5 minutos</button>
       <button type="button" class="botao botao-principal" data-fechar-sos>Fechar</button>
     </div>
     <p class="sos-dica so-andamento">Enquanto isso: beba água gelada, mude de lugar ou mande mensagem para alguém do seu apoio.</p>
@@ -1196,7 +1408,7 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
     if (!confirma) { confirma = setTimeout(function () { confirma = 0; apagar.textContent = 'Apagar o que guardei neste livro'; }, 4000); apagar.textContent = 'Toque de novo para apagar tudo'; return; }
     clearTimeout(confirma); confirma = 0; apagar.textContent = 'Apagar o que guardei neste livro';
     campos.forEach(function (e) { e.value = ''; e.dispatchEvent(new Event('input')); }); escolhidos = [];
-    try { localStorage.removeItem(CH); } catch (e) {}
+    try { localStorage.removeItem(CH); } catch (e) {} document.dispatchEvent(new Event('pf-apagar'));
     pintarTrocas(); pintarVencidas(); renderProgresso(); $('#apagar-aviso').textContent = 'Tudo apagado.';
   });
 
@@ -1209,6 +1421,161 @@ figure.ferramenta{margin-left:0;margin-right:0}figcaption{font-size:.875rem;line
   } else {
     flutuante.hidden = false;
   }
+})();
+</script>
+<script>
+(function(){
+  var T={"copiou":"Copiado.","ncopiou":"Não deu para copiar. Tente imprimir.","ca":"Apagar o que está guardado aqui? Não dá para desfazer.","apagou":"Apagado.","gua":"Guardado neste aparelho.","wt":"Minha semana até parar","wd":"Dia {a}","wp":"Dia de parar. Nenhum cigarro.","wr":"Até {a} cigarros","wr1":"Só 1 cigarro","wa":"Primeiro cigarro só às {a}","wa0":"Sem cigarro hoje, se der","wo":["Conte a data para alguém e peça ajuda.","Repare em quando acende e anote.","Escolha três trocas para os piores horários.","Passe na UBS ou ligue 136, se quer remédio.","Lave as roupas e limpe o carro.","Jogue fora cigarros, isqueiros e cinzeiros."],"wm":["Você fuma como sempre até a data e para de vez. É o método geralmente preferido.","Cada dia, menos cigarros. Separe a conta do dia de manhã e não compre maço novo.","Cada dia, o primeiro cigarro duas horas mais tarde. Fume menos, sem compensar depois."],"gv":"Preencha os cigarros por dia e o preço do maço, mais acima.","gd":"Parando de fumar, você junta o dinheiro para {a} em {b} dias.","gs":"isso","gj":"Você já economizou o bastante para {a}.","gf":"Você já juntou {a} de {b}.","ga":"Num ano sem fumar, são {a}.","g":["Café","Depois de comer","Bebida","Trabalho","Trânsito","Estresse","Tristeza","Tédio","Gente fumando","Ao acordar","Sem motivo"],"o":["Respirei","Água gelada","Saí andando","Escovei os dentes","Mastiguei algo","Falei com alguém","Ocupei as mãos","Usei a goma ou pastilha","Só esperei"],"ev":"Mais uma que passou.","ef":"Anotado. Um cigarro não apaga o que você já fez. Jogue fora o resto e volte ao plano agora.","efl":"O que fazer hoje","e1":"{a} vontades vencidas de {b} anotadas.","e2":"Quem mais puxa a vontade: {a}.","e3":"O que mais funcionou: {a}.","e4":"A hora mais difícil: entre {a}h e {b}h.","e5":"Nos últimos 14 dias","e6":["Passou sem fumar","Fumei"],"et":"Meu registro de vontades","e7":"Força média: {a} na primeira metade, {b} na segunda.","n":{"cig":"Cada cigarro dá um pico, e a queda pede o próximo. À noite o nível despenca, e por isso o primeiro da manhã parece tão necessário.","ade":"O adesivo mantém um nível baixo e estável, sem picos. Segura o fundo da abstinência, mas as vontades repentinas ainda furam.","gom":"O adesivo cuida do fundo, e a goma cobre os momentos de aperto. Por isso a dupla funciona melhor que um só."},"ul":["Já tive convulsão ou epilepsia","Já bati a cabeça com gravidade","Tumor no cérebro ou na coluna","Bulimia ou anorexia","Problema de coração","Estou grávida ou amamentando","Tomo remédio para depressão","Pele ou boca sensível","Uso vape ou narguilé"],"uc":"Carga: {a} maços-ano.","us":"Com essa idade e essa carga, pergunte ao médico sobre a tomografia de baixa dose do pulmão.","ut":"Para a consulta: parar de fumar","uk":["Idade","Cigarros por dia","Anos fumando","Parou há","Carga","Teste de Fagerström","Vale para mim","Tentativas anteriores","Remédios e alergias","Quero perguntar"],"ua":"{a} anos","uf":"{a} de 10","um":"{a} maços-ano","uap":"{a} anos","cn":"Cena {a} de {b}","cseg":"Próxima cena","cde":"Recomeçar","cfim":"Escolha uma dessas frases e diga em voz alta duas ou três vezes. Na hora, ela sai sozinha.","cs":[["Churrasco. O amigo estende o maço: “Pega um, vai. Só um.”",[["“Só um, então, para não fazer desfeita.”",0,"Um cigarro desperta de novo os receptores da nicotina. O segundo costuma vir na mesma noite."],["“Não, obrigado. Não fumo mais.” E pegar um copo de água.",1,"Curto e sem explicação. “Não fumo mais” funciona melhor do que “estou tentando parar”, que abre espaço para insistirem."],["“Agora não, mais tarde quem sabe.”",0,"Deixa a porta aberta. A oferta volta, e você um pouco mais cansado."]]],["Dez da manhã, intervalo do trabalho. A turma toda desce para fumar.",[["Descer junto, só para conversar",0,"Nas primeiras semanas, a fumaça e o hábito pesam demais. Guarde isso para mais tarde."],["Fazer a pausa em outro lugar, com alguém que não fuma",1,"A pausa era metade do prazer. Mantenha o descanso e troque o cenário."],["Não fazer mais pausa",0,"O cansaço acumula e vira vontade de fumar no fim do dia."]]],["Você brigou em casa. A cabeça diz: “Preciso de um cigarro.”",[["Sair para comprar um maço avulso",0,"O cigarro alivia a falta de nicotina, não a briga. Depois, sobram as duas."],["Sair para dar uma volta no quarteirão e respirar por cinco minutos",1,"O corpo gasta a raiva, e a vontade passa nesse meio-tempo. Conversem depois."],["Tomar uma cerveja para acalmar",0,"O álcool baixa a guarda bem na hora de maior risco."]]],["Três meses sem fumar. “Já estou curado. Um não vai fazer diferença.”",[["Fumar um para testar",0,"Esse teste é uma das formas mais comuns de voltar."],["Lembrar: “Eu paro no zero, porque no um eu não consigo parar.” E avisar alguém",1,"A ideia aparece em quase todo mundo. Reconhecê-la como parte da dependência já tira a força dela."],["Fumar só em festa",0,"A festa vira sexta, a sexta vira todo dia."]]],["A pessoa que mora com você continua fumando dentro de casa.",[["Aguentar calado",0,"O cheiro e o maço à vista viram uma prova todos os dias."],["“Não peço que você pare. Peço que fume lá fora e guarde o maço.”",1,"É um pedido concreto, sem cobrar a decisão do outro. E a casa sem fumaça protege todo mundo."],["Dar sermão até a pessoa parar",0,"Costuma virar briga, e briga é gatilho para os dois."]]]]};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("bronquio","fumando",{"fumando":{"cilios":[42,26],"muco":[63.6,63.0],"parede":[77.9,91.5]},"semanas":{"cilios":[39,27],"muco":[63.4,65.2],"parede":[77.9,91.5]},"meses":{"cilios":[39,27],"muco":[56.6,61.9],"parede":[77.9,91.5]}});cenario("vespera","hoje",{"hoje":{"cinzeiro":[49.9,47.7],"maco":[59.9,47.7],"isqueiro":[53.5,61.8],"cafe":[41.2,46.8],"garrafa":[67.6,51.5],"outro":[27.7,46.3]},"vespera":{"lixo":[26.0,49.9],"agua":[44.9,40.2],"boca":[55.3,47.0],"remedio":[63.0,57.9],"apoio":[43.2,56.6],"tenis":[27.5,66.7],"motivos":[64.4,25.0],"data":[77.8,29.6]}});
+  function fichas(cx,l,sel,g){l.forEach(function(x,n){var b=bt(x,"ficha",function(){var p=sel.indexOf(n);if(p<0){sel.push(n);}else{sel.splice(p,1);}b.setAttribute("aria-pressed",p<0);g();});b.setAttribute("aria-pressed",sel.indexOf(n)>=0);cx.appendChild(b);});}
+  function ordem(a){return a.slice().sort(function(x,y){return x-y;});}
+  function dica(ul,x){var li=cria("li");li.appendChild(cria("strong",x[0]));li.appendChild(cria("span",x[1]));ul.appendChild(li);}
+  function cheias(l){return l.filter(function(x){return x[1];});}
+
+  /* ---------- treino de conversa ---------- */
+  (function(){
+    var n=0;
+    function mostra(){
+      var s=T.cs[n],o=el("c-o");el("c-n").textContent=f(T.cn,{a:n+1,b:T.cs.length});el("c-f").textContent=s[0];el("c-r").textContent="";o.textContent="";
+      s[1].forEach(function(x){var b=bt(x[0],"op",function(){
+        todos("button",o).forEach(function(z){z.classList.remove("bom","ruim");});b.classList.add(x[1]?"bom":"ruim");
+        var r=el("c-r");r.textContent="";r.appendChild(cria("p",x[2]));
+        if(x[1]){var u=n===T.cs.length-1;if(u){r.appendChild(cria("p",T.cfim,"forte"));}r.appendChild(bt(u?T.cde:T.cseg,"",function(){n=u?0:n+1;mostra();el("c-f").focus();}));}
+      });o.appendChild(b);});
+    }
+    el("c-f").tabIndex=-1;mostra();
+  })();
+
+  function num(v){v=String(v||"").replace(/[^0-9.,]/g,"");if(v.indexOf(",")>=0){v=v.replace(/\./g,"").replace(",",".");}var n=parseFloat(v);return isFinite(n)?n:0;}
+  function din(n){return n.toLocaleString(loc,loc==="pt-BR"?{style:"currency",currency:"BRL",maximumFractionDigits:0}:{maximumFractionDigits:0});}
+  function maior(q){return Object.keys(q).sort(function(a,b){return q[b]-q[a];})[0];}
+  document.addEventListener("pf-apagar",function(){["parar-de-fumar-semana","parar-de-fumar-meta","parar-de-fumar-registro","parar-de-fumar-ubs"].forEach(some);setTimeout(function(){location.reload();},900);});
+
+  /* ---------- a semana até parar ---------- */
+  (function(){
+    var K="parar-de-fumar-semana",v=le(K,{m:0,n:20,h:"07:00",d:""}),N=el("w-n"),H=el("w-h"),D=el("w-d"),L=[];
+    N.value=v.n;H.value=v.h;D.value=v.d||el("m-data").value||"";
+    function vai(){
+      var n=Math.max(1,Math.min(100,Math.round(num(N.value))||20)),h=H.value?+H.value.slice(0,2)*60+ +H.value.slice(3,5):420,d=D.value?D.value.split("-").map(Number):null,u=el("w-l"),i;L=[];u.textContent="";
+      for(i=0;i<7;i++){
+        var t,q=Math.ceil(n*(6-i)/6),r=h+120*i,nome=d?new Date(d[0],d[1]-1,d[2]-6+i).toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}):f(T.wd,{a:i+1});
+        if(i===6){t=T.wp;}else if(v.m===0){t=T.wo[i];}else if(v.m===1){t=q===1?T.wr1:f(T.wr,{a:q});}else{t=r>=1380?T.wa0:f(T.wa,{a:new Date(2000,0,1,0,r).toLocaleTimeString(loc,{hour:"numeric",minute:"2-digit"})});}
+        L.push([nome,t]);var li=cria("li");li.appendChild(cria("b",nome));li.appendChild(cria("span",t));u.appendChild(li);
+      }
+      el("w-m").textContent=T.wm[v.m];
+    }
+    function guarda(){v.n=num(N.value)||20;v.h=H.value;v.d=D.value;grava(K,v);vai();}
+    abas(el("ritmo"),"data-m",function(m){v.m=+m;guarda();});todos(".abas button",el("ritmo")).forEach(function(b,i){b.setAttribute("aria-pressed",i===v.m);});
+    [N,H,D].forEach(function(x){x.addEventListener("input",guarda);});
+    el("m-data").addEventListener("change",function(){if(this.value&&this.value!==D.value){D.value=this.value;guarda();}});
+    vai();clique("w-imp",function(){imprime(T.wt,L);});clique("w-cop",function(){copia(emTexto(T.wt,L),el("w-m"));});
+  })();
+
+  /* ---------- o que o dinheiro compra ---------- */
+  (function(){
+    var K="parar-de-fumar-meta",v=le(K,["",""]),N=el("g-n"),P=el("g-p"),C=el("p-cigarros"),M=el("p-preco"),I=el("p-data");N.value=v[0];P.value=v[1];
+    function vai(){
+      var r=el("g-r"),d=num(C.value)/20*num(M.value),p=num(P.value),nome=N.value.trim()?"“"+N.value.trim()+"”":T.gs;r.textContent="";
+      if(!d){r.appendChild(cria("p",T.gv,"aviso"));return;}
+      r.appendChild(cria("p",f(T.ga,{a:din(d*365)})));if(!p){return;}
+      var x=I.value?I.value.split("-").map(Number):null,ja=x?Math.max(0,(Date.now()-new Date(x[0],x[1]-1,x[2]))/864e5)*d:0,b=cria("div",null,"ht"),i=cria("i");
+      r.appendChild(cria("p",ja>=p?f(T.gj,{a:nome}):f(T.gd,{a:nome,b:Math.ceil(p/d).toLocaleString(loc)}),"forte"));
+      if(ja){i.style.width=Math.min(100,100*ja/p)+"%";b.appendChild(i);r.appendChild(b);r.appendChild(cria("p",f(T.gf,{a:din(Math.min(ja,p)),b:din(p)}),"aviso"));}
+    }
+    [N,P].forEach(function(x){x.addEventListener("input",function(){grava(K,[N.value,P.value]);vai();});});[C,M,I].forEach(function(x){x.addEventListener("input",vai);x.addEventListener("change",vai);});vai();
+  })();
+
+  /* ---------- registro de vontades ---------- */
+  (function(){
+    var K="parar-de-fumar-registro",g=[],o=[],R=el("reg");
+    fichas(el("e-g"),T.g,g,function(){if(g.length>1){var x=g.pop();g.length=0;g.push(x);todos("button",el("e-g")).forEach(function(b,i){b.setAttribute("aria-pressed",i===x);});}});fichas(el("e-o"),T.o,o,function(){});
+    el("e-f").addEventListener("input",function(){el("e-fo").textContent=this.value;});
+    function resumo(l){
+      var s=[],q={},w={},h={},b=l.filter(function(x){return !x.t;});s.push(f(T.e1,{a:b.length,b:l.length}));
+      l.forEach(function(x){if(x.g>=0){q[x.g]=(q[x.g]||0)+1;}var k=Math.floor(new Date(x.q).getHours()/2)*2;h[k]=(h[k]||0)+1;});b.forEach(function(x){x.o.forEach(function(n){w[n]=(w[n]||0)+1;});});
+      if(l.length>2){if(maior(q)){s.push(f(T.e2,{a:T.g[maior(q)]}));}if(maior(w)){s.push(f(T.e3,{a:T.o[maior(w)]}));}s.push(f(T.e4,{a:maior(h),b:+maior(h)+2}));}
+      if(l.length>7){var m=Math.floor(l.length/2),me=function(z){return (z.reduce(function(a,x){return a+x.f;},0)/z.length).toLocaleString(loc,{maximumFractionDigits:1});};s.push(f(T.e7,{a:me(l.slice(0,m)),b:me(l.slice(m))}));}
+      return s;
+    }
+    function hist(){
+      var l=le(K,[]),H=el("e-h"),i;H.textContent="";el("e-bb").hidden=el("e-apaga").hidden=!l.length;if(!l.length){return;}
+      resumo(l).forEach(function(x,n){H.appendChild(cria("p",x,n?"":"forte"));});
+      var z=new Date();z.setHours(0,0,0,0);var d=[],mx=1;for(i=13;i>=0;i--){var a=new Date(z);a.setDate(a.getDate()-i);var b=new Date(a);b.setDate(b.getDate()+1);var c=[0,0];l.forEach(function(x){if(x.q>=+a&&x.q<+b){c[x.t]++;}});mx=Math.max(mx,c[0]+c[1]);d.push([a,c]);}
+      var G=cria("div",null,"dias");G.setAttribute("role","img");G.setAttribute("aria-label",T.e5+": "+d.filter(function(x){return x[1][0]+x[1][1];}).map(function(x){return dia(x[0])+", "+T.e6[0]+" "+x[1][0]+", "+T.e6[1]+" "+x[1][1];}).join("; "));
+      d.forEach(function(x){var k=cria("div"),p=cria("div",null,"pilha2");[1,0].forEach(function(n){var j=cria("i",null,n?"nao":"sim");j.style.height=100*x[1][n]/mx+"%";p.appendChild(j);});k.appendChild(p);k.appendChild(cria("small",String(x[0].getDate())));G.appendChild(k);});
+      H.appendChild(cria("p",T.e5,"aviso"));H.appendChild(G);var lg=cria("p",null,"lg");T.e6.forEach(function(x,n){lg.appendChild(cria("i",null,n?"nao":"sim"));lg.appendChild(cria("span",x));});H.appendChild(lg);
+    }
+    function anota(t){
+      var l=le(K,[]);l.push({q:Date.now(),t:t,g:g.length?g[0]:-1,f:+el("e-f").value,o:t?[]:o.slice()});grava(K,l.slice(-600));g.length=0;o.length=0;todos(".ficha",R).forEach(function(b){b.setAttribute("aria-pressed","false");});
+      var m=el("e-m");m.textContent=t?T.ef+" ":T.ev;m.className=t?"":"forte";if(t){var a=cria("a",T.efl);a.href="#s-fumou-hoje-faca-isto";m.appendChild(a);}hist();
+    }
+    clique("e-v",function(){anota(0);});clique("e-c",function(){anota(1);});
+    function l(){return [[T.gua?dia(Date.now()):"",resumo(le(K,[])).join("\n")]].concat(le(K,[]).slice(-40).reverse().map(function(x){return [new Date(x.q).toLocaleString(loc,{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})+": "+T.e6[x.t],[x.g>=0?T.g[x.g]:"",x.f+"/10",ordem(x.o).map(function(n){return T.o[n];}).join(", ")].filter(Boolean).join(" · ")];}));}
+    clique("e-imp",function(){imprime(T.et,l());});clique("e-cop",function(){copia(emTexto(T.et,l()),el("e-m"));});
+    clique("e-apaga",function(){if(confirm(T.ca)){some(K);hist();el("e-m").className="aviso";el("e-m").textContent=T.apagou;}});hist();
+  })();
+
+  /* ---------- nicotina ao longo do dia ---------- */
+  (function(){function vai(v){todos(".cu",el("nico")).forEach(function(p){p.classList.toggle("on",p.dataset.v===v);});el("n-t").textContent=T.n[v];}abas(el("nico"),"data-v",vai);vai("cig");})();
+
+  /* ---------- folha para a UBS ---------- */
+  (function(){
+    var K="parar-de-fumar-ubs",v=le(K,{c:[],l:[],t:[]}),I=["u-i","u-c","u-a","u-p"].map(el),cs=todos("[data-u]",el("ubs"));
+    I.forEach(function(x,i){x.value=v.c[i]||"";});cs.forEach(function(x,i){x.value=v.t[i]||"";});if(!I[1].value&&el("p-cigarros").value){I[1].value=el("p-cigarros").value;}
+    function carga(){return num(I[1].value)/20*num(I[2].value);}
+    function vai(){var r=el("u-r"),c=carga(),i=num(I[0].value);r.textContent="";if(!c){return;}r.appendChild(cria("p",f(T.uc,{a:c.toLocaleString(loc,{maximumFractionDigits:1})}),"forte"));if(c>=20&&i>=50&&i<=80&&(I[3].value===""||num(I[3].value)<15)){r.appendChild(cria("p",T.us));}}
+    function guarda(){v.c=I.map(function(x){return x.value;});v.t=cs.map(function(x){return x.value;});grava(K,v);vai();}
+    I.concat(cs).forEach(function(x){x.addEventListener("input",guarda);});fichas(el("u-l"),T.ul,v.l,guarda);vai();
+    function fag(){var t=0,n=0;for(var i=1;i<7;i++){var m=document.querySelector('input[name="f'+i+'"]:checked');if(m){n++;t+=+m.value;}}return n===6?f(T.uf,{a:t}):"";}
+    function l(){var c=carga();return cheias([[T.uk[0],I[0].value],[T.uk[1],I[1].value],[T.uk[2],I[2].value],[T.uk[3],I[3].value?f(T.uap,{a:I[3].value}):""],[T.uk[4],c?f(T.um,{a:c.toLocaleString(loc,{maximumFractionDigits:1})}):""],[T.uk[5],fag()],[T.uk[6],ordem(v.l).map(function(n){return "• "+T.ul[n];}).join("\n")],[T.uk[7],cs[0].value.trim()],[T.uk[8],cs[1].value.trim()],[T.uk[9],cs[2].value.trim()]]);}
+    clique("u-imp",function(){imprime(T.ut,l());});clique("u-cop",function(){copia(emTexto(T.ut,l()),el("u-m"));});
+    clique("u-apaga",function(){if(confirm(T.ca)){some(K);v.c=[];v.t=[];v.l.length=0;I.concat(cs).forEach(function(x){x.value="";});todos(".ficha",el("ubs")).forEach(function(b){b.setAttribute("aria-pressed","false");});vai();el("u-m").textContent=T.apagou;}});
+  })();
 })();
 </script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/hipnoterapia/" style="--c:#1b6f58;--t:#ffffff;--f:#d8d3f7"><b style="font-family:l-lit6">Hipnose contra o cigarro</b><span>O que as pesquisas mostram, como escolher o profissional e um roteiro guiado.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M53 50L53.6 51L53.8 52.4L53.5 53.9L52.6 55.3L51.1 56.6L49.2 57.4L46.9 57.5L44.5 57L42.2 55.6L40.3 53.5L39 50.7L38.5 47.4L39 44L40.6 40.7L43.1 37.8L46.6 35.7L50.7 34.5L55.2 34.7L59.7 36.1L63.7 38.8L66.9 42.8L69 47.6L69.6 53.1L68.7 58.7L66.1 64L62 68.5L56.6 71.8L50.3 73.5L43.6 73.4L37 71.4L31.1 67.4L26.3 61.9L23.3 55L22.2 47.3L23.3 39.5L26.7 32.1L32.1 25.7L39.3 21.1L47.6 18.5L56.6 18.3L65.4 20.7L73.4 25.6L79.9 32.6L84.2 41.4L86 51.2L85 61.3L81.1 71L74.5 79.3L65.8 85.6L55.4 89.3L44.2 90L33.1 87.5L22.9 82" stroke-width="6"/><circle class="b" cx="50" cy="50" r="5"/></svg></a><a class="l" href="/biblioteca/corpo-humano/" style="--c:#f7c8d6;--t:#2b2340;--f:#c2255c"><b style="font-family:l-lit7">O corpo humano</b><span>Cada sistema, da célula ao órgão, com valores de referência e glossário.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="44" stroke-width="3"/><circle cx="50" cy="20" r="8.5"/><path class="c" d="M12 42L42 34H58L88 42M50 36V60M46 58L28 88M54 58L72 88" stroke-width="8.5"/><rect x="41" y="32" width="18" height="30" rx="5"/><path class="b" d="M55 48C50 43 50 39 53 39C55 39 55 41 55 41C55 41 56 39 58 39C61 39 61 43 55 48z"/></svg></a><a class="l" href="/biblioteca/alimentacao/" style="--c:#c8421f;--t:#ffffff;--f:#ffd9a0"><b style="font-family:l-brig7">Comer bem, sem dieta da moda</b><span>Montar o prato, ler rótulos, cozinhar e lidar com fome, pressa e vontade.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="4"/><path class="b" d="M47 18A32 32 0 0 0 47 82z"/><path d="M53 18A32 32 0 0 1 82 47H53z"/><path d="M53 53H82A32 32 0 0 1 53 82z" opacity=".60"/></svg></a><p><a href="/biblioteca/#saude">Corpo e saúde</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="../leitor.js?v=f1cb06dd"></script><script type="module" src="../pecas.js?v=9ce5d743"></script><!--/fim-->
