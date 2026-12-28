@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Newsreader:opsz,wght@6..72,500..700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:500 700;font-display:swap;src:url(/biblioteca/fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
 <title>Depression documentation</title>
-<meta name="description" content="Reference guide to depression: symptoms, diagnosis, types, causes, treatment, suicide prevention, how to help and where to find help in Brazil.">
+<meta name="description" content="Guia de referência sobre depressão: sintomas, diagnóstico, tipos, causas, tratamento, prevenção do suicídio, como ajudar e onde buscar ajuda no Brasil.">
 <style>
 :root {
   /* Layout: faixa de ajuda fixa no topo · sumário lateral fixo a partir de 1040px · coluna de leitura de ~68ch · no celular, uma coluna com o sumário logo após o cabeçalho */
@@ -325,6 +325,152 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
   .shell { display: block; }
   a { color: inherit; }
 }
+
+/* Partes para usar: desenhos, questionário, planos */
+:root { --quente: #b4482f; --suave: color-mix(in srgb, var(--ink) 16%, var(--paper)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --quente: #ef9a7d; } }
+:root[data-theme="dark"] { --quente: #ef9a7d; }
+.uso, .quarto { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--accent) 4%, var(--paper)); }
+.uso [hidden], .quarto [hidden] { display: none !important; }
+.content h4 { max-width: 68ch; margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; line-height: 1.3; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .quarto button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .quarto figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Quarto */
+.cena { position: relative; aspect-ratio: 1500 / 1290; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #0e3c44; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #0e3c44, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #0e3c44; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+/* Cem pontos */
+.cem { display: grid; gap: 1rem 1.75rem; max-width: 68ch; margin: 0 0 1.25rem; }
+.cem svg { display: block; width: 100%; max-width: 20rem; height: auto; margin-bottom: 0.4rem; }
+.cem path { fill: none; stroke-width: 7.4; stroke-linecap: round; }
+.cem .on { stroke: var(--accent); } .cem .off { stroke: var(--suave); } .cem .qu { stroke: var(--quente); }
+.cem .vz { stroke: var(--accent); stroke-opacity: 0.45; }
+.cem p { margin: 0; font-size: 0.9375rem; }
+.cem span { font-weight: 700; } .cem .ca, .cem .cb { color: var(--accent); } .cem .cq { color: var(--quente); }
+@media (min-width: 640px) { .cem:not(.dois) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* PHQ-9 */
+.uso .item { font-family: var(--font-display); font-size: 1.3125rem; line-height: 1.3; min-height: 5.2em; outline: 0; }
+.ops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+@media (min-width: 640px) { .ops { grid-template-columns: repeat(4, minmax(0, 1fr)); } .uso .item { min-height: 4em; } }
+.uso .ops button { min-height: 56px; padding: 0.4rem 0.5rem; background: var(--paper); color: var(--ink); font-weight: 400; }
+.uso .ops button[aria-pressed="true"] { background: var(--accent); color: var(--paper); font-weight: 700; }
+#phq-r:not(:empty), #phq-sos { margin-top: 1rem; }
+.regua { position: relative; height: 12px; margin: 0.5rem 0.5rem 1rem; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 15%, var(--paper)), var(--accent)); }
+.regua i { position: absolute; top: -5px; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: var(--paper); border: 5px solid var(--ink); }
+.linha { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; }
+.linha .gr { stroke: var(--line); } .linha .f { stroke: var(--muted); stroke-dasharray: 4 4; }
+.linha .li { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .linha .pt { fill: var(--accent); stroke: var(--paper); stroke-width: 2; }
+.linha text { font: 11px var(--font-body); fill: var(--muted); }
+
+/* Sinapse */
+#sinapse svg { display: block; width: 100%; max-width: 27rem; height: auto; margin: 0 auto 0.5rem; }
+#sinapse .cel { fill: color-mix(in srgb, var(--accent) 22%, var(--paper)); stroke: var(--accent); stroke-width: 2; }
+#sinapse .ves { fill: var(--paper); stroke: var(--accent); stroke-width: 1.5; }
+#sinapse .se { fill: var(--quente); }
+#sinapse .rec { fill: var(--paper); stroke: var(--accent); stroke-width: 2.5; }
+#sinapse .bomba path { fill: var(--accent); stroke: var(--paper); stroke-width: 1.5; }
+#sinapse .seta { fill: none; stroke: var(--quente); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+#sinapse .rolha { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+#sinapse .nn circle { fill: var(--ink); } #sinapse .nn text { fill: var(--paper); font: 700 13px var(--font-body); text-anchor: middle; }
+#sinapse .com { opacity: 0; transition: opacity 0.5s; } #sinapse .sem { transition: opacity 0.5s; }
+#sinapse strong.com { display: none; opacity: 1; }
+#sinapse.liga .com { opacity: 1; } #sinapse.liga .sem { opacity: 0; } #sinapse.liga strong.com { display: inline; }
+@media (prefers-reduced-motion: no-preference) { #sinapse .seta { animation: sobe 0.9s linear infinite; } @keyframes sobe { to { stroke-dashoffset: -9; } } }
+
+/* Ciclo */
+.roda { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.4rem; counter-reset: r; }
+.roda li { position: relative; margin: 0; padding: 0.8rem 0.7rem; display: grid; place-items: center; text-align: center; line-height: 1.35; font-size: 0.9375rem; font-weight: 700; border: 2px solid var(--quente); border-radius: 12px; background: var(--paper); }
+.roda li:nth-child(3) { grid-column: 2; grid-row: 2; } .roda li:nth-child(4) { grid-column: 1; grid-row: 2; }
+.roda li::after { position: absolute; font-size: 1.6rem; line-height: 1; color: var(--quente); }
+.roda li:nth-child(1)::after { content: "→"; right: -2.1rem; top: calc(50% - 0.8rem); }
+.roda li:nth-child(2)::after { content: "↓"; bottom: -2.05rem; left: calc(50% - 0.4rem); }
+.roda li:nth-child(3)::after { content: "←"; left: -2.1rem; top: calc(50% - 0.8rem); }
+.roda li:nth-child(4)::after { content: "↑"; top: -2.05rem; left: calc(50% - 0.4rem); }
+.roda[data-v="sobe"] li { border-color: var(--accent); } .roda[data-v="sobe"] li::after { color: var(--accent); }
+.fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+.passos { list-style: none; margin: 0; padding: 0; }
+.passos li { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.passos li > * { display: block; } .passos small { color: var(--muted); }
+.passos .acao { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; } .passos .acao label { flex: 1 1 100%; margin: 0; }
+
+/* Semana a semana */
+#tempo svg { display: block; width: 100%; height: auto; border-radius: 8px 8px 0 0; }
+#tempo .fx { fill: color-mix(in srgb, var(--accent) 24%, var(--paper)); } #tempo .fx.b { fill: color-mix(in srgb, var(--accent) 15%, var(--paper)); } #tempo .fx.c { fill: color-mix(in srgb, var(--accent) 8%, var(--paper)); }
+#tempo .rem { stroke: var(--muted); stroke-dasharray: 5 5; } #tempo .cur { fill: none; stroke: var(--quente); stroke-width: 3; stroke-linecap: round; }
+#tempo .bol { fill: var(--paper); stroke: var(--ink); stroke-width: 4; }
+.tfases { display: grid; grid-template-columns: 155fr 90fr 95fr; margin-bottom: 0.9rem; font-size: 0.8125rem; color: var(--muted); }
+.tfases span { min-width: 0; padding: 0.3rem 0.2rem 0; overflow-wrap: anywhere; }
+#t-q { font-size: 1.125rem; } #t-x { min-height: 9.6em; }
+@media (min-width: 640px) { #t-x { min-height: 5em; } }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+.opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+/* Tabelas de três colunas viram fichas no celular */
+@media (max-width: 600px) {
+  .pilha, .pilha tbody, .pilha tr, .pilha th, .pilha td { display: block; }
+  .pilha thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .pilha tr { padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--line); } .pilha tr:last-child { border-bottom: 0; }
+  .pilha :is(th, td) { padding: 0.15rem 0; border: 0; white-space: normal; }
+  .pilha td[data-label]::before { content: attr(data-label); display: block; margin-top: 0.3rem; font-size: 0.8125rem; font-weight: 700; color: var(--accent); }
+}
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao p { margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
 </style>
 <!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/depressao/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/depressao/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/depressao/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/depressao/"><meta property="og:title" content="Depression: understanding and finding help"><meta property="og:description" content="Signs, treatment, how to support someone and where to find help in Brazil."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/en/depressao.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="/biblioteca/icone-192.png?v=2"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(/biblioteca/fontes/titulos/l-fra7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}.helpbar{top:49px!important}html{scroll-padding-top:112px}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
 </head>
@@ -342,7 +488,7 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
   <h1>Depression</h1>
   <p class="lede">What it is, how to recognize it, how it is diagnosed, which treatments work and where to find help in Brazil. For people living with the illness, for family and friends and for anyone who wants to understand the subject with reliable information.</p>
   <ul class="meta">
-    <li>Reviewed in November 2026</li>
+    <li>Reviewed in December 2026</li>
     <li>Sources: WHO, DSM-5-TR, ICD-11, NICE, Brazil’s Ministry of Health</li>
     <li>Informational content; does not replace a professional assessment</li>
   </ul>
@@ -371,41 +517,81 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
 
   <main class="content" id="conteudo">
 
-    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Depression is a health condition,</strong> not weakness or a lack of willpower.</span></li><li><span><strong>It lasts at least two weeks</strong> and disrupts daily life, with sadness or loss of interest.</span></li><li><span><strong>There is effective treatment.</strong> Psychotherapy, medicine or both, depending on the case.</span></li><li><span><strong>Getting better takes weeks,</strong> and treatment continues for months after improvement.</span></li><li><span><strong>If you think about dying, in Brazil call 188.</strong> CVV, the emotional support line, answers free of charge, 24 hours a day. In immediate danger, call 192. Elsewhere, call your local emergency number or crisis line.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#sintomas"><b>Could it be depression?</b>Signs and symptoms</a></li><li><a href="#onde-buscar-ajuda"><b>I want help</b>Free services in Brazil</a></li><li><a href="#como-ajudar"><b>I want to help someone</b>What to say and what to avoid</a></li><li><a href="#tratamento"><b>I’m about to start treatment</b>Options and what to expect</a></li><li><a href="#fases"><b>I already feel better</b>Why not to stop on your own</a></li><li><a href="#grupos"><b>It’s a teenager, a pregnant woman or an older person</b>What changes</a></li></ul></div></section><!--/abre-->
+    <!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Depression is a health condition,</strong> not weakness or a lack of willpower.</span></li><li><span><strong>It lasts at least two weeks</strong> and disrupts daily life, with sadness or loss of interest.</span></li><li><span><strong>There is effective treatment.</strong> Psychotherapy, medicine or both, depending on the case.</span></li><li><span><strong>Getting better takes weeks,</strong> and treatment continues for months after improvement.</span></li><li><span><strong>If you think about dying, in Brazil call 188.</strong> CVV, the emotional support line, answers free of charge, 24 hours a day. In immediate danger, call 192. Elsewhere, call your local emergency number or crisis line.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#s-responda-o-phq-9"><b>Could it be depression?</b>Nine questions, two minutes</a></li><li><a href="#onde-buscar-ajuda"><b>I want help</b>Free services in Brazil</a></li><li><a href="#como-ajudar"><b>I want to help someone</b>What to say and what to avoid</a></li><li><a href="#s-folha-para-a-primeira-consulta"><b>I’m going to my first appointment</b>A sheet to take with you</a></li><li><a href="#s-o-que-esperar-semana-a-semana"><b>I’m starting treatment</b>What to expect each week</a></li><li><a href="#s-plano-de-seguranca"><b>I want a plan for the worst hours</b>In your own words</a></li><li><a href="#fases"><b>I already feel better</b>Why not to stop on your own</a></li><li><a href="#grupos"><b>It’s a teenager, a pregnant woman or an older person</b>What changes</a></li></ul></div></section><!--/abre-->
 <section id="o-que-e" aria-labelledby="t-o-que-e">
       <h2 id="t-o-que-e"><span class="n">01</span><span>What depression is</span></h2>
       <p>Depression (depressive disorder) is a common mental disorder that affects mood, thoughts, the body and behavior. The person feels sad, empty or irritable for most of the day, nearly every day, or loses interest and pleasure in things, for at least two weeks. These symptoms get in the way of work, studies, relationships and self-care.</p>
       <p>It is a health condition that can be treated. The symptoms do not depend on the person’s will and are not a sign of weakness or a character flaw. Without treatment, depression tends to last longer and to come back; with proper treatment, most people get better.</p>
 
+      <h3 id="s-um-quarto-tres-momentos">One room, three moments</h3>
+      <p>From the outside, depression doesn’t always show. When it does, it is usually in small things that change little by little. Switch the moment and look for the numbers in the picture.</p>
+      <figure class="quarto" id="quarto">
+        <div class="abas" role="group" aria-label="Moment in the room"><button type="button" aria-pressed="false" data-m="bem">Before</button><button type="button" aria-pressed="true" data-m="episodio">During the episode</button><button type="button" aria-pressed="false" data-m="volta">Recovering</button></div>
+        <div class="cena">
+          <img data-m="bem" src="/biblioteca/depressao/fig/quarto-bem.webp" width="1500" height="1290" loading="lazy" alt="Miniature room by day: sun through the window, bed made, a green plant, a guitar leaning on the wall, an open notebook on the desk and sneakers on the floor.">
+          <img data-m="episodio" class="on" src="/biblioteca/depressao/fig/quarto-episodio.webp" width="1500" height="1290" alt="The same room in half-light: curtains closed, unmade bed, mugs and a plate piling up, clothes on the floor, the guitar behind a heap of clothes and a lit phone with unanswered messages.">
+          <img data-m="volta" src="/biblioteca/depressao/fig/quarto-volta.webp" width="1500" height="1290" loading="lazy" alt="The same room in recovery: curtain half open, lamp on, bed made, a plant with new leaves among the dry ones, a shirt still on the chair and an appointment note on the wall.">
+        </div>
+        <ol class="achados" data-m="bem" hidden>
+          <li data-p="janela"><strong>Light.</strong> The curtain opens in the morning without anyone having to decide it.</li>
+          <li data-p="cama"><strong>Sleep.</strong> There are bad nights, but most bring rest.</li>
+          <li data-p="violao"><strong>Pleasure.</strong> Playing a little at the end of the day still sounds good.</li>
+          <li data-p="mesa"><strong>Concentration.</strong> It is possible to start a task and finish it.</li>
+          <li data-p="tenis"><strong>Movement.</strong> The sneakers stay handy because they get used.</li>
+        </ol>
+        <ol class="achados" data-m="episodio">
+          <li data-p="cama"><strong>Sleep and tiredness.</strong> Sleeping too little or too much, and waking up just as tired.</li>
+          <li data-p="celular"><strong>Isolation.</strong> Messages arrive, and answering feels like a huge effort.</li>
+          <li data-p="louca"><strong>Energy.</strong> Short chores, like washing a mug, become heavy.</li>
+          <li data-p="violao"><strong>Interest.</strong> What used to bring pleasure no longer does. This is anhedonia, one of the two core symptoms.</li>
+          <li data-p="mesa"><strong>Concentration.</strong> Reading the same page several times and keeping none of it.</li>
+        </ol>
+        <ol class="achados" data-m="volta" hidden>
+          <li data-p="papel"><strong>Help.</strong> The next appointment is booked and in plain sight.</li>
+          <li data-p="janela"><strong>Half open.</strong> Getting better is not going back overnight.</li>
+          <li data-p="planta"><strong>New leaves.</strong> The dry ones stay for a while. The two live side by side.</li>
+          <li data-p="violao"><strong>Still untouched.</strong> Pleasure usually takes longer to return than sleep. You can play a little even without feeling like it.</li>
+          <li data-p="roupa"><strong>A shirt on the chair.</strong> Not everything has to be in order.</li>
+        </ol>
+        <figcaption>Imagined scene. Many people with depression keep the house tidy, go to work and smile, and suffer without anyone noticing. And a messy room, on its own, doesn’t mean depression.</figcaption>
+      </figure>
+
       <h3 id="s-tristeza-luto-e-depressao">Sadness, grief and depression</h3>
       <div class="table-wrap">
-        <table>
+        <table class="pilha">
           <thead>
             <tr><th scope="col">Aspect</th><th scope="col">Ordinary sadness</th><th scope="col">Depression</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Duration</th><td>Hours or days; fades with time</td><td>At least 2 weeks, most of the day, nearly every day</td></tr>
-            <tr><th scope="row">Pleasure</th><td>There are still moments of joy</td><td>Loss of interest or pleasure in almost everything (anhedonia)</td></tr>
-            <tr><th scope="row">Self-image</th><td>Preserved</td><td>Excessive guilt, feeling worthless</td></tr>
-            <tr><th scope="row">Routine</th><td>Maintained, even if with some effort</td><td>Clear impairment at work, in studies or at home</td></tr>
-            <tr><th scope="row">Trigger</th><td>Generally linked to an event</td><td>Can arise with or without an apparent reason</td></tr>
+            <tr><th scope="row">Duration</th><td data-label="Ordinary sadness">Hours or days; fades with time</td><td data-label="Depression">At least 2 weeks, most of the day, nearly every day</td></tr>
+            <tr><th scope="row">Pleasure</th><td data-label="Ordinary sadness">There are still moments of joy</td><td data-label="Depression">Loss of interest or pleasure in almost everything (anhedonia)</td></tr>
+            <tr><th scope="row">Self-image</th><td data-label="Ordinary sadness">Preserved</td><td data-label="Depression">Excessive guilt, feeling worthless</td></tr>
+            <tr><th scope="row">Routine</th><td data-label="Ordinary sadness">Maintained, even if with some effort</td><td data-label="Depression">Clear impairment at work, in studies or at home</td></tr>
+            <tr><th scope="row">Trigger</th><td data-label="Ordinary sadness">Generally linked to an event</td><td data-label="Depression">Can arise with or without an apparent reason</td></tr>
           </tbody>
         </table>
       </div>
       <p>In <strong>grief</strong>, the pain usually comes in waves, linked to memories of the person who died, and self-esteem tends to hold. Grief is not an illness, but it can come with a depressive episode. Persistent hopelessness, guilt unrelated to the loss, thoughts of death and difficulty functioning for weeks call for an assessment.</p>
 
       <h3 id="s-em-numeros">In numbers</h3>
+
+      <h4>Out of every 100 adults</h4>
+      <div class="cem">
+        <div><svg viewBox="0 0 200 50" aria-hidden="true"><path class="on" d="M5 5h0M15 5h0M25 5h0M35 5h0M45 5h0"/><path class="off" d="M55 5h0M65 5h0M75 5h0M85 5h0M95 5h0M105 5h0M115 5h0M125 5h0M135 5h0M145 5h0M155 5h0M165 5h0M175 5h0M185 5h0M195 5h0M5 15h0M15 15h0M25 15h0M35 15h0M45 15h0M55 15h0M65 15h0M75 15h0M85 15h0M95 15h0M105 15h0M115 15h0M125 15h0M135 15h0M145 15h0M155 15h0M165 15h0M175 15h0M185 15h0M195 15h0M5 25h0M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M75 25h0M85 25h0M95 25h0M105 25h0M115 25h0M125 25h0M135 25h0M145 25h0M155 25h0M165 25h0M175 25h0M185 25h0M195 25h0M5 35h0M15 35h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M85 35h0M95 35h0M105 35h0M115 35h0M125 35h0M135 35h0M145 35h0M155 35h0M165 35h0M175 35h0M185 35h0M195 35h0M5 45h0M15 45h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M95 45h0M105 45h0M115 45h0M125 45h0M135 45h0M145 45h0M155 45h0M165 45h0M175 45h0M185 45h0M195 45h0"/></svg><p><strong>5 worldwide</strong> have depression right now (WHO estimate).</p></div>
+        <div><svg viewBox="0 0 200 50" aria-hidden="true"><path class="on" d="M5 5h0M15 5h0M25 5h0M35 5h0M45 5h0M55 5h0M65 5h0M75 5h0M85 5h0M95 5h0"/><path class="off" d="M105 5h0M115 5h0M125 5h0M135 5h0M145 5h0M155 5h0M165 5h0M175 5h0M185 5h0M195 5h0M5 15h0M15 15h0M25 15h0M35 15h0M45 15h0M55 15h0M65 15h0M75 15h0M85 15h0M95 15h0M105 15h0M115 15h0M125 15h0M135 15h0M145 15h0M155 15h0M165 15h0M175 15h0M185 15h0M195 15h0M5 25h0M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M75 25h0M85 25h0M95 25h0M105 25h0M115 25h0M125 25h0M135 25h0M145 25h0M155 25h0M165 25h0M175 25h0M185 25h0M195 25h0M5 35h0M15 35h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M85 35h0M95 35h0M105 35h0M115 35h0M125 35h0M135 35h0M145 35h0M155 35h0M165 35h0M175 35h0M185 35h0M195 35h0M5 45h0M15 45h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M95 45h0M105 45h0M115 45h0M125 45h0M135 45h0M145 45h0M155 45h0M165 45h0M175 45h0M185 45h0M195 45h0"/></svg><p><strong>10 in Brazil</strong> said, in 2019, that they had been diagnosed at some point (IBGE).</p></div>
+        <div><svg viewBox="0 0 200 50" aria-hidden="true"><path class="on" d="M5 5h0M15 5h0M25 5h0M35 5h0M45 5h0M55 5h0M65 5h0M75 5h0M85 5h0M95 5h0M105 5h0M115 5h0"/><path class="off" d="M125 5h0M135 5h0M145 5h0M155 5h0M165 5h0M175 5h0M185 5h0M195 5h0M5 15h0M15 15h0M25 15h0M35 15h0M45 15h0M55 15h0M65 15h0M75 15h0M85 15h0M95 15h0M105 15h0M115 15h0M125 15h0M135 15h0M145 15h0M155 15h0M165 15h0M175 15h0M185 15h0M195 15h0M5 25h0M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M75 25h0M85 25h0M95 25h0M105 25h0M115 25h0M125 25h0M135 25h0M145 25h0M155 25h0M165 25h0M175 25h0M185 25h0M195 25h0M5 35h0M15 35h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M85 35h0M95 35h0M105 35h0M115 35h0M125 35h0M135 35h0M145 35h0M155 35h0M165 35h0M175 35h0M185 35h0M195 35h0M5 45h0M15 45h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M95 45h0M105 45h0M115 45h0M125 45h0M135 45h0M145 45h0M155 45h0M165 45h0M175 45h0M185 45h0M195 45h0"/></svg><p><strong>12 in the state capitals</strong> of Brazil said the same in 2023 (Vigitel).</p></div>
+      </div>
       <dl class="facts">
         <div>
           <dt>322 m</dt>
           <dd>people live with depression worldwide. Among adults, the prevalence is 5.2%: 6.2% in women and 4.1% in men, which makes the illness about 1.5 times more common among women. <span class="src">WHO, September 2026 update</span></dd>
         </div>
         <div>
-          <dt>10.2%</dt>
+          <dt>10,2%</dt>
           <dd>of Brazilian adults reported a diagnosis of depression in 2019, about 16.3 million people. In 2013, it was 7.6%. <span class="src">IBGE, National Health Survey</span></dd>
         </div>
         <div>
-          <dt>12.3%</dt>
+          <dt>12,3%</dt>
           <dd>of adults in Brazil’s state capitals reported a medical diagnosis of depression in 2023: 16.8% of women and 7.1% of men. <span class="src">Vigitel 2023, a telephone survey in the 26 state capitals and the Federal District</span></dd>
         </div>
         <div>
@@ -526,21 +712,45 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
         <li><strong>PHQ-9:</strong> nine questions that match the nine criteria above. Each is worth 0 (not at all) to 3 (nearly every day), for a total of 0 to 27.</li>
       </ul>
       <div class="table-wrap">
-        <table>
+        <table class="pilha">
           <thead>
             <tr><th scope="col">PHQ-9</th><th scope="col">Symptoms</th><th scope="col">Usual approach</th></tr>
           </thead>
           <tbody>
-            <tr><td class="num">0 to 4</td><td>Minimal</td><td>No treatment indicated; reassess if there are complaints</td></tr>
-            <tr><td class="num">5 to 9</td><td>Mild</td><td>Monitor and repeat the questionnaire</td></tr>
-            <tr><td class="num">10 to 14</td><td>Moderate</td><td>Treatment plan: psychotherapy, follow-up and, if indicated, medicine</td></tr>
-            <tr><td class="num">15 to 19</td><td>Moderately severe</td><td>Active treatment with psychotherapy and/or medicine</td></tr>
-            <tr><td class="num">20 to 27</td><td>Severe</td><td>Start treatment immediately; a specialist if there is severe impairment or little response</td></tr>
+            <tr><td class="num" data-label="PHQ-9">0 to 4</td><td data-label="Symptoms">Minimal</td><td data-label="Usual approach">No treatment indicated; reassess if there are complaints</td></tr>
+            <tr><td class="num" data-label="PHQ-9">5 to 9</td><td data-label="Symptoms">Mild</td><td data-label="Usual approach">Monitor and repeat the questionnaire</td></tr>
+            <tr><td class="num" data-label="PHQ-9">10 to 14</td><td data-label="Symptoms">Moderate</td><td data-label="Usual approach">Treatment plan: psychotherapy, follow-up and, if indicated, medicine</td></tr>
+            <tr><td class="num" data-label="PHQ-9">15 to 19</td><td data-label="Symptoms">Moderately severe</td><td data-label="Usual approach">Active treatment with psychotherapy and/or medicine</td></tr>
+            <tr><td class="num" data-label="PHQ-9">20 to 27</td><td data-label="Symptoms">Severe</td><td data-label="Usual approach">Start treatment immediately; a specialist if there is severe impairment or little response</td></tr>
           </tbody>
         </table>
       </div>
       <p>Item 9 asks about thoughts of death or of hurting oneself. Any answer other than zero calls for a suicide risk assessment without delay, whatever the total.</p>
-      <p>Other scales: EPDS (Edinburgh Postnatal Depression Scale), GDS-15 (Geriatric Depression Scale), BDI-II (Beck Depression Inventory) and the scales applied by professionals, such as Hamilton (HAM-D) and Montgomery-Åsberg (MADRS).</p>
+      <h3 id="s-responda-o-phq-9">Take the PHQ-9 here</h3>
+      <p>Think about the <strong>last two weeks</strong>. There are nine questions, it takes about two minutes and it is meant for adults. The result shows whether it is worth getting assessed and helps you tell a professional how you are. It is not a diagnosis.</p>
+      <div class="uso" id="phq">
+        <p class="aviso">Your answers don’t leave this device and are only saved if you tap “Save the result”.</p>
+        <p class="pergunta">Over the last 2 weeks, how often have you been bothered by:</p>
+        <div id="phq-q"></div>
+        <div class="callout alert sos" id="phq-sos" hidden>
+        <p><strong class="callout-title">Before you go on, talk to someone today</strong>Having thoughts like this is a sign of suffering that needs care now, not guilt. Call a crisis line: in Brazil, CVV (<a href="tel:188">188</a>, free, 24 hours). If you feel you might hurt yourself, call your local emergency number (in Brazil, SAMU, <a href="tel:192">192</a>) or go to an emergency room, and ask someone to stay with you.</p>
+        <p><a href="#s-plano-de-seguranca">Write my safety plan</a></p>
+      </div>
+        <div id="phq-r" aria-live="polite"></div>
+        <div class="bts" id="phq-b" hidden><button type="button" id="phq-guarda">Save the result</button><button type="button" class="sec" id="phq-copia">Copy</button><button type="button" class="sec" id="phq-limpa">Start over</button></div>
+        <div id="phq-h"></div>
+        <button type="button" class="link" id="phq-apaga" hidden>Erase all saved results</button>
+      </div>
+      <h4>What a result of 10 or more means</h4>
+      <p>In Brazil, the PHQ-9 was tested with 447 adults in Pelotas, in the south of the country. With the cutoff at 10, it found 77.5% of the people who had depression and was negative in 86.7% of those who didn’t. In a group of 100 people where 10 have depression, that would give:</p>
+      <div class="cem dois">
+        <div><svg viewBox="0 0 200 50" aria-hidden="true"><path class="on" d="M5 5h0M15 5h0M25 5h0M35 5h0M45 5h0M55 5h0M65 5h0M75 5h0"/><path class="qu" d="M85 5h0M95 5h0M105 5h0M115 5h0M125 5h0M135 5h0M145 5h0M155 5h0M165 5h0M175 5h0M185 5h0M195 5h0"/><path class="off" d="M5 15h0M15 15h0M25 15h0M35 15h0M45 15h0M55 15h0M65 15h0M75 15h0M85 15h0M95 15h0M105 15h0M115 15h0M125 15h0M135 15h0M145 15h0M155 15h0M165 15h0M175 15h0M185 15h0M195 15h0M5 25h0M15 25h0M25 25h0M35 25h0M45 25h0M55 25h0M65 25h0M75 25h0M85 25h0M95 25h0M105 25h0M115 25h0M125 25h0M135 25h0M145 25h0M155 25h0M165 25h0M175 25h0M185 25h0M195 25h0M5 35h0M15 35h0M25 35h0M35 35h0M45 35h0M55 35h0M65 35h0M75 35h0M85 35h0M95 35h0M105 35h0M115 35h0M125 35h0M135 35h0M145 35h0M155 35h0M165 35h0M175 35h0M185 35h0M195 35h0M5 45h0M15 45h0M25 45h0M35 45h0M45 45h0M55 45h0M65 45h0M75 45h0M85 45h0M95 45h0M105 45h0M115 45h0M125 45h0M135 45h0M145 45h0M155 45h0M165 45h0M175 45h0"/><path class="vz" d="M185 45h0M195 45h0"/></svg><p><strong>20 high results:</strong> <span class="ca">8 with depression</span> and <span class="cq">12 without</span>. Another <span class="cb">2 with depression</span> go unnoticed.</p></div>
+      </div>
+      <p>That is why the questionnaire opens the conversation and doesn’t close it. A high result calls for an assessment; a low result with suffering does too.</p>
+
+      <h4>Other scales</h4>
+
+      <p>EPDS (Edinburgh Postnatal Depression Scale), GDS-15 (Geriatric Depression Scale), BDI-II (Beck Depression Inventory) and the scales applied by professionals, such as Hamilton (HAM-D) and Montgomery-Åsberg (MADRS).</p>
 
       <h3 id="s-o-que-mais-precisa-ser-considerado">What else needs to be considered</h3>
       <ul>
@@ -615,6 +825,18 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
       <div class="callout">
         <p><strong class="callout-title">What about serotonin?</strong>The idea that depression is simply “a lack of serotonin” is an oversimplification. A broad review of studies published in 2022 found no consistent evidence that the cause is a serotonin deficit. This does not invalidate antidepressants, whose effectiveness has been shown in clinical trials; the way they act seems to involve broader changes in the brain, such as neuroplasticity and stress regulation.</p>
       </div>
+
+      <h3 id="s-o-que-o-remedio-muda">What the medication changes, and what is still unknown</h3>
+      <figure class="uso" id="sinapse">
+        <div class="abas" role="group" aria-label="With or without the medication"><button type="button" aria-pressed="true" data-v="sem">Without medication</button><button type="button" aria-pressed="false" data-v="com">With an SSRI</button></div>
+        <svg viewBox="0 0 340 260" role="img" aria-label="Two neurons meeting: one releases serotonin, the other receives it, and a pump collects what is left over."><path class="cel" d="M150-5v14c0 18-62 22-62 66 0 34 22 47 85 47s85-13 85-47c0-44-62-48-62-66V-5z"/><path class="cel" d="M40 265c0-34 26-47 133-47s133 13 133 47z"/><g transform="translate(140 52)"><circle r="11" class="ves"/><circle cx="-3" cy="-3" r="2.6" class="se"/><circle cx="4" cy="-1" r="2.6" class="se"/><circle cx="-1" cy="4" r="2.6" class="se"/></g><g transform="translate(172 38)"><circle r="11" class="ves"/><circle cx="-3" cy="-3" r="2.6" class="se"/><circle cx="4" cy="-1" r="2.6" class="se"/><circle cx="-1" cy="4" r="2.6" class="se"/></g><g transform="translate(205 54)"><circle r="11" class="ves"/><circle cx="-3" cy="-3" r="2.6" class="se"/><circle cx="4" cy="-1" r="2.6" class="se"/><circle cx="-1" cy="4" r="2.6" class="se"/></g><g transform="translate(156 84)"><circle r="11" class="ves"/><circle cx="-3" cy="-3" r="2.6" class="se"/><circle cx="4" cy="-1" r="2.6" class="se"/><circle cx="-1" cy="4" r="2.6" class="se"/></g><g transform="translate(190 86)"><circle r="11" class="ves"/><circle cx="-3" cy="-3" r="2.6" class="se"/><circle cx="4" cy="-1" r="2.6" class="se"/><circle cx="-1" cy="4" r="2.6" class="se"/></g><path class="rec" d="M111 204v14q0 8 9 8t9-8v-14"/><path class="rec" d="M146 204v14q0 8 9 8t9-8v-14"/><path class="rec" d="M181 204v14q0 8 9 8t9-8v-14"/><path class="rec" d="M216 204v14q0 8 9 8t9-8v-14"/><g class="bomba"><path d="M92 92l-16 12 8 13 18-10z"/><path d="M254 92l16 12-8 13-18-10z"/></g><g class="sem"><path class="seta" d="M112 150Q74 150 78 124M234 150Q272 150 268 124"/></g><g class="com"><path class="rolha" d="M64 112l22 12M84 107l-18 22M282 112l-22 12M262 107l18 22"/><circle cx="133" cy="162" r="4" class="se"/><circle cx="148" cy="184" r="4" class="se"/><circle cx="183" cy="160" r="4" class="se"/><circle cx="217" cy="170" r="4" class="se"/><circle cx="228" cy="148" r="4" class="se"/><circle cx="120" cy="146" r="4" class="se"/><circle cx="212" cy="190" r="4" class="se"/><circle cx="172" cy="192" r="4" class="se"/><circle cx="238" cy="182" r="4" class="se"/></g><circle cx="150" cy="150" r="4" class="se"/><circle cx="176" cy="143" r="4" class="se"/><circle cx="205" cy="152" r="4" class="se"/><circle cx="163" cy="172" r="4" class="se"/><circle cx="196" cy="176" r="4" class="se"/><g class="nn"><circle cx="173" cy="66" r="0"/><g transform="translate(52 100)"><circle r="12"/><text y="4.5">2</text></g><g transform="translate(262 178)"><circle r="12"/><text y="4.5">1</text></g><g transform="translate(262 236)"><circle r="12"/><text y="4.5">3</text></g></g></svg>
+        <ol class="leg">
+          <li>One neuron releases serotonin into the space between the cells.</li>
+          <li>A pump collects what is left over. <strong class="com">The SSRI closes this pump, and more serotonin stays in the space.</strong></li>
+          <li>The next neuron receives the signal.</li>
+        </ol>
+        <figcaption>This effect starts within a few hours, but improvement takes weeks. It is one of the reasons to think that relief comes from the adaptations the brain makes afterward, and not from the extra serotonin alone. Simplified drawing, not to scale.</figcaption>
+      </figure>
     </section>
 
     <section id="tratamento" aria-labelledby="t-tratamento">
@@ -647,19 +869,43 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
       </ul>
       <p>The relationship with the therapist influences the result. If there is no connection after a few sessions, it is worth raising it in therapy or looking for another professional.</p>
 
+      <h3 id="s-o-ciclo-e-por-onde-quebrar">The cycle, and where to break it</h3>
+      <p>Behavioral activation starts from a simple observation: in depression, waiting to feel like it before acting usually doesn’t work, because motivation is exactly what the illness takes away. The way out runs in the opposite direction, with very small steps.</p>
+      <div class="uso" id="ciclo">
+        <div class="abas" role="group" aria-label="Direction of the cycle"><button type="button" aria-pressed="true" data-v="desce">When everything stops</button><button type="button" aria-pressed="false" data-v="sobe">With one small step</button></div>
+        <ol class="roda" data-v="desce"><li>I do less and see fewer people</li><li>I get less pleasure and feel less able to cope</li><li>My mood drops, and self-criticism comes in</li><li>There is less energy and less motivation left</li></ol>
+        <ol class="roda" data-v="sobe" hidden><li>I do one small thing, even without feeling like it</li><li>Something shifts: a little pleasure or relief</li><li>My mood eases a little, not always right away</li><li>The next step weighs less</li></ol>
+        <p class="aviso">This doesn’t mean people caused their depression by stopping. Stopping is an effect of the illness, and also one of the places where it is possible to act.</p>
+      </div>
+      <h4 id="s-um-passo-do-tamanho-de-hoje">A step the size of today</h4>
+      <div class="uso" id="passo">
+        <p class="pergunta" id="p-e">How much energy do you have right now?</p>
+        <div class="abas" role="group" aria-labelledby="p-e"><button type="button" aria-pressed="true" data-e="0">Almost none</button><button type="button" aria-pressed="false" data-e="1">A little</button><button type="button" aria-pressed="false" data-e="2">Some</button></div>
+        <div class="fichas" id="p-l"></div>
+        <label>Or write your own<input type="text" id="p-t" maxlength="80" autocomplete="off"></label>
+        <label for="p-a">How is your mood right now? <output id="p-ao">5</output> out of 10</label>
+        <input type="range" id="p-a" min="0" max="10" value="5">
+        <div class="bts"><button type="button" id="p-vai">I’ll do this one</button></div>
+        <p id="p-m" class="aviso" aria-live="polite"></p>
+        <ul id="p-h" class="passos"></ul>
+        <p id="p-s" class="aviso"></p>
+        <button type="button" class="link" id="p-apaga" hidden>Erase my steps</button>
+      </div>
+      <p class="small">If not even the smallest step happens today, that isn’t failure: it is information to share with your professional. In moderate or severe depression, activation works better with support.</p>
+
       <h3 id="s-antidepressivos">Antidepressants</h3>
       <p>They are indicated mainly in moderate and severe depression. The choice takes into account symptoms, side effects, other illnesses, interactions, pregnancy and previous experience. All of them require a prescription and medical follow-up. The names below are examples, not recommendations.</p>
       <div class="table-wrap">
-        <table>
+        <table class="pilha">
           <thead>
             <tr><th scope="col">Class</th><th scope="col">Examples</th><th scope="col">Notes</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">SSRIs <span class="sub">selective serotonin reuptake inhibitors</span></th><td>fluoxetine, sertraline, escitalopram, citalopram, paroxetine</td><td>Usually the first choice. Common effects: nausea, bowel and sleep changes, sexual dysfunction.</td></tr>
-            <tr><th scope="row">SNRIs <span class="sub">serotonin and norepinephrine reuptake inhibitors</span></th><td>venlafaxine, desvenlafaxine, duloxetine</td><td>An alternative when an SSRI doesn’t work; duloxetine is also used for chronic pain. They can raise blood pressure.</td></tr>
-            <tr><th scope="row">Other mechanisms</th><td>bupropion, mirtazapine, vortioxetine, agomelatine, trazodone</td><td>Different profiles. Bupropion causes fewer sexual effects; mirtazapine can increase sleep and appetite.</td></tr>
-            <tr><th scope="row">Tricyclics</th><td>amitriptyline, nortriptyline, imipramine, clomipramine</td><td>Effective, with more side effects (dry mouth, constipation, drowsiness) and greater risk in case of overdose.</td></tr>
-            <tr><th scope="row">MAOIs <span class="sub">monoamine oxidase inhibitors</span></th><td>tranylcypromine</td><td>Restricted use, with diet and interaction precautions.</td></tr>
+            <tr><th scope="row">SSRIs <span class="sub">selective serotonin reuptake inhibitors</span></th><td data-label="Examples">fluoxetine, sertraline, escitalopram, citalopram, paroxetine</td><td data-label="Notes">Usually the first choice. Common effects: nausea, bowel and sleep changes, sexual dysfunction.</td></tr>
+            <tr><th scope="row">SNRIs <span class="sub">serotonin and norepinephrine reuptake inhibitors</span></th><td data-label="Examples">venlafaxine, desvenlafaxine, duloxetine</td><td data-label="Notes">An alternative when an SSRI doesn’t work; duloxetine is also used for chronic pain. They can raise blood pressure.</td></tr>
+            <tr><th scope="row">Other mechanisms</th><td data-label="Examples">bupropion, mirtazapine, vortioxetine, agomelatine, trazodone</td><td data-label="Notes">Different profiles. Bupropion causes fewer sexual effects; mirtazapine can increase sleep and appetite.</td></tr>
+            <tr><th scope="row">Tricyclics</th><td data-label="Examples">amitriptyline, nortriptyline, imipramine, clomipramine</td><td data-label="Notes">Effective, with more side effects (dry mouth, constipation, drowsiness) and greater risk in case of overdose.</td></tr>
+            <tr><th scope="row">MAOIs <span class="sub">monoamine oxidase inhibitors</span></th><td data-label="Examples">tranylcypromine</td><td data-label="Notes">Restricted use, with diet and interaction precautions.</td></tr>
           </tbody>
         </table>
       </div>
@@ -676,6 +922,10 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
         <li><strong>Adjustments are normal.</strong> It is often necessary to change the dose or switch medicines until the most suitable one is found.</li>
       </ul>
 
+      <h3 id="s-parar-em-numeros">Stopping an antidepressant, in numbers</h3>
+      <p>A 2024 review of studies compared people who stopped an antidepressant with people who stopped a pill with no active ingredient (placebo), without knowing which one they were taking. At least one symptom appeared in <strong>31 out of 100</strong> in the first group and <strong>17 out of 100</strong> in the second. In other words, the medication would explain the symptom in about 1 in 6 or 7 people; severe symptoms were rare, close to 3 in 100. Other researchers dispute the figure, because many of the studies followed people who had been on the medication for a short time, and the risk seems higher after years of use.</p>
+      <p>Dizziness, nausea and irritability in the first few days suggest withdrawal. Sadness that returns weeks or months later suggests relapse. In both cases, talk to whoever prescribed it.</p>
+
       <h3 id="s-quando-o-primeiro-tratamento-nao-funciona">When the first treatment doesn’t work</h3>
       <p>The term <strong>treatment-resistant depression</strong> is used when there is no adequate response to at least two antidepressants used at an adequate dose and for an adequate time. Before that, the diagnosis, adherence and possible obstacles are reviewed, such as alcohol, other illnesses, sleep problems and life situations.</p>
       <ul>
@@ -689,7 +939,7 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
       <h3 id="s-habitos-que-ajudam">Habits that help</h3>
       <p>Habits complement treatment and help prevent relapse. In mild depression, they can be part of the main treatment, with professional guidance. In moderate and severe depression, they do not replace psychotherapy and medicine.</p>
       <ul>
-        <li><strong>Regular physical activity:</strong> walking, running, strength training and yoga showed benefit in a large review of studies (BMJ, 2024). Starting small already counts.</li>
+        <li><strong>Regular physical activity:</strong> walking, running, strength training and yoga showed benefits in a large review of studies (BMJ, 2024). Another review, from Cochrane (2026), with 73 studies and about 5,000 adults, found a moderate effect of exercise and results similar to psychotherapy; the comparison with antidepressants is less certain. Starting small already counts.</li>
         <li><strong>Sleep:</strong> regular times for going to bed and getting up. Persistent insomnia has its own treatment, such as CBT for insomnia.</li>
         <li><strong>Alcohol and other drugs:</strong> worsen mood and sleep and interfere with medicines.</li>
         <li><strong>A routine with small goals:</strong> one task at a time, including pleasant activities even when you don’t feel like it. Energy usually comes after action.</li>
@@ -715,6 +965,16 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
           <p>For people with recurrent episodes or at high risk. Goal: prevent new episodes.</p>
         </li>
       </ol>
+
+      <h3 id="s-o-que-esperar-semana-a-semana">What to expect, week by week</h3>
+      <div class="uso" id="tempo">
+        <svg viewBox="0 0 340 150" role="img" aria-label="Illustrative curve of the symptoms: they fall little by little, with ups and downs along the way."><path class="fx" d="M0 0h155v150H0z"/><path class="fx b" d="M155 0h90v150h-90z"/><path class="fx c" d="M245 0h95v150h-95z"/><path class="rem" d="M0 118h340"/><path id="t-c" class="cur" d="M8 26C20 24 26 34 36 30S52 40 62 50 78 38 90 58 106 82 118 74 134 98 148 92 166 116 182 112 204 126 222 118 246 130 262 126 290 122 300 128 322 126 332 128"/><circle id="t-p" class="bol" r="8" cx="8" cy="26"/></svg>
+        <div class="tfases"><span>Acute</span><span>Continuation</span><span>Maintenance</span></div>
+        <label for="t-r"><strong id="t-q">Start</strong></label>
+        <input type="range" id="t-r" min="0" max="7" value="0" step="1">
+        <p id="t-x" aria-live="polite"></p>
+        <p class="aviso">Illustrative curve: the dashed line marks remission. Everyone has their own pace, and the time frames apply mostly to people taking an antidepressant.</p>
+      </div>
 
       <h3 id="s-a-melhora-nao-e-linear">Improvement is not linear</h3>
       <p>Better and worse days alternate. What matters is the trend over the weeks, and questionnaires such as the PHQ-9 help track it.</p>
@@ -782,6 +1042,23 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
         <li><strong>Don’t promise secrecy</strong> when a life is at risk.</li>
         <li><strong>Stay in touch after the crisis.</strong> The weeks after an attempt or a hospital discharge are a time of higher risk.</li>
       </ol>
+
+      <h3 id="s-plano-de-seguranca">Safety plan</h3>
+      <p>It is a short list, written at a calmer moment, of what to do when thoughts of death close in. It follows an order: it starts with what you can do on your own and goes up to emergency services. Across studies with adults, people who made a plan like this had about 43% less suicidal behavior (attempts or death) than those who didn’t. The thoughts themselves didn’t decrease with the plan, which is why it goes along with treatment and doesn’t replace it.</p>
+      <div class="uso" id="plano">
+        <div class="callout alert"><p><strong>If the danger is now, leave the plan for later:</strong> call your local emergency number or crisis line. In Brazil: SAMU <a href="tel:192">192</a> · CVV <a href="tel:188">188</a></p></div>
+        <p>Ideally, fill it in with the professional who looks after you or with someone you trust. Use your own words, in short sentences. You can leave blanks.</p>
+        <label><b>1. Signs that I’m getting worse</b><small>Thoughts, feelings, situations. E.g.: I stop answering people; I think I’m a burden</small><textarea rows="2" data-c="0"></textarea></label>
+        <label><b>2. What I can do on my own for a few minutes</b><small>E.g.: take a shower, listen to a playlist, walk the dog</small><textarea rows="2" data-c="1"></textarea></label>
+        <label><b>3. People and places that take my mind off it</b><small>You don’t have to say what is going on. E.g.: the park, my sister’s place</small><textarea rows="2" data-c="2"></textarea></label>
+        <label><b>4. People I can ask for help</b><small>Name and phone number of people who can know</small><textarea rows="2" data-c="3"></textarea></label>
+        <label><b>5. Professionals and services</b><small>The emergency lines are already in the plan. Add your doctor, psychologist, clinic or local crisis line</small><textarea rows="2" data-c="4"></textarea></label>
+        <label><b>6. Making the place where I am safer</b><small>Who can keep the things that could hurt me away from me for now?</small><textarea rows="2" data-c="5"></textarea></label>
+        <label><b>7. What matters to me</b><small>People, pets, plans, a reason to wait for it to pass</small><textarea rows="2" data-c="6"></textarea></label>
+        <div class="bts"><button type="button" id="pl-imp">Print</button><button type="button" class="sec" id="pl-cop">Copy</button></div>
+        <p class="aviso" id="pl-m" aria-live="polite">The plan is saved only on this device, and anyone who uses the device can read it. Carry a copy and leave another with someone you trust.</p>
+        <button type="button" class="link" id="pl-apaga">Erase the plan</button>
+      </div>
     </section>
 
     <section id="como-ajudar" aria-labelledby="t-como-ajudar">
@@ -815,6 +1092,9 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
           </ul>
         </div>
       </div>
+      <h3 id="s-treine-a-conversa">Practice the conversation</h3>
+      <p>Five situations. Choose what you would say and see what usually happens next.</p>
+      <div class="uso" id="conv"><p class="aviso" id="c-n"></p><p class="fala" id="c-f"></p><div class="opcoes" id="c-o"></div><div id="c-r" aria-live="polite"></div></div>
     </section>
 
     <section id="mitos" aria-labelledby="t-mitos">
@@ -881,9 +1161,35 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
         <li>
           <span class="name">CVV, emotional support line (Centro de Valorização da Vida)</span>
           <span class="contact"><a href="tel:188">188</a></span>
-          <p class="desc">Emotional support and suicide prevention, by volunteers, in confidence. Free call from any phone, 24 hours. Also available by chat and email at <a href="https://cvv.org.br">cvv.org.br</a>.</p>
+          <p class="desc">Emotional support and suicide prevention, by volunteers, in confidence. Free call from any phone, 24 hours. Also available by chat and email at <a href="https://cvv.org.br">cvv.org.br</a>. The chat runs shorter hours than the phone line, and emails aren’t answered right away.</p>
+        </li>
+        <li>
+          <span class="name">Pode Falar (“You Can Talk”)</span>
+          <p class="desc">A free listening service by text message for teenagers and young people, in Portuguese. Check the hours at <a href="https://podefalar.org.br">podefalar.org.br</a>. Outside them, call 188.</p>
         </li>
       </ul>
+
+      <h3 id="s-folha-para-a-primeira-consulta">A sheet for the first appointment</h3>
+      <p>In the moment, it is common to forget half of it or just say “I’ve been tired”. Fill in whatever you like, print or copy it, and hand it to the professional.</p>
+      <div class="uso" id="cons">
+        <p class="pergunta" id="k-s">What I’ve been feeling</p>
+        <div class="fichas" id="k-l" role="group" aria-labelledby="k-s"></div>
+        <div class="callout alert sos" id="k-sos" hidden>
+        <p><strong class="callout-title">You marked thoughts of death. Talk to someone today</strong>Having thoughts like this is a sign of suffering that needs care now, not guilt. Call a crisis line: in Brazil, CVV (<a href="tel:188">188</a>, free, 24 hours). If you feel you might hurt yourself, call your local emergency number (in Brazil, SAMU, <a href="tel:192">192</a>) or go to an emergency room, and ask someone to stay with you.</p>
+        <p><a href="#s-plano-de-seguranca">Write my safety plan</a></p>
+      </div>
+        <label>Since when, and what changed around that time<textarea rows="2" data-k="0"></textarea></label>
+        <label>What I’ve stopped doing or what has become hard<textarea rows="2" data-k="1"></textarea></label>
+        <label>Medication, supplements, alcohol and other substances<textarea rows="2" data-k="2"></textarea></label>
+        <label>Other illnesses, and similar cases in the family<textarea rows="2" data-k="3"></textarea></label>
+        <label>Have I had days of high energy, sleeping little without getting tired?<small>This changes the choice of treatment. See “bipolar disorder” in chapter 03</small><select id="k-b"><option value="">I’d rather talk about it</option><option>No</option><option>Yes</option><option>I don’t know</option></select></label>
+        <p class="pergunta" id="k-p">Questions I want to ask</p>
+        <div class="fichas larga" id="k-q" role="group" aria-labelledby="k-p"></div>
+        <label>Another question<textarea rows="2" data-k="4"></textarea></label>
+        <div class="bts"><button type="button" id="k-imp">Print</button><button type="button" class="sec" id="k-cop">Copy</button></div>
+        <p class="aviso" id="k-m" aria-live="polite">Saved only on this device. If there is a saved PHQ-9, the latest result goes on the sheet.</p>
+        <button type="button" class="link" id="k-apaga">Erase the sheet</button>
+      </div>
 
       <h3 id="s-avaliacao-e-tratamento">Assessment and treatment</h3>
       <ul class="services">
@@ -916,7 +1222,7 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
       <p class="small">If a number doesn’t open when you tap it, dial it directly on the phone.</p>
     </section>
 
-    <!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>5 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"What sets depression apart from sadness?","o":["How long it lasts and how much it disrupts life","Having a reason to be sad","Crying often"],"r":"It is at least two weeks, nearly every day.","i":"#o-que-e"},{"p":"In teenagers, what can depression look like?","o":["Irritability","Excessive appetite for studying","Wanting to go out more"],"r":"Falling grades and isolation also count.","i":"#grupos"},{"p":"The person got better with treatment. When should they stop?","o":["With the professional, after months of improvement","As soon as they feel well","After a week without symptoms"],"r":"Continuing for at least six months reduces relapse.","i":"#fases"},{"p":"Which phrase helps?","o":["“I’m here. You’re not alone.”","“Others have it worse.”","“Just think positive.”"],"r":"Listening without judging is worth more than having the right phrase.","i":"#como-ajudar"},{"p":"Is there a blood test that confirms depression?","o":["No: the diagnosis is clinical","Yes: the serotonin test","Yes: the cortisol test"],"r":"Tests serve to rule out other causes.","i":"#diagnostico"}]</script></div></section><!--/treino-->
+    <!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>7 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"What sets depression apart from sadness?","o":["How long it lasts and how much it disrupts life","Having a reason to be sad","Crying often"],"r":"It is at least two weeks, nearly every day.","i":"#o-que-e"},{"p":"In teenagers, what can depression look like?","o":["Irritability","Excessive appetite for studying","Wanting to go out more"],"r":"Falling grades and isolation also count.","i":"#grupos"},{"p":"The person got better with treatment. When should they stop?","o":["With the professional, after months of improvement","As soon as they feel well","After a week without symptoms"],"r":"Continuing for at least six months reduces relapse.","i":"#fases"},{"p":"Which phrase helps?","o":["“I’m here. You’re not alone.”","“Others have it worse.”","“Just think positive.”"],"r":"Listening without judging is worth more than having the right phrase.","i":"#como-ajudar"},{"p":"Is there a blood test that confirms depression?","o":["No: the diagnosis is clinical","Yes: the serotonin test","Yes: the cortisol test"],"r":"Tests serve to rule out other causes.","i":"#diagnostico"},{"p":"In behavioral activation, what comes first?","o":["A small step, even without feeling like it","Feeling like it, and then the action","A full list for the whole day"],"r":"Motivation usually comes after the action.","i":"#s-o-ciclo-e-por-onde-quebrar"},{"p":"The PHQ-9 gave 12. What does that mean?","o":["That it is worth booking an assessment","That depression is confirmed","That nothing needs to be done yet"],"r":"The questionnaire points out who needs an assessment, and doesn’t make a diagnosis.","i":"#s-responda-o-phq-9"}]</script></div></section><!--/treino-->
 <section id="glossario" aria-labelledby="t-glossario">
       <h2 id="t-glossario"><span class="n">13</span><span>Glossary</span></h2>
       <dl class="glossary">
@@ -954,6 +1260,12 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
         <li>Dazzi T et al. Does asking about suicide and related behaviours induce suicidal ideation? What is the evidence? <em>Psychological Medicine</em>, 2014.</li>
         <li>CVV, Centro de Valorização da Vida (emotional support line). <a href="https://cvv.org.br">cvv.org.br</a></li>
         <li>Idec. <em>Fim do limite de sessões de fono, fisioterapeuta e psicólogo</em>. <a href="https://idec.org.br/dicas-e-direitos/fim-do-limite-de-sessoes-de-fono-fisioterapeuta-e-psicologo-o-que-fazer-em-caso-de">idec.org.br</a></li>
+        <li>Santos IS et al. Sensibilidade e especificidade do Patient Health Questionnaire-9 (PHQ-9) entre adultos da população geral. <em>Cadernos de Saúde Pública</em>, 2013;29(8):1533-1543.</li>
+        <li>Clegg AJ et al. Exercise for depression. <em>Cochrane Database of Systematic Reviews</em>, 2026. <a href="https://doi.org/10.1002/14651858.CD004366.pub7">doi.org</a></li>
+        <li>Nuij C et al. Safety planning-type interventions for suicide prevention: meta-analysis. <em>British Journal of Psychiatry</em>, 2021;219(2):419-426. <a href="https://doi.org/10.1192/bjp.2021.50">doi.org</a></li>
+        <li>Stanley B, Brown GK. Safety Planning Intervention: a brief intervention to mitigate suicide risk. <em>Cognitive and Behavioral Practice</em>, 2012.</li>
+        <li>Henssler J et al. Incidence of antidepressant discontinuation symptoms: a systematic review and meta-analysis. <em>The Lancet Psychiatry</em>, 2024;11(7):526-535.</li>
+        <li>Kalfas M et al. Incidence and nature of antidepressant discontinuation symptoms: a systematic review and meta-analysis. <em>JAMA Psychiatry</em>, 2025;82(9):896-904.</li>
         <li>Instituto Vita Alere. <em>Mapa da Saúde Mental</em>. <a href="https://mapasaudemental.com.br">mapasaudemental.com.br</a></li>
       </ol>
     </section>
@@ -962,7 +1274,7 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
 </div>
 
 <footer class="footer">
-  <p>This content is informational and does not replace assessment, diagnosis or treatment by a health professional. Reviewed in November 2026.</p>
+  <p>This content is for information and does not replace assessment, diagnosis or treatment by a health professional. Reviewed in December 2026.</p>
   <p>If this subject is personal for you, seeking help is an important step. In Brazil, you can start with the nearest UBS (primary care clinic) or by calling CVV at 188. Elsewhere, call your local emergency number or crisis line.</p>
   <p><a href="#topo">Back to top</a></p>
 </footer>
@@ -992,6 +1304,177 @@ th .sub { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--m
   } catch (err) {
     /* O sumário continua funcionando sem o destaque da seção atual. */
   }
+})();
+</script>
+<script>
+(function(){
+  var T={"op":["Not at all","Several days","More than half the days","Nearly every day"],"q":["Little interest or pleasure in doing things","Feeling down, depressed, or hopeless","Trouble falling or staying asleep, or sleeping too much","Feeling tired or having little energy","Poor appetite or overeating","Feeling bad about yourself, or that you are a failure or have let yourself or your family down","Trouble concentrating on things, such as reading the newspaper or watching television","Moving or speaking so slowly that other people could have noticed. Or the opposite: being so fidgety or restless that you have been moving around a lot more than usual","Thoughts that you would be better off dead, or of hurting yourself in some way"],"pq":"Question {a} of 9","ant":"Previous question","tot":"{a} out of 27: {b} symptoms","fx":[[0,"minimal","Few symptoms over these two weeks. If something still bothers you, it is worth talking to a professional."],[5,"mild","Worth keeping an eye on. Repeat it in two weeks, and see a professional if the symptoms get in the way or don’t pass."],[10,"moderate","From 10 up, book an assessment. A family doctor is a good place to start, and this result helps explain how you are."],[15,"moderately severe","Book an assessment this week. If that is hard to do alone, ask someone to make the call and go with you."],[20,"severe","Get care within the next few days. If you can’t manage to eat, drink water, get up or look after yourself, go to an emergency room today, with someone."]],"nove":"You marked question 9. Whatever the total, it calls for a conversation today. See the numbers above.","guardou":"Saved on this device.","copiou":"Copied.","ncopiou":"Couldn’t copy. Try printing.","phqt":"PHQ-9 on {a}: {b} out of 27, {c} symptoms.","phqi":"Item 9 (thoughts of death or of hurting yourself): {a}.","hist":"Your results","hum":"First result: {a}, on {b}. Repeat it every two weeks or so to see the line.","caiu":"From {a} to {b} since the first one. A drop of 5 points or more usually means a real improvement.","metade":"From {a} to {b}: half the first result or less. This is what is called a response to treatment.","remi":"From {a} to {b}: below 5, the range described as remission. This is the time to keep the treatment going, not to stop.","igual":"From {a} to {b}. Differences of a few points are common. If nothing has changed after 4 weeks of treatment, tell your professional.","subiu":"From {a} to {b}. Rises happen, and going up 5 points or more is a reason to talk to your professional before the next appointment.","ca":"Erase everything saved here? This can’t be undone.","p":[["Open the curtain","Drink a glass of water","Sit on the edge of the bed","Wash my face","Send someone a “hi”"],["Take a shower","Wash three plates","Sit in the sun for 5 minutes","Reply to one message","Listen to an album I used to like"],["Walk for 10 minutes","Call someone","Cook something simple","Book the appointment","Go back for 10 minutes to something I used to like"]],"pesc":"Choose a step or write your own.","pfoi":"Deal. When it’s done, come back and note how you feel. If it doesn’t happen, that’s fine: choose a smaller one.","pfiz":"Done","pnao":"Not today","pdep":"And your mood now?","pmar":"Save","pres":"Mood: {a} before, {b} after","psum":"{a} steps done. In {b}, your mood ended better than it started. Not every step changes your mood right away; the effect adds up.","psum1":"1 step done. Not every step changes your mood right away; the effect adds up.","tp":[["Start",8,26,"You and the professional choose the treatment. Agree on how to get in touch between appointments and what to do if things get worse. Take a PHQ-9 so you have something to compare with."],["Week 1",36,30,"With medication, side effects usually arrive before the improvement: nausea, different sleep, restlessness. In therapy, this is when you tell your story and set goals. If thoughts of death appear or get worse, tell someone the same day; up to age 24, be twice as watchful."],["Week 2",62,50,"The first signs may show, sometimes noticed first by the people around you: sleeping better, eating better, answering people."],["Week 4",90,58,"Time to compare with the start. If nothing has improved, say so. The dose, the medication or the type of therapy often needs to change, and that doesn’t mean nothing will work."],["Week 8",148,92,"The full effect of medication usually shows between 6 and 8 weeks. Half the symptoms is already a response; the goal is to go further, to remission."],["Month 4",182,112,"Many people already feel well and think about stopping. This is when stopping costs the most: what worked needs to continue."],["From month 6 on",222,118,"Continuation lasts at least 6 months after you improve. With the professional, you decide between tapering off slowly and staying on. A good time to write down your own relapse signs."],["After 1 year",332,128,"People who have had several episodes may keep the treatment longer. Those who tapered off keep an eye on the signs in the first few months. If it comes back, treatment works again for many people."]],"pl":["Signs that I’m getting worse","What I can do on my own for a few minutes","People and places that take my mind off it","People I can ask for help","Professionals and services","Making the place where I am safer","What matters to me"],"plt":"My safety plan","plf":"Local emergency number or crisis line. In Brazil: CVV 188 (24 hours) · SAMU 192 · nearest emergency room","plg":"Saved on this device. Carry a copy and leave another with someone you trust.","apagou":"Erased.","ks":["Sadness or emptiness","Loss of interest","Irritability","Anxiety","Tiredness","Insomnia","Sleeping too much","Change in appetite","Pain with no clear cause","Trouble concentrating","Guilt","Wanting to be alone","Thoughts of death"],"kq":["Could it be another illness? Do I need tests?","What are the options, and how do they differ?","How soon should I notice a difference?","Which side effects should I report right away?","What do I do if I get worse before the next appointment?","How long will I be in treatment?","Do I need time off work or school?"],"kt":"For the appointment","kc":["What I’ve been feeling","Since when","What has become hard","Medication and substances","Other illnesses and family","Days of high energy with little sleep","Questions","PHQ-9"],"cn":"Situation {a} of {b}","cseg":"Next situation","cde":"Start again","cfim":"There is no perfect sentence. Being there, listening and coming back tomorrow already does a lot.","cs":[["“I don’t know what’s wrong with me. I can’t even get up.”",[["“Everyone has days like that.”",0,"It is meant to comfort, but the person hears that they are exaggerating and tends not to bring it up again."],["“It must be really hard. Do you want to tell me about it?”",1,"It acknowledges the pain and opens a space. After that, just listen, even through the silences."],["“You need to snap out of it!”",0,"If it were a matter of snapping out of it, it would be over by now. The phrase adds guilt to what already weighs."]]],["She has turned down every invitation for three weeks.",[["Stop inviting her, so as not to bother",0,"People who withdraw often read silence as proof that nobody misses them."],["“If you don’t come today, I’m done with you.”",0,"A threat of being left confirms the fear that depression already brings."],["“No pressure. I’ll drop by tomorrow with a coffee, ten minutes, okay?”",1,"Short, concrete and easy to accept. If the answer is no, try again another day."]]],["“I should see a doctor, but I don’t even know where to start.”",[["“Can I find the clinic’s number and call with you now?”",1,"In depression, deciding and organizing are exactly what is hard. Splitting the task down to one phone call helps more than advice."],["“Yeah, you really should.”",0,"Agreeing doesn’t remove the obstacle. The first step is missing, and that is where you come in."],["“Take my aunt’s medication, it worked wonders.”",0,"Someone else’s medication can do harm. The choice depends on an assessment."]]],["“I’m fine now, I’m stopping the medication today.”",[["“Good, too much medication is bad for you.”",0,"Stopping early raises the risk of relapse, and stopping suddenly can cause dizziness, nausea and irritability."],["“I’m so glad you’re better! Shall we ask the doctor how and when to stop?”",1,"It celebrates the improvement and keeps the plan. Tapering is gradual and agreed with the doctor."],["“If you stop, don’t count on me anymore.”",0,"It shuts the conversation down. The decision is theirs, and they decide better with you around."]]],["“Sometimes I think it would be better if I weren’t here.”",[["“Don’t talk nonsense!”",0,"The person has just trusted you. After that answer, they are unlikely to speak again."],["Change the subject to cheer them up",0,"This is a warning sign. Changing the subject leaves them alone with it."],["“Are you thinking about killing yourself? I want to hear you.”",1,"Asking clearly doesn’t raise the risk and often brings relief. Stay with them, listen and look for help today: a crisis line to talk (188 in Brazil), the emergency number (192 in Brazil) or an emergency room if there is danger."]]]]};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){v.appendChild(cria("h2",x[0]));var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- quarto ---------- */
+  (function(){
+    var q=el("quarto"),cena=q.querySelector(".cena"),P={bem:{"janela":[65.9,28.7],"cama":[41.7,45.4],"violao":[63.7,51.7],"mesa":[79.6,52.5],"tenis":[55.4,76.5]},episodio:{"cama":[41.7,45.4],"celular":[34.1,63.5],"louca":[24.4,50.4],"violao":[63.7,51.7],"mesa":[79.6,52.5]},volta:{"papel":[84.3,38.5],"janela":[65.9,28.7],"planta":[65.5,37.5],"violao":[63.7,51.7],"roupa":[67.9,56.0]}};
+    function vai(m){
+      todos("img",cena).forEach(function(i){i.loading="eager";i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai("episodio");
+  })();
+
+  /* ---------- PHQ-9 ---------- */
+  var REG="depressao-phq";
+  function faixa(t){var r=T.fx[0];T.fx.forEach(function(x){if(t>=x[0]){r=x;}});return r;}
+  (function(){
+    var r=[],at=0,q=el("phq-q");
+    function pergunta(foca){
+      q.textContent="";var g=cria("div"),h=cria("p",T.q[at],"item"),o=cria("div",null,"ops"),i=at;h.id="phq-i";h.tabIndex=-1;g.setAttribute("role","group");g.setAttribute("aria-labelledby","phq-i");
+      q.appendChild(cria("p",f(T.pq,{a:at+1}),"aviso"));g.appendChild(h);
+      T.op.forEach(function(y,v){var b=bt(y,"",function(){r[i]=v;if(i<8){at=i+1;pergunta(true);}else{pergunta();}conta();});b.setAttribute("aria-pressed",r[i]===v);o.appendChild(b);});
+      g.appendChild(o);q.appendChild(g);if(at){q.appendChild(bt(T.ant,"link",function(){at--;pergunta(true);conta();}));}
+      if(foca){h.focus({preventScroll:true});}
+    }
+    function total(){return r.reduce(function(a,b){return a+b;},0);}
+    function conta(){
+      var n=0,i,o=el("phq-r");for(i=0;i<9;i++){if(r[i]===undefined){n++;}}
+      el("phq-sos").hidden=!(r[8]>0);o.textContent="";el("phq-b").hidden=n>0;
+      if(n){return;}
+      var t=total(),x=faixa(t);
+      if(r[8]>0){o.appendChild(cria("p",T.nove,"forte"));}
+      o.appendChild(cria("p",f(T.tot,{a:t,b:x[1]}),"forte"));
+      var b=cria("div",null,"regua"),m=cria("i");b.setAttribute("aria-hidden","true");m.style.left=100*t/27+"%";b.appendChild(m);o.appendChild(b);
+      if(!(r[8]>0)||t>=15){o.appendChild(cria("p",x[2]));}
+    }
+    function hist(){
+      var l=le(REG,[]),h=el("phq-h");h.textContent="";el("phq-apaga").hidden=!l.length;if(!l.length){return;}
+      h.appendChild(cria("h4",T.hist));
+      if(l.length===1){h.appendChild(cria("p",f(T.hum,{a:l[0].t,b:dia(l[0].q)})));return;}
+      var a=l[0],z=l[l.length-1],W=320,H=150,dt=Math.max(1,z.q-a.q),g=svg("svg",{viewBox:"0 0 340 172",role:"img","class":"linha"}),X=function(p){return 28+(W-34)*(p.q-a.q)/dt;},Y=function(t){return 8+(H-12)*(1-t/27);};
+      g.setAttribute("aria-label",T.hist+": "+l.map(function(p){return dia(p.q)+", "+p.t;}).join("; "));
+      [0,5,10,15,20,27].forEach(function(v){g.appendChild(svg("path",{d:"M28 "+Y(v)+"H334","class":v===5||v===10?"gr f":"gr"}));var s=svg("text",{x:22,y:Y(v)+4,"text-anchor":"end"});s.textContent=v;g.appendChild(s);});
+      g.appendChild(svg("path",{d:"M"+l.map(function(p){return X(p).toFixed(1)+" "+Y(p.t).toFixed(1);}).join("L"),"class":"li"}));
+      l.forEach(function(p){g.appendChild(svg("circle",{cx:X(p),cy:Y(p.t),r:5,"class":"pt"}));});
+      [[a,28,"start"],[z,334,"end"]].forEach(function(k){var s=svg("text",{x:k[1],y:168,"text-anchor":k[2]});s.textContent=dia(k[0].q);g.appendChild(s);});
+      h.appendChild(g);
+      var d=z.t-a.t,m=d>=5?T.subiu:a.t>=10&&z.t<5?T.remi:a.t>=10&&z.t<=a.t/2?T.metade:d<=-5?T.caiu:T.igual;h.appendChild(cria("p",f(m,{a:a.t,b:z.t})));
+    }
+    clique("phq-guarda",function(){var l=le(REG,[]),h=Date.now(),u=l[l.length-1];if(u&&new Date(u.q).toDateString()===new Date(h).toDateString()){l.pop();}l.push({q:h,t:total(),i:r[8]});grava(REG,l);hist();var p=cria("p",T.guardou,"aviso");el("phq-r").appendChild(p);});
+    clique("phq-copia",function(){var t=total(),p=cria("p","","aviso");el("phq-r").appendChild(p);copia(f(T.phqt,{a:dia(Date.now()),b:t,c:faixa(t)[1]})+"\n"+T.q.map(function(x,i){return (i+1)+". "+x+": "+T.op[r[i]];}).join("\n"),p);});
+    clique("phq-limpa",function(){r=[];at=0;pergunta();conta();el("phq").scrollIntoView();});
+    clique("phq-apaga",function(){if(confirm(T.ca)){some(REG);hist();}});
+    pergunta();hist();
+  })();
+
+  /* ---------- sinapse e ciclo ---------- */
+  abas(el("sinapse"),"data-v",function(v){el("sinapse").classList.toggle("liga",v==="com");});
+  abas(el("ciclo"),"data-v",function(v){todos(".roda",el("ciclo")).forEach(function(o){o.hidden=o.dataset.v!==v;});});
+
+  /* ---------- um passo do tamanho de hoje ---------- */
+  (function(){
+    var K="depressao-passos",esc="",L=el("p-l");
+    function lista(e){L.textContent="";esc="";T.p[e].forEach(function(x){var b=bt(x,"ficha",function(){esc=x;el("p-t").value="";todos("button",L).forEach(function(z){z.setAttribute("aria-pressed",z===b);});});b.setAttribute("aria-pressed","false");L.appendChild(b);});}
+    function hist(){
+      var l=le(K,[]),u=el("p-h"),fz=l.filter(function(x){return x.d!==undefined;});u.textContent="";el("p-apaga").hidden=!l.length;
+      l.slice(-6).reverse().forEach(function(x){
+        var li=cria("li"),d=cria("div",null,"acao");li.appendChild(cria("strong",x.o));li.appendChild(cria("small",dia(x.q)));
+        if(x.d!==undefined){li.appendChild(cria("span",f(T.pres,{a:x.a,b:x.d})));}
+        else{
+          d.appendChild(bt(T.pfiz,"",function(){
+            d.textContent="";var lb=cria("label",T.pdep+" "),o=cria("output","5"),r=cria("input");r.type="range";r.min=0;r.max=10;r.value=x.a;o.textContent=x.a;r.setAttribute("aria-label",T.pdep);r.addEventListener("input",function(){o.textContent=r.value;});lb.appendChild(o);d.appendChild(lb);d.appendChild(r);
+            d.appendChild(bt(T.pmar,"",function(){x.d=+r.value;muda(x);}));
+          }));
+          d.appendChild(bt(T.pnao,"sec",function(){var z=le(K,[]).filter(function(y){return y.q!==x.q;});grava(K,z);hist();}));li.appendChild(d);
+        }
+        u.appendChild(li);
+      });
+      el("p-s").textContent=!fz.length?"":fz.length===1?T.psum1:f(T.psum,{a:fz.length,b:fz.filter(function(x){return x.d>x.a;}).length});
+    }
+    function muda(x){var z=le(K,[]);z.forEach(function(y){if(y.q===x.q){y.d=x.d;}});grava(K,z);el("p-m").textContent="";hist();}
+    abas(el("passo"),"data-e",lista);lista(0);
+    el("p-t").addEventListener("input",function(){esc="";todos("button",L).forEach(function(z){z.setAttribute("aria-pressed","false");});});
+    el("p-a").addEventListener("input",function(){el("p-ao").textContent=this.value;});
+    clique("p-vai",function(){var o=el("p-t").value.trim()||esc;if(!o){el("p-m").textContent=T.pesc;return;}var l=le(K,[]);l.push({q:Date.now(),o:o,a:+el("p-a").value});grava(K,l.slice(-60));el("p-t").value="";el("p-m").textContent=T.pfoi;hist();});
+    clique("p-apaga",function(){if(confirm(T.ca)){some(K);hist();el("p-m").textContent=T.apagou;}});
+    hist();
+  })();
+
+  /* ---------- semana a semana ---------- */
+  (function(){
+    function vai(){var x=T.tp[+el("t-r").value];el("t-q").textContent=x[0];el("t-x").textContent=x[3];el("t-r").setAttribute("aria-valuetext",x[0]);el("t-p").setAttribute("cx",x[1]);el("t-p").setAttribute("cy",x[2]);}
+    el("t-r").addEventListener("input",vai);vai();
+  })();
+
+  /* ---------- plano de segurança ---------- */
+  (function(){
+    var K="depressao-plano",cs=todos("[data-c]",el("plano")),v=le(K,[]);
+    cs.forEach(function(c,i){c.value=v[i]||"";c.addEventListener("input",function(){grava(K,cs.map(function(x){return x.value;}));el("pl-m").textContent=T.plg;});});
+    function l(){return T.pl.map(function(n,i){var x=cs[i].value.trim();return [(i+1)+". "+n,i===4?T.plf+(x?"\n"+x:""):x];});}
+    clique("pl-imp",function(){imprime(T.plt,l(),true);});
+    clique("pl-cop",function(){copia(emTexto(T.plt,l().filter(function(x){return x[1];})),el("pl-m"));});
+    clique("pl-apaga",function(){if(confirm(T.ca)){some(K);cs.forEach(function(c){c.value="";});el("pl-m").textContent=T.apagou;}});
+  })();
+
+  /* ---------- treino de conversa ---------- */
+  (function(){
+    var n=0;
+    function mostra(){
+      var s=T.cs[n],o=el("c-o");el("c-n").textContent=f(T.cn,{a:n+1,b:T.cs.length});el("c-f").textContent=s[0];el("c-r").textContent="";o.textContent="";
+      s[1].forEach(function(x){var b=bt(x[0],"op",function(){
+        todos("button",o).forEach(function(z){z.classList.remove("bom","ruim");});b.classList.add(x[1]?"bom":"ruim");
+        var r=el("c-r");r.textContent="";r.appendChild(cria("p",x[2]));
+        if(x[1]){var u=n===T.cs.length-1;if(u){r.appendChild(cria("p",T.cfim,"forte"));}r.appendChild(bt(u?T.cde:T.cseg,"",function(){n=u?0:n+1;mostra();el("c-f").focus();}));}
+      });o.appendChild(b);});
+    }
+    el("c-f").tabIndex=-1;mostra();
+  })();
+
+  /* ---------- folha da consulta ---------- */
+  (function(){
+    var K="depressao-consulta",v=le(K,{s:[],q:[],t:[],b:""}),cs=todos("[data-k]",el("cons")),MO=T.ks.length-1;
+    function guarda(){v.t=cs.map(function(c){return c.value;});v.b=el("k-b").selectedIndex;grava(K,v);el("k-sos").hidden=v.s.indexOf(MO)<0;}
+    function fichas(i,l,k){l.forEach(function(x,n){var b=bt(x,"ficha",function(){var p=v[k].indexOf(n);if(p<0){v[k].push(n);}else{v[k].splice(p,1);}b.setAttribute("aria-pressed",p<0);guarda();});b.setAttribute("aria-pressed",v[k].indexOf(n)>=0);el(i).appendChild(b);});}
+    fichas("k-l",T.ks,"s");fichas("k-q",T.kq,"q");cs.forEach(function(c,i){c.value=v.t[i]||"";c.addEventListener("input",guarda);});el("k-b").selectedIndex=v.b||0;el("k-b").addEventListener("change",guarda);el("k-sos").hidden=v.s.indexOf(MO)<0;
+    function l(){
+      var c=function(i){return cs[i].value.trim();},no=function(a){return a.sort(function(x,y){return x-y;});},h=le(REG,[]),u=h[h.length-1],b=el("k-b");
+      return [[T.kc[0],no(v.s).map(function(n){return T.ks[n];}).join(", ")],[T.kc[1],c(0)],[T.kc[2],c(1)],[T.kc[3],c(2)],[T.kc[4],c(3)],[T.kc[5],b.selectedIndex?b.options[b.selectedIndex].text:""],[T.kc[7],u?f(T.phqt,{a:dia(u.q),b:u.t,c:faixa(u.t)[1]})+(u.i>0?"\n"+f(T.phqi,{a:T.op[u.i]}):""):""],[T.kc[6],no(v.q).map(function(n){return "• "+T.kq[n];}).concat(c(4)?["• "+c(4)]:[]).join("\n")]].filter(function(x){return x[1];});
+    }
+    clique("k-imp",function(){imprime(T.kt,l());});
+    clique("k-cop",function(){copia(emTexto(T.kt,l()),el("k-m"));});
+    clique("k-apaga",function(){if(confirm(T.ca)){some(K);v={s:[],q:[],t:[],b:""};cs.forEach(function(c){c.value="";});el("k-b").selectedIndex=0;todos(".ficha",el("cons")).forEach(function(b){b.setAttribute("aria-pressed","false");});el("k-sos").hidden=true;el("k-m").textContent=T.apagou;}});
+  })();
 })();
 </script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/calma/" style="--c:#a9cdeb;--t:#16202e;--f:#1d4ed8"><b style="font-family:l-brig7">Calm and serenity</b><span>What to do when emotions rise and how to train patience.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="b" cx="70" cy="26" r="14"/><path class="c" d="M4 56C14 44 24 44 34 56S54 68 64 56S84 44 96 56" stroke-width="6"/><path class="c" d="M4 74C14 66 24 66 34 74S54 82 64 74S84 66 96 74" stroke-width="6" opacity=".70"/><path class="c" d="M4 90C14 86 24 86 34 90S54 94 64 90S84 86 96 90" stroke-width="6" opacity=".45"/></svg></a><a class="l" href="/en/biblioteca/sono/" style="--c:#1d2a5e;--t:#f7f3df;--f:#f2d16b"><b style="font-family:l-brig7">Sleeping well</b><span>Light, caffeine, bedroom, routine and the method used against insomnia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M58 8A43 43 0 1 0 93 64A34 34 0 0 1 58 8z"/><path d="M76 13L78 22L87 24L78 26L76 35L74 26L65 24L74 22z"/><path d="M92 36L93.1 40.9L98 42L93.1 43.1L92 48L90.9 43.1L86 42L90.9 40.9z"/><path d="M63 39L64.1 43.9L69 45L64.1 46.1L63 51L61.9 46.1L57 45L61.9 43.9z"/></svg></a><a class="l" href="/en/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">A mind in shape</b><span>Four weeks of simple habits for sleep, focus, memory and patience.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><p><a href="/en/biblioteca/#mente">Mind and emotions</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=f1cb06dd"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
