@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible';font-style:italic;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/atkinson-hyperlegible-latin-400-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Newsreader';font-style:normal;font-weight:600;font-display:swap;src:url(/biblioteca/fontes/newsreader-latin-opsz-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
 <title>A guide to Alzheimer’s disease</title>
-<meta name="description" content="Reference documentation on Alzheimer’s disease: what it is, warning signs, stages, diagnosis, treatment, care and rights in Brazil.">
+<meta name="description" content="Documentação de referência sobre a doença de Alzheimer: o que é, sinais de alerta, estágios, diagnóstico, tratamento, cuidados e direitos no Brasil.">
 <style>
 :root {
   /* Plano: documentação de referência para famílias, cuidadores e estudantes.
@@ -288,6 +288,99 @@ tbody th { font-weight: 700; }
   .stat, .risk, .callout, .stage, .flow-step, .ruled > li, .steps > li { break-inside: avoid; }
   a { color: inherit; }
 }
+
+/* Partes para usar: desenhos, questionário, planos */
+:root { --quente: #b4482f; --paper: var(--surface); --tint: var(--accent-soft); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --quente: #ef9a7d; } }
+:root[data-theme="dark"] { --quente: #ef9a7d; }
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+main h4 { max-width: 68ch; margin: 1.5rem 0 0.5rem; font-size: 1.0625rem; line-height: 1.3; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #3a2170; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #3a2170, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #3a2170; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+.passos { list-style: none; margin: 0; padding: 0; }
+.passos li { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--line); }
+.passos li > * { display: block; } .passos small { color: var(--muted); }
+.passos .acao { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.4rem; } .passos .acao label { flex: 1 1 100%; margin: 0; }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+.opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+.tres { margin-bottom: 1rem; } .tres p { margin-bottom: 0.35rem; font-weight: 700; line-height: 1.35; } .tres .abas { margin: 0; } .tres .abas button { font-size: 0.875rem; }
+.uso li { max-width: none; }
+/* Resultado do remédio */
+#escala svg { display: block; width: 100%; max-width: 34rem; height: auto; margin: 0 auto; }
+#escala path { fill: none; stroke-width: 14; } #escala .tr { stroke: var(--accent-soft); } #escala .base { stroke: var(--muted); } #escala .sem { stroke: var(--quente); } #escala .com { stroke: var(--accent); }
+#escala text { font: 13px var(--font-body); fill: var(--ink); } #escala .g2, #escala.dois .g1 { display: none; } #escala.dois .g2 { display: block; }
+/* Dividir o cuidado */
+.tarefa { display: grid; grid-template-columns: minmax(0, 1fr) 5rem; gap: 0 0.6rem; padding: 0.7rem 0; border-top: 1px solid var(--line); } .tarefa strong { grid-column: 1 / -1; }
+.uso .tarefa input { display: block; width: 100%; margin-top: 0.3rem; min-height: 46px; padding: 0.4rem 0.5rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body); text-align: right; }
+@media (min-width: 640px) { .tarefa { grid-template-columns: minmax(0, 1fr) 13rem 5rem; align-items: center; } .tarefa strong { grid-column: auto; } }
+#v-g:not(:empty) { margin-top: 1rem; } .hb { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; margin-bottom: 0.4rem; } .hb > span:first-child { overflow-wrap: anywhere; }
+.ht { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .ht i { display: block; height: 100%; background: var(--accent); }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao.cartao { width: 90mm; padding: 5mm; border: 1.5px solid #000; border-radius: 3mm; } #impressao.cartao h1 { font-size: 15pt; } #impressao.cartao h1 + p { display: none; } #impressao.cartao h2 { margin: 5pt 0 0; font-size: 8pt; } #impressao.cartao p { font-size: 11pt; } #impressao.cartao p:last-child { margin-top: 6pt; font-size: 9pt; }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+@media (max-width: 480px) { #casa .pino { width: 1.4rem; height: 1.4rem; margin: -0.7rem; font-size: 0.8125rem; } }
 </style>
 <!--cabeca--><meta name="robots" content="noindex"><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/alzheimer/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/alzheimer/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/alzheimer/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/alzheimer/"><meta property="og:title" content="Living with Alzheimer&#x27;s"><meta property="og:description" content="Stages, diagnosis, treatment, care and family rights."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/en/alzheimer.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="/biblioteca/icone-192.png?v=2"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-arc8;src:url(/biblioteca/fontes/titulos/l-arc8.woff2);font-display:swap}@font-face{font-family:l-lit6;src:url(/biblioteca/fontes/titulos/l-lit6.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(/biblioteca/fontes/titulos/l-lit7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}@media(min-width:760px){#sumario{top:49px!important;max-height:calc(100vh - 49px)!important;overflow-y:auto}}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
 </head>
@@ -297,7 +390,7 @@ tbody th { font-weight: 700; }
 <div class="wrap">
 
 <header class="masthead">
-  <p class="eyebrow"><strong>Reference documentation</strong><span>Updated November 22, 2026</span></p>
+  <p class="eyebrow"><strong>Reference documentation</strong><span>Updated on December 28, 2026</span></p>
   <h1>Alzheimer’s disease</h1>
   <p class="lede">What it is, how it starts and progresses, how it is diagnosed and treated, how to provide day-to-day care and what rights exist in Brazil.</p>
   <p class="disclaimer">Informational content, gathered from the official and scientific sources listed at the end. It does not replace an assessment by a health professional.</p>
@@ -328,7 +421,7 @@ tbody th { font-weight: 700; }
 
 <main id="conteudo">
 
-<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Alzheimer’s is the most common cause of dementia,</strong> not a normal part of aging.</span></li><li><span><strong>The worrying kind of forgetfulness disrupts the routine,</strong> is new and frequent, and gets worse.</span></li><li><span><strong>Early diagnosis helps:</strong> it makes it possible to treat what is reversible and to plan with the person.</span></li><li><span><strong>SUS, Brazil’s free public health system, has medicines</strong> that relieve symptoms, and non-drug care is worthwhile at every stage.</span></li><li><span><strong>Caregivers need care too.</strong> Sharing the task is part of the treatment.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#sinais"><b>I’m worried about someone</b>Signs that deserve an appointment</a></li><li><a href="#diagnostico"><b>How it is confirmed</b>Tests and steps</a></li><li><a href="#estagios"><b>What lies ahead</b>The stages of the disease</a></li><li><a href="#cuidados"><b>I need help day to day</b>Communication and routine</a></li><li><a href="#direitos"><b>What the rights are</b>Benefits and services</a></li><li><a href="#pesquisa"><b>What’s new</b>Blood tests and medicines</a></li></ul></div></section><!--/abre-->
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Alzheimer’s is the most common cause of dementia,</strong> not a normal part of aging.</span></li><li><span><strong>The worrying kind of forgetfulness disrupts the routine,</strong> is new and frequent, and gets worse.</span></li><li><span><strong>Early diagnosis helps:</strong> it makes it possible to treat what is reversible and to plan with the person.</span></li><li><span><strong>SUS, Brazil’s free public health system, has medicines</strong> that relieve symptoms, and non-drug care is worthwhile at every stage.</span></li><li><span><strong>Caregivers need care too.</strong> Sharing the task is part of the treatment.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#s-anote-o-que-mudou"><b>I’m worried about someone</b>A sheet to take to the appointment</a></li><li><a href="#diagnostico"><b>How it is confirmed</b>Tests and steps</a></li><li><a href="#estagios"><b>What lies ahead</b>The stages of the disease</a></li><li><a href="#s-treine-as-situacoes-mais-dificeis"><b>They repeat, refuse or get agitated</b>What to say and what to look for</a></li><li><a href="#s-a-casa-antes-e-depois"><b>I want a safer home</b>What to change in each room</a></li><li><a href="#s-divida-o-cuidado"><b>I’m caring alone</b>Sharing out the tasks</a></li><li><a href="#direitos"><b>What the rights are</b>Benefits and services</a></li><li><a href="#pesquisa"><b>What’s new</b>Blood tests and medicines</a></li></ul></div></section><!--/abre-->
 <section id="o-que-e" aria-labelledby="t01">
   <p class="sec-num">01</p>
   <h2 id="t01">What Alzheimer’s disease is</h2>
@@ -371,7 +464,34 @@ tbody th { font-weight: 700; }
   </ul>
   <p>Along with this come inflammation, with the brain’s defense cells (the microglia) on constant alert, loss of connections between neurons, a drop in acetylcholine, a chemical messenger important for memory, and, over time, a reduction in brain volume (atrophy).</p>
   <p>The damage usually starts in the hippocampus and the entorhinal cortex, regions that form new memories. That is why the first symptom is generally forgetting recent events. Later it reaches areas for language, spatial orientation, planning and behavior.</p>
-  <figure class="flow">
+  <h3 id="s-veja-o-cerebro-mudar">Watch the brain change</h3>
+<p>This is a slice seen from the front, from ear to ear. Switch the stage and compare the same three places.</p>
+<figure class="cenario" id="cerebro3d">
+<div class="abas" role="group" aria-label="Stage of the disease"><button type="button" aria-pressed="true" data-m="saudavel">Healthy</button><button type="button" aria-pressed="false" data-m="leve">Mild dementia</button><button type="button" aria-pressed="false" data-m="grave">Severe dementia</button></div>
+<div class="cena" style="aspect-ratio:1100/990">
+<img data-m="saudavel" class="on" src="/biblioteca/alzheimer/fig/cerebro-saudavel.webp" width="1100" height="990" loading="lazy" alt="Slice of a healthy brain: full, closely packed folds, narrow inner spaces and well-formed purple hippocampi.">
+<img data-m="leve" src="/biblioteca/alzheimer/fig/cerebro-leve.webp" width="1100" height="990" loading="lazy" alt="Slice in mild dementia: grooves slightly wider, inner spaces larger and hippocampi smaller.">
+<img data-m="grave" src="/biblioteca/alzheimer/fig/cerebro-grave.webp" width="1100" height="990" loading="lazy" alt="Slice in severe dementia: thin folds set far apart, wide-open inner spaces and shrunken hippocampi.">
+</div>
+<ol class="achados" data-m="saudavel">
+<li data-p="hipocampo"><strong>Hippocampus.</strong> In purple, one on each side. It is the gateway for new memories.</li>
+<li data-p="cortex"><strong>Cortex.</strong> The pinkish layer, where language, attention and planning happen. The folds almost touch.</li>
+<li data-p="ventriculo"><strong>Ventricles.</strong> Spaces filled with fluid, narrow at this stage.</li>
+</ol>
+<ol class="achados" data-m="leve" hidden>
+<li data-p="hipocampo"><strong>Smaller hippocampus.</strong> Today’s events aren’t stored, while old memories still come back in detail.</li>
+<li data-p="cortex"><strong>Wider grooves.</strong> The layer gets thinner. Finding words and organizing bills becomes harder.</li>
+<li data-p="ventriculo"><strong>Larger ventricles.</strong> Fluid fills the place of the tissue that was lost.</li>
+</ol>
+<ol class="achados" data-m="grave" hidden>
+<li data-p="hipocampo"><strong>Very small hippocampus.</strong> Almost nothing new sticks. The emotion of a good moment lasts longer than the memory of it.</li>
+<li data-p="cortex"><strong>Thin folds, far apart.</strong> The loss now reaches speech, movement and swallowing.</li>
+<li data-p="ventriculo"><strong>Wide-open ventricles.</strong> One of the signs that CT and MRI scans show.</li>
+</ol>
+<figcaption>3D model made for this book, with the changes exaggerated so they can be seen. Size varies from person to person, and the image alone doesn’t settle the diagnosis.</figcaption>
+</figure>
+
+<figure class="flow">
     <div class="flow-step"><span class="tag" aria-hidden="true">A</span><p><strong>Amyloid</strong> builds up in plaques.</p></div>
     <div class="flow-step"><span class="tag" aria-hidden="true">T</span><p><strong>Tau</strong> forms tangles and spreads through the brain.</p></div>
     <div class="flow-step"><span class="tag" aria-hidden="true">N</span><p><strong>Neurons</strong> are lost, the brain atrophies and symptoms appear.</p></div>
@@ -443,7 +563,11 @@ tbody th { font-weight: 700; }
     <li><strong>Keep your mind and social life active.</strong> Studying, reading, learning new things and spending time with other people strengthen cognitive reserve.</li>
     <li><strong>Keep a healthy weight</strong> and, when possible, reduce exposure to air pollution, which the WHO added to its recommendations in 2026.</li>
   </ul>
-  <div class="callout">
+  <h3 id="s-escolha-por-onde-comecar">Choose where to start</h3>
+<p>Tap what applies to you. A first step appears for each one. Changing one or two at a time usually lasts longer than changing everything.</p>
+<div class="uso" id="pas"><div class="fichas" id="r-l"></div><ul class="passos" id="r-p"></ul><p class="aviso" id="r-m" aria-live="polite"></p><div class="bts" id="r-b" hidden><button type="button" id="r-imp">Print</button><button type="button" class="sec" id="r-cop">Copy</button></div></div>
+
+<div class="callout">
     <p class="label">Combined programs</p>
     <p>The US POINTER study, published in 2025 with more than 2,000 older adults at risk, showed that a structured program of exercise, diet, mental stimulation and health monitoring improved cognition more than a self-guided version of the same program. The WHO guidelines also highlight interventions that combine several fronts.</p>
   </div>
@@ -474,6 +598,21 @@ tbody th { font-weight: 700; }
     <p class="label">Sudden worsening is an emergency</p>
     <p>Confusion that appears within hours or a few days, drowsiness or sudden agitation are not part of the normal course of Alzheimer’s. It may be <em>delirium</em>, caused by a urinary or lung infection, dehydration, pain or the effect of a medicine. Get medical care the same day.</p>
   </div>
+
+<h3 id="s-anote-o-que-mudou">Write down what has changed</h3>
+<p>Think about the person today and what they were like a few years ago. What matters is the change, not whether they have always been forgetful.</p>
+<div class="uso" id="mud">
+<div id="m-l"></div>
+<label>Examples, with an approximate date<small>E.g.: got lost in August on the way back from the bakery</small><textarea rows="3" data-k="0"></textarea></label>
+<label>What they used to do alone and no longer do<textarea rows="2" data-k="1"></textarea></label>
+<label>Current medication, including for sleep and allergies<textarea rows="2" data-k="2"></textarea></label>
+<label>How it started<select id="m-c"><option value="">Choose</option><option>Gradually, over months or years</option><option>Suddenly, within hours or a few days</option></select></label>
+<div class="callout warn" id="m-u" hidden><p class="label">Get medical care today</p><p>Confusion that starts suddenly usually has another cause, such as infection, dehydration, a medication effect or a stroke, and many of these can be treated. Go to an emergency room. If there is weakness on one side of the body, a drooping face or slurred speech, call your local emergency number (<a href="tel:192">192</a> in Brazil).</p></div>
+<p class="aviso" id="m-r" aria-live="polite"></p>
+<div class="bts"><button type="button" id="m-imp">Print for the appointment</button><button type="button" class="sec" id="m-cop">Copy</button></div>
+<p class="aviso" id="m-m" aria-live="polite">This is not a test and gives no diagnosis. Saved only on this device.</p>
+<button type="button" class="link" id="m-apaga">Erase the notes</button>
+</div>
 </section>
 
 <section id="estagios" aria-labelledby="t07">
@@ -570,7 +709,20 @@ tbody th { font-weight: 700; }
     <p>The main adverse effect is ARIA, short for amyloid-related imaging abnormalities: swelling or small bleeds in the brain. Most of the time it causes no symptoms and appears only on MRI, but it can cause headache, confusion and changes in vision and, rarely, be serious.</p>
     <p>That is why treatment requires MRI scans before and during use, APOE genetic testing and follow-up by an experienced team. The risk of ARIA is higher in people with APOE ε4. People who take anticoagulants or have cerebral amyloid angiopathy need special assessment, and Anvisa does not recommend donanemab in these cases.</p>
   </div>
-  <p>These medicines suit a portion of patients: those in the early stage who meet the criteria. The decision should be made with the specialist, weighing the modest benefit, the risks, the cost and the routine of infusions and tests.</p>
+  <h3 id="s-o-que-quer-dizer-27-mais-lenta">What “27% slower” means</h3>
+<figure class="uso" id="escala">
+<div class="abas" role="group" aria-label="How the result is shown"><button type="button" aria-pressed="true" data-v="um">Just the difference</button><button type="button" aria-pressed="false" data-v="dois">On the full scale</button></div>
+<svg class="g1" viewBox="0 0 340 112" role="img" aria-label="Worsening over 18 months: 1.66 points without the medication and 1.21 with it."><path class="tr" d="M20 34H320M20 86H320"/><path class="sem" d="M20 34H320"/><path class="com" d="M20 86H238.7"/><text x="20" y="18">Without the medication: 1.66 points</text><text x="20" y="70">With the medication: 1.21 points</text></svg><svg class="g2" viewBox="0 0 340 132" role="img" aria-label="The same difference on the full scale, from 0 to 18: from 3.2 to 4.9 without the medication and to 4.4 with it."><text x="20" y="18">Without the medication: from 3.2 to 4.9</text><path class="tr" d="M20 34H320"/><path class="base" d="M20 34H73.3"/><path class="sem" d="M73.3 34H101.0"/><text x="20" y="70">With the medication: from 3.2 to 4.4</text><path class="tr" d="M20 86H320"/><path class="base" d="M20 86H73.3"/><path class="com" d="M73.3 86H93.5"/><text x="16" y="116">0, no symptoms</text><text x="324" y="116" text-anchor="end">18, most severe</text></svg>
+<figcaption>Result of lecanemab in the Clarity AD study, over 18 months, on the CDR-SB scale, which measures memory and independence. Both charts show the same numbers: the difference was 0.45 points on an 18-point scale.</figcaption>
+</figure>
+<p>In the same study, brain swelling (ARIA-E) showed up on the scans of about 13 in every 100 people on the medication and 2 in every 100 without it.</p>
+<div class="callout">
+<p class="label">Experts disagree</p>
+<p>In April 2026, a Cochrane review pooled 17 studies with 20,342 people and concluded that the effect of this group of medications on memory and severity is too small to make a difference in daily life, with more swelling and small bleeds in the brain. Several researchers criticized the calculation, because it combines seven medications, and most of the studies are of products that failed or were withdrawn. In their view, lecanemab and donanemab need to be assessed separately.</p>
+<p>At the appointment, it is worth asking: how much more independent time could this mean in our case? What are the risks with my type of APOE? Who follows up on the MRI scans?</p>
+</div>
+
+<p>These medicines suit a portion of patients: those in the early stage who meet the criteria. The decision should be made with the specialist, weighing the modest benefit, the risks, the cost and the routine of infusions and tests.</p>
   <p class="note">Health insurance in Brazil: coverage has been debated case by case. Ask for authorization in writing, with a detailed medical report. If it is denied, contact ANS (the health insurance regulator) or seek legal advice.</p>
 
   <h3 id="s-sintomas-de-comportamento-e-humor">Behavior and mood symptoms</h3>
@@ -603,7 +755,28 @@ tbody th { font-weight: 700; }
     <li>Give time for the answer and don’t talk about the person as if they weren’t there.</li>
     <li>Gestures, touch and facial expression keep communicating when words fail.</li>
   </ul>
-  <h3 id="s-rotina-e-ambiente">Routine and environment</h3>
+  <h3 id="s-treine-as-situacoes-mais-dificeis">Practice the hardest situations</h3>
+<p>Six common scenes. Choose what you would do and see what usually happens.</p>
+<div class="uso" id="conv"><p class="aviso" id="c-n"></p><p class="fala" id="c-f"></p><div class="opcoes" id="c-o"></div><div id="c-r" aria-live="polite"></div></div>
+
+<h3 id="s-descubra-o-que-esta-por-tras">Find out what is behind it</h3>
+<p>Agitation, refusal and shouting are often a way of saying that something is wrong. A method used by dementia care teams, called DICE, follows four steps: describe, investigate, create a plan and evaluate whether it worked. This sheet follows the same order.</p>
+<div class="uso" id="det">
+<p class="pergunta" id="d-a">1. What happened?</p><div class="fichas" id="d-o" role="group" aria-labelledby="d-a"></div>
+<label>Did it start suddenly, in the last few hours or days?<select id="d-s"><option value="">Choose</option><option>No, it was already happening</option><option>Yes, it is new and very different from usual</option></select></label>
+<div class="callout warn" id="d-u" hidden><p class="label">Get medical care today</p><p>A sudden change can be <em>delirium</em>, caused by infection, pain, dehydration or medication. It needs to be assessed the same day.</p></div>
+<label>Where, at what time and who was nearby<textarea rows="2" id="d-q"></textarea></label>
+<p class="pergunta" id="d-b">2. What could be behind it? Check them one by one</p><div class="fichas" id="d-c" role="group" aria-labelledby="d-b"></div><ul class="passos" id="d-t"></ul>
+<label>3. What I’m going to try<textarea rows="2" id="d-p"></textarea></label>
+<div class="bts"><button type="button" id="d-g">Save to the log</button></div>
+<p class="aviso" id="d-m" aria-live="polite"></p>
+<ul class="passos" id="d-h"></ul>
+<p class="aviso" id="d-r"></p>
+<div class="bts" id="d-bb" hidden><button type="button" class="sec" id="d-imp">Print the log</button><button type="button" class="sec" id="d-cop">Copy</button></div>
+<button type="button" class="link" id="d-apaga" hidden>Erase the log</button>
+</div>
+
+<h3 id="s-rotina-e-ambiente">Routine and environment</h3>
   <ul>
     <li>Keep regular times for meals, bathing, activities and sleep.</li>
     <li>Keep a clock and calendar in sight and the house well lit, including at night.</li>
@@ -621,7 +794,52 @@ tbody th { font-weight: 700; }
     <li>Talk to the doctor about when to stop driving.</li>
     <li>Watch out for scams by phone, online and in purchases.</li>
   </ul>
-  <h3 id="s-alimentacao-e-saude-geral">Food and general health</h3>
+  <h3 id="s-a-casa-antes-e-depois">The home, before and after</h3>
+<p>The same home, with what usually causes accidents and with simple adaptations. Almost none of them needs building work.</p>
+<figure class="cenario" id="casa">
+<div class="abas" role="group" aria-label="Home before or after the adaptations"><button type="button" aria-pressed="true" data-m="comum">How it usually is</button><button type="button" aria-pressed="false" data-m="segura">Safer</button></div>
+<div class="cena" style="aspect-ratio:1600/992">
+<img data-m="comum" class="on" src="/biblioteca/alzheimer/fig/casa-comum.webp" width="1600" height="992" loading="lazy" alt="Miniature home with bathroom, bedroom and kitchen: folded rugs, a cord across the floor, boxes in the way, wet floor, a pan on the flame, knives and cleaning products on the counter.">
+<img data-m="segura" src="/biblioteca/alzheimer/fig/casa-segura.webp" width="1600" height="992" loading="lazy" alt="The same home adapted: clear floor, night lights, grab bars, a shower stool, a large clock and calendar, signs on the doors, cabinets with locks and a pill organizer.">
+</div>
+<ol class="achados" data-m="comum">
+<li data-p="tapete"><strong>Loose rug.</strong> The folded corner catches the foot.</li>
+<li data-p="fio"><strong>Cord in the way.</strong> At night, in low light, no one sees it.</li>
+<li data-p="caixas"><strong>Boxes in the hallway.</strong> They narrow the path of someone who already walks less steadily.</li>
+<li data-p="banho"><strong>Slippery bathroom.</strong> Wet floor, with nothing to hold when getting into the shower or up from the toilet.</li>
+<li data-p="remedios"><strong>Loose pills.</strong> It is easy to repeat a dose or forget it.</li>
+<li data-p="fogao"><strong>Pan on the stove.</strong> It can be left on by mistake, with the handle sticking out.</li>
+<li data-p="produtos"><strong>Cleaning products and knives within reach.</strong> A colorful bottle can look like a drink.</li>
+</ol>
+<ol class="achados" data-m="segura" hidden>
+<li data-p="luzes"><strong>Lights along the baseboard.</strong> They show the way to the bathroom at night.</li>
+<li data-p="banho"><strong>Bars, stool and non-slip mat.</strong> They give support for getting in, sitting and standing up.</li>
+<li data-p="vaso"><strong>Seat in another color.</strong> The contrast helps to find the toilet and sit in the right place.</li>
+<li data-p="placa"><strong>Picture on the door.</strong> A drawing says what is there when words no longer help. Place it at eye level.</li>
+<li data-p="relogio"><strong>Large clock and calendar.</strong> They answer “what time is it?” and “what day is it?” without having to ask.</li>
+<li data-p="remedios"><strong>Weekly pill box.</strong> One compartment per day, with someone checking.</li>
+<li data-p="trava"><strong>Locks on the cabinets and the gas.</strong> Knives and cleaning products stay locked away.</li>
+<li data-p="agua"><strong>Water in sight.</strong> Thirst fades, and seeing the glass is a reminder to drink.</li>
+</ol>
+<figcaption>Change one thing at a time. Moving everything around in a single day can confuse more than it helps.</figcaption>
+</figure>
+
+<h3 id="s-cartao-e-folha-sobre-a-pessoa">A card for going out and an “about me” sheet</h3>
+<p>The card goes in a wallet or pocket. The sheet stays with whoever helps with care, so that bathing, food and conversation follow the person’s own way even when the caregiver changes.</p>
+<div class="uso" id="sob">
+<label>What they like to be called<input type="text" data-s="0" maxlength="60" autocomplete="off"></label>
+<label>Who to contact, with phone number<textarea rows="2" data-s="1"></textarea></label>
+<label>Allergies and important conditions<textarea rows="2" data-s="2"></textarea></label>
+<label>What they did in life and are proud of<small>Work, family, places</small><textarea rows="2" data-s="3"></textarea></label>
+<label>What calms them<small>Songs, objects, topics, a way of touching the arm</small><textarea rows="2" data-s="4"></textarea></label>
+<label>What upsets or frightens them<textarea rows="2" data-s="5"></textarea></label>
+<label>Bathing, sleep and food<small>Times and habits: warm water, light on, coffee with milk</small><textarea rows="2" data-s="6"></textarea></label>
+<div class="bts"><button type="button" id="s-car">Print the card</button><button type="button" id="s-fol">Print the sheet</button><button type="button" class="sec" id="s-cop">Copy</button></div>
+<p class="aviso" id="s-m" aria-live="polite">Saved only on this device. The card shows only the name, the contact, the allergies and a request for help.</p>
+<button type="button" class="link" id="s-apaga">Erase everything</button>
+</div>
+
+<h3 id="s-alimentacao-e-saude-geral">Food and general health</h3>
   <ul>
     <li>Offer water often, because the sense of thirst decreases.</li>
     <li>Coughing or choking while eating calls for an assessment by a speech-language pathologist.</li>
@@ -640,7 +858,18 @@ tbody th { font-weight: 700; }
     <li>Support groups, such as those of ABRAz (the Brazilian Alzheimer’s Association), help people exchange experiences and learn techniques.</li>
     <li>Constant tiredness, irritability, insomnia, sadness and isolation are signs of overload. Seek professional help for yourself too.</li>
   </ul>
-  <h3 id="s-fase-avancada">Advanced stage</h3>
+  <h3 id="s-divida-o-cuidado">Share the care</h3>
+<p>Write down who can help, even from afar, and say who does what. The hours are per week and can be changed.</p>
+<div class="uso" id="div">
+<label>Who takes part, separated by commas<input type="text" id="v-n" autocomplete="off" placeholder="Ana, Ben, neighbor Lucy"></label>
+<div id="v-t"></div>
+<div id="v-g" aria-live="polite"></div>
+<div class="bts"><button type="button" id="v-imp">Print</button><button type="button" class="sec" id="v-cop">Copy</button></div>
+<p class="aviso" id="v-m" aria-live="polite">Saved only on this device.</p>
+<button type="button" class="link" id="v-apaga">Erase the sharing plan</button>
+</div>
+
+<h3 id="s-fase-avancada">Advanced stage</h3>
   <ul>
     <li>Palliative care prioritizes comfort and dignity, with pain control, changes of position to prevent sores, mouth hygiene and safe eating.</li>
     <li>Decisions about hospital stays, feeding tubes and other procedures should take the person’s values into account and be discussed with the health team.</li>
@@ -673,7 +902,7 @@ tbody th { font-weight: 700; }
     <li><h3 id="s-beneficio-de-prestacao-continuada-bpc">Continuous Cash Benefit (BPC)</h3><p>People aged 65 or over or with a disability, from low-income families, can receive one minimum wage a month without having contributed to INSS. They must be enrolled in Cadastro Único, the federal registry of low-income families.</p></li>
     <li><h3 id="s-curatela-e-tomada-de-decisao-apoiada">Guardianship and supported decision-making</h3><p>When the person can no longer look after property and contracts, the family can ask a court for guardianship. Since the Statute of Persons with Disabilities (Law 13.146/2015), it covers only property and business matters. In the early stage there is supported decision-making, in which the person chooses trusted supporters. Those who cannot afford a lawyer can go to the Public Defender’s Office.</p></li>
     <li><h3 id="s-protecao-contra-violencia-e-golpes">Protection against violence and scams</h3><p>Violence, abandonment, neglect or financial exploitation of older people can be reported in Brazil by calling 100, free of charge. The Statute of the Older Person (Law 10.741/2003) guarantees priority in service and other rights.</p></li>
-    <li><h3 id="s-associacoes-de-apoio">Support associations</h3><p>The Brazilian Alzheimer’s Association (ABRAz), founded in 1991, brings together relatives, caregivers and professionals and runs support groups in several states. It is part of the Brazilian Federation of Alzheimer’s Associations (Febraz), alongside APAZ, Instituto Alzheimer Brasil and Instituto Não Me Esqueças.</p></li>
+    <li><h3 id="s-associacoes-de-apoio">Support associations</h3><p>The Brazilian Alzheimer’s Association (ABRAz), founded in 1991, brings together relatives, caregivers and professionals and runs support groups in several states. It is part of the Brazilian Federation of Alzheimer’s Associations (Febraz), alongside APAZ, Instituto Alzheimer Brasil and Instituto Não Me Esqueças. Febraz’s Mapa do Cuidado (care map) already lists 46 free initiatives across Brazil, most of them with listening groups and emotional support. In Londrina, in the state of Paraná, for example, people living with dementia go on stage to sing.</p></li>
   </ul>
   <div class="callout">
     <p class="label">Documents that help</p>
@@ -712,7 +941,7 @@ tbody th { font-weight: 700; }
   </ul>
 </section>
 
-<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which two changes define the disease?","o":["Beta-amyloid plaques and tau tangles","Lack of blood and inflammation","Loss of calcium and iron"],"r":"The plaques sit between the neurons; the tangles, inside them.","i":"#cerebro"},{"p":"What is the strongest risk factor?","o":["Age","Sugar","Stress"],"r":"But close to 45% of cases are linked to factors that can be changed.","i":"#risco"},{"p":"Is there a single test that confirms it?","o":["No: it takes the interview, cognitive tests and exams together","Yes: the CT scan","Yes: the genetic test"],"r":"Tests also serve to rule out reversible causes.","i":"#diagnostico"},{"p":"What do the medicines available in SUS do?","o":["Relieve symptoms for a time","Cure if used early","Prevent the disease from starting"],"r":"Others slow the disease, only in the early stage.","i":"#tratamento"},{"p":"How should you ask a question of someone who has the disease?","o":["“Would you like coffee?”","“What would you like to drink: coffee, tea, juice or milk?”","“Don’t you remember you already had coffee?”"],"r":"Yes-or-no questions avoid frustration.","i":"#cuidados"},{"p":"Does having the APOE ε4 gene mean a person will have Alzheimer’s?","o":["No: it raises the risk without determining it","Yes: the disease is certain","No: the gene is unrelated"],"r":"Most cases combine genes, age and lifestyle.","i":"#causas"}]</script></div></section><!--/treino-->
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>8 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Which two changes define the disease?","o":["Beta-amyloid plaques and tau tangles","Lack of blood and inflammation","Loss of calcium and iron"],"r":"The plaques sit between the neurons; the tangles, inside them.","i":"#cerebro"},{"p":"What is the strongest risk factor?","o":["Age","Sugar","Stress"],"r":"But close to 45% of cases are linked to factors that can be changed.","i":"#risco"},{"p":"Is there a single test that confirms it?","o":["No: it takes the interview, cognitive tests and exams together","Yes: the CT scan","Yes: the genetic test"],"r":"Tests also serve to rule out reversible causes.","i":"#diagnostico"},{"p":"What do the medicines available in SUS do?","o":["Relieve symptoms for a time","Cure if used early","Prevent the disease from starting"],"r":"Others slow the disease, only in the early stage.","i":"#tratamento"},{"p":"How should you ask a question of someone who has the disease?","o":["“Would you like coffee?”","“What would you like to drink: coffee, tea, juice or milk?”","“Don’t you remember you already had coffee?”"],"r":"Yes-or-no questions avoid frustration.","i":"#cuidados"},{"p":"Does having the APOE ε4 gene mean a person will have Alzheimer’s?","o":["No: it raises the risk without determining it","Yes: the disease is certain","No: the gene is unrelated"],"r":"Most cases combine genes, age and lifestyle.","i":"#causas"},{"p":"She says “I want to go home” while at home. What usually helps?","o":["Ask what that home is like and offer something familiar","Explain that she is already home","Lock the door and wait for it to pass"],"r":"“Home” often means safety.","i":"#s-treine-as-situacoes-mais-dificeis"},{"p":"What does confusion that started today call for?","o":["Medical care the same day","Waiting for the next appointment","A tranquilizer"],"r":"Sudden worsening usually has another cause, such as infection or medication.","i":"#sinais"}]</script></div></section><!--/treino-->
 <section id="glossario" aria-labelledby="t14">
   <p class="sec-num">14</p>
   <h2 id="t14">Glossary</h2>
@@ -763,7 +992,12 @@ tbody th { font-weight: 700; }
     <li><a href="https://www.alzheimer-europe.org/news/long-term-phase-ib/iia-data-and-prevention-trial-design-trontinemab-presented-aaic">Long-term Phase Ib/IIa data and prevention trial design for trontinemab</a> <span class="src">Alzheimer Europe, July 2026</span></li>
     <li><a href="https://www.alzheimer-europe.org/news/results-evoke-and-evoke-trials-show-no-effect-oral-semaglutide-ad-progression">Results of EVOKE and EVOKE+ trials show no effect of oral semaglutide on AD progression</a> <span class="src">Alzheimer Europe, December 2025</span></li>
     <li><a href="https://www.alzint.org/?p=1836">Brazilian Federation of Alzheimer’s Associations (Febraz)</a> <span class="src">Alzheimer’s Disease International</span></li>
-  </ol>
+<li><a href="https://doi.org/10.1056/NEJMoa2212948">Lecanemab in Early Alzheimer’s Disease (Clarity AD)</a> <span class="src">New England Journal of Medicine, 2023</span></li>
+<li><a href="https://doi.org/10.1002/14651858.CD016297">Amyloid-beta-targeting monoclonal antibodies for people with mild cognitive impairment or mild dementia due to Alzheimer’s disease</a> <span class="src">Cochrane, April 2026</span></li>
+<li><a href="https://www.ukdri.ac.uk/news-and-events/uk-dementia-research-institute-responds-cochrane-review-suggesting-anti-amyloid">UK Dementia Research Institute responds to Cochrane review</a> <span class="src">UK DRI, April 2026</span></li>
+<li><a href="https://doi.org/10.1136/bmj.h369">Assessment and management of behavioral and psychological symptoms of dementia</a> <span class="src">BMJ, 2015</span></li>
+<li><a href="https://www.em.com.br/mundo-corporativo/2026/12/7557752-alzheimer-mapa-revela-cuidado-gratuito-alem-das-consultas.html">Alzheimer: mapa revela cuidado gratuito além das consultas</a> <span class="src">Estado de Minas, December 2026</span></li>
+</ol>
 </section>
 
 </main>
@@ -772,11 +1006,169 @@ tbody th { font-weight: 700; }
 <footer class="foot">
   <p>This guide is informational and does not replace a consultation with a health professional. Medicines, prices, benefit rules and deadlines change often. Always confirm with the doctor and the responsible agency.</p>
   <p>Purple is the color used worldwide for Alzheimer’s awareness, and September 21 is World Alzheimer’s Day.</p>
-  <p>Updated November 22, 2026.</p>
+  <p>Updated on December 28, 2026.</p>
 </footer>
 
 </div>
 <a class="to-top" href="#sumario" aria-label="Back to contents" title="Back to contents">↑</a>
+<script>
+(function(){
+  var T={"copiou":"Copied.","ncopiou":"Couldn’t copy. Try printing.","ca":"Erase what is saved here? This can’t be undone.","apagou":"Erased.","gua":"Saved on this device.","tirar":"Remove","si":["Forgets recent events and repeats questions","Trouble with bills, recipes and plans","Trouble with everyday tasks","Mixes up dates and places","Misjudges distances, steps or images","Swaps words or can’t find them","Puts things in strange places","Unusual decisions, scams, less hygiene","Gave up activities and get-togethers","Change in mood or personality"],"so":["No","Always been that way","New and getting worse"],"sr0":"Mark what applies.","sr1":"{a} changes that are new and getting worse. One is enough to book an assessment, especially if it disrupts daily life.","sr11":"1 change that is new and getting worse. That is enough to book an assessment, especially if it disrupts daily life.","sr2":"Nothing new and getting worse so far. If you are still worried, talk to a family doctor anyway.","st":"What has changed","sk":["New and getting worse","Always been that way","Examples","No longer does alone","Current medication","How it started"],"r":[["Hearing","Book a hearing test. If a hearing aid is recommended, wear it every day, not just at parties."],["Cholesterol","Ask for your LDL in the next blood test and find out what your target is."],["Blood pressure","Measure and write it down for a week. Take the numbers to your doctor."],["Diabetes","Check your HbA1c and agree on a target with whoever looks after you."],["Little movement","Start with a 10-minute walk after a meal, and build up little by little."],["Smoking","Ask your doctor about help to quit. In Brazil, treatment is free at public clinics; call 136 to find one."],["Alcohol","Choose days of the week without drinking. People who drink heavily every day shouldn’t stop suddenly without medical help."],["Loneliness","Set one fixed get-together a week: a group, church, the park, a game or a phone call."],["Sadness that won’t lift","More than two weeks calls for an assessment. Treating depression also looks after memory."],["Eyesight","Get an eye test. Outdated glasses and cataracts can be fixed."],["Blows to the head","Helmet on bikes and motorcycles, seat belt in the car and clear floors at home."],["Weight","Swap sugary drinks for water and discuss the rest at your appointment."],["Little schooling","Learning counts at any age: a course, reading, an instrument, another language."],["Polluted air","Avoid exercising near busy roads at rush hour, and keep smoke out of the house."]],"rt":"Where I’ll start","rm":"You marked {a}. Choose one or two to start this week.","cn":"Situation {a} of {b}","cseg":"Next situation","cde":"Start again","cfim":"It doesn’t always work, and everyone loses patience sometimes. Breathe, step away for a minute and come back.","cs":[["It’s six in the evening. “I want to go home,” she says, in her own home.",[["“But you are home!”",0,"To her, she isn’t. Correcting usually turns into an argument and makes the agitation worse."],["“Tell me what your home is like. Shall we have some tea meanwhile?”",1,"“Home” often means safety. Welcoming the feeling and offering something familiar usually calms. Also check for hunger, cold and needing the bathroom."],["Lock the door and don’t answer",0,"It solves the leaving, not the fear. She tends to insist harder."]]],["For the fifth time in ten minutes: “What time is the appointment?”",[["“I’ve told you five times!”",0,"She kept none of the five. What stays is the feeling of having done something wrong."],["Answer calmly and show the time written on paper",1,"The short answer brings relief, and the paper answers the next times. Repeating a question is usually anxiety."],["Tell her about the appointment a week ahead",0,"It stretches the waiting and the worrying. Closer to the time is usually better."]]],["“Where’s my mother?” Her mother died thirty years ago.",[["“Your mother died, remember?”",0,"She may live the news as if for the first time, and again each time she asks."],["“You miss her. What was she like?”",1,"It answers the feeling without making up a story. Talking about her mother usually brings comfort. If she clearly asks for the truth, tell her with care."],["“She’s at the store, she’ll be right back.”",0,"It may calm her for now, but she starts waiting. Some families use an answer like this as a last resort."]]],["“You stole my wallet!”",[["“Are you calling me a thief?”",0,"It hurts to hear. But this is the illness filling a gap in memory, and arguing confirms the suspicion."],["“How annoying to lose your wallet. Shall we look for it together?”",1,"You move over to her side. Learn her favorite hiding places and keep a similar wallet handy."],["Find the wallet and prove she was wrong",0,"You win the argument and lose the trust. If you find it, let her be the one to discover it."]]],["He refuses to shower and starts to get angry.",[["Take him by the hand, because it’s time",0,"Forcing can frighten and hurt you both. And the next shower starts off worse."],["Stop, warm up the bathroom and try again in twenty minutes, one step at a time",1,"Cold, fear of water and embarrassment are common causes. A towel over the shoulders, a handheld shower and one instruction at a time help. Some days, a sponge bath is enough."],["“You stink.”",0,"It humiliates, and he doesn’t connect the phrase to the shower."]]],["She looks at her daughter and asks: “Who are you?”",[["“Mom, it’s me! Don’t you know me anymore?”",0,"The pressure frightens and saddens them both."],["“I’m Clara, your daughter. It’s so good to see you.”",1,"Saying the name and the relationship removes the burden of guessing. Even without the name, affection is usually recognized."],["Leave, because there’s no point in visiting",0,"The visit does her good even if she forgets it later. The good feeling lasts longer than the memory."]]]],"do":["Agitation","Shouting or insults","Refused to shower","Refused food or medication","Walking nonstop","Up in the middle of the night","Suspicion","Saw or heard things that weren’t there","Crying","Tried to leave the house"],"dc":[["Pain","Look for grimaces, groans and how the person sits and walks. Check teeth, feet, ears and skin. If it looks like pain, talk to the doctor."],["Constipation","When was the last time? Water, fiber and movement help. If it goes past three days, tell the care team."],["Infection","Fever, burning or strong-smelling urine, cough or drowsiness call for a same-day appointment."],["Hunger or thirst","Offer water and a snack before anything else."],["Needing the bathroom","Go to the bathroom at set times, every two or three hours."],["Tiredness or sleepiness","Rest before late afternoon. A short nap, daylight in the morning and less noise at night."],["New or changed medication","Write down the date of the change and call whoever prescribed it. Don’t stop it on your own."],["Noise or too many people","Turn off the TV and have fewer visitors at once."],["Can’t see or hear well","Clean glasses? Hearing aid with a battery? Shadows and mirrors can also frighten."],["Heat, cold or tight clothes","Touch the hands and feet. Check the pad, the waistband and the label."],["Hurry or scolding","It happens. Stop, lower your voice and start again later."],["Nothing to do","Folding cloths, sorting buttons, watering plants, listening to favorite music."]],"dv":"Mark at least what happened.","dok":"Saved. After trying it, come back and say whether it helped.","daj":"4. Did it help?","dsn":["Yes","A little","No"],"dl":["Possible causes","What I tried","Helped","When and where"],"dpt":"Behavior log","dfr":"What shows up most often behind it: {a}. Take this to the appointment.","novo":"Started suddenly","s":["Name","Contact","Allergies and conditions","Life story","What calms","What upsets","Bathing, sleep and food"],"sc":"I have Alzheimer’s","sp":"I may be lost or confused. Please speak slowly, stay with me and call the contact above. If I am hurt, call your local emergency number (192 in Brazil).","sf":"About me","sv":"Fill in at least the name and who to contact.","vt":[["Bathing and hygiene",7],["Meals",10],["Medication: buying and checking",2],["Nights",20],["Company during the day",25],["Appointments and tests",3],["Cleaning and laundry",6],["Bills and paperwork",2],["Keeping the family posted",1],["Time off for the main caregiver",4]],"vq":"Who does it","vh":"Hours a week","vz":"No one yet","vu":"{a} has {b}% of the hours. That is a lot for one person. What could be handed over, or paid for?","vb":"Shared out. Set a date to review it, because care changes over time.","vf":"Still no one for: {a}.","vtt":"Who does what","vhs":"{a} h"};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("cerebro3d","saudavel",{"saudavel":{"hipocampo":[66.5,69.3],"cortex":[18.5,22.2],"ventriculo":[55.1,39.2]},"leve":{"hipocampo":[66.5,69.3],"cortex":[18.5,22.2],"ventriculo":[55.9,39.2]},"grave":{"hipocampo":[66.5,69.3],"cortex":[18.5,22.2],"ventriculo":[57.1,39.2]}});cenario("casa","comum",{"comum":{"tapete":[24.6,65.1],"fio":[53.3,59.1],"caixas":[77.5,71.2],"banho":[21.4,34.5],"remedios":[68.3,26.3],"fogao":[75.5,35.5],"produtos":[84.3,27.0]},"segura":{"luzes":[37.9,60.7],"banho":[24.4,30.5],"vaso":[35.7,26.4],"placa":[35.7,44.5],"relogio":[44.7,15.3],"remedios":[69.3,28.3],"trava":[84.8,45.0],"agua":[85.6,26.6]}});
+
+
+  function fichas(cx,l,sel,g){l.forEach(function(x,n){var b=bt(x,"ficha",function(){var p=sel.indexOf(n);if(p<0){sel.push(n);}else{sel.splice(p,1);}b.setAttribute("aria-pressed",p<0);g();});b.setAttribute("aria-pressed",sel.indexOf(n)>=0);cx.appendChild(b);});}
+  function ordem(a){return a.slice().sort(function(x,y){return x-y;});}
+  function dica(ul,x){var li=cria("li");li.appendChild(cria("strong",x[0]));li.appendChild(cria("span",x[1]));ul.appendChild(li);}
+  function cheias(l){return l.filter(function(x){return x[1];});}
+
+  /* ---------- o que mudou ---------- */
+  (function(){
+    var K="alzheimer-mudancas",v=le(K,{s:[],t:[],c:0}),L=el("m-l"),cs=todos("[data-k]",el("mud")),C=el("m-c");
+    function monta(){L.textContent="";T.si.forEach(function(x,i){var g=cria("div",null,"tres"),p=cria("p",x),o=cria("div",null,"abas");p.id="m"+i;o.setAttribute("role","group");o.setAttribute("aria-labelledby",p.id);
+      T.so.forEach(function(y,n){var b=bt(y,"",function(){v.s[i]=v.s[i]===n?null:n;todos("button",o).forEach(function(z,m){z.setAttribute("aria-pressed",v.s[i]===m);});guarda();});b.setAttribute("aria-pressed",v.s[i]===n);o.appendChild(b);});g.appendChild(p);g.appendChild(o);L.appendChild(g);});}
+    function de(n){return T.si.filter(function(x,i){return v.s[i]===n;});}
+    function conta(){var n=de(2).length,h=v.s.some(function(x){return x===0||x===1||x===2;});el("m-r").textContent=!h?T.sr0:n>1?f(T.sr1,{a:n}):n?T.sr11:T.sr2;el("m-u").hidden=v.c!==2;}
+    function guarda(){v.t=cs.map(function(c){return c.value;});v.c=C.selectedIndex;grava(K,v);conta();}
+    cs.forEach(function(c,i){c.value=v.t[i]||"";c.addEventListener("input",guarda);});C.selectedIndex=v.c;C.addEventListener("change",guarda);monta();conta();
+    function l(){var j=function(a){return a.map(function(x){return "• "+x;}).join("\n");},w=function(i){return cs[i].value.trim();};return cheias([[T.sk[0],j(de(2))],[T.sk[1],j(de(1))],[T.sk[2],w(0)],[T.sk[3],w(1)],[T.sk[4],w(2)],[T.sk[5],v.c?C.options[v.c].text:""]]);}
+    clique("m-imp",function(){imprime(T.st,l());});clique("m-cop",function(){copia(emTexto(T.st,l()),el("m-m"));});
+    clique("m-apaga",function(){if(confirm(T.ca)){some(K);v={s:[],t:[],c:0};cs.forEach(function(c){c.value="";});C.selectedIndex=0;monta();conta();el("m-m").textContent=T.apagou;}});
+  })();
+
+  /* ---------- por onde começar ---------- */
+  (function(){
+    var K="alzheimer-riscos",v=le(K,[]),U=el("r-p");
+    function l(){return ordem(v).map(function(n){return T.r[n];});}
+    function ve(){grava(K,v);if(!v.length){some(K);}U.textContent="";l().forEach(function(x){dica(U,x);});el("r-b").hidden=!v.length;el("r-m").textContent=v.length>2?f(T.rm,{a:v.length}):"";}
+    fichas(el("r-l"),T.r.map(function(x){return x[0];}),v,ve);ve();
+    clique("r-imp",function(){imprime(T.rt,l());});clique("r-cop",function(){copia(emTexto(T.rt,l()),el("r-m"));});
+  })();
+
+  abas(el("escala"),"data-v",function(v){el("escala").classList.toggle("dois",v==="dois");});
+
+  /* ---------- treino de conversa ---------- */
+  (function(){
+    var n=0;
+    function mostra(){
+      var s=T.cs[n],o=el("c-o");el("c-n").textContent=f(T.cn,{a:n+1,b:T.cs.length});el("c-f").textContent=s[0];el("c-r").textContent="";o.textContent="";
+      s[1].forEach(function(x){var b=bt(x[0],"op",function(){
+        todos("button",o).forEach(function(z){z.classList.remove("bom","ruim");});b.classList.add(x[1]?"bom":"ruim");
+        var r=el("c-r");r.textContent="";r.appendChild(cria("p",x[2]));
+        if(x[1]){var u=n===T.cs.length-1;if(u){r.appendChild(cria("p",T.cfim,"forte"));}r.appendChild(bt(u?T.cde:T.cseg,"",function(){n=u?0:n+1;mostra();el("c-f").focus();}));}
+      });o.appendChild(b);});
+    }
+    el("c-f").tabIndex=-1;mostra();
+  })();
+
+  /* ---------- o que está por trás ---------- */
+  (function(){
+    var K="alzheimer-registro",o=[],c=[],S=el("d-s"),U=el("d-t");
+    function limpa(){o.length=0;c.length=0;S.selectedIndex=0;el("d-u").hidden=true;el("d-q").value="";el("d-p").value="";U.textContent="";todos(".ficha",el("det")).forEach(function(b){b.setAttribute("aria-pressed","false");});}
+    fichas(el("d-o"),T.do,o,function(){});fichas(el("d-c"),T.dc.map(function(x){return x[0];}),c,function(){U.textContent="";ordem(c).forEach(function(n){dica(U,T.dc[n]);});});
+    S.addEventListener("change",function(){el("d-u").hidden=S.selectedIndex!==2;});
+    function nomes(a,l){return ordem(a).map(function(n){return l[n];}).join(", ");}
+    var CA=T.dc.map(function(x){return x[0];});
+    function par(x){return cheias([[T.novo,x.s?T.dsn[0]:""],[T.dl[3],x.w],[T.dl[0],nomes(x.c,CA)],[T.dl[1],x.p],[T.dl[2],x.a===undefined?"":T.dsn[x.a]]]);}
+    function hist(){
+      var l=le(K,[]),h=el("d-h"),q={},m;h.textContent="";el("d-bb").hidden=el("d-apaga").hidden=!l.length;
+      l.slice(-8).reverse().forEach(function(x){
+        var li=cria("li");li.appendChild(cria("strong",nomes(x.o,T.do)));li.appendChild(cria("small",dia(x.q)));par(x).forEach(function(z){li.appendChild(cria("span",z[0]+": "+z[1]));});
+        var d=cria("div",null,"acao");if(x.a===undefined&&x.p){d.appendChild(cria("b",T.daj));T.dsn.forEach(function(y,n){d.appendChild(bt(y,"sec",function(){var z=le(K,[]);z.forEach(function(w){if(w.q===x.q){w.a=n;}});grava(K,z);hist();}));});}
+        li.appendChild(d);h.appendChild(li);
+      });
+      l.forEach(function(x){x.c.forEach(function(n){q[n]=(q[n]||0)+1;});});m=Object.keys(q).filter(function(n){return q[n]>1;}).sort(function(a,b){return q[b]-q[a];}).slice(0,2);
+      el("d-r").textContent=l.length>2&&m.length?f(T.dfr,{a:m.map(function(n){return CA[n];}).join(", ")}):"";
+    }
+    clique("d-g",function(){if(!o.length){el("d-m").textContent=T.dv;return;}var l=le(K,[]);l.push({q:Date.now(),o:o.slice(),c:c.slice(),s:S.selectedIndex===2?1:0,w:el("d-q").value.trim(),p:el("d-p").value.trim()});grava(K,l.slice(-80));limpa();el("d-m").textContent=T.dok;hist();});
+    function l(){return le(K,[]).slice().reverse().map(function(x){return [dia(x.q)+": "+nomes(x.o,T.do),par(x).map(function(z){return z[0]+": "+z[1];}).join("\n")||"—"];});}
+    clique("d-imp",function(){imprime(T.dpt,l());});clique("d-cop",function(){copia(emTexto(T.dpt,l()),el("d-m"));});
+    clique("d-apaga",function(){if(confirm(T.ca)){some(K);hist();el("d-m").textContent=T.apagou;}});hist();
+  })();
+
+  /* ---------- cartão e folha ---------- */
+  (function(){
+    var K="alzheimer-sobre",cs=todos("[data-s]",el("sob")),v=le(K,[]),M=el("s-m");
+    cs.forEach(function(c,i){c.value=v[i]||"";c.addEventListener("input",function(){grava(K,cs.map(function(x){return x.value;}));M.textContent=T.gua;});});
+    function l(n){return cheias(T.s.slice(0,n).map(function(x,i){return [x,cs[i].value.trim()];}));}
+    function tem(){var ok=cs[0].value.trim()&&cs[1].value.trim();if(!ok){M.textContent=T.sv;}return ok;}
+    clique("s-car",function(){if(tem()){imprime(T.sc,l(3).concat([["",T.sp]]),false,"cartao");}});
+    clique("s-fol",function(){imprime(T.sf,l(7));});clique("s-cop",function(){copia(emTexto(T.sf,l(7)),M);});
+    clique("s-apaga",function(){if(confirm(T.ca)){some(K);cs.forEach(function(c){c.value="";});M.textContent=T.apagou;}});
+  })();
+
+  /* ---------- dividir o cuidado ---------- */
+  (function(){
+    var K="alzheimer-divisao",v=le(K,{n:"",q:[],h:[]}),N=el("v-n"),B=el("v-t");
+    function gente(){var l=[];N.value.split(/[,;\n]/).forEach(function(x){x=x.trim();if(x&&l.indexOf(x)<0){l.push(x);}});return l.slice(0,8);}
+    function horas(i){return v.h[i]===undefined||v.h[i]===null?T.vt[i][1]:v.h[i];}
+    function guarda(){v.n=N.value;grava(K,v);}
+    function monta(){
+      var g=gente();B.textContent="";B.hidden=!g.length;
+      T.vt.forEach(function(x,i){var r=cria("div",null,"tarefa"),s=cria("select"),h=cria("input");r.appendChild(cria("strong",x[0]));s.setAttribute("aria-label",T.vq+": "+x[0]);[""].concat(g).forEach(function(n){var o=cria("option",n||T.vz);o.value=n;s.appendChild(o);});s.value=g.indexOf(v.q[i])>=0?v.q[i]:"";s.addEventListener("change",function(){v.q[i]=s.value;guarda();conta();});
+        h.type="number";h.min=0;h.max=168;h.inputMode="numeric";h.value=horas(i);h.setAttribute("aria-label",T.vh+": "+x[0]);h.addEventListener("input",function(){var n=parseFloat(h.value);v.h[i]=isFinite(n)?Math.max(0,Math.min(168,n)):0;guarda();conta();});r.appendChild(s);r.appendChild(h);B.appendChild(r);});
+      conta();
+    }
+    function soma(){var g=gente(),q={},t=0,sem=[];g.forEach(function(n){q[n]=0;});T.vt.forEach(function(x,i){var h=horas(i);if(g.indexOf(v.q[i])>=0){q[v.q[i]]+=h;t+=h;}else{sem.push(x[0]);}});return {g:g,q:q,t:t,sem:sem};}
+    function conta(){
+      var z=soma(),G=el("v-g"),m,mx;G.textContent="";if(!z.g.length||!z.t){return;}
+      mx=Math.max.apply(0,z.g.map(function(n){return z.q[n];}));
+      z.g.forEach(function(n){var r=cria("div",null,"hb"),b=cria("span",null,"ht"),i=cria("i");i.style.width=100*z.q[n]/mx+"%";b.appendChild(i);r.appendChild(cria("span",n));r.appendChild(b);r.appendChild(cria("b",f(T.vhs,{a:z.q[n].toLocaleString(loc)})));G.appendChild(r);});
+      m=z.g.slice().sort(function(a,b){return z.q[b]-z.q[a];})[0];var p=Math.round(100*z.q[m]/z.t);
+      G.appendChild(cria("p",p>=60?f(T.vu,{a:m,b:p}):T.vb));if(z.sem.length){G.appendChild(cria("p",f(T.vf,{a:z.sem.join(", ")}),"aviso"));}
+    }
+    function l(){return T.vt.map(function(x,i){return [x[0],(gente().indexOf(v.q[i])>=0?v.q[i]:T.vz)+", "+f(T.vhs,{a:horas(i)})];});}
+    N.value=v.n;N.addEventListener("input",function(){guarda();monta();});monta();
+    clique("v-imp",function(){imprime(T.vtt,l());});clique("v-cop",function(){copia(emTexto(T.vtt,l()),el("v-m"));});
+    clique("v-apaga",function(){if(confirm(T.ca)){some(K);v={n:"",q:[],h:[]};N.value="";monta();el("v-m").textContent=T.apagou;}});
+  })();
+})();
+</script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/parar-de-fumar/" style="--c:#0b6c99;--t:#ffffff;--f:#bfe3f3"><b style="font-family:l-arc8">Quitting smoking</b><span>What to do when a craving hits and how to get free treatment in Brazil.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="42" stroke-width="7"/><rect x="22" y="44" width="38" height="12"/><rect class="b" x="63" y="44" width="13" height="12"/><path class="c" d="M20.5 79.5L79.5 20.5" stroke-width="7"/></svg></a><a class="l" href="/en/biblioteca/hipnoterapia/" style="--c:#1b6f58;--t:#ffffff;--f:#d8d3f7"><b style="font-family:l-lit6">Hypnosis against cigarettes</b><span>What the research shows, how to choose a professional and a guided script.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M53 50L53.6 51L53.8 52.4L53.5 53.9L52.6 55.3L51.1 56.6L49.2 57.4L46.9 57.5L44.5 57L42.2 55.6L40.3 53.5L39 50.7L38.5 47.4L39 44L40.6 40.7L43.1 37.8L46.6 35.7L50.7 34.5L55.2 34.7L59.7 36.1L63.7 38.8L66.9 42.8L69 47.6L69.6 53.1L68.7 58.7L66.1 64L62 68.5L56.6 71.8L50.3 73.5L43.6 73.4L37 71.4L31.1 67.4L26.3 61.9L23.3 55L22.2 47.3L23.3 39.5L26.7 32.1L32.1 25.7L39.3 21.1L47.6 18.5L56.6 18.3L65.4 20.7L73.4 25.6L79.9 32.6L84.2 41.4L86 51.2L85 61.3L81.1 71L74.5 79.3L65.8 85.6L55.4 89.3L44.2 90L33.1 87.5L22.9 82" stroke-width="6"/><circle class="b" cx="50" cy="50" r="5"/></svg></a><a class="l" href="/en/biblioteca/corpo-humano/" style="--c:#f7c8d6;--t:#2b2340;--f:#c2255c"><b style="font-family:l-lit7">The human body</b><span>Each system, from cell to organ, with reference values and a glossary.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="44" stroke-width="3"/><circle cx="50" cy="20" r="8.5"/><path class="c" d="M12 42L42 34H58L88 42M50 36V60M46 58L28 88M54 58L72 88" stroke-width="8.5"/><rect x="41" y="32" width="18" height="30" rx="5"/><path class="b" d="M55 48C50 43 50 39 53 39C55 39 55 41 55 41C55 41 56 39 58 39C61 39 61 43 55 48z"/></svg></a><p><a href="/en/biblioteca/#saude">Body and health</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=f1cb06dd"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
 </body>
 </html>
