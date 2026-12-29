@@ -132,7 +132,7 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 <a href="#como-funciona">How it works</a><a href="#teste">Test</a><a href="#metodo">Method</a><a href="#docs-tecnicas">Technical documentation</a><a href="#tipos-de-texto">Types of text</a><a href="#ambiente">Environment and habit</a><a href="#mitos">Myths</a><a href="#plano">Plan</a><a href="#fontes">Sources</a><button id="abre2" type="button" aria-haspopup="dialog">Search</button>
 </div></nav>
 
-<!--abre--><section id="comece"><div class="in"><div class="pc"><h2 id="va-direto">Go straight to what you need</h2><ul class="pc-rumo"><li><a href="#teste"><b>How many words a minute do I read?</b>Measure it now</a></li><li><a href="#metodo"><b>I read and forget</b>Before, during and after</a></li><li><a href="#docs-tecnicas"><b>I read documentation</b>The order that saves time</a></li><li><a href="#tipos-de-texto"><b>It's a scientific paper</b>Up to three passes</a></li><li><a href="#mitos"><b>Does speed reading work?</b>Myths corrected</a></li><li><a href="#plano"><b>I want to train</b>Four weeks</a></li></ul></div></div></section><!--/abre-->
+<!--abre--><section id="comece"><div class="in"><div class="pc"><h2 id="va-direto">Go straight to what you need</h2><ul class="pc-rumo"><li><a href="#teste"><b>How many words a minute do I read?</b>Measure it now</a></li><li><a href="#leitura-guiada"><b>I read and forget</b>Read a text of your own, with pauses</a></li><li><a href="#minhas-leituras"><b>I want to remember what I read</b>Notes with a date to come back</a></li><li><a href="#docs-tecnicas"><b>I read documentation</b>The order that saves time</a></li><li><a href="#tipos-de-texto"><b>It's a scientific paper</b>Up to three passes</a></li><li><a href="#mitos"><b>Does speed reading work?</b>Myths corrected</a></li><li><a href="#plano"><b>I want to train</b>Four weeks</a></li><li><a href="#quanto-tempo"><b>How long does a book take?</b>Pages and minutes per day</a></li></ul></div></div></section><!--/abre-->
 <section class="p" id="como-funciona">
 <header class="parte"><div class="in"><div><h2 id="s-o-que-acontece-quando-voce-le">What happens when you read</h2><p>Six facts about the reader that explain almost everything that follows.</p></div><div class="trilha"></div></div></header>
 <style>
@@ -208,11 +208,20 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 .regua span{position:absolute;transform:translateX(-50%);white-space:nowrap}.regua .cima{bottom:30px}.regua .baixo{top:26px;font-weight:400}
 .gab{padding-left:1.2em;font-size:16px}
 </style>
+<style>
+.oficina{background:var(--soft);padding:18px 16px 20px;margin:22px 0 26px;max-width:720px;border-radius:10px;font:400 17px/1.45 var(--sans)}.oficina p{margin:0 0 .8em}.oficina p:empty{display:none}.oficina .perg{font-size:20px;overflow-wrap:anywhere;margin-bottom:10px}.oficina .av,#t-hist p{font-size:15px;color:var(--mut)}.oficina h4{margin:18px 0 8px}
+.oficina .cheio input,.oficina .cheio textarea{display:block;width:100%;max-width:none;margin-top:6px;min-height:48px;padding:9px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:inherit;font:400 17px/1.45 var(--sans)}.oficina textarea{resize:vertical}
+.oficina .bts,#t-hist .bts{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 4px}.oficina .bt{background:var(--campo);color:#fff;border-color:var(--campo)}.oficina .bt.v,#t-hist .bt.v{background:none;color:var(--pen);border-color:currentColor}.oficina .bt:disabled{opacity:.55;cursor:default}.oficina .bt.certo{opacity:1;background:var(--mark);color:var(--mk);border-color:var(--ink)}.oficina .bt[aria-pressed=true]{opacity:1;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.oficina .lido{background:var(--folha);color:var(--ink);padding:16px 18px;margin:0 0 12px;font:400 max(18px,var(--fs))/1.65 var(--serif);overflow-wrap:anywhere}.oficina .lido p:last-child{margin:0}
+.oficina .leit{list-style:none;padding:0;margin:0}.oficina .leit li{border-top:1px solid var(--line);padding:12px 0;margin:0;overflow-wrap:anywhere}.oficina .leit p{margin:.3em 0 0}.oficina .leit .bt{min-height:44px;padding:8px 14px;font-size:15px}
+.oficina .par{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.oficina .chk{display:flex;gap:12px;align-items:center;min-height:44px;font:600 16px/1.3 var(--sans)}.oficina .chk input{width:22px;height:22px;accent-color:var(--pen);flex:none}
+#t-hist{max-width:780px;margin-top:26px}#t-hist h3{margin-bottom:10px}#t-hist ul{margin:0 0 10px;font:400 16px/1.5 var(--sans)}#t-hist p{color:inherit}#teste #t-hist .bt.v{color:inherit}.f1 .bt{margin:0 10px 10px 0}
+</style>
 <section id="teste" data-fase="inicio"><div class="in">
 <h2 id="s-meca-a-sua-leitura">Measure your reading</h2>
 <p class="lead">A text of <span id="t-n">220</span> words and four questions. Read at your normal pace, to understand. The result adjusts the reading times on this page.</p>
 <div class="folha">
-<div class="f1"><p>The text appears when you tap the button, and the clock starts running.</p><button class="bt" id="t-ini" type="button">Start reading</button></div>
+<div class="f1"><p>The text appears when you tap the button, and the clock starts running.</p><button class="bt" id="t-ini" type="button">Start reading</button> <button class="bt v" id="t-troca" type="button">Use another text</button></div>
 <div class="f2"><h3 id="s-o-espaco-entre-as-palavras">The space between words</h3>
 <div id="t-texto">
 <p>For centuries, texts in Greek and Latin were written like this: withoutspacesbetweenthewords. Readers had to work out for themselves where one word ended and the next began, and reading aloud helped, because the ear recognized what the eye had not yet separated.</p>
@@ -224,7 +233,15 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 <form class="f3" id="t-form"></form>
 <div class="f4" id="t-res" aria-live="polite" tabindex="-1"></div>
 </div>
-<p style="font:400 15px/1.45 var(--sans);margin:14px 0 0;max-width:46em">Text written for this test. The thesis that spaces changed the way people read belongs to the historian Paul Saenger.<sup><a href="#f33" style="color:inherit">33</a></sup></p>
+<p style="font:400 15px/1.45 var(--sans);margin:14px 0 0;max-width:46em">Both texts were written for this test. The argument that spaces changed the way we read comes from historian Paul Saenger.<sup><a href="#f33" style="color:inherit">33</a></sup> The story of the friars’ list is on a page about the history of information.<sup><a href="#f51" style="color:inherit">51</a></sup></p>
+<div id="t-hist"></div>
+<div id="t-b" hidden>
+<p>A big book holds everything and hands over nothing. Anyone who has looked for one sentence in a thousand-page volume knows this. For centuries, the way out was memory: the reader returned to the same book so many times that he knew where each thing was.</p>
+<p>Around 1230, Dominican friars in Paris began to build another way out. Under the direction of Hugh of Saint-Cher, they listed the words of the Bible in alphabetical order and, next to each one, the passages where it appeared. The list served preachers: for a sermon about water, it was enough to go to the right letter.</p>
+<p>There was a problem. Manuscripts were copied by hand, and the same sentence fell on different leaves in each copy. So the friars did not point to the leaf but to the chapter, divided into seven parts marked A to G. The address worked for any copy.</p>
+<p>The page number only became useful after printing, when hundreds of copies began to come out identical. Even so, it took a while to become customary.</p>
+<p>The index changed the way a book is used. Someone who consults it does not follow the author’s order: they come in through their own question, read a passage and leave. The author writes in a straight line, and the reader began to move in zigzags.</p>
+</div>
 </div></section>
 
 <section class="p" id="metodo">
@@ -270,6 +287,12 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 <p>Highlight little and late. Read the whole paragraph, choose one sentence at most and write in the margin why it matters. On the first pass, everything seems worth highlighting.</p>
 </div></section>
 
+<section class="s" id="leitura-guiada"><h3 id="s-leia-um-texto-seu-com-pausa">Read a text of your own, with pauses</h3><div class="c">
+<p class="k"><mark>Paste a text. It appears in passages, and each passage disappears so you can say what you read.</mark></p>
+<p>It is the whole method on one screen. At the end, your sentences become a note. The text does not leave this device and is not saved.</p>
+<div class="oficina"><div hidden><span id="gl-r">Your text</span><span id="gl-b1">Read with pauses</span><span id="gl-b2">Just skim</span></div><div id="gl-caixa"></div></div>
+</div></section>
+
 <section class="s" id="critica"><h3 id="s-leia-contra-o-autor">Read against the author</h3><div class="c">
 <p class="k"><mark>Separate what the author claims, what they show and what they merely assume.</mark></p>
 <ul>
@@ -280,6 +303,8 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 <li>What was left out, and who does that suit?</li>
 </ul>
 <p>Criticize only after summarizing the argument in a way the author would sign. This rule is also Adler's, and it keeps you from arguing with a text nobody wrote.<sup><a href="#f34">34</a></sup></p>
+<h4>Claim, evidence or assumption?</h4>
+<div class="oficina" id="tr-critica"></div>
 </div></section>
 
 <section class="s" id="travou"><h3 id="s-quando-voce-se-perde">When you get lost</h3><div class="c">
@@ -335,6 +360,13 @@ td{border-bottom:1px solid var(--line);padding:11px 14px 11px 0;vertical-align:t
 <button class="bt" type="button" data-copy="r-lista">Copy the dates</button></div>
 <div class="fichad"><h4>Due back to memory on</h4><ol id="r-lista" aria-live="polite"></ol></div></div>
 <p>To automate this, flashcard programs such as Anki work out the gaps for you.</p>
+</div></section>
+
+<section class="s" id="minhas-leituras"><h3 id="s-suas-leituras">Your readings</h3><div class="c">
+<p class="k"><mark>Keep one note per text. The page tells you the day to recall it and asks you your own questions.</mark></p>
+<p>It works for paper books too. The intervals are 1, 7, 30, 90 and 180 days. If you do not remember, the note comes back the next day.</p>
+<div class="oficina" id="ml-caixa"></div>
+<p>The notes stay only on this device. Copy the ones you do not want to lose.</p>
 </div></section>
 
 <section class="s" id="ranking"><h3 id="s-o-que-vale-o-esforco">What is worth the effort</h3><div class="c">
@@ -406,6 +438,8 @@ Question I brought:
 <tr><th scope="row"><span>Theory</span></th><td><b>Explanation</b><p>“Why is it like this?”</p><p>Read away from the keyboard, from beginning to end, like a chapter.</p></td><td><b>Reference</b><p>“What does this accept and return?”</p><p>Come in through search, read the signature, defaults, errors and notes, and leave.</p></td></tr>
 </tbody></table>
 <p>The map belongs to the Diátaxis project.<sup><a href="#f37">37</a></sup> A lot of documentation mixes all four on the same page. When a text irritates you, check whether you are looking for an option inside a tutorial or trying to learn from scratch from the reference.</p>
+<h4>Which kind of page is it, from the title alone?</h4>
+<div class="oficina" id="tr-pagina"></div>
 </div></section>
 
 <section class="s" id="mapa"><h3 id="s-primeiro-contato-meia-hora-de-mapa">First contact: a half-hour map</h3><div class="c">
@@ -589,6 +623,7 @@ Source: postgresql.org/docs/&lt;version&gt;/sql-createindex.html</pre></div>
 <p class="k"><mark>Use AI to find the page, explain a pasted passage and generate questions. The detail that goes to production, check in the source.</mark></p>
 <div class="duas"><div><h4>Works well</h4><ul><li>Asking which page of the official documentation it is on</li><li>Pasting a difficult paragraph and asking for an example</li><li>Asking for five questions, without the answers</li><li>Comparing two versions and checking the notes</li></ul></div><div><h4>Be suspicious of</h4><ul><li>Parameter names</li><li>Default values</li><li>From which version something exists</li><li>Behavior in case of error</li></ul></div></div>
 <p>A ready-made summary is good for triage. The effort of recalling and explaining, which is what makes it stick, is still yours.</p>
+<p>In seven experiments with more than 10,000 people, those who learned a topic from ready-made AI answers ended up with shallower knowledge than those who opened the links from a search, even when the facts were the same.<sup><a href="#f52">52</a></sup></p>
 </div></section>
 
 <section class="s q"><h3 id="s-responda-sem-olhar-3">Answer without looking</h3><div class="c">
@@ -717,6 +752,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen);margin:0;displa
 <ul><li>Leave the book where your hand reaches and the phone where it doesn't.</li><li>Have two or three texts in progress, of different weights.</li><li>Missed a day? Resume the next, without making up for it.</li></ul>
 <div class="conta"><p>At <b id="h-min">20</b> minutes a day and <span id="h-ppm">238</span> words a minute, you read about <b id="h-liv">19</b> books of 300 pages a year.</p><input type="range" id="h-r" min="5" max="60" step="5" value="20" aria-label="Minutes of reading a day"></div>
 <p>The calculation uses 300 words per page. In Brazil, 53% of people had not read any book in the three months before the 2024 survey, and the overall average was 3.96 books a year.<sup><a href="#f26">26</a></sup></p>
+<h4 id="quanto-tempo">How long will this book take?</h4>
+<div class="oficina"><div class="par"><label class="campo cheio" for="lv-p">Pages<input id="lv-p" type="number" inputmode="numeric" min="1" max="20000" value="300"></label><label class="campo cheio" for="lv-m">Minutes per day<input id="lv-m" type="number" inputmode="numeric" min="1" max="600" value="20"></label></div>
+<label class="chk"><input type="checkbox" id="lv-d"><span>It is dense or the subject is new to me</span></label>
+<div id="lv-saida" aria-live="polite"></div></div>
 </div></section>
 
 <section class="s" id="ajuda"><h3 id="s-quando-procurar-ajuda">When to seek help</h3><div class="c">
@@ -784,7 +823,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen);margin:0;displa
 <li><h4>Week 4: maintain</h4>
 <label for="p41"><input type="checkbox" id="p41"><span>Answer the questions from week 2 from memory</span></label>
 <label for="p42"><input type="checkbox" id="p42"><span>Choose the fixed time and the trigger</span></label>
-<label for="p43"><input type="checkbox" id="p43"><span>Measure again with a text of your own and compare comprehension</span></label></li>
+<label for="p43"><input type="checkbox" id="p43"><span>Measure again with the other text in the test and compare your comprehension</span></label></li>
 </ul>
 </div></section></div></div>
 <div class="band"><div class="in">
@@ -822,7 +861,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen);margin:0;displa
 #fontes{border-top:12px solid var(--campo)}.lf{font:400 15px/1.45 var(--sans);margin-top:24px}.lf ol{padding-left:2.1em;margin:0}.lf li{margin-bottom:.65em;overflow-wrap:anywhere;break-inside:avoid}.lf p{margin:20px 0 0}
 @media(min-width:800px){.lf ol{columns:2;column-gap:72px}}
 </style>
-<!--treino--><section id="fixar"><div class="in"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>5 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"What should you do before opening the text?","o":["Write in one sentence what you want from it","Underline the headings","Read everything very quickly"],"r":"Without that, every paragraph seems important.","i":"#metodo"},{"p":"You finished a section. What is the best step?","o":["Take your eyes off the page and say what you read","Reread the whole section","Go straight on to the next"],"r":"Recalling makes it stick and shows what didn't get in.","i":"#metodo"},{"p":"Does speed reading triple your speed with the same comprehension?","o":["No: comprehension drops","Yes, with daily training","Yes, if you don't move your eyes"],"r":"That is what research shows.","i":"#mitos"},{"p":"How do you read an API reference?","o":["Look up the detail when you need it","From beginning to end, in order","Only the examples, never the text"],"r":"Concepts are read; details are looked up.","i":"#docs-tecnicas"},{"p":"Does the eye glide along the line without stopping?","o":["No: it jumps and stops","Yes, at constant speed","Only in slow readers"],"r":"It is during the stops that you read.","i":"#como-funciona"}]</script></div></div></section><!--/treino-->
+<!--treino--><section id="fixar"><div class="in"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"What should you do before opening the text?","o":["Write in one sentence what you want from it","Underline the headings","Read everything very quickly"],"r":"Without that, every paragraph seems important.","i":"#metodo"},{"p":"You finished a section. What is the best step?","o":["Take your eyes off the page and say what you read","Reread the whole section","Go straight on to the next"],"r":"Recalling makes it stick and shows what didn't get in.","i":"#metodo"},{"p":"Does speed reading triple your speed with the same comprehension?","o":["No: comprehension drops","Yes, with daily training","Yes, if you don't move your eyes"],"r":"That is what research shows.","i":"#mitos"},{"p":"How do you read an API reference?","o":["Look up the detail when you need it","From beginning to end, in order","Only the examples, never the text"],"r":"Concepts are read; details are looked up.","i":"#docs-tecnicas"},{"p":"“Sales went up after the campaign, so it worked.” What is this?","o":["An assumption: something else may have changed","Evidence, because it mentions sales","A fact, because sales really did go up"],"r":"Coming after does not show that it came because of it.","i":"#critica"},{"p":"Does the eye glide along the line without stopping?","o":["No: it jumps and stops","Yes, at constant speed","Only in slow readers"],"r":"It is during the stops that you read.","i":"#como-funciona"}]</script></div></div></section><!--/treino-->
 <section class="band" id="fontes"><div class="in">
 <h2 id="s-fontes-e-limites" style="margin:18px 0 14px">Sources and limits</h2>
 <p style="max-width:var(--w)">The sources were consulted in December 2026 through abstracts or excerpts, without reading the full papers. Many of the studies were done with university students reading short texts in English, so the numbers show the direction and size of the effect, without guaranteeing your result. Advice without a source number is common practice, not a research finding.</p>
@@ -877,8 +916,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen);margin:0;displa
 <li id="f48"><b>No correlation between articulation speed and silent reading rate.</b> Study with adults reading short texts. <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10360968/">PMC10360968</a></li>
 <li id="f49"><b>Dyson and Kipping (1998).</b> The effects of line length and method of movement on patterns of reading from screen. <a href="https://journals.uc.edu/index.php/vl/article/view/5671">Visible Language</a></li>
 <li id="f50"><b>SQ3R.</b> Francis Robinson's method, from the book Effective Study. <a href="https://www.cpp.edu/ramp/program-materials/sq3r-method-of-studying.shtml">Cal Poly Pomona</a></li>
+<li id="f51"><b>Norman, J.</b> The emergence in Paris of concordances and subject indexes. <a href="https://historyofinformation.com/detail.php?entryid=2310">historyofinformation.com</a></li>
+<li id="f52"><b>Melumad and Yun (2025).</b> Experimental evidence of the effects of large language models versus web search on depth of learning. <a href="https://doi.org/10.1093/pnasnexus/pgaf316">doi.org/10.1093/pnasnexus/pgaf316</a></li>
 </ol>
-<p>Version of December 16, 2026.</p></div>
+<p>Version of December 28, 2026.</p></div>
 </div></section>
 </main>
 
@@ -958,20 +999,21 @@ $('#m-tudo').onclick=()=>modo(false);
 $('#tudo').onclick=()=>{const alvo=$$('.s:not(.q)').find(s=>s.getBoundingClientRect().bottom>90);modo(false);alvo&&alvo.scrollIntoView()};
 
 /* teste de leitura */
-const T=$('#teste'),texto=$('#t-texto'),nT=conta(texto.textContent);$('#t-n').textContent=nT;let t0=0,vel=0;
-const PER=[
+const T=$('#teste'),texto=$('#t-texto');let nT=conta(texto.textContent);$('#t-n').textContent=nT;let t0=0,vel=0;
+let PER=[
 ['What caught Augustine’s attention?',['Ambrose read Latin without an accent','Ambrose read without using his voice','Ambrose read two books at the same time'],1,'His eyes ran over the page, and his tongue was at rest.'],
 ['Why does Latin matter in this story?',['It was a foreign language for the Irish monks','It was a short language that saved parchment','It was the only language with an alphabet at the time'],0,'Someone who had learned Latin from books needed to see where each word ended.'],
 ['What did separating words make easier?',['Memorizing long texts','Copying manuscripts faster','Consulting and comparing passages in silence'],2,'You could consult a book instead of reciting it.'],
 ['Which sentence sums up the central idea?',['Reading aloud is an outdated custom','A change in the form of the text changed the way people read','The Irish monks invented silent reading'],1,'Ambrose already read in silence before the monks. What changed was the work of the reader.']];
-$('#t-form').innerHTML='<p>Answer without going back to the text.</p>'+PER.map(([q,o],i)=>`<fieldset><legend>${q}</legend>${o.map((x,j)=>`<label for="q${i}${j}"><input type="radio" id="q${i}${j}" name="q${i}" value="${j}" required><span>${x}</span></label>`).join('')}</fieldset>`).join('')+'<button class="bt" type="submit">See result</button>';
+const montaT=()=>{$('#t-form').innerHTML='<p>Answer without going back to the text.</p>'+PER.map(([q,o],i)=>`<fieldset><legend>${q}</legend>${o.map((x,j)=>`<label for="q${i}${j}"><input type="radio" id="q${i}${j}" name="q${i}" value="${j}" required><span>${x}</span></label>`).join('')}</fieldset>`).join('')+'<button class="bt" type="submit">See result</button>'};montaT();
+window.lerTeste={per:()=>PER,troca:(x,t,q)=>{texto.innerHTML=x;$('.f2 h3').textContent=t;PER=q;nT=conta(texto.textContent);$('#t-n').textContent=nT;montaT();fase('inicio')}};
 const fase=f=>{T.dataset.fase=f;$('.folha').scrollIntoView({block:'start'})};
 $('#t-ini').onclick=()=>{fase('lendo');t0=performance.now()};
 $('#t-fim').onclick=()=>{vel=Math.round(nT/((performance.now()-t0)/60000));$('#t-form').reset();fase('perguntas')};
 $('#t-form').onsubmit=e=>{e.preventDefault();
   const r=PER.map((p,i)=>+new FormData(e.target).get('q'+i)===p[2]),ok=r.filter(Boolean).length,crua=vel>700;
   const msg=crua?'Too fast to be reading: the clock probably didn’t catch the whole text. Do it again, reading to the end.':ok<=2?'Speed got ahead of comprehension. With a text that matters, slow down and stop at the end of each paragraph.':vel>300?'A pace above the usual, with good comprehension. With dense text or a new subject, expect it to drop, and let it.':vel<175?'A pace below the usual, with good comprehension. Speed comes with vocabulary and familiarity, so read more on the same subjects.':'A typical pace, with good comprehension. From here on, the gain is in the method, not in the speed.';
-  if(!crua){ppm=vel;mem.guardar('ler-ppm',vel);tempos()}
+  if(!crua){ppm=vel;mem.guardar('ler-ppm',vel);tempos();window.lerMediu&&lerMediu(vel,ok)}
   const x=Math.min(98,vel/5);
   $('#t-res').innerHTML=`<p class="placar">${vel} words a minute, ${ok} of 4 right</p><div class="regua"><i></i><b style="left:${x}%"></b><span class="cima" style="left:${Math.max(8,Math.min(92,x))}%">you</span><span class="baixo" style="left:35%">175</span><span class="baixo" style="left:60%">300</span></div><p style="font:400 15px/1.45 var(--sans);color:var(--mut);margin-top:54px">The light band is where most adults reading non-fiction in English fall.</p><p>${msg}</p>${crua?'':`<p>The times on this page now use your pace: the full guide takes about ${min(nTudo)} min. A single measurement, on a short text, has a large margin of error.</p>`}<details><summary>Check the answers</summary><ol class="gab">${PER.map((p,i)=>`<li><strong>${r[i]?'Right':'Wrong'}.</strong> ${p[1][p[2]]}. ${p[3]}</li>`).join('')}</ol></details><button class="bt v" type="button" id="t-de">Do it again</button>`;
   $('#t-de').onclick=()=>fase('inicio');fase('fim')};
@@ -1047,6 +1089,102 @@ dlg.onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();dlg.close
 const nav=$$('.rumo a'),ver=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nav.forEach(a=>a.getAttribute('href')==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -65% 0px'});
 $$('.p,#teste,#fontes').forEach(s=>ver.observe(s));
 tempos();
+}
+</script>
+<script>
+{
+const T={
+cop:'Copied.',cop2:'I could not copy it. Select the text.',ap:'Delete',cfm:'Tap again to delete',ed:'Edit',
+tb:'The address inside the book',per:[
+['Why did the friars not point to the leaf?',['Writing in the margins was forbidden','The same sentence fell on different leaves in each copy','The leaves were too small'],1,'Each manuscript was copied by hand, and the division into leaves changed.'],
+['Who was the alphabetical list made for?',['For preachers','For children learning to read','For booksellers'],0,'For a sermon about water, it was enough to go to the right letter.'],
+['What made the page number useful?',['An order from the bishop of Paris','The invention of paper','Printing, which made identical copies'],2,'With hundreds of identical copies, the same number worked for all of them.'],
+['Which sentence sums up the central idea?',['Old books were better','The index let readers enter a book through their own question','The friars read the Bible more than anyone'],1,'Someone who consults the index does not follow the author’s order.']],
+ht:'Your measurements',h1:'{a}: {b} words per minute, {c}',h2:'{a} of 4 correct',h3:'your own text',hc:'Compare comprehension before speed: reading faster and getting less right is not a gain.',hx:'Delete measurements',
+gv:'Paste a text with at least 60 words.',gi:'{a} words, about {b} min at your pace, in {c} passages.',gi1:'{a} words, about {b} min at your pace, in one passage.',gp:'Passage {a} of {b}',gl:'I stopped. Let me recall',gq:'Without looking: what does this passage say?',gph:'one or two sentences of your own',gc:'Check',gn:'What you wrote',gn0:'You did not write anything. Read the passage again before moving on.',gf:'What was missing? Add it before moving on.',gs:'Next passage',gz:'Finish',gx:'Leave',
+gr:'Read in {a}, at {b} words per minute.',gr2:'The time counts only the reading, not the pauses.',go:'Your sentences, in order',gk:'Save to “Your readings”',
+sk:'Only the start of each paragraph: {a} of {b} words.',sk2:'Is it worth reading in full?',sk3:'Yes, read with pauses',sk4:'No, discard',sk5:'Discarded. That is good reading too.',
+lt:'Title',lf:'Where it is (book and page, link)',lq:'The question you brought',l3:['What it says, in one sentence','Why it matters','Where you will use it'],lp:'Question {a} to answer without looking',lr:'Answer {a}',lg:'Save reading',lv:'Give it a title and write at least one question with its answer, or what the text says.',lc:'Cancel',ln:'Record a reading',l0:'No readings saved. Start with the last thing you read.',lh:'To recall today: {a}',lz:'Nothing for today. Next: {a}.',lb:'Recall now',ll:'All ({a})',lx:'next: {a}',lj:'Copy note',lk:'What did “{a}” say?',lm:'See answer',lo:'I remembered',le:'I did not remember',lw:'Saved on this device.',ly:'Done. You remembered {a} of {b}.',
+md:['Link or page:','Read on:','Question I brought:','In three sentences','What it says:','Why it matters:','Where I will use it:','Questions to answer without looking'],
+dn:'Sentence {a} of {b}',ds:'That’s it.',de:'Look again.',df:'{a} of {b} correct.',dg:'Do it again',dp:'Next',dv:'See the result',
+d1:[['Claim','Evidence','Assumption'],[
+['Working from home increases productivity.',0,'It is what the author wants you to accept. It still has to be shown.'],
+['In an experiment with 249 people, half stayed home for nine months and performed 13% better.',1,'It has how many, a comparison and a result. You can still ask whether it holds for other jobs.'],
+['So your team will also get more done at home.',2,'It takes for granted that your team is like the one in the study. Nobody showed that.'],
+['This is the best headache medicine.',0,'“Best” compared with what? It is a claim waiting for evidence.'],
+['Sales went up after the campaign, so the campaign worked.',2,'It assumes nothing else changed. It may have been Christmas.'],
+['Among 200 randomly chosen customers, 164 said they would buy again.',1,'It is data, with how many and how they were chosen. It only shows intention, not purchases.'],
+['Everyone knows children don’t learn from screens.',0,'“Everyone knows” usually stands where the evidence should be.'],
+['If the text is on a government website, the numbers are up to date.',2,'Trusting the source is reasonable, but the date still has to be checked.']]],
+d2:[['Tutorial','How-to guide','Reference','Explanation'],[
+['Build your first website in 20 minutes',0,'It takes you by the hand, from zero to something that works. Do it by typing.'],
+['How to change the server port',1,'It solves a task for someone who already knows the basics.'],
+['pg_dump: command-line options',2,'A complete list to consult. Get in through search.'],
+['Why we keep several versions of the same row',3,'It tells the reason behind the design. Read it away from the keyboard.'],
+['Status codes and what each one returns',2,'A table to consult, not to memorize.'],
+['How to restore a backup without stopping the system',1,'A concrete goal, with steps.'],
+['Understanding the concurrency model',3,'“Understanding” almost always opens an explanation.'],
+['Getting started: your first query',0,'The name gives it away: do it along with the page, in order.']]],
+bv:'Fill in the pages and the minutes per day.',b1:'About {a} hours of reading.',b2:'At {a} minutes a day, you finish on {b}: {c} days.',b3:'If only two or three chapters support the thesis, study those and finish much sooner.',b4:'Dense text: the estimate uses half your pace.'};
+const EN=document.documentElement.lang.startsWith('en'),loc=EN?'en-US':'pt-BR',el=i=>document.getElementById(i);
+const ler=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},guardar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const f=(s,o)=>s.replace(/\{(\w)\}/g,(a,k)=>o[k]);
+const h=(t,a,...c)=>{const e=document.createElement(t);for(const k in a||{})k.startsWith('on')?e.addEventListener(k.slice(2),a[k]):k in e?e[k]=a[k]:e.setAttribute(k,a[k]);e.append(...c.filter(x=>x!=null&&x!==false));return e};
+const bt=(t,g,v)=>h('button',{type:'button',className:'bt'+(v?' v':''),onclick:g},t),p=(t,c)=>h('p',{className:c||''},t),lin=(...b)=>h('div',{className:'bts'},...b);
+const conta=s=>(s.trim().match(/[\p{L}\p{N}][^\s]*/gu)||[]).length,d2=n=>String(n).padStart(2,'0');
+const iso=(n=0)=>{const d=new Date;d.setDate(d.getDate()+n);return `${d.getFullYear()}-${d2(d.getMonth()+1)}-${d2(d.getDate())}`};
+const dt=(s,l)=>new Date(s+'T12:00').toLocaleDateString(loc,l?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'short'}).replace(/\.$/,'');
+const num=n=>n.toLocaleString(loc,{maximumFractionDigits:1}),mmss=s=>Math.floor(s/60)+':'+d2(Math.round(s)%60),ppm=()=>+ler('ler-ppm',238)||238;
+const copia=(t,a)=>{const n=()=>a.textContent=T.cop2;navigator.clipboard?.writeText?navigator.clipboard.writeText(t).then(()=>a.textContent=T.cop,n):n()};
+const apaga=g=>{const b=bt(T.ap,()=>{if(b.textContent===T.ap)b.textContent=T.cfm;else g()},1);return b};
+const campo=(r,v,o={})=>{const i=h(o.linhas?'textarea':'input',{value:v||'',placeholder:o.ph||'',autocomplete:'off',maxLength:o.max||400,...(o.linhas?{rows:o.linhas}:{type:'text'})});return Object.assign(h('label',{className:'campo cheio'},r,i),{i})};
+const ver=e=>{const y=e.getBoundingClientRect().top;if(y<60||y>innerHeight*.6)scrollTo({top:scrollY+y-70,behavior:'instant'})};
+
+/* outro texto no teste, e as medidas guardadas */
+const A=[el('t-texto').innerHTML,el('s-o-espaco-entre-as-palavras').textContent,window.lerTeste.per()];let qual=0;
+el('t-troca').onclick=()=>{qual=1-qual;const B=[el('t-b').innerHTML,T.tb,T.per],x=qual?B:A;window.lerTeste.troca(x[0],x[1],x[2])};
+const hist=()=>{const o=el('t-hist'),H=ler('ler-historico',[]);o.replaceChildren();if(!H.length)return;const b=bt(T.hx,()=>{if(b.textContent===T.hx)b.textContent=T.cfm;else{guardar('ler-historico',[]);hist()}},1);
+  o.append(h('h3',{},T.ht),h('ul',{},...H.slice(-8).reverse().map(x=>h('li',{},f(T.h1,{a:dt(x[0]),b:x[1],c:x[2]===null?T.h3:f(T.h2,{a:x[2]})})))),p(T.hc),lin(b))};
+const mede=(v,ok)=>{const H=ler('ler-historico',[]);H.push([iso(),v,ok]);guardar('ler-historico',H.slice(-60));hist()};window.lerMediu=mede;hist();
+
+/* ler com pausa */
+const G=el('gl-caixa');let R=null;
+const trechos=t=>{const P=t.split(/\n\s*\n|\n/).map(x=>x.trim()).filter(Boolean).flatMap(x=>{if(conta(x)<=260)return [x];const o=[];let a='';for(const s of x.match(/[^.!?]+[.!?]*["”')\]]*\s*/g)||[x]){if(a&&conta(a+s)>180){o.push(a.trim());a=''}a+=s}return a.trim()?[...o,a.trim()]:o});
+  const o=[];for(const x of P){const u=o[o.length-1];if(u&&conta(u.join(' '))<120&&conta(u.join(' ')+' '+x)<=260)u.push(x);else o.push([x])}if(o.length>1&&conta(o[o.length-1].join(' '))<40)o[o.length-2].push(...o.pop());return o};
+const texto=a=>h('div',{className:'lido'},...a.map(x=>h('p',{},x)));
+const gini=()=>{const t=campo(el('gl-r').textContent,R?.t||'',{linhas:7,max:200000}),q=campo(T.lq,R?.q||''),a=p('','av');a.setAttribute('role','status');
+  const info=()=>{const n=conta(t.i.value);if(n<60){a.textContent=n?T.gv:'';return}const c=trechos(t.i.value).length;a.textContent=f(c>1?T.gi:T.gi1,{a:n.toLocaleString(loc),b:Math.max(1,Math.round(n/ppm())),c})};t.i.oninput=info;
+  const vai=g=>{if(conta(t.i.value)<60){a.textContent=T.gv;return}R={t:t.i.value,q:q.i.value.trim(),tr:trechos(t.i.value),i:0,ms:0,nt:[]};g()};
+  G.replaceChildren(t,q,a,lin(bt(el('gl-b1').textContent,()=>vai(passo)),bt(el('gl-b2').textContent,()=>vai(passa),1)));info()};
+const passa=()=>{const P=R.t.split(/\n+/).map(x=>x.trim()).filter(Boolean),S=P.map(x=>{const m=x.match(/^.{12,}?[.!?]["”')\]]*(?=\s|$)/);return m?m[0]:x.split(/\s+/).slice(0,25).join(' ')});
+  G.replaceChildren(p(f(T.sk,{a:conta(S.join(' ')),b:conta(R.t)}),'av'),texto(S),p(T.sk2,'perg'),lin(bt(T.sk3,passo),bt(T.sk4,()=>{R=null;gini();G.append(p(T.sk5))},1)));ver(G)};
+const passo=()=>{const x=R.tr[R.i],t0=performance.now();G.replaceChildren(p(f(T.gp,{a:R.i+1,b:R.tr.length}),'av'),R.q&&!R.i?p(R.q,'perg'):'',texto(x),lin(bt(T.gl,()=>{R.ms+=performance.now()-t0;lembra(x)}),bt(T.gx,()=>gini(),1)));ver(G)};
+const lembra=x=>{const c=campo(T.gq,'',{linhas:3,ph:T.gph});G.replaceChildren(p(f(T.gp,{a:R.i+1,b:R.tr.length}),'av'),c,lin(bt(T.gc,()=>{const v=c.i.value.trim(),e=campo(T.gn,v,{linhas:3}),u=R.i===R.tr.length-1;
+    G.replaceChildren(p(f(T.gp,{a:R.i+1,b:R.tr.length}),'av'),v?'':p(T.gn0),e,p(T.gf),texto(x),lin(bt(u?T.gz:T.gs,()=>{R.nt.push(e.i.value.trim());R.i++;u?fim():passo()})));ver(G)})));ver(G);c.i.focus({preventScroll:true})};
+const fim=()=>{const n=conta(R.t),v=Math.round(n/(R.ms/60000)),ok=v>0&&v<=700;if(ok)mede(v,null);const N=R.nt.filter(Boolean);
+  G.replaceChildren(ok?p(f(T.gr,{a:mmss(R.ms/1000),b:v}),'perg'):'',ok?p(T.gr2,'av'):'',N.length?h('h4',{},T.go):'',h('ol',{},...N.map(x=>h('li',{},x))),lin(bt(T.gk,()=>{const q=R.q,s=N.join(' ');R=null;gini();nova({q,s:[s,'','']});ver(L)}),bt(T.gx,()=>{R=null;gini()},1)));ver(G)};
+gini();
+
+/* suas leituras */
+const L=el('ml-caixa'),IV=[1,7,30,90,180,365];let B=ler('ler-leituras',[]);
+const salva=()=>guardar('ler-leituras',B),nota=x=>['# '+x.t,T.md[0]+' '+x.f,T.md[1]+' '+x.d,T.md[2]+' '+x.q,'','## '+T.md[3],...[4,5,6].map((k,i)=>`${i+1}. ${T.md[k]} ${x.s[i]}`),'','## '+T.md[7],...x.p.map((y,i)=>`${i+1}. ${y[0]} (${y[1]})`)].join('\n');
+const nova=(x,velho)=>{const c=[campo(T.lt,x.t),campo(T.lf,x.f),campo(T.lq,x.q)],s=T.l3.map((r,i)=>campo(r,x.s?.[i],{linhas:2,max:1500})),q=[0,1,2].map(i=>[campo(f(T.lp,{a:i+1}),x.p?.[i]?.[0]),campo(f(T.lr,{a:i+1}),x.p?.[i]?.[1])]),a=p('','av');a.setAttribute('role','status');
+  L.replaceChildren(...c,...s,...q.flat(),a,lin(bt(T.lg,()=>{const v=y=>y.i.value.trim(),P=q.map(y=>y.map(v)).filter(y=>y[0]&&y[1]);if(!v(c[0])||!P.length&&!v(s[0])){a.textContent=T.lv;return}const n={t:v(c[0]),f:v(c[1]),q:v(c[2]),s:s.map(v),p:P,d:velho?velho.d:iso(),n:velho?velho.n:0,r:velho?velho.r:iso(1)};velho?B[B.indexOf(velho)]=n:B.push(n);salva();lista(T.lw)}),bt(T.lc,()=>lista(),1)))};
+const lista=av=>{const hj=B.filter(x=>x.r<=iso()),pr=B.map(x=>x.r).sort()[0],a=p(av||'','av');a.setAttribute('role','status');
+  L.replaceChildren(B.length?p(hj.length?f(T.lh,{a:hj.length}):f(T.lz,{a:dt(pr)}),'perg'):p(T.l0),lin(!!hj.length&&bt(T.lb,()=>revisa(hj,0,0)),bt(T.ln,()=>nova({}),hj.length)),a);
+  if(B.length)L.append(h('details',{},h('summary',{},f(T.ll,{a:B.length})),h('ul',{className:'leit'},...B.slice().reverse().map(x=>h('li',{},h('div',{},h('b',{},x.t),x.s[0]?p(x.s[0]):'',p(f(T.lx,{a:dt(x.r)}),'av')),lin(bt(T.lj,()=>copia(nota(x),a),1),bt(T.ed,()=>{nova(x,x);ver(L)},1),apaga(()=>{B=B.filter(y=>y!==x);salva();lista()})))))))};
+const revisa=(H,i,bom)=>{const x=H[i];if(!x)return lista(f(T.ly,{a:bom,b:H.length}));const Q=x.p.length?x.p:[[f(T.lk,{a:x.t}),x.s[0]]],r=h('div',{'aria-live':'polite'}),b=lin(bt(T.lm,()=>{r.append(h('ul',{},...Q.map(y=>h('li',{},y[1]))));b.replaceChildren(bt(T.lo,()=>vai(1)),bt(T.le,()=>vai(0),1))}));
+  const vai=ok=>{x.n=ok?Math.min(x.n+1,IV.length-1):0;x.r=iso(IV[x.n]);salva();revisa(H,i+1,bom+ok)};L.replaceChildren(p(x.t+' ('+(i+1)+'/'+H.length+')','av'),h('ul',{},...Q.map(y=>h('li',{className:'perg'},y[0]))),r,b);ver(L)};
+lista();
+
+/* treinos de reconhecer */
+const treino=(id,[O,F])=>{const c=el(id);let i,ok;const ini=()=>{i=ok=0;vez()},vez=()=>{const [s,k,m]=F[i],r=h('div',{'aria-live':'polite'}),B=O.map((o,j)=>{const b=bt(o,()=>{B.forEach(y=>y.disabled=true);b.setAttribute('aria-pressed','true');B[k].classList.add('certo');if(j===k)ok++;r.append(p((j===k?T.ds:T.de+' '+O[k]+'.')+' '+m),lin(bt(i<F.length-1?T.dp:T.dv,()=>{i++;i<F.length?vez():c.replaceChildren(p(f(T.df,{a:ok,b:F.length}),'perg'),lin(bt(T.dg,ini)))})))},1);return b});
+  c.replaceChildren(p(f(T.dn,{a:i+1,b:F.length}),'av'),p(s,'perg'),lin(...B),r)};ini()};
+treino('tr-critica',T.d1);treino('tr-pagina',T.d2);
+
+/* quanto tempo leva este livro */
+const livro=()=>{const o=el('lv-saida'),pg=+el('lv-p').value,m=+el('lv-m').value,den=el('lv-d').checked;if(!(pg>0&&pg<20000&&m>0&&m<=600)){o.replaceChildren(p(T.bv));return}const t=pg*300/(ppm()/(den?2:1)),d=Math.ceil(t/m);o.replaceChildren(p(f(T.b1,{a:num(t/60)}),'perg'),p(f(T.b2,{a:m,b:dt(iso(d-1),1),c:d.toLocaleString(loc)})),p(den?T.b4:T.b3,'av'))};
+['lv-p','lv-m','lv-d'].forEach(i=>el(i).oninput=livro);livro();
 }
 </script>
 <!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/escrever-melhor/" style="--c:#ffe070;--t:#25227a;--f:#d8322a"><b style="font-family:l-bes7">Writing better</b><span>Clarity, grammar, ready-made templates and a red pen for your text (in Portuguese).</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect x="8" y="16" width="84" height="9" rx="4.5"/><rect x="8" y="36" width="84" height="9" rx="4.5" opacity=".45"/><rect x="8" y="56" width="66" height="9" rx="4.5"/><rect x="8" y="76" width="40" height="9" rx="4.5"/><path class="d" d="M4 48L96 33" stroke-width="6"/><path class="d" d="M54 92L62 78L70 92" stroke-width="5"/></svg></a><a class="l" href="/en/biblioteca/comunicacao/" style="--c:#ff9a86;--t:#2a1020;--f:#2a1020"><b style="font-family:l-brig7">Conversations that work</b><span>Listening, asking, disagreeing, negotiating and speaking in public.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M10 14H66A6 6 0 0 1 72 20V48A6 6 0 0 1 66 54H34L18 68V54H10A6 6 0 0 1 4 48V20A6 6 0 0 1 10 14z"/><path class="c" d="M80 38H90A6 6 0 0 1 96 44V70A6 6 0 0 1 90 76H86V90L70 76H46A6 6 0 0 1 40 70V63" stroke-width="6"/><circle class="e" cx="24" cy="34" r="4"/><circle class="e" cx="38" cy="34" r="4"/><circle class="e" cx="52" cy="34" r="4"/></svg></a><a class="l" href="/en/biblioteca/financas/" style="--c:#0f5132;--t:#f6f3d8;--f:#d9b44a"><b style="font-family:l-brig7">Money in order</b><span>Budget, debts, savings and investments in Brazil, step by step.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="9" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="9" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="40" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="29" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="18" width="23" height="8.4" rx="4.2"/><rect x="4" y="94" width="92" height="4" rx="2"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=f1cb06dd"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
