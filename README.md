@@ -33,10 +33,10 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 ### Ler e consultar
 
-A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 53 livros em oito estantes, com busca no texto inteiro.
+A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 54 livros em oito estantes, com busca no texto inteiro.
 
 <details>
-<summary>Ver os 53 livros</summary>
+<summary>Ver os 54 livros</summary>
 
 **Arte e ateliê** (4): [Museu de bolso](https://th4r1k.github.io/biblioteca/arte/) · [Acrílica sobre madeira](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [A tela antes da tinta](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Teoria da cor para pintar](https://th4r1k.github.io/biblioteca/teoria-da-cor/)
 
@@ -48,7 +48,7 @@ A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 53 livros em oito e
 
 **Computação e IA** (11): [Compêndio de computação](https://th4r1k.github.io/biblioteca/computacao/) · [Inteligência artificial por dentro](https://th4r1k.github.io/biblioteca/inteligencia-artificial/) · [IA no seu computador](https://th4r1k.github.io/biblioteca/ia-local/) · [Servidores MCP na prática](https://th4r1k.github.io/biblioteca/servidores-mcp/) · [Programar com IA](https://th4r1k.github.io/biblioteca/programar-com-ia/) · [150 problemas em Groovy](https://th4r1k.github.io/biblioteca/programacao-competitiva/) · [PostgreSQL por dentro](https://th4r1k.github.io/biblioteca/postgresql/) · [Provar teoremas com Lean](https://th4r1k.github.io/biblioteca/lean/) · [RSA: a força dos primos](https://th4r1k.github.io/biblioteca/rsa/) · [Bitcoin, bloco a bloco](https://th4r1k.github.io/biblioteca/bitcoin/) · [Pentest com IA local](https://th4r1k.github.io/biblioteca/pentest/)
 
-**Aprender e viver melhor** (8): [Foco e atenção](https://th4r1k.github.io/biblioteca/foco/) · [Hábitos que ficam](https://th4r1k.github.io/biblioteca/habitos/) · [Memória de campeão](https://th4r1k.github.io/biblioteca/memoria/) · [Aprender qualquer habilidade](https://th4r1k.github.io/biblioteca/habilidades/) · [Ler melhor](https://th4r1k.github.io/biblioteca/ler-melhor/) · [Escrever melhor](https://th4r1k.github.io/biblioteca/escrever-melhor/) · [Conversas que funcionam](https://th4r1k.github.io/biblioteca/comunicacao/) · [Dinheiro em ordem](https://th4r1k.github.io/biblioteca/financas/)
+**Aprender e viver melhor** (9): [Foco e atenção](https://th4r1k.github.io/biblioteca/foco/) · [Hábitos que ficam](https://th4r1k.github.io/biblioteca/habitos/) · [Memória de campeão](https://th4r1k.github.io/biblioteca/memoria/) · [Aprender qualquer habilidade](https://th4r1k.github.io/biblioteca/habilidades/) · [Ler melhor](https://th4r1k.github.io/biblioteca/ler-melhor/) · [Escrever melhor](https://th4r1k.github.io/biblioteca/escrever-melhor/) · [Conversas que funcionam](https://th4r1k.github.io/biblioteca/comunicacao/) · [Oratória na prática](https://th4r1k.github.io/biblioteca/oratoria/) · [Dinheiro em ordem](https://th4r1k.github.io/biblioteca/financas/)
 
 **Mente e emoções** (6): [O cérebro por dentro](https://th4r1k.github.io/biblioteca/cerebro/) · [Ansiedade: entender e cuidar](https://th4r1k.github.io/biblioteca/ansiedade/) · [Depressão: entender e buscar ajuda](https://th4r1k.github.io/biblioteca/depressao/) · [Calma e serenidade](https://th4r1k.github.io/biblioteca/calma/) · [Dormir bem](https://th4r1k.github.io/biblioteca/sono/) · [Mente em forma](https://th4r1k.github.io/biblioteca/mente-em-forma/)
 
@@ -132,10 +132,10 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 ### Read and look things up
 
-The **[Library](https://th4r1k.github.io/biblioteca/)** has 53 books on eight shelves, with full-text search.
+The **[Library](https://th4r1k.github.io/biblioteca/)** has 54 books on eight shelves, with full-text search.
 
 <details>
-<summary>See all 53 books</summary>
+<summary>See all 54 books</summary>
 
 **Art and studio** (4): [Pocket museum](https://th4r1k.github.io/biblioteca/arte/) · [Acrylics on wood](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [Preparing a canvas](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Colour theory for painting](https://th4r1k.github.io/biblioteca/teoria-da-cor/)
 
@@ -147,7 +147,7 @@ The **[Library](https://th4r1k.github.io/biblioteca/)** has 53 books on eight sh
 
 **Computing and AI** (11): [Compendium of computing](https://th4r1k.github.io/biblioteca/computacao/) · [Artificial intelligence from the inside](https://th4r1k.github.io/biblioteca/inteligencia-artificial/) · [AI on your own computer](https://th4r1k.github.io/biblioteca/ia-local/) · [MCP servers in practice](https://th4r1k.github.io/biblioteca/servidores-mcp/) · [Programming with AI](https://th4r1k.github.io/biblioteca/programar-com-ia/) · [150 problems in Groovy](https://th4r1k.github.io/biblioteca/programacao-competitiva/) · [PostgreSQL from the inside](https://th4r1k.github.io/biblioteca/postgresql/) · [Proving theorems with Lean](https://th4r1k.github.io/biblioteca/lean/) · [RSA: the strength of primes](https://th4r1k.github.io/biblioteca/rsa/) · [Bitcoin, block by block](https://th4r1k.github.io/biblioteca/bitcoin/) · [Pentesting with local AI](https://th4r1k.github.io/biblioteca/pentest/)
 
-**Learning and living better** (8): [Focus and attention](https://th4r1k.github.io/biblioteca/foco/) · [Habits that stick](https://th4r1k.github.io/biblioteca/habitos/) · [A champion's memory](https://th4r1k.github.io/biblioteca/memoria/) · [Learning any skill](https://th4r1k.github.io/biblioteca/habilidades/) · [Reading better](https://th4r1k.github.io/biblioteca/ler-melhor/) · [Writing better](https://th4r1k.github.io/biblioteca/escrever-melhor/) · [Conversations that work](https://th4r1k.github.io/biblioteca/comunicacao/) · [Money in order](https://th4r1k.github.io/biblioteca/financas/)
+**Learning and living better** (9): [Focus and attention](https://th4r1k.github.io/biblioteca/foco/) · [Habits that stick](https://th4r1k.github.io/biblioteca/habitos/) · [A champion's memory](https://th4r1k.github.io/biblioteca/memoria/) · [Learning any skill](https://th4r1k.github.io/biblioteca/habilidades/) · [Reading better](https://th4r1k.github.io/biblioteca/ler-melhor/) · [Writing better](https://th4r1k.github.io/biblioteca/escrever-melhor/) · [Conversations that work](https://th4r1k.github.io/biblioteca/comunicacao/) · [Public speaking in practice](https://th4r1k.github.io/biblioteca/oratoria/) · [Money in order](https://th4r1k.github.io/biblioteca/financas/)
 
 **Mind and emotions** (6): [The brain from the inside](https://th4r1k.github.io/biblioteca/cerebro/) · [Anxiety: understanding and care](https://th4r1k.github.io/biblioteca/ansiedade/) · [Depression: understanding and finding help](https://th4r1k.github.io/biblioteca/depressao/) · [Calm and serenity](https://th4r1k.github.io/biblioteca/calma/) · [Sleeping well](https://th4r1k.github.io/biblioteca/sono/) · [A mind in shape](https://th4r1k.github.io/biblioteca/mente-em-forma/)
 
