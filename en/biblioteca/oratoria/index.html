@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Besley:wght@500;700;800&amp;family=Hanken+Grotesk:wght@400;500;700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Besley';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/besley-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Besley';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/besley-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Besley';font-style:normal;font-weight:800;font-display:swap;src:url(/biblioteca/fontes/besley-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400;font-display:swap;src:url(/biblioteca/fontes/hanken-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:500;font-display:swap;src:url(/biblioteca/fontes/hanken-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:700;font-display:swap;src:url(/biblioteca/fontes/hanken-grotesk-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Public speaking in practice</title>
+<style>
+/* A fala marcada como partitura: força em amarelo, pausa em barra, voz que sobe ou desce em seta */
+:root {
+  --paper: #fbf9f9; --surface: #ffffff; --ink: #23151a; --muted: #6a575e; --line: #e2d7da; --accent: #8e1537; --accent-soft: #f3dfe4; --tint: #faeef1; --quente: #a4500f; --segunda: #2c5f7c; --marca: #ffd23f; --palco: #6d0f2a;
+  --font-display: "Besley", Georgia, serif; --font-body: "Hanken Grotesk", system-ui, -apple-system, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --paper: #1a1013; --surface: #24171b; --ink: #f4eaec; --muted: #bda8ae; --line: #45313a; --accent: #ff8fa6; --accent-soft: #4b2430; --tint: #351f27; --quente: #f2a35f; --segunda: #8cc4e3; --palco: #4d0b1f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:is(a, button, input, select, textarea, summary, .fala):focus-visible { outline: 3px solid var(--segunda); outline-offset: 2px; }
+.palco { background: var(--palco); color: #fff; padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem clamp(2.25rem, 6vw, 4rem); }
+.palco > div { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0 0 1.25rem; font: 800 clamp(2.75rem, 11vw, 6rem)/0.98 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.palco .lead { max-width: 34rem; margin: 0 0 2.25rem; font-size: 1.1875rem; line-height: 1.5; }
+.palco .marcada { margin: 0; font: 500 clamp(1.375rem, 4.6vw, 2.125rem)/1.75 var(--font-display); }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main > section { padding-top: 3.25rem; }
+main :is(p, ul, ol, blockquote, .atencao) { max-width: 42rem; }
+h2 { max-width: 42rem; margin: 0 0 1rem; font: 700 clamp(1.75rem, 5.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+h3 { max-width: 42rem; margin: 2.25rem 0 0.6rem; font: 700 1.3125rem/1.25 var(--font-display); text-wrap: balance; }
+h2, h3, section { scroll-margin-top: 1rem; }
+p { margin: 0 0 1rem; } ul, ol { margin: 0 0 1.25rem; padding-left: 1.3rem; } li { margin-bottom: 0.6rem; } li::marker { color: var(--accent); font-weight: 700; }
+blockquote { margin: 1.25rem 0; padding: 0 0 0 1.1rem; border-left: 5px solid var(--marca); font: 500 1.1875rem/1.5 var(--font-display); }
+.credito { font-size: 0.9375rem; color: var(--muted); }
+.atencao { margin: 1.5rem 0; padding: 1rem 1.1rem; border-radius: 10px; background: var(--tint); }
+.rolar { max-width: 46rem; margin: 0 0 1.5rem; overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } th { font-size: 0.9375rem; color: var(--muted); font-weight: 500; } thead th { border-bottom: 2px solid var(--accent); } tbody td:first-child { font-weight: 700; }
+@media (max-width: 560px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tr, td { display: block; } tbody tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); } td { padding: 0.1rem 0; border: 0; } }
+.lista-fontes { font-size: 0.9375rem; color: var(--muted); } .lista-fontes li { overflow-wrap: anywhere; }
+
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #5c0c24; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #5c0c24, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #5c0c24; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.uso .fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+#conv .opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+.uso li { max-width: none; }
+.ht { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .ht i { display: block; height: 100%; background: var(--accent); }
+.uso > h3 { margin: 0 0 0.75rem; } .uso h3 + .aviso { margin-top: -0.4rem; }
+.cena { margin-bottom: 0.75rem; }
+.duplo { display: grid; gap: 0 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: end; }
+.uso :is(input[type="number"], input[type="date"]) { display: block; width: 100%; max-width: 14rem; margin-top: 0.3rem; min-height: 46px; padding: 0.5rem 0.7rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body); -webkit-appearance: none; appearance: none; }
+.lg { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; font-size: 0.875rem; } .lg i { width: 12px; height: 12px; border-radius: 3px; } .lg span { margin-right: 0.8rem; }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+
+
+@media (max-width: 480px) { .cena .pino { width: 1.35rem; height: 1.35rem; margin: -0.675rem; font-size: 0.8125rem; } }
+
+/* Marcas da fala */
+.pal { position: relative; } .palco .pal { white-space: nowrap; } .m-e { font-weight: 800; background: var(--marca); color: #23151a !important; border-radius: 3px; padding: 0 0.12em; }
+.m-s::before, .m-d::before { position: absolute; left: 0; right: 0; top: -0.62em; text-align: center; font: 700 0.6em/1 var(--font-body); color: var(--segunda); } .palco .pal::before { color: var(--marca); }
+.m-s::before { content: "↗" / ""; } .m-d::before { content: "↘" / ""; }
+.m-p { margin-right: 0.55em; } .m-p::after { content: ""; position: absolute; right: -0.42em; top: 0.05em; bottom: 0.05em; width: 3px; border-radius: 2px; background: var(--accent); } .palco .m-p::after { background: var(--marca); }
+.pauta { margin: 0 0 0.75rem; font: 500 1.25rem/2.25 var(--font-display); } .pauta p { margin: 0; }
+.uso .pauta button.pal { display: inline; min-height: 0; margin: 0; padding: 0.3rem 0.1rem; border: 0; border-radius: 3px; background: none; color: inherit; font: inherit; line-height: 1.2; } .uso .pauta button.m-e { background: var(--marca); font-weight: 800; } .uso .pauta button.m-p { margin-right: 0.55em; }
+.leitura { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: #14090d; color: #fff; } .leitura[open] { display: flex; flex-direction: column; }
+.tp-t { flex: 1; position: relative; overflow-y: auto; padding: 18vh max(1.25rem, calc(50vw - 21rem)) 60vh; font: 500 clamp(1.75rem, 7.5vw, 3rem)/1.7 var(--font-display); } .tp-t p { max-width: none; }
+.tp-t .ja { opacity: 0.4; } .tp-t .agora { text-decoration: underline 4px var(--marca); text-underline-offset: 0.22em; } .tp-t .pal::before { color: #8cc4e3; } .tp-t .m-p::after { background: #ff8fa6; }
+.tp-b { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: #2a121a; } .tp-b span { min-width: 7.5rem; text-align: center; font-variant-numeric: tabular-nums; } .tp-b button { min-width: 48px; min-height: 48px; padding: 0.5rem 1rem; border: 1.5px solid #ff8fa6; border-radius: 8px; background: transparent; color: #fff; font: 700 1rem/1.2 var(--font-body); } .tp-b button:focus-visible { outline-color: var(--marca); }
+
+#plateia .cena { border-radius: 10px; overflow: hidden; transition: background 0.6s; } #plateia .cena:has([data-m="sente"].on) { background: #0b0609; }
+.degraus { list-style: none; counter-reset: d; margin: 0 0 1rem; padding: 0; } .degraus li { counter-increment: d; display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.3rem 0.6rem; align-items: center; margin: 0; padding: 0.6rem 0; border-top: 1px solid var(--line); } .degraus li::before { content: counter(d); font: 700 1.25rem/1 var(--font-display); color: var(--accent); } .degraus .feito > span { color: var(--muted); }
+.notas { display: flex; gap: 0.5rem; } .notas label { margin: 0; font-size: 0.875rem; color: var(--muted); } .uso .notas select { width: 4.2rem; margin: 0.1rem 0 0; } @media (max-width: 560px) { .degraus li > .notas { grid-column: 2; } }
+.tempos { list-style: none; margin: 0.5rem 0; padding: 0; } .tempos li { margin: 0 0 0.35rem; padding: 0.45rem 0.7rem; border-radius: 6px; background: linear-gradient(90deg, var(--accent-soft) var(--p), var(--tint) 0); font-size: 0.9375rem; }
+#sopro { display: grid; gap: 0 1.25rem; } #sopro .abas, #sopro figcaption { grid-column: 1 / -1; } #sopro svg { width: 100%; max-width: 21rem; margin: 0 auto; } @media (min-width: 640px) { #sopro { grid-template-columns: 1fr 1fr; align-items: center; } } #sopro .leg { margin: 0; }
+#sopro .cp { fill: var(--accent-soft); } #sopro .tq { fill: none; stroke: var(--segunda); stroke-width: 9; } #sopro .ar { fill: none; stroke: var(--segunda); stroke-width: 9; stroke-linejoin: round; } #sopro .pu path { fill: color-mix(in srgb, var(--accent) 55%, var(--surface)); transform-box: fill-box; transform-origin: 50% 0; transition: transform 1.2s; } #sopro .di { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linecap: round; transition: transform 1.2s, d 1.2s; transform: translateY(6px); }
+#sopro .pv path { fill: var(--marca); stroke: var(--ink); stroke-width: 1; transition: transform 0.5s; } #sopro .on { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; opacity: 0; transition: opacity 0.5s; } #sopro .nn circle { fill: var(--ink); } #sopro .nn text { fill: var(--surface); font: 700 13px var(--font-body); text-anchor: middle; }
+#sopro.falando .pu path { transform: scale(0.86, 0.84); } #sopro.falando .di { transform: translateY(-9px); } #sopro.falando .pv path:first-child { transform: translateX(1.4px); } #sopro.falando .pv path:last-child { transform: translateX(-1.4px); } #sopro.falando .on { opacity: 1; }
+#a-x { min-height: 5em; } @media (min-width: 640px) { #a-x { min-height: 3.4em; } }
+.gente { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; max-width: 26rem; margin: 0 auto 1rem; } .gente svg { width: 100%; border-radius: 10px; transition: opacity 0.3s, background 0.3s; } .gente.vai svg { opacity: 0.35; } .gente.vai svg.on { opacity: 1; background: var(--marca); }
+.tela { aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: center; gap: 0.6rem; margin-bottom: 0.9rem; padding: 5%; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: #23151a; overflow: hidden; container-type: inline-size; } .tela b { font: 700 5.4cqw/1.15 var(--font-display); } .tela[data-v="antes"] b { font-size: 4.4cqw; } .tela ul { margin: 0; padding-left: 1.1em; font-size: 3.1cqw; line-height: 1.35; } .tela li { margin-bottom: 0.4em; } .tela li::marker { color: #8e1537; }
+.barras2 { display: grid; gap: 2cqw; margin-top: 1.5cqw; } .barras2 span { font-size: 3.6cqw; line-height: 1.2; } .barras2 em { display: block; width: var(--w); margin-bottom: 0.7cqw; padding: 1cqw 2cqw; border-radius: 1cqw; background: #8e1537; color: #fff; font: 700 7cqw/1 var(--font-display); } .barras2 span:first-child em { background: #2c5f7c; }
+.semana { list-style: none; margin: 0 0 1rem; padding: 0; } .semana li { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.75rem; margin: 0; padding: 0.55rem 0; border-top: 1px solid var(--line); } #g-l li:last-child { border-top: 2px solid var(--accent); color: var(--accent); font-weight: 700; } .semana .foi { color: var(--muted); }
+@media (max-width: 420px) { .semana li { grid-template-columns: 6.4rem minmax(0, 1fr); } }
+#v-s svg { display: block; width: 100%; height: auto; margin-bottom: 0.4rem; } rect.sim { fill: var(--accent); } rect.pz { fill: var(--segunda); } .lg i.sim { background: var(--accent); } .lg i.pz { background: var(--segunda); } #v-a { width: 100%; margin-bottom: 0.75rem; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.75rem; margin: 0 0 1rem; } .nums dt { font-size: 0.875rem; color: var(--muted); } .nums dd { margin: 0; font: 700 1.375rem/1.2 var(--font-display); } .mul { align-items: center; } .mul span { min-width: 6.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.relogio { margin: 0 !important; font: 800 4.5rem/1.1 var(--font-display); color: var(--accent); font-variant-numeric: tabular-nums; } .relogio:empty { display: none; } #i-x { min-height: 1.65em; font-size: 1.125rem; }
+.situ { max-width: 46rem; margin-bottom: 1.5rem; border-top: 1px solid var(--line); } .situ details { border-bottom: 1px solid var(--line); } .situ summary { padding: 0.9rem 0; cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; align-items: baseline; } .situ summary::-webkit-details-marker { display: none; } .situ strong { font: 700 1.125rem/1.3 var(--font-display); } .situ strong::before { content: "+" / ""; display: inline-block; width: 1.1em; color: var(--accent); } .situ [open] strong::before { content: "−" / ""; } .situ small { margin-left: 1.35rem; font-size: 0.9375rem; color: var(--muted); } .situ p { padding-left: 1.35rem; }
+#pla fieldset { margin: 1.25rem 0 0; padding: 0; border: 0; } #pla legend { padding: 0; margin-bottom: 0.3rem; font: 700 1.125rem/1.3 var(--font-display); } .uso label.tarefa { display: flex; gap: 0.75rem; align-items: center; min-height: 46px; margin: 0; border-top: 1px solid var(--line); cursor: pointer; } .tarefa input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--accent); } .tarefa:has(:checked) span { color: var(--muted); text-decoration: line-through; }
+.uso button:disabled { opacity: 0.5; cursor: default; }
+.uso button.sec { background: transparent; color: var(--accent); }
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Unfreeze, build your talk, look after your voice and practice with a recorder."><link rel="canonical" href="https://th4r1k.github.io/en/biblioteca/oratoria/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/oratoria/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/oratoria/"><meta property="og:type" content="article"><meta property="og:locale" content="en_US"><meta property="og:url" content="https://th4r1k.github.io/en/biblioteca/oratoria/"><meta property="og:title" content="Public speaking in practice"><meta property="og:description" content="Unfreeze, build your talk, look after your voice and practice with a recorder."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/en/oratoria.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="/biblioteca/icone-192.png?v=2"><link rel="apple-touch-icon" href="/biblioteca/icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(/biblioteca/fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(/biblioteca/fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}}</style><link rel="stylesheet" href="/biblioteca/pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Library" style="--c:#4b46c0"><a class="b" href="/en/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Library</a><a class="e" href="/en/biblioteca/#aprender">Learning</a><a class="i" href="/biblioteca/oratoria/" lang="pt" hreflang="pt" onclick="try{localStorage.idioma='pt'}catch(e){}"><b>Português</b><i aria-hidden="true">PT</i></a><a class="q" href="/en/biblioteca/?buscar" aria-label="Search the library"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<header class="palco"><div>
+<h1>Public speaking in practice</h1>
+<p class="lead">From butterflies to applause: what to say, how to say it and how to practice, at home with your phone in hand.</p>
+<p class="marcada"><span class="pal m-p">You don’t have to</span> <span class="pal m-e">lose</span> <span class="pal m-d m-p">the fear.</span> <span class="pal">You need</span> <span class="pal m-e">something</span> <span class="pal m-d">to say.</span></p>
+</div></header>
+<main>
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">The essentials in one minute</h2><ol class="pc-min"><li><span><strong>Shaking is normal</strong> and shows far less on the outside than on the inside.</span></li><li><span><strong>Just one idea,</strong> in a sentence of up to 20 words.</span></li><li><span><strong>Memorize the first and the last line.</strong> The rest, just know.</span></li><li><span><strong>Pause.</strong> One second before the idea, two after.</span></li><li><span><strong>Rehearse standing up,</strong> out loud and with someone listening.</span></li></ol><h3 id="va-direto">Go straight to what you need</h3><ul class="pc-rumo"><li><a href="#medo"><b>I freeze with fear</b>A ladder of ten steps</a></li><li><a href="#monte-o-seu"><b>I have a talk coming up</b>Build your outline, with timings</a></li><li><a href="#partitura"><b>I speak too fast</b>Mark pauses and read along</a></li><li><a href="#aquecer"><b>I’m on in a few minutes</b>Warm up your voice in five minutes</a></li><li><a href="#grave-se"><b>I want to hear myself</b>Record and see your pauses</a></li><li><a href="#improviso"><b>I get asked to speak without warning</b>A four-step path</a></li><li><a href="#situacoes"><b>It’s a wedding, a defense or a meeting</b>How long to speak and how to start</a></li><li><a href="#no-dia"><b>It’s today</b>What to do, in order</a></li></ul></div></section><!--/abre-->
+<section id="medo">
+<h2 id="s-o-medo-de-falar">The fear of speaking</h2>
+<p>Shaking before you speak is the rule, not the exception. In a study of 1,135 Brazilian university students, 63.9% said they were afraid of public speaking, and 89.3% wished their course had classes on it.</p>
+<p>Your body reacts to a room full of eyes the way it would react to danger: fast heart, dry mouth, cold hands. It is energy arriving early. It is usually strongest in the minute before and drops after the first few sentences.</p>
+<h3 id="a-mesma-plateia">The same audience, two ways</h3>
+<p>Speakers think their nerves are written on their forehead. They almost never are. Switch the view and compare.</p>
+<figure class="cenario" id="plateia">
+<div class="abas" role="group" aria-label="Point of view"><button type="button" aria-pressed="true" data-m="sente">What you feel</button><button type="button" aria-pressed="false" data-m="real">What is there</button></div>
+<div class="cena" style="aspect-ratio:1500/1080">
+<img data-m="sente" class="on" src="/biblioteca/oratoria/fig/plateia-sente.webp" width="1500" height="1080" loading="lazy" alt="Audience seen from the stage in the dark: huge people with wide eyes and crossed arms, and a small speaker under a spotlight, sweating.">
+<img data-m="real" src="/biblioteca/oratoria/fig/plateia-real.webp" width="1500" height="1080" loading="lazy" alt="The same audience in normal light: ordinary-sized people, one taking notes, one drinking coffee, one looking at a phone, several smiling, and an empty chair.">
+</div>
+<ol class="achados" data-m="sente">
+<li data-p="voce"><strong>You, tiny.</strong> Your body shrinks and your voice goes up.</li>
+<li data-p="olhos"><strong>Huge eyes.</strong> Everyone seems to be waiting for your mistake.</li>
+<li data-p="sinais"><strong>Sweat and shaking.</strong> You’re sure everyone can see it.</li>
+<li data-p="fundo"><strong>The back row.</strong> It looks closer than it is.</li>
+</ol>
+<ol class="achados" data-m="real" hidden>
+<li data-p="voce"><strong>You, your own size.</strong> Little of what goes on inside shows on the outside.</li>
+<li data-p="sorriso"><strong>Friendly faces.</strong> There are almost always a few. Start with them.</li>
+<li data-p="caderno"><strong>Someone taking notes.</strong> They want you to do well.</li>
+<li data-p="celular"><strong>Someone on their phone.</strong> It could be their child, their boss or your line being copied. It isn’t about you.</li>
+<li data-p="vaga"><strong>The empty chair.</strong> Someone is late. That’s all.</li>
+</ol>
+<figcaption>Imagined scene, with the same room and the same people in both views.</figcaption>
+</figure>
+
+<p>This mistake has a name: the illusion of transparency. In two experiments from 2003, speakers thought they looked far more nervous than the audience noticed. And those who were told about it beforehand did better, in their own view and in the audience’s. A larger repeat at an American university didn’t find the same gain, so don’t count on it as a trick. But the first part is solid: much less shows on the outside than you feel on the inside.</p>
+<h3 id="o-que-ajuda">What really helps</h3>
+<ul>
+<li><strong>Speaking more often.</strong> This works best. A 2019 analysis of 30 studies found clear improvement with psychological treatments, many of them with gradual practice in front of people, and the gain held in the following months. Online versions worked as well as face-to-face ones.</li>
+<li><strong>Preparing the opening.</strong> Knowing your first sentence by heart carries you through the hardest minute.</li>
+<li><strong>Breathing out slowly.</strong> Three long exhales, without overfilling your chest.</li>
+<li><strong>Swapping “I’m nervous” for “I’m excited”.</strong> Your body feels almost the same in both cases. A 2014 study saw better speeches; the 2025 replication only confirmed that people feel more excited. Use it to feel better, and don’t expect a miracle.</li>
+<li><strong>Looking outward.</strong> Instead of “how am I doing?”, think “what does this person need to understand right now?”.</li>
+</ul>
+<h3 id="a-escada">The ladder</h3>
+<p>Start on the step that gives you butterflies but that you can manage. Rate your nerves from 0 to 10 before and after. Repeat the step until it gets boring, and only then move up.</p>
+<div class="uso" id="escada"><ol class="degraus" id="e-l"></ol><p class="forte" id="e-r" aria-live="polite"></p><button type="button" class="link" id="e-apaga" hidden>Erase the ratings</button></div>
+<div class="atencao"><p><strong>When to get help.</strong> If fear makes you turn down work, skip exams or suffer for weeks, it may be social anxiety, which can be treated. Talk to a psychologist or your doctor. Don’t borrow pills to “hold your heart down”: beta-blockers can harm people with asthma or heart problems and need a prescription.</p></div>
+</section>
+<section id="uma-ideia">
+<h2 id="s-uma-ideia-so">Just one idea</h2>
+<p>Before you open your slides, answer three questions. They cut the work in half.</p>
+<ol>
+<li><strong>Who will be listening?</strong> What they already know, what they fear and why they came. If you don’t know, ask whoever invited you.</li>
+<li><strong>What changes afterward?</strong> Complete this: “when I finish, I want them to…”. Think something, feel something or do something.</li>
+<li><strong>What is the sentence?</strong> Just one, up to 20 words, that someone would repeat in the hallway.</li>
+</ol>
+<div class="rolar"><table><thead><tr><th scope="col">Topic</th><th scope="col">Idea</th></tr></thead><tbody>
+<tr><td>Road safety</td><td>Driving ten kilometers an hour slower outside the school saves people who are still learning to cross.</td></tr>
+<tr><td>Quarterly results</td><td>We sold more and earned less, and shipping explains almost all of it.</td></tr>
+<tr><td>My grandmother</td><td>My grandmother taught me that a full house is a lot of work, and an empty one is more.</td></tr>
+</tbody></table></div>
+<p>A topic is a drawer. An idea is what you take out and place in someone’s hand. Whatever doesn’t serve the idea goes, including the parts that were hard to find.</p>
+<blockquote><p>Preaching should be like sowing, not like laying tiles.</p></blockquote>
+<p class="credito">Father António Vieira, “Sermon of the Sexagesima”, 1655. He was complaining about preachers who used too much ornament and covered many subjects at once.</p>
+</section>
+<section id="roteiro">
+<h2 id="s-o-roteiro">The outline</h2>
+<p>Listeners can’t turn back the page. That is why a talk needs a simple path, announced at the start and recalled at the end.</p>
+<h3 id="caminhos-prontos">Five ready-made paths</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Path</th><th scope="col">Parts</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><td>Problem and way out</td><td>What hurts, why it hurts, what to do</td><td>Proposals, sales, assemblies</td></tr>
+<tr><td>Before, now, next</td><td>How it was, what changed, where we’re going</td><td>Reviews, tributes, projects</td></tr>
+<tr><td>What, so what, now what</td><td>The fact, why it matters, the next step</td><td>Meetings and updates</td></tr>
+<tr><td>Question and answer</td><td>The question, what was tried, what was found</td><td>Classes, theses, science</td></tr>
+<tr><td>Three stories</td><td>Three short cases that prove the same idea</td><td>Graduations, talks, toasts</td></tr>
+</tbody></table></div>
+<h3 id="comecar">Opening</h3>
+<p>You get about thirty seconds of free attention. Don’t spend them on “well, it’s a pleasure to be here, I’ll try to be brief”.</p>
+<ul>
+<li><strong>A scene.</strong> “Tuesday, six in the morning, the front desk phone rang.”</li>
+<li><strong>A question people can answer with a nod.</strong> “Who here has forgotten someone’s name two seconds after hearing it?”</li>
+<li><strong>A number with a size.</strong> “Out of every three people in this room, two would be afraid to stand where I am.”</li>
+<li><strong>The promise.</strong> “In ten minutes you’ll walk out of here able to read your electricity bill.”</li>
+<li><strong>An object.</strong> Show the broken part, the letter, the shoe. Then explain.</li>
+</ul>
+<h3 id="terminar">Closing</h3>
+<p>The ending is what people remember most, and what gets rehearsed least. Signal that you’re finishing, repeat the idea in the same words and make a single request. Then stop. “That’s it”, “I guess that’s all” and “I don’t know if that made sense” erase what came before.</p>
+<ul>
+<li><strong>Go back to the opening scene</strong>, now with a new meaning.</li>
+<li><strong>Ask for something that fits into today.</strong> “Before you go to bed, send that message.”</li>
+<li><strong>If there are questions</strong>, save your last line for after them.</li>
+</ul>
+<h3 id="ligacoes">Lines that connect</h3>
+<p>Audiences get lost at the seams. Have the lines ready that lead from one part to the next.</p>
+<div class="rolar"><table><thead><tr><th scope="col">To</th><th scope="col">Say</th></tr></thead><tbody>
+<tr><td>Show the path</td><td>“Two things: what happened and what we can do.”</td></tr>
+<tr><td>Change points</td><td>“That’s the problem. Now, the good part.”</td></tr>
+<tr><td>Return to the idea</td><td>“That’s why I said, at the start, that…”</td></tr>
+<tr><td>Give an example</td><td>“Let me tell you about something from this week.”</td></tr>
+<tr><td>Signal the end</td><td>“To finish, one request.”</td></tr>
+</tbody></table></div>
+<h3 id="uma-fala-inteira">A whole talk, with notes</h3>
+<p>Made-up situation: a residents’ meeting, two minutes, and the idea is “a light bulb costs less than a fall”.</p>
+<blockquote><p>Last Thursday, at seven in the evening, Antônio was going down the stairs in building B with a bag in each hand. On the third step, the light went out.</p></blockquote>
+<p class="credito">Opens with a scene: person, place, time. No one knows the subject yet, and everyone wants to.</p>
+<blockquote><p>He’s fine. A bruised knee and a bag of rice all over the floor. But he might not have been.</p></blockquote>
+<p class="credito">Relieves the tension and makes the danger clear, without exaggerating. Short sentences, with pauses between them.</p>
+<blockquote><p>The stair light switches off every thirty seconds. I timed it: someone in their seventies takes fifty to get down.</p></blockquote>
+<p class="credito">Two numbers, compared with each other. And he shows where they came from.</p>
+<blockquote><p>Replacing the sensors in all three buildings costs four hundred reais. That’s five reais per apartment, just once. I know money is tight, and the roof comes first. That’s why I’m not asking for construction work. I’m asking for sensors.</p></blockquote>
+<p class="credito">The cost at each person’s scale, the objection stated before anyone raises it, and a contrast.</p>
+<blockquote><p>A light bulb costs less than a fall. I’m asking us to vote today, so that Antônio can climb those stairs with the light on next week.</p></blockquote>
+<p class="credito">The idea, a request with a date and a return to the opening scene. After that, silence.</p>
+<h3 id="monte-o-seu">Build yours</h3>
+<div class="uso" id="rot"><div class="duplo"><label>Occasion<input type="text" data-r="0" maxlength="80" autocomplete="off"></label><label>Minutes you have<input type="number" id="r-m" inputmode="numeric" min="1" max="180" value="10"></label></div><label>Who will be listening<textarea rows="2" data-r="1"></textarea></label><label>The idea, in one sentence<textarea rows="2" data-r="2"></textarea></label><p class="aviso" id="r-f" aria-live="polite"></p><label>Opening: scene, question, number or object<textarea rows="2" data-r="3"></textarea></label><label>Point 1 and an example<textarea rows="2" data-r="4"></textarea></label><label>Point 2 and an example<textarea rows="2" data-r="5"></textarea></label><label>Point 3 and an example (optional)<textarea rows="2" data-r="6"></textarea></label><label>Last line and the request<textarea rows="2" data-r="7"></textarea></label><div id="r-t"></div><div class="bts"><button type="button" id="r-imp">Print the card</button><button type="button" class="sec" id="r-cop">Copy</button></div><p class="aviso" id="r-a" aria-live="polite">Saved only on this device.</p><button type="button" class="link" id="r-apaga">Erase the outline</button></div>
+<h3 id="quem-ouve">Adjust to who is listening</h3>
+<ul>
+<li><strong>Children.</strong> One idea, one object to see or touch and one task every five minutes. Ask questions they can answer.</li>
+<li><strong>Teenagers.</strong> Be direct, admit what you don’t know and don’t copy their slang.</li>
+<li><strong>Experts.</strong> Start with what is new. Skip the basics, or say they are in the handout.</li>
+<li><strong>A mixed audience.</strong> Explain each term in the sentence where it appears: “the prime rate, the interest other rates are based on”.</li>
+<li><strong>People who disagree.</strong> Start with what you share, and state their best argument before yours.</li>
+</ul>
+</section>
+<section id="palavras">
+<h2 id="s-palavras-que-ficam">Words that stick</h2>
+<p>More than two thousand years ago, Aristotle described three ways to persuade. They still hold, and they work together.</p>
+<ul>
+<li><strong>The speaker (ethos).</strong> Why trust you on this subject. Show it with one fact, without reciting your résumé.</li>
+<li><strong>The proof (logos).</strong> Data, examples and reasoning people can check.</li>
+<li><strong>The feeling (pathos).</strong> Why it matters to the people listening.</li>
+</ul>
+<h3 id="historias">Telling a short story</h3>
+<p>One person, one place, one problem, one turn, one line to exit. It fits in a minute. Tell it in the present tense and cut whatever doesn’t change the ending.</p>
+<blockquote><p>Lúcia is 71 and has never sent an email. On Thursday, she walks in with a notebook. “I want to see my granddaughter.” Forty minutes later, the granddaughter picks up, from Japan. That is what this course is for.</p></blockquote>
+<h3 id="figuras">Figures the ear holds on to</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Figure</th><th scope="col">How it sounds</th></tr></thead><tbody>
+<tr><td>Repeated beginning</td><td>“The lights went out, and no one called. The water went out, and no one called. School went out, and now we are here.”</td></tr>
+<tr><td>Group of three</td><td>“Simpler, cheaper, closer.”</td></tr>
+<tr><td>Contrast</td><td>“We’re not asking for a favor. We’re asking for a date.”</td></tr>
+<tr><td>Comparison</td><td>“A reused password is one key for the house, the car and the safe.”</td></tr>
+<tr><td>A question you answer yourself</td><td>“What does waiting cost? It costs us the next storm.”</td></tr>
+</tbody></table></div>
+<p>Use one or two per talk. With five, the audience starts admiring the sentence and forgets the idea.</p>
+<h3 id="numeros">Numbers with a size</h3>
+<p>“We lose 1.8 million liters a year” says nothing. “That is a household water tank thrown away every five hours” does. One number per idea, rounded, compared with something people know.</p>
+<h3 id="falado">Write the way people talk</h3>
+<p>Short sentences. Verbs instead of nouns: “we decided” instead of “a decision was made”. Read it out loud: wherever you stumble, rewrite.</p>
+</section>
+<section id="voz">
+<h2 id="s-a-voz">The voice</h2>
+<p>Your voice is made of air. The diaphragm drops and draws air in; on the way back, air passes the vocal folds, which vibrate; mouth and nose give the sound its color. Pushing from the throat tires you early and leaves you hoarse.</p>
+<figure class="uso" id="sopro"><div class="abas" role="group" aria-label="Moment of the breath"><button type="button" aria-pressed="true" data-v="puxa">Breathing in</button><button type="button" aria-pressed="false" data-v="fala">Speaking</button></div><svg viewBox="0 0 340 260" role="img" aria-label="Cutaway of the torso: lungs, diaphragm below, vocal folds in the neck and mouth."><path class="cp" d="M140 6c-26 0-40 18-40 42 0 6-12 18-12 22s10 4 10 8 2 20 10 22c10 3 22 0 26 4 6 8 4 18-14 24-34 10-62 24-66 62l-4 70h196l-4-70c-4-38-30-52-62-62-12-4-14-12-12-24 14-10 20-26 20-46C188 26 168 6 140 6z"/><path class="ar" d="M92 76c20-4 40-4 48 12l8 66"/><path class="tq" d="M148 116v44"/><g class="pu"><path d="M138 156c-26 0-44 22-48 72 12 8 34 8 46 0z"/><path d="M158 156c26 0 44 22 48 72-12 8-34 8-46 0z"/></g><path class="di" d="M80 236q68-34 136 0"/><g class="pv"><path d="M139 122l8 6-8 6z"/><path d="M157 122l-8 6 8 6z"/></g><g class="on"><path d="M78 66q-10 10 0 20M66 58q-18 18 0 36M54 50q-26 26 0 52"/></g><g class="nn"><g transform="translate(240 232)"><circle r="12"/><text y="4.5">1</text></g><g transform="translate(226 180)"><circle r="12"/><text y="4.5">2</text></g><g transform="translate(186 128)"><circle r="12"/><text y="4.5">3</text></g><g transform="translate(112 48)"><circle r="12"/><text y="4.5">4</text></g></g></svg><ol class="leg"><li><strong>Diaphragm.</strong> It drops and makes room. The belly moves out a little, and the shoulders stay still.</li><li><strong>Lungs.</strong> They fill from the bottom first. When you speak, the air leaves slowly, under control.</li><li><strong>Vocal folds.</strong> Open to let air in, together and vibrating to speak.</li><li><strong>Mouth and nose.</strong> They give color and clarity. Open your mouth more than seems necessary.</li></ol><figcaption>Simplified drawing. To practice: lie down, put a book on your belly and make it rise as the air comes in.</figcaption></figure>
+<h3 id="quatro-botoes">Four dials</h3>
+<ul>
+<li><strong>Volume.</strong> Speak to the back row, as if calling someone across the street, without shouting. Lowering your voice on an important line also draws attention.</li>
+<li><strong>Pace.</strong> Between 120 and 160 words per minute is usually comfortable. There is no magic number: speed up in the story, slow down on the idea.</li>
+<li><strong>Melody.</strong> Statements end on a falling note. If everything rises, everything sounds like a question.</li>
+<li><strong>Pause.</strong> One second of silence before the idea and two after. It feels like an eternity to you and like a breath to the listener.</li>
+</ul>
+<h3 id="muletas">“Um”, “like”, “you know”</h3>
+<p>Everyone uses them, and a few do no harm. In studies, many fillers make a speaker seem less prepared. But swapping every “um” for a silence in mid-sentence doesn’t improve the impression: in a 1995 experiment, speech with “um” was even rated better than speech with gaps. What beats both is the sentence that arrives whole. So instead of hunting fillers, rehearse the transitions between ideas. That is where they are born.</p>
+<h3 id="partitura">The score of your talk</h3>
+<p>Actors and announcers mark up a text before reading it. Do the same: choose a mark, tap the words and then read along as it moves.</p>
+<div class="uso" id="part"><div class="abas" role="group" aria-label="Mark"><button type="button" aria-pressed="true" data-k="e">Stress</button><button type="button" aria-pressed="false" data-k="p">Pause</button><button type="button" aria-pressed="false" data-k="s">Rise</button><button type="button" aria-pressed="false" data-k="d">Fall</button></div><p class="aviso" id="t-d"></p><div class="pauta" id="t-p"></div><label id="t-ed" hidden>Your text<textarea rows="6" id="t-x"></textarea></label><div class="bts"><button type="button" id="t-ler">Read along</button><button type="button" class="sec" id="t-edita">Use my own text</button><button type="button" class="sec" id="t-limpa">Clear the marks</button></div><p class="aviso" id="t-i"></p></div><dialog class="leitura" id="tp" aria-label="Reading along"><div class="tp-t" id="tp-t"></div><div class="tp-b"><button type="button" id="tp-m" aria-label="Slower">−</button><span id="tp-v"></span><button type="button" id="tp-r" aria-label="Faster">+</button><button type="button" id="tp-p"></button><button type="button" id="tp-f">Close</button></div></dialog>
+<h3 id="ler-em-voz-alta">When you have to read</h3>
+<p>Official speeches, tributes and readings in church often call for a text in hand. You can read without losing people.</p>
+<ul>
+<li><strong>Print it large,</strong> 16 or 18 point, one sentence per paragraph and only on the top half of the page. That keeps your chin up.</li>
+<li><strong>Pick the sentence up with your eyes, lift your head and say it.</strong> The end of each sentence always goes to someone.</li>
+<li><strong>Follow the line with your finger</strong> and slide the page aside, without flipping it.</li>
+<li><strong>Practice the names.</strong> Ask beforehand how they are pronounced.</li>
+</ul>
+<h3 id="aquecer">A five-minute warm-up</h3>
+<div class="uso" id="aq"><p class="aviso" id="a-n"></p><p class="fala" id="a-t"></p><p id="a-x" aria-live="polite"></p><div class="ht"><i id="a-b"></i></div><div class="bts"><button type="button" id="a-vai"></button><button type="button" class="sec" id="a-pula">Skip</button></div></div>
+<div class="atencao"><p><strong>Look after your voice.</strong> Drink water through the day, use a microphone whenever there is one, and avoid clearing your throat or whispering when you’re hoarse: both strain the vocal folds. Hoarseness lasting more than 15 days calls for an ear, nose and throat doctor or a speech therapist.</p></div>
+</section>
+<section id="corpo">
+<h2 id="s-o-corpo">The body</h2>
+<p>You may have heard that 93% of communication isn’t in the words. It’s a misunderstanding: the number comes from two small experiments in 1967, about single words said in a contradictory tone. Words matter, a lot. The body decides whether people believe them.</p>
+<ul>
+<li><strong>Feet.</strong> Hip-width apart, weight on both. Walk to change the subject and stop to say what matters.</li>
+<li><strong>Hands.</strong> Loose at waist height, ready to show size, order and direction. Pockets, crossed arms and a clicking pen steal the scene.</li>
+<li><strong>Face.</strong> Match what you’re saying. Smiling through bad news confuses people.</li>
+<li><strong>Power pose.</strong> Two minutes with an open chest may make you feel better, but a 2015 study with five times as many people as the original found no change in hormones or behavior.</li>
+</ul>
+<h3 id="olhar">Eye contact</h3>
+<p>One whole sentence for each person, and only then the next. In a big room, pick one person in each corner: everyone around them feels you’re talking to them. If eye contact bothers you, look between the eyebrows.</p>
+<div class="uso" id="olh"><p>Say one whole sentence to the person who lights up. When the light moves, finish the sentence and go to the next.</p><div class="gente" id="o-g" aria-hidden="true"></div><p class="aviso" id="o-m" aria-live="polite"></p><div class="bts"><button type="button" id="o-vai">Start one minute</button></div></div>
+</section>
+<section id="slides-e-sala">
+<h2 id="s-slides-microfone-e-sala">Slides, microphone and room</h2>
+<h3 id="slides">Slides are scenery</h3>
+<p>People who are reading aren’t listening. When the text on screen matches what you’re saying, people understand less: it is one of the most tested effects in teaching with images and sound. A picture with a few words helps; the full text goes in the handout.</p>
+<figure class="uso" id="sli"><div class="abas" role="group" aria-label="Slide version"><button type="button" aria-pressed="true" data-v="antes">Before</button><button type="button" aria-pressed="false" data-v="depois">After</button></div><div class="tela" data-v="antes"><b>Customer service analysis</b><ul><li>The average waiting time on the phone was 14 minutes over the period analyzed</li><li>It can be observed that most callers hang up after the fifth minute</li><li>The current team has 6 agents over two separate shifts</li><li>It is suggested that the possibility of hiring 2 more people be evaluated</li></ul></div><div class="tela" data-v="depois" hidden><b>After 5 minutes, people hang up</b><div class="barras2"><span style="--w:36%"><em>5</em>minutes: they hang up</span><span style="--w:100%"><em>14</em>minutes: they wait today</span></div></div><p id="s-x" aria-live="polite"></p></figure>
+<ul>
+<li><strong>One idea per slide.</strong> The title states the conclusion, not the topic.</li>
+<li><strong>Large type.</strong> If you need to apologize for the size, drop the slide.</li>
+<li><strong>Black screen.</strong> The B key, in PowerPoint and other programs, blanks the screen and brings eyes back to you.</li>
+<li><strong>Plan B.</strong> Take a PDF, in your email and on a USB stick. And know how to give the talk without any of it.</li>
+</ul>
+<h3 id="microfone">The microphone</h3>
+<p>Handheld: a fist away from your mouth, pointing at your chin, and it moves with you when you turn your head. Lapel: mid-chest, away from necklaces and hair. On a stand: adjust the height before you say good morning. Test it by saying your first sentence, not by blowing and tapping. Refusing the microphone because “I speak loudly” leaves out people with hearing loss.</p>
+<h3 id="a-sala">The room, before and after you</h3>
+<p>Arrive forty minutes early. Almost everything that goes wrong in a talk was already wrong in the room.</p>
+<figure class="cenario" id="sala">
+<div class="abas" role="group" aria-label="State of the room"><button type="button" aria-pressed="true" data-m="chega">How you find it</button><button type="button" aria-pressed="false" data-m="pronta">Ready to speak</button></div>
+<div class="cena" style="aspect-ratio:1500/1080">
+<img data-m="chega" class="on" src="/biblioteca/oratoria/fig/sala-chega.webp" width="1500" height="1080" loading="lazy" alt="Room with scattered chairs, a cable across the floor, boxes on the stage, a bright window glaring on the screen, a slide full of text and a low microphone.">
+<img data-m="pronta" src="/biblioteca/oratoria/fig/sala-pronta.webp" width="1500" height="1080" loading="lazy" alt="The same room set up: two curved rows, closed curtain, a simple slide, microphone at the right height, water, clicker, floor mark and a clock at the edge of the stage.">
+</div>
+<ol class="achados" data-m="chega">
+<li data-p="cadeiras"><strong>Scattered chairs.</strong> People sit far away, and the room looks empty.</li>
+<li data-p="janela"><strong>Light on the screen.</strong> The slide washes out and your face is in the dark.</li>
+<li data-p="fios"><strong>Cable in the way.</strong> Someone will trip, and it may be you.</li>
+<li data-p="caixas"><strong>Clutter on the stage.</strong> It traps you behind the table.</li>
+<li data-p="mic"><strong>Low microphone.</strong> You bend down, and your voice fades.</li>
+<li data-p="tela"><strong>Crowded slide.</strong> They’ll read instead of listening.</li>
+</ol>
+<ol class="achados" data-m="pronta" hidden>
+<li data-p="cadeiras"><strong>Curved rows, close by.</strong> Take away spare chairs: a full room feels warmer.</li>
+<li data-p="janela"><strong>Curtain closed.</strong> And light on the speaker.</li>
+<li data-p="marca"><strong>Floor mark.</strong> Your spot to start and to finish.</li>
+<li data-p="mic"><strong>Microphone at chin height.</strong> Already tested with your first sentence.</li>
+<li data-p="agua"><strong>Water, no ice.</strong> Within reach.</li>
+<li data-p="relogio"><strong>A clock only you can see.</strong> Checking your wrist tells the audience you want to leave.</li>
+<li data-p="tela"><strong>One idea on the screen.</strong> A title that already states the conclusion.</li>
+</ol>
+<figcaption>If you can change only one thing, bring the chairs closer.</figcaption>
+</figure>
+
+</section>
+<section id="ensaiar">
+<h2 id="s-ensaiar">Rehearsing</h2>
+<p>Reading your text ten times in a chair is not rehearsal. Rehearsal is standing up, out loud, with a clock and someone watching. In a 2006 study, students who practiced in front of a small audience got higher grades than those who practiced alone.</p>
+<ul>
+<li><strong>Memorize three things:</strong> the first line, the transitions and the last line. The rest, just know.</li>
+<li><strong>Cards, not pages.</strong> One keyword per idea, huge letters, numbers spelled out.</li>
+<li><strong>Finish early.</strong> Prepare for 80% of the time you were given. No one complains about five extra minutes of coffee.</li>
+</ul>
+<h3 id="pedir-retorno">Ask for feedback the right way</h3>
+<p>“What did you think?” gets you “it was great”. Hand over three questions before you begin:</p>
+<ol>
+<li>What was the idea, in your own words?</li>
+<li>At what point did your mind wander?</li>
+<li>If I changed just one thing, what should it be?</li>
+</ol>
+<p>If the first answer doesn’t match your sentence, the problem is in the outline, not in your voice.</p>
+<div class="uso" id="age"><h3 id="s-seis-ensaios">Six rehearsals before the day</h3><label>Day of the talk<input type="date" id="g-d"></label><ol class="semana" id="g-l"></ol><p class="aviso" id="g-m" aria-live="polite"></p><div class="bts"><button type="button" id="g-imp">Print</button><button type="button" class="sec" id="g-cop">Copy</button></div></div>
+<h3 id="grave-se">Record yourself and see your pauses</h3>
+<p>Speak for one minute. The page draws the sound of your voice, marks the silences and shows how you compare with your earlier recordings.</p>
+<div class="uso" id="gra"><p class="aviso">The audio never leaves this page: it isn’t sent or saved. Only the numbers stay, on this device.</p><p class="fala" id="v-t"></p><div class="bts"><button type="button" id="v-g">Record</button><button type="button" class="sec" id="v-o">Another topic</button></div><div class="ht" id="v-n" hidden><i id="v-b"></i></div><p id="v-m" aria-live="polite"></p><div id="v-r" hidden><div id="v-s"></div><p class="lg"><i class="sim"></i><span>voice</span><i class="pz"></i><span>pause</span></p><audio id="v-a" controls></audio><dl class="nums" id="v-d"></dl><div class="bts mul"><button type="button" class="sec" id="v-mm" aria-label="Remove one filler">−</button><span id="v-mc"></span><button type="button" class="sec" id="v-mp">I heard a filler</button></div><p id="v-c"></p></div><div id="v-h"></div><button type="button" class="link" id="v-apaga" hidden>Erase the history</button></div>
+<p>Listen once just for what went well. Then choose a single thing to change next time.</p>
+</section>
+<section id="improviso">
+<h2 id="s-falar-de-improviso">Speaking off the cuff</h2>
+<p>Good improvising means having a ready mold to pour the content into. The most useful one has four steps: <strong>point, reason, example, point</strong>.</p>
+<blockquote><p>I’m in favor of starting at nine. At eight, half the team is still in traffic. Yesterday we started the same meeting three times. So, nine.</p></blockquote>
+<p>Buy time honestly: “Let me think for a second.” Repeat the question in your own words. Start with the answer, not the road to it.</p>
+<div class="uso" id="imp"><p class="aviso">Thirty seconds to think, one minute to speak.</p><p class="fala" id="i-t"></p><p class="relogio" id="i-r" aria-hidden="true"></p><p id="i-x" aria-live="polite"></p><div class="bts"><button type="button" id="i-vai">Start</button><button type="button" class="sec" id="i-o">Another topic</button></div><p class="aviso" id="i-n"></p></div>
+<h3 id="apresentar-alguem">Introducing someone else</h3>
+<p>Forty seconds is enough: why this subject, why this person, and their name last, so the applause lands in the right place. One story is worth more than the list of degrees.</p>
+</section>
+<section id="imprevistos">
+<h2 id="s-perguntas-brancos-e-imprevistos">Questions, blanks and surprises</h2>
+<ul>
+<li><strong>You went blank.</strong> Stop, breathe, drink some water and repeat your last idea. The audience thinks it’s a pause.</li>
+<li><strong>You don’t know the answer.</strong> “I don’t know. I’ll find out and send it by Friday.” And send it.</li>
+<li><strong>The question that is a speech.</strong> “Which point would you like me to answer?”</li>
+<li><strong>No one asks anything.</strong> “A question I always get is…”. The second one comes by itself.</li>
+<li><strong>Your time got cut.</strong> Drop a whole point. Don’t speak faster.</li>
+</ul>
+<h3 id="treine-os-apertos">Practice the tight spots</h3>
+<div class="uso" id="conv"><p class="aviso" id="c-n"></p><p class="fala" id="c-f"></p><div class="opcoes" id="c-o"></div><div id="c-r" aria-live="polite"></div></div>
+</section>
+<section id="situacoes">
+<h2 id="s-cada-ocasiao-tem-o-seu-jeito">Every occasion has its own way</h2>
+<div class="situ"><details><summary><strong>Meeting</strong><small>1 to 3 minutes</small></summary><p>Start with the request or the conclusion: “I need a decision on the supplier.” Then two reasons. Speak early in the meeting: the longer you wait, the harder it gets.</p></details><details><summary><strong>Class or seminar</strong><small>15 to 50 minutes</small></summary><p>Say what the class will be able to do at the end. Every ten minutes, change something: a question, an example, a drawing on the board, a chat in pairs.</p></details><details><summary><strong>Thesis defense</strong><small>15 to 20 minutes</small></summary><p>The committee has read it. Tell them the question, the path, the finding and the limits. Practice your answer to “what did you contribute?” and “what would you do differently?”.</p></details><details><summary><strong>Wedding toast</strong><small>2 to 3 minutes</small></summary><p>Say who you are, tell a short story that shows who they are together and raise your glass. No exes, inside jokes or embarrassment. Speak before you drink.</p></details><details><summary><strong>Farewell and funeral</strong><small>3 to 5 minutes</small></summary><p>One thing about the person, one scene, what they left in you. Bring it written in large type, and ask someone to take over if your voice gives out. Crying doesn’t spoil anything.</p></details><details><summary><strong>Graduation</strong><small>5 minutes</small></summary><p>Talk about the class, not yourself. Three scenes everyone lived through, one thank-you that doesn’t turn into a list and a line to take away.</p></details><details><summary><strong>Video and calls</strong><small>Shorter than in person</small></summary><p>Camera at eye level, light in front of you, eyes on the lens for key lines. Cut a third of the content and ask something every five minutes.</p></details><details><summary><strong>Job interview</strong><small>1 to 2 minute answers</small></summary><p>Tell the situation, task, action and result. Have four stories ready; they fit almost any question.</p></details><details><summary><strong>Assembly or public hearing</strong><small>2 to 3 minutes, with a cutoff</small></summary><p>Name, who you speak for and the request in your first sentence, because the microphone may be cut off. One real case, one number, the request again.</p></details></div>
+</section>
+<section id="respeito">
+<h2 id="s-falar-com-respeito">Speaking with respect</h2>
+<p>The same technique that helps you explain helps you deceive. The difference lies in three habits: saying where the number came from, showing the other side’s best argument and leaving people time to think.</p>
+<ul>
+<li><strong>An accent is not a flaw.</strong> Clarity means articulating and giving time, not talking like a TV anchor.</li>
+<li><strong>Stuttering is not nervousness.</strong> People who stutter speak in public very well. If you like, say so at the start: “I stutter, so some words take a while”. Listeners should wait, without finishing the sentence. Speech therapists can help.</li>
+<li><strong>Everyone needs to follow.</strong> Face the audience, say out loud what is on the screen and plan ahead with the sign language interpreter: send your text and don’t walk in front of them.</li>
+<li><strong>Jokes have a target.</strong> If it’s someone in the room or a group of people, cut it. You are the safest target.</li>
+</ul>
+</section>
+<section id="trinta-dias">
+<h2 id="s-trinta-dias-de-treino">Thirty days of practice</h2>
+<p>Twenty short tasks, five a week. Check off what you’ve done; days off are already counted in.</p>
+<div class="uso" id="pla"><p class="forte" id="p-r" aria-live="polite"></p><div class="ht"><i id="p-b"></i></div><div id="p-l"></div><button type="button" class="link" id="p-apaga" hidden>Start the plan over</button></div>
+</section>
+<section id="no-dia">
+<h2 id="s-no-dia">On the day</h2>
+<ol>
+<li>Eat light and drink water. Use the bathroom.</li>
+<li>Arrive forty minutes early and set up the room.</li>
+<li>Test the sound, screen and clock with your first sentence.</li>
+<li>Chat with two people who will be watching. They become friendly faces.</li>
+<li>Warm up your voice for five minutes.</li>
+<li>Breathe out three times. Walk up. Stop. Look at someone. Only then begin.</li>
+<li>At the end, write down one thing that worked, before remembering what was missing.</li>
+</ol>
+<p>For one-on-one conversations, requests, disagreements and negotiation, also read <a href="/biblioteca/comunicacao/">Conversations that work</a>.</p>
+</section>
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">See what stuck</h2><p>6 quick questions. Making an effort to remember sticks better than rereading. If you miss one, the answer explains why and takes you to the chapter.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"How much of your nervousness does the audience usually notice?","o":["Far less than you imagine","Almost all of it, from your hands and voice","All of it, if the room is small"],"r":"Speakers feel it inside and think it shows. That is the illusion of transparency.","i":"#medo"},{"p":"Which of these is an idea, and not just a topic?","o":["Learning to listen takes two seconds","The importance of listening","Communication and listening at work"],"r":"An idea states something people would repeat in the hallway.","i":"#uma-ideia"},{"p":"You went blank. What should you do first?","o":["Stop, breathe and repeat your last idea","Apologize and explain what happened","Read the next slide out loud"],"r":"To the audience, it looks like a pause on purpose.","i":"#imprevistos"},{"p":"The text on the slide matches what you’re going to say. What happens?","o":["People read and listen less","People understand twice as much","Nothing, if the type is large"],"r":"Reading and listening compete for the same attention. A picture with a few words helps.","i":"#slides"},{"p":"How do you avoid “um” without getting stuck?","o":["Rehearse the transitions between ideas","Stop in silence in the middle of each sentence","Speak faster"],"r":"Fillers are born when you don’t know what comes next.","i":"#muletas"},{"p":"You were given twenty minutes. How much should you prepare?","o":["About sixteen","Exactly twenty","Twenty-five, to be safe"],"r":"Everything takes longer live. Eighty percent of the time leaves some slack.","i":"#ensaiar"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-fontes">Sources</h2>
+<p>Reviewed on December 29, 2026. Whatever appears without a cited study is common practice among public speaking teachers, not a research finding.</p>
+<ul class="lista-fontes">
+<li>Ferreira Marinho AC and others. <a href="https://repositorio.ufmg.br/handle/1843/53824">Fear of Public Speaking: Perception of College Students and Correlates</a>. Journal of Voice, 2017.</li>
+<li>Savitsky K, Gilovich T. The illusion of transparency and the alleviation of speech anxiety. Journal of Experimental Social Psychology, 2003;39:618-625.</li>
+<li>Ebrahimi OV and others. <a href="https://doi.org/10.3389/fpsyg.2019.00488">Psychological Interventions for the Fear of Public Speaking: A Meta-Analysis</a>. Frontiers in Psychology, 2019.</li>
+<li>Brooks AW. <a href="https://doi.org/10.1037/a0035325">Get excited: reappraising pre-performance anxiety as excitement</a>. Journal of Experimental Psychology: General, 2014.</li>
+<li><a href="https://doi.org/10.58734/plc-2025-0011">Getting Excited About Public Speaking: A Replication</a>. Psychology of Language and Communication, 2025.</li>
+<li>Christenfeld N. <a href="https://doi.org/10.1007/BF02175503">Does it hurt to say um?</a> Journal of Nonverbal Behavior, 1995.</li>
+<li>Lee JHN, Papafragou A. <a href="https://escholarship.org/uc/item/8579j2fh">Study on fillers and how speakers are judged</a>. Cognitive Science Society.</li>
+<li>Mayer RE, Heiser J, Lonn S. Cognitive constraints on multimedia learning: when presenting more material results in less understanding. Journal of Educational Psychology, 2001.</li>
+<li>Yaffe P. <a href="https://doi.org/10.1145/2043155.2043156">The 7% rule: fact, fiction, or misunderstanding</a>. Ubiquity, ACM, 2011.</li>
+<li>Ranehill E and others. <a href="https://doi.org/10.1177/0956797614553946">Assessing the robustness of power posing</a>. Psychological Science, 2015.</li>
+<li>Smith TE, Frymier AB. Get “real”: does practicing speeches before an audience improve performance? Communication Quarterly, 2006;54:111-125.</li>
+<li>Brazilian Society of Speech Therapy. <a href="https://assecom.ufersa.edu.br/wp-content/uploads/sites/24/2025/04/Campanha-da-Voz_-2025_-SBFA.pdf">Voice Campaign 2025</a> (in Portuguese).</li>
+<li>Aristotle, “Rhetoric”; Vieira, “Sermon of the Sexagesima” (1655).</li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+  var T={"copiou":"Copied.","ncopiou":"Couldn’t copy. Try printing.","ca":"Erase what is saved here? This can’t be undone.","apagou":"Erased.","es":["Record a one-minute voice message and listen to it","Tell a short story in a chat with friends","Ask a question in a shop or office, in a firm voice","Speak for one minute to someone you trust, standing up","Speak for three minutes to three people","Give an opinion at the start of a meeting","Ask a question at a talk","Read or make an announcement to a group","Present something for five minutes at work or school","Speak to people you don’t know"],"ea":"Before","ed":"After","er":"{a} steps done. In {b}, your nerves ended lower than they started.","er1":"1 step done. Repeat it until it gets boring.","rk":["Occasion","Who will be listening","The idea","Opening","Point 1","Point 2","Point 3","Last line"],"rf0":"Write the idea in one sentence, up to 20 words.","rf1":"{a} words. It fits in a hallway chat.","rf2":"{a} words. Trim it to 20.","rt":"{a}: up to {b}, about {c} words","rn":"Based on 80% of your time, to leave some slack, and 130 words per minute.","rh":"Talk card","min":"{a} min","mins":"{a} min {b} s","seg":"{a} s","te":{"e":"Tap the words that carry the weight of the sentence. One per sentence is usually enough.","p":"Tap the word after which you will stop and breathe.","s":"Tap where your voice rises: questions, lists that go on, surprise.","d":"Tap where your voice falls: the end of a statement, a conclusion."},"tx":"Who here has forgotten someone’s name two seconds after hearing it? Me too. It isn’t memory that fails. It’s attention. Today I want to show you just one thing: listening is a decision. And it takes two seconds.","tm":{"5":"e","10":"sp","12":"dp","15":"e","19":"edp","28":"ep","32":"edp","37":"dp"},"ti":"{a} words, about {b} out loud.","tpm":"{a} per minute","tpp":"Pause","tpc":"Start","tpr":"Again","ted":"Use my own text","tok":"Done, mark it up","aq":[["Loosen up","Roll your shoulders back, slowly. Let your head drop to one side and then the other. Yawn without shame.",40],["Air","Breathe in through the belly for a count of four. Let it out in a long “sss”, up to eight. Repeat.",50],["Lips","Make your lips flutter, “brrr”, going up and down like a quiet siren.",50],["Mmm","With your mouth closed, go “mmm” as if you liked the food, chewing slowly. Feel your nose buzz.",50],["Articulate","Say it slowly, with a big mouth: “Red lorry, yellow lorry.” Then a little faster.",60],["The first sentence","Standing up, say your first sentence three times, to the back of the room.",50]],"an":"Step {a} of {b}","af":"Voice ready. If anything burns or hurts, stop: warming up doesn’t hurt.","com":"Start","par":"Stop","rec":"Start again","om":"Sentence {a} of {b}","of":"One minute, twelve people. Now try it with real people, at lunch.","sl":{"antes":"Four sentences you’re also going to say. The audience reads them in ten seconds and waits for you, or doesn’t read and gets lost.","depois":"The title is the conclusion, and the picture shows the size of the problem. The number of agents and the hiring request stay in your voice."},"ge":[[14,"Write the idea and the outline."],[10,"Say it out loud, alone, outline in hand. Cut what’s left over."],[7,"Standing up, with cards only. Record it and listen once."],[5,"For someone you trust. Ask: what was the idea?"],[3,"For three or more people, with a clock and slides."],[1,"Once only, all the way through. Then rest."],[0,"Day of the talk. Just the first and the last line."]],"gf":"{a} days before","gf1":"The day before","gf0":"The day","gm":"Some of these dates have passed. Do the ones left, starting with saying it out loud.","gt":"My rehearsals","tem":["A food that reminds you of childhood","The worst advice you ever got","An object you wouldn’t lend","Why your neighborhood deserves a visit","Something that should be taught in school","The most important job no one notices","A time you changed your mind","Dogs or cats, and why","What you would do with one more hour a day","Someone who explains things well","Is it worth waking up early?","A rule you would change","The best spot in the house","A mistake that ended up helping","How to explain the internet to someone from 1950"],"vg":"Record","vp":"Stop","vgr":"Recording: {a}","vsem":"This browser doesn’t allow recording here. Use your phone’s recorder and count the pauses by ear.","vneg":"The microphone wasn’t allowed. Allow it in your browser settings and try again.","vcur":"Too short or too quiet. Speak for at least ten seconds, closer to the device.","vd":["Length","Pauses","Longest pause","Silence"],"vmc":"Fillers: {a}","v1":"Hardly any pauses. Next time, count to two after your most important sentence.","v2":"More than a third was silence. If you were thinking, rehearse the transitions. If it was on purpose, great.","v3":"There is breathing room between ideas. Listen for whether the pauses land at the end of sentences, not in the middle.","vh":"Your recordings","vl":"Pauses per minute: {a}. Silence: {b}%. Fillers: {c}.","i1":"Think: what is your point?","ip":["Point: give your answer.","Reason: why?","Example: a scene, a case.","Point: say it again and stop."],"if":"Done. Was it easier than it seemed before?","in1":"1 topic practiced.","in":"{a} topics practiced.","cn":"Scene {a} of {b}","cseg":"Next scene","cde":"Start again","cfim":"Surprises are part of it. Audiences tend to remember how you reacted more than what went wrong.","cs":[["In the middle of your talk, your mind goes blank.",[["“Oh, I’m so sorry, I forgot everything, how embarrassing.”",0,"It draws attention to the blank and makes the scare worse."],["Stop, drink some water and repeat your last idea in other words",1,"The pause looks like a choice, and repeating usually pulls out what came next."],["Start reading the slides",0,"It fills the time, but you lose the room and still don’t know where to go."]]],["The projector won’t turn on. Forty people are waiting.",[["Ask for ten minutes and call the technician",0,"The room cools down, and the screen becomes the subject."],["“I’ll tell it without the slides.” And open with the story",1,"If you know the idea, you don’t depend on the screen. Meanwhile, someone can try to fix it."],["Postpone the presentation",0,"Only if the screen is the talk itself, as in a surgery class."]]],["Someone asks with sarcasm: “Do you really believe that?”",[["“If you had read it, you’d know.”",0,"You gain an enemy and scare off whoever had a good question."],["“I do, and here is why. What would change your mind?”",1,"It answers the content, hands it back with respect and shows everyone else you’re calm."],["Laugh and move on",0,"It looks like dodging, and the doubt stays in the room."]]],["You had twenty minutes. The organizer says: “Make it eight.”",[["Say everything, very fast",0,"No one keeps anything, not even the main idea."],["Say the idea, one point with an example and the last line",1,"Eight good minutes are worth more than twenty squeezed ones. The rest goes in writing."],["Open by complaining about the delay",0,"It spends your time and gives the audience your bad mood."]]],["Someone in the front row yawns and checks the time.",[["Speak louder, looking at them",0,"It embarrasses them and pulls you out of the talk. They may just have slept badly."],["Carry on with those who are with you and, if many get tired, ask the room a question",1,"One yawn belongs to one person. Twenty are a warning to change the pace."],["Cut everything short and finish",0,"One person is not the audience."]]],["They ask something you don’t know.",[["Make up an answer that sounds right",0,"If anyone knows, you lose trust in everything you said before."],["“I don’t know. Does anyone here? If not, I’ll find out and send it by Friday.”",1,"Honesty with a deadline. And sometimes the answer is in the room."],["“That’s off topic.”",0,"It sounds like an excuse when it isn’t."]]]],"pl":[["Week 1: the voice",["Record one minute and listen once","Warm up your voice for five minutes","Read a page out loud, with pauses","Mark up a score and read along","Record again and compare the pauses"]],["Week 2: the idea",["Sum up a movie in a sentence of up to 20 words","Write three openings for the same topic","Tell someone a one-minute story","Swap a number for a comparison","Build a five-minute outline"]],["Week 3: body and improvising",["Speak for a minute standing, hands free","Practice eye contact with three people at the table","Three improvised topics in a row","Give an opinion in a group conversation","Ask a question in public"]],["Week 4: the audience",["Rehearse your outline for one person","Cut a third and rehearse again","Rehearse for three people, with a clock","Answer five hard questions from a friend","Present for real, for five minutes"]]],"pr":"{a} of {b} tasks","pf":"All twenty. Choose your next real talk."};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("plateia","sente",{"sente":{"voce":[46.0,45.0],"olhos":[38.0,32.2],"fundo":[67.8,13.9],"sinais":[50.9,50.4],"caderno":[26.0,34.0],"celular":[51.1,37.7],"vaga":[67.1,26.5],"sorriso":[41.9,25.2]},"real":{"voce":[38.4,43.9],"olhos":[38.2,36.0],"fundo":[67.5,19.6],"sinais":[50.9,50.4],"caderno":[26.0,34.0],"celular":[51.1,37.7],"vaga":[67.1,26.5],"sorriso":[41.9,25.2]}});cenario("sala","chega",{"chega":{"tela":[61.1,15.1],"janela":[21.1,20.5],"cadeiras":[28.1,55.2],"fios":[53.2,54.4],"caixas":[63.4,43.0],"mic":[74.3,43.6],"agua":[81.9,38.8],"marca":[64.8,46.2],"relogio":[51.6,50.5],"controle":[76.3,38.9]},"pronta":{"tela":[61.1,15.1],"janela":[21.1,20.5],"cadeiras":[37.2,49.9],"fios":[53.2,54.4],"caixas":[63.4,43.0],"mic":[69.4,32.4],"agua":[81.9,38.8],"marca":[64.8,46.2],"relogio":[51.6,50.5],"controle":[76.3,38.9]}});
+  function cheias(l){return l.filter(function(x){return x[1];});}
+  function tempo(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return m?(r?f(T.mins,{a:m,b:r}):f(T.min,{a:m})):f(T.seg,{a:r});}
+  function palavras(t){return (String(t).trim().match(/\S+/g)||[]).length;}
+  function barra(i,p){el(i).style.width=Math.min(100,Math.max(0,p))+"%";}
+  /* conta o tempo de verdade, mesmo se o navegador atrasar o relógio; devolve quem para */
+  function conta(seg,passo,fim){var z=Date.now(),t=setInterval(function(){var s=(Date.now()-z)/1000;if(s>=seg){clearInterval(t);fim();}else{passo(s);}},200);passo(0);return function(){clearInterval(t);};}
+  /* a tela não apaga no meio do treino, onde o aparelho deixa */
+  var acesa=null;function acende(l){try{if(l&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){acesa=w;},function(){});}else if(acesa){acesa.release();acesa=null;}}catch(e){}}
+
+  /* ---------- treino de conversa ---------- */
+  (function(){
+    var n=0;
+    function mostra(){
+      var s=T.cs[n],o=el("c-o");el("c-n").textContent=f(T.cn,{a:n+1,b:T.cs.length});el("c-f").textContent=s[0];el("c-r").textContent="";o.textContent="";
+      s[1].forEach(function(x){var b=bt(x[0],"op",function(){
+        todos("button",o).forEach(function(z){z.classList.remove("bom","ruim");});b.classList.add(x[1]?"bom":"ruim");
+        var r=el("c-r");r.textContent="";r.appendChild(cria("p",x[2]));
+        if(x[1]){var u=n===T.cs.length-1;if(u){r.appendChild(cria("p",T.cfim,"forte"));}r.appendChild(bt(u?T.cde:T.cseg,"",function(){n=u?0:n+1;mostra();el("c-f").focus();}));}
+      });o.appendChild(b);});
+    }
+    el("c-f").tabIndex=-1;mostra();
+  })();
+
+  /* ---------- escada ---------- */
+  (function(){
+    var K="oratoria-escada",v=le(K,{}),L=el("e-l");
+    function vai(){
+      var n=0,m=0;T.es.forEach(function(x,i){var a=v[i]||["",""],ok=a[0]!==""&&a[1]!=="";if(ok){n++;if(+a[1]<+a[0]){m++;}}L.children[i].classList.toggle("feito",ok);});
+      el("e-r").textContent=n?(n===1?T.er1:f(T.er,{a:n,b:m})):"";el("e-apaga").hidden=!Object.keys(v).length;
+    }
+    T.es.forEach(function(x,i){
+      var li=cria("li");li.appendChild(cria("span",x));var d=cria("div",null,"notas");
+      [T.ea,T.ed].forEach(function(r,k){var l=cria("label",r),s=cria("select");s.setAttribute("aria-label",r+": "+x);s.appendChild(cria("option","–")).value="";for(var j=0;j<11;j++){s.appendChild(cria("option",String(j))).value=j;}s.value=(v[i]||["",""])[k];
+        s.addEventListener("change",function(){var a=v[i]||["",""];a[k]=s.value;if(a[0]===""&&a[1]===""){delete v[i];}else{v[i]=a;}grava(K,v);vai();});l.appendChild(s);d.appendChild(l);});
+      li.appendChild(d);L.appendChild(li);
+    });
+    clique("e-apaga",function(){if(confirm(T.ca)){some(K);v={};todos("select",L).forEach(function(s){s.value="";});vai();}});vai();
+  })();
+
+  /* ---------- roteiro ---------- */
+  (function(){
+    var K="oratoria-roteiro",v=le(K,{v:[],m:10}),I=todos("[data-r]",el("rot")),M=el("r-m"),A=el("r-a"),nota=A.textContent;
+    I.forEach(function(x){x.value=v.v[+x.dataset.r]||"";});M.value=v.m;
+    function partes(){
+      var m=Math.min(180,Math.max(1,parseFloat(String(M.value).replace(",","."))||10)),s=m*60*0.8,p=[4,5,6].filter(function(i){return i<6||v.v[6];}),r=[[3,s*0.15]];
+      p.forEach(function(i){r.push([i,s*0.7/p.length]);});r.push([7,s*0.15]);return r.map(function(x){return [x[0],x[1],s];});
+    }
+    function vai(){
+      var n=palavras(v.v[2]||""),z=el("r-t"),q=0;el("r-f").textContent=n?f(n<=20?T.rf1:T.rf2,{a:n}):T.rf0;z.textContent="";
+      var u=cria("ol",null,"tempos");partes().forEach(function(x){q+=x[1];var li=cria("li",f(T.rt,{a:T.rk[x[0]],b:tempo(q),c:Math.round(x[1]/60*130/5)*5}));li.style.setProperty("--p",100*x[1]/x[2]+"%");u.appendChild(li);});z.appendChild(u);z.appendChild(cria("p",T.rn,"aviso"));
+    }
+    function guarda(){v.v=[];I.forEach(function(x){v.v[+x.dataset.r]=x.value;});v.m=M.value;grava(K,v);A.textContent=nota;vai();}
+    function l(){var t={},q=0;partes().forEach(function(x){q+=x[1];t[x[0]]=tempo(q);});return cheias(T.rk.map(function(x,i){return [t[i]?x+" ("+t[i]+")":x,(v.v[i]||"").trim()];}));}
+    I.concat([M]).forEach(function(x){x.addEventListener("input",guarda);});vai();
+    clique("r-imp",function(){imprime(T.rh,l());});clique("r-cop",function(){copia(emTexto(T.rh,l()),A);});
+    clique("r-apaga",function(){if(confirm(T.ca)){some(K);I.forEach(function(x){x.value="";});M.value=10;v={v:[],m:10};vai();A.textContent=T.apagou;}});
+  })();
+
+  abas(el("sopro"),"data-v",function(v){el("sopro").classList.toggle("falando",v==="fala");});
+  (function(){var S=el("sli");function vai(v){todos(".tela",S).forEach(function(x){x.hidden=x.dataset.v!==v;});el("s-x").textContent=T.sl[v];}abas(S,"data-v",vai);vai("antes");})();
+
+  /* ---------- partitura e leitura com rolagem ---------- */
+  (function(){
+    var K="oratoria-partitura",v=le(K,null)||{t:T.tx,m:T.tm,r:130},k="e",Q=el("t-p"),D=el("tp"),W=[],raf=0,pos=0,ult=0,anda=false;
+    function pinta(cx,toca){
+      cx.textContent="";W=[];var i=0;
+      v.t.trim().split(/\n+/).forEach(function(l){var p=cria("p");l.trim().split(/\s+/).forEach(function(x){
+        var n=i++,m=v.m[n]||"",b=cria(toca?"button":"span",x,"pal");if(toca){b.type="button";}
+        function cl(){m=v.m[n]||"";b.className="pal"+m.split("").map(function(c){return " m-"+c;}).join("");if(toca){b.setAttribute("aria-label",x+m.split("").map(function(c){return ", "+todos('[data-k="'+c+'"]',el("part"))[0].textContent;}).join(""));}}
+        if(toca){b.addEventListener("click",function(){m=v.m[n]||"";if(m.indexOf(k)>=0){m=m.replace(k,"");}else{if(k==="s"){m=m.replace("d","");}if(k==="d"){m=m.replace("s","");}m+=k;}if(m){v.m[n]=m;}else{delete v.m[n];}grava(K,v);cl();info();});}
+        cl();p.appendChild(b);p.appendChild(document.createTextNode(" "));W.push([b,m]);});cx.appendChild(p);});
+    }
+    function duracao(){var s=0,i=0;v.t.trim().split(/\s+/).forEach(function(x){s+=60/v.r+((v.m[i++]||"").indexOf("p")>=0?1:0);});return s;}
+    function info(){el("t-i").textContent=f(T.ti,{a:palavras(v.t),b:tempo(duracao())});}
+    function dica(){el("t-d").textContent=T.te[k];}
+    abas(el("part"),"data-k",function(x){k=x;dica();});dica();pinta(Q,true);info();
+    clique("t-limpa",function(){v.m={};grava(K,v);pinta(Q,true);info();});
+    clique("t-edita",function(){
+      var e=el("t-ed"),x=el("t-x"),abre=e.hidden;e.hidden=!abre;Q.hidden=abre;el("t-edita").textContent=abre?T.tok:T.ted;el("t-ler").disabled=abre;
+      if(abre){x.value=v.t===T.tx?"":v.t;x.focus();}else{var n=x.value.trim().slice(0,12000);if(!n){n=T.tx;if(v.t!==n){v.m=JSON.parse(JSON.stringify(T.tm));}v.t=n;}else if(n!==v.t){v.t=n;v.m={};}grava(K,v);pinta(Q,true);info();}
+    });
+    function vel(){el("tp-v").textContent=f(T.tpm,{a:v.r});}
+    function rot(){el("tp-p").textContent=anda?T.tpp:pos>=W.length?T.tpr:T.tpc;}
+    function marca(){W.forEach(function(w,i){w[0].classList.toggle("ja",i<Math.floor(pos));w[0].classList.toggle("agora",i===Math.floor(pos));});var a=W[Math.min(W.length-1,Math.floor(pos))][0],c=el("tp-t"),y=a.offsetTop-c.clientHeight*0.35;if(Math.abs(c.scrollTop-y)>4){c.scrollTo({top:y,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}
+    function quadro(t){
+      if(!anda){return;}var dt=Math.min(0.5,(t-ult)/1000);ult=t;var i=Math.floor(pos);
+      if(i<W.length){var d=60/v.r+(W[i][1].indexOf("p")>=0?1:0);pos+=dt/d;if(Math.floor(pos)!==i){if(pos>=W.length){pos=W.length;para();}marca();}}
+      raf=requestAnimationFrame(quadro);
+    }
+    function para(){anda=false;cancelAnimationFrame(raf);acende(false);rot();}
+    function comeca(){if(pos>=W.length){pos=0;}anda=true;ult=performance.now();acende(true);marca();rot();raf=requestAnimationFrame(quadro);}
+    clique("t-ler",function(){if(D.showModal){D.showModal();}else{D.setAttribute("open","");}pinta(el("tp-t"),false);pos=0;vel();rot();marca();el("tp-p").focus();});
+    clique("tp-p",function(){if(anda){para();}else{comeca();}});clique("tp-m",function(){v.r=Math.max(70,v.r-10);grava(K,v);vel();});clique("tp-r",function(){v.r=Math.min(220,v.r+10);grava(K,v);vel();});
+    function fecha(){para();pinta(Q,true);info();}
+    clique("tp-f",function(){if(D.close){D.close();}else{D.removeAttribute("open");fecha();}});D.addEventListener("close",fecha);
+  })();
+
+  /* ---------- aquecimento ---------- */
+  (function(){
+    var n=0,para=null,fim=false;
+    function mostra(){el("a-n").textContent=f(T.an,{a:n+1,b:T.aq.length});el("a-t").textContent=T.aq[n][0];el("a-x").textContent=T.aq[n][1];barra("a-b",0);}
+    function bot(){el("a-vai").textContent=para?T.par:fim?T.rec:T.com;el("a-pula").hidden=fim;}
+    function roda(){acende(true);para=conta(T.aq[n][2],function(s){barra("a-b",100*s/T.aq[n][2]);},passa);bot();}
+    function passa(){var ia=!!para;if(para){para();para=null;}if(n===T.aq.length-1){fim=true;acende(false);el("a-n").textContent="";el("a-t").textContent="";el("a-x").textContent=T.af;barra("a-b",100);bot();return;}n++;mostra();if(ia){roda();}else{bot();}}
+    clique("a-vai",function(){if(para){para();para=null;acende(false);barra("a-b",0);bot();return;}if(fim){fim=false;n=0;mostra();}roda();});clique("a-pula",passa);mostra();bot();
+  })();
+
+  /* ---------- olhar ---------- */
+  (function(){
+    var G=el("o-g"),N=12,para=null,at=-1,q=-1,tons=["#c98d63","#8a5636","#e6b48f","#6b4128"],rp=["#2c5f7c","#8e1537","#c98a12","#3f6b4f","#6a4a86"];
+    for(var i=0;i<N;i++){var s=svg("svg",{viewBox:"0 0 40 44"});s.appendChild(svg("path",{d:"M4 44c0-13 7-18 16-18s16 5 16 18z",fill:rp[(i*3)%5]}));s.appendChild(svg("circle",{cx:20,cy:15,r:10,fill:tons[(i*7+Math.floor(i/4))%4]}));s.appendChild(svg("path",{d:i%2?"M9 16C8 4 14 2 20 2s12 2 11 14c-3-6-7-7-11-7s-8 1-11 7z":"M9 14C9 5 14 3 20 3s11 2 11 11c-6-2-16-6-22 0z",fill:i%5===2?"#b9b2ae":"#2a1c18"}));G.appendChild(s);}
+    var ord=[0,7,2,9,5,11,4,3,8,1,6,10];
+    function apaga(){todos("svg",G).forEach(function(x){x.classList.remove("on");});}
+    clique("o-vai",function(){
+      if(para){para();para=null;apaga();acende(false);G.classList.remove("vai");el("o-m").textContent="";el("o-vai").textContent=T.com;return;}
+      q=-1;at=Math.floor(Math.random()*N);G.classList.add("vai");acende(true);
+      para=conta(60,function(s){var k=Math.floor(s/5);if(k!==q){q=k;apaga();G.children[ord[(k+at)%N]].classList.add("on");el("o-m").textContent=f(T.om,{a:k+1,b:N});}},function(){para=null;apaga();acende(false);G.classList.remove("vai");el("o-m").textContent=T.of;el("o-vai").textContent=T.rec;});
+      el("o-vai").textContent=T.par;
+    });
+  })();
+
+  /* ---------- ensaios até o dia ---------- */
+  (function(){
+    var K="oratoria-dia",D=el("g-d"),L=[];D.value=le(K,"");
+    function vai(){
+      var d=D.value?D.value.split("-").map(Number):null,h=new Date(),u=el("g-l"),velho=0;h.setHours(0,0,0,0);u.textContent="";L=[];
+      T.ge.forEach(function(x){var q=d?new Date(d[0],d[1]-1,d[2]-x[0]):null,nome=q?q.toLocaleDateString(loc,{weekday:"short",day:"numeric",month:"short"}):x[0]>1?f(T.gf,{a:x[0]}):x[0]?T.gf1:T.gf0,li=cria("li");if(q&&q<h){velho++;li.className="foi";}L.push([nome,x[1]]);li.appendChild(cria("b",nome));li.appendChild(cria("span",x[1]));u.appendChild(li);});
+      el("g-m").textContent=velho&&velho<T.ge.length?T.gm:"";
+    }
+    D.addEventListener("input",function(){if(D.value){grava(K,D.value);}else{some(K);}vai();});vai();
+    clique("g-imp",function(){imprime(T.gt,L);});clique("g-cop",function(){copia(emTexto(T.gt,L),el("g-m"));});
+  })();
+
+  function sorteia(onde){var a=onde.textContent,x;do{x=T.tem[Math.floor(Math.random()*T.tem.length)];}while(x===a);onde.textContent=x;}
+
+  /* ---------- gravador: o áudio fica na memória da página ---------- */
+  (function(){
+    var K="oratoria-gravacoes",g=null,url="",LIM=180,P=50;sorteia(el("v-t"));clique("v-o",function(){sorteia(el("v-t"));});
+    function diz(t){el("v-m").textContent=t;}
+    /* níveis em dB a cada 50 ms -> pausas de 0,35 s ou mais entre a primeira e a última fala */
+    function mede(n){
+      var o=n.slice().sort(function(a,b){return a-b;}),alto=o[Math.floor(o.length*0.92)],chao=o[Math.floor(o.length*0.05)];if(alto<-55){return null;}
+      var lim=Math.min(alto-14,Math.max(chao+6,alto-26)),v=n.map(function(x){return x>lim;}),a=v.indexOf(true),z=v.lastIndexOf(true);if(a<0||(z-a)*P<8000){return null;}
+      var ps=[],i=a,j,s=0;while(i<=z){if(v[i]){i++;continue;}j=i;while(!v[j]){j++;}if((j-i)*P>=350){ps.push([i,j]);s+=j-i;}i=j;}
+      return {a:a,z:z,p:ps,d:(z-a+1)*P/1000,m:ps.reduce(function(t,x){return Math.max(t,(x[1]-x[0])*P/1000);},0),s:Math.round(100*s/(z-a+1)),alto:alto,lim:lim};
+    }
+    function desenha(n,r){
+      var N=120,S=svg("svg",{viewBox:"0 0 600 90",role:"img","aria-label":T.vd[1]+": "+r.p.length+". "+T.vd[3]+": "+r.s+"%"}),q=(r.z-r.a+1)/N;
+      for(var i=0;i<N;i++){var x=r.a+i*q,m=-99;for(var k=Math.floor(x);k<Math.max(Math.floor(x)+1,x+q)&&k<=r.z;k++){m=Math.max(m,n[k]);}var pz=r.p.some(function(p){return x+q/2>=p[0]&&x+q/2<p[1];}),h=pz?6:Math.max(6,Math.min(84,84*(m-r.lim+8)/(r.alto-r.lim+12)));S.appendChild(svg("rect",{x:i*5+0.75,y:45-h/2,width:3.5,height:h,rx:1.75,"class":pz?"pz":"sim"}));}
+      el("v-s").textContent="";el("v-s").appendChild(S);
+    }
+    function num(x){return x.toLocaleString(loc,{maximumFractionDigits:1});}
+    function hist(){
+      var l=le(K,[]),h=el("v-h");h.textContent="";el("v-apaga").hidden=!l.length;if(!l.length){return;}h.appendChild(cria("p",T.vh,"forte"));var u=cria("ul",null,"semana solta");
+      l.slice().reverse().forEach(function(x){var li=cria("li");li.appendChild(cria("b",dia(x.q)));li.appendChild(cria("span",f(T.vl,{a:num(x.p/x.d*60),b:x.s,c:x.f})));u.appendChild(li);});h.appendChild(u);
+    }
+    function muleta(k){var l=le(K,[]),u=l[l.length-1];if(!u){return;}u.f=Math.max(0,u.f+k);grava(K,l);el("v-mc").textContent=f(T.vmc,{a:u.f});hist();}
+    clique("v-mp",function(){muleta(1);});clique("v-mm",function(){muleta(-1);});
+    function pronto(n,ped,tipo){
+      var r=mede(n);if(!r){diz(T.vcur);return;}diz("");el("v-r").hidden=false;desenha(n,r);
+      if(url){URL.revokeObjectURL(url);url="";}var A=el("v-a");A.hidden=!ped.length;if(ped.length){url=URL.createObjectURL(new Blob(ped,{type:tipo}));A.src=url;}
+      var D=el("v-d");D.textContent="";[tempo(r.d),String(r.p.length),num(r.m)+" s",r.s+"%"].forEach(function(x,i){var d=cria("div");d.appendChild(cria("dt",T.vd[i]));d.appendChild(cria("dd",x));D.appendChild(d);});
+      el("v-c").textContent=r.s>35?T.v2:r.p.length/r.d*60<4?T.v1:T.v3;var l=le(K,[]);l.push({q:Date.now(),d:Math.round(r.d),p:r.p.length,m:r.m,s:r.s,f:0});grava(K,l.slice(-10));muleta(0);
+    }
+    function para(){if(!g){return;}var x=g;g=null;x.para();acende(false);el("v-n").hidden=true;el("v-g").textContent=T.vg;el("v-o").hidden=false;
+      function fim(){x.st.getTracks().forEach(function(t){t.stop();});x.ac.close();pronto(x.n,x.ped,x.mr?x.mr.mimeType:"");}
+      if(x.mr&&x.mr.state!=="inactive"){x.mr.onstop=fim;x.mr.stop();}else{fim();}}
+    var AC=window.AudioContext||window.webkitAudioContext;
+    clique("v-g",function(){
+      if(g){para();return;}if(!AC||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){diz(T.vsem);return;}
+      var ac=new AC(),b=el("v-g");b.disabled=true;if(ac.resume){ac.resume();}
+      navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}).then(function(st){
+        b.disabled=false;var x={st:st,ac:ac,n:[],ped:[],mr:null},an=ac.createAnalyser(),z=Date.now(),b8;an.fftSize=2048;ac.createMediaStreamSource(st).connect(an);b8=new Uint8Array(an.fftSize);
+        if(window.MediaRecorder){try{x.mr=new MediaRecorder(st);x.mr.ondataavailable=function(e){if(e.data.size){x.ped.push(e.data);}};x.mr.start();}catch(e){x.mr=null;}}
+        var t=setInterval(function(){
+          an.getByteTimeDomainData(b8);var s=0,i,d;for(i=0;i<b8.length;i++){d=(b8[i]-128)/128;s+=d*d;}d=20*Math.log(Math.sqrt(s/b8.length)+1e-4)/Math.LN10;
+          var alvo=Math.floor((Date.now()-z)/P);while(x.n.length<alvo){x.n.push(d);}barra("v-b",(d+60)*2);diz(f(T.vgr,{a:tempo(alvo*P/1000)}));if(alvo*P>=LIM*1000){para();}
+        },P);
+        x.para=function(){clearInterval(t);};g=x;el("v-n").hidden=false;el("v-r").hidden=true;el("v-o").hidden=true;b.textContent=T.vp;acende(true);
+      },function(){b.disabled=false;ac.close();diz(T.vneg);});
+    });
+    window.addEventListener("pagehide",para);el("v-m").setAttribute("aria-live","off");
+    clique("v-apaga",function(){if(confirm(T.ca)){some(K);hist();el("v-r").hidden=true;diz(T.apagou);}});hist();
+  })();
+
+  /* ---------- improviso ---------- */
+  (function(){
+    var K="oratoria-temas",para=null,n=le(K,0);
+    function total(){el("i-n").textContent=n?(n===1?T.in1:f(T["in"],{a:n})):"";}
+    function limpa(t,b){para=null;acende(false);el("i-r").textContent="";el("i-x").textContent=t;el("i-vai").textContent=b;el("i-o").hidden=false;}
+    function fase(seg,txt,fim){var u="";para=conta(seg,function(s){el("i-r").textContent=Math.ceil(seg-s);var t=txt(s);if(t!==u){u=t;el("i-x").textContent=t;}},fim);}
+    sorteia(el("i-t"));clique("i-o",function(){sorteia(el("i-t"));el("i-x").textContent="";el("i-vai").textContent=T.com;});
+    clique("i-vai",function(){
+      if(para){para();limpa("",T.com);return;}el("i-vai").textContent=T.par;el("i-o").hidden=true;acende(true);
+      fase(30,function(){return T.i1;},function(){fase(60,function(s){return T.ip[Math.min(3,Math.floor(s/15))];},function(){n++;grava(K,n);total();limpa(T["if"],T.rec);});});
+    });total();
+  })();
+
+  /* ---------- trinta dias ---------- */
+  (function(){
+    var K="oratoria-plano",v=le(K,[]),L=el("p-l"),N=0;
+    function vai(){var n=v.length;el("p-r").textContent=n===N?T.pf:f(T.pr,{a:n,b:N});barra("p-b",100*n/N);el("p-apaga").hidden=!n;}
+    T.pl.forEach(function(s,i){var h=cria("fieldset");h.appendChild(cria("legend",s[0]));s[1].forEach(function(x){var k=N++,l=cria("label",null,"tarefa"),c=cria("input");c.type="checkbox";c.checked=v.indexOf(k)>=0;c.addEventListener("change",function(){v=v.filter(function(z){return z!==k;});if(c.checked){v.push(k);}grava(K,v);vai();});l.appendChild(c);l.appendChild(cria("span",x));h.appendChild(l);});L.appendChild(h);});
+    clique("p-apaga",function(){if(confirm(T.ca)){some(K);v=[];todos("input",L).forEach(function(c){c.checked=false;});vai();}});vai();
+  })();
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#4b46c0" aria-label="More books"><div><h2>On the same shelf</h2><a class="l" href="/en/biblioteca/financas/" style="--c:#0f5132;--t:#f6f3d8;--f:#d9b44a"><b style="font-family:l-brig7">Money in order</b><span>Budget, debts, savings and investments in Brazil, step by step.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="9" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="9" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="38.5" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="84" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="73" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="62" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="51" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="40" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="29" width="23" height="8.4" rx="4.2"/><rect class="b" x="68" y="18" width="23" height="8.4" rx="4.2"/><rect x="4" y="94" width="92" height="4" rx="2"/></svg></a><a class="l" href="/en/biblioteca/foco/" style="--c:#bf3a1a;--t:#ffffff;--f:#ffcdb8"><b style="font-family:l-brig7">Focus and attention</b><span>Environment, session method and training to reach deep work.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="5" opacity=".35"/><circle class="c" cx="50" cy="50" r="29" stroke-width="6" opacity=".70"/><circle class="b" cx="50" cy="50" r="14"/></svg></a><a class="l" href="/en/biblioteca/habitos/" style="--c:#26755a;--t:#ffffff;--f:#bdebd4"><b style="font-family:l-brig7">Habits that stick</b><span>Design routines that survive bad days and drop the ones that get in the way.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="13" cy="17" r="5.6"/><circle cx="27.8" cy="17" r="5.6"/><circle cx="42.6" cy="17" r="5.6"/><circle cx="57.4" cy="17" r="5.6"/><circle cx="72.2" cy="17" r="5.6"/><circle cx="87" cy="17" r="5.6"/><circle cx="13" cy="33.5" r="5.6"/><circle cx="27.8" cy="33.5" r="5.6"/><circle cx="42.6" cy="33.5" r="5.6"/><circle cx="57.4" cy="33.5" r="5.6"/><circle cx="72.2" cy="33.5" r="5.6"/><circle cx="87" cy="33.5" r="5.6"/><circle cx="13" cy="50" r="5.6"/><circle cx="27.8" cy="50" r="5.6"/><circle cx="42.6" cy="50" r="5.6"/><circle cx="57.4" cy="50" r="5.6"/><circle cx="72.2" cy="50" r="5.6"/><circle cx="87" cy="50" r="5.6"/><circle cx="13" cy="66.5" r="5.6"/><circle cx="27.8" cy="66.5" r="5.6"/><circle class="b" cx="42.6" cy="66.5" r="5.6"/><circle cx="57.4" cy="66.5" r="5.6" opacity=".25"/><circle cx="72.2" cy="66.5" r="5.6" opacity=".25"/><circle cx="87" cy="66.5" r="5.6" opacity=".25"/><circle cx="13" cy="83" r="5.6" opacity=".25"/><circle cx="27.8" cy="83" r="5.6" opacity=".25"/><circle cx="42.6" cy="83" r="5.6" opacity=".25"/><circle cx="57.4" cy="83" r="5.6" opacity=".25"/><circle cx="72.2" cy="83" r="5.6" opacity=".25"/><circle cx="87" cy="83" r="5.6" opacity=".25"/></svg></a><p><a href="/en/biblioteca/#aprender">Learning and living better</a><a href="/en/biblioteca/">All shelves</a><a href="/en/#contato">Found an error? Tell us</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="/biblioteca/leitor.js?v=f1cb06dd"></script><script type="module" src="/biblioteca/pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
