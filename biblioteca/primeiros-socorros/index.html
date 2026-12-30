@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Overpass:wght@800;900&amp;family=Atkinson+Hyperlegible+Next:wght@400;700;800&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/overpass-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/overpass-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+462-463,U+46A-46B,U+472-477,U+492-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4AF,U+4B2-4B3,U+4B6-4BB,U+4C0-4C2,U+4CB-4CC,U+4CF-4DF,U+4E2-4F9,U+51A-51D,U+20B4}@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/overpass-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+181,U+186-18A,U+18E-194,U+196-199,U+19D,U+1A0-1A1,U+1A4-1A5,U+1A9,U+1AC-1B4,U+1B7,U+1C0-1F5,U+1F8-21B,U+21E-21F,U+226-233,U+237,U+242-245,U+24B-24C,U+250-254,U+256-257,U+259,U+25B,U+25F-261,U+263,U+265-266,U+268-269,U+26E-26F,U+272,U+279,U+27D-27E,U+283,U+288-28E,U+292,U+294-295,U+29E,U+2A1-2A4,U+2A6-2A7,U+2A9-2AC,U+2B0,U+2B2,U+2B7-2BA,U+2BC,U+2C7,U+2C9,U+2D6,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+308-309,U+323,U+1E04-1E05,U+1E0C-1E0F,U+1E12-1E13,U+1E20-1E21,U+1E24-1E25,U+1E2E-1E2F,U+1E36-1E37,U+1E3C-1E3F,U+1E44-1E47,U+1E4A-1E4D,U+1E50-1E53,U+1E62-1E63,U+1E6C-1E71,U+1E80-1E85,U+1E92-1E93,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1-20AB,U+20AD-20BF,U+2113,U+2C64,U+2C6D,U+2C72-2C73,U+A78B-A78D,U+A7AA}@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/overpass-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Overpass';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/overpass-latin-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1E2E-1E2F,U+1E4C-1E4D,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FFFD}@font-face{font-family:'Overpass';font-style:normal;font-weight:900;font-display:swap;src:url(../fontes/overpass-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:'Overpass';font-style:normal;font-weight:900;font-display:swap;src:url(../fontes/overpass-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+462-463,U+46A-46B,U+472-477,U+492-49D,U+4A0-4A5,U+4AA-4AB,U+4AE-4AF,U+4B2-4B3,U+4B6-4BB,U+4C0-4C2,U+4CB-4CC,U+4CF-4DF,U+4E2-4F9,U+51A-51D,U+20B4}@font-face{font-family:'Overpass';font-style:normal;font-weight:900;font-display:swap;src:url(../fontes/overpass-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+100-130,U+132-151,U+154-17F,U+181,U+186-18A,U+18E-194,U+196-199,U+19D,U+1A0-1A1,U+1A4-1A5,U+1A9,U+1AC-1B4,U+1B7,U+1C0-1F5,U+1F8-21B,U+21E-21F,U+226-233,U+237,U+242-245,U+24B-24C,U+250-254,U+256-257,U+259,U+25B,U+25F-261,U+263,U+265-266,U+268-269,U+26E-26F,U+272,U+279,U+27D-27E,U+283,U+288-28E,U+292,U+294-295,U+29E,U+2A1-2A4,U+2A6-2A7,U+2A9-2AC,U+2B0,U+2B2,U+2B7-2BA,U+2BC,U+2C7,U+2C9,U+2D6,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+308-309,U+323,U+1E04-1E05,U+1E0C-1E0F,U+1E12-1E13,U+1E20-1E21,U+1E24-1E25,U+1E2E-1E2F,U+1E36-1E37,U+1E3C-1E3F,U+1E44-1E47,U+1E4A-1E4D,U+1E50-1E53,U+1E62-1E63,U+1E6C-1E71,U+1E80-1E85,U+1E92-1E93,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1-20AB,U+20AD-20BF,U+2113,U+2C64,U+2C6D,U+2C72-2C73,U+A78B-A78D,U+A7AA}@font-face{font-family:'Overpass';font-style:normal;font-weight:900;font-display:swap;src:url(../fontes/overpass-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Overpass';font-style:normal;font-weight:900;font-display:swap;src:url(../fontes/overpass-latin-wght-normal.woff2) format('woff2');unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+1E2E-1E2F,U+1E4C-1E4D,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Primeiros socorros em casa</title>
+<style>
+/* Colete de quem socorre: laranja, tinta escura e letra de placa de estrada. Os passos vêm grandes, para ler com pressa */
+:root {
+  --paper: #fbfaf7; --surface: #ffffff; --ink: #1d1b18; --muted: #5f5a53; --line: #ddd8cf; --accent: #a83a06; --accent-soft: #ffe1cc; --tint: #fff1e6; --quente: #b3131f; --segunda: #12694a; --marca: #ff7a1f; --palco: #ff7a1f;
+  --font-display: "Overpass", "Arial Narrow", sans-serif; --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --paper: #171513; --surface: #211e1b; --ink: #f4f0ea; --muted: #b9b1a6; --line: #423c35; --accent: #ff9c57; --accent-soft: #4d2a12; --tint: #33231a; --quente: #ff8d8d; --segunda: #7fd3ae; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:is(a, button, input, select, textarea, summary, .fala):focus-visible { outline: 3px solid var(--segunda); outline-offset: 2px; }
+.palco { background: var(--palco); color: #1d1b18; padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem clamp(2.25rem, 6vw, 4rem); }
+.palco > div { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0 0 1.25rem; font: 900 clamp(2.75rem, 11.5vw, 6.25rem)/0.95 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+.palco .lead { max-width: 34rem; margin: 0 0 2.25rem; font-size: 1.1875rem; line-height: 1.5; }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main > section { padding-top: 3.25rem; }
+main :is(p, ul, ol, blockquote, .atencao) { max-width: 42rem; }
+h2 { max-width: 42rem; margin: 0 0 1rem; font: 900 clamp(1.75rem, 5.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+h3 { max-width: 42rem; margin: 2.25rem 0 0.6rem; font: 800 1.375rem/1.2 var(--font-display); text-wrap: balance; }
+h2, h3, section { scroll-margin-top: 1rem; }
+p { margin: 0 0 1rem; } ul, ol { margin: 0 0 1.25rem; padding-left: 1.3rem; } li { margin-bottom: 0.6rem; } li::marker { color: var(--accent); font-weight: 700; }
+blockquote { margin: 1.25rem 0; padding: 0 0 0 1.1rem; border-left: 5px solid var(--marca); font: 500 1.1875rem/1.5 var(--font-display); }
+.credito { font-size: 0.9375rem; color: var(--muted); }
+.atencao { margin: 1.5rem 0; padding: 1rem 1.1rem; border-radius: 10px; background: var(--tint); }
+.rolar { max-width: 46rem; margin: 0 0 1.5rem; overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } th { font-size: 0.9375rem; color: var(--muted); font-weight: 500; } thead th { border-bottom: 2px solid var(--accent); } tbody td:first-child { font-weight: 700; }
+@media (max-width: 560px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tr, td { display: block; } tbody tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); } td { padding: 0.1rem 0; border: 0; } }
+.lista-fontes { font-size: 0.9375rem; color: var(--muted); } .lista-fontes li { overflow-wrap: anywhere; }
+
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #7a2a04; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #7a2a04, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #7a2a04; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.uso .fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+#conv .opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+.uso li { max-width: none; }
+.ht { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .ht i { display: block; height: 100%; background: var(--accent); }
+.uso > h3 { margin: 0 0 0.75rem; } .uso h3 + .aviso { margin-top: -0.4rem; }
+.cena { margin-bottom: 0.75rem; }
+.duplo { display: grid; gap: 0 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: end; }
+.uso :is(input[type="number"], input[type="date"]) { display: block; width: 100%; max-width: 14rem; margin-top: 0.3rem; min-height: 46px; padding: 0.5rem 0.7rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body); -webkit-appearance: none; appearance: none; }
+.lg { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; font-size: 0.875rem; } .lg i { width: 12px; height: 12px; border-radius: 3px; } .lg span { margin-right: 0.8rem; }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+
+
+@media (max-width: 480px) { .cena .pino { width: 1.35rem; height: 1.35rem; margin: -0.675rem; font-size: 0.8125rem; } }
+
+
+.discar { display: flex; flex-wrap: wrap; align-items: end; gap: 0.75rem 1rem; }
+.discar a { display: inline-flex; align-items: center; min-height: 60px; padding: 0.5rem 1.5rem; border-radius: 10px; background: #1d1b18; color: #fff; font: 900 1.5rem/1 var(--font-display); text-decoration: none; }
+.discar label { font-size: 0.9375rem; } .discar select { display: block; min-height: 44px; margin-top: 0.25rem; padding: 0.4rem 0.6rem; border: 1.5px solid #1d1b18; border-radius: 8px; background: #fff; color: #1d1b18; font: 400 16px/1.3 var(--font-body); }
+.discar :focus-visible { outline-color: #1d1b18; }
+a.tel, a.bom, a.tox { font-weight: 700; } a.tel, a.bom { white-space: nowrap; }
+.agora { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.6rem; max-width: 52rem; margin: 0 0 1.25rem; }
+.agora a { display: flex; flex-direction: column; justify-content: center; min-height: 5rem; padding: 0.7rem 0.85rem; border-radius: 8px; background: #1d1b18; color: #fff; text-decoration: none; } .agora strong { font: 800 1.1875rem/1.1 var(--font-display); } .agora small { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25; color: #ffc49b; }
+@media (prefers-color-scheme: dark) { .agora a { background: var(--accent-soft); } }
+@media (hover: hover) { .agora a:hover { background: #7a2a04; } }
+.acao { list-style: none; counter-reset: p; padding: 0; margin: 0 0 1.5rem; border-top: 3px solid var(--marca); }
+.acao li { counter-increment: p; position: relative; margin: 0; padding: 0.85rem 0 0.85rem 3.25rem; border-bottom: 1px solid var(--line); font-size: 1.125rem; line-height: 1.5; }
+.acao li::before { content: counter(p); position: absolute; left: 0; top: 0.8rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 6px; background: var(--marca); color: #1d1b18; font: 900 1.375rem/1 var(--font-display); padding-top: 0.15em; }
+.acao strong { font-weight: 800; }
+#eng3d, #bebe3d { max-width: 34rem; }
+#rit { text-align: center; } #b-peito { display: grid; place-content: center; gap: 0.1rem; width: 12rem; height: 12rem; margin: 0.5rem auto 1.25rem; padding: 0; border: 0; border-radius: 50%; background: #1d1b18; color: #fff; touch-action: manipulation; -webkit-user-select: none; user-select: none; } #b-peito span { font: 900 4rem/1 var(--font-display); font-variant-numeric: tabular-nums; } #b-peito small { font-size: 1rem; } #b-m { min-height: 3.1em; margin: 0 auto; }
+@media (prefers-color-scheme: dark) { #b-peito { background: #000; box-shadow: 0 0 0 2px var(--line); } }
+#b-peito.bate { animation: bate 0.4s ease-out; } @keyframes bate { 0% { background: #ff7a1f; color: #1d1b18; transform: scale(0.93); } 100% { transform: none; } } @media (prefers-reduced-motion: reduce) { @keyframes bate { 0%, 60% { background: #ff7a1f; color: #1d1b18; } } }
+.hora { margin: 0 !important; font: 900 3.5rem/1.1 var(--font-display); font-variant-numeric: tabular-nums; } .hora:empty, .diz:empty { display: none; } .diz { font-size: 1.125rem; } .rel.urgente { border: 3px solid var(--quente); } .rel.urgente :is(.hora, .diz) { color: var(--quente); font-weight: 800; }
+.uso fieldset { margin: 1.1rem 0 0; padding: 0; border: 0; min-width: 0; } .uso legend { padding: 0; margin-bottom: 0.3rem; font: 800 1.1875rem/1.3 var(--font-display); }
+.linha { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0.75rem; border-top: 1px solid var(--line); } .uso label.tarefa { flex: 1 1 14rem; display: flex; gap: 0.75rem; align-items: center; min-height: 48px; margin: 0; cursor: pointer; } .tarefa input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+.uso input[type="month"] { min-height: 44px; width: 11rem; margin: 0 0 0.4rem; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.3 var(--font-body); }
+#fic fieldset { margin: 1rem 0; padding: 0.9rem 0.9rem 0.1rem; border-radius: 8px; background: var(--tint); } #fic legend { float: left; width: 100%; } #fic legend + * { clear: both; }
+@media print { #impressao.geladeira h1 { font-size: 34pt; font-weight: 900; } #impressao.geladeira h2 { margin-top: 9pt; } #impressao.geladeira p { font-size: 14pt; } }
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="O que fazer enquanto a ajuda não chega, com desenhos, ritmo e ficha para a geladeira."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/primeiros-socorros/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/primeiros-socorros/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/primeiros-socorros/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/primeiros-socorros/"><meta property="og:title" content="Primeiros socorros em casa"><meta property="og:description" content="O que fazer enquanto a ajuda não chega, com desenhos, ritmo e ficha para a geladeira."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/primeiros-socorros.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png?v=2"><link rel="apple-touch-icon" href="../icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-lit7;src:url(../fontes/titulos/l-lit7.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}}</style><link rel="stylesheet" href="../pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#0b7a72"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#saude">Saúde</a><a class="i" href="/en/biblioteca/primeiros-socorros/" lang="en" hreflang="en" onclick="try{localStorage.idioma='en'}catch(e){}"><b>English</b><i aria-hidden="true">EN</i></a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<header class="palco"><div>
+<h1>Primeiros socorros em casa</h1>
+<p class="lead">O que fazer enquanto a ajuda não chega. Leia hoje, com calma, para lembrar no dia do susto.</p>
+<div class="discar"><a id="n-l" href="tel:192">Ligar 192</a><label>Número de<select id="n-p"></select></label></div>
+</div></header>
+<main>
+<section id="emergencia">
+<h2 id="s-se-esta-acontecendo-agora">Se está acontecendo agora</h2>
+<p>Toque no que você vê. Cada capítulo começa pelos passos, na ordem.</p>
+<div class="agora" role="group" aria-label="Emergências"><a href="#coracao-parou"><strong>Não respira</strong><small>ou só solta suspiros</small></a><a href="#engasgo"><strong>Engasgou</strong><small>não tosse, não fala</small></a><a href="#sangramento"><strong>Sangra muito</strong><small>corte, nariz, dente</small></a><a href="#queimadura"><strong>Queimou</strong><small>fogo, água quente, choque</small></a><a href="#veneno"><strong>Engoliu ou inalou</strong><small>remédio, produto, pilha</small></a><a href="#infarto"><strong>Dor no peito</strong><small>aperto, suor frio</small></a><a href="#avc"><strong>Boca torta</strong><small>braço fraco, fala enrolada</small></a><a href="#convulsao"><strong>Convulsão</strong><small>o corpo treme e não responde</small></a><a href="#falta-de-ar"><strong>Falta de ar</strong><small>alergia, asma</small></a><a href="#quedas"><strong>Caiu ou bateu</strong><small>cabeça, osso, idoso</small></a><a href="#picadas"><strong>Picada ou mordida</strong><small>escorpião, cobra, cachorro</small></a><a href="#febre-e-calor"><strong>Febre ou calor</strong><small>criança mole, insolação</small></a></div>
+<p>Na dúvida, ligue. O <a class="tel" href="tel:192">192</a> orienta por telefone enquanto a ajuda vem, e ligar cedo nunca atrapalha.</p>
+</section>
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min"><li><span><strong>Você primeiro.</strong> Só entre se o lugar for seguro.</span></li><li><span><strong>Não responde e não respira?</strong> Ligue e aperte o peito, forte e rápido.</span></li><li><span><strong>Engasgou sem som?</strong> Cinco nas costas, cinco na barriga. Em bebê, cinco no peito.</span></li><li><span><strong>Queimou?</strong> Água corrente fresca, e mais nada.</span></li><li><span><strong>Engoliu veneno?</strong> Não provoque vômito. Ligue com a embalagem na mão.</span></li></ol><h3 id="va-direto">Vá direto ao que você precisa</h3><ul class="pc-rumo"><li><a href="#o-ritmo"><b>Quero sentir o ritmo das compressões</b>Som e treino com o dedo</a></li><li><a href="#bebe"><b>Tenho bebê em casa</b>A manobra em desenho</a></li><li><a href="#pilha"><b>Sumiu uma pilha redonda</b>O que fazer agora</a></li><li><a href="#cabeca"><b>A criança bateu a cabeça</b>Quando levar, e se pode dormir</a></li><li><a href="#kit"><b>Quero montar a caixa</b>Lista com validade</a></li><li><a href="#vistoria"><b>Quero prevenir</b>Vistoria de dez minutos</a></li><li><a href="#ficha"><b>Deixo as crianças com alguém</b>Ficha para a geladeira</a></li><li><a href="#e-agora"><b>Quero me testar</b>Sete cenas para decidir</a></li></ul></div></section><!--/abre-->
+<section id="primeiro-minuto">
+<h2 id="s-o-primeiro-minuto">O primeiro minuto</h2>
+<ol class="acao">
+<li><strong>Pare e olhe.</strong> Fogo, fio, gás, vidro, carro, água? Se o lugar é perigoso, resolva isso primeiro ou espere do lado de fora. Você machucado são duas vítimas.</li>
+<li><strong>Chame.</strong> Toque nos ombros e fale alto: “Você está bem?”. Em bebê, toque na sola do pé.</li>
+<li><strong>Veja a respiração</strong> por até dez segundos, olhando o peito. Suspiros soltos, como de peixe fora d’água, não contam como respirar.</li>
+<li><strong>Não responde e não respira direito?</strong> Ligue <a class="tel" href="tel:192">192</a> no viva-voz e vá para as <a href="#coracao-parou">compressões</a>.</li>
+<li><strong>Não responde, mas respira bem?</strong> Ligue <a class="tel" href="tel:192">192</a> e, se não houve queda nem pancada, vire a pessoa de lado.</li>
+</ol>
+<h3 id="o-que-dizer">O que dizer ao telefone</h3>
+<ol>
+<li><strong>Onde.</strong> Rua, número, bairro, ponto de referência, andar. Se a ligação cair, já sabem aonde ir.</li>
+<li><strong>O que aconteceu</strong> e a que horas começou.</li>
+<li><strong>Como a pessoa está:</strong> responde? respira? sangra? idade aproximada.</li>
+<li><strong>Só desligue quando mandarem.</strong> Peça a alguém que abra o portão, prenda o cachorro e acenda a luz da frente.</li>
+</ol>
+<p>No Brasil, o 192 é o SAMU e o 193 são os bombeiros. As duas ligações são gratuitas. Se você estiver em outro país, escolha o número no alto da página.</p>
+<h3 id="de-lado">Virar de lado</h3>
+<p>Serve para quem está desacordado e respirando bem, sem suspeita de queda, batida ou acidente. De lado, a língua e o vômito não fecham a passagem do ar.</p>
+<figure class="cenario" id="lado3d">
+<div class="cena" style="aspect-ratio:1300/806">
+<img data-m="lado" class="on" src="fig/lado.webp" width="1300" height="806" loading="lazy" alt="Pessoa deitada de lado, com a perna de cima dobrada na frente, a mão de cima sob o rosto e a boca voltada para baixo.">
+</div>
+<ol class="achados" data-m="lado">
+<li data-p="braco"><strong>Braço de baixo</strong> esticado para a frente, para o corpo não rolar.</li>
+<li data-p="maorosto"><strong>Mão de cima sob o rosto,</strong> com a cabeça um pouco para trás.</li>
+<li data-p="joelho"><strong>Joelho de cima dobrado,</strong> apoiado no chão. Puxe por ele para virar a pessoa na sua direção.</li>
+<li data-p="boca"><strong>Boca para baixo,</strong> para o vômito escorrer para fora.</li>
+</ol>
+<figcaption>Fique ao lado e olhe a respiração até o socorro chegar.</figcaption>
+</figure>
+
+<div class="atencao"><p><strong>Continue olhando a respiração.</strong> Se ela parar ou virar suspiros, deite a pessoa de costas e comece as compressões.</p></div>
+</section>
+<section id="coracao-parou">
+<h2 id="s-nao-responde-e-nao-respira">Não responde e não respira</h2>
+<ol class="acao">
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> no viva-voz e mande alguém buscar um desfibrilador (DEA), se houver no prédio.</li>
+<li><strong>Deite a pessoa de costas</strong> no chão firme e ajoelhe ao lado do peito.</li>
+<li><strong>Mãos no centro do peito,</strong> uma sobre a outra, na metade de baixo do osso do meio.</li>
+<li><strong>Aperte forte e rápido.</strong> Pelo menos 5 cm de fundo, sem passar de 6, de 100 a 120 vezes por minuto. Deixe o peito voltar todo.</li>
+<li><strong>Não pare</strong> até a pessoa se mexer, o socorro assumir ou o DEA pedir. Troque com alguém a cada dois minutos.</li>
+</ol>
+<figure class="cenario" id="rcp3d">
+<div class="cena" style="aspect-ratio:1300/858">
+<img data-m="rcp" class="on" src="fig/rcp.webp" width="1300" height="858" loading="lazy" alt="Pessoa deitada de costas no chão e outra ajoelhada ao lado, com os braços esticados e as mãos no centro do peito.">
+</div>
+<ol class="achados" data-m="rcp">
+<li data-p="maos"><strong>Mãos no centro do peito,</strong> uma sobre a outra. Só a base da mão aperta.</li>
+<li data-p="bracos"><strong>Braços esticados.</strong> A força vem do peso do corpo, e não dos cotovelos.</li>
+<li data-p="ombros"><strong>Ombros em cima das mãos.</strong> Se cansar rápido, você está longe demais.</li>
+<li data-p="joelhos"><strong>Joelhos encostados na pessoa,</strong> em chão firme. Cama e sofá afundam e tiram a força.</li>
+</ol>
+<figcaption>A seta mostra o movimento: 5 cm para baixo e volta completa.</figcaption>
+</figure>
+
+<p>Em adulto, só as compressões já valem muito. Você não precisa soprar se não tem treino. Costela pode quebrar, e isso tem conserto. Coração parado não pode esperar.</p>
+<h3 id="o-ritmo">O ritmo</h3>
+<p>Ligue o som e acompanhe. No modo treino, toque no botão como se estivesse apertando o peito e veja se está rápido demais ou devagar demais.</p>
+<div class="uso" id="rit"><div class="abas" role="group" aria-label="Modo"><button type="button" aria-pressed="true" data-v="som">Ouvir o ritmo</button><button type="button" aria-pressed="false" data-v="toque">Treinar</button></div><button type="button" id="b-peito"><span id="b-n"></span><small id="b-l"></small></button><p id="b-m" aria-live="polite"></p><p class="aviso">No iPhone, tire do modo silencioso para ouvir.</p></div>
+<h3 id="o-dea">O desfibrilador</h3>
+<p>Ligue o aparelho e faça o que ele fala. Cole as pás na pele seca, como no desenho delas. Ninguém encosta na pessoa quando ele avisar. Ele só dá o choque se for preciso, então não há como errar para pior.</p>
+<h3 id="crianca-e-bebe">Criança e bebê</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Idade</th><th scope="col">Como apertar</th><th scope="col">Fundura</th></tr></thead><tbody>
+<tr><td>Bebê, até 1 ano</td><td>Base de uma mão no centro do peito, logo abaixo da linha dos mamilos, ou os dois polegares com as mãos em volta do tronco</td><td>Cerca de 4 cm</td></tr>
+<tr><td>Criança</td><td>Uma ou duas mãos, conforme o tamanho</td><td>Cerca de 5 cm</td></tr>
+</tbody></table></div>
+<p>Em criança, o coração costuma parar por falta de ar. Por isso, se você souber, faça <strong>30 compressões e 2 sopros</strong> leves, só até o peito subir. Se não souber, faça só as compressões e siga a orientação do <a class="tel" href="tel:192">192</a>.</p>
+<h3 id="afogamento">Afogamento</h3>
+<p>Não entre na água sem treino: jogue uma boia, uma corda, uma garrafa grande vazia e fechada. Fora d’água, se a pessoa não responde e não respira, a diretriz europeia de 2025 manda começar por <strong>5 sopros</strong> e seguir com as compressões. Não aperte a barriga para tirar água. Quem se afogou e melhorou também precisa ser avaliado no mesmo dia.</p>
+</section>
+<section id="engasgo">
+<h2 id="s-engasgo">Engasgo</h2>
+<ol class="acao">
+<li><strong>Consegue tossir, falar ou chorar?</strong> Deixe tossir. Não bata nas costas nem ponha o dedo na boca. Fique junto.</li>
+<li><strong>Não sai som, não entra ar?</strong> Mande alguém ligar <a class="tel" href="tel:192">192</a> e comece já.</li>
+<li><strong>5 pancadas nas costas,</strong> entre as escápulas, com a base da mão e o tronco inclinado para a frente.</li>
+<li><strong>5 apertos na barriga,</strong> acima do umbigo, para dentro e para cima. <strong>Em bebê, nunca na barriga:</strong> são 5 compressões no peito.</li>
+<li><strong>Repita 5 e 5</strong> até sair ou até a pessoa desmaiar. Se desmaiar, deite no chão, ligue <a class="tel" href="tel:192">192</a> e comece as <a href="#coracao-parou">compressões</a>.</li>
+</ol>
+<h3 id="adulto-e-crianca">Adulto e criança com mais de 1 ano</h3>
+<figure class="cenario" id="eng3d">
+<div class="abas" role="group" aria-label="Manobra"><button type="button" aria-pressed="true" data-m="costas">5 nas costas</button><button type="button" aria-pressed="false" data-m="abdome">5 na barriga</button></div>
+<div class="cena" style="aspect-ratio:1000/1020">
+<img data-m="costas" class="on" src="fig/engasgo-costas.webp" width="1000" height="1020" loading="lazy" alt="Pessoa inclinada para a frente enquanto outra apoia o peito dela com uma mão e bate entre as escápulas com a outra.">
+<img data-m="abdome" src="fig/engasgo-barriga.webp" width="1000" height="1020" loading="lazy" alt="Pessoa de pé abraçada por trás, com os punhos de quem ajuda acima do umbigo e uma seta para dentro e para cima.">
+</div>
+<ol class="achados" data-m="costas">
+<li data-p="lado"><strong>Fique ao lado,</strong> um pouco atrás.</li>
+<li data-p="apoio"><strong>Apoie o peito</strong> com uma mão e incline a pessoa bem para a frente.</li>
+<li data-p="maobate"><strong>Base da mão,</strong> entre as escápulas, com força. Cada pancada tenta soltar o objeto.</li>
+<li data-p="cabeca"><strong>Olhe a boca.</strong> Saiu? Pare. Não saiu em cinco? Vá para a barriga.</li>
+</ol>
+<ol class="achados" data-m="abdome" hidden>
+<li data-p="atras"><strong>Fique atrás,</strong> com um pé entre os pés da pessoa, para segurá-la se desmaiar.</li>
+<li data-p="punho"><strong>Punho fechado</strong> entre o umbigo e o fim do osso do peito, com a outra mão por cima.</li>
+<li data-p="seta"><strong>Para dentro e para cima,</strong> num puxão só, cinco vezes.</li>
+</ol>
+<figcaption>Em grávidas no fim da gestação, o aperto é no meio do peito.</figcaption>
+</figure>
+
+<p>Em grávida no fim da gestação, ou quando seus braços não dão a volta na barriga, troque o aperto da barriga por aperto no <strong>meio do peito</strong>. Em criança, ajoelhe para ficar da altura dela.</p>
+<h3 id="bebe">Bebê com menos de 1 ano</h3>
+<figure class="cenario" id="bebe3d">
+<div class="abas" role="group" aria-label="Manobra no bebê"><button type="button" aria-pressed="true" data-m="costas">5 nas costas</button><button type="button" aria-pressed="false" data-m="peito">5 no peito</button></div>
+<div class="cena" style="aspect-ratio:1000/940">
+<img data-m="costas" class="on" src="fig/bebe-costas.webp" width="1000" height="940" loading="lazy" alt="Pessoa sentada com o bebê de bruços sobre a coxa, cabeça mais baixa que o corpo, e a mão pronta para bater entre as escápulas.">
+<img data-m="peito" src="fig/bebe-peito.webp" width="1000" height="940" loading="lazy" alt="O mesmo bebê, agora de barriga para cima, com a cabeça mais baixa e a base da mão no centro do peito.">
+</div>
+<ol class="achados" data-m="costas">
+<li data-p="coxa"><strong>Sente e apoie</strong> o bebê de bruços no antebraço, sobre a coxa.</li>
+<li data-p="queixo"><strong>Segure o queixo</strong> sem apertar a garganta. A cabeça fica mais baixa que o corpo.</li>
+<li data-p="mao"><strong>Base da mão,</strong> cinco vezes, entre as escápulas.</li>
+</ol>
+<ol class="achados" data-m="peito" hidden>
+<li data-p="apoio"><strong>Vire segurando a cabeça.</strong> Ela continua mais baixa que o corpo.</li>
+<li data-p="mao"><strong>Base de uma mão</strong> no centro do peito, logo abaixo da linha dos mamilos. Cinco apertos, cerca de 4 cm.</li>
+<li data-p="cabeca"><strong>Olhe a boca.</strong> Só tire o que estiver à vista. Volte para as costas se não saiu.</li>
+</ol>
+<figcaption>No Brasil, ainda se ensina o aperto com dois dedos. Desde 2025, a diretriz americana prefere a base da mão, que alcança a fundura certa.</figcaption>
+</figure>
+
+<h3 id="engasgo-com-leite">Engasgou com leite ou água</h3>
+<p>Líquido raramente fecha a passagem do ar por completo. A Sociedade Brasileira de Pediatria orienta sentar ou inclinar a criança, limpar a boca com um pano e observar, sem fazer as manobras. Se parar de respirar, esfregue as costas com delicadeza. Se não voltar ou desmaiar, ligue <a class="tel" href="tel:192">192</a> e comece a reanimação.</p>
+<h3 id="engasgo-sozinho">Sozinho em casa</h3>
+<p>Ligue <a class="tel" href="tel:192">192</a> e deixe a linha aberta, mesmo sem conseguir falar. Bata na porta de um vizinho. Aperte a própria barriga com o punho, para dentro e para cima, ou empurre-a contra o encosto de uma cadeira.</p>
+<div class="atencao"><p><strong>Não procure com o dedo às cegas:</strong> o objeto pode descer mais. Tire só o que estiver à vista. <strong>Depois das manobras, vá ao médico,</strong> mesmo que tudo pareça bem.</p></div>
+<p>A ordem mudou em outubro de 2025: a Associação Americana do Coração passou a pôr as pancadas nas costas antes dos apertos na barriga. Muitos cartazes ainda mostram só a barriga. A orientação da Sociedade Brasileira de Pediatria de agosto de 2025, anterior à mudança, também indica só a barriga para maiores de 1 ano.</p>
+</section>
+<section id="sangramento">
+<h2 id="s-cortes-e-sangramento">Cortes e sangramento</h2>
+<ol class="acao">
+<li><strong>Aperte direto em cima</strong> com pano limpo ou gaze, com força, sem ficar espiando.</li>
+<li><strong>Encharcou?</strong> Ponha outro pano por cima e aperte mais.</li>
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> se o sangue jorra, forma poça, não para com pressão ou a pessoa fica pálida, fria e confusa.</li>
+<li><strong>Quando parar,</strong> enfaixe firme, sem deixar os dedos roxos ou dormentes.</li>
+</ol>
+<h3 id="corte-pequeno">Corte pequeno</h3>
+<p>Lave com água corrente e sabão, seque em volta e cubra. Precisa de avaliação no mesmo dia se for fundo, aberto, no rosto, na mão ou na junta, se tiver sujeira que não sai, ou se a vacina de tétano estiver atrasada.</p>
+<h3 id="objeto-preso">Faca, vidro ou prego fincado</h3>
+<p>Não puxe. Ele pode estar segurando o sangue. Apoie em volta com panos para não mexer e chame ajuda.</p>
+<h3 id="torniquete">Torniquete</h3>
+<p>É para braço ou perna que sangra a ponto de ameaçar a vida e não para com pressão forte. Use uma faixa larga, com 5 cm ou mais, nunca fio ou arame. Aperte de 5 a 7 cm acima do corte, fora da junta, até parar de sangrar. Anote a hora e não afrouxe: quem tira é o socorro. Nunca use em picada de cobra ou escorpião.</p>
+<h3 id="dedo-cortado">Dedo ou parte do corpo que se soltou</h3>
+<p>Primeiro pare o sangue. Depois embrulhe a parte em gaze ou pano limpo úmido, feche num saco e ponha esse saco dentro de outro com água e gelo. O gelo não pode tocar nela. Leve junto.</p>
+<h3 id="nariz">Nariz sangrando</h3>
+<ol>
+<li>Sente e incline a cabeça <strong>para a frente</strong>. Para trás, o sangue vai para a garganta.</li>
+<li>Aperte a parte mole do nariz, as duas narinas, por <strong>10 a 15 minutos</strong>, sem soltar para conferir.</li>
+<li>Não parou em 15 minutos, houve pancada forte, tontura ou uso de anticoagulante? Procure atendimento.</li>
+</ol>
+<div class="uso rel" data-r="nariz"><p class="hora" aria-hidden="true"></p><p class="diz" aria-live="polite"></p><button type="button"></button></div>
+<h3 id="dente">Dente que caiu inteiro</h3>
+<p>Só vale para dente permanente. Segure pela coroa, sem tocar na raiz. Se estiver sujo, enxágue por menos de dez segundos. Tente encaixar no lugar e morder um pano. Se não der, embrulhe em filme plástico ou ponha em leite, nunca em água da torneira, e corra ao dentista. Dente de leite não se recoloca.</p>
+</section>
+<section id="queimadura">
+<h2 id="s-queimaduras-e-choque">Queimaduras e choque</h2>
+<ol class="acao">
+<li><strong>Tire do calor.</strong> Fogo na roupa: pare, deite e role.</li>
+<li><strong>Água corrente fresca,</strong> sem jato forte, já. No Brasil, o Ministério da Saúde fala em cerca de 10 minutos; outras diretrizes vão até 20. Em criança pequena, molhe só a queimadura e cubra o resto, para ela não esfriar demais.</li>
+<li><strong>Tire anel, pulseira, cinto e roupa solta</strong> antes de inchar. O que grudou fica.</li>
+<li><strong>Cubra de leve</strong> com pano limpo ou filme plástico, sem apertar.</li>
+</ol>
+<div class="uso rel" data-r="queima"><p class="hora" aria-hidden="true"></p><p class="diz" aria-live="polite"></p><button type="button"></button></div>
+<p><strong>Não passe nada:</strong> manteiga, pasta de dente, pó de café, clara de ovo, gelo direto ou pomada por conta própria. Não fure as bolhas.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Ligue para a emergência</th><th scope="col">Vá ao pronto-socorro</th></tr></thead><tbody>
+<tr><td>Queimou muito do corpo, inalou fumaça, está rouco ou com dificuldade de respirar</td><td>Bolhas maiores do que a palma da mão da pessoa</td></tr>
+<tr><td>Choque de alta tensão, desmaio, explosão</td><td>Rosto, mãos, pés, genitais ou junta</td></tr>
+<tr><td>Bebê ou idoso com queimadura extensa</td><td>Pele branca, preta ou que não dói; queimadura por produto químico ou eletricidade</td></tr>
+</tbody></table></div>
+<h3 id="produto-quimico">Produto químico</h3>
+<p>Na pele: tire a roupa molhada de produto e lave com água corrente por <strong>15 minutos</strong> ou mais. No olho: abra as pálpebras e lave por <strong>15 minutos</strong>, com a água correndo do nariz para fora, sem levar o produto ao outro olho. Depois ligue para o <a class="tox" href="tel:08007226001">0800 722 6001, o telefone de intoxicações</a>.</p>
+<div class="uso rel" data-r="quimico"><p class="hora" aria-hidden="true"></p><p class="diz" aria-live="polite"></p><button type="button"></button></div>
+<h3 id="choque">Choque elétrico</h3>
+<ol class="acao">
+<li><strong>Não encoste na pessoa.</strong> Desligue o disjuntor ou a chave geral.</li>
+<li><strong>Fio da rua caído?</strong> Fique longe, não deixe ninguém chegar perto e ligue <a class="bom" href="tel:193">193</a>.</li>
+<li><strong>Energia cortada,</strong> veja se responde e respira. Se não, <a href="#coracao-parou">compressões</a>.</li>
+<li><strong>Desmaio, queimadura, dor no peito ou coração acelerado:</strong> atendimento já, mesmo que a marca na pele seja pequena.</li>
+</ol>
+<h3 id="panela-em-chamas">Panela em chamas</h3>
+<p>Desligue a boca do fogão, abafe com a tampa ou uma assadeira e deixe tampada até esfriar. <strong>Água no óleo quente espalha o fogo.</strong> Se passou da panela, saia, feche a porta e ligue <a class="bom" href="tel:193">193</a>.</p>
+<h3 id="gas">Cheiro de gás</h3>
+<p>Não acenda nem apague a luz, não use campainha, fósforo ou celular ali dentro. Feche o registro, abra portas e janelas, tire todos e ligue <a class="bom" href="tel:193">193</a> do lado de fora.</p>
+</section>
+<section id="veneno">
+<h2 id="s-veneno-remedio-e-pilha">Veneno, remédio e pilha</h2>
+<ol class="acao">
+<li><strong>Tire da mão e da boca</strong> o que sobrou. Guarde a embalagem.</li>
+<li><strong>Desmaiado, em convulsão ou sem respirar bem?</strong> Ligue <a class="tel" href="tel:192">192</a>.</li>
+<li><strong>Acordado?</strong> Ligue agora para o <a class="tox" href="tel:08007226001">0800 722 6001, o telefone de intoxicações</a>, mesmo sem sintomas, e diga o produto, a quantidade, a hora e o peso da criança.</li>
+<li><strong>Não provoque vômito.</strong> O que queimou descendo queima de novo subindo e pode ir para o pulmão.</li>
+<li><strong>Não dê leite, água, óleo ou carvão</strong> sem mandarem.</li>
+</ol>
+<h3 id="pilha">Engoliu pilha ou bateria redonda</h3>
+<div class="atencao"><p><strong>É corrida contra o relógio.</strong> A bateria pode queimar o esôfago em cerca de duas horas, mesmo sem a criança reclamar. Vá direto ao hospital, sem esperar sintomas.</p></div>
+<p>O centro de intoxicações dos Estados Unidos orienta dar mel <strong>no caminho</strong>, sem atrasar a saída, só se tudo isto for verdade: a criança tem <strong>1 ano ou mais</strong>, consegue engolir e a bateria foi engolida há menos de 12 horas. São 10 ml, ou duas colheres de chá, a cada 10 minutos, no máximo seis vezes. <strong>Menor de 1 ano não pode comer mel.</strong> Nada mais de comida ou bebida. Ímãs engolidos também são caso de hospital.</p>
+<h3 id="misturas">Misturas que soltam gás</h3>
+<p>Água sanitária com vinagre, limpa-forno, ácido muriático ou amoníaco solta gás tóxico. Se já misturou e o cheiro ardeu, saia para o ar livre, deixe a porta aberta e ligue para o <a class="tox" href="tel:08007226001">0800 722 6001, o telefone de intoxicações</a>.</p>
+</section>
+<section id="coracao-e-cerebro">
+<h2 id="s-coracao-e-cerebro">Coração e cérebro</h2>
+<h3 id="infarto">Dor no peito</h3>
+<p>Aperto, peso ou queimação no peito, que pode ir para braço, costas, pescoço ou queixo, com suor frio, enjoo ou falta de ar. Em mulheres, idosos e diabéticos, pode vir só cansaço estranho, enjoo ou falta de ar.</p>
+<ol class="acao">
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> já, sem esperar passar.</li>
+<li><strong>Sente a pessoa</strong> e afrouxe a roupa. Ela não anda, não dirige e não fica sozinha.</li>
+<li><strong>Pergunte ao atendente sobre aspirina.</strong> Ela pode ajudar, mas faz mal a quem tem alergia ou sangramento. Sem a orientação, não dê.</li>
+<li><strong>Desmaiou e não respira?</strong> <a href="#coracao-parou">Compressões</a>.</li>
+</ol>
+<h3 id="avc">AVC</h3>
+<ol class="acao">
+<li><strong>Sorriso.</strong> Peça que sorria. A boca entorta?</li>
+<li><strong>Abraço.</strong> Peça que levante os dois braços. Um cai?</li>
+<li><strong>Música.</strong> Peça que repita uma frase ou cante. Sai enrolado?</li>
+<li><strong>Urgência.</strong> Um sinal basta: ligue <a class="tel" href="tel:192">192</a> e diga <strong>a que horas a pessoa foi vista bem pela última vez</strong>.</li>
+</ol>
+<p>Também contam perda súbita da visão, desequilíbrio e a pior dor de cabeça da vida. Não dê comida, água nem remédio, nem aspirina. Se os sinais sumirem, vá do mesmo jeito.</p>
+<h3 id="convulsao">Convulsão</h3>
+<ol class="acao">
+<li><strong>Olhe o relógio</strong> na hora em que começou.</li>
+<li><strong>Afaste móveis</strong> e ponha algo macio sob a cabeça. Não segure os braços nem as pernas.</li>
+<li><strong>Nada na boca:</strong> nem dedo, nem colher, nem pano, nem remédio. Ninguém engole a língua.</li>
+<li><strong>Vire de lado</strong> assim que der e fique até a pessoa acordar bem.</li>
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> se passar de <strong>5 minutos</strong>, se for a primeira vez, se vier outra em seguida, se foi na água, se houver ferimento, gravidez, diabetes ou falta de ar, ou se a pessoa não voltar ao normal em 5 a 10 minutos.</li>
+</ol>
+<div class="uso rel" data-r="crise"><p class="hora" aria-hidden="true"></p><p class="diz" aria-live="polite"></p><button type="button"></button></div>
+<h3 id="desmaio">Desmaio</h3>
+<p>Vai desmaiar: sente ou deite a pessoa ali mesmo. Já desmaiou: deite de costas e veja a respiração. Quase todo desmaio passa em um ou dois minutos. Não jogue água, não dê tapas e não ofereça nada para beber até acordar bem. Ligue <a class="tel" href="tel:192">192</a> se não passar, se veio com dor no peito, falta de ar, esforço ou pancada, ou se for gestante ou idoso.</p>
+<h3 id="acucar-baixo">Açúcar baixo no diabetes</h3>
+<p>Tremor, suor frio, fome, irritação ou confusão em quem usa insulina ou remédio para diabetes. <strong>Se estiver acordado e engolindo,</strong> dê de 15 a 20 g de açúcar: uma colher de sopa bem cheia em meio copo de água, ou um copo pequeno de suco ou refrigerante comum. Não melhorou em 10 a 15 minutos? Repita e ligue <a class="tel" href="tel:192">192</a>. <strong>Desacordado ou sem conseguir engolir: nada pela boca,</strong> ligue já.</p>
+</section>
+<section id="falta-de-ar">
+<h2 id="s-alergia-grave-e-asma">Alergia grave e asma</h2>
+<h3 id="anafilaxia">Alergia grave</h3>
+<p>Minutos depois de comida, remédio ou ferroada: inchaço no rosto, na língua ou na garganta, falta de ar, chiado, manchas pelo corpo, vômito, tontura.</p>
+<ol class="acao">
+<li><strong>Tem caneta de adrenalina?</strong> Use já, na parte de fora da coxa, mesmo por cima da roupa. Antialérgico não substitui.</li>
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> e diga “alergia grave”.</li>
+<li><strong>Deite a pessoa.</strong> Se faltar ar, sente. Não a deixe levantar nem andar.</li>
+<li><strong>Não melhorou?</strong> Se houver outra caneta e o socorro demorar, uma segunda dose pode ser usada depois de 5 minutos. Mesmo melhorando, vá ao hospital: pode voltar.</li>
+</ol>
+<h3 id="asma">Crise de asma</h3>
+<p>Sente a pessoa inclinada para a frente e ajude com a bombinha <strong>dela</strong>, de preferência com espaçador, como o médico ensinou. Ligue <a class="tel" href="tel:192">192</a> se ela não consegue completar uma frase, se os lábios ficam roxos, se está sonolenta ou se a bombinha não faz efeito.</p>
+</section>
+<section id="quedas">
+<h2 id="s-quedas-e-pancadas">Quedas e pancadas</h2>
+<h3 id="cabeca">Bateu a cabeça</h3>
+<ol class="acao">
+<li><strong>Ligue <a class="tel" href="tel:192">192</a></strong> se houve desmaio, convulsão, confusão, vômitos repetidos, fraqueza, visão dupla, ou se sai sangue ou líquido claro do nariz ou do ouvido.</li>
+<li><strong>Não mexa no pescoço</strong> se a queda foi alta, se há dor no pescoço ou formigamento. Peça que fique parado.</li>
+<li><strong>Está bem?</strong> Compressa fria com pano por 10 a 20 minutos, e alguém por perto nas próximas 24 a 48 horas.</li>
+</ol>
+<p><strong>Em criança, a altura conta.</strong> Leve para avaliar, mesmo que pareça bem, se caiu de mais de <strong>90 cm</strong> com menos de 2 anos, ou de mais de <strong>1,5 m</strong> se for maior. Em bebê, choro que não para, recusa de mamar e moleira alta também são alerta. Quem usa anticoagulante precisa de avaliação depois de qualquer pancada na cabeça.</p>
+<p><strong>Pode dormir?</strong> Pode. A Sociedade Brasileira de Pediatria diz que não é preciso acordar a criança a cada hora. O que importa é ela acordar e agir como sempre.</p>
+<h3 id="torcao-e-osso">Torceu ou quebrou</h3>
+<p>Pare de usar a parte machucada. Gelo enrolado em pano por 20 minutos, algumas vezes ao dia. Osso torto, dor forte ao tocar, inchaço rápido ou não conseguir apoiar o pé pedem raio X. Imobilize <strong>do jeito que está</strong>, com papelão ou revista e faixas, pegando a junta de cima e a de baixo. Não tente pôr no lugar. Osso para fora, dedos frios ou dormentes, coxa ou quadril: <a class="tel" href="tel:192">192</a>.</p>
+<h3 id="idoso-caiu">O idoso caiu</h3>
+<p>Não levante de uma vez. Pergunte onde dói. Perna encurtada ou virada para fora e dor no quadril sugerem fratura: deixe deitado, cubra e ligue <a class="tel" href="tel:192">192</a>. Sem dor, traga uma cadeira: primeiro de lado, depois de joelhos, mãos no assento, um pé à frente, e senta. Conte a queda ao médico, mesmo sem ferimento.</p>
+</section>
+<section id="picadas">
+<h2 id="s-picadas-e-mordidas">Picadas e mordidas</h2>
+<h3 id="escorpiao">Escorpião</h3>
+<ol class="acao">
+<li><strong>Criança com até 10 anos: hospital agora.</strong> O veneno pode agir em minutos.</li>
+<li><strong>Lave com água e sabão</strong> e faça compressa <strong>morna</strong> para a dor. Esta é a orientação brasileira; não use gelo.</li>
+<li><strong>Vá a um serviço de saúde.</strong> Vômito, suor, agitação ou falta de ar: <a class="tel" href="tel:192">192</a>.</li>
+</ol>
+<h3 id="cobra">Cobra</h3>
+<ol class="acao">
+<li><strong>Afaste-se dela</strong> e não tente pegar. Foto, só de longe.</li>
+<li><strong>Tire anéis, relógio e sapato.</strong> Lave com água e sabão.</li>
+<li><strong>Deite a pessoa,</strong> quieta, com o membro esticado, e leve ao hospital que tem soro. Pergunte qual no <a class="tox" href="tel:08007226001">0800 722 6001, o telefone de intoxicações</a>.</li>
+</ol>
+<div class="atencao"><p><strong>Não amarre, não corte, não chupe, não ponha gelo, pó de café ou álcool.</strong> Prender o sangue piora o estrago no lugar da picada.</p></div>
+<h3 id="aranha">Aranha</h3>
+<p>Lave e procure atendimento no mesmo dia. A picada da aranha-marrom quase não dói na hora e escurece um ou dois dias depois. Leve uma foto da aranha, se for seguro.</p>
+<h3 id="abelha">Abelha e marimbondo</h3>
+<p>Tire o ferrão logo, raspando ou puxando. Lave e ponha gelo com pano. Muitas picadas, picada na boca ou sinais de <a href="#falta-de-ar">alergia grave</a>: <a class="tel" href="tel:192">192</a>.</p>
+<h3 id="cachorro">Cachorro, gato, macaco ou morcego</h3>
+<p>Lave com água corrente e sabão por <strong>15 minutos</strong>. Vá ao posto de saúde <strong>no mesmo dia</strong>, mesmo que o ferimento seja pequeno, para avaliarem vacina contra raiva e tétano. Encostou em morcego, mesmo sem marca? Vá também. A raiva quase sempre mata depois que aparece, e a vacina a tempo evita. Se der, observe o cão ou gato por dez dias.</p>
+</section>
+<section id="febre-e-calor">
+<h2 id="s-febre-e-calor">Febre e calor</h2>
+<h3 id="febre">Febre em criança</h3>
+<p>Desde 2025, a Sociedade Brasileira de Pediatria considera febre a partir de <strong>37,5 °C</strong> na axila. A temperatura preocupa menos do que o jeito da criança.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Pronto-socorro já</th><th scope="col">Consulta em até um dia</th></tr></thead><tbody>
+<tr><td>Menos de 3 meses com febre, ou com menos de 35,5 °C</td><td>Febre por mais de três dias</td></tr>
+<tr><td>Molinha, difícil de acordar, gemendo ou com falta de ar</td><td>Melhora e a febre volta</td></tr>
+<tr><td>Manchas roxas, pescoço duro, convulsão</td><td>Dor de ouvido, de garganta ou ao fazer xixi</td></tr>
+<tr><td>Não bebe nada, xixi muito pouco</td><td>Você está inseguro</td></tr>
+</tbody></table></div>
+<p>Roupa leve e líquido à vontade. Banho gelado e álcool na pele fazem mal. A dose do antitérmico depende do peso: confirme com o pediatra ou o farmacêutico, e não dê aspirina a criança.</p>
+<p>Convulsão com febre assusta e quase sempre passa sozinha em poucos minutos. Faça como em toda <a href="#convulsao">convulsão</a> e leve para avaliar.</p>
+<h3 id="calor">Calor demais</h3>
+<p>Tontura, dor de cabeça, cãibra e muito suor: sombra, roupa leve, água aos goles. <strong>Confuso, desmaiando ou em convulsão é insolação:</strong> ligue <a class="tel" href="tel:192">192</a> e esfrie já, com banho frio, mangueira ou panos molhados e ventilador, até melhorar. Ninguém fica dentro de carro fechado, nem por um minuto, nem com o vidro aberto.</p>
+</section>
+<section id="kit">
+<h2 id="s-a-caixa-de-primeiros-socorros">A caixa de primeiros socorros</h2>
+<p>Uma caixa que fecha bem, em lugar alto, seco e que todos da casa saibam. Marque o que você tem e anote o que vence primeiro.</p>
+<div class="uso" id="kitc"><p class="forte" id="k-r" aria-live="polite"></p><div class="lista" id="k-l"></div><div class="bts"><button type="button" id="k-imp">Imprimir o que falta</button><button type="button" class="sec" id="k-cop">Copiar</button></div><p class="aviso" id="k-a" aria-live="polite"></p><button type="button" class="link" id="k-apaga">Desmarcar tudo</button></div>
+</section>
+<section id="casa">
+<h2 id="s-a-casa-mais-segura">A casa mais segura</h2>
+<p>Quase tudo neste livro dá para evitar antes. Troque a vista e veja a mesma cozinha dos dois jeitos.</p>
+<figure class="cenario" id="coz3d">
+<div class="abas" role="group" aria-label="Estado da cozinha"><button type="button" aria-pressed="true" data-m="perigo">Onde mora o perigo</button><button type="button" aria-pressed="false" data-m="segura">A mesma, segura</button></div>
+<div class="cena" style="aspect-ratio:1500/1140">
+<img data-m="perigo" class="on" src="fig/cozinha-perigo.webp" width="1500" height="1140" loading="lazy" alt="Cozinha com cabo de panela para fora do fogão, produtos de limpeza no armário aberto, faca na beira, bule sobre toalha comprida, remédios na mesa, balde com água, cadeira sob janela aberta e uma criança pequena.">
+<img data-m="segura" src="fig/cozinha-segura.webp" width="1500" height="1140" loading="lazy" alt="A mesma cozinha com cabo para dentro, armários com trava, janela com rede, mesa sem toalha, balde virado, caixa de primeiros socorros na parede, telefones na geladeira e a criança brincando num tapete longe do fogão.">
+</div>
+<ol class="achados" data-m="perigo">
+<li data-p="cabo"><strong>Cabo para fora.</strong> Um puxão derruba tudo em cima da criança.</li>
+<li data-p="toalha"><strong>Toalha comprida.</strong> Quem está aprendendo a andar se segura nela, e o café vem junto.</li>
+<li data-p="armario"><strong>Produtos embaixo da pia.</strong> Coloridos e na altura do bebê.</li>
+<li data-p="remedio"><strong>Remédio à vista.</strong> Parece bala.</li>
+<li data-p="faca"><strong>Faca na beira.</strong> Ao alcance de uma mão curiosa.</li>
+<li data-p="balde"><strong>Balde com água.</strong> Bebê se afoga em poucos centímetros, sem barulho.</li>
+<li data-p="janela"><strong>Cadeira na janela.</strong> Vira escada em segundos.</li>
+</ol>
+<ol class="achados" data-m="segura" hidden>
+<li data-p="cabos"><strong>Cabo para dentro,</strong> na boca de trás.</li>
+<li data-p="mesa"><strong>Mesa sem toalha,</strong> com o quente no centro.</li>
+<li data-p="trava"><strong>Trava embaixo.</strong> Em baixo, só panela e pote.</li>
+<li data-p="alto"><strong>Produtos e remédios no alto,</strong> trancados e no frasco original.</li>
+<li data-p="baldes"><strong>Balde vazio e virado.</strong> O mesmo vale para a bacia.</li>
+<li data-p="rede"><strong>Rede na janela,</strong> e nenhum móvel embaixo.</li>
+<li data-p="caixa"><strong>Caixa de primeiros socorros</strong> fora do alcance das crianças.</li>
+<li data-p="telefones"><strong>Ficha na geladeira.</strong> Telefones e endereço, para qualquer um ligar.</li>
+</ol>
+<figcaption>Cena imaginada. Nada disso substitui um adulto por perto.</figcaption>
+</figure>
+
+<h3 id="vistoria">Vistoria de dez minutos</h3>
+<div class="uso" id="vis"><p class="forte" id="w-r" aria-live="polite"></p><div class="lista" id="w-l"></div><div class="bts"><button type="button" id="w-imp">Imprimir o que falta</button><button type="button" class="sec" id="w-cop">Copiar</button></div><p class="aviso" id="w-a" aria-live="polite"></p><button type="button" class="link" id="w-apaga">Desmarcar tudo</button></div>
+</section>
+<section id="ficha">
+<h2 id="s-a-ficha-da-geladeira">A ficha da geladeira</h2>
+<p>Na hora do susto, ninguém lembra o próprio endereço. Preencha, imprima e cole na geladeira. Tire uma foto para quem cuida das crianças.</p>
+<div class="uso" id="fic"><label>Endereço completo, com ponto de referência<textarea rows="2" data-f="0"></textarea></label><label>Dois adultos para avisar, com telefone<textarea rows="2" data-f="1"></textarea></label><label>Hospital ou UPA mais perto, e como chegar<textarea rows="2" data-f="2"></textarea></label><label>Onde ficam o disjuntor e o registro do gás<textarea rows="1" data-f="3"></textarea></label><div id="f-l"></div><button type="button" class="sec" id="f-mais">Acrescentar uma pessoa</button><div class="bts"><button type="button" id="f-imp">Imprimir a ficha</button><button type="button" class="sec" id="f-cop">Copiar</button></div><p class="aviso" id="f-a" aria-live="polite">Fica guardado só neste aparelho.</p><button type="button" class="link" id="f-apaga">Apagar a ficha</button></div>
+</section>
+<section id="treinar">
+<h2 id="s-treinar-em-familia">Treinar em família</h2>
+<h3 id="e-agora">E agora?</h3>
+<div class="uso" id="conv"><p class="aviso" id="c-n"></p><p class="fala" id="c-f"></p><div class="opcoes" id="c-o"></div><div id="c-r" aria-live="polite"></div></div>
+<h3 id="quinze-minutos">Quinze minutos por mês</h3>
+<ol>
+<li>Cada pessoa diz o número da emergência e o endereço em voz alta. Criança a partir de uns quatro anos já consegue.</li>
+<li>Com o ritmo ligado, todos apertam uma almofada firme por dois minutos.</li>
+<li>Um faz de conta que engasgou, e o outro mostra onde bateria, sem bater.</li>
+<li>Alguém desliga o disjuntor e fecha o gás. Todos sabem onde ficam?</li>
+<li>Confiram a validade da caixa.</li>
+</ol>
+<p>Nunca pratique as pancadas ou os apertos com força em quem está bem: machuca. Para treinar de verdade, com boneco, procure um curso dos bombeiros, da Cruz Vermelha ou da sua cidade. Um dia de curso vale mais do que este livro inteiro.</p>
+</section>
+<section id="mitos">
+<h2 id="s-o-que-nao-fazer">O que não fazer</h2>
+<div class="rolar"><table><thead><tr><th scope="col">Costume</th><th scope="col">Por que não</th></tr></thead><tbody>
+<tr><td>Pasta de dente ou manteiga na queimadura</td><td>Prende o calor, irrita e atrapalha a limpeza</td></tr>
+<tr><td>Leite para cortar veneno</td><td>Não corta, e pode provocar vômito</td></tr>
+<tr><td>Colher na boca na convulsão</td><td>Quebra dente e pode sufocar</td></tr>
+<tr><td>Cabeça para trás no sangramento do nariz</td><td>O sangue vai para a garganta</td></tr>
+<tr><td>Amarrar acima da picada de cobra</td><td>Aumenta o risco de perder tecido</td></tr>
+<tr><td>Virar o bebê de cabeça para baixo e sacudir</td><td>Pode machucar o cérebro e o pescoço</td></tr>
+<tr><td>Levar no carro quem está com dor no peito</td><td>Se o coração parar no caminho, ninguém consegue socorrer</td></tr>
+</tbody></table></div>
+</section>
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>6 perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Uma pessoa caída não responde e solta um suspiro de vez em quando. O que fazer?","o":["Ligar para a emergência e começar as compressões","Virar de lado e esperar que acorde sozinha","Dar água e levantar as pernas"],"r":"Suspiro solto não é respiração. O coração pode ter parado.","i":"#primeiro-minuto"},{"p":"Qual é o ritmo das compressões?","o":["De 100 a 120 por minuto","De 60 a 80 por minuto","O mais rápido que você conseguir"],"r":"Rápido demais, o peito não volta e o coração não enche.","i":"#o-ritmo"},{"p":"Um bebê de 6 meses engasgou com um pedaço de fruta e não faz som. O que fazer?","o":["Cinco pancadas nas costas e cinco apertos no peito","Cinco apertos na barriga, como em adulto","Procurar o pedaço com o dedo no fundo da boca"],"r":"Em bebê, o aperto na barriga pode ferir o fígado.","i":"#bebe"},{"p":"O que passar numa queimadura antes de ir ao médico?","o":["Só água corrente fresca e um pano limpo por cima","Pasta de dente bem espalhada","Pomada de queimadura guardada em casa"],"r":"Qualquer produto atrapalha a limpeza e pode irritar.","i":"#queimadura"},{"p":"A convulsão começou. Quando ligar para a emergência, no máximo?","o":["Quando passar de cinco minutos, ou já, se for a primeira","Só quando a pessoa acordar e pedir","Depois de meia hora sem melhorar"],"r":"Crise longa é perigosa. Por isso se olha o relógio logo no começo.","i":"#convulsao"},{"p":"Picada de cobra na perna. O que ajuda?","o":["Deixar a pessoa deitada e levar ao hospital que tem soro","Amarrar a perna acima da picada","Cortar e chupar o veneno"],"r":"Só o soro trata. Amarrar e cortar aumentam o estrago.","i":"#cobra"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-fontes">Fontes</h2>
+<p>Revisado em 30 de dezembro de 2026. Este livro ajuda enquanto o socorro não chega. Não substitui curso, consulta nem a orientação de quem atende a ligação: se ela for diferente do que está aqui, siga a dela.</p>
+<p>Onde Brasil, Estados Unidos e Europa diferem, o texto avisa e segue a orientação brasileira.</p>
+<ul class="lista-fontes"><li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/composicao/saes/samu-192">SAMU 192</a>.</li><li>Ministério da Saúde. <a href="https://bvsms.saude.gov.br/queimaduras/">Queimaduras</a>.</li><li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/avc">AVC</a>.</li><li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/a/acidentes-ofidicos">Acidentes ofídicos: protocolo clínico, 2026</a>.</li><li>Ministério da Saúde. <a href="https://bvsms.saude.gov.br/bvs/publicacoes/vigilancia_saude_zoonoses_p2.pdf">Cadernos de Atenção Básica: zoonoses, escorpião e aranha</a>.</li><li>Ministério da Saúde. <a href="https://www.gov.br/saude/pt-br/campanhas-da-saude/2022/Raiva/acesse-as-pecas/cartaz-vertical-cuidados.pdf">Raiva: cuidados em caso de agressão por animais</a>.</li><li>Secretaria da Saúde de São Paulo. <a href="https://portaldenoticias.saude.sp.gov.br/acidentes-com-escorpioes-orientacoes-gerais-2/">Acidentes com escorpiões</a>.</li><li>Conselho Federal de Medicina. <a href="https://portal.cfm.org.br/noticias/anvisa-cria-disque-intoxicacao/">Disque-Intoxicação da Anvisa</a>.</li><li>Sociedade Brasileira de Pediatria. <a href="https://www.sbp.com.br/imprensa/detalhe/news/sbp-alerta-para-erros-em-orientacoes-de-primeiros-socorros-em-casos-de-engasgo-infantil/">Engasgo infantil, 2025</a>.</li><li>Sociedade Brasileira de Pediatria. <a href="https://www.sbp.com.br/pediatria-para-familias/seguranca-e-prevencao/traumatismo-cranioencefalico-leve-na-infancia/">Pancada leve na cabeça na infância, 2025</a>.</li><li>Sociedade Brasileira de Pediatria. <a href="https://www.sbp.com.br/manejo-da-febre-aguda/">Manejo da febre aguda, 2025</a>.</li><li>Corpo de Bombeiros da Bahia. <a href="https://www.ba.gov.br/bombeiros/ambientes-domesticos">Ambientes domésticos: gás e queimaduras</a>.</li><li>Cemig. <a href="https://www.cemig.com.br/wp-content/uploads/2025/08/prevencao-acidentes-domesticos.pdf">Prevenção de acidentes domésticos</a>.</li><li>American Heart Association. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/adult-basic-life-support">Part 7: Adult Basic Life Support</a>, 2025.</li><li>American Heart Association / American Academy of Pediatrics. <a href="https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/pediatric-basic-life-support">Part 6: Pediatric Basic Life Support</a>, 2025.</li><li>American Heart Association / American Red Cross. <a href="https://cpr.heart.org/en/resuscitation-science/2024-first-aid-guidelines">Guidelines for First Aid</a>, 2024.</li><li>European Resuscitation Council. <a href="https://www.erc.edu/media/i2vllpae/gl2025-12-faid-e.pdf">Guidelines 2025: First Aid</a>, 2025.</li><li>National Capital Poison Center. <a href="https://www.poison.org/battery/guideline">Button battery ingestion guideline</a>.</li></ul>
+</section>
+</main>
+<script>
+(function(){
+  var T={"copiou":"Copiado.","ncopiou":"Não deu para copiar. Tente imprimir.","ca":"Apagar o que está guardado aqui? Não dá para desfazer.","apagou":"Apagado.","min":"{a} min","mins":"{a} min {b} s","seg":"{a} s","semn":"o número de emergência do seu país","esc":"Escolha o país","com":"Começar","par":"Parar","rec":"Recomeçar","paises":{"BR":["Brasil","192","193","0800 722 6001"],"PT":["Portugal","112","112",""],"US":["Estados Unidos","911","911","1-800-222-1222"],"CA":["Canadá","911","911","1-844-764-7669"],"GB":["Reino Unido","999","999",""],"AU":["Austrália","000","000","13 11 26"],"EU":["União Europeia","112","112",""],"OU":["Outro país","","",""]},"lig":"Ligar {a}","tox":"{a}, o telefone de intoxicações","notox":"{a}","rs":"Ligar o som","rp":"Parar","rm":"{a} compressões, {b}","rtr":"Dois minutos: troque com alguém, sem parar mais de dez segundos.","ri":"110 por minuto. Siga o som e a cor.","rt":"Toque aqui","rti":"Toque no ritmo em que você apertaria. Oito toques já mostram.","rd":"{a} por minuto: devagar. Aperte mais rápido.","rb":"{a} por minuto: no ritmo.","rr":"{a} por minuto: rápido demais. O peito precisa de tempo para voltar.","rel":{"queima":{"b":"Contar a água na queimadura","t":1200,"m":[[0,"Água corrente fresca. Tire anéis e roupa solta."],[600,"Dez minutos feitos. Pode cobrir e procurar atendimento, ou seguir até vinte."]],"f":"Vinte minutos. Cubra de leve e veja se precisa de atendimento."},"nariz":{"b":"Contar o aperto no nariz","t":900,"m":[[0,"Cabeça para a frente. Aperte sem soltar."],[600,"Dez minutos. Solte devagar e veja. Voltou a sangrar? Aperte mais cinco."]],"f":"Quinze minutos. Se ainda sangra, procure atendimento."},"quimico":{"b":"Contar a lavagem","t":900,"m":[[0,"Água corrente sem parar. Tire a roupa molhada de produto."]],"f":"Quinze minutos. Ligue para o telefone de intoxicações ou procure atendimento."},"crise":{"b":"A crise começou agora","s":1,"t":3600,"m":[[0,"Nada na boca. Afaste os móveis. Vire de lado assim que der."],[300,"Passou de cinco minutos: ligue {a} agora."]],"f":""}},"kit":[["Para machucados",["Gaze em pacotes fechados","Atadura de crepe, larga e estreita","Esparadrapo ou fita que não irrita","Curativos adesivos de vários tamanhos","Soro fisiológico em frascos pequenos","Sabão líquido neutro","Pano triangular ou lenço grande","Filme plástico de cozinha, para queimadura"]],["Ferramentas",["Luvas descartáveis","Tesoura de ponta redonda","Pinça","Termômetro digital","Bolsa de gelo ou gel no congelador","Lanterna com pilha","Máscara de bolso para sopros"]],["Da sua família",["Remédios de uso diário, com a receita","Remédio para dor e febre que o médico já indicou","Bombinha, caneta de adrenalina ou açúcar, se alguém precisa","Ficha com telefones, alergias e doenças"]]],"kr":"{a} de {b} na caixa","kt":"Falta na caixa","kf":"Caixa completa. Confira a validade a cada seis meses.","kv":"Vence em","ks":"Vencido ou vencendo: {a}","vis":[["Cozinha",["Cabos de panela virados para dentro","Produtos de limpeza e remédios trancados no alto","Fósforo, faca e álcool fora do alcance","Mangueira e registro do gás na validade"]],["Banheiro",["Tapete que não escorrega no box","Barra de apoio, se mora idoso","Tampa do vaso fechada e balde vazio","Nada elétrico perto da água"]],["Quarto e sala",["Rede ou grade nas janelas, sem móvel embaixo","Estante e TV presas na parede","Tomadas com protetor","Berço sem travesseiro, protetor nem bichos","Pilhas redondas e ímãs guardados"]],["Escada e corredor",["Corrimão firme e luz nos dois pontos","Portão no alto e no pé da escada, se há bebê","Nenhum tapete solto nem fio no caminho"]],["Quintal e garagem",["Piscina com cerca e ralo com proteção","Veneno e gasolina trancados, no frasco original","Entulho e folhas recolhidos, por causa de escorpião","Ralos com tela"]],["Casa toda",["Disjuntor DR instalado por eletricista","Detector de fumaça ou extintor na validade","Todos sabem desligar a luz e o gás","Ficha na geladeira"]]],"vr":"{a} de {b} em ordem","vt":"Falta arrumar em casa","vf":"Tudo em ordem. Repita quando a casa ou a criança mudar.","fh":"Emergência: ligue {a}","ft":["Endereço","Avisar","Hospital mais perto","Disjuntor e gás"],"fp":["Nome e idade","Doenças","Alergias","Remédios em uso"],"fpe":"Pessoa {a}","fti":"Telefone de intoxicações","fx":"Tirar esta pessoa","fbo":"Bombeiros","cn":"Cena {a} de {b}","cseg":"Próxima cena","cde":"Recomeçar","cfim":"Repita daqui a um mês. O que se treina é o que aparece na hora do susto.","cs":[["No almoço, seu tio leva as mãos ao pescoço. Não tosse e não consegue falar.",[["Dar água para empurrar a comida",0,"Se o ar não passa, a água também não, e pode ir para o pulmão."],["Inclinar o tronco dele e dar cinco pancadas entre as escápulas",1,"Depois, cinco apertos na barriga, e repita. Alguém liga para a emergência enquanto isso."],["Esperar para ver se passa",0,"Sem ar, ele desmaia em poucos minutos."]]],["Sua filha de 2 anos puxou o café quente. O braço está vermelho e a blusa, molhada.",[["Passar pomada e enrolar com pano",0,"Prende o calor. A pele continua queimando por baixo."],["Tirar a blusa que não grudou e pôr o braço na água corrente",1,"Pelo menos dez minutos, com o resto do corpo coberto. Criança pequena com queimadura deve ser avaliada."],["Pôr gelo direto",0,"O gelo machuca a pele já ferida."]]],["Seu vizinho está caído na cozinha. Não responde e solta um suspiro de vez em quando.",[["Virar de lado e esperar",0,"Suspiro solto não é respiração. De lado, ele fica sem socorro."],["Ligar no viva-voz e começar as compressões",1,"Se por engano o coração estiver batendo, o risco de machucar é pequeno. Não fazer nada é muito pior."],["Procurar o pulso até ter certeza",0,"Achar o pulso é difícil até para quem treina. Olhe só a resposta e a respiração."]]],["Você acha seu filho de 3 anos com um frasco de desentupidor aberto e a boca vermelha.",[["Fazer vomitar logo",0,"O produto queima outra vez na volta e pode ir para o pulmão."],["Guardar o frasco e ligar para o telefone de intoxicações ou para a emergência",1,"Eles dizem o que fazer com aquele produto. Leve o frasco junto."],["Dar leite para cortar o efeito",0,"Não corta e pode provocar vômito."]]],["Sua mãe acorda com a boca torta e um braço pesado. Meia hora depois, melhora.",[["Marcar consulta para a semana",0,"O sinal que passa pode ser o aviso de um AVC maior nas horas seguintes."],["Ligar já e contar quando ela foi vista bem pela última vez",1,"Essa hora decide que tratamento ainda pode ser feito."],["Dar uma aspirina e observar",0,"Se for sangramento no cérebro, a aspirina piora."]]],["Um colega cai e começa a se debater. É a primeira vez que isso acontece.",[["Segurar os braços e pôr um pano entre os dentes",0,"Machuca os dois e pode sufocar."],["Olhar o relógio, afastar as cadeiras e proteger a cabeça",1,"Vire de lado assim que der. Como é a primeira crise, ligue para a emergência."],["Jogar água no rosto",0,"Não para a crise, e a água pode entrar no pulmão."]]],["A menina engoliu algo brilhante. Falta uma pilha redonda no controle remoto. Ela está brincando, sem sentir nada.",[["Esperar sair nas fezes",0,"A bateria pode queimar por dentro em duas horas, sem dor no começo."],["Ir ao hospital agora",1,"Mesmo sem sintomas. Leve o controle e uma pilha igual, se tiver."],["Fazer vomitar",0,"Não ajuda e pode travar a bateria no caminho."]]]]};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("lado3d","lado",{"lado":{"boca":[80.5,57.0],"maorosto":[76.3,56.6],"braco":[71.2,66.9],"joelho":[51.1,59.5],"costas":[61.7,33.3]}});cenario("rcp3d","rcp",{"rcp":{"maos":[59.2,62.8],"bracos":[65.3,49.8],"ombros":[61.6,32.9],"seta":[55.2,59.9],"joelhos":[69.4,66.2],"cabeca":[73.4,70.2]}});cenario("eng3d","costas",{"costas":{"maobate":[45.2,27.7],"seta":[46.2,29.2],"apoio":[58.0,47.3],"cabeca":[67.2,40.7],"lado":[40.2,39.7]},"abdome":{"punho":[56.8,40.4],"seta":[65.6,46.0],"atras":[41.0,28.2],"pernas":[49.2,67.8]}});cenario("bebe3d","costas",{"costas":{"mao":[53.8,40.5],"seta":[46.8,38.3],"queixo":[63.1,55.2],"cabeca":[60.1,52.2],"coxa":[53.3,56.9]},"peito":{"mao":[54.7,43.3],"seta":[48.1,39.8],"cabeca":[60.2,51.2],"apoio":[65.3,54.0],"coxa":[53.3,56.9]}});cenario("coz3d","perigo",{"perigo":{"cabo":[49.0,35.4],"toalha":[51.0,59.9],"armario":[35.7,41.4],"remedio":[59.8,56.4],"balde":[33.6,63.2],"janela":[20.0,31.9],"faca":[60.7,40.0],"cabos":[51.8,32.2],"mesa":[57.6,55.4],"trava":[38.4,39.2],"alto":[61.7,24.7],"baldes":[79.4,59.4],"rede":[20.3,32.0],"caixa":[43.9,20.3],"telefones":[75.1,32.0],"crianca":[32.4,54.2]},"segura":{"cabo":[49.0,35.4],"toalha":[51.0,59.9],"armario":[35.7,41.4],"remedio":[59.8,56.4],"balde":[33.6,63.2],"janela":[20.0,31.9],"faca":[60.7,40.0],"cabos":[51.8,32.2],"mesa":[57.6,55.4],"trava":[38.4,39.2],"alto":[61.7,24.7],"baldes":[79.4,59.4],"rede":[20.3,32.0],"caixa":[43.9,20.3],"telefones":[75.1,32.0],"crianca":[32.4,54.2]}});
+  function cheias(l){return l.filter(function(x){return x[1];});}
+  function tempo(s){s=Math.max(0,Math.round(s));var m=Math.floor(s/60),r=s%60;return m?(r?f(T.mins,{a:m,b:r}):f(T.min,{a:m})):f(T.seg,{a:r});}
+  function palavras(t){return (String(t).trim().match(/\S+/g)||[]).length;}
+  function barra(i,p){el(i).style.width=Math.min(100,Math.max(0,p))+"%";}
+  /* conta o tempo de verdade, mesmo se o navegador atrasar o relógio; devolve quem para */
+  function conta(seg,passo,fim){var z=Date.now(),t=setInterval(function(){var s=(Date.now()-z)/1000;if(s>=seg){clearInterval(t);fim();}else{passo(s);}},200);passo(0);return function(){clearInterval(t);};}
+  /* a tela não apaga no meio do treino, onde o aparelho deixa */
+  var acesa=null;function acende(l){try{if(l&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){acesa=w;},function(){});}else if(acesa){acesa.release();acesa=null;}}catch(e){}}
+
+  /* ---------- treino de conversa ---------- */
+  (function(){
+    var n=0;
+    function mostra(){
+      var s=T.cs[n],o=el("c-o");el("c-n").textContent=f(T.cn,{a:n+1,b:T.cs.length});el("c-f").textContent=s[0];el("c-r").textContent="";o.textContent="";
+      s[1].forEach(function(x){var b=bt(x[0],"op",function(){
+        todos("button",o).forEach(function(z){z.classList.remove("bom","ruim");});b.classList.add(x[1]?"bom":"ruim");
+        var r=el("c-r");r.textContent="";r.appendChild(cria("p",x[2]));
+        if(x[1]){var u=n===T.cs.length-1;if(u){r.appendChild(cria("p",T.cfim,"forte"));}r.appendChild(bt(u?T.cde:T.cseg,"",function(){n=u?0:n+1;mostra();el("c-f").focus();}));}
+      });o.appendChild(b);});
+    }
+    el("c-f").tabIndex=-1;mostra();
+  })();
+
+  /* ---------- número de emergência do lugar de quem lê ---------- */
+  var pais=(function(){
+    var K="socorros-pais",S=el("n-p"),v=le(K,"");
+    /* o fuso do aparelho diz melhor onde a pessoa está do que a língua; sem certeza, pede para escolher */
+    if(!T.paises[v]){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+      v=/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Noronha|Santarem|Eirunepe)$/.test(z)?"BR":/^(Europe\/Lisbon|Atlantic\/(Madeira|Azores))$/.test(z)?"PT":z==="Europe/London"?"GB":/^Australia\//.test(z)?"AU":
+        /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Whitehorse|Yellowknife|Iqaluit)$/.test(z)?"CA":/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/.test(z)?"US":
+        /^Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Warsaw|Prague|Budapest|Dublin|Copenhagen|Stockholm|Helsinki|Athens|Bucharest|Sofia|Zagreb|Ljubljana|Bratislava|Vilnius|Riga|Tallinn|Luxembourg|Malta)$/.test(z)?"EU":loc==="pt-BR"?"BR":"OU";}
+    Object.keys(T.paises).forEach(function(k){S.appendChild(cria("option",T.paises[k][0])).value=k;});S.value=v;
+    function p(){return T.paises[S.value];}function tel(e,n){e.setAttribute("href",n?"tel:"+n.replace(/\D/g,""):"#n-p");}
+    function vai(){
+      todos("a.tel").forEach(function(e){e.textContent=p()[1]||T.semn;tel(e,p()[1]);});todos("a.bom").forEach(function(e){e.textContent=p()[2]||T.semn;tel(e,p()[2]);});
+      todos("a.tox").forEach(function(e){var n=p()[3];e.textContent=n?f(T.tox,{a:n}):f(T.notox,{a:p()[1]||T.semn});tel(e,n||p()[1]);});
+      var b=el("n-l");b.textContent=p()[1]?f(T.lig,{a:p()[1]}):T.esc;tel(b,p()[1]);
+    }
+    S.addEventListener("change",function(){grava(K,S.value);vai();});vai();return p;
+  })();
+
+  /* ---------- som curto, sem arquivo ---------- */
+  var ac=null;function som(on){var C=window.AudioContext||window.webkitAudioContext;if(!C){return;}if(!ac){ac=new C();}if(on&&ac.state!=="running"&&ac.resume){ac.resume();}}
+  function bipe(q,hz,d){if(!ac){return;}var o=ac.createOscillator(),g=ac.createGain(),t=Math.max(ac.currentTime,q||0);o.frequency.value=hz;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.02);}
+
+  /* ---------- ritmo das compressões ---------- */
+  (function(){
+    var B=el("b-peito"),N=el("b-n"),L=el("b-l"),M=el("b-m"),R=el("rit"),modo="som",t=0,ini=0,feitas=0,toq=[],P=60/110;
+    function pulsa(){B.classList.remove("bate");void B.offsetWidth;B.classList.add("bate");}
+    function para(){if(t){clearInterval(t);t=0;acende(false);}B.classList.remove("bate");}
+    function limpa(){para();toq=[];N.textContent=modo==="som"?"110":"–";L.textContent=modo==="som"?T.rs:T.rt;M.textContent=modo==="som"?T.ri:T.rti;}
+    function liga(){
+      som(true);acende(true);ini=performance.now();feitas=0;var aviso=false;L.textContent=T.rp;
+      t=setInterval(function(){var s=(performance.now()-ini)/1000,q=Math.floor(s/P)+1;if(q>feitas){feitas=q;bipe(0,q%30===1?1180:880,0.07);pulsa();N.textContent=q;if(navigator.vibrate){try{navigator.vibrate(30);}catch(e){}}}
+        if(s>=120&&!aviso){aviso=true;M.textContent=T.rtr;}else if(!aviso&&q%10===0){M.textContent=f(T.rm,{a:q,b:tempo(s)});}},15);
+    }
+    B.addEventListener("click",function(){
+      if(modo==="som"){if(t){limpa();}else{liga();}return;}
+      var a=performance.now();if(toq.length&&a-toq[toq.length-1]>2000){toq=[];}toq.push(a);toq=toq.slice(-9);pulsa();
+      if(toq.length<5){N.textContent=toq.length;return;}var r=Math.round(60000*(toq.length-1)/(a-toq[0]));N.textContent=r;if(toq.length>=8){M.textContent=f(r<100?T.rd:r>120?T.rr:T.rb,{a:r});}
+    });
+    M.setAttribute("aria-live","off");abas(R,"data-v",function(v){modo=v;limpa();});limpa();window.addEventListener("pagehide",para);
+  })();
+
+  /* ---------- relógios ---------- */
+  todos(".rel").forEach(function(q){
+    var c=T.rel[q.dataset.r],H=q.querySelector(".hora"),D=q.querySelector(".diz"),B=q.querySelector("button"),para=null;
+    function mm(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
+    function solta(){para=null;acende(false);q.classList.remove("urgente");}
+    B.textContent=c.b;
+    B.addEventListener("click",function(){
+      if(para){para();solta();H.textContent="";D.textContent="";B.textContent=c.b;return;}
+      som(true);acende(true);var n=-1;B.textContent=T.par;
+      para=conta(c.t,function(s){H.textContent=mm(c.s?s:c.t-s);var k=0;c.m.forEach(function(x,i){if(s>=x[0]){k=i;}});if(k!==n){n=k;D.textContent=f(c.m[k][1],{a:pais()[1]||T.semn});if(k){q.classList.toggle("urgente",!!c.s);[0,0.25,0.5].forEach(function(z){bipe(ac?ac.currentTime+z:0,990,0.16);});}}},
+        function(){solta();H.textContent=mm(c.s?c.t:0);D.textContent=c.f;B.textContent=T.rec;[0,0.25,0.5].forEach(function(z){bipe(ac?ac.currentTime+z:0,990,0.16);});});
+    });
+  });
+
+  /* ---------- listas para marcar: caixa e vistoria ---------- */
+  function lista(id,K,G,txt,fim,tit,datas){
+    var v=le(K,{}),L=el(id+"-l"),A=el(id+"-a"),N=0,R=[];
+    function falta(){return G.map(function(g,i){return [g[0],g[1].filter(function(x,j){return !v[i+"."+j];}).map(function(x){return "☐ "+x;}).join("\n")];}).filter(function(x){return x[1];});}
+    function vai(){
+      var n=R.filter(function(x){return v[x[0]];}).length;el(id+"-r").textContent=n===N?fim:f(txt,{a:n,b:N});
+      if(datas){var h=new Date();h.setMonth(h.getMonth()+1);var lim=h.getFullYear()+"-"+("0"+(h.getMonth()+1)).slice(-2),ve=R.filter(function(x){var d=v["d"+x[0]];return v[x[0]]&&d&&d<=lim;}).map(function(x){return x[1];});A.textContent=ve.length?f(T.ks,{a:ve.join(", ")}):"";}
+    }
+    G.forEach(function(g,i){
+      var h=cria("fieldset");h.appendChild(cria("legend",g[0]));
+      g[1].forEach(function(x,j){
+        var k=i+"."+j,w=cria("div",null,"linha"),l=cria("label",null,"tarefa"),c=cria("input"),d=null;N++;R.push([k,x]);c.type="checkbox";c.checked=!!v[k];l.appendChild(c);l.appendChild(cria("span",x));w.appendChild(l);
+        if(datas){d=cria("input");d.type="month";d.setAttribute("aria-label",T.kv+": "+x);d.value=v["d"+k]||"";d.hidden=!c.checked;d.addEventListener("input",function(){if(d.value){v["d"+k]=d.value;}else{delete v["d"+k];}grava(K,v);vai();});w.appendChild(d);}
+        c.addEventListener("change",function(){if(c.checked){v[k]=1;}else{delete v[k];delete v["d"+k];}if(d){d.hidden=!c.checked;if(!c.checked){d.value="";}}grava(K,v);vai();});h.appendChild(w);
+      });L.appendChild(h);
+    });
+    clique(id+"-imp",function(){var l=falta();imprime(tit,l.length?l:[["",fim]]);});clique(id+"-cop",function(){var l=falta();copia(emTexto(tit,l.length?l:[["",fim]]),A);});
+    clique(id+"-apaga",function(){if(confirm(T.ca)){some(K);v={};todos("input",L).forEach(function(c){if(c.type==="checkbox"){c.checked=false;}else{c.value="";c.hidden=true;}});vai();}});vai();
+  }
+  lista("k","socorros-caixa",T.kit,T.kr,T.kf,T.kt,true);lista("w","socorros-casa",T.vis,T.vr,T.vf,T.vt,false);
+
+  /* ---------- ficha da geladeira ---------- */
+  (function(){
+    var K="socorros-ficha",v=le(K,{c:[],g:[["","","",""]]}),I=todos("[data-f]",el("fic")),A=el("f-a"),nota=A.textContent,Q=el("f-l");
+    function guarda(){v.c=[];I.forEach(function(x){v.c[+x.dataset.f]=x.value;});grava(K,v);A.textContent=nota;}
+    function gente(foco){
+      Q.textContent="";v.g.forEach(function(p,i){
+        var h=cria("fieldset");h.appendChild(cria("legend",f(T.fpe,{a:i+1})));
+        T.fp.forEach(function(n,j){var l=cria("label",n),x=cria("input");x.type="text";x.autocomplete="off";x.maxLength=160;x.value=p[j]||"";x.addEventListener("input",function(){p[j]=x.value;guarda();});l.appendChild(x);h.appendChild(l);if(foco&&i===v.g.length-1&&!j){setTimeout(function(){x.focus();},0);}});
+        if(v.g.length>1){h.appendChild(bt(T.fx,"link",function(){if(!p.join("").trim()||confirm(T.ca)){v.g.splice(i,1);guarda();gente();}}));}Q.appendChild(h);
+      });el("f-mais").hidden=v.g.length>=8;
+    }
+    function l(){
+      var p=pais(),r=p[2]?[[T.fbo,p[2]]]:[];if(p[3]){r.push([T.fti,p[3]]);}
+      T.ft.forEach(function(n,i){r.push([n,(v.c[i]||"").trim()]);});
+      v.g.forEach(function(q){if(q.join("").trim()){r.push([(q[0]||"").trim(),[1,2,3].filter(function(j){return (q[j]||"").trim();}).map(function(j){return T.fp[j]+": "+q[j].trim();}).join("\n")||" "]);}});return r;
+    }
+    function tit(){return f(T.fh,{a:pais()[1]||T.semn});}
+    I.forEach(function(x){x.value=v.c[+x.dataset.f]||"";x.addEventListener("input",guarda);});gente();
+    clique("f-mais",function(){v.g.push(["","","",""]);gente(true);});clique("f-imp",function(){imprime(tit(),l(),true,"geladeira");});clique("f-cop",function(){copia(emTexto(tit(),cheias(l())),A);});
+    clique("f-apaga",function(){if(confirm(T.ca)){some(K);v={c:[],g:[["","","",""]]};I.forEach(function(x){x.value="";});gente();A.textContent=T.apagou;}});
+  })();
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#0b7a72" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/corpo-humano/" style="--c:#f7c8d6;--t:#2b2340;--f:#c2255c"><b style="font-family:l-lit7">O corpo humano</b><span>Cada sistema, da célula ao órgão, com valores de referência e glossário.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="44" stroke-width="3"/><circle cx="50" cy="20" r="8.5"/><path class="c" d="M12 42L42 34H58L88 42M50 36V60M46 58L28 88M54 58L72 88" stroke-width="8.5"/><rect x="41" y="32" width="18" height="30" rx="5"/><path class="b" d="M55 48C50 43 50 39 53 39C55 39 55 41 55 41C55 41 56 39 58 39C61 39 61 43 55 48z"/></svg></a><a class="l" href="/biblioteca/alimentacao/" style="--c:#c8421f;--t:#ffffff;--f:#ffd9a0"><b style="font-family:l-brig7">Comer bem, sem dieta da moda</b><span>Montar o prato, ler rótulos, cozinhar e lidar com fome, pressa e vontade.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle class="c" cx="50" cy="50" r="43" stroke-width="4"/><path class="b" d="M47 18A32 32 0 0 0 47 82z"/><path d="M53 18A32 32 0 0 1 82 47H53z"/><path d="M53 53H82A32 32 0 0 1 53 82z" opacity=".60"/></svg></a><a class="l" href="/biblioteca/condicao-fisica/" style="--c:#ffd23c;--t:#1a1c2a;--f:#c8321f"><b style="font-family:l-brig7">Fôlego, força e mobilidade</b><span>A menor dose de treino que funciona, para quem passa o dia sentado.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="c" d="M31 46C20 8 80 8 69 46" stroke-width="12"/><circle cx="50" cy="63" r="31"/><path class="d" d="M27 65H39L45 50L55 80L61 65H73" stroke-width="5"/></svg></a><p><a href="/biblioteca/#saude">Corpo e saúde</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="../leitor.js?v=f1cb06dd"></script><script type="module" src="../pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>

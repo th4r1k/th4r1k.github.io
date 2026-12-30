@@ -1,6 +1,6 @@
 # Biblioteca
 
-54 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
+55 livros em oito estantes, com busca por assunto, no ar em https://th4r1k.github.io/biblioteca/. Cada livro é uma página inteira, que abre sozinha em `/biblioteca/<nome>/`.
 
 As mesmas estantes aparecem em três lugares: na página da biblioteca, dentro da lista da página principal (`/#livros`) e na ilha (`/#biblioteca`), em que os livros da terceira prateleira são os de verdade.
 
@@ -45,7 +45,7 @@ A regra que reduz as palavras está em dois lugares, `raiz()` em `estante.js` e 
 
 O português é a origem. O inglês fica em `/en/biblioteca/`, gerado por `monta.py` a partir da página em português: não edite nada lá à mão.
 
-- `ferramentas/idiomas/en.json`: nome, frase e palavras de busca dos 54 livros, e as estantes.
+- `ferramentas/idiomas/en.json`: nome, frase e palavras de busca dos 55 livros, e as estantes.
 - `ferramentas/idiomas/en/<livro>.json`: os trechos de um livro, português → inglês. Se o arquivo existe, o livro está em inglês; se não, a biblioteca em inglês abre o português e avisa.
 - `ferramentas/idiomas/en/_pagina.json`: as frases da página da biblioteca. As dos scripts estão neles mesmos, em `t_('português', 'inglês')`.
 
