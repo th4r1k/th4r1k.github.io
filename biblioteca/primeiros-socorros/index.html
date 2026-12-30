@@ -218,7 +218,7 @@ a.tel, a.bom, a.tox { font-weight: 700; } a.tel, a.bom { white-space: nowrap; }
 <p>Em adulto, só as compressões já valem muito. Você não precisa soprar se não tem treino. Costela pode quebrar, e isso tem conserto. Coração parado não pode esperar.</p>
 <h3 id="o-ritmo">O ritmo</h3>
 <p>Ligue o som e acompanhe. No modo treino, toque no botão como se estivesse apertando o peito e veja se está rápido demais ou devagar demais.</p>
-<div class="uso" id="rit"><div class="abas" role="group" aria-label="Modo"><button type="button" aria-pressed="true" data-v="som">Ouvir o ritmo</button><button type="button" aria-pressed="false" data-v="toque">Treinar</button></div><button type="button" id="b-peito"><span id="b-n"></span><small id="b-l"></small></button><p id="b-m" aria-live="polite"></p><p class="aviso">No iPhone, tire do modo silencioso para ouvir.</p></div>
+<div class="uso" id="rit"><div class="abas" role="group" aria-label="Modo"><button type="button" aria-pressed="true" data-v="som">Ouvir o ritmo</button><button type="button" aria-pressed="false" data-v="toque">Treinar</button></div><button type="button" id="b-peito"><span id="b-n"></span><small id="b-l"></small></button><p id="b-m" aria-live="polite"></p><p class="aviso">Sem som? Aumente o volume e veja se um fone Bluetooth não ficou conectado. O botão também pisca no ritmo.</p></div>
 <h3 id="o-dea">O desfibrilador</h3>
 <p>Ligue o aparelho e faça o que ele fala. Cole as pás na pele seca, como no desenho delas. Ninguém encosta na pessoa quando ele avisar. Ele só dá o choque se for preciso, então não há como errar para pior.</p>
 <h3 id="crianca-e-bebe">Criança e bebê</h3>
@@ -625,7 +625,25 @@ a.tel, a.bom, a.tox { font-weight: 700; } a.tel, a.bom { white-space: nowrap; }
   })();
 
   /* ---------- som curto, sem arquivo ---------- */
-  var ac=null;function som(on){var C=window.AudioContext||window.webkitAudioContext;if(!C){return;}if(!ac){ac=new C();}if(on&&ac.state!=="running"&&ac.resume){ac.resume();}}
+  var ac=null;
+  /* No iPhone, som feito na hora obedece ao modo silencioso, a menos que a página se declare como um tocador de música.
+     Antes do iOS 17 não dá para declarar: um áudio mudo tocando junto tem o mesmo efeito. */
+  var mudo=null,MACA=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  function destrava(){
+    if(navigator.audioSession){try{navigator.audioSession.type="playback";return;}catch(e){}}
+    if(!MACA||mudo){return;}
+    var n=4000,w="RIFF"+le4(36+n)+"WAVEfmt "+le4(16)+"\x01\x00\x01\x00"+le4(8000)+le4(8000)+"\x01\x00\x08\x00data"+le4(n)+new Array(n+1).join("\x80");
+    mudo=document.createElement("audio");mudo.setAttribute("playsinline","");mudo.setAttribute("x-webkit-airplay","deny");mudo.loop=true;mudo.src="data:audio/wav;base64,"+btoa(w);
+  }
+  function le4(n){return String.fromCharCode(n&255,n>>8&255,n>>16&255,n>>>24);}
+  function acorda(){if(mudo&&mudo.paused){var p=mudo.play();if(p&&p.catch){p.catch(function(){});}}if(ac&&ac.state!=="running"&&ac.resume){var r=ac.resume();if(r&&r.catch){r.catch(function(){});}}}
+  /* o Safari só libera o som no fim do toque; o primeiro contato com o dedo não basta */
+  ["touchend","pointerup","click","keydown"].forEach(function(e){document.addEventListener(e,renova,true);});
+  /* quem sai para ligar 192 e volta não pode perder o ritmo: ao voltar, religa o som que havia; no primeiro toque, troca por um novo, porque o Safari às vezes diz que está ligado e continua mudo */
+  var velho=false,AC=window.AudioContext||window.webkitAudioContext;
+  function renova(){if(ac&&velho){velho=false;var v=ac;ac=new AC();try{v.close();}catch(e){}}acorda();}
+  document.addEventListener("visibilitychange",function(){if(document.hidden){velho=true;if(mudo){mudo.pause();}}else if(ac){acorda();}});
+  function som(on){if(!AC){return;}if(!ac){destrava();ac=new AC();velho=false;}if(on){renova();}}
   function bipe(q,hz,d){if(!ac){return;}var o=ac.createOscillator(),g=ac.createGain(),t=Math.max(ac.currentTime,q||0);o.frequency.value=hz;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.008);g.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+d+0.02);}
 
   /* ---------- ritmo das compressões ---------- */
