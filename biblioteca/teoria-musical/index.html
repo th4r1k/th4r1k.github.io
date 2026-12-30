@@ -175,7 +175,7 @@ th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: to
 <h2 id="s-o-som">O som</h2>
 <p>Som é ar balançando. Uma corda vibra, empurra o ar, e o ar empurra o seu tímpano. Quando o vaivém se repete por igual, você ouve uma nota. Quando é bagunçado, ouve um ruído, como o do prato da bateria. A música usa os dois.</p>
 <p>Todo som tem quatro qualidades. Mexa nelas e ouça.</p>
-<div class="uso" id="ond"><div class="abas" role="group" aria-label="Timbre"><button type="button" aria-pressed="true" data-t="pura">Pura</button><button type="button" aria-pressed="false" data-t="flauta">Flauta</button><button type="button" aria-pressed="false" data-t="corda">Corda</button><button type="button" aria-pressed="false" data-t="clarinete">Clarinete</button></div><div id="o-s"></div><label>Altura <output id="o-h"></output></label><input type="range" id="o-a" min="0" max="48" value="24" aria-labelledby="o-h"><label>Intensidade <output id="o-v"></output></label><input type="range" id="o-i" min="10" max="100" value="60" aria-labelledby="o-v"><button type="button" id="o-vai">Ouvir</button><p class="aviso">Sem som no iPhone? Tire do modo silencioso.</p></div>
+<div class="uso" id="ond"><div class="abas" role="group" aria-label="Timbre"><button type="button" aria-pressed="true" data-t="pura">Pura</button><button type="button" aria-pressed="false" data-t="flauta">Flauta</button><button type="button" aria-pressed="false" data-t="corda">Corda</button><button type="button" aria-pressed="false" data-t="clarinete">Clarinete</button></div><div id="o-s"></div><label>Altura <output id="o-h"></output></label><input type="range" id="o-a" min="0" max="48" value="24" aria-labelledby="o-h"><label>Intensidade <output id="o-v"></output></label><input type="range" id="o-i" min="10" max="100" value="60" aria-labelledby="o-v"><button type="button" id="o-vai">Ouvir</button><p class="aviso">Sem som? Aumente o volume e veja se um fone Bluetooth não ficou conectado.</p></div>
 <ul>
 <li><strong>Altura.</strong> Se é grave ou agudo. Depende de quantas vezes o ar balança por segundo, medidas em hertz (Hz). No dia a dia, “alto” quer dizer forte. Na música, alto quer dizer agudo.</li>
 <li><strong>Intensidade.</strong> Se é forte ou fraco. É o tamanho do balanço.</li>
@@ -554,10 +554,25 @@ th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: to
 
   /* ---------- som: tudo é feito na hora, sem arquivos ---------- */
   var cx=null,sai=null,ruido=null,OND={};
+  /* No iPhone, som feito na hora obedece ao modo silencioso, a menos que a página se declare como um tocador de música.
+     Antes do iOS 17 não dá para declarar: um áudio mudo tocando junto tem o mesmo efeito. */
+  var mudo=null,MACA=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  function destrava(){
+    if(navigator.audioSession){try{navigator.audioSession.type="playback";return;}catch(e){}}
+    if(!MACA||mudo){return;}
+    var n=4000,w="RIFF"+le4(36+n)+"WAVEfmt "+le4(16)+"\x01\x00\x01\x00"+le4(8000)+le4(8000)+"\x01\x00\x08\x00data"+le4(n)+new Array(n+1).join("\x80");
+    mudo=document.createElement("audio");mudo.setAttribute("playsinline","");mudo.setAttribute("x-webkit-airplay","deny");mudo.loop=true;mudo.src="data:audio/wav;base64,"+btoa(w);
+  }
+  function le4(n){return String.fromCharCode(n&255,n>>8&255,n>>16&255,n>>>24);}
+  function acorda(){if(mudo&&mudo.paused){var p=mudo.play();if(p&&p.catch){p.catch(function(){});}}if(cx&&cx.state!=="running"&&cx.resume){var r=cx.resume();if(r&&r.catch){r.catch(function(){});}}}
+  /* o Safari só libera o som no fim do toque; o primeiro contato com o dedo não basta */
+  ["touchend","pointerup","click","keydown"].forEach(function(e){document.addEventListener(e,acorda,true);document.addEventListener(e,function(){acorda();});});
+  /* ao voltar de outro app, o som do Safari pode dizer que está ligado e continuar mudo: melhor começar um novo */
+  function encerra(){cala();if(mudo){mudo.pause();}if(cx){var v=cx;cx=null;sai=null;try{v.close();}catch(e){}}}
   function audio(){
     var C=window.AudioContext||window.webkitAudioContext;if(!C){return null;}
-    if(!cx){cx=new C();var k=cx.createDynamicsCompressor();sai=cx.createGain();sai.gain.value=0.5;sai.connect(k);k.connect(cx.destination);ruido=cx.createBuffer(1,cx.sampleRate,cx.sampleRate);var d=ruido.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=Math.random()*2-1;}}
-    if(cx.state!=="running"&&cx.resume){cx.resume();}return cx;
+    if(!cx){destrava();cx=new C();OND={};var k=cx.createDynamicsCompressor();sai=cx.createGain();sai.gain.value=0.5;sai.connect(k);k.connect(cx.destination);ruido=cx.createBuffer(1,cx.sampleRate,cx.sampleRate);var d=ruido.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=Math.random()*2-1;}}
+    acorda();return cx;
   }
   var HAR={pura:[1],flauta:[1,0.18,0.10,0.02],corda:[1,0.6,0.42,0.28,0.2,0.13,0.08,0.05],clarinete:[1,0.02,0.55,0.02,0.3,0.02,0.16,0.01,0.08],piano:[1,0.45,0.22,0.14,0.07,0.05,0.02],baixo:[1,0.5,0.22,0.08]};
   function onda(t){if(!OND[t]){var h=HAR[t],r=new Float32Array(h.length+1),m=new Float32Array(h.length+1);h.forEach(function(x,i){m[i+1]=x;});OND[t]=cx.createPeriodicWave(r,m);}return OND[t];}
@@ -586,7 +601,7 @@ th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: to
     atual=function(){clearInterval(z);acende(false);fim();};acende(true);vai();
   }
   function liga(id,comeca){var b=el(id),txt=b.textContent;b.addEventListener("click",function(){var ia=b.classList.contains("tocando");cala();if(ia){return;}b.classList.add("tocando");b.textContent=T.par;comeca(function(){b.classList.remove("tocando");b.textContent=txt;});});}
-  window.addEventListener("pagehide",cala);document.addEventListener("visibilitychange",function(){if(document.hidden){cala();}});
+  window.addEventListener("pagehide",encerra);document.addEventListener("visibilitychange",function(){if(document.hidden){encerra();}});
   var acesa=null;function acende(l){try{if(l&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){if(acesa){acesa.release();}acesa=w;},function(){});}else if(!l&&acesa){acesa.release();acesa=null;}}catch(e){}}
   function solo(m,tim){cala();toca(m,0,0.9,0.6,tim);}
   function junto(l,t,d,v){l.forEach(function(m){toca(m,t,d||1.4,(v||0.5)*(l.length>3?0.75:0.9));});}
