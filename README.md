@@ -33,12 +33,12 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 ### Ler e consultar
 
-A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 55 livros em oito estantes, com busca no texto inteiro.
+A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 56 livros em oito estantes, com busca no texto inteiro.
 
 <details>
-<summary>Ver os 55 livros</summary>
+<summary>Ver os 56 livros</summary>
 
-**Arte e ateliê** (4): [Museu de bolso](https://th4r1k.github.io/biblioteca/arte/) · [Acrílica sobre madeira](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [A tela antes da tinta](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Teoria da cor para pintar](https://th4r1k.github.io/biblioteca/teoria-da-cor/)
+**Arte e ateliê** (5): [Museu de bolso](https://th4r1k.github.io/biblioteca/arte/) · [Acrílica sobre madeira](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [A tela antes da tinta](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Teoria da cor para pintar](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Teoria musical](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
 **Ideias e perguntas** (3): [Compêndio de filosofia](https://th4r1k.github.io/biblioteca/filosofia/) · [O que é o tempo](https://th4r1k.github.io/biblioteca/tempo/) · [Decidir com clareza](https://th4r1k.github.io/biblioteca/decisao/)
 
@@ -132,12 +132,12 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 ### Read and look things up
 
-The **[Library](https://th4r1k.github.io/biblioteca/)** has 55 books on eight shelves, with full-text search.
+The **[Library](https://th4r1k.github.io/biblioteca/)** has 56 books on eight shelves, with full-text search.
 
 <details>
-<summary>See all 55 books</summary>
+<summary>See all 56 books</summary>
 
-**Art and studio** (4): [Pocket museum](https://th4r1k.github.io/biblioteca/arte/) · [Acrylics on wood](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [Preparing a canvas](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Colour theory for painting](https://th4r1k.github.io/biblioteca/teoria-da-cor/)
+**Art and studio** (5): [Pocket museum](https://th4r1k.github.io/biblioteca/arte/) · [Acrylics on wood](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [Preparing a canvas](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Colour theory for painting](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Music theory](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
 **Ideas and questions** (3): [Compendium of philosophy](https://th4r1k.github.io/biblioteca/filosofia/) · [What time is](https://th4r1k.github.io/biblioteca/tempo/) · [Deciding clearly](https://th4r1k.github.io/biblioteca/decisao/)
 

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&amp;family=Red+Hat+Text:wght@400;500;700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+2116}@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+20B4}@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186-18A,U+18E-194,U+196-1A1,U+1A4-1A5,U+1A9-1AA,U+1AC-1B9,U+1C0-1F5,U+1F8-220,U+226-233,U+237-23E,U+241-254,U+256-257,U+259,U+25B,U+25F-261,U+263-26A,U+26C,U+26F,U+271-272,U+275,U+278,U+27D-27E,U+283-284,U+288-28C,U+28E,U+292,U+294-295,U+298,U+29D,U+2A7,U+2B0-2B3,U+2B7-2B9,U+2BC,U+2BE-2C1,U+2C7-2C9,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323-326,U+328-329,U+32D-32E,U+330-331,U+1D7D,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2C63-2C66,U+2C6D-2C70,U+2C72-2C73,U+A726-A727,U+A78B-A78D,U+A798-A799,U+A7AA,U+A7AC-A7AE,U+A7B2-A7B7}@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}@font-face{font-family:'Unbounded';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/unbounded-extra-wght-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+30D,U+312-313,U+315,U+320,U+32F,U+332,U+335,U+35C-35D,U+361,U+392,U+395,U+398,U+39B,U+3A9,U+3B2,U+3B5,U+3B8,U+3BB,U+3C9,U+1DC6-1DC7,U+2021,U+2030,U+2071,U+2074,U+207F,U+2081-2084,U+2090-209C,U+2184,U+2190,U+2192,U+2194-2199,U+21A4,U+21A6,U+21A9-21AA,U+2219,U+2248,U+2260,U+2264-2265,U+2460-2468,U+24EA,U+24FF,U+25A0-25A2,U+25AE-25AF,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25C6-25C7,U+25CA-25CB,U+25CF-25D3,U+25D6-25D7,U+25E2-25E5,U+25E7-25EA,U+25EC-25EE,U+25F4-25F7,U+2611,U+2616,U+261D,U+2714,U+2718,U+271A,U+2776-277E,U+27F5-27F6,U+2B12-2B15,U+AB53,U+F8FF,U+FB01-FB02}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-cyrillic-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+301,U+400-45F,U+490-491,U+2116}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-cyrillic-ext-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+20B4}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+100-130,U+132-151,U+154-181,U+186-18A,U+18E-194,U+196-1A1,U+1A4-1A5,U+1A9-1AA,U+1AC-1B9,U+1C0-1F5,U+1F8-220,U+226-233,U+237-23E,U+241-254,U+256-257,U+259,U+25B,U+25F-261,U+263-26A,U+26C,U+26F,U+271-272,U+275,U+278,U+27D-27E,U+283-284,U+288-28C,U+28E,U+292,U+294-295,U+298,U+29D,U+2A7,U+2B0-2B3,U+2B7-2B9,U+2BC,U+2BE-2C1,U+2C7-2C9,U+2DD,U+2E1-2E3,U+300-301,U+303-304,U+306-309,U+30B-30C,U+30F,U+311,U+31B,U+323-326,U+328-329,U+32D-32E,U+330-331,U+1D7D,U+1DBB,U+1DBF,U+1E00-1E9B,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B4-20B5,U+20B8-20BA,U+20BC-20BD,U+2C63-2C66,U+2C6D-2C70,U+2C72-2C73,U+A726-A727,U+A78B-A78D,U+A798-A799,U+A7AA,U+A7AC-A7AE,U+A7B2-A7B7}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-vietnamese-wght-normal.woff2) format('woff2');unicode-range:U+20,U+A0,U+102-103,U+110-111,U+128-129,U+168-169,U+1A0-1A1,U+1AF-1B0,U+300-301,U+303-304,U+306,U+308-309,U+31B,U+323,U+329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-latin-wght-normal.woff2) format('woff2');unicode-range:U+20-7E,U+A0-B4,U+B6-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1DE-1DF,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+329,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}@font-face{font-family:'Unbounded';font-style:normal;font-weight:800;font-display:swap;src:url(../fontes/unbounded-extra-wght-normal.woff2) format('woff2');unicode-range:U+2D8-2D9,U+2DB,U+30D,U+312-313,U+315,U+320,U+32F,U+332,U+335,U+35C-35D,U+361,U+392,U+395,U+398,U+39B,U+3A9,U+3B2,U+3B5,U+3B8,U+3BB,U+3C9,U+1DC6-1DC7,U+2021,U+2030,U+2071,U+2074,U+207F,U+2081-2084,U+2090-209C,U+2184,U+2190,U+2192,U+2194-2199,U+21A4,U+21A6,U+21A9-21AA,U+2219,U+2248,U+2260,U+2264-2265,U+2460-2468,U+24EA,U+24FF,U+25A0-25A2,U+25AE-25AF,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25C6-25C7,U+25CA-25CB,U+25CF-25D3,U+25D6-25D7,U+25E2-25E5,U+25E7-25EA,U+25EC-25EE,U+25F4-25F7,U+2611,U+2616,U+261D,U+2714,U+2718,U+271A,U+2776-277E,U+27F5-27F6,U+2B12-2B15,U+AB53,U+F8FF,U+FB01-FB02}@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/red-hat-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/red-hat-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Red Hat Text';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/red-hat-text-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Teoria musical</title>
+<style>
+/* Capa de disco: petróleo, âmbar e doze cores, uma para cada nota, na ordem do círculo das quintas */
+:root {
+  --paper: #f8fafa; --surface: #ffffff; --ink: #14262b; --muted: #54676d; --line: #d3dfe1; --accent: #0f5c6e; --accent-soft: #d5e9ed; --tint: #e8f2f4; --quente: #b3363a; --segunda: #b26a00; --marca: #ffb703; --palco: #0f4c5c; --f0: #cfe8d6; --f1: #ffe6a8; --f2: #ffd0c4;
+  --font-display: "Unbounded", "Arial Black", sans-serif; --font-body: "Red Hat Text", system-ui, -apple-system, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --paper: #0e1a1e; --surface: #16262b; --ink: #e9f1f2; --muted: #a3b6bb; --line: #2f454c; --accent: #7fd0e0; --accent-soft: #1f414a; --tint: #1a3239; --quente: #ff9a8f; --segunda: #ffc65c; --palco: #0b3a47; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:is(a, button, input, select, textarea, summary, .fala):focus-visible { outline: 3px solid var(--segunda); outline-offset: 2px; }
+.palco { background: var(--palco); color: #fff; padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem clamp(2.25rem, 6vw, 4rem); }
+.palco > div { max-width: 60rem; margin: 0 auto; }
+h1 { margin: 0 0 1.25rem; font: 800 clamp(2.3rem, 10.4vw, 5.25rem)/1.02 var(--font-display); letter-spacing: -0.03em; text-wrap: balance; }
+.palco .lead { max-width: 34rem; margin: 0 0 2.25rem; font-size: 1.1875rem; line-height: 1.5; }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main > section { padding-top: 3.25rem; }
+main :is(p, ul, ol, blockquote, .atencao) { max-width: 42rem; }
+h2 { max-width: 42rem; margin: 0 0 1rem; font: 700 clamp(1.4rem, 5vw, 2.1rem)/1.2 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+h3 { max-width: 42rem; margin: 2.25rem 0 0.6rem; font: 700 1.0625rem/1.35 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+h2, h3, section { scroll-margin-top: 1rem; }
+p { margin: 0 0 1rem; } ul, ol { margin: 0 0 1.25rem; padding-left: 1.3rem; } li { margin-bottom: 0.6rem; } li::marker { color: var(--accent); font-weight: 700; }
+blockquote { margin: 1.25rem 0; padding: 0 0 0 1.1rem; border-left: 5px solid var(--marca); font: 500 1.1875rem/1.5 var(--font-display); }
+.credito { font-size: 0.9375rem; color: var(--muted); }
+.atencao { margin: 1.5rem 0; padding: 1rem 1.1rem; border-radius: 10px; background: var(--tint); }
+.rolar { max-width: 46rem; margin: 0 0 1.5rem; overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } th { font-size: 0.9375rem; color: var(--muted); font-weight: 500; } thead th { border-bottom: 2px solid var(--accent); } tbody td:first-child { font-weight: 700; }
+@media (max-width: 560px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tr, td { display: block; } tbody tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); } td { padding: 0.1rem 0; border: 0; } }
+.lista-fontes { font-size: 0.9375rem; color: var(--muted); } .lista-fontes li { overflow-wrap: anywhere; }
+
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #0b3a47; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #0b3a47, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #0b3a47; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.uso .fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+
+/* Conversa */
+.fala { font-family: var(--font-display); font-size: 1.375rem; line-height: 1.3; outline: 0; }
+#conv .opcoes { display: grid; gap: 0.5rem; margin-bottom: 1rem; }
+.uso button.op { background: var(--paper); color: var(--ink); border-color: var(--line); font-weight: 400; font-size: 1rem; text-align: left; }
+.uso button.op.bom { border-color: var(--accent); background: var(--tint); font-weight: 700; } .uso button.op.bom::before { content: "✓ "; color: var(--accent); }
+.uso button.op.ruim { border-color: var(--quente); } .uso button.op.ruim::before { content: "✕ "; color: var(--quente); }
+
+.uso li { max-width: none; }
+.ht { height: 14px; border-radius: 7px; background: var(--accent-soft); overflow: hidden; } .ht i { display: block; height: 100%; background: var(--accent); }
+.uso > h3 { margin: 0 0 0.75rem; } .uso h3 + .aviso { margin-top: -0.4rem; }
+.cena { margin-bottom: 0.75rem; }
+.duplo { display: grid; gap: 0 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: end; }
+.uso :is(input[type="number"], input[type="date"]) { display: block; width: 100%; max-width: 14rem; margin-top: 0.3rem; min-height: 46px; padding: 0.5rem 0.7rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body); -webkit-appearance: none; appearance: none; }
+.lg { display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; align-items: center; font-size: 0.875rem; } .lg i { width: 12px; height: 12px; border-radius: 3px; } .lg span { margin-right: 0.8rem; }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+
+
+@media (max-width: 480px) { .cena .pino { width: 1.35rem; height: 1.35rem; margin: -0.675rem; font-size: 0.8125rem; } }
+
+
+/* Título: a escala maior tocável */
+.palco .piano { max-width: 34rem; }
+.palco .piano button { border-color: #0b3a47; }
+
+.junto { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0.75rem 0; } .junto > div { flex: 0 1 auto; min-width: 0; } .junto > div + div, .junto > p { flex: 1 1 11rem; }
+.grande { margin: 0 !important; font: 700 1.25rem/1.35 var(--font-display); letter-spacing: -0.01em; } .grande small { display: block; margin-top: 0.3rem; font: 400 1rem/1.4 var(--font-body); letter-spacing: 0; color: var(--muted); }
+.duplo { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 0 1rem; } .uso select { width: 100%; }
+.linha-oit { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; } .linha-oit output { text-align: center; } .uso button:disabled { opacity: 0.45; cursor: default; }
+
+.piano { position: relative; display: flex; height: clamp(7.5rem, 32vw, 10rem); margin: 0.5rem 0 1rem; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.piano button { min-height: 0; min-width: 0; padding: 0 0 0.4rem; display: flex; align-items: flex-end; justify-content: center; border: 1px solid #14262b; border-radius: 0 0 6px 6px; color: #14262b; font: 700 0.75rem/1 var(--font-body); transition: background 0.12s; }
+.piano .br { flex: 1 1 0; background: #fff; border-left-width: 0; } .piano .br:first-child { border-left-width: 1px; }
+.piano .pr { position: absolute; top: 0; height: 60%; z-index: 1; background: #14262b; color: #fff; font-size: 0.625rem; padding-bottom: 0.3rem; }
+.piano button.on, .piano button.bate { background: var(--c); color: #14262b; } .piano button.bate { box-shadow: inset 0 0 0 3px #14262b; } .piano button:focus-visible { z-index: 2; outline-offset: -4px; outline-color: #b26a00; }
+.piano span { pointer-events: none; }
+#i-t { display: grid; grid-template-columns: repeat(5, 1fr); height: auto; gap: 0.4rem; } #i-t .livre { height: 4.5rem; padding: 0; align-items: center; border-radius: 8px; background: var(--c); font: 700 1rem/1 var(--font-body); touch-action: none; }
+
+.pauta { display: block; width: 100%; height: auto; } .pauta line { stroke: var(--ink); stroke-width: 1; } .pauta path { fill: var(--ink); } .pauta .haste { stroke-width: 1.3; } .pauta text { fill: var(--ink); font: 700 9.5px var(--font-body); text-anchor: middle; } .halo { opacity: 0.85; } .nt.bate .halo { stroke: var(--ink); stroke-width: 2; }
+#n-s, #v-s, #l-s { width: 15rem; max-width: 100%; } #l-s { margin: 0 auto; } #q-a { margin-top: 0.5rem; max-width: 24rem; }
+.braco { overflow-x: auto; margin: 0 0 0.75rem; -webkit-overflow-scrolling: touch; } .braco > svg:not(.pauta) { display: block; width: 100%; min-width: 34rem; height: auto; }
+.mad { fill: #6f4527; } .braco .traste { stroke: #d5cfc2; stroke-width: 2; } .braco .pestana { stroke: #f4efe6; stroke-width: 6; } .bolinha { fill: #e9dcc6; opacity: 0.55; } .braco .corda { stroke: #ece6d8; } .braco text { text-anchor: middle; font: 700 10.5px var(--font-body); fill: #14262b; } .braco text.casa { fill: var(--muted); font-size: 11px; } .pauta text { font-size: 9.5px !important; fill: var(--ink) !important; } .ponto { stroke: #14262b; stroke-width: 1; } .raiz { stroke-width: 2.6; }
+
+.onda { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; border-radius: 8px; background: #14262b; } .onda path { fill: none; stroke-width: 3; stroke-linejoin: round; } .onda line { stroke: #ffffff40; }
+.harm { display: grid; gap: 0.35rem; margin-bottom: 0.75rem; } .uso .harm button { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; align-items: center; padding: 0.25rem 0.75rem; border-color: var(--line); color: var(--ink); text-align: left; font-weight: 500; } .harm svg { width: 100%; } .harm path { fill: none; stroke: var(--accent); stroke-width: 2.4; } .uso .harm .bate { background: var(--marca); color: #14262b; } .harm .bate path { stroke: #14262b; }
+.dupla4 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-bottom: 0.75rem; } .uso .dupla4 .ativo { background: var(--accent); color: var(--paper); }
+.sete { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.3rem; margin-bottom: 0.6rem; } .uso .sete button { padding: 0.4rem 0; min-width: 0; } .uso button.sec.bom { background: #1f7a4d; border-color: #1f7a4d; color: #fff; } .uso button.sec.ruim { background: #b3363a; border-color: #b3363a; color: #fff; } #lei, #l-m { text-align: center; }
+
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; } .uso .figs button { display: grid; justify-items: center; gap: 0.15rem; padding: 0.6rem 0.3rem; border-color: var(--line); color: var(--ink); } .figs svg { height: 4rem; } .figs svg.pausa { height: 2.1rem; margin-top: 0.3rem; opacity: 0.75; } .figs path { fill: var(--ink); } .figs line { stroke: var(--ink); stroke-width: 1.3; } .figs span { font-weight: 400; color: var(--muted); }
+.grade { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 3px; margin-bottom: 1rem; } .grade .rot { grid-column: 1 / -1; margin-top: 0.4rem; font-size: 0.875rem; font-weight: 700; } .uso .cel { min-height: 0; height: 2.75rem; padding: 0; border: 0; border-radius: 4px; background: var(--accent-soft); } .uso .cel.um { box-shadow: inset 0 -4px 0 var(--accent); } .uso .cel[aria-pressed="true"] { background: var(--marca); } .uso .cel.agora { outline: 2px solid var(--ink); outline-offset: 0; }
+#met { text-align: center; } .bpm { margin: 0 !important; font: 800 2.5rem/1.1 var(--font-display); letter-spacing: -0.03em; } #met label { text-align: left; } .pontos { display: flex; justify-content: center; gap: 0.6rem; margin: 0.25rem 0 1rem; } .pontos i { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--accent-soft); } .pontos i.on { background: var(--accent); } .pontos i.on:first-child { background: var(--marca); } #met .bts { justify-content: center; }
+
+.caixinha { display: block; width: 8.5rem; } .caixinha line { stroke: var(--ink); stroke-width: 1.2; } .caixinha .pestana { stroke-width: 5; } .caixinha text { font: 700 11px var(--font-body); fill: var(--ink); text-anchor: middle; } .mudo { stroke: var(--muted); stroke-width: 1.8; fill: none; } .solta { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.campo { display: grid; grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr)); gap: 0.4rem; margin-bottom: 0.75rem; } .uso .campo button { display: grid; justify-items: center; padding: 0.5rem 0.2rem; border: 0; } .campo small { font-weight: 500; } .campo strong { font: 700 1.0625rem/1.4 var(--font-display); letter-spacing: -0.02em; } .campo span { font-size: 0.8125rem; font-weight: 500; }
+.fu0, .uso .fu0 { background: var(--f0); color: #14262b; } .fu1, .uso .fu1 { background: var(--f1); color: #14262b; } .fu2, .uso .fu2 { background: var(--f2); color: #14262b; }
+.seq { display: flex; flex-wrap: wrap; gap: 0.35rem; min-height: 2.6rem; align-items: center; color: var(--muted); } .seq span { padding: 0.4rem 0.7rem; border-radius: 6px; font-weight: 700; } .seq .agora { outline: 3px solid var(--ink); }
+.circ { display: block; width: 20rem; max-width: 100%; } .fat { cursor: pointer; outline-offset: -2px; } .fat path { fill: var(--tint); stroke: var(--paper); stroke-width: 2; } .fat text { fill: var(--ink); font-weight: 700; font-family: var(--font-body); text-anchor: middle; } .fat.viz path { fill: var(--c); } .fat.viz text { fill: #14262b; } .fat.on path { stroke: var(--ink); stroke-width: 4; } .fat.on { paint-order: stroke; } .fat:focus-visible { outline: none; } .fat:focus-visible path { stroke: var(--segunda); stroke-width: 5; }
+.faixas { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 0.5rem; margin-bottom: 0.9rem; } .uso .faixa { background: transparent; color: var(--muted); border-style: dashed; } .uso .faixa[aria-pressed="true"] { background: var(--marca); color: #14262b; border: 1.5px solid var(--marca); }
+.curtas { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.4rem; } .curtas .op { margin: 0; } #w-r { min-height: 1.65em; margin-top: 0.75rem; } #w-r button { margin-left: 0.75rem; }
+#t-e, #t-s { font: 400 15px/1.5 ui-monospace, Menlo, Consolas, monospace !important; } #t-e { font-size: 16px !important; white-space: pre; overflow-x: auto; } #t-s { overflow-x: auto; margin: 0 0 0.75rem; padding: 0.75rem; border-radius: 8px; background: var(--tint); min-height: 3rem; }
+.uso fieldset { margin: 1.1rem 0 0; padding: 0; border: 0; min-width: 0; } .uso legend { padding: 0; margin-bottom: 0.3rem; font: 700 1rem/1.4 var(--font-display); letter-spacing: -0.01em; } .uso label.tarefa { display: flex; gap: 0.75rem; align-items: center; min-height: 46px; margin: 0; border-top: 1px solid var(--line); cursor: pointer; } .tarefa input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0; accent-color: var(--accent); }
+#mix .ht { margin: 0 0 0.9rem; }
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Do som à canção, com piano, violão, bateria e treino de ouvido que tocam na página."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/teoria-musical/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/teoria-musical/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/teoria-musical/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/teoria-musical/"><meta property="og:title" content="Teoria musical"><meta property="og:description" content="Do som à canção, com piano, violão, bateria e treino de ouvido que tocam na página."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/teoria-musical.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png?v=2"><link rel="apple-touch-icon" href="../icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-syn8;src:url(../fontes/titulos/l-syn8.woff2);font-display:swap}@font-face{font-family:l-yous4;src:url(../fontes/titulos/l-yous4.woff2);font-display:swap}@font-face{font-family:l-arc8-110;src:url(../fontes/titulos/l-arc8-110.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}}</style><link rel="stylesheet" href="../pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#cf3f1d"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#arte">Arte</a><a class="i" href="/en/biblioteca/teoria-musical/" lang="en" hreflang="en" onclick="try{localStorage.idioma='en'}catch(e){}"><b>English</b><i aria-hidden="true">EN</i></a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<header class="palco"><div>
+<h1>Teoria musical</h1>
+<p class="lead">Do som à canção, com piano, violão, bateria e treino de ouvido dentro da página. Não precisa ter instrumento nem saber ler partitura.</p>
+<div class="piano" id="capa-t"></div>
+</div></header>
+<main>
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min"><li><span><strong>Doze notas e só.</strong> O resto é escolher quais usar e qual delas é a casa.</span></li><li><span><strong>Ritmo primeiro.</strong> Nota errada no tempo certo soa melhor do que nota certa fora do tempo.</span></li><li><span><strong>Escala maior:</strong> tom, tom, semitom, tom, tom, tom, semitom.</span></li><li><span><strong>Acorde é terça sobre terça.</strong> A terça decide se é maior ou menor.</span></li><li><span><strong>Casa, saída, tensão, casa.</strong> Quase toda música anda assim.</span></li></ol><h3 id="va-direto">Vá direto ao que você precisa</h3><ul class="pc-rumo"><li><a href="#toque-uma-nota"><b>Nunca estudei música</b>Piano, pauta e violão juntos</a></li><li><a href="#ler-cifras"><b>Toco violão por cifra</b>O que cada símbolo quer dizer</a></li><li><a href="#treino-de-leitura"><b>Quero ler partitura</b>Treino nota por nota</a></li><li><a href="#ouvido"><b>Quero tirar músicas de ouvido</b>Seis treinos com placar</a></li><li><a href="#mudar-de-tom"><b>O tom não serve para a minha voz</b>Cole a cifra e mude o tom</a></li><li><a href="#compor"><b>Quero compor</b>A primeira música em sete passos</a></li><li><a href="#metronomo"><b>Preciso de um metrônomo</b>Com toque para achar o andamento</a></li><li><a href="#trinta-dias"><b>Quero um plano</b>Vinte tarefas curtas</a></li></ul></div></section><!--/abre-->
+<section id="som">
+<h2 id="s-o-som">O som</h2>
+<p>Som é ar balançando. Uma corda vibra, empurra o ar, e o ar empurra o seu tímpano. Quando o vaivém se repete por igual, você ouve uma nota. Quando é bagunçado, ouve um ruído, como o do prato da bateria. A música usa os dois.</p>
+<p>Todo som tem quatro qualidades. Mexa nelas e ouça.</p>
+<div class="uso" id="ond"><div class="abas" role="group" aria-label="Timbre"><button type="button" aria-pressed="true" data-t="pura">Pura</button><button type="button" aria-pressed="false" data-t="flauta">Flauta</button><button type="button" aria-pressed="false" data-t="corda">Corda</button><button type="button" aria-pressed="false" data-t="clarinete">Clarinete</button></div><div id="o-s"></div><label>Altura <output id="o-h"></output></label><input type="range" id="o-a" min="0" max="48" value="24" aria-labelledby="o-h"><label>Intensidade <output id="o-v"></output></label><input type="range" id="o-i" min="10" max="100" value="60" aria-labelledby="o-v"><button type="button" id="o-vai">Ouvir</button><p class="aviso">Sem som no iPhone? Tire do modo silencioso.</p></div>
+<ul>
+<li><strong>Altura.</strong> Se é grave ou agudo. Depende de quantas vezes o ar balança por segundo, medidas em hertz (Hz). No dia a dia, “alto” quer dizer forte. Na música, alto quer dizer agudo.</li>
+<li><strong>Intensidade.</strong> Se é forte ou fraco. É o tamanho do balanço.</li>
+<li><strong>Duração.</strong> Se é longo ou curto. Daqui nasce o ritmo.</li>
+<li><strong>Timbre.</strong> A cor do som, que faz você reconhecer uma flauta e um violão tocando a mesma nota. Vem dos sons mais agudos e fraquinhos que soam junto com o principal, os harmônicos.</li>
+</ul>
+<h3 id="harmonicos">Uma nota tem outras dentro</h3>
+<p>Uma corda vibra inteira e também em metades, terços, quartos. Cada pedaço soa uma nota. Ouça os oito primeiros harmônicos de um lá grave: eles já trazem a oitava, a quinta e a terça maior, que são a base dos acordes.</p>
+<div class="uso" id="har"><div class="harm" id="h-l"></div><button type="button" id="h-vai">Ouvir os oito em ordem</button></div>
+</section>
+<section id="notas">
+<h2 id="s-as-doze-notas">As doze notas</h2>
+<p>Dobre a frequência de uma nota e você ouve “a mesma”, mais aguda. Essa distância se chama <strong>oitava</strong>. A música ocidental divide a oitava em doze degraus iguais, os <strong>semitons</strong>. Dois semitons formam um <strong>tom</strong>.</p>
+<p>Sete dessas notas têm nome próprio: dó, ré, mi, fá, sol, lá e si. São as teclas brancas do piano. As cifras usam letras, a partir do lá: A, B, C, D, E, F, G.</p>
+<p>As outras cinco, as pretas, pegam o nome da vizinha. O <strong>sustenido (♯)</strong> sobe um semitom, e o <strong>bemol (♭)</strong> desce um. Por isso a mesma tecla pode se chamar dó♯ ou ré♭. São notas <strong>enarmônicas</strong>: mesmo som, nomes diferentes.</p>
+<div class="atencao"><p><strong>Duas exceções que resolvem muita dúvida.</strong> Entre mi e fá, e entre si e dó, não há tecla preta: a distância já é de um semitom.</p></div>
+<h3 id="toque-uma-nota">Toque uma nota</h3>
+<p>Toque numa tecla e veja a mesma nota na pauta e no violão. As cores acompanham o livro todo: cada nota tem a sua.</p>
+<div class="uso" id="not"><div class="linha-oit"><button type="button" class="sec" id="n-m">Mais grave</button><output id="n-o"></output><button type="button" class="sec" id="n-p">Mais agudo</button></div><div class="piano" id="n-t"></div><div class="junto"><div id="n-s"></div><p class="grande" id="n-n" aria-live="polite"></p></div><div class="braco" id="n-b" tabindex="0" role="region" aria-label="Braço do violão"></div><p class="aviso">No violão, a nota aparece em todas as casas em que soa igual. A corda mais fina fica em cima, como na tablatura.</p></div>
+<h3 id="a-mesma-nota">A mesma nota em três lugares</h3>
+<figure class="cenario" id="mesma3d">
+<div class="abas" role="group" aria-label="Nota"><button type="button" aria-pressed="true" data-m="do">Dó central</button><button type="button" aria-pressed="false" data-m="la">Lá, 440 Hz</button></div>
+<div class="cena" style="aspect-ratio:1400/980">
+<img data-m="do" class="on" src="fig/mesma-do.webp" width="1400" height="980" loading="lazy" alt="Mesa com um teclado, uma folha de pauta e um pedaço de braço de violão. O dó central está em vermelho nos três: a tecla do meio, a nota abaixo da pauta e a segunda corda na primeira casa.">
+<img data-m="la" src="fig/mesma-la.webp" width="1400" height="980" loading="lazy" alt="A mesma mesa com o lá de 440 hertz em verde: tecla mais à direita, nota no segundo espaço da pauta, primeira corda na quinta casa e um diapasão de metal.">
+</div>
+<ol class="achados" data-m="do">
+<li data-p="tecla"><strong>No piano,</strong> é a tecla branca logo antes do grupo de duas pretas, no meio do teclado.</li>
+<li data-p="pauta"><strong>Na pauta,</strong> fica numa linha só dela, embaixo da clave de sol.</li>
+<li data-p="violao"><strong>No violão,</strong> é a segunda corda na primeira casa. O violão soa uma oitava abaixo do que se escreve para ele.</li>
+</ol>
+<ol class="achados" data-m="la" hidden>
+<li data-p="tecla"><strong>No piano,</strong> fica entre a segunda e a terceira tecla do grupo de três pretas.</li>
+<li data-p="pauta"><strong>Na pauta,</strong> ocupa o segundo espaço.</li>
+<li data-p="violao"><strong>No violão,</strong> é a primeira corda na quinta casa.</li>
+<li data-p="diapasao"><strong>No diapasão,</strong> é a nota que o metal dá quando você bate: 440 vaivéns por segundo.</li>
+</ol>
+<figcaption>A cor de cada nota é a mesma em todo o livro.</figcaption>
+</figure>
+
+<p>O lá de 440 Hz é a referência mundial de afinação desde uma conferência de 1939, e virou norma internacional (ISO 16). Antes disso, cada cidade afinava num ponto.</p>
+<h3 id="por-que-doze">Por que doze?</h3>
+<p>Porque doze passos iguais chegam muito perto das distâncias que o ouvido acha mais lisas, como a quinta. “Muito perto” não é igual: no piano, a quinta fica um fio menor do que a pura, e a terça maior fica visivelmente mais larga. É o preço de poder tocar em todos os tons com o mesmo teclado. Ouça o som “ondular” nas versões do piano.</p>
+<div class="uso" id="afi"><div class="dupla4"><button type="button" class="sec" id="z-q1" data-z="q1">Quinta pura</button><button type="button" class="sec" id="z-q2" data-z="q2">Quinta do piano</button><button type="button" class="sec" id="z-t1" data-z="t1">Terça pura</button><button type="button" class="sec" id="z-t2" data-z="t2">Terça do piano</button></div><p class="aviso" id="z-m" aria-live="polite"></p></div>
+<p>Outras tradições dividem a oitava de outro jeito. A música árabe, a turca e a indiana usam distâncias menores do que um semitom. Doze é uma escolha, e não uma lei da natureza.</p>
+</section>
+<section id="pauta">
+<h2 id="s-ler-a-pauta">Ler a pauta</h2>
+<p>A pauta é um gráfico: para cima, mais agudo; para a direita, mais tarde. São cinco linhas e quatro espaços, contados de baixo para cima. Cada linha e cada espaço é uma nota, em ordem.</p>
+<div class="uso" id="cla"><div class="abas" role="group" aria-label="Clave"><button type="button" aria-pressed="true" data-c="sol">Clave de sol</button><button type="button" aria-pressed="false" data-c="fa">Clave de fá</button></div><div class="braco" id="k-s" tabindex="0" role="region" aria-label="Notas na pauta"></div><button type="button" id="k-vai">Ouvir subindo</button></div>
+<ul>
+<li><strong>Clave de sol.</strong> A volta do desenho abraça a segunda linha: ali é o sol. Serve para violão, flauta, violino, voz e mão direita do piano.</li>
+<li><strong>Clave de fá.</strong> Os dois pontos cercam a quarta linha: ali é o fá. Serve para baixo, violoncelo, trombone e mão esquerda do piano.</li>
+<li><strong>Linhas suplementares.</strong> Pedacinhos de linha para as notas que não cabem na pauta. O dó central fica numa delas, logo abaixo da clave de sol e logo acima da clave de fá.</li>
+<li><strong>Sustenido, bemol e bequadro.</strong> O sinal vale até o fim do compasso. O bequadro (♮) desfaz.</li>
+</ul>
+<p>Não conte linha por linha para sempre. Guarde três notas de apoio, o dó central, o sol da segunda linha e o dó do terceiro espaço, e leia as outras pela distância até elas.</p>
+<h3 id="treino-de-leitura">Treino de leitura</h3>
+<div class="uso" id="lei"><div class="abas" role="group" aria-label="Clave"><button type="button" aria-pressed="true" data-c="sol">Clave de sol</button><button type="button" aria-pressed="false" data-c="fa">Clave de fá</button></div><div id="l-s"></div><p id="l-m" aria-live="polite"></p><div class="sete" id="l-b"></div><p class="aviso" id="l-p"></p></div>
+</section>
+<section id="ritmo">
+<h2 id="s-ritmo">Ritmo</h2>
+<p>Bata o pé numa música. Essa batida regular é o <strong>pulso</strong>. A velocidade dele é o <strong>andamento</strong>, medido em batidas por minuto (BPM). O ritmo é o que se toca por cima: notas que caem no pulso, entre um pulso e outro, ou que se calam.</p>
+<h3 id="figuras">As figuras</h3>
+<p>Cada figura vale metade da anterior. Toque para ouvir cada uma contra o pulso.</p>
+<div class="uso" id="fig"><div class="figs" id="f-l"></div><p class="aviso" id="f-m" aria-live="polite">O clique marca o pulso, a 80 batidas por minuto.</p></div>
+<ul>
+<li><strong>Pausa.</strong> Cada figura tem a sua, com a mesma duração em silêncio. Silêncio também se conta.</li>
+<li><strong>Ponto.</strong> Aumenta a figura em metade. Uma mínima vale 2, e uma mínima com ponto vale 3.</li>
+<li><strong>Ligadura.</strong> Um arco entre duas notas iguais soma as durações numa nota só.</li>
+<li><strong>Tercina.</strong> Três notas no tempo de duas.</li>
+</ul>
+<h3 id="compasso">Compasso</h3>
+<p>O pulso se agrupa: um forte e alguns fracos. O número de cima diz quantas figuras cabem no compasso, e o de baixo diz qual figura (4 é a semínima, 8 é a colcheia, 2 é a mínima).</p>
+<div class="rolar"><table><thead><tr><th scope="col">Compasso</th><th scope="col">Como se conta</th><th scope="col">Onde aparece</th></tr></thead><tbody>
+<tr><td>2/4</td><td><strong>um</strong> dois</td><td>Samba, choro, baião, marcha</td></tr>
+<tr><td>3/4</td><td><strong>um</strong> dois três</td><td>Valsa</td></tr>
+<tr><td>4/4</td><td><strong>um</strong> dois três quatro</td><td>Rock, pop, sertanejo, funk</td></tr>
+<tr><td>6/8</td><td><strong>um</strong> dois três <strong>quatro</strong> cinco seis: duas batidas de três</td><td>Baladas lentas, jigas</td></tr>
+</tbody></table></div>
+<p>Quando cada batida se divide em dois, o compasso é <strong>simples</strong>. Quando se divide em três, é <strong>composto</strong>. Por isso 3/4 e 6/8 têm seis colcheias, e soam diferentes: um tem três batidas, o outro tem duas.</p>
+<p><strong>Contratempo</strong> é tocar entre as batidas. <strong>Síncope</strong> é começar uma nota na parte fraca e segurá-la por cima da forte. É o que faz o samba balançar.</p>
+<h3 id="caixa-de-ritmo">Monte uma batida</h3>
+<p>Escolha um estilo, ouça e troque os quadradinhos. Cada coluna é uma semicolcheia. São versões simplificadas, só para sentir o desenho.</p>
+<div class="uso" id="bat"><label>Estilo<select id="b-e"></select></label><div class="grade" id="b-g"></div><label>Andamento <output id="b-o"></output></label><input type="range" id="b-v" min="50" max="180" aria-labelledby="b-o"><div class="bts"><button type="button" id="b-vai">Tocar</button><button type="button" class="sec" id="b-limpa">Limpar</button></div><p class="aviso" id="b-m"></p></div>
+<h3 id="metronomo">Metrônomo</h3>
+<p>Toque devagar o bastante para acertar tudo. Só então suba 5 BPM. Quem estuda errado e rápido decora o erro.</p>
+<div class="uso" id="met"><p class="bpm"><output id="m-o"></output></p><p class="aviso" id="m-n"></p><input type="range" id="m-v" min="40" max="208" value="80" aria-label="Batidas por minuto"><div class="pontos" id="m-p" aria-hidden="true"></div><label>Batidas por compasso<select id="m-c"></select></label><div class="bts"><button type="button" id="m-vai">Começar</button><button type="button" class="sec" id="m-t">Tocar no ritmo</button></div></div>
+</section>
+<section id="intervalos">
+<h2 id="s-intervalos">Intervalos</h2>
+<p>Intervalo é a distância entre duas notas. O número conta os nomes, incluindo a primeira e a última: de dó a sol são cinco (dó, ré, mi, fá, sol), uma quinta. A qualidade (maior, menor, justa, aumentada, diminuta) vem dos semitons.</p>
+<p>Reconhecer intervalos de ouvido é o que mais ajuda a tirar músicas. Um atalho é ligar cada um ao começo de uma melodia que você já conhece.</p>
+<div class="uso" id="int"><div class="duplo"><label>Primeira nota<select id="v-r"></select></label><label>Intervalo<select id="v-i"></select></label></div><div class="junto"><div id="v-s"></div><p class="grande" id="v-n" aria-live="polite"></p></div><div class="piano" id="v-t"></div><p id="v-m"></p><div class="bts"><button type="button" id="v-1">Uma depois da outra</button><button type="button" class="sec" id="v-2">Juntas</button></div></div>
+<ul>
+<li><strong>Consonantes:</strong> oitava, quinta, quarta, terças e sextas. Soam estáveis.</li>
+<li><strong>Dissonantes:</strong> segundas, sétimas e o trítono. Pedem movimento. Dissonância não é erro: é a tensão que dá vontade de ouvir o próximo acorde.</li>
+<li><strong>Inversão.</strong> Vire o intervalo de cabeça para baixo e a soma dá nove: a terça vira sexta, a segunda vira sétima. Maior vira menor, e justa continua justa.</li>
+</ul>
+</section>
+<section id="escalas">
+<h2 id="s-escalas-e-tons">Escalas e tons</h2>
+<p>Escala é a escolha de algumas notas entre as doze, com uma delas servindo de casa. A escala maior sobe assim: <strong>tom, tom, semitom, tom, tom, tom, semitom</strong>. Comece em qualquer nota, siga essa receita e a escala soa igual, só mais aguda ou mais grave.</p>
+<h3 id="a-escada">A escada</h3>
+<figure class="cenario" id="escada3d">
+<div class="abas" role="group" aria-label="Escala"><button type="button" aria-pressed="true" data-m="maior">Maior</button><button type="button" aria-pressed="false" data-m="menor">Menor natural</button></div>
+<div class="cena" style="aspect-ratio:1400/1008">
+<img data-m="maior" class="on" src="fig/escada-maior.webp" width="1400" height="1008" loading="lazy" alt="Escada de oito degraus coloridos e uma pessoa subindo. Entre o terceiro e o quarto degrau e entre o sétimo e o oitavo, a subida é a metade das outras.">
+<img data-m="menor" src="fig/escada-menor.webp" width="1400" height="1008" loading="lazy" alt="A mesma escada na escala menor: o terceiro, o sexto e o sétimo degraus estão mais baixos.">
+</div>
+<ol class="achados" data-m="maior">
+<li data-p="casa"><strong>A casa.</strong> O degrau 1 dá nome à escala. Em dó maior, é o dó.</li>
+<li data-p="tom"><strong>Um tom.</strong> Degrau alto: pula um semitom da parede.</li>
+<li data-p="semi1"><strong>Semitom.</strong> De 3 para 4, a subida é curta.</li>
+<li data-p="semi2"><strong>Semitom.</strong> De 7 para 8, também. Ele puxa para a casa.</li>
+<li data-p="fim"><strong>A oitava.</strong> A mesma nota do começo, no dobro da frequência.</li>
+<li data-p="parede"><strong>A parede</strong> mostra os treze semitons. As faixas cinza são as notas que a escala não usa.</li>
+</ol>
+<ol class="achados" data-m="menor" hidden>
+<li data-p="terca"><strong>O terceiro degrau desceu.</strong> É a diferença que mais se ouve.</li>
+<li data-p="semi1"><strong>Semitom</strong> agora de 2 para 3.</li>
+<li data-p="semi2"><strong>Semitom</strong> agora de 5 para 6. O 6 e o 7 também desceram.</li>
+</ol>
+<figcaption>Em dó: maior tem mi, lá e si; menor tem mi♭, lá♭ e si♭.</figcaption>
+</figure>
+
+<p>Só três degraus mudam entre a maior e a menor natural, e a terceira nota é a que mais pesa. É ela que faz o ouvido dizer “alegre” ou “triste”, um costume da nossa cultura, e não uma regra: há muita música menor dançante.</p>
+<h3 id="explorar-escalas">Todas as escalas, em todos os tons</h3>
+<div class="uso" id="esc"><div class="duplo"><label>Começa em<select id="e-r"></select></label><label>Escala<select id="e-t"></select></label></div><p class="grande" id="e-n" aria-live="polite"></p><p class="aviso" id="e-f"></p><div class="piano" id="e-p"></div><div class="braco" id="e-b" tabindex="0" role="region" aria-label="Escala no braço do violão"></div><button type="button" id="e-vai">Ouvir</button></div>
+<div class="rolar"><table><thead><tr><th scope="col">Escala</th><th scope="col">Para que serve</th></tr></thead><tbody>
+<tr><td>Pentatônica</td><td>Cinco notas, sem semitons: quase tudo combina com quase tudo. Melhor começo para improvisar.</td></tr>
+<tr><td>Blues</td><td>Pentatônica menor com uma nota a mais, a “blue note”, usada de passagem.</td></tr>
+<tr><td>Menor harmônica</td><td>Sobe a sétima nota para puxar de volta à casa.</td></tr>
+<tr><td>Menor melódica</td><td>Sobe a sexta e a sétima, para o caminho ficar mais liso. Na tradição clássica, desce como a natural.</td></tr>
+<tr><td>Dórico</td><td>Menor com a sexta mais clara. Muito usado em rock, jazz e música nordestina.</td></tr>
+<tr><td>Mixolídio</td><td>Maior com a sétima mais baixa. É a cor mais comum do baião.</td></tr>
+<tr><td>Lídio com sétima menor</td><td>Junta a quarta aumentada com a sétima baixa. Também chamada de escala nordestina.</td></tr>
+</tbody></table></div>
+<h3 id="tom">Tom e armadura</h3>
+<p>Dizer que uma música está “em sol maior” é dizer que o sol é a casa e que as notas vêm da escala de sol maior. Os sustenidos ou bemóis dessa escala ficam escritos uma vez só, no começo da pauta. É a <strong>armadura</strong>.</p>
+<p>Cada tom maior tem um <strong>relativo menor</strong>, com as mesmas notas e outra casa. Conte três semitons para baixo: o de dó maior é lá menor.</p>
+<h3 id="circulo">O círculo das quintas</h3>
+<p>Cada passo para a direita sobe uma quinta e acrescenta um sustenido. Cada passo para a esquerda acrescenta um bemol. Toque num tom: os seis acordes mais usados dele acendem, e são todos vizinhos.</p>
+<div class="uso" id="cir"><div class="junto"><div id="q-s"></div><div><p class="grande" id="q-n" aria-live="polite"></p><p id="q-m"></p><div id="q-a"></div></div></div></div>
+</section>
+<section id="acordes">
+<h2 id="s-acordes">Acordes</h2>
+<p>Acorde é um grupo de notas soando junto, montado de terça em terça: pegue uma nota da escala, pule uma, pegue outra. Com três notas (a primeira, a terça e a quinta), é uma <strong>tríade</strong>. Com quatro, entra a sétima, e é uma <strong>tétrade</strong>.</p>
+<div class="uso" id="aco"><div class="duplo"><label>Nota<select id="a-r"></select></label><label>Tipo<select id="a-q"></select></label></div><div class="junto"><div id="a-v"></div><div><p class="grande" id="a-n" aria-live="polite"></p><p id="a-m"></p></div></div><div class="piano" id="a-p"></div><div class="bts"><button type="button" id="a-1">Ouvir</button><button type="button" class="sec" id="a-2">Nota por nota</button><button type="button" class="sec" id="a-3">Inverter</button></div></div>
+<h3 id="ler-cifras">Ler cifras</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Cifra</th><th scope="col">Como se lê</th><th scope="col">O que tem</th></tr></thead><tbody>
+<tr><td>C</td><td>Dó maior</td><td>1, 3, 5</td></tr>
+<tr><td>Cm</td><td>Dó menor</td><td>1, ♭3, 5</td></tr>
+<tr><td>C7</td><td>Dó com sétima</td><td>1, 3, 5, ♭7</td></tr>
+<tr><td>C7M, Cmaj7</td><td>Dó com sétima maior</td><td>1, 3, 5, 7</td></tr>
+<tr><td>Cm7</td><td>Dó menor com sétima</td><td>1, ♭3, 5, ♭7</td></tr>
+<tr><td>Csus4</td><td>Dó com quarta suspensa</td><td>1, 4, 5, sem a terça</td></tr>
+<tr><td>Cm7(♭5), Cø</td><td>Dó meio-diminuto</td><td>1, ♭3, ♭5, ♭7</td></tr>
+<tr><td>C°</td><td>Dó diminuto. No Brasil, quase sempre com a sétima diminuta</td><td>1, ♭3, ♭5, (♭♭7)</td></tr>
+<tr><td>C(add9), C9</td><td>Dó com nona. A C9 traz também a sétima</td><td>A nona é a segunda, uma oitava acima</td></tr>
+<tr><td>C5</td><td>Só dó e sol, o “power chord” do rock</td><td>1, 5</td></tr>
+<tr><td>C/E</td><td>Dó com baixo em mi</td><td>A nota depois da barra vai no baixo</td></tr>
+</tbody></table></div>
+<p><strong>Inversão</strong> é tocar o mesmo acorde com outra nota embaixo. Serve para o acorde seguinte ficar perto, sem a mão pular.</p>
+</section>
+<section id="harmonia">
+<h2 id="s-como-os-acordes-andam">Como os acordes andam</h2>
+<p>Monte um acorde sobre cada nota da escala e você tem o <strong>campo harmônico</strong>, a família do tom. Em todo tom maior, a ordem é a mesma: maior, menor, menor, maior, maior, menor, diminuto. Os números romanos dizem o lugar na família, e por isso valem para qualquer tom.</p>
+<div class="uso" id="cam"><div class="duplo"><label>Tom<select id="c-t"></select></label><label>Sequência pronta<select id="c-p"></select></label></div><div class="abas" role="group" aria-label="Notas por acorde"><button type="button" aria-pressed="true" data-n="3">Três notas</button><button type="button" aria-pressed="false" data-n="4">Com sétima</button></div><div class="campo" id="c-l"></div><p class="aviso">Toque nos acordes para ouvir e para montar a sua sequência.</p><div class="seq" id="c-s" aria-live="polite"></div><div class="bts"><button type="button" id="c-vai">Tocar a sequência</button><button type="button" class="sec" id="c-des">Tirar o último</button><button type="button" class="sec" id="c-lim">Limpar</button></div></div>
+<h3 id="funcoes">Três funções</h3>
+<ul>
+<li><strong>Tônica (I, iii, vi):</strong> casa, descanso.</li>
+<li><strong>Subdominante (IV, ii):</strong> saída de casa, movimento.</li>
+<li><strong>Dominante (V, vii°):</strong> tensão que pede a volta. No V7, o trítono entre a terça e a sétima é quem empurra.</li>
+</ul>
+<p>Quase toda sequência é um passeio: casa, saída, tensão, casa. Trocar um acorde por outro da mesma função muda a cor sem mudar o caminho.</p>
+<h3 id="cadencias">Cadências: a pontuação</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Cadência</th><th scope="col">Acordes</th><th scope="col">Soa como</th></tr></thead><tbody>
+<tr><td>Autêntica</td><td>V → I</td><td>Ponto-final</td></tr>
+<tr><td>Plagal</td><td>IV → I</td><td>O “amém” de igreja</td></tr>
+<tr><td>Meia cadência</td><td>termina no V</td><td>Dois-pontos</td></tr>
+<tr><td>De engano</td><td>V → vi</td><td>“Só que…”</td></tr>
+</tbody></table></div>
+<h3 id="sair-do-tom">Sair do tom de propósito</h3>
+<ul>
+<li><strong>Dominante secundária.</strong> Todo acorde da família pode ganhar o seu próprio V7. Em dó, o ré com sétima (D7) prepara o sol. Se um acorde menor virou maior com sétima, quase sempre é isso.</li>
+<li><strong>Empréstimo.</strong> Pegar um acorde do tom menor de mesmo nome. Em dó maior, trocar o fá maior por fá menor (Fm) antes de voltar para casa dá aquele aperto no peito.</li>
+<li><strong>Modulação.</strong> Mudar de casa. O jeito mais suave usa um acorde que mora nos dois tons. O mais direto sobe tudo um tom no último refrão.</li>
+</ul>
+</section>
+<section id="melodia">
+<h2 id="s-melodia">Melodia</h2>
+<p>Melodia é o que você sai cantando. Ela anda por graus vizinhos, dá um salto de vez em quando e quase sempre volta na direção contrária depois do salto.</p>
+<ul>
+<li><strong>Notas do acorde</strong> nas partes fortes soam firmes. <strong>Notas de passagem</strong> entre elas dão movimento.</li>
+<li><strong>Motivo.</strong> Uma ideia curta, de três a seis notas. Repita, mude o fim, comece mais acima. A quinta de Beethoven sai quase inteira de quatro notas.</li>
+<li><strong>Pergunta e resposta.</strong> A primeira frase para no ar, longe da casa. A segunda responde e pousa.</li>
+<li><strong>Um ponto alto só.</strong> Guarde a nota mais aguda para o momento mais importante.</li>
+<li><strong>Respiro.</strong> Sem pausas, ninguém guarda a frase. Nem quem canta aguenta.</li>
+</ul>
+<h3 id="improvisar">Improvise agora</h3>
+<p>A base toca em lá menor. Todas as teclas abaixo combinam. Comece com duas notas e muito silêncio.</p>
+<div class="uso" id="imp"><button type="button" id="i-vai">Ligar a base</button><div class="piano" id="i-t"></div></div>
+</section>
+<section id="forma">
+<h2 id="s-forma-forca-e-jeito-de-tocar">Forma, força e jeito de tocar</h2>
+<p>Forma é o mapa da música. O ouvido quer reconhecer e quer surpresa, e a forma dosa os dois: repetir, mudar, voltar.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Forma</th><th scope="col">Como é</th></tr></thead><tbody>
+<tr><td>Verso e refrão</td><td>O verso conta, o refrão resume. A ponte aparece uma vez, para cansar menos.</td></tr>
+<tr><td>AABA</td><td>Tema, tema, contraste, tema. Muito samba-canção, bossa e jazz.</td></tr>
+<tr><td>Blues de 12 compassos</td><td>I I I I, IV IV I I, V IV I V</td></tr>
+<tr><td>Rondó</td><td>A B A C A: o tema volta sempre. Comum no choro, com três partes.</td></tr>
+</tbody></table></div>
+<h3 id="sinais">Palavras e sinais</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Sinal</th><th scope="col">O que pede</th></tr></thead><tbody>
+<tr><td>pp, p, mp, mf, f, ff</td><td>Do muito fraco ao muito forte: pianissimo, piano, mezzo piano, mezzo forte, forte, fortissimo</td></tr>
+<tr><td>crescendo, diminuendo</td><td>Aumentar ou diminuir a força aos poucos</td></tr>
+<tr><td>legato, staccato</td><td>Notas ligadas, sem buraco; notas curtas e soltas, com um ponto em cima ou embaixo</td></tr>
+<tr><td>ritardando, accelerando</td><td>Ir freando; ir acelerando</td></tr>
+<tr><td>fermata</td><td>Segurar a nota além do tempo</td></tr>
+<tr><td>barras com dois pontos</td><td>Repetir o trecho</td></tr>
+<tr><td>D.C., D.S., Coda</td><td>Voltar ao começo; voltar ao sinal; pular para o final</td></tr>
+</tbody></table></div>
+</section>
+<section id="banda">
+<h2 id="s-a-banda-por-dentro">A banda por dentro</h2>
+<p>Quase toda música tem quatro trabalhos. Uma pessoa sozinha ao violão faz três ao mesmo tempo.</p>
+<figure class="cenario" id="banda3d">
+<div class="cena" style="aspect-ratio:1400/924">
+<img data-m="palco" class="on" src="fig/banda.webp" width="1400" height="924" loading="lazy" alt="Palco redondo com quatro músicos: uma cantora ao microfone, um tecladista, um baixista e um baterista ao fundo.">
+</div>
+<ol class="achados" data-m="palco">
+<li data-p="melodia"><strong>Melodia.</strong> A voz, ou o instrumento que a gente cantarola depois.</li>
+<li data-p="harmonia"><strong>Harmonia.</strong> Os acordes, no teclado ou no violão. Dão a cor e o clima.</li>
+<li data-p="baixo"><strong>Baixo.</strong> A nota mais grave. Liga a harmonia ao ritmo e diz qual é o acorde.</li>
+<li data-p="ritmo"><strong>Bumbo e caixa.</strong> Marcam o forte e o fraco do compasso.</li>
+<li data-p="prato"><strong>Pratos.</strong> Dividem o tempo e avisam que a parte vai mudar.</li>
+</ol>
+<figcaption>Em qualquer estilo, procure quem faz cada trabalho.</figcaption>
+</figure>
+
+<h3 id="ligue-e-desligue">Ligue e desligue</h3>
+<p>Ouça só o baixo. Depois junte a bateria. Repare como a melodia muda de sentido quando a harmonia entra.</p>
+<div class="uso" id="mix"><div class="faixas" id="x-l"></div><div class="ht"><i id="x-b"></i></div><button type="button" id="x-vai">Tocar</button></div>
+<p>Para arranjar uma música, dê a cada um o seu espaço: grave, médio e agudo. Se dois instrumentos brigam, um deles deve subir, descer ou calar.</p>
+</section>
+<section id="ouvido">
+<h2 id="s-treinar-o-ouvido">Treinar o ouvido</h2>
+<p>“Não tenho ouvido” quase nunca é verdade. A dificuldade de nascença para perceber notas existe, se chama amusia, e um estudo de 2017 com milhares de adultos encontrou cerca de 1,5% das pessoas. Para as outras, ouvido é treino: dez minutos por dia valem mais do que duas horas no domingo.</p>
+<div class="uso" id="ouv"><label>Treino<select id="w-t"></select></label><p class="fala" id="w-f"></p><div class="bts"><button type="button" id="w-toca">Ouvir</button></div><div class="opcoes curtas" id="w-o"></div><p id="w-r" aria-live="polite"></p><p class="aviso" id="w-p"></p><button type="button" class="link" id="w-apaga" hidden>Apagar o placar</button></div>
+<h3 id="tirar-de-ouvido">Tirar uma música de ouvido</h3>
+<ol>
+<li>Ouça inteira, sem instrumento. Bata o pulso e ache o “um”.</li>
+<li>Cantarole a nota onde a música descansa. Procure essa nota no instrumento: é a casa, o tom.</li>
+<li>Siga só o baixo e anote a primeira nota de cada compasso. Quase sempre é o nome do acorde.</li>
+<li>Teste cada acorde maior e menor. Compare com o <a href="#harmonia">campo harmônico</a> do tom.</li>
+<li>Cante a melodia antes de tocar. O que você canta certo, os dedos acham.</li>
+<li>Confira no fim com uma cifra pronta, e não no começo.</li>
+</ol>
+</section>
+<section id="mudar-de-tom">
+<h2 id="s-mudar-de-tom">Mudar de tom</h2>
+<p>Cada voz tem uma região confortável. Se o refrão aperta, desça a música inteira. Transpor é mover todas as notas pela mesma distância: os números romanos continuam iguais.</p>
+<div class="uso" id="tra"><label>Cole a letra com cifras ou só os acordes<textarea id="t-e" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><div class="linha-oit"><button type="button" class="sec" id="t-m">Descer ½ tom</button><output id="t-o"></output><button type="button" class="sec" id="t-p">Subir ½ tom</button></div><pre id="t-s" tabindex="0" aria-live="polite"></pre><p class="aviso" id="t-c"></p><button type="button" id="t-cop">Copiar</button><p class="aviso" id="t-a" aria-live="polite"></p></div>
+<p>O <strong>capotraste</strong> faz isso no violão sem mudar os desenhos: cada casa sobe um semitom. Instrumentos como clarinete, trompete e saxofone são <strong>transpositores</strong>: a nota que leem não é a que soa. Num clarinete em si bemol, o dó escrito soa si bemol.</p>
+</section>
+<section id="compor">
+<h2 id="s-faca-a-sua-primeira-musica">Faça a sua primeira música</h2>
+<ol>
+<li>Escolha um tom fácil para a sua voz e quatro acordes do <a href="#harmonia">campo harmônico</a>.</li>
+<li>Toque em volta, sem parar, por cinco minutos. Mude só o ritmo até dar vontade de cantar.</li>
+<li>Cante qualquer coisa, até “lá-lá-lá”. Grave no celular.</li>
+<li>Ouça e guarde o melhor pedaço de quatro notas. Esse é o seu motivo.</li>
+<li>Faça uma pergunta e uma resposta com ele. Isso é um verso.</li>
+<li>No refrão, suba a melodia, segure notas mais longas e diga a frase principal.</li>
+<li>Termine hoje, mesmo ruim. Música terminada ensina mais do que ideia perfeita.</li>
+</ol>
+</section>
+<section id="estudar">
+<h2 id="s-estudar-bem">Estudar bem</h2>
+<ul>
+<li><strong>Pouco e todo dia.</strong> Quinze minutos com um alvo só: “o compasso 5, limpo, a 70 BPM”.</li>
+<li><strong>Misture.</strong> Um pouco de leitura, um de ouvido, um de repertório. Alternar parece mais difícil e fixa melhor.</li>
+<li><strong>Teoria com som.</strong> Aprendeu um acorde? Ache-o numa música que você gosta ainda hoje.</li>
+<li><strong>Toque com gente.</strong> Nada ensina ritmo tão depressa.</li>
+</ul>
+<div class="atencao"><p><strong>Cuide da audição.</strong> A Organização Mundial da Saúde considera seguro ouvir a 80 decibéis por até 40 horas por semana. A 90 decibéis, o limite cai para 4 horas. Em ensaio alto, use protetor de ouvido. Zumbido depois do som é aviso. Dor na mão ou no braço também: pare e descanse.</p></div>
+<h3 id="trinta-dias">Trinta dias</h3>
+<div class="uso" id="pla"><p class="forte" id="p-r" aria-live="polite"></p><div class="ht"><i id="p-b"></i></div><div id="p-l"></div><button type="button" class="link" id="p-apaga" hidden>Recomeçar o plano</button></div>
+<p>Para montar uma rotina que dura, leia também <a href="../habilidades/">Aprender qualquer habilidade</a>.</p>
+</section>
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>6 perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Entre quais notas vizinhas não há tecla preta?","o":["Mi e fá, si e dó","Dó e ré, fá e sol","Lá e si, ré e mi"],"r":"Ali a distância já é de um semitom.","i":"#notas"},{"p":"Uma mínima com ponto vale quantas batidas, em 4/4?","o":["Três","Duas e meia","Quatro"],"r":"O ponto soma metade: 2 mais 1.","i":"#figuras"},{"p":"O que faz um acorde ser menor?","o":["A terça, um semitom mais baixa","A quinta, um semitom mais baixa","A nota mais grave do acorde"],"r":"De dó maior para dó menor, só o mi vira mi♭.","i":"#acordes"},{"p":"Em sol maior, qual acorde tem a função de dominante?","o":["Ré maior, o quinto da família","Dó maior, o quarto da família","Mi menor, o sexto da família"],"r":"O V cria a tensão que pede a volta para casa.","i":"#funcoes"},{"p":"Qual é o relativo menor de dó maior?","o":["Lá menor","Dó menor","Mi menor"],"r":"Mesmas notas, outra casa: três semitons para baixo.","i":"#tom"},{"p":"Você quer cantar dois semitons mais agudo sem mudar os desenhos no violão. O que fazer?","o":["Pôr o capotraste na segunda casa","Pôr o capotraste na quarta casa","Afinar o violão dois semitons abaixo"],"r":"Cada casa sobe um semitom.","i":"#mudar-de-tom"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-fontes">Fontes</h2>
+<p>Revisado em 30 de dezembro de 2026. As regras de notas, escalas e acordes são conhecimento comum da teoria ocidental, e foram conferidas por cálculo neste livro. Os estudos e normas citados estão abaixo.</p>
+<ul class="lista-fontes">
+<li>Peretz I, Vuvan DT. <a href="https://www.nature.com/articles/ejhg201715">Prevalence of congenital amusia</a>. European Journal of Human Genetics, 2017.</li>
+<li>Organização Mundial da Saúde. <a href="https://www.who.int/news-room/questions-and-answers/item/deafness-and-hearing-loss-safe-listening">Ouvir com segurança</a> (em inglês).</li>
+<li>ISO. <a href="https://www.iso.org/standard/3601.html">ISO 16: frequência padrão de afinação</a> (em inglês).</li>
+<li>Gribenski F. <a href="https://pure.mpg.de/pubman/item/item_3195091_10/component/file_3345554/gribenski_2020_plenty.pdf">Plenty of pitches</a>. Nature Physics, 2020.</li>
+<li>Cortez AS. Nelson Faria e a retórica nordestina. Anais do II Encontro de Musicologia da UFPE, 2025.</li>
+<li>Para ir além, de graça: <a href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory</a> (em inglês).</li>
+<li>Símbolos da pauta: fonte Bravura, da Steinberg, com licença SIL Open Font License.</li>
+</ul>
+</section>
+</main>
+<script>
+(function(){
+  var T={"copiou":"Copiado.","ncopiou":"Não deu para copiar. Selecione o texto.","ca":"Apagar o que está guardado aqui? Não dá para desfazer.","par":"Parar","nm":["Dó","Ré","Mi","Fá","Sol","Lá","Si"],"hz":"{a}, {b} Hz","pc":"{a}%","oit":"Oitava {a}","ou":"{a} ou {b}","cif":"cifra {a}","casa":"casa","har":"{a}ª: {b}","hn":["a nota","oitava","quinta","2ª oitava","terça maior","quinta","sétima, um pouco baixa","3ª oitava"],"z":{"q1":"Proporção 3 para 2: 702 centésimos de semitom. Lisa, sem ondular.","q2":"700 centésimos. Quase igual: ondula muito devagar.","t1":"Proporção 5 para 4: 386 centésimos. Parece uma nota só.","t2":"400 centésimos, 14 a mais. Ondula depressa, e a gente se acostumou."},"l0":"Que nota é esta?","l1":"Isso: {a}.","l2":"Era {a}. Veja a posição e siga.","lp":"Últimas {b}: {a} certas","lpp":"Toque no nome da nota.","fg":["Semibreve","Mínima","Semínima","Colcheia","Semicolcheia"],"fv":["4 batidas","2 batidas","1 batida","½ batida","¼ de batida"],"bi":["Chimbal","Caixa","Bumbo"],"bn":["Rock","Baião","Samba","Bossa nova","Valsa","Reggae"],"bd":["Bumbo no 1 e no 3, caixa no 2 e no 4.","O grave cai no começo e antecipa a segunda batida: três, três, dois.","O grave pesa na segunda batida de cada compasso. A caixa faz curta, longa, curta.","O aro da caixa desenha a síncope por cima de um bumbo macio.","Um tempo forte e dois leves.","O primeiro tempo fica vazio. O peso vem no terceiro."],"bpm":"{a} BPM","bc":"{a}, {b} de {c}","mt":"Mais um toque…","an":["Largo, muito lento","Adagio, lento","Andante, passo de caminhada","Moderato, moderado","Allegro, rápido","Presto, muito rápido"],"iv":["Segunda menor","Segunda maior","Terça menor","Terça maior","Quarta justa","Quarta aumentada (trítono)","Quinta justa","Sexta menor","Sexta maior","Sétima menor","Sétima maior","Oitava"],"ic":["o tema de “Tubarão”","“Parabéns a você”, da segunda para a terceira nota","“Greensleeves”","“When the Saints Go Marching In”","o Hino Nacional Brasileiro","“Maria”, de “West Side Story”","“Brilha, brilha, estrelinha”, da segunda para a terceira nota","“Manhã de Carnaval”","“My Bonnie Lies over the Ocean”","“Somewhere”, de “West Side Story”","o refrão de “Take On Me”","“Over the Rainbow”"],"im":"{a}: {b}. Lembra {c}.","st1":"1 semitom","st":"{a} semitons","en":["Maior","Menor natural","Menor harmônica","Menor melódica","Pentatônica maior","Pentatônica menor","Blues","Dórico","Frígio","Lídio","Mixolídio","Lídio com sétima menor"],"ef":"Distâncias: {a}.","ed":["semitom","tom","tom e meio"],"qn":["Maior","Menor","Com sétima","Com sétima maior","Menor com sétima","Quarta suspensa","Segunda suspensa","Meio-diminuto","Tríade diminuta","Diminuto com sétima","Aumentado"],"q7M":"7M","am":"{a}. Desenho no violão ao lado.","ai":["Posição fundamental","Primeira inversão: a terça no baixo","Segunda inversão: a quinta no baixo","Terceira inversão: a sétima no baixo"],"ap":"{a}, {b}ª casa","avl":"Desenho de {a} no violão: {b}","sus":"Primeira inversão: a nota suspensa no baixo","ma":"{a} maior","mi":"{a} menor","fu":["Tônica","Subdominante","Dominante"],"cv":"Escolha uma sequência ou toque nos acordes acima.","cl":"Montar a minha","q0":"Sem sustenidos nem bemóis","q1s":"1 sustenido","qs":"{a} sustenidos","q1b":"1 bemol","qb":"{a} bemóis","qm":"{a}. Relativo: {b}. Vizinhos: {c}.","xf":["Melodia","Harmonia","Baixo","Bateria"],"wt":["Sobe ou desce?","Intervalos, fácil","Intervalos, todos","Maior ou menor?","Tipos de acorde","Que grau da escala?"],"wf":["A segunda nota sobe ou desce?","Qual é o intervalo?","Qual é o intervalo?","O acorde é maior ou menor?","Que acorde é este?","Três acordes mostram a casa. Depois vem uma nota: qual é o grau dela?"],"wd":["Sobe","Desce"],"w1":"Isso: {a}.","w2":"Era {a}. Ouça de novo.","wn":"Próximo","wo":"Ouvir de novo","wv":"Ouvir","w0":"Toque em “Ouvir” antes de responder.","tx":"G        D/F#      Em7\nPrimeira linha da sua letra\nC           Cm6      G\nSegunda linha da sua letra","t0":"Tom original","ts":"{a} semitons","ts1":"{a} semitom","tc":"No violão, dá no mesmo tocar os desenhos originais com capotraste na casa {a}.","tb":"Mais grave do que o original. Com capotraste na casa {a}, os desenhos daqui voltam a soar no tom original.","pl":[["Semana 1: som e pulso",["Ache o dó central em um piano, violão ou aplicativo","Bata o pulso de três músicas e meça o andamento","Leia vinte notas na clave de sol","Monte uma batida e toque com ela por dois minutos","Cante a escala maior, subindo e descendo"]],["Semana 2: distâncias",["Aprenda três intervalos com músicas que você conhece","Dez acertos no treino “Sobe ou desce?”","Toque a escala maior em dois tons","Improvise cinco minutos com a base em lá menor","Dez acertos em intervalos, fácil"]],["Semana 3: acordes",["Monte dó, fá e sol nota por nota","Ouça maior e menor até acertar dez vezes","Escreva o campo harmônico de sol maior sem olhar","Toque uma sequência com quatro acordes sem parar","Ache os números romanos de uma música sua"]],["Semana 4: música",["Tire o baixo de uma música de ouvido","Mude uma música de tom","Descubra a forma de três músicas","Componha um verso e um refrão","Grave e mostre a alguém"]]],"pr":"{a} de {b} tarefas","pf":"As vinte. Agora escolha uma música e entenda por que ela funciona."};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("mesma3d","do",{"do":{"tecla":[52.3,75.5],"pauta":[42.9,37.1],"violao":[52.4,32.1],"diapasao":[79.3,42.3],"clave":[22.4,28.2]},"la":{"tecla":[79.4,75.9],"pauta":[42.8,27.4],"violao":[62.4,30.3],"diapasao":[79.3,42.3],"clave":[22.4,28.2]}});cenario("escada3d","maior",{"maior":{"casa":[20.9,80.2],"semi1":[42.6,54.2],"semi2":[77.2,21.4],"terca":[38.4,70.1],"fim":[81.7,35.4],"parede":[20.7,29.7],"tom":[25.1,68.6]},"menor":{"casa":[20.9,80.2],"semi1":[33.9,63.6],"semi2":[60.0,40.0],"terca":[38.5,72.2],"fim":[81.7,35.4],"parede":[20.7,29.7],"tom":[25.1,68.6]}});cenario("banda3d","palco",{"palco":{"melodia":[37.7,45.9],"harmonia":[21.1,44.6],"baixo":[72.1,47.2],"ritmo":[53.3,56.8],"prato":[65.4,33.3]}});
+  function barra(i,p){el(i).style.width=Math.min(100,Math.max(0,p))+"%";}
+  function escolhe(id,l,v,g){var s=el(id);l.forEach(function(x,i){s.appendChild(cria("option",x)).value=i;});s.value=v;s.addEventListener("change",function(){g(+s.value);});return s;}
+
+  /* ---------- notas: degrau (0 = dó), acidente e oitava ---------- */
+  var EN=loc==="en-US",PC=[0,2,4,5,7,9,11],G={"sol":"M15 -16.6C15 -17.1 15 -17.1 15.3 -17.4C19.6 -21.4 22.9 -26.5 22.9 -32.6C22.9 -36.1 21.9 -39.5 20.3 -41.9C19.7 -42.8 18.6 -43.9 18.2 -43.9C17.6 -43.9 16.4 -42.9 15.6 -42C12.6 -38.7 11.7 -33.7 11.7 -29.6C11.7 -27.2 12 -24.6 12.2 -23C12.3 -22.5 12.4 -22.4 11.9 -22C6.1 -17.3 0 -11.6 0 -3.5C0 3.5 4.8 10.1 14.6 10.1C15.5 10.1 16.5 10 17.3 9.8C17.8 9.8 17.8 9.7 17.9 10.2C18.4 12.9 19 16.4 19 18.2C19 24.2 15 24.9 12.6 24.9C10.5 24.9 9.4 24.2 9.4 23.7C9.4 23.4 9.8 23.3 10.7 23C12 22.7 13.4 21.6 13.4 19.3C13.4 17.1 12 15.2 9.6 15.2C6.9 15.2 5.3 17.3 5.3 19.8C5.3 22.4 6.8 26.3 12.9 26.3C15.6 26.3 20.8 25.1 20.8 18.3C20.8 16 20 12.2 19.6 9.8C19.5 9.3 19.6 9.3 20.1 9.1C24.2 7.5 26.8 4.1 26.8 -0.4C26.8 -5.6 23.1 -10.1 17.2 -10.1C16.2 -10.1 16.2 -10.1 16 -10.8ZM18.8 -37.7C20.1 -37.7 21.2 -36.6 21.2 -34.4C21.2 -30 17.4 -26.4 14.2 -23.6C14 -23.4 13.8 -23.4 13.7 -24C13.6 -25 13.5 -26.4 13.5 -27.6C13.5 -33.9 16.4 -37.7 18.8 -37.7ZM14.4 -10.5C14.6 -9.7 14.6 -9.8 13.8 -9.5C10.3 -8.3 8 -5.2 8 -1.8C8 1.8 9.9 4.4 12.6 5.3C13 5.4 13.4 5.6 13.7 5.6C14 5.6 14.2 5.4 14.2 5.1C14.2 4.8 13.9 4.7 13.6 4.6C11.9 3.9 10.7 2.2 10.7 0.3C10.7 -2 12.3 -3.7 14.7 -4.4C15.4 -4.5 15.4 -4.5 15.5 -4L17.5 7.9C17.6 8.3 17.6 8.3 17 8.4C16.3 8.6 15.5 8.6 14.7 8.6C7.7 8.6 3.2 4.8 3.2 -0.8C3.2 -3.2 3.6 -6.3 6.9 -10.1C9.3 -12.8 11.2 -14.2 13 -15.8C13.4 -16.1 13.5 -16 13.6 -15.6ZM17.2 -4.1C17.1 -4.6 17.2 -4.7 17.6 -4.7C20.9 -4.4 23.6 -1.7 23.6 1.8C23.6 4.4 22 6.4 19.8 7.5C19.3 7.8 19.2 7.8 19.2 7.3Z","fa":"M10.1 -10.5C3.1 -10.5 0 -5.4 0 -1.6C0 1.6 1.7 4.4 4.9 4.4C7.4 4.4 9.2 2.6 9.2 0.2C9.2 -2.4 7.3 -4 5.3 -4C4.2 -4 3.8 -3.7 3.3 -3.7C2.8 -3.7 2.7 -4 2.7 -4.4C2.7 -6 5.1 -9 9.2 -9C13.4 -9 15.2 -4.8 15.2 1.5C15.2 12.6 9.7 18.9 0.4 24.2C0 24.4 -0.2 24.6 -0.2 24.9C-0.2 25.2 -0 25.4 0.3 25.4C0.5 25.4 0.8 25.3 1 25.2C10.8 20.4 21.2 13.3 21.2 1.1C21.2 -5.8 17 -10.5 10.1 -10.5ZM25.2 -7.2C23.9 -7.2 23 -6.2 23 -5C23 -3.8 23.9 -2.8 25.2 -2.8C26.4 -2.8 27.4 -3.8 27.4 -5C27.4 -6.2 26.4 -7.2 25.2 -7.2ZM25.2 2.8C24 2.8 23 3.8 23 5C23 6.2 24 7.2 25.2 7.2C26.4 7.2 27.4 6.2 27.4 5C27.4 3.8 26.4 2.8 25.2 2.8Z","preta":"M3.9 5C7.4 5 11.8 1.7 11.8 -1.7C11.8 -3.7 10.2 -5 7.9 -5C3.5 -5 0 -1.8 0 1.7C0 3.8 1.7 5 3.9 5Z","branca":"M3.9 5C10.5 5 11.8 -0.4 11.8 -1.7C11.8 -3.7 10.2 -5 7.8 -5C1.9 -5 0 -0.4 0 1.7C0 3.8 1.7 5 3.9 5ZM3 3.5C2.2 3.5 1.7 3 1.4 2.6C1.3 2.3 1.2 2 1.2 1.8C1.2 -0.2 7 -3.4 8.8 -3.4C9.6 -3.4 10 -3 10.3 -2.5C10.4 -2.3 10.6 -2 10.6 -1.8C10.6 -0 4.9 3.5 3 3.5Z","semib":"M8.6 -5C3.3 -5 0 -2.8 0 -0.1C0 2.6 2.3 5 8.2 5C14.8 5 16.9 2.7 16.9 -0.1C16.9 -2.9 12.4 -5 8.6 -5ZM4.4 -2.5C4.9 -3.9 6.4 -4.1 7.6 -4.1C10.4 -4.1 12.6 -1.2 12.6 1.2C12.6 2.5 12 3.6 10.7 3.9C10.3 4 9.9 4.1 9.5 4.1C8 4.1 6.6 3.1 5.7 2C4.9 1.1 4.3 -0.3 4.3 -1.6C4.3 -1.9 4.4 -2.2 4.4 -2.5Z","sus":"M9.5 -4.7C9.8 -4.8 10 -5.2 10 -5.4V-8.2C10 -8.4 9.8 -8.6 9.7 -8.6C9.6 -8.6 9.6 -8.6 9.5 -8.5C9.5 -8.5 8.7 -8.2 8.5 -8.2C8.2 -8.2 7.9 -8.4 7.9 -8.7V-13.6C7.9 -13.8 7.7 -14 7.4 -14C7 -14 6.7 -13.8 6.7 -13.6V-8.4C6.7 -8 6.6 -7.4 6.2 -7.2C5.7 -6.9 4.4 -6.4 3.7 -6.2C3.3 -6.2 3.2 -6.7 3.2 -7V-11.8C3.2 -12 2.9 -12.2 2.6 -12.2C2.2 -12.2 2 -12 2 -11.8V-6.4C2 -5.8 1.8 -5.4 1.5 -5.3C1.3 -5.2 0.5 -4.9 0.5 -4.9C0.2 -4.8 0 -4.5 0 -4.2V-1.4C0 -1.2 0.1 -1 0.4 -1L0.4 -1.1C0.5 -1.1 1.1 -1.3 1.4 -1.5L1.4 -1.5C1.8 -1.5 2 -1.1 2 -0.8V3.2C2 3.6 1.8 4 1.6 4.1C1.3 4.2 0.5 4.5 0.5 4.5C0.2 4.6 0 4.9 0 5.2V8C0 8.2 0.1 8.4 0.4 8.4L0.4 8.3C0.5 8.3 1 8.1 1.4 8C1.4 7.9 1.5 7.9 1.5 7.9C1.8 7.9 2 8.4 2 8.6V13.5C2 13.7 2.2 13.9 2.5 13.9C2.9 13.9 3.2 13.7 3.2 13.5V7.9C3.2 7.4 3.4 7.1 3.6 7L6 6C6 6 6.1 6 6.1 6L6.2 6C6.5 6 6.7 6.5 6.7 6.7V11.7C6.7 12 7 12.2 7.2 12.2C7.7 12.2 7.9 12 7.9 11.7V6C7.9 5.7 8.1 5.2 8.4 5.1C8.6 5 9.5 4.7 9.5 4.7C9.8 4.6 10 4.2 10 4V1.2C10 1 9.8 0.8 9.7 0.8C9.6 0.8 9.6 0.8 9.5 0.9L8.4 1.3C8.2 1.3 7.9 1 7.9 0.6V-3.2C7.9 -3.4 8.1 -4.2 8.4 -4.3ZM6.7 1.8C6.5 2.6 4.6 3.4 3.7 3.4C3.4 3.4 3.2 3.3 3.2 3.2C3.1 3 3.1 2.2 3.1 1.2C3.1 -0 3.1 -1.4 3.2 -1.8C3.3 -2.4 5.1 -3.3 6.1 -3.3C6.4 -3.3 6.6 -3.2 6.7 -3C6.8 -2.8 6.9 -1.8 6.9 -0.8C6.9 0.3 6.8 1.4 6.7 1.8Z","bem":"M0.5 6.8C0.6 7 0.7 7 0.8 7C1 7 1.1 6.9 1.1 6.9C2.3 6.2 3.2 5.2 4.2 4.5C7.8 2 9 -0.4 9 -2.3C9 -4.6 7.3 -6 5.4 -6.1C4.8 -6.1 3.8 -5.8 3.2 -5.4C3 -5.2 2.6 -4.9 2.4 -4.9C2.3 -4.9 2.2 -4.9 2.2 -4.9C1.9 -5 1.7 -5.3 1.7 -5.6C1.8 -6.5 2 -16.1 2 -16.9C2 -17.3 1.6 -17.6 1.2 -17.6C0.7 -17.6 0 -17.2 0 -16.4C0 -16.4 0.2 6.4 0.5 6.8ZM1.9 3.2C1.9 3.2 1.8 0.8 1.8 -0.8C1.8 -1.4 1.8 -1.9 1.8 -2C2.1 -2.8 3.7 -4 4.6 -4C5.8 -4 6.3 -2.7 6.3 -1.7C6.3 0.5 4.4 2.6 2.7 3.7C2.6 3.8 2.4 3.8 2.3 3.8C2 3.8 1.9 3.4 1.9 3.2Z","beq":"M5.6 -7.2C5.6 -7.2 5.5 -7.2 5.5 -7.2C5.5 -7.2 2.9 -6.3 1.9 -6.3C1.6 -6.3 1.5 -6.3 1.5 -6.5V-13.2C1.5 -13.4 1.2 -13.6 1 -13.6H0.5C0.2 -13.6 0 -13.4 0 -13.2V7.4C0 7.7 0.1 7.8 0.4 7.8L0.4 7.8C0.5 7.8 0.6 7.8 0.6 7.7C1.2 7.5 3.4 6.5 4.6 6.5C5 6.5 5.2 6.6 5.2 7V12.9C5.2 13.2 5.4 13.4 5.7 13.4H6.2C6.5 13.4 6.7 13.2 6.7 12.9V-7.2C6.7 -7.4 6.6 -7.5 6.4 -7.5C6.4 -7.5 6.3 -7.5 6.2 -7.4ZM1.5 -1.6C1.5 -2.1 3.9 -3.2 4.9 -3.2C5.1 -3.2 5.2 -3.1 5.2 -3V1.2C5.2 1.9 3 2.8 2 2.8C1.7 2.8 1.5 2.7 1.5 2.6Z","b1":"M9.5 31.6C9.5 31.6 10.6 27.8 10.6 24.7C10.6 19.7 8.5 15 6 11C3.9 7.8 2.2 4.4 1.6 0.5C1.5 -0.1 1.2 -0.4 0.8 -0.4C0.3 -0.4 0 -0.2 0 0.2V9.8C2.6 10.3 6.4 15.7 7.9 19.1C8.5 20.5 8.8 22.8 8.8 25.1C8.8 26.9 8.6 28.8 7.9 30.6C7.8 30.8 7.8 31 7.8 31.2C7.8 31.8 8.2 32.2 8.4 32.4C8.6 32.5 9.3 32.3 9.5 31.6Z","b2":"M10.9 31.8C11 31.6 11.2 29.4 11.2 27.4V26.6C11.2 24.9 10.7 23.2 10 21.8C10 21.6 10 21.6 10 21.4C10 21.3 10 21.2 10 21.1C10.1 20.9 11 18.5 11 16C11 15.5 11 15.1 10.9 14.6C10.5 11.9 9.4 10.8 6.6 7.6C4.4 5.3 2.2 4.7 1.5 0.4C1.4 0 0.9 -0.1 0.7 -0.1C0.4 -0.1 0 0 0 0.3V15.8H0.2C2.7 15.9 5.5 16 8.3 21.6C9.2 23.5 9.6 25.5 9.6 27.6C9.6 28.7 9.4 29.9 9.2 31.1C9.2 31.3 9.2 31.4 9.2 31.5C9.2 32 9.5 32.5 10.1 32.5C10.4 32.5 10.6 32.4 10.9 31.8ZM8.4 18.4C7.7 17.4 7 16.6 6.2 15.6C4.3 13.4 2.5 12.5 1.6 9.2C1.6 9.2 1.6 9.1 1.6 9.1C1.6 8.9 1.8 8.7 2.2 8.7H2.5C4.9 8.7 7.1 10.9 8.4 12.9C9.1 13.9 9.5 15.2 9.5 16.4C9.5 16.7 9.5 17 9.4 17.2C9.4 17.6 9.4 18 9.2 18.3C9.1 18.4 8.8 18.5 8.6 18.5C8.5 18.5 8.4 18.5 8.4 18.4Z","ps":"M11.3 4.4V0.7C11.3 0.1 10.8 -0.4 10.2 -0.4H1C0.4 -0.4 0 0.1 0 0.7V4.4C0 4.9 0.4 5.4 1 5.4H10.2C10.8 5.4 11.3 4.9 11.3 4.4Z","pm":"M11.3 -1V-4.6C11.3 -5.2 10.8 -5.7 10.2 -5.7H1C0.4 -5.7 0 -5.2 0 -4.6V-1C0 -0.4 0.4 0.1 1 0.1H10.2C10.8 0.1 11.3 -0.4 11.3 -1Z","pq":"M3.1 1.5C3.8 2.3 4.3 3.1 4.8 3.9C4.9 4.1 5.1 4.4 5.1 4.5C5.1 4.5 5.1 4.6 5 4.6C5 4.8 4.8 4.8 4.6 4.8C4.4 4.8 4.1 4.8 4 4.7C3.9 4.7 3.8 4.7 3.8 4.7L3.5 4.6C1.4 4.6 0 6.5 0 8.4C0 10.4 1.8 12.4 4.7 14.6C5 14.9 5.4 15 5.7 15C6 15 6.3 14.9 6.3 14.8C6.4 14.6 6.4 14.6 6.4 14.5C6.4 14.1 6.1 13.8 5.8 13.5C5.2 13.5 4.8 12.4 4.7 12.1C4.6 11.8 4.6 11.4 4.6 11C4.6 9.4 5.4 8.1 7.1 8.1C8.2 8.1 9.6 8.6 10.2 8.8L10.3 8.8C10.4 8.9 10.5 8.9 10.6 8.9C10.7 8.9 10.8 8.8 10.8 8.7C10.8 8.2 9.8 6.9 9.3 6.4C7.8 4.6 6.6 3.1 6.6 0.9C6.6 0.8 6.6 0.8 6.6 0.8L6.6 0.5C6.6 0.4 6.6 0.4 6.6 0.4C6.8 -2 8.2 -3.9 9.2 -5.5C9.4 -5.7 9.4 -5.9 9.4 -6.1C9.4 -6.5 9.2 -6.9 9.2 -6.9C9.2 -6.9 3.3 -13.9 2.6 -14.6C2.4 -14.8 2.2 -14.9 1.9 -14.9C1.5 -14.9 1.1 -14.6 1.1 -14.1C1.1 -13.9 1.2 -13.7 1.3 -13.4C1.4 -13 3.7 -11 3.7 -8.1C3.7 -6.6 3.1 -4.9 1.3 -3C0.9 -2.6 0.8 -2.2 0.8 -1.8C0.8 -1.3 1.2 -0.9 1.2 -0.9Z","pc":"M5.4 -4.3C5.4 -5.8 4.2 -7 2.7 -7C1.2 -7 0 -5.8 0 -4.3C0 -3.4 0.5 -2.7 1.1 -2.2C1.7 -1.8 2.5 -1.6 3.2 -1.6C3.8 -1.6 4.4 -1.7 4.8 -1.8C5.4 -2 5.7 -2.2 6.2 -2.4C6.3 -2.5 6.4 -2.5 6.4 -2.5C6.6 -2.5 6.6 -2.3 6.6 -2.1C6.6 -2 6.6 -1.8 6.6 -1.7C6.5 -1.1 3.6 6.9 2.9 9.5C2.9 10 3.8 10 4 10C4.5 10 5 10 5.4 9.6C5.6 9.6 9.5 -4.5 9.5 -4.5C9.6 -5.2 9.8 -5.8 9.9 -6C9.9 -6.4 9.5 -6.6 9.4 -6.7C9.3 -6.7 9.2 -6.7 9 -6.5C8.7 -6.3 6.7 -3.9 5.4 -3.9Z","pd":"M8.3 -4.4C8.3 -6 7.1 -7.2 5.6 -7.2C4.1 -7.2 2.9 -6 2.9 -4.4C2.9 -2.8 4.6 -1.7 6.1 -1.7C7.2 -1.7 8.3 -2.1 9.2 -2.6C9.3 -2.6 9.4 -2.7 9.5 -2.7C9.6 -2.7 9.7 -2.6 9.7 -2.4C9.7 -1.8 7.6 4.2 7.4 4.8C7 5.6 6 6 5.4 6C5.4 5.9 5.4 5.8 5.4 5.6C5.4 4.1 4.2 2.9 2.7 2.9C1.2 2.9 0 4.1 0 5.6C0 7.3 1.7 8.4 3.2 8.4C4.2 8.4 5.3 8 6.2 7.5C6.3 7.5 6.4 7.6 6.4 7.8L6.3 7.8C6.3 7.8 6.3 7.8 6.3 7.8L2.5 19.2C2.5 19.2 2.5 19.2 2.5 19.2L2.5 19.2C2.5 19.6 2.8 20 3.7 20C4.9 20 5.1 19.5 5.2 19.1L9.9 3.8C10.9 0.4 11.7 -2.2 11.7 -2.2C11.7 -2.2 12.7 -5.8 12.8 -6.3C12.8 -6.4 12.8 -6.4 12.8 -6.4C12.8 -6.7 12.5 -6.8 12.4 -6.9C12.2 -6.9 12.1 -6.8 12 -6.7C11.7 -6.5 9.7 -4.1 8.3 -4Z"},SO=[0,5,7,12];
+  function midi(n){return 12*(n.o+1)+PC[n.s]+n.a;}
+  function ac(a){return a>0?new Array(a+1).join("♯"):new Array(1-a).join("♭");}
+  function nome(n){return T.nm[n.s]+ac(n.a);}
+  function cifra(n){return "CDEFGAB"[n.s]+ac(n.a);}
+  function nota(s,a,o){return {s:s,a:a,o:o};}
+  function acima(n,grau,semis){var d=n.s+grau-1,r=nota(d%7,0,n.o+Math.floor(d/7));r.a=midi(n)+semis-midi(r);return r;}
+  function dePc(p,o,bemol){var s=PC.indexOf(p);if(s>=0){return nota(s,0,o);}return bemol?nota(PC.indexOf(p+1),-1,o):nota(PC.indexOf(p-1),1,o);}
+  function grafias(p,o){var a=dePc(p,o,false);return a.a?[a,dePc(p,o,true)]:[a];}
+  /* de cada nome possível para a raiz, fica o que pede menos sinais */
+  function soletra(p,o,graus){var m=null,mm=99;grafias(p,o).forEach(function(r){var l=graus.map(function(g){return acima(r,g[0],g[1]);}),t=l.reduce(function(x,n){return x+Math.abs(n.a)*(Math.abs(n.a)>1?3:1);},0);if(t<mm){mm=t;m=l;}});return m;}
+  function cor(m){return "hsl("+((m*7)%12)*30+" 78% 70%)";}
+  function hz(m){return 440*Math.pow(2,(m-69)/12);}
+  var DOZE=[];for(var d0=0;d0<12;d0++){var g0=grafias(d0,4);DOZE.push(g0.map(nome).join(" / "));}
+  var ESC=[[[1,0],[2,2],[3,4],[4,5],[5,7],[6,9],[7,11]],[[1,0],[2,2],[3,3],[4,5],[5,7],[6,8],[7,10]],[[1,0],[2,2],[3,3],[4,5],[5,7],[6,8],[7,11]],[[1,0],[2,2],[3,3],[4,5],[5,7],[6,9],[7,11]],[[1,0],[2,2],[3,4],[5,7],[6,9]],[[1,0],[3,3],[4,5],[5,7],[7,10]],[[1,0],[3,3],[4,5],[5,6],[5,7],[7,10]],[[1,0],[2,2],[3,3],[4,5],[5,7],[6,9],[7,10]],[[1,0],[2,1],[3,3],[4,5],[5,7],[6,8],[7,10]],[[1,0],[2,2],[3,4],[4,6],[5,7],[6,9],[7,11]],[[1,0],[2,2],[3,4],[4,5],[5,7],[6,9],[7,10]],[[1,0],[2,2],[3,4],[4,6],[5,7],[6,9],[7,10]]];
+  var ACO=[["",[[1,0],[3,4],[5,7]]],["m",[[1,0],[3,3],[5,7]]],["7",[[1,0],[3,4],[5,7],[7,10]]],[T.q7M,[[1,0],[3,4],[5,7],[7,11]]],["m7",[[1,0],[3,3],[5,7],[7,10]]],["sus4",[[1,0],[4,5],[5,7]]],["sus2",[[1,0],[2,2],[5,7]]],["m7(♭5)",[[1,0],[3,3],[5,6],[7,10]]],["dim",[[1,0],[3,3],[5,6]]],["dim7",[[1,0],[3,3],[5,6],[7,9]]],["aug",[[1,0],[3,4],[5,8]]]];
+
+  /* ---------- som: tudo é feito na hora, sem arquivos ---------- */
+  var cx=null,sai=null,ruido=null,OND={};
+  function audio(){
+    var C=window.AudioContext||window.webkitAudioContext;if(!C){return null;}
+    if(!cx){cx=new C();var k=cx.createDynamicsCompressor();sai=cx.createGain();sai.gain.value=0.5;sai.connect(k);k.connect(cx.destination);ruido=cx.createBuffer(1,cx.sampleRate,cx.sampleRate);var d=ruido.getChannelData(0);for(var i=0;i<d.length;i++){d[i]=Math.random()*2-1;}}
+    if(cx.state!=="running"&&cx.resume){cx.resume();}return cx;
+  }
+  var HAR={pura:[1],flauta:[1,0.18,0.10,0.02],corda:[1,0.6,0.42,0.28,0.2,0.13,0.08,0.05],clarinete:[1,0.02,0.55,0.02,0.3,0.02,0.16,0.01,0.08],piano:[1,0.45,0.22,0.14,0.07,0.05,0.02],baixo:[1,0.5,0.22,0.08]};
+  function onda(t){if(!OND[t]){var h=HAR[t],r=new Float32Array(h.length+1),m=new Float32Array(h.length+1);h.forEach(function(x,i){m[i+1]=x;});OND[t]=cx.createPeriodicWave(r,m);}return OND[t];}
+  function toca(m,quando,dur,vol,tim){
+    if(!audio()){return;}tim=tim||"piano";var t=Math.max(cx.currentTime,quando||0),o=cx.createOscillator(),g=cx.createGain(),v=(vol||0.5)*(m>76?0.7:1),solta=tim==="flauta"||tim==="corda";
+    o.setPeriodicWave(onda(tim));o.frequency.value=hz(m);g.gain.setValueAtTime(0.0001,t);
+    if(solta){g.gain.linearRampToValueAtTime(v*0.55,t+0.04);g.gain.setValueAtTime(v*0.55,t+Math.max(0.05,dur-0.05));g.gain.linearRampToValueAtTime(0.0001,t+dur+0.04);}
+    else{g.gain.exponentialRampToValueAtTime(v,t+0.006);g.gain.exponentialRampToValueAtTime(v*0.35,t+Math.min(0.35,dur*0.6));g.gain.exponentialRampToValueAtTime(0.0001,t+dur+0.25);}
+    o.connect(g);g.connect(sai);o.start(t);o.stop(t+dur+0.3);vivas.push(o);o.onended=function(){vivas=vivas.filter(function(x){return x!==o;});};
+  }
+  var vivas=[];
+  function bate(q,t,v){
+    if(!audio()){return;}t=Math.max(cx.currentTime,t||0);v=v||1;var g=cx.createGain();g.connect(sai);
+    if(q==="bumbo"){var o=cx.createOscillator();o.frequency.setValueAtTime(135,t);o.frequency.exponentialRampToValueAtTime(46,t+0.12);g.gain.setValueAtTime(1.1*v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.32);o.connect(g);o.start(t);o.stop(t+0.35);vivas.push(o);return;}
+    if(q==="clique"||q==="clique1"){var c=cx.createOscillator();c.frequency.value=q==="clique1"?1500:1000;g.gain.setValueAtTime(0.45*v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+0.05);c.connect(g);c.start(t);c.stop(t+0.06);vivas.push(c);return;}
+    var b=cx.createBufferSource(),f1=cx.createBiquadFilter(),s=q==="caixa";b.buffer=ruido;f1.type=s?"bandpass":"highpass";f1.frequency.value=s?1900:7500;if(s){f1.Q.value=0.6;}g.gain.setValueAtTime((s?0.75:0.22)*v,t);g.gain.exponentialRampToValueAtTime(0.0001,t+(s?0.17:0.055));b.connect(f1);f1.connect(g);b.start(t,Math.random()*0.5,0.2);vivas.push(b);
+  }
+  /* só uma coisa toca por vez: começar outra para a de antes */
+  var atual=null,adia=[];
+  function cala(){adia.forEach(clearTimeout);adia=[];vivas.forEach(function(o){try{o.stop();}catch(e){}});vivas=[];if(atual){var a=atual;atual=null;a();}}
+  function depois(t,g){adia.push(setTimeout(g,Math.max(0,(t-cx.currentTime)*1000)));}
+  /* laço com folga: agenda um pouco adiante para o tempo não tremer */
+  function laco(passo,cada,fim){
+    audio();if(!cx){return;}var n=0,t=cx.currentTime+0.08,z=setInterval(vai,30);
+    function vai(){if(cx.currentTime-t>1){t=cx.currentTime+0.05;}while(t<cx.currentTime+0.16){cada(n,t);t+=passo(n);n++;}}
+    atual=function(){clearInterval(z);acende(false);fim();};acende(true);vai();
+  }
+  function liga(id,comeca){var b=el(id),txt=b.textContent;b.addEventListener("click",function(){var ia=b.classList.contains("tocando");cala();if(ia){return;}b.classList.add("tocando");b.textContent=T.par;comeca(function(){b.classList.remove("tocando");b.textContent=txt;});});}
+  window.addEventListener("pagehide",cala);document.addEventListener("visibilitychange",function(){if(document.hidden){cala();}});
+  var acesa=null;function acende(l){try{if(l&&navigator.wakeLock){navigator.wakeLock.request("screen").then(function(w){if(acesa){acesa.release();}acesa=w;},function(){});}else if(!l&&acesa){acesa.release();acesa=null;}}catch(e){}}
+  function solo(m,tim){cala();toca(m,0,0.9,0.6,tim);}
+  function junto(l,t,d,v){l.forEach(function(m){toca(m,t,d||1.4,(v||0.5)*(l.length>3?0.75:0.9));});}
+  /* toca uma lista de notas em fila e acende cada uma no teclado */
+  function fila(l,passo,q){cala();if(!audio()){return;}var t=cx.currentTime+0.05;l.forEach(function(m,i){toca(m,t+i*passo,passo*1.1,0.55);if(q){depois(t+i*passo,function(){pisca(q,m);});}});}
+
+  /* ---------- teclado ---------- */
+  function teclado(q,de,ate,rot,g){
+    q.textContent="";var br=[],m;for(m=de;m<=ate;m++){if(PC.indexOf(m%12)>=0){br.push(m);}}var L=100/br.length;
+    for(m=de;m<=ate;m++){
+      var i=PC.indexOf(m%12),b=bt("",i>=0?"br":"pr",(function(x){return function(){if(g){g(x);}else{solo(x);}pisca(q,x);};})(m)),n=grafias(m%12,4);b.dataset.m=m;b.setAttribute("aria-label",n.map(nome).join(", ")+" "+(Math.floor(m/12)-1));b.style.setProperty("--c",cor(m));
+      if(i<0){b.style.left=(br.filter(function(x){return x<m;}).length*L-L*0.3)+"%";b.style.width=L*0.6+"%";}else{b.appendChild(cria("span",rot?nome(n[0]):""));}
+      q.appendChild(b);
+    }
+  }
+  function pisca(q,m){var b=q.querySelector('[data-m="'+m+'"]');if(b){b.classList.add("bate");setTimeout(function(){b.classList.remove("bate");},260);}}
+  function marca(q,l,so){todos("button",q).forEach(function(b){var n=null;l.forEach(function(x){if(so?midi(x)===+b.dataset.m:(midi(x)-b.dataset.m)%12===0){n=x;}});b.classList.toggle("on",!!n);var s=b.querySelector("span");if(!s){s=cria("span");b.appendChild(s);}s.textContent=n?nome(n):"";});}
+
+  /* ---------- pauta ---------- */
+  var BASE={sol:30,fa:18},SUS={sol:[38,35,39,36,33,37,34],fa:[24,21,25,22,19,23,20]},BEM={sol:[34,37,33,36,32,35,31],fa:[20,23,19,22,18,21,17]};
+  function grau(n){return n.o*7+n.s;}
+  function gl(s,k,x,y,c){var p=svg("path",{d:G[k],transform:"translate("+x+" "+y+")"});if(c){p.setAttribute("class",c);}s.appendChild(p);return p;}
+  /* cada item de l é uma nota ou uma pilha de notas */
+  function pauta(cla,l,o){
+    o=o||{};var arm=o.arm||0,passo=o.passo||34,x0=44+Math.abs(arm)*9,W=Math.max(o.w||0,x0+l.length*passo+14),s=svg("svg",{viewBox:"0 -34 "+W+" 108","class":"pauta",role:"img","aria-label":o.rot||l.map(function(p){return [].concat(p).map(nome).join(" + ");}).join(", ")});if(o.fixa){s.style.width=W*1.35+"px";s.style.maxWidth="none";}else{s.style.maxWidth=W*1.9+"px";}
+    for(var i=0;i<5;i++){s.appendChild(svg("line",{x1:2,x2:W-2,y1:i*10,y2:i*10}));}
+    gl(s,cla,6,cla==="sol"?30:10);
+    for(i=0;i<Math.abs(arm);i++){gl(s,arm>0?"sus":"bem",36+i*9,40-((arm>0?SUS:BEM)[cla][i]-BASE[cla])*5);}
+    l.forEach(function(p,j){
+      p=[].concat(p).slice().sort(function(a,b){return grau(a)-grau(b);});var x=x0+j*passo+(o.sinal===false?0:6),ys=p.map(function(n){return 40-(grau(n)-BASE[cla])*5;}),g=svg("g",{"class":"nt"}),baixo=ys[0],alto=ys[ys.length-1],desce=(baixo+alto)/2<20,lado=0;
+      p.forEach(function(n,k){
+        var y=ys[k],dx=0;if(k&&ys[k-1]-y===5&&!lado){dx=11.8;lado=1;}else{lado=0;}
+        for(var a=50;a<=y;a+=10){g.appendChild(svg("line",{x1:x-4,x2:x+16,y1:a,y2:a}));}for(a=-10;a>=y;a-=10){g.appendChild(svg("line",{x1:x-4,x2:x+16,y1:a,y2:a}));}
+        g.appendChild(svg("ellipse",{cx:x+dx+5.9,cy:y,rx:9.5,ry:8,"class":"halo",fill:cor(midi(n))}));gl(g,"preta",x+dx,y);
+        if(n.a&&!(arm&&noTom(arm,n))){for(a=0;a<Math.abs(n.a);a++){gl(g,n.a>0?"sus":"bem",x-12-a*9-(k%2)*(p.length>1?9:0),y);}}
+        if(!n.a&&arm&&!noTom(arm,n)){gl(g,"beq",x-11,y);}
+      });
+      if(o.haste!==false){g.appendChild(svg("line",{"class":"haste",x1:desce?x+0.6:x+11.2,x2:desce?x+0.6:x+11.2,y1:desce?alto:baixo,y2:desce?baixo+33:alto-33}));}
+      if(o.nomes){var t=svg("text",{x:x+6,y:70});t.textContent=nome(p[0]);g.appendChild(t);}
+      s.appendChild(g);
+    });return s;
+  }
+  function noTom(arm,n){var o=(arm>0?[3,0,4,1,5,2,6]:[6,2,5,1,4,0,3]).slice(0,Math.abs(arm)),e=o.indexOf(n.s)>=0?(arm>0?1:-1):0;return n.a===e;}
+  function poe(id,s){var e=el(id);e.textContent="";e.appendChild(s);}
+
+  /* ---------- braço do violão: a corda fina em cima, como na tablatura ---------- */
+  var CORDAS=[64,59,55,50,45,40];
+  function braco(l,exata){
+    var W=640,H=150,s=svg("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":l.map(nome).join(", ")}),x=function(c){return c?50+(c-1)*48:26;},i,c;
+    s.appendChild(svg("rect",{x:50,y:8,width:576,height:112,"class":"mad"}));for(c=0;c<=12;c++){s.appendChild(svg("line",{x1:50+c*48,x2:50+c*48,y1:8,y2:120,"class":c?"traste":"pestana"}));}
+    [3,5,7,9,12].forEach(function(k){(k===12?[36,92]:[64]).forEach(function(y){s.appendChild(svg("circle",{cx:50+(k-0.5)*48,cy:y,r:5,"class":"bolinha"}));});var t=svg("text",{x:50+(k-0.5)*48,y:142,"class":"casa"});t.textContent=k;s.appendChild(t);});
+    for(i=0;i<6;i++){s.appendChild(svg("line",{x1:50,x2:626,y1:14+i*20,y2:14+i*20,"class":"corda","stroke-width":0.9+i*0.35}));}
+    for(i=0;i<6;i++){for(c=0;c<=12;c++){l.forEach(function(n,k){var m=CORDAS[i]+c;if(exata?m!==midi(n):(m-midi(n))%12!==0){return;}var cxx=c?50+(c-0.5)*48:26,g=svg("g",{});g.appendChild(svg("circle",{cx:cxx,cy:14+i*20,r:k||exata?9.6:10,fill:cor(m),"class":k||exata?"ponto":"ponto raiz"}));var t=svg("text",{x:cxx,y:17.8+i*20,"class":"nome"});t.textContent=EN?cifra(n):nome(n);g.appendChild(t);s.appendChild(g);});}}
+    return s;
+  }
+
+  teclado(el("capa-t"),60,72,true);
+
+  /* ---------- o som ---------- */
+  (function(){
+    var Q=el("ond"),t="pura",o=null;
+    function vals(){return {m:45+ +el("o-a").value,v:el("o-i").value/100};}
+    function vai(){
+      var x=vals(),h=HAR[t],W=320,p="",f0=hz(x.m)/hz(45),i,mx=0,ys=[];for(i=0;i<=W;i++){var y=0;h.forEach(function(a,k){y+=a*Math.sin(2*Math.PI*(k+1)*f0*1.5*i/W);});ys.push(y);mx=Math.max(mx,Math.abs(y));}
+      ys.forEach(function(y,i){p+=(i?"L":"M")+i+" "+(50-y/mx*44*x.v).toFixed(1);});var s=svg("svg",{viewBox:"0 0 320 100","class":"onda","aria-hidden":"true"});s.appendChild(svg("line",{x1:0,x2:320,y1:50,y2:50}));s.appendChild(svg("path",{d:p,stroke:cor(x.m)}));poe("o-s",s);
+      var n=grafias(x.m%12,Math.floor(x.m/12)-1)[0];el("o-h").textContent=f(T.hz,{a:nome(n)+n.o,b:Math.round(hz(x.m)).toLocaleString(loc)});el("o-v").textContent=f(T.pc,{a:Math.round(x.v*100)});
+      if(o){o[0].setPeriodicWave(onda(t));o[0].frequency.setTargetAtTime(hz(x.m),cx.currentTime,0.02);o[1].gain.setTargetAtTime(x.v*0.4,cx.currentTime,0.02);}
+    }
+    abas(Q,"data-t",function(v){t=v;vai();});["o-a","o-i"].forEach(function(i){el(i).addEventListener("input",vai);});vai();
+    liga("o-vai",function(fim){audio();if(!cx){fim();return;}var a=cx.createOscillator(),g=cx.createGain();a.setPeriodicWave(onda(t));a.frequency.value=hz(vals().m);g.gain.value=0;g.gain.setTargetAtTime(vals().v*0.4,cx.currentTime,0.03);a.connect(g);g.connect(sai);a.start();o=[a,g];vai();atual=function(){var z=o;o=null;z[1].gain.setTargetAtTime(0,cx.currentTime,0.03);z[0].stop(cx.currentTime+0.2);fim();};});
+  })();
+  (function(){
+    var L=el("h-l");
+    function soa(n,t,b){var a=cx.createOscillator(),g=cx.createGain();a.frequency.value=110*n;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.8);a.connect(g);g.connect(sai);a.start(t);a.stop(t+0.85);vivas.push(a);depois(t,function(){b.classList.add("bate");});depois(t+0.5,function(){b.classList.remove("bate");});}
+    T.hn.forEach(function(x,i){var b=bt("","sec",function(){cala();if(audio()){soa(i+1,cx.currentTime+0.02,b);}}),s=svg("svg",{viewBox:"0 0 120 24","aria-hidden":"true"}),p="M0 12",q;for(q=1;q<=120;q++){p+="L"+q+" "+(12-9*Math.sin(Math.PI*(i+1)*q/120)).toFixed(1);}s.appendChild(svg("path",{d:p}));b.appendChild(s);b.appendChild(cria("span",(110*(i+1))+" Hz, "+x));L.appendChild(b);});
+    clique("h-vai",function(){cala();if(!audio()){return;}todos("button",L).forEach(function(b,i){soa(i+1,cx.currentTime+0.05+i*0.55,b);});});
+  })();
+
+  /* ---------- uma nota em três lugares ---------- */
+  (function(){
+    var o=4,m=60,Q=el("n-t");
+    function vai(){var b=12*(o+1);teclado(Q,b,b+12,true,function(x){m=x;solo(x);mostra();});el("n-o").textContent=f(T.oit,{a:o});el("n-m").disabled=o===2;el("n-p").disabled=o===5;mostra();}
+    function mostra(){var l=grafias(m%12,Math.floor(m/12)-1),n=l[0];todos("button",Q).forEach(function(b){b.classList.toggle("on",+b.dataset.m===m);});
+      el("n-n").textContent=l.length>1?f(T.ou,{a:nome(l[0]),b:nome(l[1])}):nome(n);var h=cria("small",[EN?"":f(T.cif,{a:l.map(cifra).join(" / ")}),hz(m).toLocaleString(loc,{maximumFractionDigits:1})+" Hz"].filter(Boolean).join(", "));el("n-n").appendChild(h);
+      poe("n-s",pauta(m<55?"fa":"sol",l,{w:130}));poe("n-b",braco([n],true));var a=el("n-b").querySelector(".ponto");if(a){el("n-b").scrollLeft=Math.max(0,a.getAttribute("cx")/640*el("n-b").firstChild.getBoundingClientRect().width-el("n-b").clientWidth/2);}}
+    clique("n-m",function(){o--;m-=12;vai();});clique("n-p",function(){o++;m+=12;vai();});vai();
+  })();
+
+  /* ---------- pura ou temperada ---------- */
+  (function(){
+    var R={q1:1.5,q2:Math.pow(2,7/12),t1:1.25,t2:Math.pow(2,4/12)};
+    todos("[data-z]",el("afi")).forEach(function(b){b.addEventListener("click",function(){cala();if(!audio()){return;}todos("[data-z]",el("afi")).forEach(function(x){x.classList.toggle("ativo",x===b);});var t=cx.currentTime+0.02;[1,R[b.dataset.z]].forEach(function(r){var o=cx.createOscillator(),g=cx.createGain();o.setPeriodicWave(onda("corda"));o.frequency.value=220*r;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.28,t+0.05);g.gain.setValueAtTime(0.28,t+4);g.gain.exponentialRampToValueAtTime(0.0001,t+4.6);o.connect(g);g.connect(sai);o.start(t);o.stop(t+4.7);vivas.push(o);});el("z-m").textContent=T.z[b.dataset.z];});});
+  })();
+
+  /* ---------- claves e leitura ---------- */
+  function naPauta(c,k){var g=BASE[c]+k;return nota(g%7,0,Math.floor(g/7));}
+  (function(){
+    var c="sol";function l(){var r=[],k;for(k=-2;k<=10;k++){r.push(naPauta(c,k));}return r;}
+    function vai(){poe("k-s",pauta(c,l(),{nomes:true,passo:29,sinal:false,fixa:true}));}
+    abas(el("cla"),"data-c",function(v){c=v;vai();});vai();clique("k-vai",function(){cala();if(!audio()){return;}var t=cx.currentTime+0.05,g=todos("g.nt",el("k-s"));l().forEach(function(n,i){toca(midi(n),t+i*0.36,0.4,0.55);depois(t+i*0.36,function(){g.forEach(function(x,j){x.classList.toggle("bate",j===i);});});});depois(t+13*0.36,function(){g.forEach(function(x){x.classList.remove("bate");});});});
+  })();
+  (function(){
+    var K="musica-leitura",c="sol",n=null,ok=true,v=le(K,[]);
+    function nova(){var k,a=n;do{k=Math.floor(Math.random()*13)-2;n=naPauta(c,k);}while(a&&grau(a)===grau(n));ok=true;poe("l-s",pauta(c,[n],{w:120,rot:T.l0,sinal:false}));}
+    function placar(){el("l-p").textContent=v.length?f(T.lp,{a:v.filter(Boolean).length,b:v.length}):T.lpp;}
+    T.nm.forEach(function(x,i){el("l-b").appendChild(bt(x,"sec",function(){var b=this,certo=i===n.s;if(ok){v.push(certo?1:0);v=v.slice(-20);grava(K,v);placar();}el("l-m").textContent=f(certo?T.l1:T.l2,{a:nome(n)});b.classList.add(certo?"bom":"ruim");setTimeout(function(){b.classList.remove("bom","ruim");},450);if(certo){solo(midi(n));nova();}else{ok=false;}}));});
+    abas(el("lei"),"data-c",function(x){c=x;n=null;nova();el("l-m").textContent=T.l0;});nova();el("l-m").textContent=T.l0;placar();
+  })();
+
+  /* ---------- figuras ---------- */
+  T.fg.forEach(function(x,i){
+    var b=bt("","sec",function(){cala();if(!audio()){return;}var t=cx.currentTime+0.08,p=0.75,d=4/Math.pow(2,i),k;for(k=0;k<8;k++){bate(k%4?"clique":"clique1",t+k*p,0.6);}for(k=0;k<8/d;k++){toca(67,t+k*d*p,d*p*0.8,0.5,"flauta");}}),s=svg("svg",{viewBox:"-4 -42 34 54","aria-hidden":"true"});
+    gl(s,i?i===1?"branca":"preta":"semib",i?4:2,4);if(i){s.appendChild(svg("line",{x1:15.2,x2:15.2,y1:2.5,y2:-31,"class":"haste"}));}if(i>2){gl(s,i===3?"b1":"b2",15.2,-31);}
+    b.appendChild(s);b.appendChild(cria("strong",x));b.appendChild(cria("span",T.fv[i]));var r=svg("svg",{viewBox:"-2 -14 30 28","class":"pausa","aria-hidden":"true"});gl(r,["ps","pm","pq","pc","pd"][i],8,i===0?-4:i===1?4:0);if(i<2){r.appendChild(svg("line",{x1:2,x2:25,y1:i?4:-4,y2:i?4:-4}));}b.appendChild(r);el("f-l").appendChild(b);
+  });
+
+  /* ---------- caixa de ritmo ---------- */
+  (function(){
+    /* chimbal, caixa, bumbo */
+    var ST=[[16,100,[[0,2,4,6,8,10,12,14],[4,12],[0,8,10]]],[16,110,[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[6,14],[0,3,8,11]]],[16,92,[[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],[0,1,3,8,9,11],[4,12]]],[16,72,[[0,2,4,6,8,10,12,14],[0,3,6,10,13],[0,6,8,14]]],[12,96,[[],[4,8],[0]]],[16,76,[[2,6,10,14],[8],[8]]]];
+    var K="musica-batida",v=le(K,null),PCS=["prato","caixa","bumbo"],cel=[];
+    function carrega(i){var s=ST[i];v={e:i,n:s[0],b:s[1],g:s[2].map(function(l){var r=[];for(var k=0;k<s[0];k++){r.push(l.indexOf(k)>=0?1:0);}return r;})};}
+    if(!v||!v.g){carrega(0);}
+    function pinta(){
+      var q=el("b-g");q.textContent="";q.style.setProperty("--n",v.n);cel=[];
+      v.g.forEach(function(l,i){q.appendChild(cria("span",T.bi[i],"rot"));cel.push(l.map(function(x,k){var b=bt("",k%4===0?"cel um":"cel",function(){l[k]=l[k]?0:1;b.setAttribute("aria-pressed",!!l[k]);grava(K,v);if(l[k]&&!atual){bate(PCS[i]);}});b.setAttribute("aria-pressed",!!x);b.setAttribute("aria-label",f(T.bc,{a:T.bi[i],b:k+1,c:v.n}));q.appendChild(b);return b;}));});
+      el("b-v").value=v.b;el("b-o").textContent=f(T.bpm,{a:v.b});el("b-m").textContent=T.bd[v.e];
+    }
+    escolhe("b-e",T.bn,v.e,function(i){var ia=el("b-vai").classList.contains("tocando");cala();carrega(i);grava(K,v);pinta();if(ia){el("b-vai").click();}});
+    el("b-v").addEventListener("input",function(){v.b=+this.value;el("b-o").textContent=f(T.bpm,{a:v.b});grava(K,v);});clique("b-limpa",function(){v.g=v.g.map(function(l){return l.map(function(){return 0;});});grava(K,v);pinta();});pinta();
+    liga("b-vai",function(fim){laco(function(){return 15/v.b;},function(n,t){var k=n%v.n;v.g.forEach(function(l,i){if(l[k]){bate(PCS[i],t,k%4?0.8:1);}});depois(t,function(){cel.forEach(function(l){l.forEach(function(b,j){b.classList.toggle("agora",j===k);});});});},function(){cel.forEach(function(l){l.forEach(function(b){b.classList.remove("agora");});});fim();});});
+  })();
+
+  /* ---------- metrônomo ---------- */
+  (function(){
+    var V=el("m-v"),c=4,tq=[],P=el("m-p");V.value=le("musica-bpm",80);
+    function vai(){var b=+V.value;el("m-o").textContent=f(T.bpm,{a:b});el("m-n").textContent=T.an[b<60?0:b<76?1:b<108?2:b<120?3:b<168?4:5];grava("musica-bpm",b);}
+    function pts(){P.textContent="";for(var i=0;i<c;i++){P.appendChild(cria("i"));}}
+    escolhe("m-c",["2","3","4","5","6","7"],2,function(i){c=i+2;pts();});V.addEventListener("input",vai);pts();vai();
+    clique("m-t",function(){var a=performance.now();if(tq.length&&a-tq[tq.length-1]>2000){tq=[];}tq.push(a);tq=tq.slice(-6);if(tq.length<3){el("m-n").textContent=T.mt;return;}V.value=Math.round(60000*(tq.length-1)/(a-tq[0]));vai();});
+    liga("m-vai",function(fim){laco(function(){return 60/V.value;},function(n,t){bate(n%c?"clique":"clique1",t);depois(t,function(){todos("i",P).forEach(function(x,j){x.classList.toggle("on",j===n%c);});});},function(){todos("i",P).forEach(function(x){x.classList.remove("on");});fim();});});
+  })();
+
+  /* ---------- intervalos ---------- */
+  var GI=[[2,1],[2,2],[3,3],[3,4],[4,5],[4,6],[5,7],[6,8],[6,9],[7,10],[7,11],[8,12]];
+  (function(){
+    var r=0,i=6,l=null,Q=el("v-t");teclado(Q,60,84,false);
+    function vai(){l=soletra(r,4,[[1,0],GI[i]]);poe("v-s",pauta("sol",l,{w:170}));el("v-n").textContent=l.map(nome).join(" – ");el("v-m").textContent=f(T.im,{a:T.iv[i],b:GI[i][1]===1?T.st1:f(T.st,{a:GI[i][1]}),c:T.ic[i]});marca(Q,l,true);}
+    escolhe("v-r",DOZE,0,function(x){r=x;vai();});escolhe("v-i",T.iv,6,function(x){i=x;vai();fila(l.map(midi),0.6,Q);});vai();
+    clique("v-1",function(){fila(l.map(midi),0.6,Q);});clique("v-2",function(){cala();junto(l.map(midi),0,1.6,0.6);l.forEach(function(n){pisca(Q,midi(n));});});
+  })();
+
+  /* ---------- escalas ---------- */
+  (function(){
+    var r=0,e=0,l=null,Q=el("e-p");teclado(Q,60,83,false);
+    function vai(){l=soletra(r,4,ESC[e]);el("e-n").textContent=l.map(nome).join(", ");var s=ESC[e].map(function(g){return g[1];}).concat(12),d=[];for(var i=1;i<s.length;i++){d.push(T.ed[s[i]-s[i-1]-1]);}el("e-f").textContent=f(T.ef,{a:d.join(", ")});marca(Q,l);poe("e-b",braco(l));}
+    escolhe("e-r",DOZE,0,function(x){r=x;vai();});escolhe("e-t",T.en,0,function(x){e=x;vai();});vai();
+    clique("e-vai",function(){var m=l.map(midi);m.push(m[0]+12);fila(m.concat(m.slice(0,-1).reverse()),0.32,Q);});
+  })();
+
+  /* ---------- acordes ---------- */
+  var ABERTO={"C":"x32010","D":"xx0232","E":"022100","G":"320003","A":"x02220","Am":"x02210","Dm":"xx0231","Em":"022000","C7":"x32310","D7":"xx0212","E7":"020100","G7":"320001","A7":"x02020","B7":"x21202","Am7":"x02010","Dm7":"xx0211","Em7":"022030","CM":"x32000","DM":"xx0222","FM":"xx3210","GM":"320002","AM":"x02120","EM":"021100","Asus4":"x02230","Dsus4":"xx0233","Esus4":"022200","Asus2":"x02200","Dsus2":"xx0230"};
+  var FE={"":"022100","m":"022000","7":"020100","M":"021100","m7":"020000","sus4":"022200"},FA={"":"x02220","m":"x02210","7":"x02020","M":"x02120","m7":"x02010","sus4":"x02230","sus2":"x02200","m7(♭5)":"x0101x","dim":"x0121x","dim7":"x01212","aug":"x03221"};
+  function desenho(p,suf){var q=suf===T.q7M?"M":suf,k=["C","","D","","E","F","","G","","A","","B"][p];if(k&&ABERTO[k+q]){return ABERTO[k+q].split("").map(function(c){return c==="x"?-1:+c;});}
+    var a=(p-9+12)%12,e=(p-4+12)%12,usa=FE[q]&&(e<=a)?[FE[q],e]:[FA[q],a];return usa[0].split("").map(function(c){return c==="x"?-1:+c+usa[1];});}
+  function caixinha(fr,rot){
+    var ap=fr.filter(function(x){return x>0;}),mi=Math.min.apply(null,ap),ma=Math.max.apply(null,ap),b=ma<=4?1:mi,s=svg("svg",{viewBox:"0 0 120 138","class":"caixinha",role:"img","aria-label":rot}),i;
+    for(i=0;i<5;i++){s.appendChild(svg("line",{x1:20,x2:100,y1:24+i*25,y2:24+i*25,"class":i||b>1?"traste":"pestana"}));}for(i=0;i<6;i++){s.appendChild(svg("line",{x1:20+i*16,x2:20+i*16,y1:24,y2:124,"class":"corda"}));}
+    if(b>1){var t=svg("text",{x:9,y:41});t.textContent=b+"ª";if(EN){t.textContent=b;}s.appendChild(t);}
+    fr.forEach(function(c,i){var x=20+i*16;if(c<0){s.appendChild(svg("path",{d:"M"+(x-4)+" 10l8 8m0-8l-8 8","class":"mudo"}));}else if(!c){s.appendChild(svg("circle",{cx:x,cy:14,r:4,"class":"solta"}));}else{s.appendChild(svg("circle",{cx:x,cy:36.5+(c-b)*25,r:6.6,fill:cor([40,45,50,55,59,64][i]+c),"class":"ponto"}));}});return s;
+  }
+  (function(){
+    var r=0,q=0,inv=0,l=null,Q=el("a-p");teclado(Q,60,88,false);
+    function notas(){return l.map(function(n,i){return nota(n.s,n.a,n.o+(i<inv?1:0));}).sort(function(a,b){return midi(a)-midi(b);});}
+    function vai(){l=soletra(r,4,ACO[q][1]);if(inv>=l.length){inv=0;}var c=cifra(l[0])+ACO[q][0];el("a-n").textContent=c+(inv?"/"+cifra(l[inv]):"");el("a-n").appendChild(cria("small",l.map(nome).join(", ")));var sus=inv===1&&(q===5||q===6);el("a-m").textContent=sus?T.sus:T.ai[inv];marca(Q,notas(),true);var d=desenho(r,ACO[q][0]);poe("a-v",caixinha(d,f(T.avl,{a:c,b:d.map(function(x){return x<0?"x":x;}).join(" ")})));}
+    escolhe("a-r",DOZE,0,function(x){r=x;inv=0;vai();som();});escolhe("a-q",T.qn,0,function(x){q=x;inv=0;vai();som();});vai();
+    function som(){cala();var m=notas().map(midi);junto(m,0,1.6);m.forEach(function(x){pisca(Q,x);});}
+    clique("a-1",som);clique("a-2",function(){fila(notas().map(midi),0.42,Q);});clique("a-3",function(){inv=(inv+1)%l.length;vai();som();});
+  })();
+
+  /* ---------- campo harmônico ---------- */
+  function tipo(l){var b=midi(l[0]),k=l.map(function(n){return midi(n)-b;}).join();for(var i=0;i<ACO.length;i++){if(ACO[i][1].map(function(g){return g[1];}).join()===k){return i;}}return -1;}
+  function familia(p,menor,quatro){
+    var e=soletra(p,4,ESC[menor?1:0]),r=[];for(var i=0;i<7;i++){var a=[];for(var k=0;k<(quatro?4:3);k++){var n=e[(i+2*k)%7];a.push(nota(n.s,n.a,n.o+Math.floor((i+2*k)/7)));}var q=tipo(a),rm=["I","II","III","IV","V","VI","VII"][i];r.push({n:a,c:cifra(a[0])+ACO[q][0],r:([0,2,3,10].indexOf(q)>=0?rm:rm.toLowerCase())+(q===8?"°":q===7?"ø":""),f:(menor?[0,1,0,1,2,0,2]:[0,1,0,1,2,0,2])[i]});}
+    return r;
+  }
+  /* acorde na região média, com o baixo embaixo */
+  function vozes(a){return [40+((midi(a[0])-40)%12+12)%12].concat(a.map(function(n){return 57+((midi(n)-57)%12+12)%12;}).sort(function(x,y){return x-y;}));}
+  (function(){
+    var p=0,menor=0,q4=0,F=null,sq=[],PR=[[0,4,5,3],[1,4,0],[0,5,3,4],[0,3,4,4],[0,0,0,0,3,3,0,0,4,3,0,4]],PM=[[0,5,2,6],[1,4,0],[0,6,5,4],[0,3,4,0]];
+    function romano(l,m){return l.map(function(i){return familia(0,m,0)[i].r;}).join(" – ");}
+    function toque(a,t){var v=vozes(a.n);toca(v[0],t,1.3,0.6,"baixo");junto(v.slice(1),t,1.3,0.42);}
+    function vai(){
+      F=familia(p,menor,q4);var L=el("c-l");L.textContent="";F.forEach(function(a,i){var b=bt("","fu"+a.f,function(){var ia=!!atual;if(!ia){cala();if(audio()){toque(a,0);}}if(sq.length<16){sq.push(i);seq();el("c-p").value=0;}});b.appendChild(cria("small",a.r));b.appendChild(cria("strong",a.c));b.appendChild(cria("span",T.fu[a.f]));L.appendChild(b);});seq();
+    }
+    function seq(){var S=el("c-s");S.textContent="";if(!sq.length){S.textContent=T.cv;}sq.forEach(function(i){S.appendChild(cria("span",F[i].c,"fu"+F[i].f));});el("c-vai").disabled=!sq.length&&!atual;el("c-des").disabled=!sq.length;}
+    function opcoes(){var s=el("c-p");s.textContent="";[T.cl].concat((menor?PM:PR).map(function(l){return romano(l,menor);})).forEach(function(x,i){s.appendChild(cria("option",x)).value=i;});}
+    var tons=[];[0,1].forEach(function(m){for(var k=0;k<12;k++){tons.push(f(m?T.mi:T.ma,{a:nome(soletra(k,4,ESC[m])[0])}));}});
+    escolhe("c-t",tons,0,function(x){var a=menor;menor=x>11?1:0;p=x%12;if(a!==menor){opcoes();}vai();});opcoes();
+    el("c-p").addEventListener("change",function(){var i=+this.value;if(i){sq=(menor?PM:PR)[i-1].slice();}else{sq=[];}seq();});abas(el("cam"),"data-n",function(v){q4=v==="4";vai();});
+    clique("c-des",function(){sq.pop();seq();});clique("c-lim",function(){cala();sq=[];el("c-p").value=0;seq();});sq=[0,4,5,3];el("c-p").value=1;vai();
+    liga("c-vai",function(fim){laco(function(){return 1.5;},function(n,t){if(!sq.length){setTimeout(cala,0);return;}var k=n%sq.length,a=F[sq[k]];toque(a,t);[0,0.75].forEach(function(d){bate("prato",t+d,0.8);});depois(t,function(){todos("span",el("c-s")).forEach(function(x,j){x.classList.toggle("agora",j===k);});});},function(){todos(".agora",el("c-s")).forEach(function(x){x.classList.remove("agora");});fim();seq();});});
+  })();
+
+  /* ---------- círculo das quintas ---------- */
+  (function(){
+    var S=svg("svg",{viewBox:"-160 -160 320 320","class":"circ",role:"group"}),ma=[],me=[];
+    function P(r,a){return (r*Math.sin(a)).toFixed(1)+" "+(-r*Math.cos(a)).toFixed(1);}
+    function fatia(i,r1,r2,cl,txt,tam,g){var a=(i-0.5)*Math.PI/6,b=(i+0.5)*Math.PI/6,m=i*Math.PI/6,h=svg("g",{"class":"fat "+cl,tabindex:0,role:"button","aria-label":txt[1]}),t=svg("text",{x:((r1+r2)/2*Math.sin(m)).toFixed(1),y:(-(r1+r2)/2*Math.cos(m)+tam*0.36).toFixed(1),"font-size":tam});
+      h.appendChild(svg("path",{d:"M"+P(r1,a)+"L"+P(r2,a)+"A"+r2+" "+r2+" 0 0 1 "+P(r2,b)+"L"+P(r1,b)+"A"+r1+" "+r1+" 0 0 0 "+P(r1,a)+"Z"}));t.textContent=txt[0];h.appendChild(t);h.style.setProperty("--c","hsl("+i*30+" 78% 70%)");h.addEventListener("click",g);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();g();}});S.appendChild(h);return h;}
+    function arm(i){return i<=6?i:i-12;}
+    function tom(i,menor){var a=arm(i),s=soletra((i*7)%12,4,ESC[0]);if(a===6){s=ESC[0].map(function(g){return acima(nota(3,1,4),g[0],g[1]);});}if(!menor){return s;}var n=nota(s[5].s,s[5].a,s[5].o-1);return ESC[1].map(function(g){return acima(n,g[0],g[1]);});}
+    function vai(i,menor,som){
+      var e=tom(i,menor),rel=tom(i,!menor),a=arm(i),nm=f(menor?T.mi:T.ma,{a:nome(e[0])});ma.concat(me).forEach(function(x){x.classList.remove("on","viz");x.setAttribute("aria-pressed","false");});
+      [i-1,i,i+1].forEach(function(j){j=(j+12)%12;ma[j].classList.add("viz");me[j].classList.add("viz");});(menor?me:ma)[i].classList.add("on");(menor?me:ma)[i].setAttribute("aria-pressed","true");
+      el("q-n").textContent=nm;var fa=[(i+11)%12,i,(i+1)%12],cs=fa.map(function(j){return cifra(tom(j,false)[0]);}).concat(fa.map(function(j){return cifra(tom(j,true)[0])+"m";}));
+      el("q-m").textContent=f(T.qm,{a:a===0?T.q0:a===1?T.q1s:a===-1?T.q1b:a>0?f(T.qs,{a:a}):f(T.qb,{a:-a}),b:f(menor?T.ma:T.mi,{a:nome(rel[0])}),c:cs.join(", ")});poe("q-a",pauta("sol",e,{arm:a,passo:21,haste:false,sinal:false}));
+      if(som){cala();var b=midi(e[0]);junto([b-12,b,b+(menor?3:4),b+7],0,1.5);}
+    }
+    for(var i=0;i<12;i++){(function(i){var a=tom(i,false)[0],b=tom(i,true)[0];ma.push(fatia(i,100,156,"fora",[cifra(a),f(T.ma,{a:nome(a)})],22,function(){vai(i,false,true);}));me.push(fatia(i,54,98,"dentro",[cifra(b)+"m",f(T.mi,{a:nome(b)})],15,function(){vai(i,true,true);}));})(i);}
+    poe("q-s",S);vai(0,false,false);
+  })();
+
+  /* ---------- banda ---------- */
+  /* oito compassos em dó: melodia feita para este livro, em colcheias [quando, quanto, nota] */
+  var MEL=[[0,3,67],[3,1,64],[4,2,67],[6,2,69],[8,3,72],[11,1,71],[12,4,69],[16,3,65],[19,1,69],[20,2,72],[22,2,69],[24,6,67],[32,3,67],[35,1,64],[36,2,67],[38,2,72],[40,3,76],[43,1,74],[44,4,72],[48,2,69],[50,2,72],[52,2,74],[54,2,71],[56,6,72]],HAM=[[48,[60,64,67]],[45,[60,64,69]],[41,[60,65,69]],[43,[59,62,67]],[48,[60,64,67]],[45,[60,64,69]],[43,[59,62,65,67]],[48,[60,64,67]]];
+  function compasso(n,t,p,lig){
+    var c=Math.floor(n/8)%8,k=n%8,h=HAM[c];if(lig[0]){MEL.forEach(function(x){if(x[0]===n%64){toca(x[2],t,x[1]*p*0.92,0.62,"flauta");}});}
+    if(lig[1]&&(k===0||k===3||k===6)){junto(h[1],t,p*(k===6?1.6:2.4),0.34);}if(lig[2]&&(k===0||k===3||k===4||k===7)){toca(k===3||k===7?h[0]+7-12:h[0]-12,t,p*(k===0?2.6:0.9),0.85,"baixo");}
+    if(lig[3]){bate("prato",t,k%2?0.7:1);if(k===0||k===4||k===3){bate("bumbo",t,k===3?0.6:0.95);}if(k===2||k===6){bate("caixa",t,0.75);}}
+  }
+  (function(){
+    var lig=[1,1,1,1],P=60/96/2;
+    T.xf.forEach(function(x,i){var b=bt(x,"faixa",function(){lig[i]=lig[i]?0:1;b.setAttribute("aria-pressed",!!lig[i]);});b.setAttribute("aria-pressed","true");el("x-l").appendChild(b);});
+    liga("x-vai",function(fim){laco(function(){return P;},function(n,t){compasso(n,t,P,lig);depois(t,function(){barra("x-b",100*(n%64+1)/64);});},function(){barra("x-b",0);fim();});});
+  })();
+
+  /* ---------- improviso ---------- */
+  (function(){
+    var Q=el("i-t"),P=60/88/2,H=[[45,[60,64,69]],[41,[60,65,69]],[48,[60,64,67]],[43,[59,62,67]]];
+    [57,60,62,64,67,69,72,74,76,79].forEach(function(m){var n=dePc(m%12,4),b=bt(nome(n),"livre",null);b.style.setProperty("--c",cor(m));b.addEventListener("pointerdown",function(e){e.preventDefault();toca(m,0,0.55,0.7);b.classList.add("bate");setTimeout(function(){b.classList.remove("bate");},200);});b.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();toca(m,0,0.55,0.7);}});b.addEventListener("click",function(e){if(e.detail===0&&!e.pointerType){toca(m,0,0.55,0.7);}});Q.appendChild(b);});
+    liga("i-vai",function(fim){laco(function(){return P;},function(n,t){var h=H[Math.floor(n/8)%4],k=n%8;if(k===0||k===5){junto(h[1],t,P*2.6,0.22);}if(k===0||k===3||k===4){toca(h[0]-(h[0]>45?12:0),t,P*1.2,0.6,"baixo");}bate("prato",t,k%2?0.5:0.8);if(k===0||k===5){bate("bumbo",t,0.7);}if(k===2||k===6){bate("caixa",t,0.45);}},fim);});
+  })();
+
+  /* ---------- treino de ouvido ---------- */
+  (function(){
+    var K="musica-ouvido",v=le(K,{}),t=0,q=null,ok=true,feito=false,sorte=function(l){return l[Math.floor(Math.random()*l.length)];};
+    function nova(){
+      var b=55+Math.floor(Math.random()*12),i,o;ok=true;feito=false;
+      if(t===0){i=sorte([-7,-5,-4,-3,-2,2,3,4,5,7]);q={n:[[b+5],[b+5+i]],o:T.wd,c:i>0?0:1};}
+      else if(t<3){o=t===1?[1,3,6,11]:[0,1,2,3,4,5,6,7,8,9,10,11];i=sorte(o);q={n:[[b],[b+GI[i][1]],[b,b+GI[i][1]]],o:o.map(function(k){return T.iv[k];}),c:o.indexOf(i)};}
+      else if(t<5){o=t===3?[0,1]:[0,1,2,3,4,9];i=sorte(o);q={n:[ACO[i][1].map(function(g){return b+g[1];})],o:o.map(function(k){return T.qn[k];}),c:o.indexOf(i)};q.n.push(q.n[0]);}
+      else{i=Math.floor(Math.random()*7);b=55+Math.floor(Math.random()*7);q={n:[[b-12,b+4,b+7,b+12],[b-7,b+5,b+9,b+12],[b-5,b+2,b+7,b+11],[b-12,b+4,b+7,b+12],null,[b+ESC[0][i][1]]],o:["1","2","3","4","5","6","7"],c:i};}
+      q.ouviu=false;el("w-f").textContent=T.wf[t];el("w-toca").textContent=T.wv;el("w-r").textContent="";var O=el("w-o");O.textContent="";
+      q.o.forEach(function(x,k){O.appendChild(bt(x,"op",function(){
+        if(!q.ouviu){el("w-r").textContent=T.w0;return;}if(feito){return;}var c=k===q.c;this.classList.add(c?"bom":"ruim");if(ok){var l=v[t]||[];l.push(c?1:0);v[t]=l.slice(-20);grava(K,v);placar();}
+        el("w-r").textContent=f(c?T.w1:T.w2,{a:q.o[q.c]});if(c){feito=true;el("w-r").appendChild(bt(T.wn,"",function(){nova();ouve();}));}else{ok=false;ouve();}
+      }));});
+    }
+    function ouve(){cala();if(!audio()){return;}q.ouviu=true;el("w-toca").textContent=T.wo;var a=cx.currentTime+0.06;q.n.forEach(function(l){if(l){junto(l,a,l.length>1?1:0.7,0.6);}a+=l&&l.length>1?(t===5?0.62:1.25):t===5&&!l?0.25:0.7;});}
+    function placar(){var l=v[t]||[];el("w-p").textContent=l.length?f(T.lp,{a:l.filter(Boolean).length,b:l.length}):"";el("w-apaga").hidden=!Object.keys(v).length;}
+    escolhe("w-t",T.wt,0,function(x){cala();t=x;nova();placar();});clique("w-toca",ouve);clique("w-apaga",function(){if(confirm(T.ca)){some(K);v={};placar();}});nova();placar();
+  })();
+
+  /* ---------- mudar de tom ---------- */
+  (function(){
+    var K="musica-cifra",E=el("t-e"),n=0,RX=/^\(?([A-G])([#b♯♭]?)((?:maj|min|dim|aug|sus|add|m|M|°|º|ø|\+|-|△|[0-9]|\(|\)|[#b♯♭]|,|\/(?=[0-9]))*)(?:\/([A-G])([#b♯♭]?))?\)?[|:.,]*$/;E.value=le(K,"")||T.tx;
+    function pc(l,a){return (PC["CDEFGAB".indexOf(l)]+(a==="#"||a==="♯"?1:a?-1:0)+12)%12;}
+    function eCifra(l){var w=l.trim().split(/\s+/).filter(function(x){return !/^[|:\-–xX0-9().,%\/]+$/.test(x);});return w.length>0&&w.filter(function(x){return RX.test(x);}).length>=w.length*0.6;}
+    function vai(){
+      var t=E.value,ls=t.split("\n"),raiz=null,bem=false;ls.some(function(l){if(!eCifra(l)){return false;}var m=l.trim().split(/\s+/).map(function(x){return RX.exec(x);}).filter(Boolean)[0];raiz=m?m:null;return !!m;});
+      /* sustenidos ou bemóis, conforme o tom de chegada do primeiro acorde */
+      if(raiz){var p=(pc(raiz[1],raiz[2])+n+120)%12,me=/^m(?!aj)/.test(raiz[3]);bem=me?[2,7,0,5,10,3].indexOf(p)>=0:[5,10,3,8,1].indexOf(p)>=0;}
+      function nv(l,a){var x=dePc((pc(l,a)+n+120)%12,4,bem);return "CDEFGAB"[x.s]+(x.a?x.a>0?"#":"b":"");}
+      el("t-s").textContent=n?ls.map(function(l){if(!eCifra(l)){return l;}var sobra=0;return l.replace(/(\S+)(\s*)/g,function(z,x,esp){var m=RX.exec(x);if(!m){return z;}var i=x.indexOf(m[1]+m[2]),y=x.slice(0,i)+nv(m[1],m[2])+m[3]+(m[4]?"/"+nv(m[4],m[5]):"")+x.slice(i+(m[1]+m[2]+m[3]+(m[4]?"/"+m[4]+m[5]:"")).length),d=y.length-x.length+sobra,k=Math.max(esp?1:0,esp.length-d);sobra=esp?d-(esp.length-k):0;return y+new Array(k+1).join(" ");});}).join("\n"):t;
+      el("t-o").textContent=n?f(Math.abs(n)===1?T.ts1:T.ts,{a:(n>0?"+":"−")+Math.abs(n)}):T.t0;el("t-c").textContent=n>0?f(T.tc,{a:n}):n<0?f(T.tb,{a:-n}):"";
+    }
+    E.addEventListener("input",function(){if(E.value&&E.value!==T.tx){grava(K,E.value.slice(0,20000));}else{some(K);}vai();});clique("t-m",function(){n=n<=-11?0:n-1;vai();});clique("t-p",function(){n=n>=11?0:n+1;vai();});clique("t-cop",function(){copia(el("t-s").textContent,el("t-a"));});vai();
+  })();
+
+  /* ---------- trinta dias ---------- */
+  (function(){
+    var K="musica-plano",v=le(K,[]),L=el("p-l"),N=0;
+    function vai(){var n=v.length;el("p-r").textContent=n===N?T.pf:f(T.pr,{a:n,b:N});barra("p-b",100*n/N);el("p-apaga").hidden=!n;}
+    T.pl.forEach(function(s){var h=cria("fieldset");h.appendChild(cria("legend",s[0]));s[1].forEach(function(x){var k=N++,l=cria("label",null,"tarefa"),c=cria("input");c.type="checkbox";c.checked=v.indexOf(k)>=0;c.addEventListener("change",function(){v=v.filter(function(z){return z!==k;});if(c.checked){v.push(k);}grava(K,v);vai();});l.appendChild(c);l.appendChild(cria("span",x));h.appendChild(l);});L.appendChild(h);});
+    clique("p-apaga",function(){if(confirm(T.ca)){some(K);v=[];todos("input",L).forEach(function(c){c.checked=false;});vai();}});vai();
+  })();
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#cf3f1d" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/arte/" style="--c:#2c1f17;--t:#f6ecd8;--f:#ecc22e"><b style="font-family:l-syn8">Museu de bolso</b><span>Ars longa: 17 salas e 101 obras para ver de perto, com a história e os pigmentos.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38"/><ellipse class="e" cx="35" cy="33" rx="7.5" ry="12" transform="rotate(38 35 33)"/><path class="b" d="M20 62A33 33 0 0 0 81 58A46 46 0 0 1 20 62z" opacity=".75"/></svg></a><a class="l" href="/biblioteca/acrilica-em-madeira/" style="--c:#2a3b9f;--t:#f6f3ec;--f:#e0a24a"><b style="font-family:l-yous4">Acrílica sobre madeira</b><span>Do preparo ao verniz: madeiras, tintas, pincéis, doze técnicas e conserto de defeitos.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="b" x="6" y="60" width="88" height="26" rx="2"/><path class="e" d="M10 68H58M66 68H90M10 77H30M38 77H88" style="fill:none;stroke:var(--c);stroke-width:2.4;opacity:.55"/><path class="c" d="M20 42C32 12 48 60 80 24" stroke-width="17"/></svg></a><a class="l" href="/biblioteca/preparar-tela/" style="--c:#dccca8;--t:#1c1a17;--f:#2236d1"><b style="font-family:l-arc8-110">A tela antes da tinta</b><span>Esticar, selar, passar gesso e lixar, com as medidas e os tempos de cada etapa.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><rect class="c" x="13" y="13" width="74" height="74" rx="1" stroke-width="6"/><path class="d" d="M31 22V78M22 31H78M40.5 22V78M22 40.5H78M50 22V78M22 50H78M59.5 22V78M22 59.5H78M69 22V78M22 69H78" stroke-width="3"/><path d="M13 13h15l-15 15zM87 13v15l-15-15zM87 87h-15l15-15zM13 87v-15l15 15z"/></svg></a><p><a href="/biblioteca/#arte">Arte e ateliê</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="../leitor.js?v=f1cb06dd"></script><script type="module" src="../pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
