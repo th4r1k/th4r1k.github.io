@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--fontes {"g": ["https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&amp;family=Atkinson+Hyperlegible+Next:wght@400;700&amp;display=swap"], "c": []}--><style>@font-face{font-family:'Alegreya';font-style:normal;font-weight:500;font-display:swap;src:url(../fontes/alegreya-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Alegreya';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/alegreya-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Atkinson Hyperlegible Next';font-style:normal;font-weight:700;font-display:swap;src:url(../fontes/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style><!--/fontes-->
+<title>Luto e perdas</title>
+<style>
+/* Lavanda do cair da tarde e laranja de janela acesa. Letra de corpo feita para quem lê cansado */
+:root {
+  --paper: #faf9fd; --surface: #ffffff; --ink: #231c38; --muted: #5d5673; --line: #d9d3e8; --accent: #4b3585; --accent-soft: #ddd5f1; --tint: #eeeaf8; --quente: #a3293d; --segunda: #a85400; --marca: #f2a65a; --palco: #cbc1e6; --no-palco: #231c38;
+  --font-display: "Alegreya", Georgia, serif; --font-body: "Atkinson Hyperlegible Next", system-ui, -apple-system, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root { --paper: #15121f; --surface: #1e1a2c; --ink: #eeeaf8; --muted: #b2a9c9; --line: #3a334f; --accent: #c6b5f5; --accent-soft: #3b3160; --tint: #262037; --quente: #ff9fae; --segunda: #ffc58c; --palco: #2d2450; --no-palco: #f1ecfc; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.125rem/1.65 var(--font-body); }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+:is(a, button, input, select, textarea, summary, .fala):focus-visible { outline: 3px solid var(--segunda); outline-offset: 2px; }
+h1 { margin: 0 0 1.25rem; font: 700 clamp(2.75rem, 12vw, 6rem)/0.98 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+main { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 4rem; }
+main > section { padding-top: 3.25rem; }
+main :is(p, ul, ol, blockquote, .atencao) { max-width: 42rem; }
+h2 { max-width: 42rem; margin: 0 0 1rem; font: 700 clamp(1.75rem, 5.4vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -0.01em; text-wrap: balance; }
+h3 { max-width: 42rem; margin: 2.25rem 0 0.6rem; font: 700 1.375rem/1.2 var(--font-display); text-wrap: balance; }
+h2, h3, section { scroll-margin-top: 1rem; }
+p { margin: 0 0 1rem; } ul, ol { margin: 0 0 1.25rem; padding-left: 1.3rem; } li { margin-bottom: 0.6rem; } li::marker { color: var(--accent); font-weight: 700; }
+blockquote { margin: 1.25rem 0; padding: 0 0 0 1.1rem; border-left: 5px solid var(--marca); font: 500 1.1875rem/1.5 var(--font-display); }
+.credito { font-size: 0.9375rem; color: var(--muted); }
+.atencao { margin: 1.5rem 0; padding: 1rem 1.1rem; border-radius: 10px; background: var(--tint); }
+.rolar { max-width: 46rem; margin: 0 0 1.5rem; overflow-x: auto; } table { width: 100%; border-collapse: collapse; font-size: 1rem; line-height: 1.45; }
+th, td { padding: 0.65rem 0.9rem 0.65rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); } th { font-size: 0.9375rem; color: var(--muted); font-weight: 500; } thead th { border-bottom: 2px solid var(--accent); } tbody td:first-child { font-weight: 700; }
+@media (max-width: 560px) { thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } tr, td { display: block; } tbody tr { padding: 0.75rem 0; border-bottom: 1px solid var(--line); } td { padding: 0.1rem 0; border: 0; } }
+.lista-fontes { font-size: 0.9375rem; color: var(--muted); } .lista-fontes li { overflow-wrap: anywhere; }
+
+.uso, .cenario { max-width: 46rem; margin: 0 0 1.5rem; }
+.uso { padding: 1rem; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.uso [hidden], .cenario [hidden] { display: none !important; }
+.uso h4 { margin-top: 1rem; }
+.uso p { margin: 0 0 0.75rem; }
+.aviso { font-size: 0.875rem; color: var(--muted); }
+.aviso:empty { display: none; }
+.pergunta, .forte { font-weight: 700; }
+.forte { font-size: 1.125rem; }
+.uso button, .cenario button {
+  min-height: 46px; padding: 0.55rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px;
+  background: var(--accent); color: var(--paper); font: 700 0.9375rem/1.25 var(--font-body); cursor: pointer;
+}
+.uso button.sec { background: transparent; color: var(--accent); }
+.uso button.link { border: 0; padding: 0.5rem 0; background: none; color: var(--muted); font-weight: 400; text-decoration: underline; text-underline-offset: 0.18em; }
+.bts { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.75rem 0; }
+.abas { display: flex; margin: 0 0 1rem; border: 1.5px solid var(--accent); border-radius: 10px; overflow: hidden; }
+.abas button { flex: 1 1 0; min-width: 0; padding: 0.5rem 0.35rem !important; border: 0 !important; border-radius: 0 !important; background: var(--paper) !important; color: var(--accent) !important; }
+.abas button + button { border-left: 1.5px solid var(--accent) !important; }
+.abas button[aria-pressed="true"] { background: var(--accent) !important; color: var(--paper) !important; }
+.abas button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.uso label { display: block; margin: 0 0 0.9rem; }
+.uso label small { display: block; margin: 0.1rem 0 0.3rem; font-size: 0.875rem; color: var(--muted); line-height: 1.4; }
+.uso :is(input[type="text"], textarea, select) {
+  display: block; width: 100%; margin-top: 0.3rem; padding: 0.6rem 0.7rem; min-height: 46px;
+  border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body);
+}
+.uso textarea { resize: vertical; }
+.uso input[type="range"] { display: block; width: 100%; height: 44px; margin: 0 0 0.5rem; accent-color: var(--accent); }
+.uso label:has(+ input[type="range"]) { margin-bottom: 0; }
+.uso output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.uso figcaption, .cenario figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+
+/* Desenhos com números */
+.cena { position: relative; }
+.cena img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.6s; }
+.cena img.on { opacity: 1; }
+.pino {
+  position: absolute; width: 1.75rem; height: 1.75rem; margin: -0.875rem; display: grid; place-items: center; cursor: pointer;
+  border-radius: 50%; background: #fff; color: #35266a; font: 700 0.9375rem/1 var(--font-body); box-shadow: 0 0 0 2px #35266a, 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.pino.on { background: #35266a; color: #fff; box-shadow: 0 0 0 3px #fff; }
+.pino::after { content: ""; position: absolute; inset: -8px; }
+.achados { list-style: none; margin: 0.5rem 0 0; padding: 0; counter-reset: a; display: grid; gap: 0 1.5rem; }
+.achados li { counter-increment: a; position: relative; margin: 0; padding: 0.55rem 0.4rem 0.55rem 2.4rem; border-bottom: 1px solid var(--line); cursor: pointer; }
+.achados li::before { content: counter(a); position: absolute; left: 0.2rem; top: 0.6rem; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 0.875rem; font-weight: 700; line-height: 1; }
+.achados li.on { background: var(--tint); }
+.achados li.on::before { background: var(--accent); color: var(--paper); }
+
+.uso .fichas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1rem; }
+.uso button.ficha { min-height: 44px; padding: 0.45rem 0.8rem; background: var(--paper); color: var(--ink); border: 1.5px solid var(--line); font-weight: 400; text-align: left; }
+.uso button.ficha[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--paper); font-weight: 700; }
+.fichas.larga button { width: 100%; }
+
+
+.uso li { max-width: none; }
+.uso > h3 { margin: 0 0 0.75rem; } .uso h3 + .aviso { margin-top: -0.4rem; }
+.cena { margin-bottom: 0.75rem; }
+.duplo { display: grid; gap: 0 0.9rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); align-items: end; }
+.uso :is(input[type="number"], input[type="date"]) { display: block; width: 100%; max-width: 14rem; margin-top: 0.3rem; min-height: 46px; padding: 0.5rem 0.7rem; border: 1px solid color-mix(in srgb, var(--ink) 45%, var(--paper)); border-radius: 8px; background: var(--paper); color: var(--ink); font: 400 16px/1.4 var(--font-body); -webkit-appearance: none; appearance: none; }
+#impressao { display: none; }
+@media print {
+  .uso button, .uso input[type="range"], .abas { display: none; }
+  body.so-folha > *:not(#impressao) { display: none !important; }
+  body.so-folha #impressao { display: block; }
+  #impressao h1 { font-size: 22pt; margin: 0 0 4pt; } #impressao h2 { display: block; margin: 12pt 0 3pt; font: 700 12pt/1.3 var(--font-body); }
+  #impressao p { max-width: none; margin: 0; white-space: pre-wrap; font-size: 12pt; } #impressao .linhas { height: 34pt; border-bottom: 1px solid #999; }
+}
+
+
+@media (max-width: 480px) { .cena .pino { width: 1.35rem; height: 1.35rem; margin: -0.675rem; font-size: 0.8125rem; } }
+
+
+a.tel, a.bom, a.tox { font-weight: 700; } a.tel, a.bom { white-space: nowrap; }
+.acao { list-style: none; counter-reset: p; padding: 0; margin: 0 0 1.5rem; border-top: 3px solid var(--marca); }
+.acao li { counter-increment: p; position: relative; margin: 0; padding: 0.85rem 0 0.85rem 3.25rem; border-bottom: 1px solid var(--line); font-size: 1.125rem; line-height: 1.5; }
+.acao li::before { content: counter(p); position: absolute; left: 0; top: 0.8rem; width: 2.25rem; height: 2.25rem; display: grid; place-items: center; border-radius: 50%; background: var(--marca); color: #231c38; font: 700 1.25rem/1 var(--font-display); }
+
+.cena { background: radial-gradient(closest-side, var(--tint), transparent); }
+.uso fieldset { margin: 1.1rem 0 0; padding: 0; border: 0; min-width: 0; } .uso legend { padding: 0; margin-bottom: 0.3rem; font: 700 1.125rem/1.3 var(--font-display); }
+.linha { border-top: 1px solid var(--line); } .uso label.tarefa { display: flex; gap: 0.75rem; align-items: center; min-height: 48px; margin: 0; cursor: pointer; } .tarefa input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+
+@media (min-width: 860px) { .palco { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 27rem); gap: 1rem; justify-content: center; align-items: center; padding-block: 2.5rem; } .palco > div { margin: 0; } .palco > img { width: 100%; margin: 0; } }
+
+.palco { overflow: hidden; background: var(--palco); color: var(--no-palco); padding: clamp(2.5rem, 8vw, 5rem) 1.25rem 0; }
+.palco > div { max-width: 57.5rem; margin: 0 auto; }
+h1 { margin: 0 0 1.1rem; font: 700 clamp(3.25rem, 15vw, 6.5rem)/0.95 var(--font-display); letter-spacing: -0.02em; }
+.palco .lead { max-width: 32rem; margin: 0; font-size: 1.25rem; line-height: 1.5; }
+.palco > img { display: block; width: min(100%, 27rem); height: auto; margin: 1rem auto 1.25rem; }
+@media (min-width: 860px) { .palco { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 30rem); gap: 1rem; justify-content: center; align-items: center; } .palco > div { margin: 0; } .palco > img { width: 100%; margin: 0 0 1.5rem; } }
+.socorro { background: var(--accent-soft); color: var(--ink); padding: 0.85rem 1.25rem; } .socorro p { max-width: 57.5rem; margin: 0 auto; font-size: 1.0625rem; line-height: 1.5; } .socorro a { color: inherit; font-weight: 700; display: inline-block; padding: 0.15rem 0; }
+h2 { font-size: clamp(2rem, 6.5vw, 2.9rem); } h3 { font-size: 1.5625rem; } h4 { max-width: 42rem; margin: 1.5rem 0 0.4rem; font: 700 1.25rem/1.25 var(--font-display); }
+.uso label.tarefa { display: flex; gap: 0.75rem; align-items: center; min-height: 48px; margin: 0; padding: 0.35rem 0; cursor: pointer; line-height: 1.4; } .tarefa input { flex: none; width: 1.5rem; height: 1.5rem; margin: 0; accent-color: var(--accent); }
+.fichas.larga { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); } .uso .fichas.larga button { min-height: 52px; font-size: 1.0625rem; }
+.uso p.resposta { margin: 0.25rem 0 0.5rem; font: 500 1.375rem/1.45 var(--font-display); }
+.vai { list-style: none; margin: 0; padding: 0; } .uso .vai li { margin: 0; border-top: 1px solid var(--line); } .vai a { display: flex; align-items: center; min-height: 48px; font-weight: 700; }
+.liga { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0.6rem 1.2rem; border: 2px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--paper); font-weight: 700; font-size: 1.125rem; line-height: 1.25; text-decoration: none; } .botao.sec { background: transparent; color: var(--accent); } .botao[hidden] { display: none; }
+.crise { max-width: 46rem; margin: 0 0 1.5rem; } .crise .uso { border: 2px solid var(--accent); } .crise .acao { max-width: none; } .crise select { max-width: 20rem; }
+.pronta { display: block; margin: 0.6rem 0; padding: 0.75rem 1rem; border-left: 5px solid var(--marca); background: var(--tint); }
+.copia { min-height: 46px; padding: 0.5rem 1rem; border: 1.5px solid var(--accent); border-radius: 8px; background: transparent; color: var(--accent); font: 700 1rem/1.2 var(--font-body); cursor: pointer; } .copia + .aviso { margin-left: 0.6rem; }
+.duv { max-width: 46rem; margin: 0 0 1.5rem; border-top: 2px solid var(--accent); } .duv details { border-bottom: 1px solid var(--line); } .duv summary { display: flex; gap: 1rem; align-items: center; min-height: 56px; padding: 0.6rem 0; font: 700 1.25rem/1.3 var(--font-display); cursor: pointer; list-style: none; } .duv summary::-webkit-details-marker { display: none; } .duv summary::after { content: "+"; margin-left: auto; font: 400 1.5rem/1 var(--font-body); color: var(--accent); } .duv [open] summary::after { content: "–"; } .duv p { max-width: 40rem; margin: 0 0 1.1rem; }
+.prazos { list-style: none; margin: 0.5rem 0 0.75rem; padding: 0; } .prazos li { margin: 0; padding: 0.8rem 0; border-top: 1px solid var(--line); } .prazos :is(strong, span) { display: block; } .prazos strong { font: 700 1.25rem/1.25 var(--font-display); } .prazos .quando { margin: 0.1rem 0 0.25rem; font-weight: 700; color: var(--accent); } .prazos .foi .quando { color: var(--muted); font-weight: 400; }
+.bilhete { padding: 0.9rem 0; border-top: 1px solid var(--line); } .bilhete p { font: 500 1.25rem/1.45 var(--font-display); } .bilhete button { min-width: 7rem; }
+#c-t { min-height: 16rem; font: 400 1.25rem/1.6 var(--font-display); }
+#dat .duplo input { max-width: none; }
+:where(h2[id], h3[id]) { scroll-margin-top: 84px; } details[open] > summary { color: var(--accent); }
+.uso .aviso { font-size: 0.9375rem; }
+#kid blockquote { margin: 0.5rem 0 1rem; } #kid blockquote p { font: 500 1.375rem/1.45 var(--font-display); }
+.uso input::placeholder { color: var(--muted); opacity: 1; }
+</style>
+<!--cabeca--><meta name="robots" content="noindex"><meta name="description" content="Os primeiros dias, como contar para uma criança, papéis, datas difíceis e como ajudar."><link rel="canonical" href="https://th4r1k.github.io/biblioteca/luto/"><link rel="alternate" hreflang="pt" href="https://th4r1k.github.io/biblioteca/luto/"><link rel="alternate" hreflang="en" href="https://th4r1k.github.io/en/biblioteca/luto/"><meta property="og:type" content="article"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://th4r1k.github.io/biblioteca/luto/"><meta property="og:title" content="Luto e perdas"><meta property="og:description" content="Os primeiros dias, como contar para uma criança, papéis, datas difíceis e como ajudar."><meta property="og:image" content="https://th4r1k.github.io/biblioteca/capas/luto.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" sizes="192x192" href="../icone-192.png?v=2"><link rel="apple-touch-icon" href="../icone-180.png?v=2"><style>@font-face{font-family:l-bib;src:url(../fontes/titulos/l-bib.woff2);font-display:swap}@font-face{font-family:l-brig7;src:url(../fontes/titulos/l-brig7.woff2);font-display:swap}@font-face{font-family:l-fra7;src:url(../fontes/titulos/l-fra7.woff2);font-display:swap}@font-face{font-family:l-bes7;src:url(../fontes/titulos/l-bes7.woff2);font-display:swap}:where(h2[id],h3[id]){scroll-margin-top:84px}</style><style>bib-leitor{display:none}@media screen and (scripting:enabled){bib-leitor{display:block;position:sticky;top:0;z-index:60;height:49px;grid-column:1/-1}[data-leitor-indice]{display:none!important}html{scroll-padding-top:64px}}</style><link rel="stylesheet" href="../pecas.css?v=2dba0e25"><!--/cabeca-->
+</head>
+<body><!--topo--><bib-topo style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%}@media print{:host{display:none}}*{box-sizing:border-box}nav{display:flex;align-items:center;gap:4px;height:44px;padding:0 max(6px,env(safe-area-inset-right)) 0 max(6px,env(safe-area-inset-left));background:#143d30;color:#fbf2dc;border-bottom:3px solid var(--c);font:600 15px/1 system-ui,sans-serif}a{color:inherit;text-decoration:none;height:41px;display:flex;align-items:center;padding:0 9px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:-3px}.b{font:400 min(16px,3.7vw)/1 l-bib,Georgia,serif;gap:3px;flex:none}.e{margin-right:auto;min-width:0;white-space:nowrap;overflow:hidden;opacity:.86}.e::before{content:"/";margin-right:min(12px,2.6vw);opacity:.5}.q{flex:none}.i{flex:none;font-size:14px}.i b{display:none;font-weight:600}@media(min-width:560px){.i b{display:block}.i i{display:none}}.i i{font-style:normal}@media(max-width:380px){nav{gap:0}a{padding:0 7px}}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}@media(hover:hover){a:hover{text-decoration:underline;text-underline-offset:4px}}</style><nav aria-label="Biblioteca" style="--c:#8a4fc4"><a class="b" href="/biblioteca/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg>Biblioteca</a><a class="e" href="/biblioteca/#mente">Mente</a><a class="i" href="/en/biblioteca/luto/" lang="en" hreflang="en" onclick="try{localStorage.idioma='en'}catch(e){}"><b>English</b><i aria-hidden="true">EN</i></a><a class="q" href="/biblioteca/?buscar" aria-label="Procurar na biblioteca"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></a></nav></template></bib-topo><bib-leitor></bib-leitor><!--/topo-->
+
+<header class="palco"><div>
+<h1>Luto e perdas</h1>
+<p class="lead">Para quem perdeu alguém ou alguma coisa que importava, e para quem está ao lado. Leia um pedaço por vez.</p>
+</div><img src="fig/mesa-tarde.webp" width="1400" height="1120" alt=""></header>
+<aside class="socorro"><p>Pensando em morrer? Fale com alguém agora: <a class="cvv" href="tel:188">CVV 188</a>. Em perigo imediato: <a class="tel" href="tel:192">192</a>. <a href="#crise">Ver o que fazer</a></p></aside>
+<main>
+<!--abre--><section id="comece"><div class="pc"><h2 id="em-um-minuto">O essencial em um minuto</h2><ol class="pc-min"><li><span><strong>Luto não é doença</strong> e não tem prazo nem ordem certa.</span></li><li><span><strong>As cinco fases não são uma escada.</strong> Dias bons e ruins se alternam.</span></li><li><span><strong>Para criança, diga “morreu”.</strong> Conte logo, com calma, e repita quantas vezes ela perguntar.</span></li><li><span><strong>Ajude com dia e hora.</strong> “Passo quinta com comida” vale mais que “conta comigo”.</span></li><li><span><strong>Pensando em morrer?</strong> Fale com alguém agora. No Brasil, o CVV atende no 188, dia e noite.</span></li></ol><h3 id="va-direto">Vá direto ao que você precisa</h3><ul class="pc-rumo"><li><a href="#primeiros-dias"><b>Acabou de acontecer</b>O que fazer nos primeiros dias</a></li><li><a href="#contar-crianca"><b>Preciso contar para uma criança</b>As palavras, por idade e pelo que aconteceu</a></li><li><a href="#normal"><b>Isso que eu sinto é normal?</b>Doze perguntas que dão vergonha</a></li><li><a href="#papelada"><b>Tem papel para resolver</b>Prazos no Brasil a partir da data</a></li><li><a href="#datas"><b>Vem aí uma data difícil</b>Um plano curto para atravessar o dia</a></li><li><a href="#ajudar"><b>Quero ajudar alguém</b>O que dizer, o que evitar e mensagens prontas</a></li><li><a href="#crise"><b>Não estou aguentando</b>Com quem falar agora</a></li></ul></div></section><!--/abre-->
+<section id="agora">
+<h2 id="s-por-onde-voce-quer-comecar">Por onde você quer começar</h2>
+<p>Não precisa ler este livro inteiro, nem em ordem. Toque no que mais parece com o seu momento.</p>
+<div class="uso" id="ago"><p class="pergunta" id="a-p">Qual é o seu momento?</p><div class="fichas larga" id="a-o" role="group" aria-labelledby="a-p"></div><div id="a-r" aria-live="polite"></div></div>
+</section>
+<section id="primeiros-dias">
+<h2 id="s-os-primeiros-dias">Os primeiros dias</h2>
+<p>Nos primeiros dias, muita gente funciona no automático: resolve papel, recebe visita, esquece de almoçar. Outras não conseguem levantar. As duas coisas acontecem, às vezes com a mesma pessoa no mesmo dia.</p>
+<h3 id="hoje">Só por hoje</h3>
+<p>Uma lista pequena de propósito. Ela recomeça vazia a cada dia, e fazer uma coisa só já conta.</p>
+<div class="uso" id="hoj"><p class="forte" id="h-r" aria-live="polite"></p><div id="h-l"></div><p class="aviso">Fica guardado só neste aparelho.</p></div>
+<h3 id="despedida">A despedida</h3>
+<p>Velório, enterro, cremação, oração, silêncio: o ritual ajuda a tornar real o que parece impossível, e junta quem gostava da pessoa. Não existe um formato certo.</p>
+<ul>
+<li><strong>Ver ou não ver o corpo é escolha sua.</strong> Se a morte mudou a aparência da pessoa, peça a alguém de confiança que entre antes e conte o que vai encontrar.</li>
+<li><strong>Divida as tarefas.</strong> Uma pessoa cuida dos papéis, outra avisa a família, outra fica com as crianças.</li>
+<li><strong>Não deu para ir, ou não houve despedida?</strong> Ela pode ser feita depois, no dia e no lugar que fizerem sentido.</li>
+<li><strong>Deixe decisão grande para depois.</strong> Vender a casa, mudar de cidade e dar as roupas podem esperar alguns meses, sempre que for possível.</li>
+</ul>
+<h3 id="contar">Como dar a notícia</h3>
+<ol>
+<li>Escolha um lugar calmo e diga logo que a notícia é ruim.</li>
+<li>Use a palavra morreu. “Foi embora” e “descansou” deixam dúvida. Para criança, veja <a href="#contar-crianca">como contar</a>.</li>
+<li>Pare e espere. A pessoa pode gritar, ficar muda ou perguntar a mesma coisa várias vezes.</li>
+<li>Não a deixe sozinha nem ao volante logo depois.</li>
+</ol>
+<div class="atencao"><p>Dor no peito, falta de ar forte ou desmaio pedem socorro na hora, mesmo que pareça “só nervoso”. No dia seguinte a uma perda importante, o risco de infarto sobe bastante, embora continue pequeno para a maioria. Ligue: <a class="tel" href="tel:192">192</a></p></div>
+</section>
+<section id="o-que-acontece">
+<h2 id="s-o-que-o-luto-faz-com-a-gente">O que o luto faz com a gente</h2>
+<p>Luto é a resposta a uma perda que importa. Não é doença, não é fraqueza e não tem prazo igual para todo mundo.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Onde aparece</th><th scope="col">O que é comum</th></tr></thead><tbody>
+<tr><td>No corpo</td><td>Cansaço, aperto no peito, nó na garganta, fome demais ou de menos, sono picado, dor de cabeça</td></tr>
+<tr><td>Na cabeça</td><td>Esquecer palavras e compromissos, reler a mesma linha, não acreditar, rever a cena</td></tr>
+<tr><td>Nos sentimentos</td><td>Tristeza, raiva, culpa, medo, alívio, vazio, e também riso</td></tr>
+<tr><td>Com os outros</td><td>Querer companhia e, dez minutos depois, querer que todos saiam</td></tr>
+</tbody></table></div>
+<h3 id="mesa">A mesma mesa, meses depois</h3>
+<p>Troque o momento. Repare no que mudou e no que ficou.</p>
+<figure class="cenario" id="sal3d">
+<div class="abas" role="group" aria-label="Momento"><button type="button" aria-pressed="true" data-m="cedo">Primeiras semanas</button><button type="button" aria-pressed="false" data-m="tarde">Meses depois</button></div>
+<div class="cena" style="aspect-ratio:1400/1120">
+<img data-m="cedo" class="on" src="fig/mesa-cedo.webp" width="1400" height="1120" loading="lazy" alt="Cozinha escura, cortina fechada. Uma pessoa sentada sozinha à mesa, com café intocado, papéis e flores secas. A cadeira da frente está vazia e um porta-retratos está virado para baixo.">
+<img data-m="tarde" src="fig/mesa-tarde.webp" width="1400" height="1120" loading="lazy" alt="A mesma cozinha clara, cortina aberta. A pessoa toma café com uma amiga, há flores novas e comida na mesa, e o retrato está de pé na prateleira. O casaco continua no gancho.">
+</div>
+<ol class="achados" data-m="cedo">
+<li data-p="pessoa"><strong>O corpo pesa.</strong> Sono ruim, fome que some, frio, cansaço sem motivo aparente.</li>
+<li data-p="cadeira"><strong>A cadeira vazia</strong> chama mais atenção que tudo. Sentar em outro lugar por um tempo é permitido.</li>
+<li data-p="mesa"><strong>Papéis, lenços, café frio.</strong> A cabeça perde o fio. Anote tudo e peça que outra pessoa leia junto.</li>
+<li data-p="janela"><strong>A cortina fechada.</strong> Abrir uma fresta pela manhã ajuda o sono da noite.</li>
+<li data-p="retrato"><strong>O retrato virado.</strong> Não conseguir olhar agora não é falta de amor.</li>
+<li data-p="casaco"><strong>O casaco no gancho.</strong> Ninguém precisa tirar nada do lugar esta semana.</li>
+</ol>
+<ol class="achados" data-m="tarde" hidden>
+<li data-p="pessoa"><strong>Ainda dói, e ela sorri.</strong> As duas coisas cabem na mesma tarde.</li>
+<li data-p="amigo"><strong>Alguém na cadeira.</strong> Não ocupa o lugar de quem morreu. Faz companhia.</li>
+<li data-p="mesa"><strong>Flor nova e pão na mesa.</strong> A rotina volta aos pedaços, e comer junto costuma ser um dos primeiros.</li>
+<li data-p="janela"><strong>A luz entra.</strong> Nem todo dia. Há manhãs em que a cortina fica fechada de novo.</li>
+<li data-p="retrato"><strong>O retrato de pé.</strong> A lembrança vira companhia aos poucos.</li>
+<li data-p="casaco"><strong>O casaco ficou.</strong> Seguir a vida não obriga a guardar tudo no armário.</li>
+</ol>
+<figcaption>É um exemplo, e não uma meta. Para muita gente leva mais tempo, e a ordem é outra.</figcaption>
+</figure>
+
+<h3 id="ondas">Vai e vem</h3>
+<p>Uma das explicações mais usadas hoje, o modelo do processo dual, diz que quem está de luto oscila entre dois lados. Passar um tempo em cada um faz parte.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Voltado para a perda</th><th scope="col">Voltado para a vida</th></tr></thead><tbody>
+<tr><td>Chorar, sentir saudade, ver fotos</td><td>Trabalhar, cozinhar, pagar conta</td></tr>
+<tr><td>Falar da pessoa e do que aconteceu</td><td>Aprender o que era ela que fazia</td></tr>
+<tr><td>Evitar sair</td><td>Rir, descansar, fazer algo novo</td></tr>
+</tbody></table></div>
+<p>Por isso um dia bom não é traição, e um dia ruim depois de um mês bom não é voltar à estaca zero. Uma música, um cheiro ou uma data pode trazer a onda de volta anos depois.</p>
+<h3 id="fases">E as cinco fases?</h3>
+<p>Negação, raiva, barganha, depressão e aceitação ficaram famosas a partir do trabalho de Elisabeth Kübler-Ross, em 1969, com pessoas que estavam morrendo. Depois foram aplicadas a quem fica.</p>
+<p>Você pode se reconhecer em algumas. O problema é usá-las como escada. As pesquisas não mostram que as pessoas passem por elas nessa ordem, e especialistas pedem que profissionais deixem de orientar o luto por elas. Não sentiu raiva? Não falta nada.</p>
+<h3 id="normal">Isso é normal?</h3>
+<p>Perguntas que muita gente tem vergonha de fazer. Toque para ler a resposta.</p>
+<div class="duv"><details><summary>Não chorei. Tem algo errado comigo?</summary><p>Não. Tem gente que chora muito, pouco ou em outra hora. Choro não mede amor.</p></details><details><summary>Senti alívio. Sou uma pessoa ruim?</summary><p>Não. Depois de doença longa, de medo ou de uma relação difícil, o alívio é comum. Ele convive com a saudade.</p></details><details><summary>Vi ou ouvi a pessoa por um instante.</summary><p>Acontece com muita gente: um vulto, a voz, o cheiro, a chave na porta. Costuma ser breve. Se dá medo, manda você fazer coisas ou vem junto de confusão, procure um médico.</p></details><details><summary>Estou com raiva de quem morreu.</summary><p>É comum, ainda mais quando a morte deixou dívida, segredo ou filhos pequenos. Dizer isso em voz alta ou numa carta ajuda.</p></details><details><summary>Não paro de pensar no que eu devia ter feito.</summary><p>A cabeça procura um jeito de desfazer o que não tem volta. Pergunte: eu sabia, naquele dia, o que sei hoje? Se a culpa não der trégua, leve-a a um psicólogo.</p></details><details><summary>Ri no velório.</summary><p>Riso e choro saem do mesmo aperto. Lembrar uma história engraçada também é homenagem.</p></details><details><summary>Esqueço tudo e me perco no caminho.</summary><p>Nas primeiras semanas a atenção falha mesmo. Anote, evite dirigir com sono e confira pagamentos com alguém. Se não melhorar em alguns meses, conte ao médico.</p></details><details><summary>Todo mundo seguiu a vida, e eu não.</summary><p>O apoio costuma sumir quando a ficha cai. Diga a uma pessoa: “ainda preciso de companhia”.</p></details><details><summary>Estou bem rápido demais.</summary><p>Em pesquisas que acompanharam pessoas de luto, entre um terço e dois terços se mantiveram razoavelmente estáveis. Não há sinal firme de que a dor volte depois como castigo.</p></details><details><summary>Perdi a fé, ou passei a ter.</summary><p>Perdas grandes mexem com o que se acredita. Não precisa decidir nada agora.</p></details><details><summary>Estou com vontade de namorar.</summary><p>Não há prazo respeitável. Conte aos filhos com calma, e não compare em voz alta.</p></details><details><summary>Queria morrer para ficar com ela.</summary><p>Sentir essa saudade é comum, e mesmo assim não guarde isso só para você. Se você pensa em tirar a própria vida, vá agora para <a href="#crise">a parte sobre crise</a>.</p></details></div>
+</section>
+<section id="perdas">
+<h2 id="s-cada-perda-e-de-um-jeito">Cada perda é de um jeito</h2>
+<p>Não existe tabela de quem sofre mais. Estas páginas falam do que costuma pesar em cada situação.</p>
+<h3 id="pais">Pai ou mãe</h3>
+<p>Mesmo na vida adulta, perder pai ou mãe muda o lugar que você ocupa na família. De repente não há para quem ligar contando uma bobagem. Se você cuidava da pessoa, sobra um horário vazio no dia, e o corpo cobra o cansaço que esperou.</p>
+<p>Relação difícil também deixa luto. Dá para sentir falta do que foi e do que nunca chegou a ser.</p>
+<h3 id="parceiro">Companheiro ou companheira</h3>
+<p>Vai junto a rotina: o lado da cama, a conta que só ele pagava, a receita que só ela fazia. Aprenda uma tarefa por vez e peça que alguém sente ao seu lado na primeira.</p>
+<p>Não há hora certa para tirar a aliança, dormir no meio da cama ou se interessar por alguém. Quem decide é você.</p>
+<h3 id="filho">Filho ou filha</h3>
+<p>Perde-se também o futuro que vinha junto. Pai e mãe costumam viver o luto em ritmos diferentes, e um pode achar que o outro não sente. Combinem um sinal para “hoje não consigo falar” e outro para “preciso de companhia”.</p>
+<p>Quantos filhos você tem? A pergunta vai aparecer. Responder contando com quem morreu, ou não entrar no assunto com um estranho: as duas respostas são suas.</p>
+<p>Grupos de pais que passaram por isso ajudam muita gente, porque lá ninguém precisa explicar.</p>
+<h3 id="bebe">Perda na gravidez e de recém-nascido</h3>
+<p>É luto, com qualquer tempo de gestação. Houve um nome pensado, um quarto, uma conta de semanas. Frases como “você é jovem, tenta de novo” machucam porque apagam esse bebê.</p>
+<p>No Brasil, a Lei 15.139, de 2025, manda os serviços de saúde oferecerem:</p>
+<ul>
+<li>acomodação separada das outras mães,</li>
+<li>acompanhante escolhido pela mãe no parto do bebê que nasce morto,</li>
+<li>tempo e lugar para a despedida, se a família quiser,</li>
+<li>declaração com data, local do parto e o nome escolhido, e as impressões do pé e da mão quando for possível,</li>
+<li>encaminhamento para apoio psicológico.</li>
+</ul>
+<p>O nome também pode constar no registro do natimorto. Se algo for negado, peça a ouvidoria do hospital.</p>
+<p>O leite pode descer mesmo assim, e isso dói de um jeito difícil de explicar. A maternidade orienta o que fazer; ligue para lá.</p>
+<h3 id="suicidio">Por suicídio</h3>
+<p>Quem fica costuma repassar cada conversa atrás de um aviso. Suicídio quase nunca tem uma causa só, e hoje você enxerga sinais com uma informação que não tinha antes. Você não causou essa morte.</p>
+<ul>
+<li><strong>Raiva, vergonha e alívio podem vir juntos.</strong> Nenhum deles mede o quanto você amava.</li>
+<li><strong>Você escolhe o que contar.</strong> “Ele morreu e ainda não consigo falar sobre isso” é resposta suficiente.</li>
+<li><strong>Para criança, a verdade em palavras simples.</strong> Ela costuma descobrir, e a confiança pesa mais.</li>
+<li><strong>Procure apoio cedo.</strong> O CVV mantém no Brasil grupos gratuitos para quem perdeu alguém assim, os GASS.</li>
+</ul>
+<p>Se você também anda pensando em morrer, isso precisa de cuidado hoje. Vá para <a href="#crise">a parte sobre crise</a>.</p>
+<h3 id="repentina">De repente, por acidente ou violência</h3>
+<p>Não houve tempo de se preparar, e a cena pode voltar sem convite. Evite fotos e vídeos do que aconteceu, e peça à família que não repasse. Polícia, perícia e processo mantêm a ferida aberta: leve alguém junto e anote o que disserem.</p>
+<p>Depois de mortes violentas ou por acidente, o luto que não alivia é bem mais comum. Pedir ajuda cedo não é exagero.</p>
+<h3 id="antes">Quando a pessoa ainda está viva</h3>
+<p>Em doença grave ou demência, o luto começa antes. Você perde conversas, planos e às vezes o reconhecimento, com a pessoa ali na frente.</p>
+<p>Se ainda der tempo, quatro frases ajudam: obrigado, me desculpe, eu te desculpo, eu te amo. Pergunte também o que a pessoa quer para o fim. Veja <a href="../alzheimer/">Alzheimer</a> e <a href="../cancer/">câncer</a> para o cuidado do dia a dia.</p>
+<h3 id="desaparecido">Sem notícia</h3>
+<p>Quando alguém desaparece, não há enterro nem certeza, e esperança e luto se misturam. Ninguém pode exigir que você “vire a página”. Guardar um lugar para a pessoa e seguir vivendo cabem no mesmo dia.</p>
+<h3 id="animal">Animal de estimação</h3>
+<p>Era quem recebia você na porta. Fique à vontade para chorar por um cachorro ou gato, e para não explicar. Se você precisou decidir pela eutanásia, a culpa é comum mesmo quando a escolha poupou sofrimento.</p>
+<p>Adote outro quando quiser outro, e não para tapar o buraco. Os animais que ficaram também podem comer menos e procurar; mantenha os horários deles.</p>
+<h3 id="outras">Separação, trabalho, saúde, país</h3>
+<p>Nem toda perda tem velório. O fim de um casamento, uma demissão, um diagnóstico, um corpo que mudou, a cidade que ficou longe: tudo isso pode doer como luto, e quase ninguém leva flores.</p>
+<ol>
+<li>Dê nome ao que se perdeu. Não foi só o emprego: foi a turma, o horário, o que você respondia quando perguntavam o que faz.</li>
+<li>Faça uma despedida pequena. Devolver a chave, escrever uma carta, jantar com os colegas.</li>
+<li>Separe o urgente do triste. Dinheiro, moradia e tratamento têm prazo; a tristeza não tem.</li>
+<li>Conte a alguém que é luto. As pessoas ajudam melhor quando sabem o tamanho.</li>
+</ol>
+</section>
+<section id="contar-crianca">
+<h2 id="s-como-contar-para-uma-crianca">Como contar para uma criança</h2>
+<p>Não existe jeito de contar sem doer. Existe um jeito de a criança não ficar sozinha com o que imaginou, e ela percebe muito antes de alguém falar.</p>
+<h3 id="passos-crianca">Passo a passo</h3>
+<ol>
+<li><strong>Conte logo,</strong> antes que ela ouça de outra pessoa ou leia no celular. Se for esperar, que seja por horas, e não por dias.</li>
+<li><strong>Quem conta é alguém em quem ela confia,</strong> de preferência quem vai continuar por perto. Não deu para você? Peça a outra pessoa próxima, e fique ao lado.</li>
+<li><strong>Escolha um lugar quieto,</strong> sem televisão, na altura dos olhos dela. O bichinho ou o cobertor preferido pode ir junto.</li>
+<li><strong>Pergunte o que ela já sabe.</strong> “O que você percebeu que está acontecendo?”</li>
+<li><strong>Avise e diga.</strong> “Tenho uma notícia muito triste. A vovó morreu.” Use a palavra morreu.</li>
+<li><strong>Pare.</strong> Espere a reação, mesmo que ela saia para brincar. Sair correndo também é reação.</li>
+<li><strong>Conte o que vem agora:</strong> quem busca na escola, onde ela dorme hoje, o que continua igual.</li>
+<li><strong>Volte ao assunto amanhã.</strong> Ela vai perguntar de novo. Repetir é o jeito de entender.</li>
+</ol>
+<h3 id="palavras-crianca">As palavras, para a idade e o que aconteceu</h3>
+<p>Escolha abaixo e leia em voz alta antes. Mude o que não soar como você.</p>
+<div class="uso" id="kid"><label>Quem morreu, como a criança chama<input type="text" id="k-n" autocomplete="off" maxlength="40"></label><p class="pergunta" id="k-pi">Idade da criança</p><div class="fichas" id="k-i" role="group" aria-labelledby="k-pi"></div><p class="pergunta" id="k-pq">O que aconteceu</p><div class="fichas" id="k-q" role="group" aria-labelledby="k-pq"></div><div id="k-r"></div><div class="bts"><button type="button" id="k-cop">Copiar</button><button type="button" class="sec" id="k-imp">Imprimir</button></div><p class="aviso" id="k-a" aria-live="polite"></p></div>
+<h3 id="falar-crianca">Palavras que ajudam e palavras que confundem</h3>
+<ul>
+<li><strong>Diga “morreu”.</strong> “Está dormindo” pode dar medo de dormir; “viajou” faz esperar a volta.</li>
+<li><strong>“Não sei” é boa resposta.</strong> Vocês podem descobrir juntos.</li>
+<li><strong>Chore na frente dela, se vier.</strong> Explique: “estou triste porque sinto saudade, e vou continuar cuidando de você”.</li>
+<li><strong>Fé da família pode entrar,</strong> junto com o fato: o corpo parou e não sente mais dor.</li>
+<li><strong>Não peça segredo nem força.</strong> “Não chora, senão a mamãe fica triste” ensina a esconder.</li>
+</ul>
+<h3 id="perguntas-crianca">Perguntas que elas fazem</h3>
+<p>Responda só o que ela perguntou, com uma ou duas frases. Se vier mais pergunta, você continua.</p>
+<div class="duv"><details><summary>Ela vai voltar?</summary><p>“Não. Quem morre não volta, nem no aniversário nem no Natal. Eu também queria que voltasse.”</p></details><details><summary>Foi culpa minha?</summary><p>“Não. Nada que a gente pensa, fala ou faz quando está com raiva causa a morte de alguém.” Diga isso mesmo que ela não pergunte.</p></details><details><summary>Você também vai morrer?</summary><p>“Um dia, todo mundo morre. Eu me cuido e espero viver muito tempo. Se um dia eu não puder cuidar de você, a tia cuida.” Não prometa que nunca vai morrer.</p></details><details><summary>Para onde ela foi?</summary><p>“O corpo está no cemitério.” Depois, o que a sua família acredita: “nós acreditamos que…”. E pode dizer: “ninguém sabe com certeza”.</p></details><details><summary>Ela sente frio ou fome lá?</summary><p>“Não. O corpo parou, e não sente mais nada: nem frio, nem fome, nem dor.”</p></details><details><summary>O que é enterrar? E cremar?</summary><p>“Enterrar é pôr o corpo num lugar especial na terra. Cremar é transformar o corpo em cinzas, com muito calor. Quem morreu não sente.”</p></details><details><summary>Por que você está chorando?</summary><p>“Porque estou com saudade. Chorar ajuda, e daqui a pouco passa. Não é por sua causa.”</p></details><details><summary>Por que isso aconteceu com a gente?</summary><p>“Eu também me pergunto isso. Não é castigo por nada. Não sei a resposta, mas estou aqui com você.”</p></details></div>
+<h3 id="depois-de-contar">Depois de contar</h3>
+<ul>
+<li>Mantenha horário de comer, dormir e ir à escola.</li>
+<li>Deixe papel, lápis e brinquedo à mão. Muita criança conta no desenho o que não diz.</li>
+<li>Brincar de enterro ou de hospital é um jeito de entender, e não falta de respeito.</li>
+<li>Não conseguiu se segurar, ou disse “virou estrelinha”? Dá para voltar: “Eu te falei de um jeito que confunde. Quero explicar melhor.”</li>
+</ul>
+</section>
+<section id="criancas">
+<h2 id="s-a-crianca-nas-semanas-seguintes">A criança nas semanas seguintes</h2>
+<p>Criança sofre em doses: chora, pede um lanche, brinca, e volta ao assunto na hora de dormir. Isso não quer dizer que ela não entendeu ou não ligou.</p>
+<div class="rolar"><table><thead><tr><th scope="col">Idade</th><th scope="col">Como costuma entender</th><th scope="col">O que ajuda</th></tr></thead><tbody>
+<tr><td>Até 2 anos</td><td>Sente a falta e a tristeza da casa</td><td>Colo, rotina igual, as mesmas pessoas</td></tr>
+<tr><td>3 a 5 anos</td><td>Acha que a pessoa pode voltar, ou que um pensamento dela causou a morte</td><td>“O corpo parou de funcionar e não volta. Não foi nada que você fez, disse ou pensou.”</td></tr>
+<tr><td>6 a 9 anos</td><td>Já entende que é para sempre; quer detalhes e teme perder mais alguém</td><td>Responder o que perguntar e dizer quem cuida dela</td></tr>
+<tr><td>10 anos ou mais</td><td>Pensa em justiça, causa e futuro; pode esconder para não pesar</td><td>Conversa sem plateia, amigos por perto, sem virar “o homem da casa”</td></tr>
+</tbody></table></div>
+<p>As idades são uma média. Quem já viveu uma perda pode entender antes.</p>
+<h3 id="velorio-crianca">Levar ao velório?</h3>
+<p>Pode ir, se ela quiser. Antes, conte o que vai ver: um caixão, gente chorando, flores. Escolha um adulto só para ela, que possa sair a qualquer momento. Não force, e não prometa levar depois se não for cumprir. Quem não foi pode visitar o lugar mais tarde.</p>
+<h3 id="escola-crianca">Na escola</h3>
+<p>Avise a professora, combine quem a criança pode procurar e mantenha a escola assim que ela conseguir. Nota que cai, xixi na cama e birra são comuns por um tempo.</p>
+<div class="atencao"><p>Procure pediatra ou psicólogo se ela se isolar por semanas, se culpar sem parar, não voltar a brincar ou disser que quer morrer para encontrar a pessoa. Nesse último caso, pergunte com calma o que ela quer dizer, não a deixe sozinha e busque ajuda no mesmo dia.</p></div>
+</section>
+<section id="papelada">
+<h2 id="s-papeis-e-prazos-no-brasil">Papéis e prazos no Brasil</h2>
+<p>Peça a alguém de fora do furacão que cuide disto com você. Quase tudo pode esperar alguns dias. Poucas coisas têm prazo de verdade, e a conta abaixo mostra quais.</p>
+<h3 id="em-casa">Se a morte foi em casa</h3>
+<ul>
+<li><strong>Morte esperada, por doença:</strong> chame o médico ou a equipe que acompanhava. É quem costuma assinar a declaração de óbito.</li>
+<li><strong>Sem médico, ou sem causa conhecida:</strong> ligue 192 ou pergunte na unidade de saúde. O corpo pode ir para o Serviço de Verificação de Óbitos, onde existe.</li>
+<li><strong>Acidente, violência ou dúvida:</strong> ligue 190 e não mexa em nada. O corpo vai para o IML.</li>
+</ul>
+<h3 id="prazos">Calcular os prazos</h3>
+<div class="uso" id="pra"><label>Data da morte<input type="date" id="p-d"></label><ol class="prazos" id="p-l"></ol><p class="aviso" id="p-a" aria-live="polite"></p><div class="bts" id="p-b" hidden><button type="button" id="p-imp">Imprimir</button><button type="button" class="sec" id="p-cop">Copiar</button><button type="button" class="link" id="p-x">Limpar</button></div></div>
+<h3 id="lista-papeis">O que resolver, sem pressa</h3>
+<div class="uso" id="pap"><p class="forte" id="w-r" aria-live="polite"></p><div class="lista" id="w-l"></div><div class="bts"><button type="button" id="w-imp">Imprimir o que falta</button><button type="button" class="sec" id="w-cop">Copiar</button></div><p class="aviso" id="w-a" aria-live="polite"></p><button type="button" class="link" id="w-apaga">Desmarcar tudo</button></div>
+<h3 id="trabalho">Falta no trabalho</h3>
+<p>Pela CLT são até 2 dias seguidos, pagos, na morte de cônjuge, pais, avós, filhos, netos, irmãos ou de quem dependia de você na carteira. Professores têm 9 dias por cônjuge, pai, mãe ou filho. Servidor federal tem 8. Há projetos para aumentar, e até o fim de 2026 nenhum tinha virado lei.</p>
+<p>Convenção coletiva e empresa podem dar mais: pergunte. Se você não tem condição de trabalhar depois disso, procure um médico.</p>
+<div class="atencao"><p>Golpistas leem aviso de falecimento. Desconfie de quem liga oferecendo liberar pensão, seguro ou herança em troca de taxa ou Pix. Desligue e procure o canal oficial você mesmo.</p></div>
+<p>Este capítulo é informação geral, e não consulta jurídica. Quem não pode pagar advogado tem a Defensoria Pública.</p>
+</section>
+<section id="datas">
+<h2 id="s-datas-dificeis">Datas difíceis</h2>
+<p>Aniversário, Natal, Dia das Mães, o dia da morte. A véspera costuma ser pior do que o dia, e ter um plano, mesmo que mude, tira um pouco do peso.</p>
+<div class="uso" id="dat"><div class="duplo"><label>Que dia é<input type="text" data-k="0" autocomplete="off"></label><label>Quando<input type="date" data-k="1"></label></div><p class="forte" id="d-f" aria-live="polite"></p><label>O que quero fazer, mesmo que seja pouco<textarea rows="2" data-k="2"></textarea></label><label>O que não vou fazer este ano<textarea rows="2" data-k="3"></textarea></label><label>Com quem quero estar, ou para quem vou ligar<textarea rows="2" data-k="4"></textarea></label><label>Se ficar pesado, saio assim<small>Ex.: vou no meu carro; aviso antes que talvez fique só meia hora</small><textarea rows="2" data-k="5"></textarea></label><div class="bts"><button type="button" id="d-imp">Imprimir</button><button type="button" class="sec" id="d-cop">Copiar</button></div><p class="aviso" id="d-a" aria-live="polite"></p><button type="button" class="link" id="d-x">Apagar</button></div>
+<p>Algumas ideias: fazer a comida preferida da pessoa, deixar uma cadeira ou uma vela, viajar e não comemorar, ou participar só da sobremesa. Mudar a tradição este ano não acaba com ela.</p>
+</section>
+<section id="lembrar">
+<h2 id="s-guardar-quem-se-foi">Guardar quem se foi</h2>
+<p>Seguir em frente não exige esquecer. Muita gente mantém um laço: conversa em pensamento, cozinha a receita, usa o relógio. Se isso conforta, não há nada de errado.</p>
+<h3 id="caixa">Uma caixa de lembranças</h3>
+<p>Abra a caixa do desenho e veja o que cabe nela. Dá para montar com criança também.</p>
+<figure class="cenario" id="cai3d">
+<div class="abas" role="group" aria-label="Caixa"><button type="button" aria-pressed="false" data-m="fechada">Fechada</button><button type="button" aria-pressed="true" data-m="aberta">Aberta</button></div>
+<div class="cena" style="aspect-ratio:1400/1036">
+<img data-m="fechada" src="fig/caixa-fechada.webp" width="1400" height="1036" loading="lazy" alt="Caixa azul fechada com fita, ao lado de uma planta e de uma vela acesa.">
+<img data-m="aberta" class="on" src="fig/caixa-aberta.webp" width="1400" height="1036" loading="lazy" alt="Caixa azul aberta com dois retratos e um cachecol vermelho. Em volta, um relógio, cartas, uma concha e uma receita escrita à mão.">
+</div>
+<ol class="achados" data-m="fechada" hidden>
+<li data-p="laco"><strong>Pode ficar fechada.</strong> A caixa dá um lugar à saudade. Você abre quando quiser, e fecha também.</li>
+<li data-p="lugar"><strong>Num canto à mão.</strong> Não precisa ser altar nem ficar escondida.</li>
+</ol>
+<ol class="achados" data-m="aberta">
+<li data-p="foto"><strong>Fotos com nome e data</strong> escritos atrás. Daqui a vinte anos alguém vai agradecer.</li>
+<li data-p="roupa"><strong>Uma peça de roupa</strong> num saco bem fechado, que segura o cheiro por mais tempo.</li>
+<li data-p="relogio"><strong>Algo que usava todo dia:</strong> relógio, óculos, chaveiro.</li>
+<li data-p="cartas"><strong>Cartas e bilhetes,</strong> até a lista de mercado. A letra é dela.</li>
+<li data-p="concha"><strong>Um lugar</strong> em forma de concha, pedra ou ingresso.</li>
+<li data-p="receita"><strong>A receita de família,</strong> copiada também em outro papel, para cozinhar sem medo de manchar.</li>
+</ol>
+<figcaption>Criança pode ter a própria caixa e escolher o que entra, mesmo que pareça bobagem.</figcaption>
+</figure>
+
+<h3 id="objetos">As roupas e as coisas</h3>
+<p>Comece por uma gaveta, com companhia e hora para parar. Faça três montes: fica, vai, não sei. O “não sei” vai para uma caixa fechada com a data de hoje, para decidir daqui a seis meses.</p>
+<p>Antes de encerrar o celular e as redes, salve fotos, vídeos e áudios em outro lugar. A voz é o que mais gente diz ter perdido sem querer.</p>
+<h3 id="carta">Uma carta que não precisa ser enviada</h3>
+<p>Escreva para quem morreu, ou para o que acabou. Ninguém corrige e ninguém lê: o texto fica só neste aparelho, até você apagar.</p>
+<div class="uso" id="car"><p class="pergunta" id="c-p">Se não souber começar, toque em uma</p><div class="fichas" id="c-o" role="group" aria-labelledby="c-p"></div><label>A carta<textarea rows="11" id="c-t"></textarea></label><p class="aviso" id="c-a" aria-live="polite"></p><div class="bts"><button type="button" id="c-imp">Imprimir</button><button type="button" class="sec" id="c-cop">Copiar</button></div><button type="button" class="link" id="c-x">Apagar a carta</button></div>
+<p>Se escrever trouxer vontade de morrer, pare por aqui e vá para <a href="#crise">a parte sobre crise</a>.</p>
+</section>
+<section id="ajudar">
+<h2 id="s-como-ajudar-quem-esta-de-luto">Como ajudar quem está de luto</h2>
+<p>Você não vai consertar, e não precisa. O que as pessoas mais lembram é de quem apareceu, e de quem sumiu.</p>
+<figure class="cenario" id="ban3d">
+<div class="abas" role="group" aria-label="Jeito de chegar"><button type="button" aria-pressed="false" data-m="atrapalha">Com pressa de resolver</button><button type="button" aria-pressed="true" data-m="apoia">Ficando junto</button></div>
+<div class="cena" style="aspect-ratio:1400/1036">
+<img data-m="atrapalha" src="fig/banco-pressa.webp" width="1400" height="1036" loading="lazy" alt="Uma pessoa triste sentada no banco de uma praça. Outra, de pé, fala e gesticula diante dela.">
+<img data-m="apoia" class="on" src="fig/banco-junto.webp" width="1400" height="1036" loading="lazy" alt="As duas sentadas lado a lado no banco, com uma manta sobre as pernas, uma garrafa térmica e uma marmita.">
+</div>
+<ol class="achados" data-m="atrapalha" hidden>
+<li data-p="pe"><strong>De pé, na frente.</strong> Parece visita com hora para acabar.</li>
+<li data-p="fala"><strong>Muita frase pronta.</strong> Elas aliviam quem fala, não quem ouve.</li>
+<li data-p="pressa"><strong>Solução para tudo.</strong> “Você devia viajar” vira mais uma tarefa.</li>
+<li data-p="so"><strong>E a pessoa fica mais só.</strong> Ainda precisa consolar quem veio consolar.</li>
+</ol>
+<ol class="achados" data-m="apoia">
+<li data-p="lado"><strong>Ao lado, na mesma altura.</strong> Não é preciso olhar nos olhos o tempo todo.</li>
+<li data-p="quieto"><strong>Silêncio vale.</strong> Se ela quiser contar a mesma história de novo, escute de novo.</li>
+<li data-p="manta"><strong>Cuide do corpo:</strong> frio, fome e sede passam despercebidos.</li>
+<li data-p="garrafa"><strong>Traga pronto.</strong> Chá feito é melhor que “quer que eu faça um chá?”.</li>
+<li data-p="comida"><strong>Comida em pote que não volta,</strong> com etiqueta do que é e de quando foi feita.</li>
+</ol>
+<figcaption>Se você já usou uma frase pronta, tudo bem. Volte e fique um pouco.</figcaption>
+</figure>
+
+<ol>
+<li><strong>Apareça e diga pouco.</strong> “Sinto muito. Gostava muito dela.” já basta.</li>
+<li><strong>Ofereça algo com dia e hora.</strong> “Busco as crianças na quinta” funciona melhor do que “me avisa se precisar”.</li>
+<li><strong>Diga o nome de quem morreu</strong> e conte uma história que a família não conhece.</li>
+<li><strong>Volte no segundo mês.</strong> É quando o telefone para de tocar. Anote as datas difíceis no seu calendário.</li>
+<li><strong>Não cobre resposta.</strong> “Não precisa responder” alivia.</li>
+</ol>
+<h3 id="dizer">Troque uma frase pela outra</h3>
+<div class="rolar"><table><thead><tr><th scope="col">Em vez de</th><th scope="col">Tente</th><th scope="col">Porque</th></tr></thead><tbody>
+<tr><td>“Ela está num lugar melhor”</td><td>“Sinto muito. Ela vai fazer falta.”</td><td>Nem todos creem, e quem crê também queria a pessoa aqui</td></tr>
+<tr><td>“Seja forte”</td><td>“Pode chorar, eu fico aqui”</td><td>A pessoa já está fazendo força</td></tr>
+<tr><td>“Sei como você se sente”</td><td>“Não imagino como é. Quer me contar?”</td><td>Cada perda é uma</td></tr>
+<tr><td>“Pelo menos ele viveu bastante”</td><td>“Quantas histórias vocês tiveram”</td><td>“Pelo menos” diminui a dor</td></tr>
+<tr><td>“Já faz tempo, né?”</td><td>“Hoje pensei nele”</td><td>Não há prazo</td></tr>
+<tr><td>“Foi de quê?”</td><td>“Se um dia quiser falar, eu escuto”</td><td>Quem decide contar é a família</td></tr>
+</tbody></table></div>
+<h3 id="mensagem">Uma mensagem para mandar</h3>
+<p>Escolha a situação, copie e troque o nome. Mude o que não parecer seu.</p>
+<div class="uso" id="men"><p class="pergunta" id="m-p">Situação</p><div class="fichas" id="m-o" role="group" aria-labelledby="m-p"></div><div id="m-r"></div><p class="aviso" id="m-a" aria-live="polite"></p></div>
+<h3 id="no-trabalho">Um colega que voltou</h3>
+<p>Cumprimente no primeiro dia, sem fingir que nada houve. Pergunte o que ele prefere: falar disso ou falar de trabalho. Divida as entregas por algumas semanas, porque a concentração demora mais que a licença.</p>
+</section>
+<section id="ajuda">
+<h2 id="s-quando-pedir-ajuda">Quando pedir ajuda</h2>
+<p>Não é preciso estar no fundo do poço. Conversar com psicólogo, grupo ou médico pode ajudar em qualquer momento.</p>
+<p>A maioria das pessoas se adapta com o tempo e com quem está por perto. Cerca de uma em cada dez, entre adultos, fica com uma dor intensa que não cede. Depois de mortes violentas ou por acidente, chega perto da metade nos estudos. Isso tem nome, transtorno do luto prolongado, e tem tratamento.</p>
+<h3 id="sinais">Sinais para marcar uma consulta</h3>
+<ul>
+<li>A saudade ou a pessoa ocupa quase todo o dia, quase todos os dias, e já passou de meio ano sem aliviar.</li>
+<li>Você não consegue cuidar de si, da casa, dos filhos ou do trabalho.</li>
+<li>Parece que uma parte sua morreu, ou que a vida perdeu todo o sentido.</li>
+<li>Você evita tudo que lembra a pessoa, ou não consegue se afastar de nada que lembra.</li>
+<li>Está bebendo ou usando remédio para conseguir passar o dia.</li>
+<li>A cena da morte volta como se estivesse acontecendo de novo.</li>
+</ul>
+<p>Os critérios médicos contam pelo menos seis meses em uma classificação e um ano em outra, para adultos. Você não precisa esperar esse prazo. Só um profissional pode dizer se é luto prolongado, <a href="../depressao/">depressão</a> ou as duas coisas.</p>
+<h3 id="onde">Onde procurar</h3>
+<ul>
+<li><strong>No SUS,</strong> comece pela unidade básica de saúde. Ela encaminha para psicólogo ou para o CAPS.</li>
+<li><strong>Clínicas-escola</strong> de faculdades de psicologia atendem de graça ou por pouco.</li>
+<li><strong>Grupos de apoio</strong> existem em hospitais, igrejas, cemitérios e ONGs. Pergunte se há um para o seu tipo de perda.</li>
+<li><strong>Jovens de 13 a 24 anos</strong> podem conversar por escrito no <a href="https://www.podefalar.org.br/">Pode Falar</a>, do Unicef.</li>
+</ul>
+<p>Para dormir, acalmar o corpo e lidar com medo, veja <a href="../sono/">sono</a>, <a href="../calma/">calma</a> e <a href="../ansiedade/">ansiedade</a>.</p>
+<h3 id="crise">Se você está pensando em morrer</h3>
+<p>Muita gente de luto pensa “queria estar com ela” ou “não queria acordar amanhã”. Mesmo sem um plano, vale contar isso a alguém hoje.</p>
+<p>Se você está pensando em tirar a própria vida, não fique só com isso. Essa vontade pode passar, e você merece companhia até lá.</p>
+<div class="crise" id="cri"><div class="uso"><label>Onde você está<select id="n-p"></select></label><p class="liga"><a class="botao" id="n-l" href="tel:188">Conversar com o CVV: 188</a> <a class="botao sec" id="n-e" href="tel:192">Risco de vida: 192</a></p><p class="aviso" id="n-o"></p></div><ol class="acao"><li><strong>Conte a alguém agora.</strong> Ligue, ou mande uma mensagem. Se faltar palavra, copie esta:<span class="pronta" id="n-t">Não estou bem e estou pensando em morrer. Você pode vir ficar comigo ou me ligar agora?</span><button type="button" class="copia" id="n-c">Copiar a mensagem</button><span class="aviso" id="n-a" aria-live="polite"></span></li><li><strong>Não fique só.</strong> Vá para perto de alguém, ou peça que fiquem ao telefone até chegarem.</li><li><strong>Ponha distância.</strong> Peça a essa pessoa que guarde longe de você qualquer coisa que poderia usar para se machucar.</li><li><strong>Se você já se machucou ou sente que vai fazer isso,</strong> ligue para a emergência ou vá ao pronto-socorro: <a class="tel" href="tel:192">192</a>}</li></ol></div><h4>É outra pessoa?</h4><p>Pergunte direto, com calma: “você está pensando em se matar?”. Perguntar não coloca a ideia na cabeça de ninguém. Escute sem discutir, fique junto, ajude a pôr distância do que poderia ser usado e ligue com ela para um dos números acima. Se houver perigo agora, não saia de perto e chame a emergência.</p>
+</section>
+<!--treino--><section id="fixar"><div class="pc"><h2 id="veja-o-que-ficou">Veja o que ficou</h2><p>6 perguntas rápidas. Lembrar com esforço fixa mais do que reler. Se errar, a resposta explica e leva ao capítulo.</p><div class="pc-quiz"></div><script type="application/json" class="pc-dados">[{"p":"Uma criança de 4 anos pergunta quando a avó volta. O que dizer?","o":["“Ela morreu. O corpo parou e não volta mais.”","“Ela foi fazer uma viagem bem longa.”","“Ela está dormindo e virou estrelinha.”"],"r":"Viagem e sono confundem: a criança espera a volta ou passa a ter medo de dormir.","i":"#falar-crianca"},{"p":"O que as pesquisas dizem sobre as cinco fases?","o":["Não há prova de que todos passem por elas em ordem","Quem pula uma fase adoece depois","Elas duram um ano para a maioria"],"r":"As pessoas reagem de formas muito diferentes, e especialistas pedem para não usar as fases como guia.","i":"#fases"},{"p":"Qual oferta costuma ajudar mais?","o":["“Busco as crianças na quinta às cinco”","“Me avisa se precisar de qualquer coisa”","“Você precisa se distrair, vamos viajar”"],"r":"Pedir ajuda dá trabalho. Uma oferta pronta só precisa de um sim.","i":"#ajudar"},{"p":"Você riu em uma festa dois meses depois da perda. O que isso quer dizer?","o":["Que o vai e vem do luto está acontecendo","Que você não gostava tanto assim","Que o luto acabou de vez"],"r":"Alternar entre a dor e a vida faz parte, e a onda pode voltar.","i":"#ondas"},{"p":"No Brasil, até quando pedir a pensão para receber desde o dia da morte?","o":["Em até 90 dias, na regra geral","Em até 30 dias, sem exceção","Em qualquer data, sem diferença"],"r":"Depois de 90 dias ainda dá para pedir, mas o pagamento conta do pedido. Filho menor de 16 tem 180 dias.","i":"#prazos"},{"p":"Uma amiga de luto diz que queria morrer. O que fazer?","o":["Perguntar direto se ela pensa em se matar e ficar com ela","Mudar de assunto para não dar a ideia","Lembrar que outras pessoas sofrem mais"],"r":"Perguntar não põe a ideia na cabeça. Fique junto e ligue com ela para uma linha de apoio.","i":"#crise"}]</script></div></section><!--/treino-->
+<section id="fontes">
+<h2 id="s-de-onde-vem">De onde vem</h2>
+<ul class="lista-fontes"><li>CVV. <a href="https://cvv.org.br/">Apoio emocional, 24 horas, por telefone, chat e e-mail</a>.</li><li>Ministério da Saúde. <a href="https://dms.ufpel.edu.br/static/bib/apoio/declaracao_obito_orientacoes_preenchimento.pdf">Declaração de óbito: orientações de preenchimento</a>.</li><li>Telessaúde, UFRGS. <a href="https://www.ufrgs.br/telessauders/?p=25816">Óbito no domicílio: quem preenche a declaração</a>.</li><li>Tribunal de Justiça do Maranhão. <a href="https://www.tjma.jus.br/plantao-obitos/portal">Registro de óbito: prazo e documentos</a>.</li><li>INSS. <a href="https://www.gov.br/inss/pt-br/centrais-de-conteudo/publicacoes/outras/passo-a-passo_pensao-por-morte-urbana_v4.pdf">Pensão por morte: passo a passo</a>.</li><li>Presidência da República. <a href="https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15139.htm">Lei 15.139, de 2025, sobre luto materno e parental</a>.</li><li>Sociedade Brasileira de Pediatria. <a href="https://www.sbp.com.br/pediatria-para-familias/comportamento/luto-infantil/">Luto infantil</a>.</li><li>Sociedade Brasileira de Pediatria. <a href="https://www.sbp.com.br/pediatria-para-familias/comportamento/comunicacao-de-noticias-dificeis-com-criancas-como-lidar/">Notícias difíceis para crianças</a>.</li><li>Instituto de Psicologia da USP. <a href="https://sites.usp.br/psicousp/falando-de-morte-com-criancas/">Falando de morte com crianças</a>.</li><li>Winston’s Wish. <a href="https://winstonswish.org/telling-a-child-someone-has-died">Telling a child someone has died</a>.</li><li>Winston’s Wish. <a href="https://winstonswish.org/explain-suicide-to-children/">How to explain suicide to children and young people</a>.</li><li>Marie Curie. <a href="https://www.mariecurie.org.uk/information/grief/talking-to-children-about-death">How to tell a child or young person someone has died</a>.</li><li>Stroebe, Schut, Boerner, 2017. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5375020">Cautioning health-care professionals: bereaved persons are misguided through the stages of grief</a>.</li><li>Stroebe, Schut, 2010. <a href="https://research-portal.uu.nl/ws/files/67873067/DPMtenyearslater.pdf">The dual process model of coping with bereavement: a decade on</a>.</li><li>Hall, Australian Psychological Society, 2011. <a href="https://www.psychology.org.au/publications/inpsych/2011/december/hall">Beyond Kübler-Ross</a>.</li><li>Lundorff et al., 2017. <a href="https://pubmed.ncbi.nlm.nih.gov/28167398/">Prevalence of prolonged grief disorder in adult bereavement</a>.</li><li>Djelantik et al., 2020. <a href="https://pubmed.ncbi.nlm.nih.gov/32090736/">Prolonged grief disorder following unnatural losses</a>.</li><li>J Consult Clin Psychol, 2024. <a href="https://pubmed.ncbi.nlm.nih.gov/38573714/">Grief-focused cognitive behavioral therapies</a>.</li><li>Mostofsky et al., 2012 (CBS News). <a href="https://www.cbsnews.com/news/heart-attack-21-times-more-likely-after-death-of-loved-one">Heart attack risk after the death of a loved one</a>.</li><li>Cruse Bereavement Support. <a href="https://www.cruse.org.uk/understanding-grief/how-to-help-someone-with-grief/what-to-say-when-someone-is-grieving/">What to say when someone is grieving</a>.</li><li>Mind. <a href="https://www.mind.org.uk/information-support/guides-to-support-and-services/bereavement/for-friends-and-family/">Bereavement: for friends and family</a>.</li><li>Psychology Today. <a href="https://www.psychologytoday.com/gb/basics/suicide/suicide-prevention-hotlines-resources-worldwide">Suicide prevention resources worldwide</a>.</li></ul>
+<p>Consultadas entre dezembro de 2026 e janeiro de 2027. Os desenhos são cenas imaginadas, feitas em 3D para este livro. Leis e telefones mudam: confira antes de contar com eles. Este livro não substitui o cuidado de um profissional.</p>
+</section>
+</main>
+<script>
+(function(){
+  var T={"copiou":"Copiado.","ncopiou":"Não deu para copiar.","ca":"Apagar o que está guardado aqui? Não dá para desfazer.","cop":"Copiar","ag":[["Acabou de acontecer","Respire. Quase nada precisa ser resolvido nesta hora. Chame alguém para ficar com você, beba água e deixe outra pessoa atender o telefone.",[["Morreu em casa: quem chamar","em-casa"],["Como contar aos outros","contar"],["Como contar para uma criança","contar-crianca"],["Despedida","despedida"]]],["O enterro já passou","É comum a casa ficar em silêncio justamente quando a ficha cai. Cuide do básico e divida os papéis com alguém.",[["Só por hoje","hoje"],["Prazos dos papéis","prazos"],["Isso é normal?","normal"]]],["Já faz meses","Ondas ainda são esperadas, e o apoio em volta costuma ter diminuído. Conte a alguém que ainda dói. Se nada alivia, há tratamento.",[["Vai e vem","ondas"],["Datas difíceis","datas"],["Sinais para pedir ajuda","sinais"]]],["Já faz anos","Uma música ou uma data pode trazer tudo de volta, e isso não quer dizer que você não superou. Quer dizer que importou.",[["Guardar quem se foi","lembrar"],["Uma carta","carta"],["Sinais para pedir ajuda","sinais"]]],["Ainda não aconteceu","Despedir-se antes também é luto. Fique perto do jeito que der, e descanse quando alguém puder trocar com você.",[["Quando a pessoa ainda está viva","antes"],["Como contar para uma criança","contar-crianca"]]],["Perdi outra coisa","Casamento, emprego, saúde, um animal, um país: também é luto, mesmo que ninguém chame assim.",[["Separação, trabalho, saúde","outras"],["Animal de estimação","animal"],["Perda na gravidez","bebe"]]],["Preciso contar para uma criança","Conte logo, com palavras simples e a palavra morreu. Não precisa saber responder tudo.",[["As palavras, por idade","palavras-crianca"],["Passo a passo","passos-crianca"],["Perguntas que elas fazem","perguntas-crianca"]]],["Quero ajudar alguém","Você não precisa da frase perfeita. Precisa aparecer, e voltar.",[["Como ajudar","ajudar"],["Mensagens prontas","mensagem"],["Crianças de luto","criancas"]]],["Penso em morrer","Que bom que você tocou aqui. Não fique só com isso: fale com alguém agora.",[["Ver o que fazer agora","crise"]],1]],"hj":["Beber um copo de água","Comer alguma coisa, mesmo sem fome","Tomar banho ou trocar de roupa","Abrir a janela ou ir até a porta","Tomar meus remédios de sempre","Responder a uma pessoa, ou pedir que respondam por mim","Deitar em um horário parecido com o de ontem"],"h0":"Uma já basta.","h1":"Uma coisa feita. Está bom.","hn":"{a} coisas feitas. Pode descansar.","pz":[[15,"Registrar a morte no cartório","Tente fazer já no primeiro dia, com a declaração de óbito. A funerária costuma orientar.","Ainda é preciso registrar. Vá ao cartório e pergunte o que falta: fora do prazo pode ser preciso autorização de um juiz. Se o enterro já foi feito com a certidão, isto está resolvido."],[60,"Abrir o inventário, se havia bens","Pode ser em cartório ou na Justiça, com advogado ou Defensoria.","Ainda dá para abrir. Muitos estados cobram multa no imposto por atraso, então vale procurar ajuda logo."],[90,"Pedir a pensão por morte","Até aqui, o INSS paga desde o dia da morte. Peça no Meu INSS ou pelo 135.","Ainda dá para pedir, mas o pagamento conta a partir do pedido."],[180,"Pensão para filho menor de 16 anos","O prazo dele é maior para receber desde o dia da morte.","Ainda dá para pedir. Pergunte no 135 a partir de quando conta."]],"pa":"até {a}","pv":"passou em {a}","ph":"é hoje","pf":"Esta data ainda não chegou. Confira o ano.","pt_":"Prazos depois da morte, no Brasil","pc":"Contagem em dias corridos. Confirme com o cartório e o INSS.","pp":[["Nos primeiros dias",["Pegar a declaração de óbito com o médico, hospital, SVO ou IML","Registrar no cartório e pedir mais de uma via da certidão","Avisar o trabalho e perguntar sobre a licença"]],["Nas semanas seguintes",["Pedir a pensão no Meu INSS ou pelo 135","Avisar o banco e cancelar cartões","Perguntar por seguro de vida no trabalho, no banco e na Susep","Passar para outro nome, ou cancelar, luz, água, internet e plano de saúde"]],["Com mais calma",["Procurar advogado ou Defensoria para o inventário","Perguntar na Caixa por FGTS e PIS","Consultar o site Valores a Receber, do Banco Central","Salvar fotos e áudios antes de fechar celular e redes","Ver a declaração de imposto de renda do ano"]]],"wr":"Feito: {a} de {b}","wf":"Tudo resolvido. Foi muita coisa.","wt":"Papéis que faltam","dr":["Dia","Quando","O que quero fazer","O que não vou fazer este ano","Com quem","Se ficar pesado"],"dt":"Plano para um dia difícil","d1":"É hoje. Vá no seu ritmo.","d2":"Falta 1 dia. A véspera pode pesar mais.","d3":"Faltam {a} dias.","d4":"Já passou. Você atravessou.","dv":"Preencha pelo menos um campo.","cs":["Hoje aconteceu uma coisa que eu queria te contar: ","Obrigado por ","Me desculpe por ","Ainda tenho raiva de ","O que mais me faz falta é ","Uma coisa que levo de você é ","Nunca te disse que "],"cg":"Guardada neste aparelho.","ct":"Carta","cv":"A carta ainda está em branco.","cn":"O aparelho não deixou guardar. Copie antes de sair.","ms":[["Acabei de saber",["Soube da morte da [nome]. Sinto muito. Estou com você. Não precisa responder.","Acabei de saber e não tenho palavras boas. Gostava muito dele. Passo aí amanhã às 18h com comida; se preferir que eu só deixe na portaria, me diz."]],["Semanas depois",["Pensei em você hoje. Sem pressa de responder. Na quinta vou ao mercado: me manda a sua lista?","Lembrei daquela história da [nome] e sorri. Se quiser companhia para caminhar no sábado de manhã, eu passo aí."]],["Data difícil",["Sei que hoje é aniversário da [nome]. Estou pensando em vocês duas.","Amanhã pode ser um dia pesado. Meu celular fica ligado, e posso ir até aí se você quiser."]],["Perda de um bebê",["Sinto muito pela perda do bebê de vocês. Se ele tinha nome e vocês quiserem usar, vou gostar de falar dele por esse nome.","Não há nada que eu possa dizer para consertar. Deixei uma comida na porta. Vocês dois estão no meu pensamento."]],["Suicídio",["Sinto muito pela morte do [nome]. Gostava dele. Não precisa me explicar nada. Estou aqui hoje e nas próximas semanas.","Queria ficar com você um pouco. Podemos conversar ou só ver TV. Passo às 19h?"]],["Animal",["Sinto muito pelo [nome]. Ele era da família. Quer me mostrar fotos?","Sei como ele esperava você na porta. Hoje à noite posso te ligar?"]],["Separação ou demissão",["Fiquei sabendo. Que fase dura. Não vou dar conselho, só quero te ver. Almoço na sexta, por minha conta?","Você não precisa estar bem para falar comigo. Posso ajudar com a mudança no sábado de manhã."]],["Colega de trabalho",["Sinto muito pela sua perda. Cuidamos da sua parte nesta semana. Volte no seu tempo.","Bom te ver de volta. Prefere que a gente fale disso ou só de trabalho? As duas coisas estão bem."]]],"kn":"a vovó","kb":"O bebê","kt":"Como contar","kd":"O que dizer","kg":"Para você","ki":[["Até 2 anos","{a} não vai voltar. Eu estou aqui com você.","Hoje a gente vai ficar juntinho.","Frases curtas, muito colo e a rotina de sempre. Ela sente a mudança mais do que entende a palavra, e vai procurar. Repita com calma."],["3 a 5 anos","Quando alguém morre, o corpo não respira, não sente dor nem fome, e não volta mais. Não foi nada que você fez, disse ou pensou. Eu vou continuar cuidando de você.","Não foi nada que você fez, disse ou pensou. Não pega como resfriado. Eu vou continuar cuidando de você.","Ela pode perguntar amanhã quando a pessoa volta. Responda do mesmo jeito, quantas vezes precisar."],["6 a 9 anos","Morrer é para sempre, e ninguém teve culpa por pensar ou dizer alguma coisa. Pode me perguntar o que quiser, hoje ou outro dia. Se eu não souber, a gente descobre.","Pode me perguntar o que quiser, hoje ou outro dia. Quando eu souber de alguma coisa nova, eu conto para você.","Costuma querer detalhes e temer perder mais alguém. Diga quem cuida dela em cada hora do dia."],["10 anos ou mais","Você pode ficar triste, com raiva ou não sentir nada agora. Tudo isso acontece. O que você quer saber? Quer companhia ou um tempo no seu canto?","Não quero esconder nada de você. O que você quer saber? Tem alguma coisa que queira dizer ou fazer enquanto dá tempo?","Conte o que os adultos sabem, sem fazer dela a sua confidente. Ela pode esconder a dor para proteger você: pergunte de novo em alguns dias."]],"kq":[["Doença","Tenho uma notícia muito triste. {a} morreu. Tinha uma doença muito séria, diferente de resfriado e dor de barriga. Os médicos não conseguiram curar.","Tenho uma notícia muito triste. {a} morreu. A doença ficou grave demais, e os tratamentos não conseguiram mais ajudar.","Diga o nome da doença. Assim ela não acha que todo resfriado mata."],["Muita idade","Tenho uma notícia muito triste. {a} morreu. Viveu muitos e muitos anos, e o corpo foi parando de funcionar.","Tenho uma notícia muito triste. {a} morreu. O corpo já estava muito fraco por causa da idade e parou de funcionar.","Evite dizer só “estava velhinha”: para criança pequena, você também é velho."],["De repente ou acidente","Tenho uma notícia muito triste. {a} morreu. Aconteceu de repente, e o corpo parou de funcionar.","Tenho uma notícia muito triste. {a} morreu. Foi de repente, e ninguém esperava. Eu conto o que já sei, e o que ainda não sei eu digo que não sei.","Se foi acidente, diga que foi. Não conte cenas, e tire do alcance dela fotos, vídeos e notícias."],["Suicídio","Tenho uma notícia muito triste. {a} morreu. Estava sofrendo muito por dentro, de um jeito que não dava para ver. O corpo parou de funcionar.","Tenho uma notícia muito triste. {a} morreu por suicídio, que é quando a própria pessoa causa a morte. Estava sofrendo muito, e ninguém da família tem culpa. Para esse sofrimento existe ajuda. Se um dia você se sentir muito mal, quero que me conte, e eu vou ficar do seu lado.","Conte a verdade em partes, sem detalhes de como foi. Não invente outra causa: se ela perguntar mais, conte o próximo pedaço. Vale pedir orientação a um psicólogo antes."],["Bebê","Tenho uma notícia muito triste. {a} morreu. O corpo era muito pequeno e parou de funcionar. Não foi porque alguém ficou com ciúme ou com raiva.","Tenho uma notícia muito triste. {a} morreu. Às vezes isso acontece, e nem os médicos sabem dizer por quê. Não foi culpa da mãe, sua nem de ninguém.","Irmão mais velho costuma achar que o ciúme dele causou. Diga o nome do bebê, se havia um."],["Animal","Tenho uma notícia triste. {a} morreu. O corpo parou de funcionar e não dá para consertar.","Tenho uma notícia triste. {a} morreu. Sei o quanto vocês eram amigos.","Não diga que “fugiu” nem que “foi morar num sítio”. Vocês podem fazer uma despedida, e não precisam trocar por outro já."],["Ainda vai acontecer","Preciso te contar uma coisa triste. {a} está com uma doença muito séria. Os médicos estão cuidando, mas acham que o corpo não vai melhorar, e vai morrer.","Preciso te contar uma coisa triste. {a} está com uma doença muito grave, e os médicos acham que vai morrer. Não sabemos o dia. Assim que eu souber mais, eu te conto.","Visita, desenho, áudio e carta ajudam, se ela quiser. Prepare-a para os aparelhos e para a mudança na aparência.",1]],"paises":{"BR":["Brasil","192","188","CVV","Gratuito, 24 horas. Também por chat e e-mail em cvv.org.br."],"PT":["Portugal","112","1411","Linha Nacional de Prevenção do Suicídio","Gratuito, 24 horas."],"US":["Estados Unidos","911","988","988 Lifeline","Ligação ou mensagem de texto, 24 horas."],"CA":["Canadá","911","988","988","Ligação ou mensagem de texto, 24 horas."],"GB":["Reino Unido","999","116 123","Samaritans","Gratuito, 24 horas."],"IE":["Irlanda","112","116 123","Samaritans","Gratuito, 24 horas."],"AU":["Austrália","000","13 11 14","Lifeline","24 horas."],"NZ":["Nova Zelândia","111","1737","1737","Ligação ou mensagem de texto, 24 horas."],"ES":["Espanha","112","024","Línea 024","24 horas."],"FR":["França","112","3114","3114","24 horas."],"DE":["Alemanha","112","116 123","TelefonSeelsorge","Gratuito, 24 horas."],"OU":["Outro país","","","","Veja a linha do seu país em findahelpline.com, ou ligue para a emergência local."]},"li":"Conversar agora: {a}","le":"Risco de vida: {a}","lo":"Achar a linha do seu país","se":"a emergência do seu país","sl":"a linha de apoio do seu país"};
+  var loc=document.documentElement.lang.slice(0,2)==="en"?"en-US":"pt-BR";
+  function el(i){return document.getElementById(i);}
+  function todos(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function cria(t,x,c){var e=document.createElement(t);if(x!==undefined&&x!==null){e.textContent=x;}if(c){e.className=c;}return e;}
+  function bt(x,c,g){var b=cria("button",x,c);b.type="button";if(g){b.addEventListener("click",g);}return b;}
+  function f(s,o){return s.replace(/\{(\w)\}/g,function(a,k){return o[k];});}
+  function le(k,p){try{return JSON.parse(localStorage.getItem(k))||p;}catch(e){return p;}}
+  function grava(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  function some(k){try{localStorage.removeItem(k);}catch(e){}}
+  function clique(i,g){el(i).addEventListener("click",g);}
+  function dia(ms){return new Date(ms).toLocaleDateString(loc,{day:"numeric",month:"short",year:"numeric"});}
+  function svg(t,o){var e=document.createElementNS("http://www.w3.org/2000/svg",t);for(var k in o){e.setAttribute(k,o[k]);}return e;}
+  /* botões em que só um fica marcado */
+  function abas(raiz,atr,g){var l=todos(".abas button["+atr+"]",raiz);l.forEach(function(b){b.addEventListener("click",function(){l.forEach(function(x){x.setAttribute("aria-pressed",x===b);});g(b.getAttribute(atr));});});}
+  function copia(t,onde){
+    function ok(){onde.textContent=T.copiou;}
+    function velho(){var a=cria("textarea",t);a.style.cssText="position:fixed;top:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();var r=false;try{r=document.execCommand("copy");}catch(e){}a.remove();onde.textContent=r?T.copiou:T.ncopiou;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,velho);}else{velho();}
+  }
+  /* folha: título e pares [nome, texto]; vira texto para copiar ou uma página só para imprimir */
+  function emTexto(t,l){return t+"\n\n"+l.map(function(x){return x[0]+"\n"+x[1];}).join("\n\n");}
+  function imprime(t,l,vazias,cl){
+    var v=el("impressao");if(v){v.remove();}v=cria("div");v.id="impressao";if(cl){v.className=cl;}v.appendChild(cria("h1",t));v.appendChild(cria("p",dia(Date.now())));
+    l.forEach(function(x){if(x[0]){v.appendChild(cria("h2",x[0]));}var p=cria("p",x[1]);if(!x[1]&&vazias){p.className="linhas";}v.appendChild(p);});
+    document.body.appendChild(v);document.body.classList.add("so-folha");window.print();
+  }
+  window.addEventListener("afterprint",function(){document.body.classList.remove("so-folha");});
+
+  /* ---------- desenhos com fases e números ---------- */
+  function cenario(id,ini,P){
+    var ja=false,q=el(id),cena=q.querySelector(".cena");
+    function vai(m){
+      todos("img",cena).forEach(function(i){if(ja){i.loading="eager";}i.classList.toggle("on",i.dataset.m===m);i.setAttribute("aria-hidden",i.dataset.m!==m);});
+      todos(".pino",cena).forEach(function(x){x.remove();});
+      todos(".achados",q).forEach(function(o){
+        o.hidden=o.dataset.m!==m;if(o.hidden){return;}
+        var ls=todos("li",o);ls.forEach(function(li,n){
+          var p=P[m][li.dataset.p],b=cria("span",String(n+1),"pino");b.setAttribute("aria-hidden","true");b.style.left=p[0]+"%";b.style.top=p[1]+"%";li.classList.remove("on");cena.appendChild(b);
+          function liga(){ls.forEach(function(z){z.classList.toggle("on",z===li);});todos(".pino",cena).forEach(function(z){z.classList.toggle("on",z===b);});}
+          b.addEventListener("click",liga);li.onclick=liga;
+        });
+      });
+    }
+    abas(q,"data-m",vai);vai(ini);ja=true;
+  }
+  cenario("sal3d","cedo",{"cedo":{"pessoa":[35.5,42.4],"cadeira":[65.7,50.3],"mesa":[47.4,53.8],"janela":[51.1,27.6],"retrato":[70.0,37.6],"casaco":[28.7,34.2]},"tarde":{"pessoa":[35.5,41.5],"amigo":[62.9,46.7],"mesa":[51.6,43.4],"janela":[51.1,27.6],"retrato":[70.1,33.5],"casaco":[28.7,34.2]}});cenario("cai3d","aberta",{"fechada":{"laco":[51.1,28.1],"lugar":[59.2,59.5]},"aberta":{"foto":[41.8,32.5],"roupa":[63.4,48.8],"relogio":[17.5,59.9],"cartas":[37.6,72.1],"concha":[65.4,79.4],"receita":[83.4,73.8]}});cenario("ban3d","apoia",{"atrapalha":{"pe":[53.4,44.6],"fala":[44.7,26.4],"pressa":[61.0,21.8],"so":[38.7,36.9]},"apoia":{"lado":[49.5,37.4],"manta":[43.0,56.6],"garrafa":[59.7,53.8],"comida":[56.0,69.1],"quieto":[38.7,36.2]}});
+
+  /* ---------- listas para marcar: caixa e vistoria ---------- */
+  function lista(id,K,G,txt,fim,tit,datas){
+    var v=le(K,{}),L=el(id+"-l"),A=el(id+"-a"),N=0,R=[];
+    function falta(){return G.map(function(g,i){return [g[0],g[1].filter(function(x,j){return !v[i+"."+j];}).map(function(x){return "☐ "+x;}).join("\n")];}).filter(function(x){return x[1];});}
+    function vai(){
+      var n=R.filter(function(x){return v[x[0]];}).length;el(id+"-r").textContent=n===N?fim:f(txt,{a:n,b:N});
+      if(datas){var h=new Date();h.setMonth(h.getMonth()+1);var lim=h.getFullYear()+"-"+("0"+(h.getMonth()+1)).slice(-2),ve=R.filter(function(x){var d=v["d"+x[0]];return v[x[0]]&&d&&d<=lim;}).map(function(x){return x[1];});A.textContent=ve.length?f(T.ks,{a:ve.join(", ")}):"";}
+    }
+    G.forEach(function(g,i){
+      var h=cria("fieldset");h.appendChild(cria("legend",g[0]));
+      g[1].forEach(function(x,j){
+        var k=i+"."+j,w=cria("div",null,"linha"),l=cria("label",null,"tarefa"),c=cria("input"),d=null;N++;R.push([k,x]);c.type="checkbox";c.checked=!!v[k];l.appendChild(c);l.appendChild(cria("span",x));w.appendChild(l);
+        if(datas){d=cria("input");d.type="month";d.setAttribute("aria-label",T.kv+": "+x);d.value=v["d"+k]||"";d.hidden=!c.checked;d.addEventListener("input",function(){if(d.value){v["d"+k]=d.value;}else{delete v["d"+k];}grava(K,v);vai();});w.appendChild(d);}
+        c.addEventListener("change",function(){if(c.checked){v[k]=1;}else{delete v[k];delete v["d"+k];}if(d){d.hidden=!c.checked;if(!c.checked){d.value="";}}grava(K,v);vai();});h.appendChild(w);
+      });L.appendChild(h);
+    });
+    clique(id+"-imp",function(){var l=falta();imprime(tit,l.length?l:[["",fim]]);});clique(id+"-cop",function(){var l=falta();copia(emTexto(tit,l.length?l:[["",fim]]),A);});
+    clique(id+"-apaga",function(){if(confirm(T.ca)){some(K);v={};todos("input",L).forEach(function(c){if(c.type==="checkbox"){c.checked=false;}else{c.value="";c.hidden=true;}});vai();}});vai();
+  }
+  lista("w","luto-papeis",T.pp,T.wr,T.wf,T.wt,false);
+
+  /* fichas em que só uma fica marcada */
+  function escolhe(onde,l,g){l.forEach(function(x){var b=bt(x[0],"ficha",function(){todos("button",onde).forEach(function(z){z.setAttribute("aria-pressed",z===b);});g(x);});b.setAttribute("aria-pressed","false");onde.appendChild(b);});}
+  function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);}
+  /* data do campo, ao meio-dia, para o fuso não trocar o dia */
+  function data(v){var p=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||"");return p&&+p[1]>1900?new Date(+p[1],p[2]-1,+p[3],12):null;}
+  function longe(d){var h=new Date();h.setHours(12,0,0,0);return Math.round((d-h)/864e5);}
+
+  /* ---------- números do lugar de quem lê ---------- */
+  (function(){
+    var K="luto-pais",S=el("n-p"),v=le(K,"")||le("socorros-pais","");
+    /* o fuso diz melhor onde a pessoa está do que a língua; sem certeza, pede para escolher */
+    if(!T.paises[v]){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){}
+      v=/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Maceio|Araguaina|Noronha|Santarem|Eirunepe)$/.test(z)?"BR":/^(Europe\/Lisbon|Atlantic\/(Madeira|Azores))$/.test(z)?"PT":z==="Europe/London"?"GB":z==="Europe/Dublin"?"IE":z==="Europe/Paris"?"FR":z==="Europe/Berlin"?"DE":/^(Europe\/Madrid|Atlantic\/Canary)$/.test(z)?"ES":z==="Pacific/Auckland"?"NZ":/^Australia\//.test(z)?"AU":
+        /^America\/(Toronto|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Whitehorse|Yellowknife|Iqaluit)$/.test(z)?"CA":/^(America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Juneau|Indiana\/.+|Kentucky\/.+|North_Dakota\/.+)|Pacific\/Honolulu)$/.test(z)?"US":loc==="pt-BR"&&!z?"BR":"OU";}
+    Object.keys(T.paises).forEach(function(k){S.appendChild(cria("option",T.paises[k][0])).value=k;});S.value=v;
+    function tel(e,n){e.setAttribute("href",n?"tel:"+n.replace(/\D/g,""):"#n-p");}
+    function vai(){
+      var p=T.paises[S.value],L=el("n-l"),E=el("n-e"),q=p[3].indexOf(p[2])>=0?p[3]:p[3]+" "+p[2];
+      todos("a.tel").forEach(function(e){e.textContent=p[1]||T.se;tel(e,p[1]);});todos("a.cvv").forEach(function(e){e.textContent=p[2]?q:T.sl;tel(e,p[2]);});
+      if(p[2]){L.textContent=f(T.li,{a:q});tel(L,p[2]);}else{L.textContent=T.lo;L.setAttribute("href","https://findahelpline.com/");}
+      E.hidden=!p[1];E.textContent=f(T.le,{a:p[1]});tel(E,p[1]);el("n-o").textContent=p[4];
+    }
+    S.addEventListener("change",function(){grava(K,S.value);vai();});vai();
+    clique("n-c",function(){copia(el("n-t").textContent,el("n-a"));});
+  })();
+
+  /* ---------- por onde começar ---------- */
+  escolhe(el("a-o"),T.ag,function(x){
+    var R=el("a-r");R.textContent="";R.appendChild(cria("p",x[1],"resposta"));
+    if(x[3]){var w=cria("p",null,"liga");["n-l","n-e"].forEach(function(i){if(el(i).hidden){return;}var c=el(i).cloneNode(true);c.removeAttribute("id");w.appendChild(c);w.appendChild(document.createTextNode(" "));});R.appendChild(w);}
+    var u=cria("ul",null,"vai");x[2].forEach(function(y){var l=cria("li"),a=cria("a",y[0]);a.href="#"+y[1];l.appendChild(a);u.appendChild(l);});R.appendChild(u);
+  });
+
+  /* ---------- as palavras para a criança: idade e o que houve ---------- */
+  (function(){
+    var I=T.ki[1],Q=T.kq[0],N=el("k-n");
+    function frase(){
+      var n=N.value.trim()||(Q===T.kq[4]?T.kb:T.kn);
+      /* a função impede que um $ no nome vire código; o nome começa a frase, com maiúscula */
+      function g(s){return s.replace(/\{a\}/g,function(){return n.charAt(0).toUpperCase()+n.slice(1);});}
+      return g(I===T.ki[0]||I===T.ki[1]?Q[1]:Q[2])+" "+g(Q[4]?I[2]:I[1]);
+    }
+    function vai(){var R=el("k-r");R.textContent="";var b=cria("blockquote");b.appendChild(cria("p",frase()));R.appendChild(b);R.appendChild(cria("p",I[3]));R.appendChild(cria("p",Q[3]));el("k-a").textContent="";}
+    escolhe(el("k-i"),T.ki,function(x){I=x;vai();});escolhe(el("k-q"),T.kq,function(x){Q=x;vai();});
+    el("k-i").children[1].setAttribute("aria-pressed","true");el("k-q").children[0].setAttribute("aria-pressed","true");N.placeholder=T.kn;N.addEventListener("input",vai);
+    clique("k-cop",function(){copia(frase(),el("k-a"));});clique("k-imp",function(){imprime(T.kt,[[T.kd,frase()],[T.kg,I[3]+"\n"+Q[3]]]);});vai();
+  })();
+
+  /* ---------- só por hoje: recomeça a cada dia ---------- */
+  (function(){
+    var K="luto-hoje",h=iso(new Date()),v=le(K,{});if(v.d!==h||!Array.isArray(v.l)){v={d:h,l:[]};}
+    function vai(){var n=v.l.length;el("h-r").textContent=n>1?f(T.hn,{a:n}):n?T.h1:T.h0;}
+    T.hj.forEach(function(x,i){var w=cria("div",null,"linha"),l=cria("label",null,"tarefa"),c=cria("input");c.type="checkbox";c.checked=v.l.indexOf(i)>=0;l.appendChild(c);l.appendChild(cria("span",x));w.appendChild(l);el("h-l").appendChild(w);
+      c.addEventListener("change",function(){v.l=v.l.filter(function(y){return y!==i;});if(c.checked){v.l.push(i);}grava(K,v);vai();});});vai();
+  })();
+
+  /* ---------- prazos ---------- */
+  (function(){
+    var K="luto-data",c=el("p-d"),L=el("p-l"),A=el("p-a"),O=[];c.value=le(K,"");
+    function vai(){
+      var d=data(c.value);L.textContent="";O=[];A.textContent="";el("p-b").hidden=!c.value;if(!d){return;}if(longe(d)>0){A.textContent=T.pf;return;}
+      T.pz.forEach(function(x){
+        var q=new Date(d);q.setDate(q.getDate()+x[0]);var n=longe(q),s=q.toLocaleDateString(loc,{day:"numeric",month:"long",year:"numeric"}),l=cria("li",null,n<0?"foi":""),y=n?f(n<0?T.pv:T.pa,{a:s}):T.ph,z=n<0?x[3]:x[2];
+        l.appendChild(cria("strong",x[1]));l.appendChild(cria("span",y,"quando"));l.appendChild(cria("span",z));L.appendChild(l);O.push([x[1]+", "+y,z]);
+      });A.textContent=T.pc;
+    }
+    c.addEventListener("input",function(){grava(K,c.value);vai();});clique("p-x",function(){c.value="";some(K);vai();});
+    clique("p-imp",function(){if(O.length){imprime(T.pt_,O);}});clique("p-cop",function(){if(O.length){copia(emTexto(T.pt_,O),A);}});vai();
+  })();
+
+  /* ---------- plano para um dia difícil ---------- */
+  (function(){
+    var K="luto-plano",v=le(K,{}),C=todos("#dat [data-k]"),A=el("d-a");
+    function folha(){return C.map(function(c,i){var d=i===1&&data(c.value);return [T.dr[i],d?d.toLocaleDateString(loc,{weekday:"long",day:"numeric",month:"long",year:"numeric"}):c.value.trim()];}).filter(function(x){return x[1];});}
+    function vai(){var d=data(C[1].value),n=d&&longe(d);el("d-f").textContent=!d?"":n===0?T.d1:n===1?T.d2:n>1?f(T.d3,{a:n}):T.d4;}
+    C.forEach(function(c,i){c.value=v[i]||"";c.addEventListener("input",function(){v[i]=c.value;grava(K,v);A.textContent="";vai();});});
+    clique("d-imp",function(){var l=folha();if(l.length){imprime(T.dt,l);}else{A.textContent=T.dv;}});clique("d-cop",function(){var l=folha();if(l.length){copia(emTexto(T.dt,l),A);}else{A.textContent=T.dv;}});
+    clique("d-x",function(){if(confirm(T.ca)){some(K);v={};C.forEach(function(c){c.value="";});A.textContent="";vai();}});vai();
+  })();
+
+  /* ---------- carta ---------- */
+  (function(){
+    var K="luto-carta",t=el("c-t"),A=el("c-a");t.value=le(K,"");
+    function guarda(){if(!t.value){some(K);A.textContent="";return;}grava(K,t.value);A.textContent=le(K,"")===t.value?T.cg:T.cn;}
+    t.addEventListener("input",guarda);
+    T.cs.forEach(function(x){el("c-o").appendChild(bt(x.trim().replace(/:$/,"")+"…","ficha",function(){t.value=t.value.replace(/\s+$/,"");t.value+=(t.value?"\n\n":"")+x;guarda();t.focus();t.setSelectionRange(t.value.length,t.value.length);t.scrollTop=t.scrollHeight;}));});
+    clique("c-imp",function(){if(t.value.trim()){imprime(T.ct,[["",t.value]]);}else{A.textContent=T.cv;}});clique("c-cop",function(){if(t.value.trim()){copia(t.value,A);}else{A.textContent=T.cv;}});
+    clique("c-x",function(){if(t.value&&confirm(T.ca)){t.value="";guarda();}});
+  })();
+
+  /* ---------- mensagens ---------- */
+  escolhe(el("m-o"),T.ms,function(x){var R=el("m-r");R.textContent="";el("m-a").textContent="";x[1].forEach(function(y){var w=cria("div",null,"bilhete");w.appendChild(cria("p",y));w.appendChild(bt(T.cop,"sec",function(){copia(y,el("m-a"));}));R.appendChild(w);});});
+  el("m-o").querySelector("button").click();
+})();
+</script>
+<!--fim--><bib-fim style="display:block"><template shadowrootmode="open"><style>:host{all:initial;display:block;position:relative;z-index:1;grid-column:1/-1;flex:none;width:100%;clear:both}@media print{:host{display:none}}*{box-sizing:border-box;margin:0}section{background:#143d30;color:#fbf2dc;font:400 17px/1.45 system-ui,sans-serif;padding:34px max(20px,env(safe-area-inset-right)) calc(82px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));border-top:6px solid var(--c)}div{max-width:46rem;margin:0 auto}h2{font:700 21px/1.2 system-ui,sans-serif;margin-bottom:16px}a{color:inherit}.l{display:grid;grid-template-columns:1fr 42px;gap:0 12px;align-items:center;position:relative;background:var(--c);color:var(--t);text-decoration:none;padding:13px 27px 14px 28px;border-radius:3px;box-shadow:inset 0 1px 0 #fff4,inset 0 -7px 9px -7px #0006}.l:nth-of-type(2){margin:0 0 0 8px}.l:nth-of-type(3){margin:0 9px 0 3px}.l::before,.l::after{content:"";position:absolute;top:0;bottom:0;width:6px;border:solid var(--f);border-width:0 1.5px}.l::before{left:10px}.l::after{right:10px}.l b{font-weight:400;font-size:21px;line-height:1.1}.l span{font-size:15px;line-height:1.32;margin-top:3px}.l svg{grid-column:2;grid-row:1/3;width:42px;height:42px;fill:currentColor;overflow:visible;stroke-width:5}.l .b{fill:var(--f)}.l .e{fill:var(--c)}.l .c,.l .d{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}.l .d{stroke:var(--f)}p{display:flex;flex-wrap:wrap;gap:0 26px;margin-top:16px}p a{padding:11px 0;text-underline-offset:4px}a:focus-visible{outline:3px solid #ffd23c;outline-offset:3px}@media(hover:hover){.l:hover{translate:6px 0}}.l{transition:translate .18s}</style><section style="--c:#8a4fc4" aria-label="Mais livros"><div><h2>Na mesma estante</h2><a class="l" href="/biblioteca/sono/" style="--c:#1d2a5e;--t:#f7f3df;--f:#f2d16b"><b style="font-family:l-brig7">Dormir bem</b><span>Luz, cafeína, quarto, rotina e o método usado contra a insônia.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path class="b" d="M58 8A43 43 0 1 0 93 64A34 34 0 0 1 58 8z"/><path d="M76 13L78 22L87 24L78 26L76 35L74 26L65 24L74 22z"/><path d="M92 36L93.1 40.9L98 42L93.1 43.1L92 48L90.9 43.1L86 42L90.9 40.9z"/><path d="M63 39L64.1 43.9L69 45L64.1 46.1L63 51L61.9 46.1L57 45L61.9 43.9z"/></svg></a><a class="l" href="/biblioteca/mente-em-forma/" style="--c:#f3e9d6;--t:#1d1a15;--f:#a64b14"><b style="font-family:l-fra7">Mente em forma</b><span>Quatro semanas de hábitos simples para sono, foco, memória e paciência.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-24 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><g transform="rotate(50 50 50)"><ellipse class="c" cx="50" cy="50" rx="44" ry="19" stroke-width="4"/></g><circle class="b" cx="50" cy="50" r="11"/><circle cx="90" cy="33" r="6"/><circle cx="22" cy="16" r="6"/><circle class="b" cx="14" cy="70" r="5"/></svg></a><a class="l" href="/biblioteca/cerebro/" style="--c:#f6b3c5;--t:#241440;--f:#241440"><b style="font-family:l-bes7">O cérebro por dentro</b><span>Um modelo 3D para tocar, mais sentidos, memória, emoção e doenças.</span><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M47 10C38 4 26 8 24 18C12 20 8 32 13 41C4 49 6 63 16 68C16 82 28 90 38 86C42 92 47 90 47 84z"/><path d="M53 10C62 4 74 8 76 18C88 20 92 32 87 41C96 49 94 63 84 68C84 82 72 90 62 86C58 92 53 90 53 84z"/><path class="e" d="M47 30C40 30 38 24 32 27M13 41C22 40 28 44 28 50M47 56C40 56 36 60 38 68M24 64C28 66 28 72 26 76M53 30C60 30 62 24 68 27M87 41C78 40 72 44 72 50M53 56C60 56 64 60 62 68M76 64C72 66 72 72 74 76" style="fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round"/></svg></a><p><a href="/biblioteca/#mente">Mente e emoções</a><a href="/biblioteca/">Todas as estantes</a><a href="/#contato">Achou um erro? Avise</a></p></div></section></template></bib-fim><script>(()=>{const v=q=>{let e,a=!q;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch{}if(!e)return;for(let p=e.closest('details:not([open])');p;p=p.parentElement&&p.parentElement.closest('details:not([open])')){p.open=true;a=true}if(a&&e.getClientRects().length)e.scrollIntoView({behavior:'instant'})};addEventListener('hashchange',()=>v(true));if(location.hash.length<2)return;let on=true;const solta=()=>{on=false};for(const t of ['wheel','touchstart','keydown','pointerdown'])addEventListener(t,solta,{once:true,passive:true});const r=new ResizeObserver(()=>{if(on)v()});addEventListener('load',()=>{if(on)v();r.observe(document.body);setTimeout(()=>{on=false;r.disconnect()},2500)})})()</script><script type="module" src="../leitor.js?v=f1cb06dd"></script><script type="module" src="../pecas.js?v=9ce5d743"></script><!--/fim-->
+</body>
+</html>
