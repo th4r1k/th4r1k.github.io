@@ -142,17 +142,30 @@ Founder effect | A few start a population and take only part of the variety with
 Bottleneck | When almost all die and the variety goes with them. | genetica-de-populacoes
 Gene flow | Genes that pass from one population to another with those who migrate. | genetica-de-populacoes
 Hardy-Weinberg equilibrium | The state of a population in which nothing pushes the genes. | genetica-de-populacoes
+Effective size | How many actually pass genes on. Usually far fewer than the number you count. | genetica-de-populacoes
+Selective sweep | A useful gene rises fast and takes its chromosome neighbors along. | genetica-de-populacoes
+Cline | A gradual change in a trait across the map. | genetica-de-populacoes
+Ancestry | Which peoples the stretches of your DNA came from. | genetica-de-populacoes
 Species | In general, a group whose members interbreed and have fertile offspring. | especiacao
 Speciation | The process by which one species becomes two. | especiacao
 Allopatry | Living separated by a geographic barrier. | especiacao
 Sympatry | Living in the same place. | especiacao
 Hybrid | The offspring of two species, like the mule. | especiacao
 Adaptive radiation | Many species arising quickly from one, each with its own trade. | especiacao
+Parapatry | A species born between neighbors that still meet along a strip. | especiacao
+Peripatry | A species born from a few isolated at the edge or on an island. | especiacao
+Reinforcement | When mixed offspring do worse, the preference for one’s own kind grows. | especiacao
+Hybrid zone | A strip where two forms meet and cross. | especiacao
+Punctuated equilibrium | A long time almost the same, with change packed into a short time. | especiacao
 Taxonomy | The art of naming living things and putting them in groups. | classificacao
 Clade | An ancestor and all of its descendants. | classificacao
 Phylogeny | The family tree of species. | classificacao
 Sister group | A group’s closest relative on the tree. | classificacao
 Domain | The largest of life’s divisions: bacteria, archaea and eukaryotes. | classificacao
+Holotype | The kept specimen that ties the name to the species. | classificacao
+Paraphyletic | A group with the ancestor and only part of its descendants, like reptiles without birds. | classificacao
+Polyphyletic | A group of loose tips, without the common ancestor, like the animals that fly. | classificacao
+Identification key | A line of questions that leads to the name of an animal or plant. | classificacao
 LUCA | The last common ancestor of everything alive today. | origem-da-vida
 RNA world | The hypothesis that RNA did the work of DNA and proteins at the start. | origem-da-vida
 Ribozyme | RNA that works as an enzyme. | origem-da-vida

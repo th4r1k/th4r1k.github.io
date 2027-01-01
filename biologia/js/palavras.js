@@ -143,17 +143,30 @@ Efeito fundador | Poucos começam uma população e levam só parte da variedade
 Gargalo | Quando quase todos morrem e a variedade vai embora com eles. | genetica-de-populacoes
 Fluxo gênico | Genes que passam de uma população a outra com quem migra. | genetica-de-populacoes
 Equilíbrio de Hardy-Weinberg | O estado de uma população em que nada empurra os genes. | genetica-de-populacoes
+Tamanho efetivo | Quantos passam genes adiante de fato. Costuma ser bem menos do que os que se contam. | genetica-de-populacoes
+Varredura seletiva | Um gene útil sobe depressa e leva junto os vizinhos de cromossomo. | genetica-de-populacoes
+Clina | Mudança aos poucos de um traço ao longo do mapa. | genetica-de-populacoes
+Ancestralidade | De que povos vieram os trechos do seu DNA. | genetica-de-populacoes
 Espécie | Em geral, um grupo cujos membros cruzam entre si e têm filhos férteis. | especiacao
 Especiação | O processo em que uma espécie vira duas. | especiacao
 Alopatria | Viver separado por uma barreira geográfica. | especiacao
 Simpatria | Viver no mesmo lugar. | especiacao
 Híbrido | Filho de duas espécies, como a mula. | especiacao
 Irradiação adaptativa | Muitas espécies nascendo depressa de uma só, cada uma com um ofício. | especiacao
+Parapatria | Espécie que nasce entre vizinhas que ainda se encontram numa faixa. | especiacao
+Peripatria | Espécie que nasce de uns poucos isolados na beira ou numa ilha. | especiacao
+Reforço | Quando o filho misto vai pior, a preferência pela própria turma aumenta. | especiacao
+Zona híbrida | Faixa onde duas formas se encontram e cruzam. | especiacao
+Equilíbrio pontuado | Muito tempo quase igual, e a mudança concentrada em pouco tempo. | especiacao
 Taxonomia | A arte de dar nome e pôr em grupos os seres vivos. | classificacao
 Clado | Um antepassado e todos os seus descendentes. | classificacao
 Filogenia | A árvore de parentesco das espécies. | classificacao
 Grupo irmão | O parente mais próximo de um grupo na árvore. | classificacao
 Domínio | A maior das divisões da vida: bactérias, arqueias e eucariontes. | classificacao
+Holótipo | O exemplar guardado que amarra o nome à espécie. | classificacao
+Parafilético | Grupo com o avô e só uma parte dos descendentes, como os répteis sem as aves. | classificacao
+Polifilético | Grupo de pontas soltas, sem o avô comum, como os que voam. | classificacao
+Chave de identificação | Fila de perguntas que leva ao nome do bicho ou da planta. | classificacao
 LUCA | O último antepassado comum de tudo o que vive hoje. | origem-da-vida
 Mundo do RNA | Hipótese de que o RNA fazia o trabalho do DNA e das proteínas no começo. | origem-da-vida
 Ribozima | RNA que trabalha como enzima. | origem-da-vida
