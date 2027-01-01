@@ -114,15 +114,25 @@ Dominância incompleta | O heterozigoto fica no meio: vermelha com branca dá ro
 Epistasia | Um gene que esconde o efeito de outro. | alem-de-mendel
 Pleiotropia | Um gene que mexe em várias características. | alem-de-mendel
 Herança poligênica | Muitos genes de efeito pequeno somados, como na altura. | alem-de-mendel
+Penetrância | De quem tem o gene, a parte que mostra a característica. | alem-de-mendel
+Expressividade | Quanto a característica aparece em quem a tem: muito ou pouco. | alem-de-mendel
+Herdabilidade | Num grupo, a parte das diferenças que vem de diferenças nos genes. | alem-de-mendel
+Fenótipo de Bombaim | Parece sangue O, mas falta o gancho onde se prendem A e B. | alem-de-mendel
 Ligação gênica | Genes vizinhos no cromossomo, herdados juntos quase sempre. | ligacao
 Centimorgan | Distância entre genes que dá 1% de trocas. | ligacao
 Recombinante | Filho com uma combinação que não havia em nenhum dos cromossomos dos pais. | ligacao
 Locus | O endereço de um gene no cromossomo. | ligacao
+Cis e trans | Se dois alelos moram no mesmo fio do par ou em fios diferentes. | ligacao
+Interferência | Uma troca atrapalha outra perto dela no mesmo cromossomo. | ligacao
+Varredura do genoma | Procurar, em muita gente, letras mais comuns em quem tem a doença. | ligacao
 Heredograma | O desenho de uma família com quem tem e quem não tem a característica. | genetica-humana
 Portador | Quem tem uma cópia do gene recessivo e não tem a doença. | genetica-humana
 Autossomo | Qualquer cromossomo que não seja X nem Y. | genetica-humana
 Consanguinidade | Parentesco de sangue entre os pais. | genetica-humana
 Cariótipo | A foto dos cromossomos em ordem. | genetica-humana
+Exoma | A parte do DNA que vira proteína, 1% a 2% do total. | genetica-humana
+Variante de significado incerto | Letra diferente que ninguém sabe ainda se faz mal. | genetica-humana
+Farmacogenética | Como os genes mudam o efeito dos remédios. | genetica-humana
 PCR | Método que copia um trecho de DNA milhões de vezes. | biotecnologia
 Plasmídeo | Anel pequeno de DNA de bactéria, usado para carregar genes. | biotecnologia
 Enzima de restrição | Tesoura de bactéria que corta o DNA em certa sequência. | biotecnologia
@@ -130,6 +140,9 @@ CRISPR | Tesoura guiada por RNA, que corta o DNA onde se quer. | biotecnologia
 Transgênico | Ser que recebeu gene de outra espécie. | biotecnologia
 Clone | Cópia genética de outro ser. Gêmeos idênticos são clones naturais. | biotecnologia
 Sequenciar | Ler as letras do DNA na ordem. | biotecnologia
+Terapia gênica | Levar à célula uma cópia boa de um gene que falta. | biotecnologia
+Edição de base | Trocar uma letra do DNA sem cortar as duas fitas. | biotecnologia
+Xenotransplante | Pôr em alguém o órgão de outra espécie. | biotecnologia
 Seleção natural | Quem está mais bem adaptado deixa mais filhos, e os seus genes se espalham. | evolucao
 Adaptação | Característica herdada que ajuda a sobreviver ou a se reproduzir. | evolucao
 Aptidão | Quantos filhos se deixa, comparado aos outros. | evolucao

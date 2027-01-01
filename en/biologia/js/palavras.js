@@ -113,15 +113,25 @@ Incomplete dominance | The heterozygote falls in the middle: red with white give
 Epistasis | One gene that hides the effect of another. | alem-de-mendel
 Pleiotropy | One gene that affects several traits. | alem-de-mendel
 Polygenic inheritance | Many genes of small effect added together, as in height. | alem-de-mendel
+Penetrance | Of those who have the gene, the share who show the trait. | alem-de-mendel
+Expressivity | How strongly the trait appears in those who have it: a lot or a little. | alem-de-mendel
+Heritability | In a group, the share of the differences that comes from differences in genes. | alem-de-mendel
+Bombay phenotype | Looks like O blood, but lacks the hook where A and B attach. | alem-de-mendel
 Genetic linkage | Neighboring genes on the chromosome, inherited together almost always. | ligacao
 Centimorgan | The distance between genes that gives 1% of swaps. | ligacao
 Recombinant | A child with a combination that wasn’t in either of the parents’ chromosomes. | ligacao
 Locus | A gene’s address on the chromosome. | ligacao
+Cis and trans | Whether two alleles live on the same strand of the pair or on different ones. | ligacao
+Interference | One swap gets in the way of another near it on the same chromosome. | ligacao
+Genome-wide scan | Searching, in many people, for letters more common in those with the disease. | ligacao
 Pedigree | The drawing of a family showing who has the trait and who doesn’t. | genetica-humana
 Carrier | Someone who has one copy of the recessive gene and doesn’t have the disease. | genetica-humana
 Autosome | Any chromosome that isn’t X or Y. | genetica-humana
 Consanguinity | Blood kinship between the parents. | genetica-humana
 Karyotype | The picture of the chromosomes in order. | genetica-humana
+Exome | The part of DNA that becomes protein, 1% to 2% of the total. | genetica-humana
+Variant of uncertain significance | A different letter that no one yet knows to be harmful or not. | genetica-humana
+Pharmacogenetics | How genes change the effect of drugs. | genetica-humana
 PCR | A method that copies a stretch of DNA millions of times. | biotecnologia
 Plasmid | A small ring of bacterial DNA, used to carry genes. | biotecnologia
 Restriction enzyme | A bacterial scissors that cuts DNA at a certain sequence. | biotecnologia
@@ -129,6 +139,9 @@ CRISPR | An RNA-guided scissors, which cuts DNA wherever you want. | biotecnolog
 Transgenic | A living thing that received a gene from another species. | biotecnologia
 Clone | A genetic copy of another living thing. Identical twins are natural clones. | biotecnologia
 Sequencing | Reading the letters of DNA in order. | biotecnologia
+Gene therapy | Bringing the cell a good copy of a missing gene. | biotecnologia
+Base editing | Changing one letter of DNA without cutting both strands. | biotecnologia
+Xenotransplantation | Putting an organ from another species into a person. | biotecnologia
 Natural selection | Those best adapted leave more offspring, and their genes spread. | evolucao
 Adaptation | An inherited trait that helps with surviving or reproducing. | evolucao
 Fitness | How many offspring are left, compared with others. | evolucao
