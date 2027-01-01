@@ -134,7 +134,12 @@ def codigo(js, M):
     return JS.sub(g, js)
 
 
-def fora(p, ident):
+def entre(p, lingua):
+    """link de um livro para outro fica na mesma língua, se o outro já foi traduzido"""
+    return re.sub(r'(<a\s[^>]*?href=["\'])/biblioteca/([a-z0-9-]+)/(?=[#"\'])', lambda m: f'{m[1]}/{lingua}/biblioteca/{m[2]}/' if (AQUI / 'idiomas' / lingua / f'{m[2]}.json').exists() else m[0], p)
+
+
+def fora(p, ident, lingua='en'):
     """a página muda de pasta: endereços relativos passam a apontar para o original"""
     def u(e):
         if re.match(r'[a-z][a-z0-9+.-]*:|[/#$]|$', e, re.I): return e
@@ -143,7 +148,7 @@ def fora(p, ident):
             if e.startswith('../'): c.pop()
             e = e.split('/', 1)[1]
         return '/' + '/'.join(c + [e])
-    p = re.sub(r'(\s(?:src|href|poster|data-src)=["\'])([^"\']*)', lambda m: m[1] + u(m[2]), p); return re.sub(r'(url\(["\']?)([^)"\']+)', lambda m: m[1] + u(m[2]), p)
+    p = re.sub(r'(\s(?:src|href|poster|data-src)=["\'])([^"\']*)', lambda m: m[1] + u(m[2]), p); p = entre(p, lingua); return re.sub(r'(url\(["\']?)([^)"\']+)', lambda m: m[1] + u(m[2]), p)
 
 
 if __name__ == '__main__':
