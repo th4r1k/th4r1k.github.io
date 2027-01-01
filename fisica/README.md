@@ -2,7 +2,7 @@
 
 Física em português, como app para o celular. No ar em https://th4r1k.github.io/fisica/
 
-São 40 experimentos para mexer com os dedos, com 121 missões, 30 treinos com resolução passo a passo, 32 problemas, 124 perguntas conceituais, 38 estimativas, 208 cartões, uma calculadora que entende unidades, 167 fórmulas que se resolvem para qualquer letra e um livro de 51 capítulos com busca. O visual vem das fotografias estroboscópicas em preto e prata, e cor só aparece quando é física: o livro é o espectro real do Sol cortado em 51 faixas.
+São 40 experimentos para mexer com os dedos, com 121 missões, 30 treinos com resolução passo a passo, 32 problemas, 139 perguntas conceituais, 38 estimativas, 208 cartões, uma calculadora que entende unidades, 167 fórmulas que se resolvem para qualquer letra e um livro de 51 capítulos com busca. O visual vem das fotografias estroboscópicas em preto e prata, e cor só aparece quando é física: o livro é o espectro real do Sol cortado em 51 faixas.
 
 ## Instalar
 
