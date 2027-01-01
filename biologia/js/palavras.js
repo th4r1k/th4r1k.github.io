@@ -85,23 +85,35 @@ Replicação | A cópia do DNA. Cada cópia fica com uma fita velha e uma nova. 
 DNA polimerase | A enzima que copia o DNA e confere o que escreveu. | dna
 Histona | O carretel de proteína em que o DNA se enrola. | dna
 Genoma | O conjunto completo do DNA de um ser. | dna
+Nucleossomo | Um trecho de DNA enrolado em oito histonas, como linha no carretel. | dna
+Cromatina | O DNA junto com as proteínas que o embrulham. | dna
+Regra de Chargaff | No DNA de fita dupla há tanto A quanto T, e tanto C quanto G. | dna
 Transcrição | Copiar um gene do DNA para o RNA. | expressao
 Tradução | Ler o RNA e montar a proteína. | expressao
 Códon | Três letras do RNA que pedem um aminoácido ou mandam parar. | expressao
 Anticódon | As três letras do RNA transportador que se encaixam no códon. | expressao
 Éxon | O pedaço do gene que fica no RNA pronto. | expressao
 Íntron | O pedaço que é cortado fora. | expressao
+Fita molde | A fita do DNA que a polimerase lê para fazer o RNA. | expressao
+Fita codificante | A outra fita: igual ao RNA mensageiro, com T no lugar de U. | expressao
+Selenocisteína | A 21ª peça das proteínas, com selênio. Você a usa em 25 delas. | expressao
 Promotor | O trecho do DNA onde a leitura do gene começa. | regulacao
 Fator de transcrição | Proteína que gruda no DNA e liga ou desliga um gene. | regulacao
 Óperon | Grupo de genes de bactéria que liga e desliga junto. | regulacao
 Epigenética | Marcas sobre o DNA que mudam o uso do gene sem mudar as letras. | regulacao
 MicroRNA | RNA curtinho que cala mensagens. | regulacao
 Célula-tronco | Célula que ainda pode virar vários tipos. | regulacao
+Repressor | Proteína que senta no DNA e tranca um gene. | regulacao
+Imprinting | Gene que só funciona na cópia que veio do pai, ou só na da mãe. | regulacao
+RNA de interferência | RNA curto que manda picar o mensageiro com as letras iguais às dele. | regulacao
 Mutação | Qualquer mudança nas letras do DNA. | mutacoes
 Mutágeno | O que aumenta as mutações: ultravioleta, raios X, fumaça. | mutacoes
 Deleção | Perda de um pedaço do DNA. | mutacoes
 Transposon | Gene que pula de um lugar para outro no genoma. | mutacoes
 Poliploidia | Ter três ou mais conjuntos de cromossomos. Comum em plantas. | mutacoes
+Mutação silenciosa | Troca de letra que não muda o aminoácido. | mutacoes
+Antecipação | Doença que aparece mais cedo a cada geração, porque um trecho repetido cresce. | mutacoes
+Teste de Ames | Ver numa bactéria se uma substância causa mutação. | mutacoes
 Alelo | Cada uma das versões de um gene. | mendel
 Genótipo | As versões de genes que o ser carrega. | mendel
 Fenótipo | O que se vê ou se mede: cor, altura, doença. | mendel
@@ -109,6 +121,7 @@ Homozigoto | Com duas versões iguais do gene. | mendel
 Heterozigoto | Com duas versões diferentes. | mendel
 Dominante | A versão que aparece mesmo com uma cópia só. | mendel
 Recessivo | A versão que só aparece em dose dupla. | mendel
+Qui-quadrado | Conta que diz se a diferença entre o esperado e o contado cabe na sorte. | mendel
 Codominância | As duas versões aparecem juntas, como no sangue AB. | alem-de-mendel
 Dominância incompleta | O heterozigoto fica no meio: vermelha com branca dá rosa. | alem-de-mendel
 Epistasia | Um gene que esconde o efeito de outro. | alem-de-mendel

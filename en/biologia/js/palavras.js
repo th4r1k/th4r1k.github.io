@@ -84,23 +84,35 @@ Replication | The copying of DNA. Each copy ends up with one old strand and one 
 DNA polymerase | The enzyme that copies DNA and checks what it wrote. | dna
 Histone | The protein spool that DNA winds around. | dna
 Genome | The complete set of a living thing’s DNA. | dna
+Nucleosome | A stretch of DNA wound around eight histones, like thread on a spool. | dna
+Chromatin | DNA together with the proteins that wrap it. | dna
+Chargaff’s rule | In double-stranded DNA there is as much A as T, and as much C as G. | dna
 Transcription | Copying a gene from DNA to RNA. | expressao
 Translation | Reading the RNA and assembling the protein. | expressao
 Codon | Three letters of RNA that ask for an amino acid or say stop. | expressao
 Anticodon | The three letters of transfer RNA that fit onto the codon. | expressao
 Exon | The piece of the gene that stays in the finished RNA. | expressao
 Intron | The piece that is cut out. | expressao
+Template strand | The DNA strand the polymerase reads to make RNA. | expressao
+Coding strand | The other strand: same as messenger RNA, with T in place of U. | expressao
+Selenocysteine | The 21st building block of proteins, with selenium. You use it in 25 of them. | expressao
 Promoter | The stretch of DNA where the reading of the gene begins. | regulacao
 Transcription factor | A protein that sticks to DNA and turns a gene on or off. | regulacao
 Operon | A group of bacterial genes that turn on and off together. | regulacao
 Epigenetics | Marks on DNA that change how a gene is used without changing the letters. | regulacao
 MicroRNA | A very short RNA that silences messages. | regulacao
 Stem cell | A cell that can still become several types. | regulacao
+Repressor | A protein that sits on the DNA and locks a gene. | regulacao
+Imprinting | A gene that works only in the copy from the father, or only in the one from the mother. | regulacao
+RNA interference | Short RNA that has the messenger with matching letters chopped up. | regulacao
 Mutation | Any change in the letters of DNA. | mutacoes
 Mutagen | What increases mutations: ultraviolet, X-rays, smoke. | mutacoes
 Deletion | The loss of a piece of DNA. | mutacoes
 Transposon | A gene that jumps from one place to another in the genome. | mutacoes
 Polyploidy | Having three or more sets of chromosomes. Common in plants. | mutacoes
+Silent mutation | A letter change that doesn’t change the amino acid. | mutacoes
+Anticipation | A disease that appears earlier each generation, because a repeated stretch grows. | mutacoes
+Ames test | Checking in bacteria whether a substance causes mutation. | mutacoes
 Allele | Each of the versions of a gene. | mendel
 Genotype | The versions of genes that a living thing carries. | mendel
 Phenotype | What is seen or measured: color, height, disease. | mendel
@@ -108,6 +120,7 @@ Homozygote | With two identical versions of the gene. | mendel
 Heterozygote | With two different versions. | mendel
 Dominant | The version that shows even with a single copy. | mendel
 Recessive | The version that only shows in a double dose. | mendel
+Chi-square | A calculation that says whether the gap between expected and counted fits within luck. | mendel
 Codominance | Both versions appear together, as in AB blood. | alem-de-mendel
 Incomplete dominance | The heterozygote falls in the middle: red with white gives pink. | alem-de-mendel
 Epistasis | One gene that hides the effect of another. | alem-de-mendel

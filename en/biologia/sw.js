@@ -3,11 +3,11 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-biologia-1';
 const ARQUIVOS = {
- "index.html": "152396022bce",
+ "index.html": "bec14a9e6c77",
  "manifest.webmanifest": "3f5f74520055",
  "/biologia/css/aparelho.css": "53c38b094551",
  "/biologia/css/app.css": "119700968306",
- "dados/busca.json": "1aa49b1b7836",
+ "dados/busca.json": "b1704248fbfc",
  "/biologia/dados/corpo/agua.txt": "c179c4876e65",
  "/biologia/dados/corpo/ar.txt": "14095a45807a",
  "/biologia/dados/corpo/comida.txt": "c855db35167a",
@@ -211,9 +211,9 @@ const ARQUIVOS = {
  "js/lab-vida.js": "2c3190daded8",
  "js/laboratorio.js": "0ee3151a99dc",
  "js/livro.js": "0cf07dcf27ff",
- "js/palavras.js": "f349f5b8bfa4",
+ "js/palavras.js": "e0bb1c5f19b8",
  "js/partida.js": "7a3ac07369c7",
- "js/perguntas.js": "d5873422c409",
+ "js/perguntas.js": "6846dc660365",
  "js/praticar.js": "a8b7cc68175c",
  "js/problemas.js": "1f048c3dc15d",
  "js/professor.js": "3e40d5902cb6",
@@ -261,12 +261,12 @@ const ARQUIVOS = {
  "livro/11.html": "cf6979489e5b",
  "livro/12.html": "f65d3a9256ca",
  "livro/13.html": "ed8955d8b35f",
- "livro/14.html": "ba2ff979b151",
- "livro/15.html": "a9b768e68103",
- "livro/16.html": "3195e46798a7",
- "livro/17.html": "833c205383d5",
- "livro/18.html": "34c019673494",
- "livro/19.html": "6ba781a83bae",
+ "livro/14.html": "2a88bf60d143",
+ "livro/15.html": "91c7a9739045",
+ "livro/16.html": "b393b9faa04f",
+ "livro/17.html": "0a1c264f3b24",
+ "livro/18.html": "6ac8e30e28b0",
+ "livro/19.html": "52df514a91ab",
  "livro/20.html": "ecec1b471be1",
  "livro/21.html": "7b74bcb37fe4",
  "livro/22.html": "5b208682c5e8",
@@ -278,7 +278,7 @@ const ARQUIVOS = {
  "livro/28.html": "87ea09d8793b",
  "livro/29.html": "c1bc64945591",
  "livro/30.html": "eb1789567f2a",
- "livro/31.html": "a3a8a29530ba",
+ "livro/31.html": "dc51384c0fa9",
  "livro/32.html": "121a04eaebf1",
  "livro/33.html": "87eab678c5e3",
  "livro/34.html": "1ab365b46d66",
@@ -299,7 +299,7 @@ const ARQUIVOS = {
  "livro/49.html": "f77391cccf81",
  "livro/50.html": "dfe6e878c297",
  "livro/51.html": "d7cd49a64844",
- "livro/52.html": "87afcae2b288",
+ "livro/52.html": "6aa8892a3adb",
  "livro/53.html": "be04e720240e",
  "livro/54.html": "d889a84c2aac",
  "livro/55.html": "a8940661ac28",
@@ -311,7 +311,7 @@ const ARQUIVOS = {
  "livro/61.html": "410b90d6ba32",
  "livro/62.html": "457acab496a6",
  "livro/63.html": "81b57fe556fe",
- "livro/64.html": "2194aadb7b26"
+ "livro/64.html": "706898f42076"
 };
 const BASE = new URL('./', self.location).href;
 const chave = a => new URL(a, BASE).href + '?h=' + ARQUIVOS[a];
