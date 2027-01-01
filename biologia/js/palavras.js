@@ -305,6 +305,9 @@ Decompositor | Quem devolve os sais ao solo: fungos e bactérias. | ecologia
 Nicho | O ofício de uma espécie: o que come, onde e quando. | ecologia
 Espécie-chave | A que segura muitas outras. Tirada, a teia desaba. | ecologia
 Sucessão | A troca de espécies até a mata voltar. | ecologia
+Biomagnificação | Veneno que fica mais forte a cada andar da teia. | ecologia
+Cascata trófica | Mexer num andar da teia e mudar os que estão dois ou três abaixo. | ecologia
+Equitabilidade | Quão bem divididos estão os indivíduos entre as espécies. | ecologia
 Fixação de nitrogênio | Tirar nitrogênio do ar e fazer adubo. Só bactérias e arqueias sabem. | ciclos
 Nitrificação | Bactérias do solo que passam amônia a nitrato. | ciclos
 Sumidouro | Lugar que guarda mais carbono do que solta: mar, solo, mata crescendo. | ciclos
@@ -314,23 +317,37 @@ Comensalismo | Um ganha, e o outro nem nota. | relacoes
 Parasitismo | Um vive às custas do outro. | relacoes
 Mimetismo | Parecer-se com outra espécie para enganar. | relacoes
 Coevolução | Duas espécies que se mudam uma à outra. | relacoes
+Epífita | Planta que mora em cima de outra sem tirar nada dela. | relacoes
+Nicho realizado | A parte do nicho em que a espécie vive de fato, com as vizinhas em volta. | relacoes
+Parasitoide | Vive no hospedeiro como parasita e acaba por matá-lo. | relacoes
+Controle biológico | Usar o inimigo natural de uma praga no lugar do veneno. | relacoes
 Capacidade de suporte | Quantos indivíduos um lugar aguenta. | populacoes
 Crescimento exponencial | Crescer sempre na mesma proporção. Explode. | populacoes
 Crescimento logístico | Crescer em S, até o limite. | populacoes
 Densidade | Indivíduos por área. | populacoes
+Efeito Allee | Ser poucos demais atrapalha: falta par, falta vigia. | populacoes
+Transição demográfica | Primeiro caem as mortes, depois os nascimentos. | populacoes
 Bioma | Região com clima e vegetação próprios, como o Cerrado. | biomas
 Mata ciliar | A floresta da beira do rio, que segura a margem. | biomas
 Xerófita | Planta de lugar seco, como o mandacaru. | biomas
 Manguezal | Floresta de lama e maré, berçário do mar. | biomas
 Ecótono | A faixa de encontro entre dois ambientes. | biomas
+Plâncton | O que vive na água à deriva, grande ou pequeno. | biomas
+Nécton | O que nada contra a corrente: peixe, lula, baleia. | biomas
+Bentos | O que vive no fundo da água ou preso a ele. | biomas
+Zona fótica | A camada de cima da água, onde a luz ainda dá para a fotossíntese. | biomas
+Pneumatóforo | Raiz que sobe da lama para respirar, no mangue. | biomas
 Efeito estufa | O calor que certos gases seguram no ar. | ambiente
 Eutrofização | Adubo demais na água: explosão de algas e falta de oxigênio. | ambiente
-Bioacumulação | Veneno que se junta no corpo e aumenta a cada andar da teia. | ambiente
+Bioacumulação | Veneno que se junta no corpo mais depressa do que sai. | ambiente
 Chuva ácida | Chuva com ácidos da fumaça de carvão e petróleo. | ambiente
+Mitigação | Diminuir a causa da mudança do clima. Adaptação é aguentar o efeito. | ambiente
 Endêmico | Que só existe naquele lugar. | conservacao
 Espécie invasora | Espécie de fora que se espalha e expulsa as nativas. | conservacao
 Corredor ecológico | Faixa de mata que liga duas reservas. | conservacao
 Hotspot | Região com muita espécie única e muita ameaça, como a Mata Atlântica. | conservacao
+Efeito de borda | O que muda na beira da mata: mais sol, vento e cipó. | conservacao
+Refaunação | Devolver à mata os bichos que sumiram dela. | conservacao
 Geração espontânea | A ideia antiga de que a vida nascia da sujeira. Pasteur a enterrou. | historia
 Lineu | Carl von Linné, que criou o sistema de dois nomes para as espécies. | historia
 Biologia sintética | Montar ou reprogramar seres vivos com peças de DNA. | fronteiras

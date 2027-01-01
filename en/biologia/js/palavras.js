@@ -304,6 +304,9 @@ Decomposer | One that returns salts to the soil: fungi and bacteria. | ecologia
 Niche | A species’ trade: what it eats, where and when. | ecologia
 Keystone species | The one that holds up many others. Take it out and the web collapses. | ecologia
 Succession | The replacement of species until the forest returns. | ecologia
+Biomagnification | Poison that gets stronger at each level of the web. | ecologia
+Trophic cascade | Touching one level of the web and changing those two or three below. | ecologia
+Evenness | How evenly the individuals are divided among the species. | ecologia
 Nitrogen fixation | Taking nitrogen from the air and making fertilizer. Only bacteria and archaea know how. | ciclos
 Nitrification | Soil bacteria turning ammonia into nitrate. | ciclos
 Carbon sink | A place that stores more carbon than it releases: sea, soil, growing forest. | ciclos
@@ -313,23 +316,37 @@ Commensalism | One gains, and the other doesn’t even notice. | relacoes
 Parasitism | One lives at the other’s expense. | relacoes
 Mimicry | Looking like another species in order to deceive. | relacoes
 Coevolution | Two species that change each other. | relacoes
+Epiphyte | A plant that lives on top of another without taking anything from it. | relacoes
+Realized niche | The part of the niche where the species really lives, with its neighbors around. | relacoes
+Parasitoid | Lives in its host like a parasite and ends up killing it. | relacoes
+Biological control | Using a pest’s natural enemy in place of poison. | relacoes
 Carrying capacity | How many individuals a place can support. | populacoes
 Exponential growth | Growing always in the same proportion. It explodes. | populacoes
 Logistic growth | Growing in an S, up to the limit. | populacoes
 Density | Individuals per area. | populacoes
+Allee effect | Being too few gets in the way: no mates, no lookouts. | populacoes
+Demographic transition | First deaths fall, then births. | populacoes
 Biome | A region with its own climate and vegetation, like the Cerrado. | biomas
 Riparian forest | The forest at the river’s edge, which holds the bank. | biomas
 Xerophyte | A plant of dry places, like the mandacaru cactus. | biomas
 Mangrove | A forest of mud and tide, nursery of the sea. | biomas
 Ecotone | The strip where two environments meet. | biomas
+Plankton | What lives adrift in the water, large or small. | biomas
+Nekton | What swims against the current: fish, squid, whale. | biomas
+Benthos | What lives on the bottom of the water or attached to it. | biomas
+Photic zone | The top layer of the water, where there is still enough light for photosynthesis. | biomas
+Pneumatophore | A root that rises from the mud to breathe, in the mangrove. | biomas
 Greenhouse effect | The heat that certain gases hold in the air. | ambiente
 Eutrophication | Too much fertilizer in the water: an explosion of algae and a lack of oxygen. | ambiente
-Bioaccumulation | Poison that builds up in the body and increases at each level of the web. | ambiente
+Bioaccumulation | Poison that builds up in the body faster than it leaves. | ambiente
 Acid rain | Rain with acids from coal and oil smoke. | ambiente
+Mitigation | Reducing the cause of climate change. Adaptation is coping with the effect. | ambiente
 Endemic | Existing only in that place. | conservacao
 Invasive species | A species from outside that spreads and drives out the native ones. | conservacao
 Wildlife corridor | A strip of forest that links two reserves. | conservacao
 Hotspot | A region with many unique species and many threats, like the Atlantic Forest. | conservacao
+Edge effect | What changes at the edge of the forest: more sun, wind and vines. | conservacao
+Refaunation | Giving back to the forest the animals that vanished from it. | conservacao
 Spontaneous generation | The old idea that life was born from dirt. Pasteur buried it. | historia
 Linnaeus | Carl von Linné, who created the two-name system for species. | historia
 Synthetic biology | Assembling or reprogramming living things with pieces of DNA. | fronteiras
