@@ -11,7 +11,7 @@ export const APPS = [
   { id: 'japones', url: '/japones/', nome: 'Guia Completo de Japonês', curto: 'Japonês', txt: 'Do hiragana ao N1, em português: 46 estações, revisão, escrita à mão e dicionário.', cor: '#ffffff', tinta: '#17191e', faixa: '#e60012', fonte: 'ja', lado: 1 },
   { id: 'poker', url: '/poker/', nome: 'Poker para campeões', curto: 'Poker', txt: 'Treine contra cinco adversários e veja a nota de cada decisão. Sem dinheiro.', cor: '#5c1029', tinta: '#ffffff', faixa: '#e9a7b8', fonte: 'po', lado: -1 },
   // na lista ela tem um bloco próprio, que abre e mostra as estantes (biblioteca/lista.html)
-  { id: 'biblioteca', url: '/biblioteca/', nome: 'Biblioteca', curto: 'Biblioteca', txt: '56 livros para ler e consultar, da arte à computação, com busca por assunto.', cor: '#1f5c46', tinta: '#fff6e0', faixa: '#e3b04b', fonte: 'bi', lado: 0 },
+  { id: 'biblioteca', url: '/biblioteca/', nome: 'Biblioteca', curto: 'Biblioteca', txt: '57 livros para ler e consultar, da arte à computação, com busca por assunto.', cor: '#1f5c46', tinta: '#fff6e0', faixa: '#e3b04b', fonte: 'bi', lado: 0 },
 ];
 // Os mesmos apps em inglês: nome, nome curto e frase. Os que ainda não foram traduzidos por dentro avisam no fim da frase (SO_PT)
 export const EN = {
@@ -24,7 +24,7 @@ export const EN = {
   xadrez: ['Chess', 'Chess', 'Play against opponents of many levels, train tactics and analyze your games.'],
   japones: ['Complete Guide to Japanese', 'Japanese', 'From hiragana to N1: 46 stations, spaced review, handwriting and a dictionary.'],
   poker: ['Poker for champions', 'Poker', 'Train against five opponents and see the grade of each decision. No money involved.'],
-  biblioteca: ['Library', 'Library', '56 books to read and look things up, from art to computing, with search by topic.'],
+  biblioteca: ['Library', 'Library', '57 books to read and look things up, from art to computing, with search by topic.'],
 };
 export const TRADUZIDOS = ['biblioteca', 'matematica', 'fisica', 'quimica', 'biologia', 'calistenia', 'xadrez', 'ferias'], SO_PT = ' In Portuguese for now.';
 /** o app no idioma da página */

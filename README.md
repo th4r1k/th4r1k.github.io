@@ -33,10 +33,10 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 ### Ler e consultar
 
-A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 56 livros em oito estantes, com busca no texto inteiro.
+A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 57 livros em oito estantes, com busca no texto inteiro.
 
 <details>
-<summary>Ver os 56 livros</summary>
+<summary>Ver os 57 livros</summary>
 
 **Arte e ateliê** (5): [Museu de bolso](https://th4r1k.github.io/biblioteca/arte/) · [Acrílica sobre madeira](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [A tela antes da tinta](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Teoria da cor para pintar](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Teoria musical](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
@@ -44,7 +44,7 @@ A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 56 livros em oito e
 
 **Natureza, campo e céu** (6): [Plantas, da raiz à flor](https://th4r1k.github.io/biblioteca/plantas/) · [Aves, dinossauros com penas](https://th4r1k.github.io/biblioteca/aves/) · [O céu do sul ao telescópio](https://th4r1k.github.io/biblioteca/estrelas/) · [Escalada, do ginásio à montanha](https://th4r1k.github.io/biblioteca/escalada/) · [Soja, do solo ao porto](https://th4r1k.github.io/biblioteca/soja/) · [Frangos de corte, lote a lote](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
 
-**Corpo e saúde** (12): [Primeiros socorros em casa](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [O corpo humano](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Comer bem, sem dieta da moda](https://th4r1k.github.io/biblioteca/alimentacao/) · [Fôlego, força e mobilidade](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Plantas medicinais](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Rinite: respirar melhor](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto e a tireoide](https://th4r1k.github.io/biblioteca/hashimoto/) · [Câncer: entender e agir](https://th4r1k.github.io/biblioteca/cancer/) · [Demência: entender e cuidar](https://th4r1k.github.io/biblioteca/demencia/) · [Conviver com o Alzheimer](https://th4r1k.github.io/biblioteca/alzheimer/) · [Parar de fumar](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hipnose contra o cigarro](https://th4r1k.github.io/biblioteca/hipnoterapia/)
+**Corpo e saúde** (13): [Primeiros socorros em casa](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [O corpo humano](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Comer bem, sem dieta da moda](https://th4r1k.github.io/biblioteca/alimentacao/) · [Fôlego, força e mobilidade](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Plantas medicinais](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Plantas tóxicas](https://th4r1k.github.io/biblioteca/plantas-toxicas/) · [Rinite: respirar melhor](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto e a tireoide](https://th4r1k.github.io/biblioteca/hashimoto/) · [Câncer: entender e agir](https://th4r1k.github.io/biblioteca/cancer/) · [Demência: entender e cuidar](https://th4r1k.github.io/biblioteca/demencia/) · [Conviver com o Alzheimer](https://th4r1k.github.io/biblioteca/alzheimer/) · [Parar de fumar](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hipnose contra o cigarro](https://th4r1k.github.io/biblioteca/hipnoterapia/)
 
 **Computação e IA** (11): [Compêndio de computação](https://th4r1k.github.io/biblioteca/computacao/) · [Inteligência artificial por dentro](https://th4r1k.github.io/biblioteca/inteligencia-artificial/) · [IA no seu computador](https://th4r1k.github.io/biblioteca/ia-local/) · [Servidores MCP na prática](https://th4r1k.github.io/biblioteca/servidores-mcp/) · [Programar com IA](https://th4r1k.github.io/biblioteca/programar-com-ia/) · [150 problemas em Groovy](https://th4r1k.github.io/biblioteca/programacao-competitiva/) · [PostgreSQL por dentro](https://th4r1k.github.io/biblioteca/postgresql/) · [Provar teoremas com Lean](https://th4r1k.github.io/biblioteca/lean/) · [RSA: a força dos primos](https://th4r1k.github.io/biblioteca/rsa/) · [Bitcoin, bloco a bloco](https://th4r1k.github.io/biblioteca/bitcoin/) · [Pentest com IA local](https://th4r1k.github.io/biblioteca/pentest/)
 
@@ -132,10 +132,10 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 ### Read and look things up
 
-The **[Library](https://th4r1k.github.io/biblioteca/)** has 56 books on eight shelves, with full-text search.
+The **[Library](https://th4r1k.github.io/biblioteca/)** has 57 books on eight shelves, with full-text search.
 
 <details>
-<summary>See all 56 books</summary>
+<summary>See all 57 books</summary>
 
 **Art and studio** (5): [Pocket museum](https://th4r1k.github.io/biblioteca/arte/) · [Acrylics on wood](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [Preparing a canvas](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Colour theory for painting](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Music theory](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
@@ -143,7 +143,7 @@ The **[Library](https://th4r1k.github.io/biblioteca/)** has 56 books on eight sh
 
 **Nature, farming and sky** (6): [Plants, from root to flower](https://th4r1k.github.io/biblioteca/plantas/) · [Birds, dinosaurs with feathers](https://th4r1k.github.io/biblioteca/aves/) · [The southern sky by telescope](https://th4r1k.github.io/biblioteca/estrelas/) · [Climbing, from gym to mountain](https://th4r1k.github.io/biblioteca/escalada/) · [Soybeans, from soil to port](https://th4r1k.github.io/biblioteca/soja/) · [Broiler chickens, flock by flock](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
 
-**Body and health** (12): [First aid at home](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [The human body](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Eating well, without fad diets](https://th4r1k.github.io/biblioteca/alimentacao/) · [Stamina, strength and mobility](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Medicinal plants](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Rhinitis: breathing better](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto's and the thyroid](https://th4r1k.github.io/biblioteca/hashimoto/) · [Cancer: understanding and acting](https://th4r1k.github.io/biblioteca/cancer/) · [Dementia: understanding and caring](https://th4r1k.github.io/biblioteca/demencia/) · [Living with Alzheimer's](https://th4r1k.github.io/biblioteca/alzheimer/) · [Quitting smoking](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hypnosis against smoking](https://th4r1k.github.io/biblioteca/hipnoterapia/)
+**Body and health** (13): [First aid at home](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [The human body](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Eating well, without fad diets](https://th4r1k.github.io/biblioteca/alimentacao/) · [Stamina, strength and mobility](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Medicinal plants](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Toxic plants](https://th4r1k.github.io/biblioteca/plantas-toxicas/) · [Rhinitis: breathing better](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto's and the thyroid](https://th4r1k.github.io/biblioteca/hashimoto/) · [Cancer: understanding and acting](https://th4r1k.github.io/biblioteca/cancer/) · [Dementia: understanding and caring](https://th4r1k.github.io/biblioteca/demencia/) · [Living with Alzheimer's](https://th4r1k.github.io/biblioteca/alzheimer/) · [Quitting smoking](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hypnosis against smoking](https://th4r1k.github.io/biblioteca/hipnoterapia/)
 
 **Computing and AI** (11): [Compendium of computing](https://th4r1k.github.io/biblioteca/computacao/) · [Artificial intelligence from the inside](https://th4r1k.github.io/biblioteca/inteligencia-artificial/) · [AI on your own computer](https://th4r1k.github.io/biblioteca/ia-local/) · [MCP servers in practice](https://th4r1k.github.io/biblioteca/servidores-mcp/) · [Programming with AI](https://th4r1k.github.io/biblioteca/programar-com-ia/) · [150 problems in Groovy](https://th4r1k.github.io/biblioteca/programacao-competitiva/) · [PostgreSQL from the inside](https://th4r1k.github.io/biblioteca/postgresql/) · [Proving theorems with Lean](https://th4r1k.github.io/biblioteca/lean/) · [RSA: the strength of primes](https://th4r1k.github.io/biblioteca/rsa/) · [Bitcoin, block by block](https://th4r1k.github.io/biblioteca/bitcoin/) · [Pentesting with local AI](https://th4r1k.github.io/biblioteca/pentest/)
 
