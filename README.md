@@ -33,16 +33,16 @@ Cursos, jogos, treinos e livros gratuitos, feitos para divulgar e compartilhar c
 
 ### Ler e consultar
 
-A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 58 livros em oito estantes, com busca no texto inteiro.
+A **[Biblioteca](https://th4r1k.github.io/biblioteca/)** tem 59 livros em oito estantes, com busca no texto inteiro.
 
 <details>
-<summary>Ver os 58 livros</summary>
+<summary>Ver os 59 livros</summary>
 
 **Arte e ateliê** (5): [Museu de bolso](https://th4r1k.github.io/biblioteca/arte/) · [Acrílica sobre madeira](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [A tela antes da tinta](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Teoria da cor para pintar](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Teoria musical](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
 **Ideias e perguntas** (3): [Compêndio de filosofia](https://th4r1k.github.io/biblioteca/filosofia/) · [O que é o tempo](https://th4r1k.github.io/biblioteca/tempo/) · [Decidir com clareza](https://th4r1k.github.io/biblioteca/decisao/)
 
-**Natureza, campo e céu** (6): [Plantas, da raiz à flor](https://th4r1k.github.io/biblioteca/plantas/) · [Aves, dinossauros com penas](https://th4r1k.github.io/biblioteca/aves/) · [O céu do sul ao telescópio](https://th4r1k.github.io/biblioteca/estrelas/) · [Escalada, do ginásio à montanha](https://th4r1k.github.io/biblioteca/escalada/) · [Soja, do solo ao porto](https://th4r1k.github.io/biblioteca/soja/) · [Frangos de corte, lote a lote](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
+**Natureza, campo e céu** (7): [Plantas, da raiz à flor](https://th4r1k.github.io/biblioteca/plantas/) · [Aves, dinossauros com penas](https://th4r1k.github.io/biblioteca/aves/) · [Nuvens](https://th4r1k.github.io/biblioteca/nuvens/) · [O céu do sul ao telescópio](https://th4r1k.github.io/biblioteca/estrelas/) · [Escalada, do ginásio à montanha](https://th4r1k.github.io/biblioteca/escalada/) · [Soja, do solo ao porto](https://th4r1k.github.io/biblioteca/soja/) · [Frangos de corte, lote a lote](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
 
 **Corpo e saúde** (14): [Primeiros socorros em casa](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [O corpo humano](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Comer bem, sem dieta da moda](https://th4r1k.github.io/biblioteca/alimentacao/) · [Fôlego, força e mobilidade](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Plantas comestíveis](https://th4r1k.github.io/biblioteca/plantas-comestiveis/) · [Plantas medicinais](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Plantas tóxicas](https://th4r1k.github.io/biblioteca/plantas-toxicas/) · [Rinite: respirar melhor](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto e a tireoide](https://th4r1k.github.io/biblioteca/hashimoto/) · [Câncer: entender e agir](https://th4r1k.github.io/biblioteca/cancer/) · [Demência: entender e cuidar](https://th4r1k.github.io/biblioteca/demencia/) · [Conviver com o Alzheimer](https://th4r1k.github.io/biblioteca/alzheimer/) · [Parar de fumar](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hipnose contra o cigarro](https://th4r1k.github.io/biblioteca/hipnoterapia/)
 
@@ -132,16 +132,16 @@ Free courses, games, training apps and books, made to spread and share knowledge
 
 ### Read and look things up
 
-The **[Library](https://th4r1k.github.io/biblioteca/)** has 58 books on eight shelves, with full-text search.
+The **[Library](https://th4r1k.github.io/biblioteca/)** has 59 books on eight shelves, with full-text search.
 
 <details>
-<summary>See all 58 books</summary>
+<summary>See all 59 books</summary>
 
 **Art and studio** (5): [Pocket museum](https://th4r1k.github.io/biblioteca/arte/) · [Acrylics on wood](https://th4r1k.github.io/biblioteca/acrilica-em-madeira/) · [Preparing a canvas](https://th4r1k.github.io/biblioteca/preparar-tela/) · [Colour theory for painting](https://th4r1k.github.io/biblioteca/teoria-da-cor/) · [Music theory](https://th4r1k.github.io/biblioteca/teoria-musical/)
 
 **Ideas and questions** (3): [Compendium of philosophy](https://th4r1k.github.io/biblioteca/filosofia/) · [What time is](https://th4r1k.github.io/biblioteca/tempo/) · [Deciding clearly](https://th4r1k.github.io/biblioteca/decisao/)
 
-**Nature, farming and sky** (6): [Plants, from root to flower](https://th4r1k.github.io/biblioteca/plantas/) · [Birds, dinosaurs with feathers](https://th4r1k.github.io/biblioteca/aves/) · [The southern sky by telescope](https://th4r1k.github.io/biblioteca/estrelas/) · [Climbing, from gym to mountain](https://th4r1k.github.io/biblioteca/escalada/) · [Soybeans, from soil to port](https://th4r1k.github.io/biblioteca/soja/) · [Broiler chickens, flock by flock](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
+**Nature, farming and sky** (7): [Plants, from root to flower](https://th4r1k.github.io/biblioteca/plantas/) · [Birds, dinosaurs with feathers](https://th4r1k.github.io/biblioteca/aves/) · [Clouds](https://th4r1k.github.io/biblioteca/nuvens/) · [The southern sky by telescope](https://th4r1k.github.io/biblioteca/estrelas/) · [Climbing, from gym to mountain](https://th4r1k.github.io/biblioteca/escalada/) · [Soybeans, from soil to port](https://th4r1k.github.io/biblioteca/soja/) · [Broiler chickens, flock by flock](https://th4r1k.github.io/biblioteca/frangos-de-corte/)
 
 **Body and health** (14): [First aid at home](https://th4r1k.github.io/biblioteca/primeiros-socorros/) · [The human body](https://th4r1k.github.io/biblioteca/corpo-humano/) · [Eating well, without fad diets](https://th4r1k.github.io/biblioteca/alimentacao/) · [Stamina, strength and mobility](https://th4r1k.github.io/biblioteca/condicao-fisica/) · [Edible plants](https://th4r1k.github.io/biblioteca/plantas-comestiveis/) · [Medicinal plants](https://th4r1k.github.io/biblioteca/plantas-medicinais/) · [Toxic plants](https://th4r1k.github.io/biblioteca/plantas-toxicas/) · [Rhinitis: breathing better](https://th4r1k.github.io/biblioteca/rinite/) · [Hashimoto's and the thyroid](https://th4r1k.github.io/biblioteca/hashimoto/) · [Cancer: understanding and acting](https://th4r1k.github.io/biblioteca/cancer/) · [Dementia: understanding and caring](https://th4r1k.github.io/biblioteca/demencia/) · [Living with Alzheimer's](https://th4r1k.github.io/biblioteca/alzheimer/) · [Quitting smoking](https://th4r1k.github.io/biblioteca/parar-de-fumar/) · [Hypnosis against smoking](https://th4r1k.github.io/biblioteca/hipnoterapia/)
 
