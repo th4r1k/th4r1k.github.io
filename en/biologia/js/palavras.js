@@ -318,20 +318,33 @@ Blastocyst | The hollow ball of cells that sticks to the uterus. | embriologia
 Gastrulation | The folding that creates the three layers of the body. | embriologia
 Morphogen | A signal that tells each cell where it is, according to the dose. | embriologia
 Hox genes | The genes that mark the regions of the body, from flies to humans. | embriologia
+Morula | The solid little ball of cells of day four. | embriologia
+Implantation | The blastocyst sticks to the uterus and buries itself in it. | embriologia
+Blastopore | The first hole in the embryo, which becomes the mouth or the anus. | embriologia
+Foramen ovale | The hole in the fetal heart, which closes at birth. | embriologia
 Epithelium | A tissue of cells stuck together, which covers and lines. | histologia
 Connective tissue | Cells scattered in a material they make themselves: bone, tendon, fat, blood. | histologia
 Collagen | The protein rope of skin, bone and tendon. | histologia
 Osteoblast | The cell that builds bone. The osteoclast takes it apart. | histologia
 Platelet | A piece of a cell that plugs the hole in the vessel. | histologia
+Fibroblast | The cell that weaves collagen, including the scar’s. | histologia
+Fibrin | The threads that make the net of a clot. | histologia
+Carcinoma | Cancer that starts in an epithelium. | histologia
 Bile | The liver’s detergent, which breaks fat into drops. | digestao
 Peristalsis | The wave of squeezing that pushes food along. | digestao
 Villus | The little finger of the intestine that absorbs food. | digestao
 Pepsin | The stomach’s enzyme, which cuts proteins in acid. | digestao
+Lactase | The enzyme that cuts the sugar in milk. | digestao
+Emulsification | Splitting a drop of fat into droplets, which is bile’s job. | digestao
+Helicobacter pylori | The stomach bacterium that causes ulcers and, sometimes, cancer. | digestao
 Alveolus | The little air sac where oxygen passes into the blood. | respirar
 Diaphragm | The muscle that pulls air in. | respirar
 Hemoglobin | The red protein that carries oxygen. | respirar
 Hypoxia | A lack of oxygen in the tissues. | respirar
 Surfactant | The lungs’ detergent, which keeps the alveolus from sticking together. | respirar
+Residual volume | The air that never leaves the lungs. | respirar
+Myoglobin | Hemoglobin’s relative that stores oxygen in muscle. | respirar
+Bohr effect | With acid and heat, hemoglobin lets go of more oxygen. | respirar
 Systole | The squeeze of the heart. | circulacao
 Diastole | The rest, in which it fills. | circulacao
 Artery | A vessel that leaves the heart. | circulacao

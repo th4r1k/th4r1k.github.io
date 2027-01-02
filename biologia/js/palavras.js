@@ -319,20 +319,33 @@ Blastocisto | A bola oca de células que gruda no útero. | embriologia
 Gastrulação | A dobra que cria as três camadas do corpo. | embriologia
 Morfógeno | Sinal que diz a cada célula onde ela está, conforme a dose. | embriologia
 Genes Hox | Os genes que marcam as regiões do corpo, da mosca ao homem. | embriologia
+Mórula | A bolinha maciça de células do quarto dia. | embriologia
+Nidação | O blastocisto gruda no útero e se enterra nele. | embriologia
+Blastóporo | O primeiro buraco do embrião, que vira boca ou ânus. | embriologia
+Forame oval | O furo no coração do feto, que se fecha ao nascer. | embriologia
 Epitélio | Tecido de células coladas, que cobre e forra. | histologia
 Tecido conjuntivo | Células espalhadas num material que elas mesmas fazem: osso, tendão, gordura, sangue. | histologia
 Colágeno | A corda de proteína da pele, do osso e do tendão. | histologia
 Osteoblasto | A célula que constrói osso. O osteoclasto o desmonta. | histologia
 Plaqueta | Pedaço de célula que tapa o furo do vaso. | histologia
+Fibroblasto | A célula que tece o colágeno, inclusive o da cicatriz. | histologia
+Fibrina | Os fios que fazem a rede do coágulo. | histologia
+Carcinoma | Câncer que nasce de um epitélio. | histologia
 Bile | O detergente do fígado, que parte a gordura em gotas. | digestao
 Peristaltismo | A onda de aperto que empurra a comida. | digestao
 Vilosidade | O dedinho do intestino que absorve a comida. | digestao
 Pepsina | A enzima do estômago, que corta proteínas no ácido. | digestao
+Lactase | A enzima que corta o açúcar do leite. | digestao
+Emulsificação | Partir a gota de gordura em gotinhas, o serviço da bile. | digestao
+Helicobacter pylori | A bactéria do estômago que causa úlcera e, às vezes, câncer. | digestao
 Alvéolo | A bolsinha de ar onde o oxigênio passa para o sangue. | respirar
 Diafragma | O músculo que puxa o ar para dentro. | respirar
 Hemoglobina | A proteína vermelha que carrega oxigênio. | respirar
 Hipóxia | Falta de oxigênio nos tecidos. | respirar
 Surfactante | O detergente do pulmão, que não deixa o alvéolo grudar. | respirar
+Volume residual | O ar que nunca sai do pulmão. | respirar
+Mioglobina | A parente da hemoglobina que guarda oxigênio no músculo. | respirar
+Efeito Bohr | Com ácido e calor, a hemoglobina larga mais oxigênio. | respirar
 Sístole | O aperto do coração. | circulacao
 Diástole | O descanso, em que ele se enche. | circulacao
 Artéria | Vaso que sai do coração. | circulacao
