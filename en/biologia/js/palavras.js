@@ -163,6 +163,10 @@ Analogy | A likeness that comes from the same way of life, not from kinship. | e
 Convergence | Distant lines that arrive at the same solution. | evolucao
 Vestigial | An organ left over from the past that hardly serves anymore. | evolucao
 Sexual selection | The advantage of those who find a mate, even if it hinders survival. | evolucao
+Lamarckism | The idea, mistaken, that what the body gains through use passes to the offspring. | evolucao
+Directional selection | One extreme has the advantage, and the average moves. | evolucao
+Stabilizing selection | The middle has the advantage, and the curve narrows. | evolucao
+Disruptive selection | Both extremes have the advantage, and the middle disappears. | evolucao
 Genetic drift | A change by chance in gene versions. Strong in small populations. | genetica-de-populacoes
 Founder effect | A few start a population and take only part of the variety with them. | genetica-de-populacoes
 Bottleneck | When almost all die and the variety goes with them. | genetica-de-populacoes
@@ -198,15 +202,24 @@ Ribozyme | RNA that works as an enzyme. | origem-da-vida
 Protocell | A bubble of fat with chemistry inside, before the first cell. | origem-da-vida
 Chemosynthesis | Making food with the energy of chemical reactions, without light. | origem-da-vida
 Homochirality | The fact that life uses only one of the two mirror forms of molecules. | origem-da-vida
+Biogenesis | The idea that every living thing is born from another living thing. | origem-da-vida
+Heterotrophic hypothesis | The first cell ate ready-made molecules. | origem-da-vida
+Autotrophic hypothesis | The first cell made its own food, with energy from the rocks. | origem-da-vida
 Fossil | The remains or mark of an ancient living thing kept in rock. | tempo-geologico
 Half-life | The time in which half of a radioactive material breaks down. | tempo-geologico
 Stratum | A layer of rock. | tempo-geologico
 Mass extinction | The disappearance of a large share of species in a short time. There were five big ones. | tempo-geologico
 Stromatolite | Layered rock made by mats of bacteria. | tempo-geologico
+Relative dating | Saying what came before and what came after, from the layers. | tempo-geologico
+Pangaea | The single continent, from about 335 to 200 million years ago. | tempo-geologico
+Gondwana | The southern half of Pangaea, from which South America and Africa came. | tempo-geologico
 Hominin | Our line, since the split from the chimpanzee. | evolucao-humana
 Bipedalism | Walking on two feet. | evolucao-humana
 Neanderthal | A people that were cousins of ours, who lived in Europe and Asia until 40 thousand years ago. | evolucao-humana
 Denisovan | An ancient people of Asia, discovered through DNA in 2010. | evolucao-humana
+Megafauna | The giant animals that vanished at the end of the last ice age. | evolucao-humana
+Foramen magnum | The hole in the skull where the spinal cord comes out. | evolucao-humana
+Sambaqui | A mound of shells built by ancient peoples of the Brazilian coast. | evolucao-humana
 Capsid | The protein shell of the virus. | virus
 Retrovirus | An RNA virus that writes its genes into our DNA, like HIV. | virus
 Bacteriophage | A virus that attacks bacteria. | virus

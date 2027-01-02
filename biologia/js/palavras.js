@@ -164,6 +164,10 @@ Analogia | Parecença que vem do mesmo modo de vida, não do parentesco. | evolu
 Convergência | Linhas distantes que chegam à mesma solução. | evolucao
 Vestigial | Órgão que sobrou do passado e quase não serve mais. | evolucao
 Seleção sexual | Vantagem de quem consegue par, mesmo que atrapalhe a sobrevivência. | evolucao
+Lamarckismo | A ideia, errada, de que o que o corpo ganha com o uso passa aos filhos. | evolucao
+Seleção direcional | Um dos extremos leva vantagem, e a média anda. | evolucao
+Seleção estabilizadora | O do meio leva vantagem, e a curva se estreita. | evolucao
+Seleção disruptiva | Os dois extremos levam vantagem, e o meio some. | evolucao
 Deriva genética | Mudança por acaso nas versões dos genes. Forte em população pequena. | genetica-de-populacoes
 Efeito fundador | Poucos começam uma população e levam só parte da variedade. | genetica-de-populacoes
 Gargalo | Quando quase todos morrem e a variedade vai embora com eles. | genetica-de-populacoes
@@ -199,15 +203,24 @@ Ribozima | RNA que trabalha como enzima. | origem-da-vida
 Protocélula | Bolha de gordura com química dentro, antes da primeira célula. | origem-da-vida
 Quimiossíntese | Fazer comida com a energia de reações químicas, sem luz. | origem-da-vida
 Homoquiralidade | O fato de a vida usar só uma das duas formas espelhadas das moléculas. | origem-da-vida
+Biogênese | A ideia de que todo ser vivo nasce de outro ser vivo. | origem-da-vida
+Hipótese heterotrófica | A primeira célula comia moléculas prontas. | origem-da-vida
+Hipótese autotrófica | A primeira célula fazia a própria comida, com energia das pedras. | origem-da-vida
 Fóssil | Resto ou marca de um ser antigo guardado na rocha. | tempo-geologico
 Meia-vida | O tempo em que metade de um material radioativo se desmancha. | tempo-geologico
 Estrato | Uma camada de rocha. | tempo-geologico
 Extinção em massa | Sumiço de grande parte das espécies em pouco tempo. Houve cinco grandes. | tempo-geologico
 Estromatólito | Rocha em camadas feita por tapetes de bactérias. | tempo-geologico
+Datação relativa | Dizer o que veio antes e o que veio depois, pelas camadas. | tempo-geologico
+Pangeia | O continente único, de uns 335 a 200 milhões de anos atrás. | tempo-geologico
+Gondwana | A metade sul da Pangeia, de onde saíram a América do Sul e a África. | tempo-geologico
 Hominínio | A nossa linha, desde a separação do chimpanzé. | evolucao-humana
 Bipedalismo | Andar em dois pés. | evolucao-humana
 Neandertal | Povo primo do nosso, que viveu na Europa e na Ásia até 40 mil anos atrás. | evolucao-humana
 Denisovano | Povo antigo da Ásia, descoberto pelo DNA em 2010. | evolucao-humana
+Megafauna | Os bichos gigantes que sumiram no fim da última era do gelo. | evolucao-humana
+Forame magno | O furo do crânio por onde sai a medula. | evolucao-humana
+Sambaqui | Monte de conchas erguido por povos antigos do litoral. | evolucao-humana
 Capsídeo | A casca de proteína do vírus. | virus
 Retrovírus | Vírus de RNA que escreve seus genes no nosso DNA, como o HIV. | virus
 Bacteriófago | Vírus que ataca bactérias. | virus
