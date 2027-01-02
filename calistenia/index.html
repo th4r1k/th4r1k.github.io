@@ -70,7 +70,7 @@ sup{font-size:.72em;line-height:0}sup a{text-decoration:none;padding:4px 1px}
 @media(min-width:900px){body{padding-bottom:40px}html{scroll-padding-top:86px}.abas-pe{display:none}#topo{position:sticky;top:0;z-index:20;min-height:62px;padding-inline:max(24px,var(--borda))}.marca{font-size:19px}.abas-topo{display:flex;gap:4px;order:1}.abas-topo a{display:flex;align-items:center;gap:8px;min-height:50px;padding:8px 13px;color:#ffffffd9;text-decoration:none;font-weight:600}.abas-topo .ic{width:21px;height:21px}.abas-topo a:hover{color:#fff}.abas-topo [aria-current]{color:#171c24;background:var(--cano)}}
 .cab{position:relative;max-width:var(--larg);margin:8px auto 0;padding:34px calc(var(--g) + 96px) 8px var(--g);min-height:132px}.pend{position:absolute;right:calc(var(--g) - 6px);top:-20px;width:80px;z-index:2;--pl:var(--bg);--fig:var(--azul);--fso:#0a5294;--rou:var(--tijolo);--cab:var(--ink);--lon:#5c93c2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pend{--fig:#8fc3ee;--fso:#74aedd;--lon:#4a7ba5;--cab:#dfe5ea}}:root[data-theme=dark] .pend{--fig:#8fc3ee;--fso:#74aedd;--lon:#4a7ba5;--cab:#dfe5ea}
-.cab2{padding-top:22px}.solto{background:none!important;overflow:visible!important}
+.cab2{padding-top:22px}.cab2 h1+.dica{margin-top:8px}.solto{background:none!important;overflow:visible!important}
 
 /* abertura */
 .hero{color:#fff;--pl:var(--ceu);--fig:#fff;--fso:#cfe0f0;--lon:#9cc3e4;--rou:var(--tijolo);--rol:#8f2c1a;--cab:#041c35;--mu1:#ffc928;--mu2:#ffe9a8}.hero :focus-visible{outline-color:#fff}
@@ -1495,7 +1495,7 @@ function resolve(it,{leve=0,curto=0,volta=0,usados}={}){
   const o={e:e.id,l,n,u:e.u,lado:e.lado,pr};
   if(it.min)return{...o,min:it.min,s:1,r:[it.min,it.min],u:'min',lado:'',d:60,pr:0};
   o.s=it.s||e.s;o.r=faixaDe(it,e,l,n);o.d=it.d||90;
-  if(it.par)o.par=it.par;if(e.carga)o.carga=1;if(e.obs)o.obs=e.obs;if(it.obs)o.obs=it.obs;if(it.tent&&e.id===it.x){o.tent=1;o.obs='Uma tentativa, descansado. Se não sair, marque 0 e siga.'}
+  if(it.par)o.par=it.par;if(e.carga)o.carga=1;if(e.obs)o.obs=e.obs;if(it.obs)o.obs=it.obs;if(it.tent&&e.id===it.x){o.tent=1;o.obs='Faça descansado. Se não sair, marque 0 e siga.'}
   if(leve)o.s=Math.ceil(o.s/2);else if(volta)o.s=Math.max(1,Math.round(o.s*2/3));if(curto){o.s=Math.min(o.s,2);o.d=Math.min(o.d,60)}
   return o;
 }
@@ -1510,7 +1510,7 @@ const tempoSerie=i=>i.min?i.min*60:(i.u==='s'?i.r[1]+6:(i.r[0]+i.r[1])/2*4)*(i.l
 const duracao=(its,aq=8)=>Math.max(5,Math.round((its.reduce((t,i)=>t+i.s*tempoSerie(i),0)/60+aq)/5)*5);
 const uni=(u,n)=>u==='s'?'s':u==='min'?'min':n===1?'repetição':'repetições';
 const porLado=l=>l?` por ${l}`:'';
-const faixaTxt=i=>i.min?`${i.min} min de prática`:`${i.s} × ${i.r[0]===i.r[1]?i.r[0]:i.r[0]+' a '+i.r[1]}${i.u==='s'?' s':''}${porLado(i.lado)}`;
+const faixaTxt=i=>i.min?`${i.min} min de prática`:i.tent?'1 tentativa':`${i.s} × ${i.r[0]===i.r[1]?i.r[0]:i.r[0]+' a '+i.r[1]}${i.u==='s'?' s':''}${porLado(i.lado)}`;
 const metaTxt=e=>`${e.s} × ${e.r}${e.u==='s'?' s':''}${porLado(e.lado)}`;
 /* habilidade só conta como começada quando a pessoa treinou, escolheu no plano ou marcou a etapa */
 const noPlano=id=>plano().sess.some(s=>itensDe(s).some(i=>i.h===id||i.h==='@puxar'&&est.hab.puxar===id||i.h==='@empurrar'&&est.hab.empurrar===id));
@@ -2481,7 +2481,8 @@ const t=(b,d)=>{const k=b.dataset.v;rasc[k]=Math.max(0,Math.min(999,(+rasc[k]||0
 function edLista(q){const r=q?acha(q).filter(e=>!e.mob):null,fam=[...FAM,...HAB].filter(F=>!q||r.some(e=>e.F===F)||semAc(F.nome).includes(semAc(q)));
   return `${fam.length?`<h3>Segue a sua etapa</h3><ul class="lin curta">${fam.slice(0,q?6:20).map(F=>{const e=F.esc[etapaDe(F.id)-1];return `<li><button data-a="ed-poe" data-v="${F.hab?'h':'f'}:${F.id}">${quadro(e.id,F.cor)}<div><b>${F.nome}</b><span>Hoje: ${minu(e.nome)}</span></div></button></li>`}).join('')}</ul>`:''}${r?.length?`<h3>Exercício fixo</h3><ul class="lin curta">${r.slice(0,20).map(e=>`<li><button data-a="ed-poe" data-v="x:${e.id}">${quadro(e.id)}<div><b>${e.nome}</b><span>${metaTxt(e)}</span></div></button></li>`).join('')}</ul>`:q&&!fam.length?'<p class="vazio">Nada encontrado.</p>':''}`}
 document.addEventListener('click',ev=>{
-  if(ev.target.closest('a[href^="#"]'))clicou=true;
+  const a=ev.target.closest('a[href^="#"]');
+  if(a){clicou=true;if(FOLHA.open&&FOLHA.contains(a)&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey){ev.preventDefault();const h=a.getAttribute('href');return h===location.hash?fechaFolha():CAMADA.vai(h.slice(1))}} /* a tela nova entra no lugar da folha, para o voltar não parar duas vezes */
   const m=ev.target.closest('[data-mus]');if(m)return escolheMus(m.dataset.mus);
   const d=ev.target.closest('[data-dica]');if(d)return mostraDica(d);
   const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;ACOES[b.dataset.a]?.(b,ev);
