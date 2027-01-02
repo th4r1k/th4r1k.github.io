@@ -43,6 +43,11 @@
 <li><strong>Cauchy–Schwarz inequality</strong>: <span class="m">\abs{\vec u \cdot \vec v} \le \norm{\vec u}\norm{\vec v}</span>. <strong>Triangle</strong>: <span class="m">\norm{\vec u + \vec v} \le \norm{\vec u} + \norm{\vec v}</span>.</li>
 <li>In physics, work <span class="m">W = \vec F \cdot \vec d</span>. In data, the <strong>cosine similarity</strong> <span class="m">\frac{\vec u \cdot \vec v}{\norm u\norm v}</span> compares documents and <em>embedding</em> vectors.</li>
 </ul>
+<figure class="fig"><svg aria-label="Vector u, vector v and the projection of u onto v, with the foot of the perpendicular" class="fg" role="img" viewbox="0 0 380 230"><defs><marker id="v15a-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="ax" marker-end="url(#v15a-ah)" x1="18" x2="372" y1="167.2" y2="167.2"></line><line class="ax" marker-end="url(#v15a-ah)" x1="48.53" x2="48.53" y1="206" y2="12"></line><line class="cb w25" x1="48.53" x2="317.16" y1="167.2" y2="123.55"></line><line class="cr w25" x1="48.53" x2="195.05" y1="167.2" y2="50.8"></line><line class="ck w25" x1="48.53" x2="217.94" y1="167.2" y2="139.67"></line><line class="cm dash thin" x1="195.05" x2="217.94" y1="50.8" y2="139.67"></line><circle class="fr" cx="195.05" cy="50.8" r="3.2"></circle><circle class="fb" cx="317.16" cy="123.55" r="3.2"></circle><text class="it" text-anchor="middle" x="195.05" y="40.8">u</text><text class="it" text-anchor="middle" x="329.16" y="127.55">v</text><text class="tm" text-anchor="middle" x="133.23" y="145.44">proj</text><polygon class="poly-e" points="217.94,139.67 215.24,129.22 202.09,131.36 204.78,141.81" stroke-width="1.1"></polygon></svg><figcaption>The projection of <span class="m">\vec u</span> onto <span class="m">\vec v</span> is the shadow of one on the other; the dot product measures its length times <span class="m">\norm{\vec v}</span>.</figcaption></figure>
+<div class="bx bx-ex"><p class="bx-t"><b>Angle and projection with numbers</b></p>
+<p><span class="m">\vec u = (2, 3, 6)</span> and <span class="m">\vec v = (1, -2, 2)</span>: <span class="m">\vec u \cdot \vec v = 2 - 6 + 12 = 8</span>, <span class="m">\norm{\vec u} = \sqrt{49} = 7</span> and <span class="m">\norm{\vec v} = \sqrt9 = 3</span>. So <span class="m">\cos\theta = \tfrac{8}{21}</span> and <span class="m">\theta \approx 67.6°</span> — an acute angle, as the positive sign already announced.</p>
+<p>The projection is <span class="m">\proj_{\vec v}\vec u = \tfrac{8}{9}(1, -2, 2) = \left(\tfrac89, -\tfrac{16}{9}, \tfrac{16}{9}\right)</span>, of length <span class="m">\tfrac83</span>. In physics: a 7 N force in that direction does work <span class="m">\vec F \cdot \vec d = 8</span> J along <span class="m">\vec v</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-produto-vetorial"><span class="n">15.3</span><span>Cross product</span></h3>
 <p><span class="md">\vec u \times \vec v = \begin{vmatrix} \vec\imath &amp; \vec\jmath &amp; \vec k \\ u_1 &amp; u_2 &amp; u_3 \\ v_1 &amp; v_2 &amp; v_3 \end{vmatrix} = (u_2v_3 - u_3v_2,\ u_3v_1 - u_1v_3,\ u_1v_2 - u_2v_1).</span></p>
 <div class="bx bx-prop"><p class="bx-t"><b>Properties</b></p>
@@ -56,6 +61,10 @@
 </ul>
 </div>
 <p>Uses: torque <span class="m">\vec\tau = \vec r \times \vec F</span>, angular momentum, Lorentz force <span class="m">q\,\vec v \times \vec B</span>, surface normals in computer graphics.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Area of a triangle in space</b></p>
+<p>With the same vectors, <span class="m">\vec u \times \vec v = (3 \cdot 2 - 6 \cdot (-2),\ 6 \cdot 1 - 2 \cdot 2,\ 2 \cdot (-2) - 3 \cdot 1) = (18, 2, -7)</span>. Quick check: the dot product of that vector with <span class="m">\vec u</span> and with <span class="m">\vec v</span> must be zero — <span class="m">36 + 6 - 42 = 0</span> and <span class="m">18 - 4 - 14 = 0</span>.</p>
+<p>Its length is <span class="m">\sqrt{324 + 4 + 49} = \sqrt{377} \approx 19.4</span>: that is the area of the parallelogram, and the triangle with sides <span class="m">\vec u</span> and <span class="m">\vec v</span> has area <span class="m">\approx 9.7</span>. Lagrange's identity checks out: <span class="m">49 \cdot 9 - 8^2 = 377</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-produto-misto"><span class="n">15.4</span><span>Scalar triple product</span></h3>
 <p><span class="md">[\vec u, \vec v, \vec w] = \vec u \cdot (\vec v \times \vec w) = \begin{vmatrix} u_1 &amp; u_2 &amp; u_3 \\ v_1 &amp; v_2 &amp; v_3 \\ w_1 &amp; w_2 &amp; w_3 \end{vmatrix}.</span></p>
 <ul>
@@ -63,6 +72,10 @@
 <li><span class="m">[\vec u, \vec v, \vec w] = 0 \iff</span> the vectors are coplanar (and the four points <span class="m">A</span>, <span class="m">A + \vec u</span>, … lie in a plane).</li>
 <li>Invariant under cyclic permutation; it changes sign if two vectors trade places. The sign gives the orientation (positive basis if <span class="m">&gt; 0</span>).</li>
 </ul>
+<figure class="fig"><svg aria-label="Parallelepiped built on three vectors leaving the same point" class="fg" role="img" viewbox="0 0 380 250"><defs><marker id="v15b-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><polygon class="fb" opacity=".10" points="110,200 260,178 322,126 172,148"></polygon><polygon class="poly-e" points="110,200 260,178 322,126 172,148"></polygon><polygon class="fb" opacity=".10" points="110,200 260,178 266,50 116,72"></polygon><polygon class="poly-e" points="110,200 260,178 266,50 116,72"></polygon><polygon class="fb" opacity=".10" points="110,200 172,148 178,20 116,72"></polygon><polygon class="poly-e" points="110,200 172,148 178,20 116,72"></polygon><polygon class="fb" opacity=".10" points="260,178 322,126 328,-2 266,50"></polygon><polygon class="poly-e" points="260,178 322,126 328,-2 266,50"></polygon><polygon class="fb" opacity=".10" points="172,148 322,126 328,-2 178,20"></polygon><polygon class="poly-e" points="172,148 322,126 328,-2 178,20"></polygon><polygon class="fb" opacity=".10" points="116,72 266,50 328,-2 178,20"></polygon><polygon class="poly-e" points="116,72 266,50 328,-2 178,20"></polygon><line class="cb w25" x1="110" x2="260" y1="200" y2="178"></line><text class="it" text-anchor="middle" x="195" y="205">u</text><line class="cr w25" x1="110" x2="172" y1="200" y2="148"></line><text class="it" text-anchor="middle" x="151" y="190">v</text><line class="ck w25" x1="110" x2="116" y1="200" y2="72"></line><text class="it" text-anchor="middle" x="123" y="152">w</text></svg><figcaption>The scalar triple product of the three vectors gives, in absolute value, the volume of this parallelepiped — and zero when they are coplanar.</figcaption></figure>
+<div class="bx bx-ex"><p class="bx-t"><b>Volume and coplanarity</b></p>
+<p>For <span class="m">\vec u = (1, 0, 0)</span>, <span class="m">\vec v = (1, 1, 0)</span> and <span class="m">\vec w = (1, 1, 1)</span>, the determinant is 1: the parallelepiped has volume 1 and the corresponding tetrahedron <span class="m">\tfrac16</span>. Replacing <span class="m">\vec w</span> by <span class="m">(2, 1, 0)</span> makes the determinant vanish — all three now fit in one plane, and the "solid" flattens.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-retas-no-espaco"><span class="n">15.5</span><span>Lines in space</span></h3>
 <p>Line through <span class="m">A = (x_0, y_0, z_0)</span> with direction vector <span class="m">\vec v = (a, b, c)</span>:</p>
 <p><span class="md">\text{vector: } P = A + t\vec v;\qquad \text{parametric: } \begin{cases} x = x_0 + at \\ y = y_0 + bt \\ z = z_0 + ct \end{cases};\qquad \text{symmetric: } \frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}.</span></p>
@@ -95,6 +108,10 @@
 <div class="bx bx-form"><p class="bx-t"><b>Distances and angles with lines</b></p>
 <p><span class="md">d(P, r) = \frac{\norm{\overrightarrow{AP} \times \vec u}}{\norm{\vec u}},\qquad d(r_1, r_2)_{\text{skew}} = \frac{\abs{[\overrightarrow{AB}, \vec u, \vec v]}}{\norm{\vec u \times \vec v}},\qquad \cos\theta = \frac{\abs{\vec u \cdot \vec v}}{\norm{\vec u}\norm{\vec v}}.</span></p>
 </div>
+<div class="bx bx-ex"><p class="bx-t"><b>Two lines that neither meet nor are parallel</b></p>
+<p><span class="m">r_1: A = (1, 2, 0),\ \vec u = (1, 0, 1)</span> and <span class="m">r_2: B = (0, 0, 3),\ \vec v = (0, 1, 1)</span>. The direction vectors are not multiples of each other, so the lines are not parallel. With <span class="m">\overrightarrow{AB} = (-1, -2, 3)</span> and <span class="m">\vec u \times \vec v = (-1, -1, 1)</span>, the triple product is <span class="m">1 + 2 + 3 = 6 \ne 0</span>: the lines are <strong>skew</strong>.</p>
+<p>The shortest distance between them is <span class="m">d = \dfrac{|6|}{\sqrt3} = 2\sqrt3 \approx 3.46</span> — the length of the common perpendicular, measured along <span class="m">\vec u \times \vec v</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-planos"><span class="n">15.6</span><span>Planes</span></h3>
 <p>Plane through <span class="m">P_0</span> with normal vector <span class="m">\vec n = (a, b, c)</span>: <span class="m">\ a(x - x_0) + b(y - y_0) + c(z - z_0) = 0</span>, or in general form <span class="m">ax + by + cz + d = 0</span>.</p>
 <ul>
@@ -106,6 +123,10 @@
 <li>Angle between a line (direction <span class="m">\vec v</span>) and a plane (normal <span class="m">\vec n</span>): <span class="m">\sen\theta = \frac{\abs{\vec n \cdot \vec v}}{\norm{\vec n}\norm{\vec v}}</span>. The line is parallel to the plane if <span class="m">\vec n \cdot \vec v = 0</span>.</li>
 </ul>
 <p><span class="md">d(P_0, \pi) = \frac{\abs{ax_0 + by_0 + cz_0 + d}}{\sqrt{a^2 + b^2 + c^2}},\qquad d(\pi_1, \pi_2) = \frac{\abs{d_1 - d_2}}{\sqrt{a^2 + b^2 + c^2}}\ \ (\text{parallel}).</span></p>
+<div class="bx bx-ex"><p class="bx-t"><b>A plane through three points, and the distance to it</b></p>
+<p>Through <span class="m">A = (1, 0, 0)</span>, <span class="m">B = (0, 2, 0)</span> and <span class="m">C = (0, 0, 3)</span>: <span class="m">\overrightarrow{AB} = (-1, 2, 0)</span>, <span class="m">\overrightarrow{AC} = (-1, 0, 3)</span> and <span class="m">\vec n = \overrightarrow{AB} \times \overrightarrow{AC} = (6, 3, 2)</span>. The plane is <span class="m">6x + 3y + 2z = 6</span> — which also follows straight from the intercept form <span class="m">\tfrac x1 + \tfrac y2 + \tfrac z3 = 1</span>.</p>
+<p>Distance from <span class="m">P = (4, 5, 6)</span> to it: <span class="m">\dfrac{|24 + 15 + 12 - 6|}{\sqrt{36 + 9 + 4}} = \dfrac{45}{7} \approx 6.43</span>. The denominator is always the length of the normal, and the numerator is how much the point "disobeys" the equation.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-esfera-e-quadricas"><span class="n">15.7</span><span>Spheres and quadrics</span></h3>
 <p><strong>Sphere</strong>: <span class="m">(x - a)^2 + (y - b)^2 + (z - c)^2 = R^2</span>; general form <span class="m">x^2 + y^2 + z^2 + Dx + Ey + Fz + G = 0</span>, center <span class="m">\left(-\frac D2, -\frac E2, -\frac F2\right)</span>. A plane at distance <span class="m">d &lt; R</span> from the center cuts it in a circle of radius <span class="m">\sqrt{R^2 - d^2}</span>.</p>
 <div class="tw"><table>
@@ -154,6 +175,9 @@
 </tr>
 </tbody>
 </table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Slicing a sphere</b></p>
+<p>The sphere <span class="m">x^2 + y^2 + z^2 - 4x - 6y = -4</span> completes to squares: <span class="m">(x - 2)^2 + (y - 3)^2 + z^2 = 9</span>, center <span class="m">(2, 3, 0)</span> and radius 3. The plane <span class="m">z = 2</span> is 2 away from the center, so it cuts a circle of radius <span class="m">\sqrt{9 - 4} = \sqrt5</span>. The plane <span class="m">z = 3</span> is tangent (distance equal to the radius) and <span class="m">z = 4</span> misses it.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="vetores-e-geometria-analitica-no-espaco-coordenadas-cilindricas-e-esfericas"><span class="n">15.8</span><span>Cylindrical and spherical coordinates</span></h3>
 <div class="tw"><table>
 <thead>
