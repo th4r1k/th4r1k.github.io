@@ -6,6 +6,42 @@
 },
 "pecas": [
 [
+"plural(v,'volta','voltas')",
+"plural(v,'round','rounds')"
+],
+[
+"com(' e {x}',{x})",
+"com(' and {x}',{x})"
+],
+[
+"plural(doMes,'treino','treinos')",
+"plural(doMes,'workout','workouts')"
+],
+[
+"aria-label=\"${dataTxt(d)}: ${plural(f,'treino','treinos')}\"",
+"aria-label=\"${dataTxt(d)}: ${plural(f,'workout','workouts')}\""
+],
+[
+"${plural(i.r,'repetição','repetições')}.`;",
+"${plural(i.r,'rep','reps')}.`;"
+],
+[
+"map(k=>DIAS[k].toLowerCase()))}.</p><div class=\"an-topo\">",
+"map(k=>DIAS[k]))}.</p><div class=\"an-topo\">"
+],
+[
+"${t.v!=null?'O que você fez':'Comparado com a última vez'}",
+"${t.v!=null?'What you did':'Compared with last time'}"
+],
+[
+"plural(r.s,'série','séries')",
+"plural(r.s,'set','sets')"
+],
+[
+"O número é quantas repetições deixar de sobra em cada série.${cicloDe().some(c=>c[2])?' Nas semanas leves, metade das séries.':''} A semana vira quando você completa ${plural(d.length,'treino','treinos')}. <a href=\"#${P.fim8?'progressao':'montar'}\">Por que funciona assim</a>",
+"The number is how many reps to leave in each set.${cicloDe().some(c=>c[2])?' In light weeks, half the sets.':''} The week turns when you complete ${plural(d.length,'workout','workouts')}. <a href=\"#${P.fim8?'progressao':'montar'}\">Why it works this way</a>"
+],
+[
 "${tudo?'Pronto, começar as séries':f?'Começar as séries':'Pular'}",
 "${tudo?'Ready, start the sets':f?'Start the sets':'Skip'}"
 ],
@@ -54,10 +90,6 @@
 "aria-label=\"Correct ${X[x.e].nome}: ${seriesTxt(x)}\""
 ],
 [
-"${id?txt(t.n):'Fez o treino sem o celular? Ponha aqui o que saiu. Os números já vêm com os da última vez.'}",
-"${id?txt(t.n):'Trained without your phone? Put in what you did. The numbers start from last time’s.'}"
-],
-[
 "${[0,1,2,3,4].map(q=>`<option value=\"${q}\" ${z.q===q?'selected':''}>${q===4?'4+':q} de sobra</option>`).join('')}",
 "${[0,1,2,3,4].map(q=>`<option value=\"${q}\" ${z.q===q?'selected':''}>${q===4?'4+':q} left</option>`).join('')}"
 ],
@@ -66,8 +98,8 @@
 "<b>${novo?'Already training?':'This workout is at the starting level'}</b><span>Take the test and it adjusts to what you can already do.</span>"
 ],
 [
-"${a.falta?`${a.i.u==='s'?`faltam ${a.falta} s`:a.falta===1?'falta 1 repetição':`faltam ${a.falta} repetições`} para ${a.i.carga?com('somar {p}',{p:passoPeso()}):a.prox.toLowerCase()}`:`pronto para ${a.i.carga?com('somar {p}',{p:passoPeso()}):a.prox.toLowerCase()}`}",
-"${a.falta?`${a.i.u==='s'?`${a.falta} s to go`:a.falta===1?'1 rep to go':`${a.falta} reps to go`} for ${a.i.carga?com('adding {p}',{p:passoPeso()}):a.prox.toLowerCase()}`:`ready for ${a.i.carga?com('adding {p}',{p:passoPeso()}):a.prox.toLowerCase()}`}"
+"${a.falta?`${a.i.u==='s'?`faltam ${a.falta} s`:a.falta===1?'falta 1 repetição':`faltam ${a.falta} repetições`} para ${a.i.carga?com('somar {p}',{p:passoPeso()}):minu(a.prox)}`:`pronto para ${a.i.carga?com('somar {p}',{p:passoPeso()}):minu(a.prox)}`}",
+"${a.falta?`${a.i.u==='s'?`${a.falta} s to go`:a.falta===1?'1 rep to go':`${a.falta} reps to go`} for ${a.i.carga?com('adding {p}',{p:passoPeso()}):minu(a.prox)}`:`ready for ${a.i.carga?com('adding {p}',{p:passoPeso()}):minu(a.prox)}`}"
 ],
 [
 "e.mob?'Faça':e.extra?'Faça':e.carga?com('Some {p} quando fechar',{p:passoPeso()}):e.fim?'Alvo':'Avance quando fechar'",
@@ -86,12 +118,12 @@
 "[`${P}: you completed the sets${s.de?` with ${kg(s.de)}`:''}${lim}`,[`Go to ${kg(s.para)}`,'Keep the load']]"
 ],
 [
-"[`${P}: você fechou a meta${lim}`,[`Subir para ${nomeDe(s.l,s.para).toLowerCase()}`,'Ficar mais um pouco']]",
-"[`${P}: you hit the target${lim}`,[`Move up to ${nomeDe(s.l,s.para).toLowerCase()}`,'Stay a little longer']]"
+"[`${P}: você fechou a meta${lim}`,[`Subir para ${minu(nomeDe(s.l,s.para))}`,'Ficar mais um pouco']]",
+"[`${P}: you hit the target${lim}`,[`Move up to ${minu(nomeDe(s.l,s.para))}`,'Stay a little longer']]"
 ],
 [
-"[`${P}: ficou abaixo da faixa`,[`Voltar para ${nomeDe(s.l,s.para).toLowerCase()}`,'Insistir nesta']]",
-"[`${P}: you were below the range`,[`Go back to ${nomeDe(s.l,s.para).toLowerCase()}`,'Keep at this one']]"
+"[`${P}: ficou abaixo da faixa`,[`Voltar para ${minu(nomeDe(s.l,s.para))}`,'Insistir nesta']]",
+"[`${P}: you were below the range`,[`Go back to ${minu(nomeDe(s.l,s.para))}`,'Keep at this one']]"
 ],
 [
 "Último teste em ${dataTxt(a.d)}: ${TESTES.filter(t=>a[t[0]]!=null).map(t=>`${t[1].split(' ')[0].toLowerCase()} ${a[t[0]]}`).join(', ')}.",
@@ -534,8 +566,8 @@
 "<h2>How to train</h2>"
 ],
 [
-"<h2>Escada: ${F.nome.toLowerCase()}</h2>",
-"<h2>Ladder: ${F.nome.toLowerCase()}</h2>"
+"<h2>Escada: ${minu(F.nome)}</h2>",
+"<h2>Ladder: ${minu(F.nome)}</h2>"
 ],
 [
 "aq?'Sua etapa':'Estou aqui'",
@@ -564,10 +596,6 @@
 [
 "c[2]?'leve':c[1]",
 "c[2]?'light':c[1]"
-],
-[
-"O número é quantas repetições deixar de sobra em cada série. Nas semanas leves, metade das séries. A semana vira quando você completa ${plural(d.length,'treino','treinos')}. <a href=\"#montar\">Por que funciona assim</a>",
-"The number is how many reps to leave in each set. In light weeks, half the sets. The week turns when you complete ${plural(d.length,'workout','workouts')}. <a href=\"#montar\">Why it works this way</a>"
 ],
 [
 "<h3>Dias de treino</h3>",
@@ -694,10 +722,6 @@
 "aria-label=\"One set fewer\""
 ],
 [
-"<b>${r.s} séries</b>",
-"<b>${r.s} sets</b>"
-],
-[
 "aria-label=\"Mais uma série\"",
 "aria-label=\"One set more\""
 ],
@@ -820,10 +844,6 @@
 [
 "<span>esta semana</span>",
 "<span>this week</span>"
-],
-[
-"Aparece depois do primeiro treino.",
-"It appears after your first workout."
 ],
 [
 "<h2>Evolução por movimento</h2>",
@@ -1018,10 +1038,6 @@
 "<h3>Next workout</h3>"
 ],
 [
-"<h3>Comparado com a última vez</h3>",
-"<h3>Compared with last time</h3>"
-],
-[
 "<span>Anotação, se quiser</span>",
 "<span>Note, if you like</span>"
 ],
@@ -1054,8 +1070,8 @@
 "'Workout done.'"
 ],
 [
-"`Sua etapa em ${LAD[i.l].nome.toLowerCase()} agora é ${e.nome.toLowerCase()}.`",
-"`Your ${LAD[i.l].nome.toLowerCase()} step is now ${e.nome.toLowerCase()}.`"
+"`Sua etapa em ${minu(LAD[i.l].nome)} agora é ${minu(e.nome)}.`",
+"`Your ${minu(LAD[i.l].nome)} step is now ${minu(e.nome)}.`"
 ],
 [
 "<h3>Erro comum</h3>",
@@ -1082,8 +1098,8 @@
 "{mob:1,nome:'Mobility'}"
 ],
 [
-"`${LAD[l].nome}: sua etapa agora é ${LAD[l].esc[n-1].nome.toLowerCase()}.`",
-"`${LAD[l].nome}: your step is now ${LAD[l].esc[n-1].nome.toLowerCase()}.`"
+"`${LAD[l].nome}: sua etapa agora é ${minu(LAD[l].esc[n-1].nome)}.`",
+"`${LAD[l].nome}: your step is now ${minu(LAD[l].esc[n-1].nome)}.`"
 ],
 [
 "'Deixe pelo menos um dia.'",
@@ -1214,8 +1230,8 @@
 "'Now the other side.'"
 ],
 [
-">Trocar a variação de ${F.nome.toLowerCase()}</button>",
-">Change the ${F.nome.toLowerCase()} variation</button>"
+">Trocar a variação de ${minu(F.nome)}</button>",
+">Change the ${minu(F.nome)} variation</button>"
 ],
 [
 ">Pular este exercício</button>",
@@ -1258,8 +1274,8 @@
 "<h3>Follows your step</h3>"
 ],
 [
-"<span>Hoje: ${e.nome.toLowerCase()}</span>",
-"<span>Today: ${e.nome.toLowerCase()}</span>"
+"<span>Hoje: ${minu(e.nome)}</span>",
+"<span>Today: ${minu(e.nome)}</span>"
 ],
 [
 "<h3>Exercício fixo</h3>",
@@ -1648,6 +1664,242 @@
 [
 "data-a=\"fecha-folha\">Pronto<",
 "data-a=\"fecha-folha\">Done<"
+],
+[
+"com('Você já pode ir para {x}'",
+"com('You can move on to {x}'"
+],
+[
+"com('O que falta para {x}'",
+"com('What’s left before {x}'"
+],
+[
+"i.s?'você: {v} s':'você: {v}'",
+"i.s?'you: {v} s':'you: {v}'"
+],
+[
+":'ainda sem registro'}",
+":'nothing logged yet'}"
+],
+[
+">Passar para ${N}<",
+">Move to ${N}<"
+],
+[
+">Ou focar na primeira barra<",
+">Or focus on the first pull-up<"
+],
+[
+"Vale o que você registra nos treinos e no <a href=\"#teste\">teste de nível</a>.",
+"It goes by what you log in workouts and in the <a href=\"#teste\">level test</a>."
+],
+[
+"<h2>Você já pode mudar de plano</h2>",
+"<h2>You can move to the next plan</h2>"
+],
+[
+"com('Fechou tudo o que pede para ir para {x}.'",
+"com('You’ve met everything you need to move on to {x}.'"
+],
+[
+">Ver o que muda<",
+">See what changes<"
+],
+[
+">Ficar neste por enquanto<",
+">Stay on this one for now<"
+],
+[
+"<h2>Você completou as 8 semanas</h2><p>A barra ainda não saiu? É comum. Repita a partir da semana 3, a das negativas.</p>",
+"<h2>You finished the 8 weeks</h2><p>No pull-up yet? That’s common. Repeat from week 3, the one with the negatives.</p>"
+],
+[
+">Repetir da semana 3<",
+">Repeat from week 3<"
+],
+[
+"<h3>O que muda a cada duas semanas</h3>",
+"<h3>What changes every two weeks</h3>"
+],
+[
+"com('Semanas {a} e {b}'",
+"com('Weeks {a} and {b}'"
+],
+[
+"<mark>agora</mark>",
+"<mark>now</mark>"
+],
+[
+"'Uma tentativa de barra completa'",
+"'One try at a full pull-up'"
+],
+[
+"' Este plano muda a cada duas semanas: a cópia fica com os exercícios da semana em que você está.'",
+"' This plan changes every two weeks: the copy keeps the exercises of the week you’re in.'"
+],
+[
+"<p>Sua meta é a primeira barra? Há um plano de 8 semanas só para ela.</p>",
+"<p>Is your goal the first pull-up? There’s an 8-week plan just for it.</p>"
+],
+[
+">Usar com o plano Primeira barra<",
+">Use it with the First pull-up plan<"
+],
+[
+"<b>Sua primeira barra saiu!</b><p>Daqui para a frente, o plano Corpo inteiro soma repetições.</p>",
+"<b>You got your first pull-up!</b><p>From here on, the Full body plan adds reps.</p>"
+],
+[
+">Ir para Corpo inteiro<",
+">Move to Full body<"
+],
+[
+">Seguir neste plano<",
+">Stay on this plan<"
+],
+[
+"<b>Circuito para fôlego</b>",
+"<b>Circuit for stamina</b>"
+],
+[
+"com('10 min. Último: {v}'",
+"com('10 min. Last: {v}'"
+],
+[
+"'10 min, contando as voltas'",
+"'10 min, counting the rounds'"
+],
+[
+"<h2 tabindex=\"-1\">Circuito de 10 minutos</h2>",
+"<h2 tabindex=\"-1\">10-minute circuit</h2>"
+],
+[
+"<p>Dê quantas voltas conseguir, com técnica limpa e sem pressa no movimento. Descanse quando precisar: o relógio continua.</p>",
+"<p>Do as many rounds as you can, with clean technique and without rushing the movement. Rest when you need to: the clock keeps going.</p>"
+],
+[
+"com('Da última vez, em {d}: {v}. Tente um pouco mais.'",
+"com('Last time, on {d}: {v}. Try for a little more.'"
+],
+[
+"Aqueça 2 ou 3 minutos antes, se este for o primeiro exercício do dia.",
+"Warm up for 2 or 3 minutes first if this is your first exercise of the day."
+],
+[
+"data-a=\"c-vai\">Começar</button>",
+"data-a=\"c-vai\">Start</button>"
+],
+[
+"com('Volta {n}'",
+"com('Round {n}'"
+],
+[
+"com(', da última vez foram {v}'",
+"com(', last time it was {v}'"
+],
+[
+"data-a=\"c-pausa\">Continuar</button>",
+"data-a=\"c-pausa\">Continue</button>"
+],
+[
+"data-a=\"c-feito\">Feito</button>",
+"data-a=\"c-feito\">Done</button>"
+],
+[
+"data-a=\"s-encerra\">Encerrar</button>",
+"data-a=\"s-encerra\">End</button>"
+],
+[
+"data-a=\"c-pausa\">Pausar</button>",
+"data-a=\"c-pausa\">Pause</button>"
+],
+[
+">Voltar um</button>",
+">Undo one</button>"
+],
+[
+"aria-label=\"Menos um exercício\"",
+"aria-label=\"One exercise less\""
+],
+[
+"aria-label=\"Mais um exercício\"",
+"aria-label=\"One exercise more\""
+],
+[
+"Contou errado? Acerte aqui.",
+"Miscounted? Fix it here."
+],
+[
+"com(' Da última vez foram {v}: você melhorou.'",
+"com(' Last time it was {v}: you improved.'"
+],
+[
+"?' Igual à última vez.':com(' Da última vez foram {v}.'",
+"?' Same as last time.':com(' Last time it was {v}.'"
+],
+[
+"<h2>Calendário</h2>",
+"<h2>Calendar</h2>"
+],
+[
+"aria-label=\"Mês anterior\"",
+"aria-label=\"Previous month\""
+],
+[
+"aria-label=\"Próximo mês\"",
+"aria-label=\"Next month\""
+],
+[
+"Toque num dia amarelo para ver o que você fez.${VP.mes>=0?' Os contornados são os próximos dias de treino.':''}",
+"Tap a yellow day to see what you did.${VP.mes>=0?' The outlined ones are your next training days.':''}"
+],
+[
+">Pôr na agenda, com lembrete<",
+">Add to calendar, with a reminder<"
+],
+[
+"<span>Hora</span>",
+"<span>Time</span>"
+],
+[
+"<span>Lembrar</span>",
+"<span>Remind me</span>"
+],
+[
+"[[0,'na hora'],[15,'15 min antes'],[30,'30 min antes'],[60,'1 hora antes']]",
+"[[0,'at start time'],[15,'15 min before'],[30,'30 min before'],[60,'1 hour before']]"
+],
+[
+"rel=\"noopener\">Google Agenda</a>",
+"rel=\"noopener\">Google Calendar</a>"
+],
+[
+"${ehIOS?'Calendário do iPhone':'Outra agenda (arquivo)'}",
+"${ehIOS?'iPhone Calendar':'Another calendar (file)'}"
+],
+[
+"Antes de salvar, confira se a repetição semanal aparece. No Google Agenda, o lembrete segue o padrão da sua conta. Se mudar os dias de treino, apague o evento antigo e ponha de novo.",
+"Before you save, check that the weekly repeat shows up. In Google Calendar, the reminder follows your account’s default. If you change your training days, delete the old event and add it again."
+],
+[
+"${id?txt(nomeT(t)):'Fez o treino sem o celular? Ponha aqui o que saiu. Os números já vêm com os da última vez.'}",
+"${id?txt(nomeT(t)):'Trained without your phone? Put in what you did. The numbers start from last time’s.'}"
+],
+[
+"aria-label=\"Fechar\">${ic('fecha')}",
+"aria-label=\"Close\">${ic('fecha')}"
+],
+[
+"folha(`<h2>Treino na agenda</h2><p>Cria um evento que se repete toda semana: ",
+"folha(`<h2>Workouts in your calendar</h2><p>Creates an event that repeats every week: "
+],
+[
+"${seriesTxt(v.x)}, média ",
+"${seriesTxt(v.x)}, average "
+],
+[
+"Sem a barra fixa, entram remadas no lugar. Marque a barra em “O que você tem” ou escolha outro plano.",
+"Without the pull-up bar, rows take its place. Turn on the bar under “What you have” or choose another plan."
 ]
 ],
 "pagina": [
@@ -3225,6 +3477,43 @@
 "8 barras estritas": "8 strict pull-ups",
 "5 barras": "5 pull-ups",
 "5 paralelas": "5 dips",
-"10 barras": "10 pull-ups"
+"10 barras": "10 pull-ups",
+"Usar como plano": "Use as my plan",
+"Fazer com o cronômetro": "Do it with the timer",
+"Para quem já faz remadas e ainda não faz uma barra completa. Precisa de barra fixa.": "For those who already do rows but can’t do a full pull-up yet. You need a pull-up bar.",
+"Se a barra não sair em 8 semanas, repita a partir da semana 3.": "If the pull-up doesn’t come in 8 weeks, repeat from week 3.",
+"Desça em 5 segundos.": "Lower yourself over 5 seconds.",
+"Desça em 8 segundos.": "Lower yourself over 8 seconds.",
+"Com a menor ajuda que conseguir.": "With as little help as you can.",
+"Uma tentativa, descansado. Se não sair, marque 0 e siga.": "One try, rested. If it doesn’t come, enter 0 and carry on.",
+"3 × 8 flexões completas": "3 × 8 full push-ups",
+"3 × 8 remadas com joelhos dobrados": "3 × 8 bent-knee rows",
+"3 × 15 agachamentos": "3 × 15 squats",
+"30 segundos pendurado": "30 seconds hanging",
+"1 barra completa": "1 full pull-up",
+"8 barras seguidas": "8 pull-ups in a row",
+"10 paralelas seguidas": "10 dips in a row",
+"12 barras seguidas": "12 pull-ups in a row",
+"15 paralelas seguidas": "15 dips in a row",
+"45 segundos de canoa": "45 seconds of hollow body",
+"3 × 10 remadas com pés elevados": "3 × 10 feet-elevated rows",
+"3 × 8 pikes com pés elevados": "3 × 8 elevated pikes",
+"Treino na agenda": "Workouts in your calendar",
+"Baixe e abra o arquivo: o iPhone mostra o evento e o botão de adicionar.": "Download and open the file: your iPhone shows the event and the button to add it.",
+"Abra o arquivo no seu programa de agenda.": "Open the file in your calendar app.",
+"treinos-calistenia.ics": "calisthenics-workouts.ics",
+"Treino de calistenia": "Calisthenics workout",
+"Circuito de 10 minutos": "10-minute circuit",
+"Exercícios feitos": "Exercises done",
+"Ainda não saiu": "Not yet",
+"Saiu: {v}": "Done: {v}",
+"Certo. Em Plano, o botão de mudar continua lá.": "OK. The button to switch stays in Plan.",
+"Este já é o seu plano.": "This is already your plan.",
+"Este plano precisa de barra fixa": "This plan needs a pull-up bar",
+"A da praça serve. Se você tem onde se pendurar, marque e comece.": "The one in the park will do. If you have somewhere to hang from, say so and start.",
+"Tenho barra": "I have a bar",
+"De volta à semana 3.": "Back to week 3.",
+"8 semanas": "8 weeks",
+"Baixe, toque na seta de downloads do navegador e abra o arquivo: o iPhone mostra o evento e o botão de adicionar.": "Download it, tap the browser’s downloads arrow and open the file: your iPhone shows the event and the button to add it."
 }
 }
