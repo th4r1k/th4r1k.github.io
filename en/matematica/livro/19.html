@@ -85,6 +85,14 @@
 </ul>
 </div>
 <p>Cost: the naive product of <span class="m">n \times n</span> matrices uses <span class="m">n^3</span> multiplications; Strassen (1969) lowered the exponent to <span class="m">\log_2 7 \approx 2.807</span>, and the best theoretical algorithms today are below <span class="m">2.372</span>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Multiplying by hand, and why the order matters</b></p>
+<p>With <span class="m">A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}</span> and <span class="m">B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}</span>, each entry of <span class="m">AB</span> is a row of <span class="m">A</span> against a column of <span class="m">B</span>: entry (1,1) is <span class="m">1 \cdot 0 + 2 \cdot 1 = 2</span>, entry (1,2) is <span class="m">1 \cdot 1 + 2 \cdot 0 = 1</span>, and so on.</p>
+<div class="md">AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}, \qquad BA = \begin{pmatrix} 3 & 4 \\ 1 & 2 \end{pmatrix}.</div>
+<p>Multiplying by <span class="m">B</span> on the right swaps the columns; on the left, it swaps the rows. Those are different things — hence <span class="m">AB \ne BA</span>.</p>
+</div>
+<div class="bx bx-alerta"><p class="bx-t"><b>A zero product with no zero factor</b></p>
+<p><span class="m">\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}</span>, with both factors nonzero. That is why matrices cannot be "cancelled": from <span class="m">AB = AC</span> one concludes <span class="m">B = C</span> only when <span class="m">A</span> is invertible.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-determinantes"><span class="n">19.3</span><span>Determinants</span></h3>
 <p>The determinant assigns to each square matrix a number that measures the (signed) factor by which area/volume changes under the transformation it represents.</p>
 <p><span class="md">\det\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix} = ad - bc,\qquad \det\begin{pmatrix} a &amp; b &amp; c \\ d &amp; e &amp; f \\ g &amp; h &amp; i \end{pmatrix} = aei + bfg + cdh - ceg - bdi - afh\ \ \text{(Sarrus)}.</span></p>
@@ -145,12 +153,23 @@
 </table></div>
 <p><strong>Chió’s rule</strong>: if <span class="m">a_{11} = 1</span>, <span class="m">\det A</span> is the determinant of order <span class="m">n - 1</span> with elements <span class="m">a_{ij} - a_{i1}a_{1j}</span> (<span class="m">i, j \ge 2</span>). <strong>Vandermonde</strong>: <span class="md">\det\begin{pmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ x_1 &amp; x_2 &amp; \cdots &amp; x_n \\ \vdots &amp; &amp; &amp; \vdots \\ x_1^{n-1} &amp; x_2^{n-1} &amp; \cdots &amp; x_n^{n-1} \end{pmatrix} = \prod_{1 \le i &lt; j \le n}(x_j - x_i).</span></p>
 <p>Geometric interpretation: <span class="m">\abs{\det}</span> is the area (in 2D) or volume (in 3D) of the parallelogram or parallelepiped spanned by the columns; the sign tells whether orientation is preserved. In practical computing, determinants are found by row reduction (cost <span class="m">\sim n^3</span>), never by Laplace (cost <span class="m">\sim n!</span>).</p>
+<figure class="fig"><svg aria-label="Parallelogram spanned by two vectors: its area is the absolute value of the determinant" class="fg" role="img" viewbox="0 0 380 260"><defs><marker id="m19a-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="125.08" x2="125.08" y1="236" y2="12"></line><line class="gr" x1="192" x2="192" y1="236" y2="12"></line><line class="gr" x1="258.92" x2="258.92" y1="236" y2="12"></line><line class="gr" x1="325.85" x2="325.85" y1="236" y2="12"></line><line class="gr" x1="18" x2="366" y1="150.67" y2="150.67"></line><line class="gr" x1="18" x2="366" y1="97.33" y2="97.33"></line><line class="gr" x1="18" x2="366" y1="44" y2="44"></line><line class="ax" marker-end="url(#m19a-ah)" x1="18" x2="372" y1="204" y2="204"></line><line class="ax" marker-end="url(#m19a-ah)" x1="58.15" x2="58.15" y1="236" y2="12"></line><text class="it" text-anchor="end" x="370" y="195">x</text><text class="it" text-anchor="start" x="67.15" y="25">y</text><polygon class="fb" opacity=".15" points="58.15,204 258.92,150.67 325.85,44 125.08,97.33"></polygon><polygon class="poly-e" points="58.15,204 258.92,150.67 325.85,44 125.08,97.33"></polygon><line class="cb w25" x1="58.15" x2="258.92" y1="204" y2="150.67"></line><line class="cr w25" x1="58.15" x2="125.08" y1="204" y2="97.33"></line><circle class="fb" cx="258.92" cy="150.67" r="3.2"></circle><circle class="fr" cx="125.08" cy="97.33" r="3.2"></circle><text class="tm" text-anchor="middle" x="262.92" y="168.67">u = (3, 1)</text><text class="tm" text-anchor="middle" x="121.08" y="83.33">v = (1, 2)</text><text class="tm" text-anchor="middle" x="192" y="124">area = 5</text></svg><figcaption>The absolute value of the determinant is the area of the parallelogram of the columns; the sign says whether orientation was preserved.</figcaption></figure>
+<div class="bx bx-ex"><p class="bx-t"><b>Sarrus and row reduction give the same number</b></p>
+<p><span class="m">A = \begin{pmatrix} 2 & 0 & 1 \\ 3 & -1 & 2 \\ 1 & 4 & 0 \end{pmatrix}</span>. By Sarrus: <span class="m">(0 + 0 + 12) - (-1 + 16 + 0) = 12 - 15 = -3</span>.</p>
+<p>By Laplace along the first row (which has a zero): <span class="m">2\begin{vmatrix} -1 & 2 \\ 4 & 0 \end{vmatrix} + 1\begin{vmatrix} 3 & -1 \\ 1 & 4 \end{vmatrix} = 2(-8) + 13 = -3</span>.</p>
+<p>For large matrices only row reduction is feasible: Laplace takes on the order of <span class="m">n!</span> operations, row reduction <span class="m">n^3</span>. For <span class="m">n = 20</span>, that is the difference between <span class="m">10^{18}</span> and <span class="m">8\,000</span> operations.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-matriz-inversa"><span class="n">19.4</span><span>Inverse matrix</span></h3>
 <p><span class="m">A</span> (square) is <strong>invertible</strong> if there is <span class="m">A^{-1}</span> with <span class="m">AA^{-1} = A^{-1}A = I</span>; this happens if and only if <span class="m">\det A \ne 0</span>.</p>
 <p><span class="md">\begin{pmatrix} a &amp; b \\ c &amp; d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d &amp; -b \\ -c &amp; a \end{pmatrix},\qquad A^{-1} = \frac{1}{\det A}\adj(A),\ \ \adj(A) = (\text{cofactor matrix})^T.</span></p>
 <p><strong>Gauss–Jordan</strong>: row-reduce <span class="m">[A \mid I]</span> until you get <span class="m">[I \mid A^{-1}]</span>. Properties: <span class="m">(AB)^{-1} = B^{-1}A^{-1}</span>; <span class="m">\ (A^T)^{-1} = (A^{-1})^T</span>; <span class="m">\ (kA)^{-1} = \frac1k A^{-1}</span>.</p>
 <div class="bx bx-teo"><p class="bx-t"><b>Invertible matrix theorem</b></p>
 <p>For <span class="m">A</span> of order <span class="m">n</span>, the following are equivalent: <span class="m">A</span> is invertible; <span class="m">\det A \ne 0</span>; <span class="m">A\mathbf x = \mathbf 0</span> has only the trivial solution; <span class="m">A\mathbf x = \mathbf b</span> has a unique solution for every <span class="m">\mathbf b</span>; the columns (and the rows) are linearly independent; <span class="m">\posto A = n</span>; <span class="m">0</span> is not an eigenvalue of <span class="m">A</span>; <span class="m">A</span> is a product of elementary matrices.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Inverse by Gauss–Jordan</b></p>
+<p><span class="m">A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}</span>, with <span class="m">\det A = 1</span>. Row reducing <span class="m">[A \mid I]</span>: <span class="m">R_3 - 5L_1</span> clears the bottom left corner; then <span class="m">R_3 + 4L_2</span> and, working upward, <span class="m">R_2 - 4L_3</span> and <span class="m">R_1 - 3L_3</span>, <span class="m">R_1 - 2L_2</span>. What is left is</p>
+<div class="md">A^{-1} = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}.</div>
+<p>The check is not optional: <span class="m">AA^{-1} = I</span>. For order 2 it is not worth row reducing — swap the diagonal, flip the sign of the off-diagonal and divide by the determinant.</p>
 </div>
 </section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-sistemas-lineares"><span class="n">19.5</span><span>Linear systems</span></h3>
 <p>Matrix form <span class="m">A\mathbf x = \mathbf b</span>, with coefficient matrix <span class="m">A</span> (<span class="m">m \times n</span>) and <strong>augmented matrix</strong> <span class="m">[A \mid \mathbf b]</span>.</p>
@@ -186,6 +205,13 @@
 <p><strong>Cramer’s rule</strong> (<span class="m">n \times n</span> system with <span class="m">D = \det A \ne 0</span>): <span class="m">x_i = \dfrac{D_i}{D}</span>, where <span class="m">D_i</span> is the determinant of <span class="m">A</span> with column <span class="m">i</span> replaced by <span class="m">\mathbf b</span>. If <span class="m">D = 0</span>, the system has infinitely many solutions or none (never exactly one). Cramer is elegant but expensive for large <span class="m">n</span>.</p>
 <p><strong>Homogeneous systems</strong> <span class="m">A\mathbf x = \mathbf 0</span>: always consistent (trivial solution <span class="m">\mathbf x = \mathbf 0</span>); they have nontrivial solutions if and only if <span class="m">\posto A &lt; n</span> (for square <span class="m">A</span>, <span class="m">\det A = 0</span>). The solutions form a subspace (the kernel of <span class="m">A</span>); the general solution of <span class="m">A\mathbf x = \mathbf b</span> is a particular solution plus the kernel.</p>
 <p><strong>Geometry</strong>: each equation in 3 unknowns is a plane; one solution = three planes with a single common point; infinitely many = planes with a common line (or plane); none = no point common to all three (parallel planes, or pairwise parallel intersections forming a “prism”).</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Discussing a system with a parameter</b></p>
+<p><span class="m">\begin{cases} x + y + z = 6 \\ x + 2y + 3z = 10 \\ x + 4y + mz = b \end{cases}</span>. Reducing the first two against the third, the determinant of the coefficient matrix is <span class="m">m - 7</span>.</p>
+<ul><li><span class="m">m \ne 7</span>: nonzero determinant, so the system has <strong>one solution</strong> for any <span class="m">b</span>.</li>
+<li><span class="m">m = 7</span> and <span class="m">b = 18</span>: the three equations are compatible and one free variable is left — <strong>infinitely many solutions</strong>, with general solution <span class="m">(x, y, z) = (2 + t,\ 4 - 2t,\ t)</span>.</li>
+<li><span class="m">m = 7</span> and <span class="m">b \ne 18</span> (say 20): the last row becomes <span class="m">0 = 2</span> — <strong>no solution</strong>.</li></ul>
+<p>The rank tells the whole story: <span class="m">\posto A = \posto[A \mid \mathbf b] = 3</span> in the first case, <span class="m">2 = 2 &lt; 3</span> in the second, <span class="m">2 \ne 3</span> in the third.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="matrizes-determinantes-e-sistemas-lineares-aplicacoes"><span class="n">19.6</span><span>Applications</span></h3>
 <div class="tw"><table>
 <thead>
@@ -233,4 +259,12 @@
 </tr>
 </tbody>
 </table></div>
+<div class="bx bx-ex"><p class="bx-t"><b>Rotating a point with a matrix</b></p>
+<p>A <span class="m">30°</span> rotation applied to <span class="m">(2, 0)</span>: <span class="m">\begin{pmatrix} \cos 30° & -\sen 30° \\ \sen 30° & \cos 30° \end{pmatrix}\begin{pmatrix} 2 \\ 0 \end{pmatrix} = \begin{pmatrix} \sqrt3 \\ 1 \end{pmatrix}</span>, which indeed has length 2 and makes <span class="m">30°</span> with the horizontal axis. The determinant of a rotation matrix is 1: turning changes neither area nor orientation. For a reflection it is <span class="m">-1</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Where the city is heading</b></p>
+<p>Each year, 10% of the people living in the city move to the countryside and 20% of those in the countryside move back to the city. With <span class="m">\mathbf v_k = (c_k,\ i_k)</span> and</p>
+<div class="md">T = \begin{pmatrix} 0.9 & 0.2 \\ 0.1 & 0.8 \end{pmatrix}, \qquad \mathbf v_{k+1} = T\mathbf v_k,</div>
+<p>starting with the whole population in the city: after one year, <span class="m">(0.90;\ 0.10)</span>; after two, <span class="m">(0.83;\ 0.17)</span>; after ten, <span class="m">(0.676;\ 0.324)</span>. The distribution approaches <span class="m">\left(\tfrac23,\ \tfrac13\right)</span>, which satisfies <span class="m">T\mathbf v = \mathbf v</span>: it is the eigenvector of eigenvalue 1, the steady state of the Markov chain. Where it ends up does not depend on where it started.</p>
+</div>
 </section>

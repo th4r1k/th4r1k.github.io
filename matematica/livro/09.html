@@ -8,6 +8,10 @@
 <li><span class="m">P(1)</span> é a soma dos coeficientes; <span class="m">P(0) = a_0</span>; <span class="m">P(-1)</span> é a soma alternada.</li>
 <li><span class="m">\deg(P + Q) \le \max(\deg P, \deg Q)</span>; <span class="m">\deg(PQ) = \deg P + \deg Q</span>.</li>
 </ul>
+<div class="bx bx-ex"><p class="bx-t"><b>Identidade de polinômios na prática</b></p>
+<p>Determinar <span class="m">a, b, c</span> em <span class="m">x^3 - 1 \equiv (x - 1)(ax^2 + bx + c)</span>. Expandindo o lado direito: <span class="m">ax^3 + (b - a)x^2 + (c - b)x - c</span>. Igualando coeficiente a coeficiente: <span class="m">a = 1</span>, <span class="m">b - a = 0</span>, <span class="m">c - b = 0</span> e <span class="m">-c = -1</span> — tudo consistente com <span class="m">a = b = c = 1</span>. Daí <span class="m">x^3 - 1 = (x - 1)(x^2 + x + 1)</span>.</p>
+<p>Atalho de conferência: em <span class="m">x = 1</span>, a soma dos coeficientes do segundo fator tem de dar <span class="m">P(1)/(1 - 1)</span>… que não existe; use então <span class="m">x = 2</span>: <span class="m">8 - 1 = 7</span> e <span class="m">(2 - 1)(4 + 2 + 1) = 7</span>. Um valor numérico não prova a identidade, mas derruba depressa uma conta errada.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-divisao-de-polinomios"><span class="n">9.2</span><span>Divisão de polinômios</span></h3>
 <div class="bx bx-teo"><p class="bx-t"><b>Divisão euclidiana</b></p>
 <p>Para <span class="m">A</span> e <span class="m">B \ne 0</span> existem únicos <span class="m">Q</span> (quociente) e <span class="m">R</span> (resto) com <span class="m">A = B\,Q + R</span> e <span class="m">R = 0</span> ou <span class="m">\deg R &lt; \deg B</span>. Ainda, <span class="m">\deg Q = \deg A - \deg B</span>.</p>
@@ -21,6 +25,16 @@
 <p>Coeficientes <span class="m">2, -3, 0, 5</span> e <span class="m">a = 2</span>: <span class="m">\ 2 \to 2 \cdot 2 - 3 = 1 \to 1 \cdot 2 + 0 = 2 \to 2 \cdot 2 + 5 = 9</span>. Quociente <span class="m">2x^2 + x + 2</span> e resto <span class="m">9 = P(2)</span>.</p>
 </div>
 <p><strong>Divisão por <span class="m">(x - a)(x - b)</span></strong>, <span class="m">a \ne b</span>: o resto é <span class="m">R(x) = \alpha x + \beta</span> com <span class="m">R(a) = P(a)</span> e <span class="m">R(b) = P(b)</span>. Se <span class="m">P</span> é divisível por <span class="m">x - a</span> e por <span class="m">x - b</span>, é divisível pelo produto.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Divisão pela chave, passo a passo</b></p>
+<p><span class="m">(3x^4 - 2x^3 + x - 5) \div (x^2 - 1)</span>. Complete o dividendo com o termo que falta: <span class="m">3x^4 - 2x^3 + 0x^2 + x - 5</span>.</p>
+<ul><li><span class="m">3x^4 \div x^2 = 3x^2</span>; subtraindo <span class="m">3x^2(x^2 - 1)</span> sobra <span class="m">-2x^3 + 3x^2 + x - 5</span>.</li>
+<li><span class="m">-2x^3 \div x^2 = -2x</span>; subtraindo <span class="m">-2x(x^2 - 1)</span> sobra <span class="m">3x^2 - x - 5</span>.</li>
+<li><span class="m">3x^2 \div x^2 = 3</span>; subtraindo <span class="m">3(x^2 - 1)</span> sobra <span class="m">-x - 2</span>, de grau menor que 2: é o resto.</li></ul>
+<p>Logo <span class="m">3x^4 - 2x^3 + x - 5 = (x^2 - 1)(3x^2 - 2x + 3) + (-x - 2)</span>. Conferência rápida em <span class="m">x = 2</span>: <span class="m">48 - 16 + 2 - 5 = 29</span> e <span class="m">3 \cdot 11 + (-4) = 29</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Resto sem fazer a divisão</b></p>
+<p>Resto de <span class="m">P(x) = x^5 - 3x^2 + 2</span> por <span class="m">(x - 1)(x + 2)</span>. Ele tem a forma <span class="m">R(x) = \alpha x + \beta</span>, com <span class="m">R(1) = P(1) = 0</span> e <span class="m">R(-2) = P(-2) = -42</span>. Do sistema <span class="m">\alpha + \beta = 0</span> e <span class="m">-2\alpha + \beta = -42</span> vem <span class="m">\alpha = 14</span> e <span class="m">\beta = -14</span>: o resto é <span class="m">14x - 14</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-raizes"><span class="n">9.3</span><span>Raízes</span></h3>
 <div class="bx bx-teo"><p class="bx-t"><b>Teorema fundamental da álgebra (Gauss, 1799)</b></p>
 <p>Todo polinômio de grau <span class="m">n \ge 1</span> com coeficientes complexos tem pelo menos uma raiz complexa. Consequentemente, tem exatamente <span class="m">n</span> raízes contadas com multiplicidade, e se fatora como
@@ -50,6 +64,14 @@
 <li><strong>Cota de Cauchy</strong>: toda raiz satisfaz <span class="m">\abs r \le 1 + \max_{i&lt;n} \abs{a_i/a_n}</span>.</li>
 <li><strong>Sequência de Sturm</strong>: conta exatamente as raízes reais distintas num intervalo.</li>
 </ul>
+<figure class="fig"><svg aria-label="Gráfico com raiz simples, dupla e tripla: cruza, tangencia e cruza com achatamento" class="fg" role="img" viewbox="0 0 380 280"><defs><marker id="p9a-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="86.09" x2="86.09" y1="256" y2="12"></line><line class="gr" x1="237.39" x2="237.39" y1="256" y2="12"></line><line class="gr" x1="313.04" x2="313.04" y1="256" y2="12"></line><line class="gr" x1="18" x2="366" y1="210.25" y2="210.25"></line><line class="gr" x1="18" x2="366" y1="57.75" y2="57.75"></line><line class="ax" marker-end="url(#p9a-ah)" x1="18" x2="372" y1="134" y2="134"></line><line class="ax" marker-end="url(#p9a-ah)" x1="161.74" x2="161.74" y1="256" y2="12"></line><text class="it" text-anchor="end" x="370" y="125">x</text><text class="it" text-anchor="start" x="170.74" y="25">y</text><path class="ck w25" d="M85.3,93.6L87.6,205.2"></path><path class="ck w25" d="M182.7,251.0L185.0,238.1L187.4,226.1L189.7,215.0L192.0,204.8L194.3,195.5L196.6,187.0L199.0,179.3L201.3,172.4L203.6,166.2L205.9,160.7L208.2,155.9L210.6,151.7L212.9,148.0L215.2,144.9L217.5,142.3L219.8,140.1L222.2,138.3L224.5,136.9L226.8,135.9L229.1,135.1L231.4,134.5L233.8,134.2L236.1,134.0L238.4,134.0L240.7,134.1L243.0,134.3L245.4,134.6L247.7,134.9L250.0,135.2L252.3,135.5L254.6,135.8L257.0,136.1L259.3,136.4L261.6,136.6L263.9,136.7L266.2,136.8L268.6,136.9L270.9,136.8L273.2,136.8L275.5,136.7L277.8,136.5L280.2,136.3L282.5,136.1L284.8,135.8L287.1,135.6L289.4,135.3L291.8,135.1L294.1,134.8L296.4,134.6L298.7,134.4L301.0,134.3L303.4,134.2L305.7,134.1L308.0,134.0L310.3,134.0L312.6,134.0L315.0,134.0L317.3,134.0L319.6,133.9L321.9,133.8L324.2,133.5L326.6,133.1L328.9,132.5L331.2,131.6L333.5,130.4L335.8,128.8L338.2,126.6L340.5,123.8L342.8,120.2L345.1,115.8L347.4,110.4L349.8,103.8L352.1,95.9L354.4,86.4L356.7,75.2L359.0,62.1L361.4,46.7L363.7,28.8"></path><circle class="fk" cx="86.09" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="86.09" y="156">simples</text><circle class="fk" cx="237.39" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="237.39" y="120">dupla</text><circle class="fk" cx="313.04" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="313.04" y="156">tripla</text></svg><figcaption>Em <span class="m">(x + 1)(x - 1)^2(x - 2)^3</span>: na raiz simples o gráfico cruza, na dupla ele volta, e na tripla cruza achatado.</figcaption></figure>
+<div class="bx bx-ex"><p class="bx-t"><b>Todas as raízes de uma cúbica inteira</b></p>
+<p><span class="m">x^3 - 6x^2 + 11x - 6 = 0</span>. As candidatas racionais são os divisores de 6: <span class="m">\pm1, \pm2, \pm3, \pm6</span>. Como <span class="m">P(1) = 1 - 6 + 11 - 6 = 0</span>, divide-se por <span class="m">x - 1</span> (Briot–Ruffini: <span class="m">1,\ -5,\ 6</span> e resto 0), sobrando <span class="m">x^2 - 5x + 6 = (x - 2)(x - 3)</span>. Raízes: <span class="m">1, 2, 3</span>. Girard confere: soma <span class="m">6 = -(-6)/1</span>, produto <span class="m">6 = -(-6)/1</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Usando Girard sem achar as raízes</b></p>
+<p>Se <span class="m">r_1, r_2, r_3</span> são as raízes de <span class="m">x^3 - 7x^2 + 14x - 8 = 0</span>, quanto vale <span class="m">r_1^2 + r_2^2 + r_3^2</span>? Com <span class="m">\sigma_1 = 7</span> e <span class="m">\sigma_2 = 14</span>, <span class="m">\sum r_i^2 = \sigma_1^2 - 2\sigma_2 = 49 - 28 = 21</span>. (De fato as raízes são <span class="m">1, 2, 4</span>: <span class="m">1 + 4 + 16 = 21</span>.)</p>
+<p>E <span class="m">\dfrac1{r_1} + \dfrac1{r_2} + \dfrac1{r_3} = \dfrac{\sigma_2}{\sigma_3} = \dfrac{14}{8} = \dfrac74</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-de-3-e-4-graus"><span class="n">9.4</span><span>Equações de 3º e 4º graus</span></h3>
 <p>Toda cúbica <span class="m">ax^3 + bx^2 + cx + d = 0</span> se reduz, com <span class="m">x = y - \frac{b}{3a}</span>, à forma <strong>deprimida</strong> <span class="m">y^3 + py + q = 0</span>.</p>
 <div class="bx bx-teo"><p class="bx-t"><b>Fórmula de Cardano–Tartaglia (1545)</b></p>
@@ -135,4 +157,32 @@ escolhendo as raízes cúbicas com produto <span class="m">-p/3</span>.</p>
 </table></div>
 <p><strong>Interpolação</strong>: por <span class="m">n + 1</span> pontos com abscissas distintas passa um único polinômio de grau <span class="m">\le n</span> (fórmulas de Lagrange e de Newton no capítulo de análise numérica).</p>
 <p><strong>Mmc e mdc de polinômios</strong>: calculados pelo algoritmo de Euclides (divisões sucessivas) ou pela fatoração. <span class="m">P</span> tem raiz múltipla se e só se <span class="m">\mdc(P, P') \ne 1</span>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Uma recíproca de 4º grau</b></p>
+<p><span class="m">2x^4 - 9x^3 + 14x^2 - 9x + 2 = 0</span>. Como <span class="m">x = 0</span> não é raiz, divida por <span class="m">x^2</span>: <span class="m">2\left(x^2 + \tfrac1{x^2}\right) - 9\left(x + \tfrac1x\right) + 14 = 0</span>. Com <span class="m">y = x + \tfrac1x</span>, tem-se <span class="m">x^2 + \tfrac1{x^2} = y^2 - 2</span>, e a equação vira <span class="m">2y^2 - 9y + 10 = 0</span>, de raízes <span class="m">y = 2</span> e <span class="m">y = \tfrac52</span>.</p>
+<p>Voltando: <span class="m">x + \tfrac1x = 2</span> dá <span class="m">x = 1</span> (dupla); <span class="m">x + \tfrac1x = \tfrac52</span> dá <span class="m">x = 2</span> e <span class="m">x = \tfrac12</span>. Como previsto, as raízes vêm em pares <span class="m">r</span> e <span class="m">1/r</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Biquadrada</b></p>
+<p><span class="m">x^4 - 10x^2 + 9 = 0</span>: com <span class="m">y = x^2</span>, <span class="m">y^2 - 10y + 9 = 0</span> dá <span class="m">y = 1</span> e <span class="m">y = 9</span>, logo <span class="m">x = \pm1</span> e <span class="m">x = \pm3</span> — quatro raízes reais, simétricas duas a duas.</p>
+</div>
+</section>
+<section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-fracoes-parciais"><span class="n">9.6</span><span>Frações parciais</span></h3>
+<p>Toda fração de polinômios com grau do numerador menor que o do denominador se escreve como soma de frações simples, uma para cada fator do denominador. É o caminho padrão para integrar funções racionais, para somar séries telescópicas e para inverter transformadas de Laplace.</p>
+<p>Se o grau do numerador for maior ou igual ao do denominador, divida antes: <span class="m">\dfrac AB = Q + \dfrac RB</span>, e decomponha só a parte <span class="m">R/B</span>.</p>
+<div class="bx bx-form"><p class="bx-t"><b>Que parcela cada fator pede</b></p>
+<ul><li>Fator simples <span class="m">(x - a)</span>: uma parcela <span class="m">\dfrac{A}{x - a}</span>.</li>
+<li>Fator repetido <span class="m">(x - a)^k</span>: <span class="m">\dfrac{A_1}{x - a} + \dfrac{A_2}{(x - a)^2} + \cdots + \dfrac{A_k}{(x - a)^k}</span>.</li>
+<li>Fator quadrático irredutível <span class="m">(x^2 + px + q)</span>: <span class="m">\dfrac{Bx + C}{x^2 + px + q}</span> — e uma parcela por potência, se repetido.</li></ul>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Polos simples: o truque de tapar</b></p>
+<p><span class="m">\dfrac{5x - 1}{(x - 1)(x + 2)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 2}</span>. Multiplique por <span class="m">x - 1</span> e faça <span class="m">x = 1</span>: <span class="m">A = \dfrac{5 - 1}{1 + 2} = \dfrac43</span>. Multiplique por <span class="m">x + 2</span> e faça <span class="m">x = -2</span>: <span class="m">B = \dfrac{-10 - 1}{-2 - 1} = \dfrac{11}{3}</span>. Resultado:</p>
+<div class="md">\frac{5x - 1}{(x - 1)(x + 2)} = \frac{4}{3(x - 1)} + \frac{11}{3(x + 2)}.</div>
+<p>Esse atalho (avaliar no polo depois de "tapar" o fator) é a fórmula do resíduo: <span class="m">A = \dfrac{N(a)}{D'(a)}</span> para polo simples.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Fator repetido e fator quadrático</b></p>
+<p><span class="m">\dfrac{2x^2 + 3}{(x - 1)^2(x + 2)} = \dfrac{A}{x - 1} + \dfrac{B}{(x - 1)^2} + \dfrac{C}{x + 2}</span>. Tapando: <span class="m">B = \dfrac{2 + 3}{1 + 2} = \dfrac53</span> e <span class="m">C = \dfrac{8 + 3}{9} = \dfrac{11}{9}</span>; comparando os coeficientes de <span class="m">x^2</span> (<span class="m">A + C = 2</span>) sai <span class="m">A = \dfrac79</span>.</p>
+<p><span class="m">\dfrac{1}{x^3 + x} = \dfrac{1}{x(x^2 + 1)} = \dfrac{1}{x} - \dfrac{x}{x^2 + 1}</span>: o fator <span class="m">x^2 + 1</span> é irredutível nos reais e pede numerador de grau 1.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Soma que telescopa</b></p>
+<p><span class="m">\dfrac{1}{k(k + 1)} = \dfrac1k - \dfrac1{k + 1}</span>, então <span class="m">\displaystyle\sum_{k=1}^{n} \dfrac{1}{k(k+1)} = 1 - \dfrac{1}{n + 1} = \dfrac{n}{n + 1}</span>: quase tudo se cancela, e a soma infinita vale 1.</p>
+</div>
 </section>

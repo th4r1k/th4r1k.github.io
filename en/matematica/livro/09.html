@@ -8,6 +8,10 @@
 <li><span class="m">P(1)</span> is the sum of the coefficients; <span class="m">P(0) = a_0</span>; <span class="m">P(-1)</span> is the alternating sum.</li>
 <li><span class="m">\deg(P + Q) \le \max(\deg P, \deg Q)</span>; <span class="m">\deg(PQ) = \deg P + \deg Q</span>.</li>
 </ul>
+<div class="bx bx-ex"><p class="bx-t"><b>Polynomial identity in practice</b></p>
+<p>Finding <span class="m">a, b, c</span> in <span class="m">x^3 - 1 \equiv (x - 1)(ax^2 + bx + c)</span>. Expanding the right-hand side: <span class="m">ax^3 + (b - a)x^2 + (c - b)x - c</span>. Matching coefficient by coefficient: <span class="m">a = 1</span>, <span class="m">b - a = 0</span>, <span class="m">c - b = 0</span> and <span class="m">-c = -1</span> — all consistent with <span class="m">a = b = c = 1</span>. Hence <span class="m">x^3 - 1 = (x - 1)(x^2 + x + 1)</span>.</p>
+<p>A quick check: at <span class="m">x = 1</span>, the sum of the coefficients of the second factor would have to be <span class="m">P(1)/(1 - 1)</span>… which does not exist; so use <span class="m">x = 2</span>: <span class="m">8 - 1 = 7</span> and <span class="m">(2 - 1)(4 + 2 + 1) = 7</span>. One numerical value does not prove the identity, but it catches a wrong computation fast.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-divisao-de-polinomios"><span class="n">9.2</span><span>Polynomial division</span></h3>
 <div class="bx bx-teo"><p class="bx-t"><b>Euclidean division</b></p>
 <p>For <span class="m">A</span> and <span class="m">B \ne 0</span> there are unique <span class="m">Q</span> (quotient) and <span class="m">R</span> (remainder) with <span class="m">A = B\,Q + R</span> and <span class="m">R = 0</span> or <span class="m">\deg R &lt; \deg B</span>. Also, <span class="m">\deg Q = \deg A - \deg B</span>.</p>
@@ -21,6 +25,16 @@
 <p>Coefficients <span class="m">2, -3, 0, 5</span> and <span class="m">a = 2</span>: <span class="m">\ 2 \to 2 \cdot 2 - 3 = 1 \to 1 \cdot 2 + 0 = 2 \to 2 \cdot 2 + 5 = 9</span>. Quotient <span class="m">2x^2 + x + 2</span> and remainder <span class="m">9 = P(2)</span>.</p>
 </div>
 <p><strong>Division by <span class="m">(x - a)(x - b)</span></strong>, <span class="m">a \ne b</span>: the remainder is <span class="m">R(x) = \alpha x + \beta</span> with <span class="m">R(a) = P(a)</span> and <span class="m">R(b) = P(b)</span>. If <span class="m">P</span> is divisible by <span class="m">x - a</span> and by <span class="m">x - b</span>, it is divisible by the product.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>Long division, step by step</b></p>
+<p><span class="m">(3x^4 - 2x^3 + x - 5) \div (x^2 - 1)</span>. Fill in the missing term of the dividend: <span class="m">3x^4 - 2x^3 + 0x^2 + x - 5</span>.</p>
+<ul><li><span class="m">3x^4 \div x^2 = 3x^2</span>; subtracting <span class="m">3x^2(x^2 - 1)</span> leaves <span class="m">-2x^3 + 3x^2 + x - 5</span>.</li>
+<li><span class="m">-2x^3 \div x^2 = -2x</span>; subtracting <span class="m">-2x(x^2 - 1)</span> leaves <span class="m">3x^2 - x - 5</span>.</li>
+<li><span class="m">3x^2 \div x^2 = 3</span>; subtracting <span class="m">3(x^2 - 1)</span> leaves <span class="m">-x - 2</span>, of degree less than 2: that is the remainder.</li></ul>
+<p>So <span class="m">3x^4 - 2x^3 + x - 5 = (x^2 - 1)(3x^2 - 2x + 3) + (-x - 2)</span>. Quick check at <span class="m">x = 2</span>: <span class="m">48 - 16 + 2 - 5 = 29</span> and <span class="m">3 \cdot 11 + (-4) = 29</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>The remainder without doing the division</b></p>
+<p>Remainder of <span class="m">P(x) = x^5 - 3x^2 + 2</span> on division by <span class="m">(x - 1)(x + 2)</span>. It has the form <span class="m">R(x) = \alpha x + \beta</span>, with <span class="m">R(1) = P(1) = 0</span> and <span class="m">R(-2) = P(-2) = -42</span>. From <span class="m">\alpha + \beta = 0</span> and <span class="m">-2\alpha + \beta = -42</span> comes <span class="m">\alpha = 14</span> and <span class="m">\beta = -14</span>: the remainder is <span class="m">14x - 14</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-raizes"><span class="n">9.3</span><span>Roots</span></h3>
 <div class="bx bx-teo"><p class="bx-t"><b>Fundamental theorem of algebra (Gauss, 1799)</b></p>
 <p>Every polynomial of degree <span class="m">n \ge 1</span> with complex coefficients has at least one complex root. Consequently, it has exactly <span class="m">n</span> roots counted with multiplicity, and factors as <span class="md">P(x) = a_n (x - r_1)(x - r_2)\cdots(x - r_n).</span></p>
@@ -49,6 +63,14 @@
 <li><strong>Cauchy’s bound</strong>: every root satisfies <span class="m">\abs r \le 1 + \max_{i&lt;n} \abs{a_i/a_n}</span>.</li>
 <li><strong>Sturm sequence</strong>: counts exactly the distinct real roots in an interval.</li>
 </ul>
+<figure class="fig"><svg aria-label="Graph with a simple, a double and a triple root: it crosses, it touches, and it crosses flattened" class="fg" role="img" viewbox="0 0 380 280"><defs><marker id="p9a-ah" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path class="fk" d="M0,0 L10,5 L0,10 z"></path></marker></defs><line class="gr" x1="86.09" x2="86.09" y1="256" y2="12"></line><line class="gr" x1="237.39" x2="237.39" y1="256" y2="12"></line><line class="gr" x1="313.04" x2="313.04" y1="256" y2="12"></line><line class="gr" x1="18" x2="366" y1="210.25" y2="210.25"></line><line class="gr" x1="18" x2="366" y1="57.75" y2="57.75"></line><line class="ax" marker-end="url(#p9a-ah)" x1="18" x2="372" y1="134" y2="134"></line><line class="ax" marker-end="url(#p9a-ah)" x1="161.74" x2="161.74" y1="256" y2="12"></line><text class="it" text-anchor="end" x="370" y="125">x</text><text class="it" text-anchor="start" x="170.74" y="25">y</text><path class="ck w25" d="M85.3,93.6L87.6,205.2"></path><path class="ck w25" d="M182.7,251.0L185.0,238.1L187.4,226.1L189.7,215.0L192.0,204.8L194.3,195.5L196.6,187.0L199.0,179.3L201.3,172.4L203.6,166.2L205.9,160.7L208.2,155.9L210.6,151.7L212.9,148.0L215.2,144.9L217.5,142.3L219.8,140.1L222.2,138.3L224.5,136.9L226.8,135.9L229.1,135.1L231.4,134.5L233.8,134.2L236.1,134.0L238.4,134.0L240.7,134.1L243.0,134.3L245.4,134.6L247.7,134.9L250.0,135.2L252.3,135.5L254.6,135.8L257.0,136.1L259.3,136.4L261.6,136.6L263.9,136.7L266.2,136.8L268.6,136.9L270.9,136.8L273.2,136.8L275.5,136.7L277.8,136.5L280.2,136.3L282.5,136.1L284.8,135.8L287.1,135.6L289.4,135.3L291.8,135.1L294.1,134.8L296.4,134.6L298.7,134.4L301.0,134.3L303.4,134.2L305.7,134.1L308.0,134.0L310.3,134.0L312.6,134.0L315.0,134.0L317.3,134.0L319.6,133.9L321.9,133.8L324.2,133.5L326.6,133.1L328.9,132.5L331.2,131.6L333.5,130.4L335.8,128.8L338.2,126.6L340.5,123.8L342.8,120.2L345.1,115.8L347.4,110.4L349.8,103.8L352.1,95.9L354.4,86.4L356.7,75.2L359.0,62.1L361.4,46.7L363.7,28.8"></path><circle class="fk" cx="86.09" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="86.09" y="156">simple</text><circle class="fk" cx="237.39" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="237.39" y="120">double</text><circle class="fk" cx="313.04" cy="134" r="3.2"></circle><text class="tm" text-anchor="middle" x="313.04" y="156">triple</text></svg><figcaption>In <span class="m">(x + 1)(x - 1)^2(x - 2)^3</span>: at the simple root the graph crosses, at the double one it turns back, and at the triple one it crosses flattened.</figcaption></figure>
+<div class="bx bx-ex"><p class="bx-t"><b>Every root of an integer cubic</b></p>
+<p><span class="m">x^3 - 6x^2 + 11x - 6 = 0</span>. The rational candidates are the divisors of 6: <span class="m">\pm1, \pm2, \pm3, \pm6</span>. Since <span class="m">P(1) = 1 - 6 + 11 - 6 = 0</span>, divide by <span class="m">x - 1</span> (synthetic division: <span class="m">1,\ -5,\ 6</span> and remainder 0), leaving <span class="m">x^2 - 5x + 6 = (x - 2)(x - 3)</span>. Roots: <span class="m">1, 2, 3</span>. Vieta checks out: sum <span class="m">6 = -(-6)/1</span>, product <span class="m">6 = -(-6)/1</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Using Vieta without finding the roots</b></p>
+<p>If <span class="m">r_1, r_2, r_3</span> are the roots of <span class="m">x^3 - 7x^2 + 14x - 8 = 0</span>, what is <span class="m">r_1^2 + r_2^2 + r_3^2</span>? With <span class="m">\sigma_1 = 7</span> and <span class="m">\sigma_2 = 14</span>, <span class="m">\sum r_i^2 = \sigma_1^2 - 2\sigma_2 = 49 - 28 = 21</span>. (The roots are in fact <span class="m">1, 2, 4</span>: <span class="m">1 + 4 + 16 = 21</span>.)</p>
+<p>E <span class="m">\dfrac1{r_1} + \dfrac1{r_2} + \dfrac1{r_3} = \dfrac{\sigma_2}{\sigma_3} = \dfrac{14}{8} = \dfrac74</span>.</p>
+</div>
 </section><section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-equacoes-de-3-e-4-graus"><span class="n">9.4</span><span>Cubic and quartic equations</span></h3>
 <p>Every cubic <span class="m">ax^3 + bx^2 + cx + d = 0</span> reduces, with <span class="m">x = y - \frac{b}{3a}</span>, to the <strong>depressed</strong> form <span class="m">y^3 + py + q = 0</span>.</p>
 <div class="bx bx-teo"><p class="bx-t"><b>Cardano–Tartaglia formula (1545)</b></p>
@@ -132,4 +154,32 @@
 </table></div>
 <p><strong>Interpolation</strong>: through <span class="m">n + 1</span> points with distinct x-coordinates there passes a unique polynomial of degree <span class="m">\le n</span> (Lagrange’s and Newton’s formulas are in the chapter on numerical analysis).</p>
 <p><strong>Lcm and gcd of polynomials</strong>: computed with the Euclidean algorithm (repeated division) or by factoring. <span class="m">P</span> has a multiple root if and only if <span class="m">\mdc(P, P') \ne 1</span>.</p>
+<div class="bx bx-ex"><p class="bx-t"><b>A palindromic quartic</b></p>
+<p><span class="m">2x^4 - 9x^3 + 14x^2 - 9x + 2 = 0</span>. Since <span class="m">x = 0</span> is not a root, divide by <span class="m">x^2</span>: <span class="m">2\left(x^2 + \tfrac1{x^2}\right) - 9\left(x + \tfrac1x\right) + 14 = 0</span>. With <span class="m">y = x + \tfrac1x</span>, one has <span class="m">x^2 + \tfrac1{x^2} = y^2 - 2</span>, and the equation becomes <span class="m">2y^2 - 9y + 10 = 0</span>, with roots <span class="m">y = 2</span> and <span class="m">y = \tfrac52</span>.</p>
+<p>Going back: <span class="m">x + \tfrac1x = 2</span> gives <span class="m">x = 1</span> (double); <span class="m">x + \tfrac1x = \tfrac52</span> gives <span class="m">x = 2</span> and <span class="m">x = \tfrac12</span>. As expected, the roots come in pairs <span class="m">r</span> and <span class="m">1/r</span>.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Biquadratic</b></p>
+<p><span class="m">x^4 - 10x^2 + 9 = 0</span>: with <span class="m">y = x^2</span>, <span class="m">y^2 - 10y + 9 = 0</span> gives <span class="m">y = 1</span> and <span class="m">y = 9</span>, hence <span class="m">x = \pm1</span> and <span class="m">x = \pm3</span> — four real roots, symmetric in pairs.</p>
+</div>
+</section>
+<section class="sub"><h3 class="st" id="polinomios-e-equacoes-algebricas-fracoes-parciais"><span class="n">9.6</span><span>Partial fractions</span></h3>
+<p>Every quotient of polynomials whose numerator has lower degree than the denominator can be written as a sum of simple fractions, one for each factor of the denominator. It is the standard route for integrating rational functions, for summing telescoping series and for inverting Laplace transforms.</p>
+<p>If the numerator has degree greater than or equal to the denominator, divide first: <span class="m">\dfrac AB = Q + \dfrac RB</span>, and decompose only the <span class="m">R/B</span> part.</p>
+<div class="bx bx-form"><p class="bx-t"><b>What each factor calls for</b></p>
+<ul><li>Simple factor <span class="m">(x - a)</span>: one term <span class="m">\dfrac{A}{x - a}</span>.</li>
+<li>Repeated factor <span class="m">(x - a)^k</span>: <span class="m">\dfrac{A_1}{x - a} + \dfrac{A_2}{(x - a)^2} + \cdots + \dfrac{A_k}{(x - a)^k}</span>.</li>
+<li>Irreducible quadratic factor <span class="m">(x^2 + px + q)</span>: <span class="m">\dfrac{Bx + C}{x^2 + px + q}</span> — and one term per power, if repeated.</li></ul>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Simple poles: the cover-up trick</b></p>
+<p><span class="m">\dfrac{5x - 1}{(x - 1)(x + 2)} = \dfrac{A}{x - 1} + \dfrac{B}{x + 2}</span>. Multiply by <span class="m">x - 1</span> and set <span class="m">x = 1</span>: <span class="m">A = \dfrac{5 - 1}{1 + 2} = \dfrac43</span>. Multiply by <span class="m">x + 2</span> and set <span class="m">x = -2</span>: <span class="m">B = \dfrac{-10 - 1}{-2 - 1} = \dfrac{11}{3}</span>. The result:</p>
+<div class="md">\frac{5x - 1}{(x - 1)(x + 2)} = \frac{4}{3(x - 1)} + \frac{11}{3(x + 2)}.</div>
+<p>That shortcut (evaluating at the pole after "covering up" the factor) is the residue formula: <span class="m">A = \dfrac{N(a)}{D\'(a)}</span> for a simple pole.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>Repeated factor and quadratic factor</b></p>
+<p><span class="m">\dfrac{2x^2 + 3}{(x - 1)^2(x + 2)} = \dfrac{A}{x - 1} + \dfrac{B}{(x - 1)^2} + \dfrac{C}{x + 2}</span>. Covering up: <span class="m">B = \dfrac{2 + 3}{1 + 2} = \dfrac53</span> and <span class="m">C = \dfrac{8 + 3}{9} = \dfrac{11}{9}</span>; comparing the coefficients of <span class="m">x^2</span> (<span class="m">A + C = 2</span>) gives <span class="m">A = \dfrac79</span>.</p>
+<p><span class="m">\dfrac{1}{x^3 + x} = \dfrac{1}{x(x^2 + 1)} = \dfrac{1}{x} - \dfrac{x}{x^2 + 1}</span>: the factor <span class="m">x^2 + 1</span> is irreducible over the reals and calls for a numerator of degree 1.</p>
+</div>
+<div class="bx bx-ex"><p class="bx-t"><b>A sum that telescopes</b></p>
+<p><span class="m">\dfrac{1}{k(k + 1)} = \dfrac1k - \dfrac1{k + 1}</span>, so <span class="m">\displaystyle\sum_{k=1}^{n} \dfrac{1}{k(k+1)} = 1 - \dfrac{1}{n + 1} = \dfrac{n}{n + 1}</span>: almost everything cancels, and the infinite sum is 1.</p>
+</div>
 </section>
