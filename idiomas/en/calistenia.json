@@ -6,6 +6,30 @@
 },
 "pecas": [
 [
+"${tudo?'Pronto, começar as séries':f?'Começar as séries':'Pular'}",
+"${tudo?'Ready, start the sets':f?'Start the sets':'Skip'}"
+],
+[
+"${ses.g?'Continuar':`Guiado, ${t} min`}",
+"${ses.g?'Continue':`Guided, ${t} min`}"
+],
+[
+"${par?'Continuar':'Pausar'}",
+"${par?'Continue':'Pause'}"
+],
+[
+"${g.k<L.length-1?'Próximo':'Terminar'}",
+"${g.k<L.length-1?'Next':'Finish'}"
+],
+[
+"${comecou(F)?`Etapa ${passo(F.id)} de ${naEscada(F)}`:plural(naEscada(F),'etapa','etapas')}",
+"${comecou(F)?`Step ${passo(F.id)} of ${naEscada(F)}`:plural(naEscada(F),'step','steps')}"
+],
+[
+"d%60?com('{m} min {s}',{m:Math.floor(d/60),s:d%60})",
+"d%60?com('{m} min {s} s',{m:Math.floor(d/60),s:d%60})"
+],
+[
 "Nada com “${txt(q)}”. Tente uma palavra só, como punho, proteína ou descanso.",
 "Nothing for “${txt(q)}”. Try a single word, such as wrist, protein or rest."
 ],
@@ -910,14 +934,6 @@
 "aria-label=\"Sound\""
 ],
 [
-">Aquecimento</h2><p>De 8 a 10 minutos. Marque o que já fez. Se a tela apagar durante o treino, o cronômetro continua certo quando você voltar.</p>",
-">Warm-up</h2><p>8 to 10 minutes. Check off what you’ve done. If the screen turns off during the workout, the timer is still right when you come back.</p>"
-],
-[
-"f===AQUEC.length?'Pronto, começar as séries':f?'Começar as séries':'Pular para as séries'",
-"f===AQUEC.length?'Ready, start the sets':f?'Start the sets':'Skip to the sets'"
-],
-[
 "`${i.min} minutos, sem cansar`",
 "`${i.min} minutes, without tiring`"
 ],
@@ -1302,10 +1318,6 @@
 "'set','sets')}</b>${Math.max(1,Math.round((feito.f-feito.i)/6e4))} min of training</li>"
 ],
 [
-"<span>Etapa ${passo(F.id)} de ${naEscada(F)}</span>",
-"<span>Step ${passo(F.id)} of ${naEscada(F)}</span>"
-],
-[
 "'mês','meses'",
 "'month','months'"
 ],
@@ -1544,6 +1556,98 @@
 [
 "aria-label=\"Testes\"",
 "aria-label=\"Tests\""
+],
+[
+"<p>Siga pelo cronômetro ou marque o que já fez. Se a tela apagar durante o treino, o tempo continua certo quando você voltar.</p>",
+"<p>Follow the timer or check off what you’ve done. If the screen turns off during the workout, the time is still right when you come back.</p>"
+],
+[
+"iPhone no silencioso? Os bipes não tocam.",
+"iPhone on silent? The beeps don’t play."
+],
+[
+">Tocar mesmo assim<",
+">Play them anyway<"
+],
+[
+"<p>Aquecimento, ${g.k+1} de ${L.length}</p>",
+"<p>Warm-up, ${g.k+1} of ${L.length}</p>"
+],
+[
+">Aquecimento</h2>",
+">Warm-up</h2>"
+],
+[
+"${r.min?'Mudar o tempo':'Mudar repetições e descanso'}",
+"${r.min?'Change the time':'Change reps and rest'}"
+],
+[
+"aria-label=\"Ajustar ${n}\"",
+"aria-label=\"Adjust ${n}\""
+],
+[
+"aria-label=\"Menos: ${t}\"",
+"aria-label=\"Less: ${t}\""
+],
+[
+"aria-label=\"Mais: ${t}\"",
+"aria-label=\"More: ${t}\""
+],
+[
+"li('Minutos de prática'",
+"li('Minutes of practice'"
+],
+[
+"li('Séries'",
+"li('Sets'"
+],
+[
+"'Segundos, no mínimo':'Repetições, no mínimo'",
+"'Seconds, at least':'Reps, at least'"
+],
+[
+"'Segundos, no máximo':'Repetições, no máximo'",
+"'Seconds, at most':'Reps, at most'"
+],
+[
+"<label for=\"ej-d\">Descanso</label>",
+"<label for=\"ej-d\">Rest</label>"
+],
+[
+"O par divide o descanso: os dois passam a ter o mesmo.",
+"The pair shares its rest: both get the same."
+],
+[
+"A faixa agora é a sua. Feche todas as séries no máximo e o app sugere subir.",
+"The range is now yours. Complete every set at the top and the app suggests moving up."
+],
+[
+"A faixa segue a meta da sua etapa. Se você mudar, vale a sua.",
+"The range follows your step’s target. If you change it, yours applies."
+],
+[
+">Voltar à faixa da etapa<",
+">Go back to the step’s range<"
+],
+[
+"<h2>Habilidades</h2>",
+"<h2>Skills</h2>"
+],
+[
+"Nas que você ainda não começou, aparece o que falta ter antes.",
+"For the ones you haven’t started, you see what you need first."
+],
+[
+"com(' (você: {n})'",
+"com(' (you: {n})'"
+],
+[
+":'Você já pode começar'}",
+":'You can start now'}"
+],
+[
+"data-a=\"fecha-folha\">Pronto<",
+"data-a=\"fecha-folha\">Done<"
 ]
 ],
 "pagina": [
@@ -1812,7 +1916,7 @@
 "Ver Agachamento fundo": "See Deep squat",
 "Agachamento fundo": "Deep squat",
 "Fique embaixo e empurre os joelhos para fora com os cotovelos.": "Stay at the bottom and push your knees out with your elbows.",
-"Série leve": "Light set",
+"Série leve": "Easy set",
 "Cinco repetições de uma variação fácil do primeiro exercício do dia.": "Five reps of an easy variation of the day's first exercise.",
 "1 ou 2 séries": "1 or 2 sets",
 "Depois do treino: mobilidade": "After the workout: mobility",
@@ -3107,6 +3211,20 @@
 "Capítulo": "Chapter",
 "Escada de exercícios": "Exercise ladder",
 "Desfazer": "Undo",
-"Cancelar": "Cancel"
+"Cancelar": "Cancel",
+"Suba o quadril e aperte o glúteo 1 segundo em cima.": "Raise your hips and squeeze your glutes for 1 second at the top.",
+"Passo longo e devagar, trocando de perna a cada repetição.": "A long, slow step, switching legs every rep.",
+"5 por perna": "5 per leg",
+"Toalha presa na porta: junte as escápulas antes de dobrar os braços.": "Towel caught in the door: squeeze your shoulder blades before you bend your arms.",
+"Sem esforço: {x}.": "No effort: {x}.",
+"Aquecimento feito.": "Warm-up done.",
+"Descanso: {d}": "Rest: {d}",
+"De 8 a 10 minutos: suba a temperatura, prepare punhos e ombros e faça uma série leve do primeiro exercício. Alongamento longo e parado fica para o fim, porque logo antes da força ele tende a tirar um pouco do rendimento. O treino guiado já abre com esta lista, ajustada ao treino do dia, e conta o tempo de cada item se você quiser.": "8 to 10 minutes: raise your temperature, prepare your wrists and shoulders and do an easy set of the first exercise. Long, still stretching is left for the end, because right before strength work it tends to take away a little performance. The guided workout already opens with this list, adjusted to the day’s workout, and times each item if you like.",
+"10 barras estritas": "10 strict pull-ups",
+"10 paralelas": "10 dips",
+"8 barras estritas": "8 strict pull-ups",
+"5 barras": "5 pull-ups",
+"5 paralelas": "5 dips",
+"10 barras": "10 pull-ups"
 }
 }
