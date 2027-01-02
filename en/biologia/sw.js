@@ -3,11 +3,11 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-biologia-1';
 const ARQUIVOS = {
- "index.html": "83193041fe3d",
+ "index.html": "56fab4dadf86",
  "manifest.webmanifest": "3f5f74520055",
  "/biologia/css/aparelho.css": "53c38b094551",
  "/biologia/css/app.css": "119700968306",
- "dados/busca.json": "6ed4402c0c97",
+ "dados/busca.json": "1aa7d9eeb0e7",
  "/biologia/dados/corpo/agua.txt": "c179c4876e65",
  "/biologia/dados/corpo/ar.txt": "14095a45807a",
  "/biologia/dados/corpo/comida.txt": "c855db35167a",
@@ -292,7 +292,7 @@ const ARQUIVOS = {
  "livro/42.html": "4efbebd9211b",
  "livro/43.html": "06f075cac668",
  "livro/44.html": "70f2d6c96e8e",
- "livro/45.html": "3419b22172e1",
+ "livro/45.html": "7d983f90424d",
  "livro/46.html": "5d78b39db51f",
  "livro/47.html": "706a9ae54d89",
  "livro/48.html": "bb2f6de4f96c",
