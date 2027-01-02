@@ -3,11 +3,11 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'en-biologia-1';
 const ARQUIVOS = {
- "index.html": "f7acfa09db24",
+ "index.html": "3013f72ceb4a",
  "manifest.webmanifest": "3f5f74520055",
  "/biologia/css/aparelho.css": "53c38b094551",
  "/biologia/css/app.css": "119700968306",
- "dados/busca.json": "ee32d9e0a232",
+ "dados/busca.json": "90648f211295",
  "/biologia/dados/corpo/agua.txt": "c179c4876e65",
  "/biologia/dados/corpo/ar.txt": "14095a45807a",
  "/biologia/dados/corpo/comida.txt": "c855db35167a",
@@ -211,9 +211,9 @@ const ARQUIVOS = {
  "js/lab-vida.js": "2c3190daded8",
  "js/laboratorio.js": "0ee3151a99dc",
  "js/livro.js": "0cf07dcf27ff",
- "js/palavras.js": "938210edc726",
+ "js/palavras.js": "9bf47b8e6405",
  "js/partida.js": "7a3ac07369c7",
- "js/perguntas.js": "440e8201a612",
+ "js/perguntas.js": "9454a3076707",
  "js/praticar.js": "a8b7cc68175c",
  "js/problemas.js": "1f048c3dc15d",
  "js/professor.js": "3e40d5902cb6",
@@ -254,10 +254,10 @@ const ARQUIVOS = {
  "livro/04.html": "5e376d261710",
  "livro/05.html": "c83a3926bd55",
  "livro/06.html": "3f978e52c86b",
- "livro/07.html": "e41047543efe",
- "livro/08.html": "490e76df9385",
- "livro/09.html": "1aa754ccc3c0",
- "livro/10.html": "91069bf49c87",
+ "livro/07.html": "ca3a8b1e3192",
+ "livro/08.html": "4953b4b2f9a6",
+ "livro/09.html": "b214728e537c",
+ "livro/10.html": "3e9b07caa2ea",
  "livro/11.html": "cf6979489e5b",
  "livro/12.html": "f65d3a9256ca",
  "livro/13.html": "ed8955d8b35f",
@@ -291,7 +291,7 @@ const ARQUIVOS = {
  "livro/41.html": "642abb3fb838",
  "livro/42.html": "0046505ddfe2",
  "livro/43.html": "34f07ec5f769",
- "livro/44.html": "1c75dcc3b715",
+ "livro/44.html": "b6f16fb87e6a",
  "livro/45.html": "49fd4250305a",
  "livro/46.html": "5d78b39db51f",
  "livro/47.html": "706a9ae54d89",
@@ -311,7 +311,7 @@ const ARQUIVOS = {
  "livro/61.html": "410b90d6ba32",
  "livro/62.html": "d0556fd57b44",
  "livro/63.html": "81b57fe556fe",
- "livro/64.html": "9db6fa835988"
+ "livro/64.html": "6d1c051db5db"
 };
 const BASE = new URL('./', self.location).href;
 const chave = a => new URL(a, BASE).href + '?h=' + ARQUIVOS[a];

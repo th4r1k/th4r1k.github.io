@@ -38,6 +38,7 @@ Eukaryote | A living thing whose cells have a nucleus: animals, plants, fungi, a
 Cytoplasm | Everything between the membrane and the nucleus. | citologia
 Resolution | The smallest distance at which two points are still seen as separate. | citologia
 Cell theory | Every living thing is made of cells, and every cell comes from another. | citologia
+Magnification | How many times bigger the picture is than the thing. | citologia
 Lipid bilayer | The two sheets of phospholipid that form the membrane. | membrana
 Osmosis | The passage of water to the side with more dissolved in it. | membrana
 Diffusion | The spreading of a substance from where there is a lot to where there is little. | membrana
@@ -45,6 +46,13 @@ Active transport | Carrying something against the current, spending ATP. | membr
 Aquaporin | A channel in the membrane that lets only water through. | membrana
 Endocytosis | Swallowing something with a fold of the membrane. | membrana
 Phagocytosis | Swallowing a large particle, like a bacterium. | membrana
+Hypotonic | Water with less solute than the cell. The cell swells. | membrana
+Hypertonic | Water with more solute than the cell. The cell shrivels. | membrana
+Isotonic | Water with as much solute as the cell. Nothing changes. | membrana
+Plasmolysis | The plant cell shrivels, and the membrane comes away from the wall. | membrana
+Cotransport | A door that only turns with two passengers, such as sodium and glucose. | membrana
+Desmosome | A snap button that fastens one cell to another. | membrana
+Gap junction | A tunnel between two neighboring cells. | membrana
 Mitochondrion | The organelle that uses oxygen to make ATP. It was once a bacterium. | organelas
 Ribosome | The machine that assembles proteins by reading the RNA. | organelas
 Endoplasmic reticulum | A maze of membranes where proteins and fats are made. | organelas
@@ -53,12 +61,17 @@ Lysosome | The cell’s pouch for digestion and recycling. | organelas
 Peroxisome | A pouch that burns long fats and disarms hydrogen peroxide. | organelas
 Cytoskeleton | The threads that give the cell its shape and serve as tracks. | organelas
 Endosymbiosis | One living thing inside another. That is how we gained mitochondria. | organelas
+Autophagy | The cell digests its own old parts. | organelas
+Mitochondrial DNA | The mitochondrion’s ring of 37 genes, which comes only from the mother. | organelas
 ATP | The cell’s energy coin. It is worth 30 kilojoules per mole. | respiracao
 Glycolysis | The breaking of glucose into two halves, without oxygen. It yields 2 ATP. | respiracao
 Krebs cycle | The wheel of the mitochondrion that releases the carbon dioxide from food and loads up electrons. | respiracao
 Respiratory chain | A row of proteins that passes electrons along to oxygen and pumps protons. | respiracao
 ATP synthase | The turbine of the mitochondrion and the chloroplast. It spins with protons and makes ATP. | respiracao
 Fermentation | A way of getting energy from sugar without oxygen. It yields little and leaves lactate or alcohol. | respiracao
+Pyruvate | What is left of glucose split in half, with three carbons. | respiracao
+NADH | A bucket of electrons: it carries them from food to the chain. | respiracao
+Brown fat | Fat that burns to make heat, not ATP. | respiracao
 Chlorophyll | The green pigment that captures light. | fotossintese
 Stroma | The fluid of the chloroplast, where sugar is assembled. | fotossintese
 Thylakoid | The green stacks of the chloroplast, where light becomes chemical energy. | fotossintese

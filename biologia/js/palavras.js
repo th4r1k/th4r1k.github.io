@@ -39,6 +39,7 @@ Eucarionte | Ser de células com núcleo: animais, plantas, fungos, algas, ameba
 Citoplasma | Tudo o que há entre a membrana e o núcleo. | citologia
 Resolução | A menor distância em que dois pontos ainda se veem separados. | citologia
 Teoria celular | Todo ser vivo é feito de células, e toda célula vem de outra. | citologia
+Aumento | Quantas vezes a figura é maior que a coisa. | citologia
 Bicamada lipídica | As duas folhas de fosfolipídio que formam a membrana. | membrana
 Osmose | A passagem da água para o lado com mais coisa dissolvida. | membrana
 Difusão | O espalhar-se de uma substância de onde há muito para onde há pouco. | membrana
@@ -46,6 +47,13 @@ Transporte ativo | Levar algo contra a corrente, gastando ATP. | membrana
 Aquaporina | Canal da membrana por onde passa só água. | membrana
 Endocitose | Engolir algo com uma dobra da membrana. | membrana
 Fagocitose | Engolir uma partícula grande, como uma bactéria. | membrana
+Hipotônica | Água com menos soluto que a célula. A célula incha. | membrana
+Hipertônica | Água com mais soluto que a célula. A célula murcha. | membrana
+Isotônica | Água com tanto soluto quanto a célula. Nada muda. | membrana
+Plasmólise | A célula de planta murcha, e a membrana se solta da parede. | membrana
+Cotransporte | Uma porta que só gira com dois passageiros, como sódio e glicose. | membrana
+Desmossomo | Botão de pressão que prende uma célula na outra. | membrana
+Junção comunicante | Túnel entre duas células vizinhas. | membrana
 Mitocôndria | A organela que usa oxigênio para fazer ATP. Já foi uma bactéria. | organelas
 Ribossomo | A máquina que monta proteínas lendo o RNA. | organelas
 Retículo endoplasmático | Labirinto de membranas onde se fazem proteínas e gorduras. | organelas
@@ -54,12 +62,17 @@ Lisossomo | A bolsa de digestão e reciclagem da célula. | organelas
 Peroxissomo | Bolsa que queima gorduras compridas e desarma a água oxigenada. | organelas
 Citoesqueleto | Os fios que dão forma à célula e servem de trilho. | organelas
 Endossimbiose | Um ser vivendo dentro de outro. Foi assim que ganhamos as mitocôndrias. | organelas
+Autofagia | A célula digere as próprias peças velhas. | organelas
+DNA mitocondrial | O anel de 37 genes da mitocôndria, que vem só da mãe. | organelas
 ATP | A moeda de energia da célula. Vale 30 quilojoules por mol. | respiracao
 Glicólise | Quebra da glicose em duas metades, sem oxigênio. Rende 2 ATP. | respiracao
 Ciclo de Krebs | A roda da mitocôndria que solta o gás carbônico da comida e carrega elétrons. | respiracao
 Cadeia respiratória | Fila de proteínas que passa elétrons até o oxigênio e bombeia prótons. | respiracao
 ATP sintase | A turbina da mitocôndria e do cloroplasto. Gira com prótons e faz ATP. | respiracao
 Fermentação | Jeito de tirar energia do açúcar sem oxigênio. Rende pouco e deixa lactato ou álcool. | respiracao
+Piruvato | O que sobra da glicose partida ao meio, com três carbonos. | respiracao
+NADH | Balde de elétrons: leva-os da comida até a cadeia. | respiracao
+Gordura marrom | Gordura que queima para fazer calor, e não ATP. | respiracao
 Clorofila | O pigmento verde que capta a luz. | fotossintese
 Estroma | O líquido do cloroplasto, onde o açúcar é montado. | fotossintese
 Tilacoide | As pilhas verdes do cloroplasto, onde a luz vira energia química. | fotossintese
