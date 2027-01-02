@@ -6,6 +6,42 @@
 },
 "pecas": [
 [
+"<b>${novo?'Já treina?':'Este treino está no nível inicial'}</b><span>Faça o teste e ele se ajusta ao que você já consegue.</span>",
+"<b>${novo?'Already training?':'This workout is at the starting level'}</b><span>Take the test and it adjusts to what you can already do.</span>"
+],
+[
+"${a.falta?`${a.i.u==='s'?`faltam ${a.falta} s`:a.falta===1?'falta 1 repetição':`faltam ${a.falta} repetições`} para ${a.i.carga?com('somar {p}',{p:passoPeso()}):a.prox.toLowerCase()}`:`pronto para ${a.i.carga?com('somar {p}',{p:passoPeso()}):a.prox.toLowerCase()}`}",
+"${a.falta?`${a.i.u==='s'?`${a.falta} s to go`:a.falta===1?'1 rep to go':`${a.falta} reps to go`} for ${a.i.carga?com('adding {p}',{p:passoPeso()}):a.prox.toLowerCase()}`:`ready for ${a.i.carga?com('adding {p}',{p:passoPeso()}):a.prox.toLowerCase()}`}"
+],
+[
+"e.mob?'Faça':e.extra?'Faça':e.carga?com('Some {p} quando fechar',{p:passoPeso()}):e.fim?'Alvo':'Avance quando fechar'",
+"e.mob?'Do':e.extra?'Do':e.carga?com('Add {p} when you complete',{p:passoPeso()}):e.fim?'Target':'Move up when you complete'"
+],
+[
+"e.extra?'Faça ':e.carga?com('Fechou, some {p}: ',{p:passoPeso()}):e.fim&&F.hab?'Etapa final: ':'Avance com '",
+"e.extra?'Do ':e.carga?com('Once done, add {p}: ',{p:passoPeso()}):e.fim&&F.hab?'Final step: ':'Move up with '"
+],
+[
+"<b>${P}: ${e.fim?'você fechou a última etapa':'você fechou a última etapa que dá para fazer com o que tem'}</b><p>${e.fim?X[s.e].ponte:'Para seguir ficando mais pesado: desça em 4 segundos, pare 2 segundos embaixo ou ponha uma mochila com peso.'}</p>",
+"<b>${P}: ${e.fim?'you completed the last step':'you completed the last step possible with the gear you have'}</b><p>${e.fim?X[s.e].ponte:'To keep making it heavier: lower for 4 seconds, pause 2 seconds at the bottom or wear a loaded backpack.'}</p>"
+],
+[
+"[`${P}: você fechou as séries${s.de?` com ${kg(s.de)}`:''}${lim}`,[`Ir para ${kg(s.para)}`,'Manter a carga']]",
+"[`${P}: you completed the sets${s.de?` with ${kg(s.de)}`:''}${lim}`,[`Go to ${kg(s.para)}`,'Keep the load']]"
+],
+[
+"[`${P}: você fechou a meta${lim}`,[`Subir para ${nomeDe(s.l,s.para).toLowerCase()}`,'Ficar mais um pouco']]",
+"[`${P}: you hit the target${lim}`,[`Move up to ${nomeDe(s.l,s.para).toLowerCase()}`,'Stay a little longer']]"
+],
+[
+"[`${P}: ficou abaixo da faixa`,[`Voltar para ${nomeDe(s.l,s.para).toLowerCase()}`,'Insistir nesta']]",
+"[`${P}: you were below the range`,[`Go back to ${nomeDe(s.l,s.para).toLowerCase()}`,'Keep at this one']]"
+],
+[
+"Último teste em ${dataTxt(a.d)}: ${TESTES.filter(t=>a[t[0]]!=null).map(t=>`${t[1].split(' ')[0].toLowerCase()} ${a[t[0]]}`).join(', ')}.",
+"Last test on ${dataTxt(a.d)}: ${TESTES.filter(t=>a[t[0]]!=null).map(t=>`${{flexao:'push-ups',remada:'rows',barra:'pull-ups',paralela:'dips',agacha:'squats',suspensao:'hang',canoa:'hollow'}[t[0]]} ${a[t[0]]}`).join(', ')}."
+],
+[
 "nivel:'Seu plano'",
 "nivel:'Your plan'"
 ],
@@ -210,20 +246,8 @@
 "</i>Assisting</dt>"
 ],
 [
-"` com ${String(Math.max(...x.s.map(s=>s.c||0))).replace('.',',')} kg`",
-"` with ${Math.max(...x.s.map(s=>s.c||0))} kg`"
-],
-[
-"const kg=n=>String(n).replace('.',',')+' kg'",
-"const kg=n=>n+' kg'"
-],
-[
 "Última vez: ${seriesTxt(u.x)}",
 "Last time: ${seriesTxt(u.x)}"
-],
-[
-"` com ${kg(est.cargas[i.e])}`",
-"` with ${kg(est.cargas[i.e])}`"
 ],
 [
 "Par: alterne os dois, com ${i.d} s de descanso",
@@ -240,10 +264,6 @@
 [
 "feito:'Treino feito',folga:'Dia de folga'",
 "feito:'Workout done',folga:'Rest day'"
-],
-[
-"'série','séries')}</b>${horaTxt((feito.f-feito.i)/1e3).split(':')[0]} min de treino</li>",
-"'set','sets')}</b>${horaTxt((feito.f-feito.i)/1e3).split(':')[0]} min of training</li>"
 ],
 [
 "</b>próximo: ${S.nome.toLowerCase()}",
@@ -298,10 +318,6 @@
 "Fetching your workouts from your account…"
 ],
 [
-"<b>Este treino está no nível inicial</b><span>Faça o teste e ele se ajusta ao que você já consegue.</span>",
-"<b>This workout is at the starting level</b><span>Take the test and it adjusts to what you can already do.</span>"
-],
-[
 "<b>Fim do ciclo: refaça o teste</b><span>Compare com o último e comece as próximas 8 semanas no nível certo.</span>",
 "<b>End of the cycle: redo the test</b><span>Compare it with the last one and start the next 8 weeks at the right level.</span>"
 ],
@@ -326,20 +342,12 @@
 "<h2>Close to moving up</h2>"
 ],
 [
-"`faltam ${a.falta} s`:a.falta===1?'falta 1 repetição':`faltam ${a.falta} repetições`} para ${a.i.carga?'somar 2,5 kg':a.prox.toLowerCase()}`:`pronto para ${a.i.carga?'somar 2,5 kg':a.prox.toLowerCase()}`",
-"`${a.falta} s to go`:a.falta===1?'1 rep to go':`${a.falta} reps to go`} for ${a.i.carga?'adding 2.5 kg':a.prox.toLowerCase()}`:`ready for ${a.i.carga?'adding 2.5 kg':a.prox.toLowerCase()}`"
-],
-[
 ">Mudar plano, dias ou equipamento<",
 ">Change plan, days or equipment<"
 ],
 [
 "e.fim&&F.hab?'Etapa final':metaTxt(e)",
 "e.fim&&F.hab?'Final step':metaTxt(e)"
-],
-[
-"<span>Etapa ${etapaDe(F.id)} de ${naEscada(F)}</span>",
-"<span>Step ${etapaDe(F.id)} of ${naEscada(F)}</span>"
 ],
 [
 "Nada com “${txt(VE.q)}”. Tente o músculo ou o nome em inglês, como dips ou pull-up.",
@@ -410,10 +418,6 @@
 "Step ${e.n} of ${naEscada(F)}${aqui?', your current step':''}"
 ],
 [
-"e.mob?'Faça':e.extra?'Faça':e.carga?'Some 2,5 kg quando fechar':e.fim?'Alvo':'Avance quando fechar'",
-"e.mob?'Do':e.extra?'Do':e.carga?'Add 2.5 kg when you complete':e.fim?'Target':'Move up when you complete'"
-],
-[
 "<span>Sua melhor série</span>",
 "<span>Your best set</span>"
 ],
@@ -478,10 +482,6 @@
 "<h2>Ladder: ${F.nome.toLowerCase()}</h2>"
 ],
 [
-"e.extra?'Faça ':e.carga?'Fechou, some 2,5 kg: ':e.fim&&F.hab?'Etapa final: ':'Avance com '",
-"e.extra?'Do ':e.carga?'Once done, add 2.5 kg: ':e.fim&&F.hab?'Final step: ':'Move up with '"
-],
-[
 "aq?'Sua etapa':'Estou aqui'",
 "aq?'Your step':'I’m here'"
 ],
@@ -524,14 +524,6 @@
 [
 ">Ajustes</h3>",
 ">Settings</h3>"
-],
-[
-"'Tenho barra fixa',est.eq.barra,'Sem ela, entra remada'",
-"'I have a pull-up bar',est.eq.barra,'Without it, rows come in'"
-],
-[
-"'Tenho paralelas',est.eq.paralela,'Sem elas, entra flexão vertical'",
-"'I have dip bars',est.eq.paralela,'Without them, vertical push-ups come in'"
 ],
 [
 "'Treino curto',est.curto,'2 séries e até 60 s de descanso'",
@@ -678,10 +670,6 @@
 "barraTopo('Test your level','teste')"
 ],
 [
-"Aqueça, descanse 3 minutos entre um teste e outro e conte só repetições limpas. Se algo doer, pule e deixe zero.",
-"Warm up, rest 3 minutes between tests and count only clean reps. If something hurts, skip it and leave zero."
-],
-[
 "aria-label=\"Menos\">",
 "aria-label=\"Less\">"
 ],
@@ -708,14 +696,6 @@
 [
 ">Usar este resultado</button>",
 ">Use this result</button>"
-],
-[
-"Último teste em ${dataTxt(a.d)}: ${TESTES.map(t=>`${t[1].split(' ')[0].toLowerCase()} ${a[t[0]]}`).join(', ')}.",
-"Last test on ${dataTxt(a.d)}: ${TESTES.map(t=>`${{flexao:'push-ups',remada:'rows',barra:'pull-ups',paralela:'dips',agacha:'squats',suspensao:'hang',canoa:'hollow'}[t[0]]} ${a[t[0]]}`).join(', ')}."
-],
-[
-"Flexão vertical só entra a partir do plano Superior e inferior, ou se você não tiver paralelas.",
-"The vertical push-up only comes in from the Upper and lower plan on, or if you don’t have dip bars."
 ],
 [
 "barraTopo('Progresso','progresso')",
@@ -914,10 +894,6 @@
 "f===AQUEC.length?'Ready, start the sets':f?'Start the sets':'Skip to the sets'"
 ],
 [
-"`Última vez: ${s.ult} s`:s.ult>=i.r[1]?`Última vez: ${s.ult}. Repita.`:`Última vez: ${s.ult}. Tente ${s.v}.`",
-"`Last time: ${s.ult} s`:s.ult>=i.r[1]?`Last time: ${s.ult}. Match it.`:`Last time: ${s.ult}. Try ${s.v}.`"
-],
-[
 "`${i.min} minutos, sem cansar`",
 "`${i.min} minutes, without tiring`"
 ],
@@ -994,32 +970,12 @@
 "<span>Up next</span>"
 ],
 [
-"`Série ${pn+1} de ${p.s}, ",
-"`Set ${pn+1} of ${p.s}, "
-],
-[
 "rec?`recorde: ${m}`:d==null?'primeira vez':d>0?`+${d}`:d===0?'igual':d",
 "rec?`record: ${m}`:d==null?'first time':d>0?`+${d}`:d===0?'same':d"
 ],
 [
-"[`${P}: você fechou as séries${s.de?` com ${kg(s.de)}`:''}`,[`Ir para ${kg(s.para)}`,'Manter a carga']]",
-"[`${P}: you completed the sets${s.de?` with ${kg(s.de)}`:''}`,[`Go to ${kg(s.para)}`,'Keep the load']]"
-],
-[
-"[`${P}: você fechou a meta`,[`Subir para ${F.esc[s.para-1].nome.toLowerCase()}`,'Ficar mais um pouco']]",
-"[`${P}: you hit the target`,[`Move up to ${F.esc[s.para-1].nome.toLowerCase()}`,'Stay a little longer']]"
-],
-[
-"[`${P}: ficou abaixo da faixa`,[`Voltar para ${F.esc[s.para-1].nome.toLowerCase()}`,'Insistir nesta']]",
-"[`${P}: you were below the range`,[`Go back to ${F.esc[s.para-1].nome.toLowerCase()}`,'Keep at this one']]"
-],
-[
 ">Treino feito</h2>",
 ">Workout done</h2>"
-],
-[
-"${plural(nS,'série','séries')}${ses.leve?', semana leve':''}",
-"${plural(nS,'set','sets')}${ses.leve?', light week':''}"
 ],
 [
 "<h3>Próximo treino</h3>",
@@ -1092,10 +1048,6 @@
 [
 "{mob:1,nome:'Mobilidade'}",
 "{mob:1,nome:'Mobility'}"
-],
-[
-"'Este exercício pede um equipamento que você marcou que não tem.'",
-"'This exercise needs equipment you marked as not having.'"
 ],
 [
 "`${LAD[l].nome}: sua etapa agora é ${LAD[l].esc[n-1].nome.toLowerCase()}.`",
@@ -1308,6 +1260,174 @@
 [
 "{flexao:'apoio push-up pushup',remada:'australiana australian row costas',barra:'pull-up pullup chin-up chinup puxada',paralela:'dip dips mergulho triceps',ombro:'handstand hspu parada de mao desenvolvimento',agachamento:'squat perna coxa',posterior:'gluteo bumbum isquiotibiais',core:'abdominal abdomen barriga hollow',compressao:'abdominal infra leg raise toes to bar',lado:'obliquo side plank',costas:'lombar extensao bridge','parada-de-mao':'handstand bananeira',bandeira:'human flag flag','l-sit':'esquadro',planche:'prancha planche',mobilidade:'aquecimento alongamento warm up'}",
 "{flexao:'push-up pushup press-up chest',remada:'australian inverted row back',barra:'pull-up pullup chin-up chinup back',paralela:'dip dips triceps parallel bars',ombro:'handstand hspu overhead press shoulder',agachamento:'squat leg thigh quads',posterior:'glute butt hamstring hinge',core:'abs abdominal belly hollow plank',compressao:'abs lower abs leg raise toes to bar',lado:'oblique side plank',costas:'lower back extension bridge','parada-de-mao':'handstand hand stand',bandeira:'human flag',  'l-sit':'l sit',planche:'planche',mobilidade:'warm up stretching flexibility'}"
+],
+[
+"String(Math.round(n*10)/10).replace('.',',')+' kg'",
+"Math.round(n*10)/10+' kg'"
+],
+[
+"const UN0='kg'",
+"const UN0=/-(US|LR|MM)\\b/i.test(navigator.language)?'lb':'kg'"
+],
+[
+"un()==='lb'?'5 lb':'2,5 kg'",
+"un()==='lb'?'5 lb':'2.5 kg'"
+],
+[
+"const MOSTRA_UN=0;",
+"const MOSTRA_UN=1;"
+],
+[
+"` com ${kg(Math.max(...x.s.map(s=>s.c||0)))}`",
+"` with ${kg(Math.max(...x.s.map(s=>s.c||0)))}`"
+],
+[
+"` com ${kg(cargaDe(i))}`",
+"` with ${kg(cargaDe(i))}`"
+],
+[
+"'série','séries')}</b>${Math.max(1,Math.round((feito.f-feito.i)/6e4))} min de treino</li>",
+"'set','sets')}</b>${Math.max(1,Math.round((feito.f-feito.i)/6e4))} min of training</li>"
+],
+[
+"<span>Etapa ${passo(F.id)} de ${naEscada(F)}</span>",
+"<span>Step ${passo(F.id)} of ${naEscada(F)}</span>"
+],
+[
+"'mês','meses'",
+"'month','months'"
+],
+[
+"M.volta?'Volta leve':",
+"M.volta?'Easy return':"
+],
+[
+"M.volta?'menos séries, mais fácil':",
+"M.volta?'fewer sets, easier moves':"
+],
+[
+"'Faz {t} que você não treina'",
+"'It’s been {t} since you trained'"
+],
+[
+":'Semana de volta'}",
+":'Return week'}"
+],
+[
+"Para voltar bem, o treino vem mais leve por uma semana: menos séries e uma variação mais fácil. Depois, continua de onde você parou.",
+"To come back well, the workout is lighter for a week: fewer sets and an easier variation. After that, it continues from where you left off."
+],
+[
+">Quero o treino normal<",
+">I want the regular workout<"
+],
+[
+">Refazer o teste<",
+">Redo the test<"
+],
+[
+"novo?'Começar o primeiro treino':",
+"novo?'Start your first workout':"
+],
+[
+"novo?'Primeiro treino':",
+"novo?'First workout':"
+],
+[
+"<h3 class=\"alto\">O que você tem</h3>",
+"<h3 class=\"alto\">What you have</h3>"
+],
+[
+"<span id=\"l-un\">Peso em</span>",
+"<span id=\"l-un\">Weight in</span>"
+],
+[
+"const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];",
+"const listaE=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];"
+],
+[
+"join(' ou ')",
+"join(' or ')"
+],
+[
+"'Tenho barra fixa',tem('barra')",
+"'I have a pull-up bar',tem('barra')"
+],
+[
+"'Tenho paralelas',tem('paralela')",
+"'I have dip bars',tem('paralela')"
+],
+[
+"Aqueça, descanse 3 minutos entre um teste e outro e conte só repetições limpas.",
+"Warm up, rest 3 minutes between tests and count only clean reps."
+],
+[
+">Antes, confira as perguntas de saúde<",
+">First, check the health questions<"
+],
+[
+"Pulou uma prova ou algo doeu? Deixe em branco: o app estima pelas outras. Zero é para o que você tentou e não saiu.",
+"Skipped a test, or something hurt? Leave it blank: the app estimates it from the others. Zero is for what you tried and couldn’t do."
+],
+[
+"<h2>Para quem já é forte</h2><p>Sem estas três, as pernas e a flexão vertical começam mais leves do que você aguenta.</p>",
+"<h2>If you’re already strong</h2><p>Without these three, your legs and vertical push-ups start lighter than you can handle.</p>"
+],
+[
+">Já sou forte: mais três provas<",
+">I’m already strong: three more tests<"
+],
+[
+"<p>Preencha pelo menos uma prova e o resultado aparece aqui.</p>",
+"<p>Fill in at least one test and the result appears here.</p>"
+],
+[
+"<small>estimado</small>",
+"<small>estimated</small>"
+],
+[
+"`Série ${n+1} de ${p.s}, ",
+"`Set ${n+1} of ${p.s}, "
+],
+[
+"s.limite?', no limite':''",
+"s.limite?', at your limit':''"
+],
+[
+"${plural(nS,'série','séries')}${ses.vo?', treino de volta':ses.leve?', semana leve':''}",
+"${plural(nS,'set','sets')}${ses.vo?', easy return':ses.leve?', light week':''}"
+],
+[
+"<h2>Antes do primeiro treino</h2><p>Alguma destas perguntas tem resposta sim?</p>",
+"<h2>Before your first workout</h2><p>Is the answer to any of these questions yes?</p>"
+],
+[
+">Não, nenhuma<",
+">No, none<"
+],
+[
+">Sim, alguma<",
+">Yes, at least one<"
+],
+[
+"O app não guarda o que você responde aqui.",
+"The app doesn’t store what you answer here."
+],
+[
+"<h2>Fale com um médico antes</h2><p>Mostre a lista de exercícios e pergunte o que você pode fazer e com quanto esforço. Enquanto isso, o guia e as figuras continuam à sua disposição.</p>",
+"<h2>Talk to a doctor first</h2><p>Show the list of exercises and ask what you can do and how hard. Meanwhile, the guide and the figures are still here for you.</p>"
+],
+[
+">Já tenho liberação médica<",
+">I already have medical clearance<"
+],
+[
+"<h2>O que você tem para treinar?</h2><p>A barra e as paralelas da praça contam. O treino se ajusta, e dá para mudar depois em Plano.</p>",
+"<h2>What do you have to train with?</h2><p>The bars at the park count. The workout adjusts, and you can change this later in Plan.</p>"
+],
+[
+"com('Você marcou que não tem {x}'",
+"com('You marked that you don’t have {x}'"
 ]
 ],
 "pagina": [
@@ -1338,6 +1458,10 @@
 [
 "href=\"/#matematica\"",
 "href=\"/en/#matematica\""
+],
+[
+"content:\"Sua etapa\"",
+"content:\"Your step\""
 ]
 ],
 "trechos": {
@@ -2807,6 +2931,56 @@
 "Voltar à ilha": "Back to the island",
 "Ilha": "Island",
 "Ilhas": "Islands",
-"<small>Próxima ilha</small>Matemática": "<small>Next island</small>Mathematics"
+"<small>Próxima ilha</small>Matemática": "<small>Next island</small>Mathematics",
+"Barra com apoio do pé": "Foot-assisted pull-up",
+"A ponta de um pé numa cadeira firme tira parte do peso. Ajude cada vez menos.": "The toes of one foot on a sturdy chair take off part of the weight. Help less and less.",
+"A perna faz o trabalho todo. Use só a ponta do pé e comece a puxada pelas costas.": "Your leg does all the work. Use only your toes and start the pull with your back.",
+"Primeira série sem apoio, com 1 ou 2 repetições; as outras com ele.": "First set without the support, with 1 or 2 reps; the others with it.",
+"Deslize com pano": "Towel slide",
+"De joelhos em piso liso, mãos num pano. Vá só até onde a lombar não cede.": "On your knees on a smooth floor, hands on a cloth. Go only as far as your lower back holds.",
+"Chegue à extensão total de joelhos. Depois, comece o dragon flag com os joelhos dobrados.": "Reach full extension from your knees. Then start the dragon flag with bent knees.",
+"Paralelas": "Dip bars",
+"Elástico longo": "Long band",
+"Sem ela, entra remada": "Without it, rows come in",
+"Sem elas, entra flexão vertical": "Without them, vertical push-ups come in",
+"Sem ele, a ajuda na barra vem de um pé na cadeira": "Without it, pull-up help comes from a foot on a chair",
+"Sem elas, a remada de um braço fica de fora": "Without them, the one-arm row is left out",
+"Sem ela, entra o deslize com pano": "Without it, the towel slide comes in",
+"Ponha uma cadeira firme embaixo da barra e pendure-se com os braços esticados.": "Put a sturdy chair under the bar and hang with straight arms.",
+"Apoie a ponta de um pé na cadeira e puxe o peito em direção à barra.": "Rest the toes of one foot on the chair and pull your chest toward the bar.",
+"Empurre com o pé só o que faltar.": "Push with your foot only as much as you need.",
+"Tire o pé e desça sem ajuda, em 2 a 3 segundos.": "Take your foot off and lower without help, in 2 to 3 seconds.",
+"Flexões em parada de mão": "Handstand push-ups",
+"Calcanhares na parede, cabeça até o chão.": "Heels on the wall, head to the floor.",
+"Pistols por perna": "Pistols per leg",
+"Até o fundo e sem apoio. Vale a perna mais fraca.": "All the way down, without support. Count the weaker leg.",
+"Nórdicas negativas": "Nordic negatives",
+"Descendo em 5 segundos, sem despencar.": "Lowering in 5 seconds, without dropping.",
+"Flexão vertical só entra a partir do plano Superior e inferior.": "Vertical push-ups only come in from the Upper and lower plan on.",
+"Sem paralelas, a flexão vertical entra no lugar delas.": "Without dip bars, vertical push-ups take their place.",
+"Última vez: {u} s": "Last time: {u} s",
+"Última vez: {u}{q}. Tente {v}.": "Last time: {u}{q}. Try {v}.",
+"Última vez: {u}{q}. Repita.": "Last time: {u}{q}. Match it.",
+"Última vez: {u}{q}. Hoje, {v}.": "Last time: {u}{q}. Today, {v}.",
+", no limite": ", at your limit",
+", com 4 ou mais de sobra": ", with 4 or more left",
+", com {q} de sobra": ", with {q} left",
+"Meta: parar com {a} de sobra.": "Target: stop with {a} left.",
+"Dava mais. Na próxima série, tente {v}.": "You had more in you. Next set, try {v}.",
+"Dava mais. No próximo treino o número sobe.": "You had more in you. The number goes up next workout.",
+"Na medida.": "Right on target.",
+"Passou um pouco da meta. Na próxima série, {v}.": "A little past the target. Next set, {v}.",
+"Passou um pouco da meta. O próximo treino leva isso em conta.": "A little past the target. The next workout takes that into account.",
+"Pare com {a} de sobra.": "Stop with {a} left.",
+"Carga estimada pelo teste. Mude se precisar.": "Load estimated from your test. Change it if you need to.",
+"Pede {x}.": "Needs {x}.",
+"Você marcou que não tem: no treino entra {x}.": "You marked that you don’t have it: the workout uses {x} instead.",
+"Você marcou que não tem, então fica fora do treino.": "You marked that you don’t have it, so it stays out of the workout.",
+"Se agora tem, o plano também passa a usar.": "If you have it now, the plan will use it too.",
+"Tenho agora": "I have it now",
+"Treino normal.": "Regular workout.",
+"Começar o treino": "Start the workout",
+"Pronto": "Done",
+"Pode ficar abaixo da faixa: quem manda é a sobra.": "Staying below the range is fine: the reps left decide."
 }
 }
