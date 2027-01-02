@@ -79,6 +79,10 @@ Tilacoide | As pilhas verdes do cloroplasto, onde a luz vira energia química. |
 Ciclo de Calvin | A linha de montagem que prende o gás carbônico e faz açúcar. | fotossintese
 Rubisco | A enzima que pega o gás carbônico do ar. | fotossintese
 Planta C4 | Planta que concentra gás carbônico perto da rubisco, como milho e cana. | fotossintese
+Ponto de compensação | A luz em que a planta faz e gasta igual. | fotossintese
+Fator limitante | O que está em falta e segura o resto. | fotossintese
+Fotorrespiração | O desperdício quando a rubisco pega oxigênio por engano. | fotossintese
+Carotenoide | Pigmento amarelo ou laranja, que também protege do sol demais. | fotossintese
 Cromátide | Uma das duas cópias de um cromossomo antes de se separarem. | divisao
 Centrômero | O ponto que prende as duas cromátides e onde o fuso se agarra. | divisao
 Fuso | Os fios que puxam os cromossomos na divisão. | divisao
@@ -86,12 +90,21 @@ Citocinese | O corte final, que faz de uma célula duas. | divisao
 Telômero | A ponta gasta do cromossomo, que encurta a cada cópia. | divisao
 Apoptose | O suicídio em ordem da célula, sem sujeira. | divisao
 Oncogene | Gene que, estragado, manda a célula se dividir sem parar. | divisao
+Interfase | A parte do ciclo entre duas divisões, em que a célula trabalha e copia o DNA. | divisao
+Ciclina | Proteína que sobe e desce a cada volta e empurra o relógio da célula. | divisao
+Supressor de tumor | Gene que freia a divisão, como o da p53. | divisao
+Metástase | Um tumor que se soltou e cresceu longe de onde nasceu. | divisao
+Necrose | Morte da célula por acidente: ela estoura, e o lugar inflama. | divisao
 Gameta | Óvulo, espermatozoide ou grão de pólen: a célula com metade dos cromossomos. | meiose
 Haploide | Com um só conjunto de cromossomos: n. | meiose
 Diploide | Com dois conjuntos, um de cada lado: 2n. | meiose
 Crossing-over | A troca de pedaços entre os dois cromossomos do par. | meiose
 Homólogos | O par de cromossomos iguais no assunto, um da mãe e um do pai. | meiose
 Não disjunção | Quando um par não se separa e o gameta sai com um a mais ou a menos. | meiose
+Aneuploidia | Ter um cromossomo a mais ou a menos. | meiose
+Trissomia | Três cópias de um cromossomo, como o 21 na síndrome de Down. | meiose
+Triploide | Com três conjuntos de cromossomos, como a banana: 3n. | meiose
+Coesina | O anel de proteína que segura as cópias de um cromossomo juntas. | meiose
 Nucleotídeo | A letra do DNA e do RNA: açúcar, fosfato e base. | dna
 Dupla hélice | A forma do DNA: duas fitas enroladas, letras para dentro. | dna
 Replicação | A cópia do DNA. Cada cópia fica com uma fita velha e uma nova. | dna

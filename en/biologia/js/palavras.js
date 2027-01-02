@@ -78,6 +78,10 @@ Thylakoid | The green stacks of the chloroplast, where light becomes chemical en
 Calvin cycle | The assembly line that captures carbon dioxide and makes sugar. | fotossintese
 Rubisco | The enzyme that takes carbon dioxide from the air. | fotossintese
 C4 plant | A plant that concentrates carbon dioxide near rubisco, like corn and sugarcane. | fotossintese
+Compensation point | The light at which a plant makes as much as it spends. | fotossintese
+Limiting factor | What is in short supply and holds back the rest. | fotossintese
+Photorespiration | The waste when rubisco grabs oxygen by mistake. | fotossintese
+Carotenoid | A yellow or orange pigment, which also protects from too much sun. | fotossintese
 Chromatid | One of the two copies of a chromosome before they separate. | divisao
 Centromere | The point that holds the two chromatids and where the spindle grabs on. | divisao
 Spindle | The threads that pull the chromosomes in division. | divisao
@@ -85,12 +89,21 @@ Cytokinesis | The final cut, which makes two cells out of one. | divisao
 Telomere | The worn tip of the chromosome, which gets shorter with each copy. | divisao
 Apoptosis | The cell’s orderly self-dismantling, without a mess. | divisao
 Oncogene | A gene that, when damaged, tells the cell to divide nonstop. | divisao
+Interphase | The part of the cycle between two divisions, when the cell works and copies its DNA. | divisao
+Cyclin | A protein that rises and falls on each lap and pushes the cell’s clock. | divisao
+Tumor suppressor | A gene that puts the brake on division, like p53’s. | divisao
+Metastasis | A tumor that broke loose and grew far from where it was born. | divisao
+Necrosis | Death of a cell by accident: it bursts, and the place becomes inflamed. | divisao
 Gamete | An egg, a sperm or the sperm cell of a pollen grain: the cell with half the chromosomes. | meiose
 Haploid | With a single set of chromosomes: n. | meiose
 Diploid | With two sets, one from each side: 2n. | meiose
 Crossing over | The swapping of pieces between the two chromosomes of a pair. | meiose
 Homologous chromosomes | The pair of chromosomes on the same subject, one from the mother and one from the father. | meiose
 Nondisjunction | When a pair doesn’t separate and the gamete leaves with one too many or one too few. | meiose
+Aneuploidy | Having one chromosome too many or too few. | meiose
+Trisomy | Three copies of one chromosome, like 21 in Down syndrome. | meiose
+Triploid | With three sets of chromosomes, like the banana: 3n. | meiose
+Cohesin | The ring of protein that holds the copies of a chromosome together. | meiose
 Nucleotide | The letter of DNA and RNA: sugar, phosphate and base. | dna
 Double helix | The shape of DNA: two twisted strands, letters on the inside. | dna
 Replication | The copying of DNA. Each copy ends up with one old strand and one new. | dna

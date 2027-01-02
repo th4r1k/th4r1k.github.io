@@ -2,7 +2,7 @@
 
 Biologia em português, como app para o celular. No ar em https://th4r1k.github.io/biologia/
 
-São 55 experimentos simulados com 165 missões, a árvore da vida com 208 espécies, a célula e o corpo humano em três dimensões, 62 treinos com resolução passo a passo, 56 problemas, 257 perguntas conceituais, 780 cartões, 421 palavras, 35 calculadoras e um livro de 64 capítulos com busca — um para cada palavra do código genético. O visual vem das cianotipias que Anna Atkins publicou em 1843, no primeiro livro ilustrado com fotografias: cada capítulo tem a prancha de um ser vivo, revelada no aparelho pelo processo de Herschel, e não desenhada.
+São 55 experimentos simulados com 165 missões, a árvore da vida com 208 espécies, a célula e o corpo humano em três dimensões, 62 treinos com resolução passo a passo, 56 problemas, 269 perguntas conceituais, 793 cartões, 434 palavras, 35 calculadoras e um livro de 64 capítulos com busca — um para cada palavra do código genético. O visual vem das cianotipias que Anna Atkins publicou em 1843, no primeiro livro ilustrado com fotografias: cada capítulo tem a prancha de um ser vivo, revelada no aparelho pelo processo de Herschel, e não desenhada.
 
 ## Instalar
 

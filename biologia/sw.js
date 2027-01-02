@@ -3,11 +3,11 @@
    quando tudo chegou certo. A lista abaixo é escrita por ferramentas/versao.py. */
 const COFRE = 'biologia-1';
 const ARQUIVOS = {
- "index.html": "a7789ae7c443",
+ "index.html": "c37461bb94b3",
  "manifest.webmanifest": "fbe397c53926",
  "css/aparelho.css": "53c38b094551",
  "css/app.css": "119700968306",
- "dados/busca.json": "b3986066b712",
+ "dados/busca.json": "ca8cc8656897",
  "dados/corpo/agua.txt": "c179c4876e65",
  "dados/corpo/ar.txt": "14095a45807a",
  "dados/corpo/comida.txt": "c855db35167a",
@@ -211,9 +211,9 @@ const ARQUIVOS = {
  "js/lab-vida.js": "5637402a2ec8",
  "js/laboratorio.js": "474c56fc34cd",
  "js/livro.js": "a178d95b2ce3",
- "js/palavras.js": "2759635d4010",
+ "js/palavras.js": "4ae0e41345ae",
  "js/partida.js": "ed2ca0f49859",
- "js/perguntas.js": "ce27ad421eed",
+ "js/perguntas.js": "85926f612b0e",
  "js/praticar.js": "51f437cb91cf",
  "js/problemas.js": "ac733c310e30",
  "js/professor.js": "600dd88067de",
@@ -258,9 +258,9 @@ const ARQUIVOS = {
  "livro/08.html": "e704f9f36846",
  "livro/09.html": "790e3a1a0a72",
  "livro/10.html": "64b30c48aa1b",
- "livro/11.html": "b61abdc38f07",
- "livro/12.html": "f63298822b3a",
- "livro/13.html": "29a2795ed526",
+ "livro/11.html": "d89b2d8436f3",
+ "livro/12.html": "a19f7fca150b",
+ "livro/13.html": "07d03c877da3",
  "livro/14.html": "809f0755a2ad",
  "livro/15.html": "5471a9d40ecf",
  "livro/16.html": "be4f6d766b63",
@@ -311,7 +311,7 @@ const ARQUIVOS = {
  "livro/61.html": "9512a475857f",
  "livro/62.html": "5f33fea9e39c",
  "livro/63.html": "f87fe01f2c91",
- "livro/64.html": "ed962bbec503"
+ "livro/64.html": "943df5c75c81"
 };
 const BASE = new URL('./', self.location).href;
 const chave = a => BASE + a + '?h=' + ARQUIVOS[a];
